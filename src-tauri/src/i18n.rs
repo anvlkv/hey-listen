@@ -136,20 +136,50 @@ pub fn tr(id: &str) -> String {
     format(id, None)
 }
 
+/// Translate `id`, falling back to a caller-supplied English source when the id is missing
+/// from every bundle (a catalogue bug the parity tests catch).
+pub fn tr_or(id: &str, fallback: &str) -> String {
+    let text = tr(id);
+    if text == id {
+        fallback.to_string()
+    } else {
+        text
+    }
+}
+
 fn format(id: &str, args: Option<&FluentArgs>) -> String {
-    let lookup = |locale: &str| -> Option<String> {
-        let bundle = BUNDLES.get(locale)?;
-        let message = bundle.get_message(id)?.value()?;
-        let mut errors = Vec::new();
-        Some(
-            bundle
-                .format_pattern(message, args, &mut errors)
-                .to_string(),
-        )
-    };
-    lookup(active())
-        .or_else(|| lookup(DEFAULT))
+    lookup(active(), id, args)
+        .or_else(|| lookup(DEFAULT, id, args))
         .unwrap_or_else(|| id.to_string())
+}
+
+fn lookup(locale: &str, id: &str, args: Option<&FluentArgs>) -> Option<String> {
+    let bundle = BUNDLES.get(locale)?;
+    let message = bundle.get_message(id)?.value()?;
+    let mut errors = Vec::new();
+    Some(
+        bundle
+            .format_pattern(message, args, &mut errors)
+            .to_string(),
+    )
+}
+
+/// Whether a message id resolves in `locale` (test-only, for catalogue parity checks).
+#[cfg(test)]
+pub(crate) fn has_message(locale: &str, id: &str) -> bool {
+    text(locale, id).is_some()
+}
+
+/// A message's text in `locale` (test-only, for catalogue parity checks).
+#[cfg(test)]
+pub(crate) fn text(locale: &str, id: &str) -> Option<String> {
+    lookup(locale, id, None)
+}
+
+/// Pin the process to English. The batch CLI calls this at start-up: its output is
+/// agent-facing and must never depend on a stored user preference.
+pub fn pin_english() {
+    set_active(DEFAULT);
 }
 
 /// Resolve and install the locale at start-up: the saved preference, else the OS locale,
@@ -281,7 +311,8 @@ mod tests {
 
     #[test]
     fn every_message_exists_in_every_locale() {
-        // The ids the app uses today; M44.A grows this list.
+        // The rest of the M44.A catalogue is checked where it is defined: `menu::build`
+        // (menu ids), `analyzers::localize` / `options` and `graph::nodes::localize`.
         let ids = ["menu-language"];
         for id in ids {
             for locale in SUPPORTED {

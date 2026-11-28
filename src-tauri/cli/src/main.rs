@@ -27,6 +27,8 @@ mod exit;
 use std::io::Write as _;
 
 fn main() {
+    // The catalogue is agent-facing: English, regardless of any stored preference.
+    hey_listen_lib::pin_english();
     let args: Vec<std::ffi::OsString> = std::env::args_os().collect();
     if args.iter().skip(1).any(|arg| arg == "--mcp") {
         let follow = args.iter().skip(1).any(|arg| arg == "--follow");
