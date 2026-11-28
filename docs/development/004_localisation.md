@@ -1,0 +1,227 @@
+# Localisation: English, Russian, Simplified Chinese (M44)
+
+> **Status: planned.** English is the source language; `ru` and `zh-CN` are shipped
+> translations. Nothing here changes project content: a `.heyl` file, an export, or an
+> MCP/CLI response stays in its canonical English form.
+
+## The goal
+
+The whole app — window chrome, every analyzer, graphs, compare, annotations, dialogs,
+the in-app manual and the landing — reads in the user's language, chosen once from the
+OS and changeable from a quiet corner. English is the source of truth and the fallback:
+a missing translation renders the English string, never a raw key.
+
+Out of scope: translating stored data (project names, annotation bodies), analyzer
+results and exports, MCP/CLI responses, log lines, and add-on theme files. The agent
+surface is deliberately English (see *Who owns which string*).
+
+## Locale policy and the one list
+
+`src/lib/locales.ts` holds the only list, exactly as the `i18n` skill defines it:
+`['en', 'ru', 'zh-CN']`, `defaultLocale = 'en'`, `normaliseLocale()` and `isRtl()`.
+Every consumer (i18next, the Rust catalog, the help window, the landing) derives from it.
+
+The landing needs the same values in its own package, so `landing/src/i18n/locales.ts`
+is a byte-identical copy; `npm run check:landing` gains a comparison that fails when the
+two files differ. The Rust side cannot import TypeScript, so `src-tauri/src/i18n.rs`
+declares `SUPPORTED: [&str; 3]` and a unit test reads `../src/lib/locales.ts` and asserts
+the same ids — two surfaces that must agree get a test, not a comment.
+
+## Where the switch lives
+
+**View → Language** (a radio `CheckMenuItem` group in the native menu), with the entries
+named in their own language — `English`, `Русский`, `简体中文` — which is the convention
+for language pickers and avoids translating them. That is the only place the choice
+appears: no toolbar control, no onboarding prompt, no per-chart toggle. The menu rebuilds
+itself in the new language immediately after the click.
+
+Language names are data, not translations: they live beside the locale list (a
+`LocaleName` map in `locales.ts`, mirrored in Rust) and are never `t()`-ed.
+
+## Detection and persistence
+
+```text
+saved preference → OS locale → webview locale → English
+```
+
+- The saved preference lives in the app-level `tauri-plugin-store` file (the same store
+  the MCP settings use), key `locale`, written by the core only. It is not in
+  `localStorage`: the native menu is built before any webview exists and must read it.
+- `src-tauri/src/i18n.rs` resolves at startup with `sys-locale` (new, small dependency),
+  so the first menu is already correct. The frontend then asks `initial_locale` with its
+  `navigator.languages` candidates; a differing answer (only when OS detection failed)
+  calls `set_app_locale`, which persists, retranslates, rebuilds the menu and broadcasts.
+- `set_app_locale(locale)` is the one mutation: normalises, persists, sets the Fluent
+  bundle, rebuilds the menu, emits `app:locale` to every window. The frontend reacts by
+  `i18n.changeLanguage`, writing `document.documentElement.lang` and `.dir`, and the help
+  window navigating to the same page under the new prefix.
+- A new window starts from the store, so windows cannot disagree.
+- Unsupported values are normalised at every boundary (store, OS, `navigator`, docs URL).
+
+The app has no `@tauri-apps/plugin-os` today and the menu needs the locale in Rust
+before the webview boots, so `sys-locale` is the single detector on both sides rather
+than adding the plugin and duplicating the logic.
+
+## Frontend
+
+New dependencies: `i18next` and `solid-i18next`. Layout:
+
+```text
+src/i18n/
+  index.ts               init + change + persist helpers
+  locales/en/{shell,analyzers,graphs,compare,annotations,projects,errors}.json
+  locales/ru/…           same namespaces, same keys
+  locales/zh-CN/…
+```
+
+Namespaces follow the surface, not the component (`shell`, `analyzers`, `graphs`,
+`compare`, `annotations`, `projects`, `errors`), so a file stays small and a translator
+works on one area. A vitest suite walks the namespaces and fails on a key present in one
+locale and missing elsewhere (or extra), and on an empty string.
+
+Rules that the codebase has to keep:
+
+- `useTranslation()` returns reactive `t`; call `t(...)` **inside JSX** or a memo, never
+  in a module-level `const` (it would freeze at boot).
+- English source strings are written in the JSON, not left inline in JSX, so the
+  translated catalogue is the only place prose is restated.
+- Enum-shaped text derives its key from the typed id:
+  `t(\`analyzers.${tool}.title\`)`, `t(\`section.${section}\`)`,
+  `t(\`nodes.${kind}.label\`)`. No parallel hand-written English map.
+- Russian plurals get `one/few/many/other`; Chinese uses `other`.
+- Prose values (durations, dates, counts) go through `Intl` seeded with the active
+  locale in `src/lib/format.ts`. Chart axes, readout numerals and any value a test or an
+  export compares stay invariant (`1234.5`, not `1 234,5`): the grid is data, the
+  sentence around it is language.
+- Unit symbols (`Hz`, `dBFS`, `s`, `%`) stay as symbols in both locales; long unit words
+  appear only in prose and come from the catalogue.
+- CSS: `html[lang]` already switches font selection; `src/styles/shared.css` gains a
+  script-aware font stack (system CJK fonts) and CJK-friendly line-height. No bundled
+  CJK font unless QA finds tofu on a supported OS — then a Noto Sans SC subset is a
+  deliberate size decision.
+- `dir` is applied from `isRtl()` even though every current locale is LTR.
+
+## Who owns which string
+
+The split matters, because the same catalogue feeds agents and the GUI.
+
+| Surface | Owner |
+| --- | --- |
+| Frontend structure: buttons, panel titles, empty states, hints, form labels, TS-raised errors | i18next JSON |
+| Rust-declared display data: menu items, `Section` names, analyzer `title`/`description`, option `label`/`help`, graph node `label`, core notices raised into the UI | Fluent (`src-tauri/locales/{en,ru,zh-CN}/app.ftl`) |
+| Analyzer results: `ResultSummary.text`, `SummaryItem.label`, result arrays | English, always |
+| MCP and CLI output, `about`, `keywords`, error details, logs, panic text | English, always |
+
+Two consequences, both deliberate:
+
+1. **The Rust catalog translates, agents do not.** `list_analyzers` / `get_analyzer`
+   read the active locale; the MCP server and `hey-listen-cli` set the locale to `en` at
+   start-up so tool selection and batch output never depend on a user's preference. The
+   GUI gets translated metadata because `set_app_locale` ran in the same process.
+2. **Results stay canonical.** `SummaryItem.key` (already stable) lets the UI localise a
+   label it displays (`t(\`summary.${key}\`)`) and fall back to the English `label`, while
+   the stored result, the JSON export and the MCP envelope keep the English text. The
+   English `text` line remains the agent-facing line; the UI prefers its own composed,
+   localised readout.
+
+IPC error *details* stay English this milestone; the frontend translates the frame
+("Could not save the project") and shows the detail verbatim in its technical line. A
+typed error code is the follow-up that would let the frame and the detail both localise
+without rewriting every `Err(format!(…))`.
+
+Fluent mechanics: bundles are built once from `include_str!`; `tr()` resolves in the
+active locale and falls back to `en` before returning the id (never a panic in a release
+build). A test asserts every message id exists in all three files and that each
+`AnalyzerId`, `Section` and node kind has a message in each locale.
+
+## The help window and the manual
+
+The Astro source is already the in-app manual. It gains i18n:
+
+- `landing/astro.config.mjs`: `i18n` with `defaultLocale: 'en'`,
+  `locales: ['en','ru','zh-CN']`, `routing.prefixDefaultLocale: true`, plus `hreflang`
+  alternates and `x-default → /en/`.
+- `docs/manual/` becomes `docs/manual/{en,ru,zh-CN}/` with identical filenames and slugs.
+  The agent reference stays English-only: the `audio-analysis` symlink lives under
+  `en/`, and `ru`/`zh-CN` pages link to it with a one-line "reference is in English"
+  notice — translating the skill would fork the API reference from the code.
+- Front matter on every chapter: `slug`, `locale`, `sourceCommit`, `status`
+  (`source` for English, `machine-translated` for the first `ru`/`zh-CN` pass).
+  `landing/src/lib/docs.ts` keys the collection by locale and builds the nav per locale;
+  editing English prose marks translations stale until `sourceCommit` moves.
+- Help window: `open_help_window_for` opens `help/{locale}/docs/index.html`; the
+  navigation guard already accepts the whole `/help/` tree. On `app:locale` the window
+  swaps only the locale segment of the current path.
+- Screenshots: `npm run capture:manual` is English-locale; `ru`/`zh-CN` chapters reuse
+  the same images and their alt text is translated. Capturing translated UI shots is a
+  later, optional pass.
+
+## The landing
+
+- `landing/src/i18n/ui.ts`: flat key dictionary per locale with
+  `export type UiKey = keyof typeof ui.en`, so a missing key is a type error. `tl()`
+  normalises the requested locale first.
+- `SiteHeader`, `SiteFooter`, hero, feature sections, roadmap labels, support,
+  acknowledgements and 404 all read through it. `feature-content.ts` and
+  `roadmap.ts` become keyed rather than prose.
+- `<html lang={Astro.currentLocale}>`, `dir` from `isRtl`, and the language switcher
+  replacing only the locale segment with `aria-current` on the active link.
+
+## Milestones
+
+| Milestone | Scope |
+| --- | --- |
+| **M44 — Locale foundation** | `locales.ts` + `sys-locale` + store persistence + `initial_locale` / `set_app_locale` / `app:locale`; Fluent skeleton; i18next wiring and `html[lang]`/`dir`; **View → Language**; shell strings (toolbar, sidebar, activity bar, timeline chrome, Workbench watermark, menus it echoes); parity and detection tests. |
+| **M44.A — Rust catalogue** | Fluent for menu, `Section`, analyzer `title`/`description`, option `label`/`help`, node `label`, core notices; GUI reads the active locale; MCP/CLI pinned to English; enum-coverage tests. |
+| **M44.B — Analysis surfaces** | Workbench tabs, every analyzer view and chart label, shared params, palette, readouts, drilldowns, empty and loading states. |
+| **M44.C — Everything else in the app** | Filter and synth editors, DOT/table/snoop panels, compare (A/B/Δ, alignment, saved comparisons), annotations and the note editor, export rail, projects/undo, About/updates/CLI dialogs, shortcuts sheet, log and error surfaces. |
+| **M44.D — Site and manual** | Astro i18n routing, `ui.ts`, `{en,ru,zh-CN}` manual trees with front matter, agent-reference notice, hreflang, locale-aware help window, translations, landing checks. |
+
+Only M44 is load-bearing for the others; A must precede B (the analyzer UI displays
+Rust metadata), and D is independent of B/C.
+
+## Tests
+
+- **Unit (frontend)**: `normaliseLocale` (incl. `zh-Hans`, `zh-TW` → `zh-CN`), saved >
+  OS > webview > English, catalogue parity per namespace, Russian plurals at `1/2/5/21`,
+  `Intl` formatting seeded by locale, and that a missing key falls back to English.
+- **Rust**: Fluent id parity across locales; `tr()` falls back to `en`; every
+  `AnalyzerId` / `Section` / node kind has metadata in every locale; `SUPPORTED` matches
+  `src/lib/locales.ts`; `set_app_locale` persists and rejects unsupported ids; MCP and CLI
+  report English regardless of a stored preference.
+- **E2E**: the menu's Language group changes the shell's copy and `html[lang]`, survives
+  a restart, and reopens the help window on the matching manual page; a deliberately
+  missing key renders English (a dev-only fixture namespace).
+- **Landing**: `check:landing` verifies every `UiKey` exists per locale, every manual slug
+  exists in all three trees, and the two `locales.ts` copies are identical.
+
+## Validation
+
+Per change, per `AGENTS.md`: `npm run typecheck` (+ `npm run test:unit -- src/tests/<suite>`)
+for frontend work; `cargo check` in `src-tauri/` and a filtered `cargo test` for Rust;
+`cargo test` once for a new IPC type (bindings regenerate); `npm run check:landing` and
+`npm run build:landing` for the site and manual; `npm run test:e2e -- --spec …` for
+visible behaviour; `npm run maid` once before handing off.
+
+## Decisions to confirm
+
+1. **Switch location** — View → Language radio group, language names untranslated;
+   no toolbar or settings-row control. *(User asked for a quiet place.)*
+2. **Persistence in the core store**, not `localStorage`, so the native menu is right on
+   first paint; `sys-locale` instead of `@tauri-apps/plugin-os`.
+3. **Rust metadata translated, agents pinned to English**, and **results/exports always
+   English**. This is the split that keeps MCP/CLI deterministic.
+4. **Manual directory move** to `docs/manual/{en,ru,zh-CN}/`, with the agent reference
+   English-only under `en/`. It touches `capture:manual`, the docs index and every doc
+   link, so it should land first inside M44.D.
+5. **Numerals**: prose is `Intl`-formatted, chart axes and exported values are invariant.
+6. **CJK fonts**: system stack by default; bundling a Noto subset only if QA finds tofu.
+
+## Open questions
+
+- Should `ru`/`zh-CN` ship as `machine-translated` in the release, with the status visible
+  in the manual, or wait for a reviewed pass?
+- Do we translate the *About* attributions and licence names, or keep those English?
+- Does the shortcuts sheet keep chord glyphs as-is across locales (proposed) or localise
+  key names?
+- Should the landing offer a locale switcher in the header, or follow the browser only?

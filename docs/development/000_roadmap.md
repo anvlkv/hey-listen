@@ -180,3 +180,19 @@ Where the audio lives; saved references carry their own audio and re-grid (D-23)
 
 ## M43 — Audio import/export ✅
 Sources move into the Sidebar; the analysis window exports as audio.
+
+## M44 — Locale foundation (planned)
+One locale list, OS detection, a quiet View → Language switch, and the shell in
+Russian and Chinese (design note `004_localisation.md`).
+
+### M44.A — Rust catalogue translation (planned)
+Menu, analyzer, option and node labels through Fluent; agents stay English.
+
+### M44.B — Analysis surfaces (planned)
+Every analyzer view, chart and shared parameter in the active language.
+
+### M44.C — Graphs, compare, annotations, dialogs (planned)
+The rest of the window, from the graph editors to the error surfaces.
+
+### M44.D — Landing and manual (planned)
+Three-language site and in-app manual, with matching slugs and hreflang.

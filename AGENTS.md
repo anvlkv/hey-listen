@@ -71,6 +71,7 @@ Load via the `skill` tool before working in that area.
 | Filtering + synthesis nets | `fundsp-audio` |
 | Analysis (spectral, pitch, tempo, loudness, …) | `oxiaudio` |
 | End-to-end testing (WebdriverIO + Tauri) | `tauri-webdriver-e2e` |
+| Localisation (frontend, Rust, landing, docs) | `i18n` |
 
 ## Validation
 
