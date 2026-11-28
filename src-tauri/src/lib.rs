@@ -22,8 +22,6 @@ mod app_activity;
 mod cli;
 mod commands;
 mod i18n;
-// The console CLI pins its output language without touching the private app modules.
-pub use i18n::pin_english;
 mod logging;
 mod menu;
 mod themes;
@@ -103,6 +101,11 @@ pub fn run() {
             // The CLI plugin only serves `--help` / `--version`; `src/main.rs` builds
             // nothing but the GUI, so this process is always the GUI.
             cli::handle_help_and_version(app.handle());
+
+            // Resolve the locale before anything user-facing is built, so the first menu
+            // is already in the user's language (M44). The console binaries pin English
+            // at start-up, so this process's output never depends on a stored preference.
+            i18n::init(app.handle(), false);
 
             // A panic must reach the log file: a release build aborts, so the default
             // report goes to stderr only. Chrome and analysis run on worker threads, so

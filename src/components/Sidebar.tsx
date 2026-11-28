@@ -1,6 +1,5 @@
 import { createMemo, For, Match, Show, Switch, type JSX } from "solid-js";
 import { useTranslation } from "solid-i18next";
-import { useAnalyzerT } from "../lib/analyzerText";
 import Icon from "./Icon";
 import MarkdownHint from "./MarkdownHint";
 import ScrollArea from "./ScrollArea";
@@ -54,33 +53,8 @@ function parentLabel(t: (key: string) => string, parent: string): string {
 }
 
 export default function Sidebar(props: { style?: JSX.CSSProperties }) {
-  // `t` is the shell catalogue (sidebar chrome); `ta` the analyzer catalogue (about copy).
   const [t] = useTranslation();
-  const ta = useAnalyzerT();
-
-  // Analyzers carry markdown `about` copy (what it shows, when to use it). The hint keeps
-  // its first paragraphs, formatted; the full copy lives in the tab's About popover.
-  const toTool = (def: AnalyzerDef): SidebarTool => ({
-    id: def.id,
-    title: analyzerTitle(def.id),
-    description: analyzerDescription(def.id),
-    hint: (
-      <MarkdownHint
-        source={markdownSummary(ta(`about.${def.id}`, { defaultValue: def.about }), HINT_CHARS)}
-      />
-    ),
-    icon: VIEW_ICONS[def.view.kind],
-  });
-
-  /** The search matches the localised title and description as well as the keywords. */
-  const matches = (def: AnalyzerDef) => {
-    const needle = analyzerQuery().trim().toLowerCase();
-    if (!needle) return true;
-    const haystack = [analyzerTitle(def.id), analyzerDescription(def.id), ...def.keywords]
-      .join(" ")
-      .toLowerCase();
-    return needle.split(/\s+/).every((term) => haystack.includes(term));
-  };
+  const matches = (def: AnalyzerDef) => matchesQuery(def, analyzerQuery());
 
   const section = () => {
     const active = activeTab();
@@ -156,7 +130,9 @@ export default function Sidebar(props: { style?: JSX.CSSProperties }) {
                     </div>
                   }
                 >
-                  <div class="sidebar-subtitle">{section() ? sectionLabel(section()!.id) : ""}</div>
+                  <div class="sidebar-subtitle">
+                    {section() ? t(`section.${section()!.id}`) : ""}
+                  </div>
                   <Tools tools={sectionTools()} />
                 </Show>
               }
