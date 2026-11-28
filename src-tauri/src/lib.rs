@@ -21,6 +21,7 @@ macro_rules! serialize_error_as_string {
 mod app_activity;
 mod cli;
 mod commands;
+mod i18n;
 mod logging;
 mod menu;
 mod themes;
@@ -94,12 +95,31 @@ pub fn run() {
     }
 
     builder
-        .setup(|app| {
+        .setup(move |app| {
             log::info!("hey-listen {} starting", env!("CARGO_PKG_VERSION"));
 
-            // The CLI plugin only serves `--help` / `--version`; `src/main.rs` builds
-            // nothing but the GUI, so this process is always the GUI.
-            cli::handle_help_and_version(app.handle());
+            // Resolve the locale before anything user-facing is built, so the first menu
+            // is already in the user's language (M44). A CLI invocation is pinned to
+            // English: its output must never depend on a stored preference.
+            i18n::init(app.handle(), cli_invocation);
+
+            // Resolve the CLI entry before any window is built. `--mcp` runs the stdio
+            // MCP session; neither flag means the GUI. The batch subcommands live in
+            // the `hey-listen-cli` console binary (ADR-29).
+            let entry = cli::parse(app.handle());
+            match entry {
+                cli::Entry::Mcp { headless } => {
+                    // No dock icon for the CLI entry (macOS).
+                    #[cfg(target_os = "macos")]
+                    app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+                    if let Err(err) = mcp::run(headless) {
+                        eprintln!("hey-listen --mcp: {err}");
+                        std::process::exit(1);
+                    }
+                    std::process::exit(0);
+                }
+                cli::Entry::Gui => {}
+            }
 
             // A panic must reach the log file: a release build aborts, so the default
             // report goes to stderr only. Chrome and analysis run on worker threads, so
@@ -303,6 +323,8 @@ pub fn run() {
             commands::app::open_external_url,
             commands::app::build_info,
             commands::app::e2e_enabled,
+            commands::locale::initial_locale,
+            commands::locale::set_app_locale,
             commands::cli_install::cli_tool_status,
             commands::cli_install::cli_tool_install,
             commands::cli_install::cli_tool_uninstall,

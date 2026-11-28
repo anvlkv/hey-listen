@@ -1,4 +1,5 @@
 import { createMemo, For, Match, Show, Switch, type JSX } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import Icon from "./Icon";
 import MarkdownHint from "./MarkdownHint";
 import ScrollArea from "./ScrollArea";
@@ -58,14 +59,15 @@ const graphTools = (): SidebarTool[] =>
   });
 
 /** A readable parent for a subsystem row (`filter`, `synth`, or the parent's kind). */
-function parentLabel(parent: string): string {
-  if (parent === "filter") return "the filter graph";
-  if (parent === "synth") return "the synth graph";
+function parentLabel(t: (key: string) => string, parent: string): string {
+  if (parent === "filter") return t("sidebar.parentFilter");
+  if (parent === "synth") return t("sidebar.parentSynth");
   const node = parent.slice(parent.lastIndexOf("/") + 1);
-  return node || "another subsystem";
+  return node || t("sidebar.parentOther");
 }
 
 export default function Sidebar(props: { style?: JSX.CSSProperties }) {
+  const [t] = useTranslation();
   const matches = (def: AnalyzerDef) => matchesQuery(def, analyzerQuery());
 
   const section = () => {
@@ -119,8 +121,8 @@ export default function Sidebar(props: { style?: JSX.CSSProperties }) {
                 class="sidebar-search"
                 data-testid="sidebar.search"
                 type="search"
-                placeholder="Search analyzers…"
-                aria-label="Search analyzers"
+                placeholder={t("sidebar.searchPlaceholder")}
+                aria-label={t("sidebar.searchLabel")}
                 value={analyzerQuery()}
                 onInput={(event) => setAnalyzerQuery(event.currentTarget.value)}
               />
@@ -129,7 +131,7 @@ export default function Sidebar(props: { style?: JSX.CSSProperties }) {
 
           <ScrollArea class="sidebar-scroll" resetKey={analyzerQuery()}>
             <div class="sidebar-section-title">
-              {isGraphTab(activeTab()) ? "Graphs" : "Analyzers"}
+              {isGraphTab(activeTab()) ? t("sidebar.graphs") : t("sidebar.analyzers")}
             </div>
             <Show
               when={isGraphTab(activeTab())}
@@ -138,18 +140,20 @@ export default function Sidebar(props: { style?: JSX.CSSProperties }) {
                   when={sectionTools().length > 0}
                   fallback={
                     <div class="sidebar-empty" data-testid="sidebar.empty">
-                      No analyzers match “{analyzerQuery()}”.
+                      {t("sidebar.noMatches", { query: analyzerQuery() })}
                     </div>
                   }
                 >
-                  <div class="sidebar-subtitle">{section()?.title}</div>
+                  <div class="sidebar-subtitle">
+                    {section() ? t(`section.${section()!.id}`) : ""}
+                  </div>
                   <Tools tools={sectionTools()} />
                 </Show>
               }
             >
               <Tools tools={graphTools()} />
               <Show when={subsystems().length > 0}>
-                <div class="sidebar-subtitle">Subsystems</div>
+                <div class="sidebar-subtitle">{t("sidebar.subsystems")}</div>
                 <div class="sidebar-tools">
                   <For each={subsystems()}>
                     {(system) => (
@@ -162,7 +166,7 @@ export default function Sidebar(props: { style?: JSX.CSSProperties }) {
                       >
                         <span class="sidebar-tool-name">{system.label}</span>
                         <span class="sidebar-tool-desc">
-                          nested in {parentLabel(system.parent)}
+                          {t("sidebar.nestedIn", { parent: parentLabel(t, system.parent) })}
                         </span>
                         <Icon name={GRAPH_ICONS.filter} class="sidebar-tool-icon" />
                       </button>

@@ -4,11 +4,34 @@
 //! from [`super::MenuAction`], so a label and the action it fires are stated together with
 //! the id the frontend parses.
 
-use tauri::menu::{Menu, MenuItem, PredefinedMenuItem, Submenu};
+use tauri::menu::{CheckMenuItem, IsMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu};
 use tauri::{AppHandle, Runtime};
 
-use super::{recent_submenu, MenuAction};
+use super::{recent_submenu, MenuAction, LOCALE_PREFIX};
 use crate::recent;
+
+/// The **View → Language** radio group: one item per supported locale, named in its own
+/// language (the convention for language pickers). The checked item follows the active
+/// locale, and the menu is rebuilt after a change.
+fn language_submenu<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Submenu<R>> {
+    let active = crate::i18n::active();
+    let mut items = Vec::with_capacity(crate::i18n::names().len());
+    for (locale, name) in crate::i18n::names() {
+        items.push(CheckMenuItem::with_id(
+            app,
+            format!("{LOCALE_PREFIX}{locale}"),
+            *name,
+            true,
+            *locale == active,
+            None::<&str>,
+        )?);
+    }
+    let refs: Vec<&dyn IsMenuItem<R>> = items
+        .iter()
+        .map(|item| item as &dyn IsMenuItem<R>)
+        .collect();
+    Submenu::with_items(app, crate::i18n::tr("menu-language"), true, &refs)
+}
 
 /// Build the application menu, ready for `App::set_menu`.
 pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
@@ -105,7 +128,10 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
         app,
         "View",
         true,
-        &[&PredefinedMenuItem::fullscreen(app, None)?],
+        &[
+            &PredefinedMenuItem::fullscreen(app, None)?,
+            &language_submenu(app)?,
+        ],
     )?;
 
     // Analysis → Compare with… acts on the focused analyzer tab (M25). The item is

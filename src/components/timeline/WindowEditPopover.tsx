@@ -1,5 +1,6 @@
 import { Popover as KPopover } from "@kobalte/core/popover";
 import { createSignal } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import Icon from "../Icon";
 import Tooltip from "../Tooltip";
 import { useAnchorLifetime } from "../../lib/anchorLifetime";
@@ -15,6 +16,7 @@ import WindowFields from "./WindowFields";
  * trigger (see `lib/anchorLifetime.ts`).
  */
 export default function WindowEditPopover() {
+  const [t] = useTranslation();
   const portal = createPopupMount();
   const [open, setOpen] = createSignal(false);
   useAnchorLifetime({ anchor: portal.anchor, open, onClose: () => setOpen(false) });
@@ -29,12 +31,12 @@ export default function WindowEditPopover() {
         if (isOpen) portal.refresh();
       }}
     >
-      <Tooltip label="Edit the window start, end and duration">
+      <Tooltip label={t("timeline.editWindow")}>
         <KPopover.Trigger
           ref={portal.ref}
           class="timeline-btn icon-btn"
           data-testid="timeline.windowEdit"
-          aria-label="Edit the analysis window numerically"
+          aria-label={t("timeline.editWindowLabel")}
           disabled={!source()}
         >
           <Icon name="pen-to-square" />

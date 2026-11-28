@@ -20,6 +20,17 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Script-aware typography (M44). `html[lang]` already switches the UI language; the CJK
+   stack prefers system fonts and a little more line-height, which CJK text needs for
+   legibility without a bundled font (a Noto Sans SC subset is a later size decision). */
+html[lang="zh-CN"],
+html[lang="zh-CN"] body {
+  font-family:
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", Inter, Avenir, Helvetica,
+    Arial, sans-serif;
+  line-height: 1.55;
+}
+
 /* Theme palette — colours are driven by CSS custom properties so the whole UI
    follows the active theme (see `src/state/settings.ts`). `:root` carries the
    dark values as the pre-JS/default fallback; `[data-theme]` overrides them. */

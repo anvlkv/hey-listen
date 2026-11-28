@@ -67,6 +67,9 @@ pub enum MenuAction {
     OpenLogFolder,
 }
 
+/// Id prefix for a **View → Language** radio item; the rest of the id is the locale.
+pub(crate) const LOCALE_PREFIX: &str = "locale:";
+
 /// Id prefix for an "Open Recent" entry; the rest of the id is the file path.
 const RECENT_PREFIX: &str = "recent:";
 /// Id of the "Open Recent → Clear Menu" item.
@@ -82,6 +85,19 @@ pub fn rebuild<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<()> {
 /// Emit a File/Edit action to the frontend; other items are handled natively.
 pub fn on_menu_event<R: Runtime>(app: &AppHandle<R>, event: &MenuEvent) {
     let id = event.id().as_ref();
+
+    // View → Language: the one place the locale choice lives. `set_app_locale` persists,
+    // rebuilds this menu in the new language and broadcasts `app:locale`. Built off the
+    // menu's (main) thread — rebuilding a menu synchronously in the handler can deadlock
+    // the event loop on Windows, exactly as creating a window there does.
+    if let Some(locale) = id.strip_prefix(LOCALE_PREFIX) {
+        let handle = app.clone();
+        let locale = locale.to_string();
+        tauri::async_runtime::spawn(async move {
+            crate::i18n::set_app_locale(&handle, &locale);
+        });
+        return;
+    }
 
     if id == RECENT_CLEAR {
         // Rebuild once the current menu event has been dispatched.

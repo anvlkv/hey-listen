@@ -12,6 +12,8 @@ import PopoutApp from "./PopoutApp";
 import ShortcutsApp from "./ShortcutsApp";
 import type { CompareViewDto } from "./state/compare/types";
 import { isProjectWindow, isShortcutsWindow } from "./lib/windowRole";
+import { initI18n, applyDocumentLocale, changeLocale } from "./i18n";
+import { getInitialLocale, watchLocale } from "./lib/locale";
 
 /**
  * How long the popout query may take before the project window is rendered instead.
@@ -54,6 +56,18 @@ async function start(): Promise<void> {
   }
 
   try {
+    // Resolve and apply the locale before the first paint, so `html[lang]`/`dir` and every
+    // shell string are already in the user's language. A `View → Language` change later
+    // arrives as `app:locale`.
+    const locale = await getInitialLocale();
+    await initI18n(locale);
+    applyDocumentLocale(locale);
+    if (!window.__HEYLISTEN_PREVIEW__) {
+      void watchLocale((next) => {
+        void changeLocale(next);
+      }).catch((err) => console.error("could not watch the locale", err));
+    }
+
     // The Keyboard Shortcuts window is app-wide and needs no project state, so it renders
     // before (and without) the popout query.
     if (isShortcutsWindow) {

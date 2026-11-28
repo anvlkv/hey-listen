@@ -1,6 +1,7 @@
 import { Slider } from "@kobalte/core/slider";
 import { Meter } from "@kobalte/core/meter";
 import { createEffect, on, onCleanup, onMount, Show } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import Button from "./Button";
 import Combobox from "./Combobox";
 import Icon from "./Icon";
@@ -37,15 +38,7 @@ import { stepProject } from "../state/menu";
 import { refreshMcpStatus } from "../state/mcpSettings";
 import { meterDbLabel, meterPercent } from "../lib/format";
 
-const STATUS_LABEL: Record<string, string> = {
-  probing: "reading metadata…",
-  decoding: "decoding audio…",
-};
-
-const PROJECT_LABEL: Record<string, string> = {
-  saving: "saving project…",
-  loading: "loading project…",
-};
+const DEVICE_DEFAULT_SUFFIX = " (default)";
 
 /**
  * App toolbar (no title/branding — the native title bar carries the app name).
@@ -61,6 +54,7 @@ const PROJECT_LABEL: Record<string, string> = {
  * app chrome rather than in each tool's params popover. See
  */
 export default function Toolbar() {
+  const [t] = useTranslation();
   onMount(() => {
     void refreshMcpStatus();
   });
@@ -73,17 +67,22 @@ export default function Toolbar() {
   const deviceOptions = () =>
     outputDevices().map((device) => ({
       value: device.id,
-      label: device.isDefault ? `${device.name} (default)` : device.name,
+      label: device.isDefault ? `${device.name}${DEVICE_DEFAULT_SUFFIX}` : device.name,
     }));
+
+  const projectStatusKey = () =>
+    projectStatus() === "idle" ? null : `toolbar.${projectStatus()}Project`;
+  const sourceStatusKey = () =>
+    status() === "probing" || status() === "decoding" ? `status.${status()}` : null;
 
   return (
     <header class="app-toolbar" data-testid="region.toolbar">
       <span class="toolbar-project">
-        <Tooltip label="Previous project (⌥⌘←)">
+        <Tooltip label={t("toolbar.previousProjectHint")}>
           <Button
             class="toolbar-btn toolbar-step"
             data-testid="toolbar.project.previous"
-            aria-label="Previous project"
+            aria-label={t("toolbar.previousProject")}
             disabled={!adjacentProjects().previous}
             onClick={() => void stepProject(-1)}
           >
@@ -93,11 +92,11 @@ export default function Toolbar() {
         <span class="toolbar-name" data-testid="toolbar.project.name" title={projectName()}>
           {projectName()}
         </span>
-        <Tooltip label="Next project (⌥⌘→)">
+        <Tooltip label={t("toolbar.nextProjectHint")}>
           <Button
             class="toolbar-btn toolbar-step"
             data-testid="toolbar.project.next"
-            aria-label="Next project"
+            aria-label={t("toolbar.nextProject")}
             disabled={!adjacentProjects().next}
             onClick={() => void stepProject(1)}
           >
@@ -106,28 +105,24 @@ export default function Toolbar() {
         </Tooltip>
       </span>
 
-      <Show when={PROJECT_LABEL[projectStatus()]}>
-        <span class="app-status">{PROJECT_LABEL[projectStatus()]}</span>
-      </Show>
+      <Show when={projectStatusKey()}>{(key) => <span class="app-status">{t(key())}</span>}</Show>
       <Show when={upgradedFrom() !== null}>
         <span
           class="app-status"
           data-testid="toolbar.project.upgraded"
-          title="Opened from an older project format; saving writes the current version"
+          title={t("toolbar.upgradedHint")}
         >
-          upgraded from v{upgradedFrom()}
+          {t("toolbar.upgradedFrom", { version: upgradedFrom() })}
         </span>
       </Show>
-      <Show when={STATUS_LABEL[status()]}>
-        <span class="app-status">{STATUS_LABEL[status()]}</span>
-      </Show>
+      <Show when={sourceStatusKey()}>{(key) => <span class="app-status">{t(key())}</span>}</Show>
 
       <div class="toolbar-spacer" />
 
       <div class="toolbar-controls">
         <Popover
-          label="Analysis parameters"
-          title="Shared analysis params (synced across every tool)"
+          label={t("toolbar.analysisParams")}
+          title={t("toolbar.analysisParamsTitle")}
           icon="sliders"
           testid="toolbar.params"
         >
@@ -136,9 +131,9 @@ export default function Toolbar() {
 
         <span class="toolbar-divider" aria-hidden="true" />
 
-        <Tooltip label="Preview output gain">
+        <Tooltip label={t("toolbar.outputGain")}>
           <div class="toolbar-group">
-            <span class="toolbar-label">Output</span>
+            <span class="toolbar-label">{t("toolbar.output")}</span>
             <Slider
               class="toolbar-slider"
               value={[outputGain()]}
@@ -146,15 +141,15 @@ export default function Toolbar() {
               minValue={0}
               maxValue={2}
               step={0.05}
-              aria-label="Preview output gain"
+              aria-label={t("toolbar.outputGain")}
             >
               <Slider.Track class="gain-track">
                 <Slider.Fill class="gain-fill" />
-                <Slider.Thumb class="gain-thumb" aria-label="Preview output gain">
+                <Slider.Thumb class="gain-thumb" aria-label={t("toolbar.outputGain")}>
                   <Slider.Input
                     class="gain-input"
                     data-testid="toolbar.output.gain"
-                    aria-label="Preview output gain"
+                    aria-label={t("toolbar.outputGain")}
                   />
                 </Slider.Thumb>
               </Slider.Track>
@@ -163,9 +158,9 @@ export default function Toolbar() {
           </div>
         </Tooltip>
 
-        <Tooltip label="Preview output level">
+        <Tooltip label={t("toolbar.outputLevel")}>
           <div class="toolbar-group">
-            <span class="toolbar-label">Level</span>
+            <span class="toolbar-label">{t("toolbar.level")}</span>
             <Meter
               class="toolbar-meter"
               data-testid="toolbar.output.meter"
@@ -173,7 +168,7 @@ export default function Toolbar() {
               minValue={0}
               maxValue={100}
               getValueLabel={() => meterDbLabel(outputLevel())}
-              aria-label="Preview output level"
+              aria-label={t("toolbar.outputLevel")}
             >
               <Meter.Track class="toolbar-meter-track">
                 <SegmentedMeter value={meterPercent(outputLevel())} segments={12} />
@@ -188,8 +183,8 @@ export default function Toolbar() {
             options={deviceOptions()}
             value={outputDeviceId()}
             onChange={setOutputDeviceId}
-            emptyLabel="System default"
-            label="Output device"
+            emptyLabel={t("toolbar.systemDefault")}
+            label={t("toolbar.outputDevice")}
             // Not enumerated at launch: cpal's device listing creates a HAL AudioUnit
             // per device, which makes macOS ask for microphone/audio-capture access.
             // The list is only needed once the user picks a device. See
@@ -204,11 +199,11 @@ export default function Toolbar() {
         <McpPopover />
 
         <span class="toolbar-divider" aria-hidden="true" />
-        <Tooltip label="Annotations panel">
+        <Tooltip label={t("toolbar.annotations")}>
           <Button
             class="toolbar-btn toolbar-btn-annotations"
             data-testid="toolbar.annotations"
-            aria-label="Toggle the annotations panel"
+            aria-label={t("toolbar.toggleAnnotations")}
             aria-pressed={annotationsPanelOpen()}
             onClick={toggleAnnotationsPanel}
           >

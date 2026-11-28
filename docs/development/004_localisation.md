@@ -1,8 +1,9 @@
 # Localisation: English, Russian, Simplified Chinese (M44)
 
-> **Status: planned.** English is the source language; `ru` and `zh-CN` are shipped
-> translations. Nothing here changes project content: a `.heyl` file, an export, or an
-> MCP/CLI response stays in its canonical English form.
+> **Status: M44 foundation implemented; M44.A–D planned.** English is the source
+> language; `ru` and `zh-CN` are shipped translations. Nothing here changes project
+> content: a `.heyl` file, an export, or an MCP/CLI response stays in its canonical
+> English form.
 
 ## The goal
 

@@ -1,5 +1,6 @@
 import { Switch } from "@kobalte/core/switch";
 import { Show } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import { returnToStart } from "../../audio/preview";
 import { transportFollow, toggleTransportFollow } from "../../audio/transportFollow";
 import type { TransportStatus } from "../../audio/transport";
@@ -43,9 +44,11 @@ export default function TimelineToolbar(props: {
   onZoomIn: () => void;
   onFit: () => void;
 }) {
+  const [t] = useTranslation();
   const windowDuration = () => windowEnd() - windowStart();
   const duration = () => source()?.duration ?? Number.NaN;
-  const transportLabel = () => (props.status === "playing" ? "Pause" : "Play");
+  const transportLabel = () =>
+    props.status === "playing" ? t("timeline.pause") : t("timeline.play");
 
   function onFilterChange(enabled: boolean) {
     setFilterEnabled(enabled);
@@ -70,23 +73,23 @@ export default function TimelineToolbar(props: {
           stays a plain read-only summary (the E2E suite reads its text). */}
       <div class="toolbar-group">
         <WindowEditPopover />
-        <Tooltip label="Previous analysis window">
+        <Tooltip label={t("timeline.previousWindow")}>
           <Button
             class="timeline-btn icon-btn"
             data-testid="timeline.windowBack"
             disabled={!canGoBack()}
-            aria-label="Previous analysis window"
+            aria-label={t("timeline.previousWindow")}
             onClick={previousWindow}
           >
             <Icon name="arrow-left" />
           </Button>
         </Tooltip>
-        <Tooltip label="Next analysis window">
+        <Tooltip label={t("timeline.nextWindow")}>
           <Button
             class="timeline-btn icon-btn"
             data-testid="timeline.windowForward"
             disabled={!canGoForward()}
-            aria-label="Next analysis window"
+            aria-label={t("timeline.nextWindow")}
             onClick={nextWindow}
           >
             <Icon name="arrow-right" />
@@ -95,12 +98,12 @@ export default function TimelineToolbar(props: {
       </div>
       <div class="toolbar-divider" />
       <div class="toolbar-group">
-        <Tooltip label="Return the playhead to the start">
+        <Tooltip label={t("timeline.returnToStart")}>
           <Button
             class="timeline-btn icon-btn"
             data-testid="timeline.start"
             disabled={!source()}
-            aria-label="Return the playhead to the start"
+            aria-label={t("timeline.returnToStart")}
             onClick={returnToStart}
           >
             <Icon name="backward-fast" />
@@ -117,35 +120,35 @@ export default function TimelineToolbar(props: {
             <Icon name={props.status === "playing" ? "pause" : "play"} />
           </Button>
         </Tooltip>
-        <Tooltip label="Stop (keeps the playhead where it is)">
+        <Tooltip label={t("timeline.stop")}>
           <Button
             class="timeline-btn icon-btn"
             data-testid="timeline.stop"
             disabled={props.status === "idle"}
-            aria-label="Stop (keeps the playhead)"
+            aria-label={t("timeline.stopLabel")}
             onClick={() => props.onStop()}
           >
             <Icon name="stop" />
           </Button>
         </Tooltip>
-        <Tooltip label={props.loop ? "Looping the window" : "Play once to the window end"}>
+        <Tooltip label={props.loop ? t("timeline.loopOn") : t("timeline.loopOff")}>
           <Button
             class="timeline-btn icon-btn"
             data-testid="timeline.loop"
             aria-pressed={props.loop}
             disabled={status() !== "ready"}
-            aria-label="Loop the window"
+            aria-label={t("timeline.loop")}
             onClick={() => props.onToggleLoop()}
           >
             <Icon name="loop" />
           </Button>
         </Tooltip>
-        <Tooltip label="Scroll the view to keep a playing playhead visible">
+        <Tooltip label={t("timeline.follow")}>
           <Button
             class="timeline-btn icon-btn"
             data-testid="timeline.follow"
             aria-pressed={transportFollow()}
-            aria-label="Follow the playhead"
+            aria-label={t("timeline.followLabel")}
             onClick={toggleTransportFollow}
           >
             <Icon name="arrows-left-right-to-line" />
@@ -154,21 +157,17 @@ export default function TimelineToolbar(props: {
         <TimelineSpeedPopover />
       </div>
       <div class="toolbar-divider" />
-      <Tooltip
-        label={
-          filterActive()
-            ? "The filter graph is applied to the signal"
-            : "The filter graph is bypassed"
-        }
-      >
+      <Tooltip label={filterActive() ? t("timeline.filterApplied") : t("timeline.filterBypassed")}>
         <Switch
           class="toolbar-switch timeline-filter"
           checked={filterActive()}
           onChange={onFilterChange}
         >
           <Switch.Label class="toolbar-label">
-            Filter
-            <span class="timeline-filter-state">{filterActive() ? "on" : "off"}</span>
+            {t("timeline.filter")}
+            <span class="timeline-filter-state">
+              {filterActive() ? t("timeline.filterOn") : t("timeline.filterOff")}
+            </span>
           </Switch.Label>
           <Switch.Input
             class="toolbar-switch-input"
@@ -182,23 +181,23 @@ export default function TimelineToolbar(props: {
       </Tooltip>
       <div class="toolbar-divider" />
       <div class="toolbar-group">
-        <Tooltip label="Add an annotation at the playhead">
+        <Tooltip label={t("timeline.annotateHere")}>
           <Button
             class="timeline-btn icon-btn"
             data-testid="timeline.annotationAtCursor"
             disabled={!props.canAnnotateAtCursor}
-            aria-label="Add an annotation at the playhead"
+            aria-label={t("timeline.annotateHere")}
             onClick={() => props.onAnnotateAtCursor()}
           >
             <Icon name="plus" />
           </Button>
         </Tooltip>
         <Show when={source()}>
-          <Tooltip label="Replace source">
+          <Tooltip label={t("timeline.replaceSource")}>
             <Button
               class="timeline-btn icon-btn"
               data-testid="timeline.replace"
-              aria-label="Replace source"
+              aria-label={t("timeline.replaceSource")}
               onClick={() => showTab("sources")}
             >
               <Icon name="folder-open" />
@@ -208,41 +207,41 @@ export default function TimelineToolbar(props: {
       </div>
       <div class="toolbar-divider timeline-divider-end" />
       <div class="toolbar-group">
-        <Tooltip label="Zoom out">
+        <Tooltip label={t("timeline.zoomOut")}>
           <Button
             class="timeline-btn icon-btn"
             disabled={!props.active}
-            aria-label="Zoom out"
+            aria-label={t("timeline.zoomOut")}
             onClick={() => props.onZoomOut()}
           >
             <Icon name="magnifying-glass-minus" />
           </Button>
         </Tooltip>
-        <Tooltip label="Zoom in">
+        <Tooltip label={t("timeline.zoomIn")}>
           <Button
             class="timeline-btn icon-btn"
             disabled={!props.active}
-            aria-label="Zoom in"
+            aria-label={t("timeline.zoomIn")}
             onClick={() => props.onZoomIn()}
           >
             <Icon name="magnifying-glass-plus" />
           </Button>
         </Tooltip>
-        <Tooltip label="Fit the whole source">
+        <Tooltip label={t("timeline.fitAll")}>
           <Button
             class="timeline-btn icon-btn"
             disabled={!props.active}
-            aria-label="Fit the whole source"
+            aria-label={t("timeline.fitAll")}
             onClick={() => props.onFit()}
           >
             <Icon name="expand" />
           </Button>
         </Tooltip>
-        <Tooltip label="Zoom the view to the analysis window">
+        <Tooltip label={t("timeline.zoomWindow")}>
           <Button
             class="timeline-btn icon-btn"
             disabled={!props.active}
-            aria-label="Zoom to the analysis window"
+            aria-label={t("timeline.zoomWindow")}
             onClick={() => props.onZoomWindow()}
           >
             <Icon name="crosshairs" />
