@@ -1,6 +1,7 @@
 import { DockviewComponent, themeDark, themeLight, type ContextMenuItem } from "dockview";
 import "dockview/dist/styles/dockview.css";
 import { createEffect, onCleanup, onMount } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import { render } from "solid-js/web";
 import ToolContent from "./ToolContent";
 import WorkbenchTabsMenu from "./WorkbenchTabsMenu";
@@ -40,17 +41,18 @@ function reportExportError(error: unknown): void {
 
 /** The watermark (no Workbench tabs open) — it guides toward the next step. */
 function WatermarkHint() {
+  const [t] = useTranslation();
   const hasSource = () => source() != null;
   return (
     <>
       <span class="empty-state-icon" aria-hidden="true">
         {hasSource() ? "◧" : "∿"}
       </span>
-      <span class="empty-state-title">{hasSource() ? "No views open" : "Start with audio"}</span>
+      <span class="empty-state-title">
+        {hasSource() ? t("workbench.noViewsTitle") : t("workbench.startTitle")}
+      </span>
       <span class="empty-state-hint">
-        {hasSource()
-          ? "Pick a graph or analyzer from the Sidebar on the left."
-          : "Add a file, recording, or synth in the Sources tab on the left, then open a graph or analyzer here."}
+        {hasSource() ? t("workbench.noViewsHint") : t("workbench.startHint")}
       </span>
     </>
   );

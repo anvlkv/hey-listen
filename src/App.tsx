@@ -1,4 +1,5 @@
 import { createSignal, onCleanup, onMount, Show } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import "./App.css";
 import AboutDialog from "./components/AboutDialog";
 import ActivityBar from "./components/ActivityBar";
@@ -54,6 +55,7 @@ const SIDEBAR_MAX = 520;
  * stays mounted with its empty-state overlay until a source arrives.
  */
 export default function App() {
+  const [t] = useTranslation();
   const [bottomHeight, setBottomHeight] = createSignal(BOTTOM_DEFAULT);
   const [sidebarWidth, setSidebarWidth] = createSignal(SIDEBAR_DEFAULT);
   let main!: HTMLElement;
@@ -139,8 +141,8 @@ export default function App() {
             <Splitter
               orientation="vertical"
               testId="splitter.sidebar"
-              label="Drag to resize the sidebar"
-              ariaLabel="Resize the sidebar"
+              label={t("app.resizeSidebar")}
+              ariaLabel={t("app.resizeSidebarLabel")}
               handlers={sidebarSplitter}
             />
           </Show>
@@ -149,8 +151,8 @@ export default function App() {
             <Splitter
               orientation="vertical"
               testId="splitter.annotations"
-              label="Drag to resize the annotations panel"
-              ariaLabel="Resize the annotations panel"
+              label={t("app.resizeAnnotations")}
+              ariaLabel={t("app.resizeAnnotationsLabel")}
               handlers={annotationsSplitter}
             />
             <AnnotationsPanel
@@ -164,8 +166,8 @@ export default function App() {
         <Splitter
           orientation="horizontal"
           testId="splitter.timeline"
-          label="Drag to resize the timeline"
-          ariaLabel="Resize the timeline"
+          label={t("app.resizeTimeline")}
+          ariaLabel={t("app.resizeTimelineLabel")}
           handlers={timelineSplitter}
         />
         <div
@@ -203,7 +205,7 @@ export default function App() {
               "font-weight": "500",
             }}
           >
-            Drop to open audio or project file
+            {t("app.dropToOpen")}
           </div>
         </div>
       </Show>

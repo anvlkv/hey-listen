@@ -1,4 +1,5 @@
 import { For, Show } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import Icon from "./Icon";
 import Tooltip from "./Tooltip";
 import { SECTION_ICONS } from "../lib/icons";
@@ -22,6 +23,7 @@ import { sectionMatchCounts } from "../state/sidebarSearch";
  * analyzer sections).
  */
 export default function ActivityBar() {
+  const [t] = useTranslation();
   /**
    * The number of matches the user cannot see: a section holding hits for the current
    * query that the rail is not showing (another tab is selected, or it is collapsed).
@@ -36,44 +38,51 @@ export default function ActivityBar() {
   const isActive = (tab: ActivityTab) => sidebarOpen() && activeTab() === tab;
 
   return (
-    <nav class="app-activitybar" data-testid="region.activitybar" aria-label="Tool categories">
+    <nav
+      class="app-activitybar"
+      data-testid="region.activitybar"
+      aria-label={t("activity.toolCategories")}
+    >
       <div class="activitybar-group">
         <For each={ANALYZER_SECTIONS}>
-          {(section) => (
-            <Tooltip label={section.title} placement="right">
-              <button
-                type="button"
-                class="activitybar-item"
-                data-testid={`activity.tab.${section.id}`}
-                classList={{ "activitybar-item-active": isActive(section.id) }}
-                aria-label={
-                  hiddenMatches(section.id) > 0
-                    ? `${section.title} — ${hiddenMatches(section.id)} matching`
-                    : section.title
-                }
-                aria-pressed={isActive(section.id)}
-                onClick={() => selectTab(section.id)}
-              >
-                <Icon name={SECTION_ICONS[section.id]} />
-                <Show when={hiddenMatches(section.id) > 0}>
-                  <span
-                    class="activitybar-match"
-                    data-testid={`activity.matches.${section.id}`}
-                    aria-hidden="true"
-                  />
-                </Show>
-              </button>
-            </Tooltip>
-          )}
+          {(section) => {
+            const title = () => t(`section.${section.id}`);
+            return (
+              <Tooltip label={title()} placement="right">
+                <button
+                  type="button"
+                  class="activitybar-item"
+                  data-testid={`activity.tab.${section.id}`}
+                  classList={{ "activitybar-item-active": isActive(section.id) }}
+                  aria-label={
+                    hiddenMatches(section.id) > 0
+                      ? `${title()} — ${t("activity.matches", { count: hiddenMatches(section.id) })}`
+                      : title()
+                  }
+                  aria-pressed={isActive(section.id)}
+                  onClick={() => selectTab(section.id)}
+                >
+                  <Icon name={SECTION_ICONS[section.id]} />
+                  <Show when={hiddenMatches(section.id) > 0}>
+                    <span
+                      class="activitybar-match"
+                      data-testid={`activity.matches.${section.id}`}
+                      aria-hidden="true"
+                    />
+                  </Show>
+                </button>
+              </Tooltip>
+            );
+          }}
         </For>
 
-        <Tooltip label="Graphs" placement="right">
+        <Tooltip label={t("activity.graphs")} placement="right">
           <button
             type="button"
             class="activitybar-item"
             data-testid="activity.tab.graph"
             classList={{ "activitybar-item-active": isActive("graph") }}
-            aria-label="Graphs"
+            aria-label={t("activity.graphs")}
             aria-pressed={isActive("graph")}
             onClick={() => selectTab("graph")}
           >
@@ -84,26 +93,26 @@ export default function ActivityBar() {
 
       {/* Pinned to the bottom: Sources above Export (Export is closest to the edge). */}
       <div class="activitybar-group activitybar-group-bottom">
-        <Tooltip label="Sources" placement="right">
+        <Tooltip label={t("activity.sources")} placement="right">
           <button
             type="button"
             class="activitybar-item"
             data-testid="activity.tab.sources"
             classList={{ "activitybar-item-active": isActive("sources") }}
-            aria-label="Sources"
+            aria-label={t("activity.sources")}
             aria-pressed={isActive("sources")}
             onClick={() => selectTab("sources")}
           >
             <Icon name="file-import" />
           </button>
         </Tooltip>
-        <Tooltip label="Export" placement="right">
+        <Tooltip label={t("activity.export")} placement="right">
           <button
             type="button"
             class="activitybar-item"
             data-testid="activity.tab.export"
             classList={{ "activitybar-item-active": isActive("export") }}
-            aria-label="Export"
+            aria-label={t("activity.export")}
             aria-pressed={isActive("export")}
             onClick={() => selectTab("export")}
           >

@@ -181,7 +181,7 @@ Where the audio lives; saved references carry their own audio and re-grid (D-23)
 ## M43 — Audio import/export ✅
 Sources move into the Sidebar; the analysis window exports as audio.
 
-## M44 — Locale foundation (planned)
+## M44 — Locale foundation ✅
 One locale list, OS detection, a quiet View → Language switch, and the shell in
 Russian and Chinese (design note `004_localisation.md`).
 

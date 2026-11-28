@@ -9,6 +9,7 @@ import {
   untrack,
   type JSX,
 } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import { transportFollow } from "../audio/transportFollow";
 import { transportPosition } from "../audio/preview";
 import { channel } from "../state/analysis";
@@ -64,6 +65,7 @@ import TimelineScrollBar from "./timeline/ScrollBar";
  * under `./timeline/`; this component owns the state and composes them.
  */
 export default function Timeline() {
+  const [t] = useTranslation();
   let canvas!: HTMLCanvasElement;
   let wrap!: HTMLDivElement;
 
@@ -340,8 +342,8 @@ export default function Timeline() {
           data-testid="timeline.canvas"
           tabIndex={0}
           role="application"
-          aria-roledescription="interactive timeline"
-          aria-label="Timeline: waveform, analysis window and playhead"
+          aria-roledescription={t("timeline.roledescription")}
+          aria-label={t("timeline.ariaLabel")}
           aria-describedby="timeline-keyboard-help"
           onPointerDown={onPointerDown}
           onPointerMove={interaction.onPointerMove}
@@ -354,13 +356,11 @@ export default function Timeline() {
         </Show>
         <Show when={!active()}>
           <div class="timeline-overlay" data-testid="timeline.empty">
-            <Show when={status() === "empty"}>
-              Open a file or record a source in Sources to begin
-            </Show>
-            <Show when={status() === "probing"}>Reading metadata…</Show>
-            <Show when={status() === "decoding"}>Decoding audio…</Show>
+            <Show when={status() === "empty"}>{t("timeline.emptyHint")}</Show>
+            <Show when={status() === "probing"}>{t("timeline.readMetadata")}</Show>
+            <Show when={status() === "decoding"}>{t("timeline.decodeAudio")}</Show>
             <Show when={status() === "error"}>
-              <span class="timeline-error">Source failed — see Sources</span>
+              <span class="timeline-error">{t("timeline.sourceFailed")}</span>
             </Show>
           </div>
         </Show>

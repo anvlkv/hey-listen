@@ -15,6 +15,7 @@ pub mod dirty;
 pub mod export;
 pub mod graph;
 pub mod history;
+pub mod locale;
 pub mod log;
 pub mod mcp;
 pub mod playback;

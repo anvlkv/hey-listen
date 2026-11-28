@@ -1,4 +1,5 @@
 import { createSignal, Show, type JSX } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import { clampViewStart, thumbPercent } from "../../lib/timelineScroll";
 
 /**
@@ -20,6 +21,7 @@ export default function ScrollBar(props: {
   /** Pan the view to `start` (the caller clamps and keeps the visible span). */
   onScroll: (start: number) => void;
 }): JSX.Element {
+  const [t] = useTranslation();
   let track: HTMLDivElement | undefined;
   const [dragging, setDragging] = createSignal(false);
   /** The pointer's offset inside the thumb when a drag began, in px. */
@@ -85,7 +87,7 @@ export default function ScrollBar(props: {
       role="scrollbar"
       tabIndex={0}
       aria-orientation="horizontal"
-      aria-label="Scroll the timeline"
+      aria-label={t("timeline.scroll")}
       aria-valuemin={0}
       aria-valuemax={props.duration()}
       aria-valuenow={props.view()[0]}

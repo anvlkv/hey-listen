@@ -21,6 +21,7 @@ macro_rules! serialize_error_as_string {
 mod app_activity;
 mod cli;
 mod commands;
+mod i18n;
 mod logging;
 mod menu;
 mod themes;
@@ -112,8 +113,13 @@ pub fn run() {
     }
 
     builder
-        .setup(|app| {
+        .setup(move |app| {
             log::info!("hey-listen {} starting", env!("CARGO_PKG_VERSION"));
+
+            // Resolve the locale before anything user-facing is built, so the first menu
+            // is already in the user's language (M44). A CLI invocation is pinned to
+            // English: its output must never depend on a stored preference.
+            i18n::init(app.handle(), cli_invocation);
 
             // Resolve the CLI entry before any window is built. `--mcp` runs the stdio
             // MCP session; neither flag means the GUI. The batch subcommands live in
@@ -335,6 +341,8 @@ pub fn run() {
             commands::app::open_external_url,
             commands::app::build_info,
             commands::app::e2e_enabled,
+            commands::locale::initial_locale,
+            commands::locale::set_app_locale,
             commands::cli_install::cli_tool_status,
             commands::cli_install::cli_tool_install,
             commands::cli_install::cli_tool_uninstall,

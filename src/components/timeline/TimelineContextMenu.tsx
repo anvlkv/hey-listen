@@ -1,6 +1,7 @@
 import { ContextMenu } from "@kobalte/core/context-menu";
 import type { MenuRootOptions } from "@kobalte/core/menu";
 import { createSignal, onCleanup, onMount, type JSX } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import { useAnchorLifetime } from "../../lib/anchorLifetime";
 import { createPopupMount } from "../../lib/popupMount";
 import { createAnnotation } from "../../state/annotations";
@@ -30,6 +31,7 @@ export default function TimelineContextMenu(props: {
   onFit: () => void;
   children: JSX.Element;
 }) {
+  const [tr] = useTranslation();
   const portal = createPopupMount();
   /** The time under the right-click; each item reads it live, so no closure can go stale. */
   const [time, setTime] = createSignal(0);
@@ -94,7 +96,7 @@ export default function TimelineContextMenu(props: {
               reframeWindow({ start: t, end: Math.max(t + minWindow(), windowEnd()) });
             }}
           >
-            Set window start here
+            {tr("timeline.menuStart")}
           </ContextMenu.Item>
           <ContextMenu.Item
             class="timeline-menu-item"
@@ -108,7 +110,7 @@ export default function TimelineContextMenu(props: {
               });
             }}
           >
-            Set window end here
+            {tr("timeline.menuEnd")}
           </ContextMenu.Item>
           <ContextMenu.Item
             class="timeline-menu-item"
@@ -116,7 +118,7 @@ export default function TimelineContextMenu(props: {
             disabled={!source()}
             onSelect={() => createAnnotation({ timeSecs: time(), tool: null })}
           >
-            Add an annotation here
+            {tr("timeline.menuAnnotation")}
           </ContextMenu.Item>
           <ContextMenu.Separator class="timeline-menu-sep" />
           <ContextMenu.Item
@@ -124,21 +126,21 @@ export default function TimelineContextMenu(props: {
             data-testid="timeline.menu.whole"
             onSelect={() => reframeWindow({ start: 0, end: source()?.duration ?? 0, frame: true })}
           >
-            Window: whole source
+            {tr("timeline.menuWhole")}
           </ContextMenu.Item>
           <ContextMenu.Item
             class="timeline-menu-item"
             data-testid="timeline.menu.zoom"
             onSelect={props.onZoomWindow}
           >
-            Zoom to window
+            {tr("timeline.menuZoom")}
           </ContextMenu.Item>
           <ContextMenu.Item
             class="timeline-menu-item"
             data-testid="timeline.menu.fit"
             onSelect={props.onFit}
           >
-            Fit all
+            {tr("timeline.menuFit")}
           </ContextMenu.Item>
           <ContextMenu.Separator class="timeline-menu-sep" />
           <ContextMenu.CheckboxItem
@@ -147,7 +149,7 @@ export default function TimelineContextMenu(props: {
             checked={snapEnabled()}
             onChange={(checked) => setSnapEnabled(checked)}
           >
-            Snap to grid and markers
+            {tr("timeline.menuSnap")}
           </ContextMenu.CheckboxItem>
         </ContextMenu.Content>
       </ContextMenu.Portal>

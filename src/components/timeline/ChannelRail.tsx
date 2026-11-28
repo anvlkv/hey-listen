@@ -1,4 +1,5 @@
 import { createEffect, For, on } from "solid-js";
+import { useTranslation } from "solid-i18next";
 import { channel, channelOptions, setChannel } from "../../state/analysis";
 import { RAIL_W, RULER_H } from "./constants";
 
@@ -11,6 +12,7 @@ import { RAIL_W, RULER_H } from "./constants";
  * shows (`Output n`, or a source channel).
  */
 export default function ChannelRail(props: { channels: number; filterOutputs: number }) {
+  const [t] = useTranslation();
   /** One option per lane (`channelOptions` leads with the downmix entry). */
   const picks = () => channelOptions(props.channels, props.filterOutputs).slice(1);
 
@@ -32,9 +34,9 @@ export default function ChannelRail(props: { channels: number; filterOutputs: nu
         type="button"
         class="rail-channel rail-mix"
         data-testid="timeline.channel.mix"
-        aria-label="Downmix (mono)"
+        aria-label={t("timeline.downmix")}
         aria-pressed={channel() === "mix"}
-        title="Downmix (mono)"
+        title={t("timeline.downmix")}
         onClick={() => setChannel("mix")}
       >
         Σ

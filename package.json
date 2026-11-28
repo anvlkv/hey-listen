@@ -59,7 +59,9 @@
     "color2k": "^2.0.4",
     "dockview": "^8.5.1",
     "dompurify": "^3.4.17",
+    "i18next": "^25.10.10",
     "marked": "^18.1.1",
+    "solid-i18next": "^0.0.5",
     "solid-js": "^1.9.17",
     "uplot": "^1.6.32"
   },

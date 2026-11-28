@@ -126,7 +126,11 @@ pub enum AnnotationsOp {
 /// Parse a `--storage` spelling: the wire name (`embedded`, `linked`, `liveLink`) or its
 /// kebab-case console spelling (`live-link`).
 pub fn parse_storage(text: &str) -> Result<SourceStorage, String> {
-    let normalized = if text == "live-link" { "liveLink" } else { text };
+    let normalized = if text == "live-link" {
+        "liveLink"
+    } else {
+        text
+    };
     normalized
         .parse()
         .map_err(|_| format!("unknown --storage: {text} (expected embedded, linked or live-link)"))
