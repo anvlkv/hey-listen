@@ -27,16 +27,8 @@ mod exit;
 use std::io::Write as _;
 
 fn main() {
-    let args: Vec<std::ffi::OsString> = std::env::args_os().collect();
-    if args.iter().skip(1).any(|arg| arg == "--mcp") {
-        let follow = args.iter().skip(1).any(|arg| arg == "--follow");
-        if let Err(err) = hey_listen_lib::mcp::headless::run(follow) {
-            eprintln!("hey-listen-cli --mcp: {err}");
-            std::process::exit(1);
-        }
-        std::process::exit(0);
-    }
-
+    // The catalogue is agent-facing: English, regardless of any stored preference.
+    hey_listen_lib::pin_english();
     let stdout = std::io::stdout();
     let mut out = std::io::BufWriter::new(stdout.lock());
     let code = batch::run_console(std::env::args_os(), &mut out);

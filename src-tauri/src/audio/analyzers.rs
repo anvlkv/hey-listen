@@ -59,6 +59,7 @@ macro_rules! id_enum {
 mod catalog;
 mod family;
 mod id;
+mod localize;
 mod options;
 mod suggest;
 
@@ -166,14 +167,16 @@ pub fn detail(id: AnalyzerId) -> Option<Value> {
     let analyzer = ANALYZERS.iter().find(|analyzer| analyzer.id == id)?;
     let options: Vec<Value> = options::options_for(id)
         .iter()
-        .map(options::option_meta)
+        .map(|option| options::option_meta(id, option))
         .collect();
+    let description = localize::description(analyzer.id);
     Some(json!({
         "id": analyzer.id,
-        "title": analyzer.title,
-        "description": analyzer.description,
-        "about": about(analyzer.id).unwrap_or(analyzer.description),
+        "title": localize::title(analyzer.id),
+        "description": description,
+        "about": about(analyzer.id).map(str::to_string).unwrap_or(description),
         "section": analyzer.section,
+        "sectionLabel": localize::section(analyzer.section),
         "family": family_of(analyzer.id),
         "decimatable": family_of(analyzer.id).decimatable(),
         "keywords": analyzer.keywords,
@@ -191,9 +194,10 @@ pub fn list() -> Vec<Value> {
         .map(|analyzer| {
             json!({
                 "id": analyzer.id,
-                "title": analyzer.title,
-                "description": analyzer.description,
+                "title": localize::title(analyzer.id),
+                "description": localize::description(analyzer.id),
                 "section": analyzer.section,
+                "sectionLabel": localize::section(analyzer.section),
                 "family": family_of(analyzer.id),
                 "keywords": analyzer.keywords,
                 "options": option_defaults(analyzer.id),
