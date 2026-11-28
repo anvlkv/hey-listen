@@ -1,9 +1,9 @@
 # Localisation: English, Russian, Simplified Chinese (M44)
 
-> **Status: M44 foundation implemented; M44.A–D planned.** English is the source
-> language; `ru` and `zh-CN` are shipped translations. Nothing here changes project
-> content: a `.heyl` file, an export, or an MCP/CLI response stays in its canonical
-> English form.
+> **Status: M44 foundation and the Rust catalogue (M44.A) implemented; M44.B–D
+> planned.** English is the source language; `ru` and `zh-CN` are shipped
+> translations. Nothing here changes project content: a `.heyl` file, an export, or
+> an MCP/CLI response stays in its canonical English form.
 
 ## The goal
 
@@ -132,8 +132,12 @@ without rewriting every `Err(format!(…))`.
 
 Fluent mechanics: bundles are built once from `include_str!`; `tr()` resolves in the
 active locale and falls back to `en` before returning the id (never a panic in a release
-build). A test asserts every message id exists in all three files and that each
-`AnalyzerId`, `Section` and node kind has a message in each locale.
+build). Message ids derive from the typed ids — `analyzer-<id>-title`,
+`analyzer-<id>-description`, `option-<analyzerId>-<key>-label`/`-help`,
+`node-<kind>-label`, `section-<id>` — so a new enum variant needs one message per locale
+and nothing else. Tests assert every message id exists in all three files, that each
+`AnalyzerId`, `Section`, option pair and node kind has one in every locale, and that the
+English catalogue matches the Rust table (the English source cannot drift).
 
 ## The help window and the manual
 

@@ -20,6 +20,8 @@ mod exit;
 use std::io::Write as _;
 
 fn main() {
+    // The catalogue is agent-facing: English, regardless of any stored preference.
+    hey_listen_lib::pin_english();
     let stdout = std::io::stdout();
     let mut out = std::io::BufWriter::new(stdout.lock());
     let code = batch::run_console(std::env::args_os(), &mut out);

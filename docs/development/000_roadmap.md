@@ -185,7 +185,7 @@ Sources move into the Sidebar; the analysis window exports as audio.
 One locale list, OS detection, a quiet View → Language switch, and the shell in
 Russian and Chinese (design note `004_localisation.md`).
 
-### M44.A — Rust catalogue translation (planned)
+### M44.A — Rust catalogue translation ✅
 Menu, analyzer, option and node labels through Fluent; agents stay English.
 
 ### M44.B — Analysis surfaces (planned)

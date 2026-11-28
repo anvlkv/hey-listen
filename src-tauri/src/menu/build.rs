@@ -40,21 +40,21 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let new = MenuItem::with_id(
         app,
         MenuAction::New.as_ref(),
-        "New Project",
+        crate::i18n::tr("menu-new"),
         true,
         Some("CmdOrCtrl+N"),
     )?;
     let new_window = MenuItem::with_id(
         app,
         MenuAction::NewWindow.as_ref(),
-        "New Window",
+        crate::i18n::tr("menu-new-window"),
         true,
         Some("CmdOrCtrl+Shift+N"),
     )?;
     let open = MenuItem::with_id(
         app,
         MenuAction::Open.as_ref(),
-        "Open Project…",
+        crate::i18n::tr("menu-open"),
         true,
         Some("CmdOrCtrl+O"),
     )?;
@@ -62,41 +62,42 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let previous_project = MenuItem::with_id(
         app,
         MenuAction::PreviousProject.as_ref(),
-        "Previous Project",
+        crate::i18n::tr("menu-previous-project"),
         true,
         Some("CmdOrCtrl+Alt+Left"),
     )?;
     let next_project = MenuItem::with_id(
         app,
         MenuAction::NextProject.as_ref(),
-        "Next Project",
+        crate::i18n::tr("menu-next-project"),
         true,
         Some("CmdOrCtrl+Alt+Right"),
     )?;
     let save = MenuItem::with_id(
         app,
         MenuAction::Save.as_ref(),
-        "Save",
+        crate::i18n::tr("menu-save"),
         true,
         Some("CmdOrCtrl+S"),
     )?;
     let save_as = MenuItem::with_id(
         app,
         MenuAction::SaveAs.as_ref(),
-        "Save As…",
+        crate::i18n::tr("menu-save-as"),
         true,
         Some("CmdOrCtrl+Shift+S"),
     )?;
     let sep_after_open = PredefinedMenuItem::separator(app)?;
     let sep_after_save = PredefinedMenuItem::separator(app)?;
     #[cfg(target_os = "macos")]
-    let trailing = PredefinedMenuItem::close_window(app, Some("Close Window"))?;
+    let trailing =
+        PredefinedMenuItem::close_window(app, Some(&crate::i18n::tr("menu-close-window")))?;
     #[cfg(not(target_os = "macos"))]
-    let trailing = PredefinedMenuItem::quit(app, Some("Quit"))?;
+    let trailing = PredefinedMenuItem::quit(app, Some(&crate::i18n::tr("menu-quit")))?;
 
     let file = Submenu::with_items(
         app,
-        "File",
+        crate::i18n::tr("menu-file"),
         true,
         &[
             &new,
@@ -122,11 +123,16 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let copy = PredefinedMenuItem::copy(app, None)?;
     let paste = PredefinedMenuItem::paste(app, None)?;
     let select_all = PredefinedMenuItem::select_all(app, None)?;
-    let edit = Submenu::with_items(app, "Edit", true, &[&cut, &copy, &paste, &select_all])?;
+    let edit = Submenu::with_items(
+        app,
+        crate::i18n::tr("menu-edit"),
+        true,
+        &[&cut, &copy, &paste, &select_all],
+    )?;
 
     let view = Submenu::with_items(
         app,
-        "View",
+        crate::i18n::tr("menu-view"),
         true,
         &[
             &PredefinedMenuItem::fullscreen(app, None)?,
@@ -139,15 +145,15 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let compare = MenuItem::with_id(
         app,
         MenuAction::Compare.as_ref(),
-        "Compare with…",
+        crate::i18n::tr("menu-compare"),
         true,
         None::<&str>,
     )?;
-    let analysis = Submenu::with_items(app, "Analysis", true, &[&compare])?;
+    let analysis = Submenu::with_items(app, crate::i18n::tr("menu-analysis"), true, &[&compare])?;
 
     let window = Submenu::with_items(
         app,
-        "Window",
+        crate::i18n::tr("menu-window"),
         true,
         &[
             &PredefinedMenuItem::minimize(app, None)?,
@@ -160,7 +166,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let about = MenuItem::with_id(
         app,
         MenuAction::About.as_ref(),
-        "About Hey Listen",
+        crate::i18n::tr("menu-about"),
         true,
         None::<&str>,
     )?;
@@ -169,7 +175,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let check_updates = MenuItem::with_id(
         app,
         MenuAction::CheckForUpdates.as_ref(),
-        "Check for Updates…",
+        crate::i18n::tr("menu-check-updates"),
         true,
         None::<&str>,
     )?;
@@ -179,7 +185,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let install_cli = MenuItem::with_id(
         app,
         MenuAction::InstallCliTool.as_ref(),
-        "Install Command Line Tool…",
+        crate::i18n::tr("menu-install-cli"),
         true,
         None::<&str>,
     )?;
@@ -189,7 +195,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let manual = MenuItem::with_id(
         app,
         MenuAction::Manual.as_ref(),
-        "Hey Listen Manual",
+        crate::i18n::tr("menu-manual"),
         true,
         Some("F1"),
     )?;
@@ -199,7 +205,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let shortcuts = MenuItem::with_id(
         app,
         MenuAction::Shortcuts.as_ref(),
-        "Keyboard Shortcuts…",
+        crate::i18n::tr("menu-shortcuts"),
         true,
         None::<&str>,
     )?;
@@ -209,14 +215,14 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let show_log = MenuItem::with_id(
         app,
         MenuAction::ShowLog.as_ref(),
-        "Show Log…",
+        crate::i18n::tr("menu-show-log"),
         true,
         None::<&str>,
     )?;
     let open_log_folder = MenuItem::with_id(
         app,
         MenuAction::OpenLogFolder.as_ref(),
-        "Open Log Folder",
+        crate::i18n::tr("menu-open-log-folder"),
         true,
         None::<&str>,
     )?;
@@ -225,7 +231,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     #[cfg(target_os = "macos")]
     let help = Submenu::with_items(
         app,
-        "Help",
+        crate::i18n::tr("menu-help"),
         true,
         &[
             &manual,
@@ -239,7 +245,7 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     #[cfg(not(target_os = "macos"))]
     let help = Submenu::with_items(
         app,
-        "Help",
+        crate::i18n::tr("menu-help"),
         true,
         &[
             &about,
@@ -279,4 +285,53 @@ pub fn build<R: Runtime>(app: &AppHandle<R>) -> tauri::Result<Menu<R>> {
     let menu = Menu::with_items(app, &[&file, &edit, &view, &analysis, &window, &help])?;
 
     Ok(menu)
+}
+
+/// Every Fluent message this module reads. Kept beside the builders so a new label and
+/// its catalogue entry are added in one place; the test below checks each in every
+/// locale.
+#[cfg(test)]
+const MESSAGES: &[&str] = &[
+    "menu-file",
+    "menu-edit",
+    "menu-view",
+    "menu-analysis",
+    "menu-window",
+    "menu-help",
+    "menu-language",
+    "menu-new",
+    "menu-new-window",
+    "menu-open",
+    "menu-previous-project",
+    "menu-next-project",
+    "menu-save",
+    "menu-save-as",
+    "menu-close-window",
+    "menu-quit",
+    "menu-compare",
+    "menu-about",
+    "menu-check-updates",
+    "menu-install-cli",
+    "menu-manual",
+    "menu-shortcuts",
+    "menu-show-log",
+    "menu-open-log-folder",
+    "menu-recent",
+    "menu-recent-empty",
+    "menu-recent-clear",
+];
+
+#[cfg(test)]
+mod tests {
+    use super::MESSAGES;
+    use crate::i18n::{has_message, SUPPORTED};
+
+    #[test]
+    fn every_menu_message_exists_in_every_locale() {
+        for id in MESSAGES {
+            for locale in SUPPORTED {
+                assert!(has_message(locale, id), "{locale}: missing {id}");
+            }
+        }
+    }
 }

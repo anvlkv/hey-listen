@@ -144,16 +144,55 @@ pub(super) fn option_step(key: &str) -> f64 {
     }
 }
 
-/// One option's full metadata, the shape `get_analyzer` reports.
-pub(super) fn option_meta(option: &OptionInfo) -> serde_json::Value {
+/// One option's full metadata, the shape `get_analyzer` reports. The label and help
+/// text come from Fluent in the active locale (M44.A); the id names the analyzer so two
+/// tools can describe the same key differently.
+pub(super) fn option_meta(id: AnalyzerId, option: &OptionInfo) -> serde_json::Value {
     serde_json::json!({
         "key": option.key,
-        "label": option.label,
+        "label": crate::i18n::tr_or(&label_key(id, option.key), option.label),
         "default": option.default,
         "min": option.min,
         "max": option.max,
         "step": option_step(option.key),
         "unit": option_unit(option.key),
-        "help": option.help,
+        "help": crate::i18n::tr_or(&help_key(id, option.key), option.help),
     })
+}
+
+fn label_key(id: AnalyzerId, key: &str) -> String {
+    format!("option-{id}-{key}-label")
+}
+
+fn help_key(id: AnalyzerId, key: &str) -> String {
+    format!("option-{id}-{key}-help")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::i18n::{has_message, SUPPORTED};
+
+    #[test]
+    fn every_option_has_a_message_in_every_locale() {
+        for (id, options) in tables() {
+            for option in options {
+                for locale in SUPPORTED {
+                    let label = label_key(id, option.key);
+                    let help = help_key(id, option.key);
+                    assert!(has_message(locale, &label), "{locale}: missing {label}");
+                    assert!(has_message(locale, &help), "{locale}: missing {help}");
+                }
+                // English is the source: the catalogue must say what the table says.
+                assert_eq!(
+                    crate::i18n::text("en", &label_key(id, option.key)).as_deref(),
+                    Some(option.label)
+                );
+                assert_eq!(
+                    crate::i18n::text("en", &help_key(id, option.key)).as_deref(),
+                    Some(option.help)
+                );
+            }
+        }
+    }
 }

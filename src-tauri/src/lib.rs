@@ -22,6 +22,8 @@ mod app_activity;
 mod cli;
 mod commands;
 mod i18n;
+// The console CLI pins its output language without touching the private app modules.
+pub use i18n::pin_english;
 mod logging;
 mod menu;
 mod themes;

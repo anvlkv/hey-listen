@@ -188,11 +188,11 @@ fn recent_submenu<R: Runtime>(
         let empty = MenuItem::with_id(
             app,
             "recent:none",
-            "No Recent Projects",
+            crate::i18n::tr("menu-recent-empty"),
             false,
             None::<&str>,
         )?;
-        return Submenu::with_items(app, "Open Recent", true, &[&empty]);
+        return Submenu::with_items(app, crate::i18n::tr("menu-recent"), true, &[&empty]);
     }
 
     let mut entries = Vec::with_capacity(recents.len());
@@ -206,7 +206,13 @@ fn recent_submenu<R: Runtime>(
         )?);
     }
     let separator = PredefinedMenuItem::separator(app)?;
-    let clear = MenuItem::with_id(app, RECENT_CLEAR, "Clear Menu", true, None::<&str>)?;
+    let clear = MenuItem::with_id(
+        app,
+        RECENT_CLEAR,
+        crate::i18n::tr("menu-recent-clear"),
+        true,
+        None::<&str>,
+    )?;
 
     let mut items: Vec<&dyn IsMenuItem<R>> = entries
         .iter()
@@ -214,7 +220,7 @@ fn recent_submenu<R: Runtime>(
         .collect();
     items.push(&separator);
     items.push(&clear);
-    Submenu::with_items(app, "Open Recent", true, &items)
+    Submenu::with_items(app, crate::i18n::tr("menu-recent"), true, &items)
 }
 
 #[cfg(test)]

@@ -26,6 +26,8 @@ mod table;
 
 pub use table::{table_rows, NodeColumn, NodeTable};
 
+mod localize;
+
 mod control;
 mod dynamics;
 mod filters;
@@ -306,7 +308,9 @@ pub fn default_params(def: &NodeDef) -> Vec<(String, f32)> {
 
 /// The catalog as the JSON shape `list_nodes` reports.
 pub fn list_json() -> serde_json::Value {
-    serde_json::to_value(all()).unwrap_or(serde_json::Value::Null)
+    let mut value = serde_json::to_value(all()).unwrap_or(serde_json::Value::Null);
+    localize::labels(&mut value);
+    value
 }
 
 /// The record-label port order for a multi-port kind: **inputs then outputs**, the order
@@ -352,6 +356,7 @@ pub fn detail_json(kind: &str) -> Option<serde_json::Value> {
             serde_json::to_value(record_label(def)).ok()?,
         );
     }
+    localize::labels(&mut node);
     Some(serde_json::json!({ "node": node, "dot": dot_skeleton(def) }))
 }
 
