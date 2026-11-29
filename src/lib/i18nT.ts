@@ -18,8 +18,11 @@ import type { Namespace } from "../i18n/catalogues";
 /** A translator whose keys resolve in one namespace. */
 export type Translate = (key: string, options?: Record<string, unknown>) => string;
 
-/** Bumped whenever i18next changes language, so `translate` is tracked where it matters. */
+/** Bumped whenever i18next changes language, so `translate` is tracked where it matters.
+ *  Exported for imperative re-labellers (the Workbench tab titles) that must re-run when
+ *  the language changes. */
 const [languageRevision, setLanguageRevision] = createSignal(0);
+export { languageRevision };
 i18next.on("languageChanged", () => setLanguageRevision((revision) => revision + 1));
 
 /** A translator whose keys resolve in `namespace`, reactive to a language change. */

@@ -1,6 +1,5 @@
 import { DockviewComponent, themeDark, themeLight, type ContextMenuItem } from "dockview";
 import "dockview/dist/styles/dockview.css";
-import i18next from "i18next";
 import { createEffect, onCleanup, onMount } from "solid-js";
 import { useTranslation } from "solid-i18next";
 import { render } from "solid-js/web";
@@ -74,10 +73,13 @@ export default function Workbench() {
   const dockTheme = () => (resolvedTheme() === "light" ? themeLight : themeDark);
 
   onMount(() => {
-    // Tab titles are locale getters pushed into dockview at open time; a language switch
-    // must re-push them (compare tabs re-title themselves).
-    i18next.on("languageChanged", retitlePanels);
-    onCleanup(() => i18next.off("languageChanged", retitlePanels));
+    // Tab titles are locale **getters** pushed into dockview at open time, so a language
+    // switch has to re-push them. An effect, not a `languageChanged` handler: the analyzer,
+    // node and section copy comes from the Rust catalogue, which the core re-sends over IPC
+    // a moment *after* `app:locale` — a handler fired by the event alone retitled the tabs
+    // one language behind. Reading each open panel's title tracks i18next's language for the
+    // graph editors and the catalogue signals for the rest.
+    createEffect(() => retitlePanels());
     dockview = new DockviewComponent(host, {
       theme: dockTheme(),
       // Tabs are dragged by pointer, not HTML5 DnD: the WebView does not drive
