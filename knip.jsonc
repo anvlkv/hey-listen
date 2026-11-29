@@ -37,6 +37,8 @@
     // The per-spec app-log contract: a Mocha root hook plugin named by **path** in
     // `wdio.conf.ts` (`mochaOpts.require`), so no import reaches it.
     "e2e/support/logHooks.ts",
+    // The per-spec language pin (M44): same mechanism, named by path for the same reason.
+    "e2e/support/localeHook.ts",
     "e2e/screenshots/**/*.spec.ts",
     // The landing hero film's frame capture (M35.A): GUI-only, outside `e2e/specs/`.
     "e2e/hero/**/*.spec.ts",

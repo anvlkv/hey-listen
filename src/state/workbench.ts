@@ -16,7 +16,8 @@ import {
 import { parseTableScope, tableScope, type TableScope } from "./tables";
 import { graphFor, hasGraph } from "./graphHandles";
 import { nodeLabel } from "./nodeLabels";
-import { translate } from "../lib/i18nT";
+import { languageRevision, translate } from "../lib/i18nT";
+import { analyzerCatalogEntries } from "./analyzer/catalog";
 import { rowCount, rowsOf } from "../lib/graph/table";
 import { dockApi } from "./dockApi";
 import { isSystemPanel, poppedViews, popoutView, systemTitle } from "./popout";
@@ -236,10 +237,19 @@ export function refreshSystemTitle(scope: SubsystemScope): void {
 
 /**
  * Re-title every open tab in the active locale (M44). Tool, subsystem and table titles
- * are locale getters, so a language switch must push them into dockview; compare tabs
- * re-title themselves from `CompareTab`.
+ * are locale getters pushed into dockview **imperatively** at open time, so a switch has
+ * to re-push them; compare tabs re-title themselves from `CompareTab`.
+ *
+ * Read the two locale sources first, before the tab loop: the Workbench calls this from
+ * an effect, and a title read only happens for the panels that are open. i18next's
+ * language drives the graph editors, while the analyzer titles come from the Rust
+ * catalogue, which the core re-sends over IPC a moment **after** `app:locale` — tracking
+ * it (rather than only the language event) is what keeps the tabs from lagging one
+ * language behind.
  */
 export function retitlePanels(): void {
+  languageRevision();
+  analyzerCatalogEntries();
   const api = dockApi();
   if (!api) return;
   for (const panel of api.panels) {

@@ -51,6 +51,7 @@ export default function AnalyzerTab(props: {
   // tab — the popover trigger included — for the Workbench's `<Suspense>` fallback, so
   // the popover would close the instant it opened. (The About copy below is guarded for
   // the same reason.)
+  // eslint-disable-next-line solid/reactivity -- a one-shot read: this prop never changes
   const params = props.params;
   /** The about copy from the catalogue, with the registry's English prose as fallback. */
   const aboutText = () => t(`about.${props.id}`, { defaultValue: def().about });

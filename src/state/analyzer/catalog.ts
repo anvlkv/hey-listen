@@ -26,6 +26,13 @@ import type { AnalyzerId, AnalyzerSection } from "./types";
 
 const [entries, setEntries] = createSignal<CatalogEntry[]>([]);
 
+/**
+ * The loaded catalogue (empty until `analyzer_catalog` answers) — reactive for the callers
+ * that push a localised name into a non-reactive place themselves, e.g. a dockview tab
+ * title, which must be re-pushed when the catalogue lands after an `app:locale` switch.
+ */
+export const analyzerCatalogEntries = entries;
+
 let started = false;
 
 async function refresh(): Promise<void> {
