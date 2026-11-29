@@ -2,9 +2,11 @@
 import BaseLayout from "./BaseLayout.astro";
 import HelpLayout from "./HelpLayout.astro";
 import ChapterVideo from "../components/ChapterVideo.astro";
+import type { AppLocale } from "../i18n/locales";
+import { tl } from "../i18n/ui";
 import type { DocNavItem } from "../lib/docs";
 import { chapterNumber } from "../lib/docs";
-import { link } from "../lib/site";
+import { localeHref } from "../lib/i18n";
 import { chapterFilm, tutorialFilm } from "../lib/videos";
 
 interface Heading {
@@ -44,8 +46,8 @@ const agentPages = nav.filter((item) => item.group === "agent");
  */
 const sections = [
   { label: undefined, items: chapters },
-  { label: "Tutorials", items: tutorials },
-  { label: "For agents", items: agentPages },
+  { label: tl(locale, "docs.tutorials"), items: tutorials },
+  { label: tl(locale, "docs.forAgents"), items: agentPages },
 ].filter((section) => section.items.length > 0);
 
 /** The in-app build (`npm run help`) drops the landing's chrome: it is a reader window. */
@@ -58,7 +60,7 @@ const Layout = help ? HelpLayout : BaseLayout;
  */
 const film = help ? undefined : chapterFilm(chapterNumber(current));
 /** The capstone chapter plays the one longer film, so it is labelled as a tutorial. */
-const filmLabel = film === tutorialFilm ? "Video tutorial" : undefined;
+const filmLabel = film === tutorialFilm ? tl(locale, "docs.videoTutorial") : undefined;
 ---
 
 <Layout
@@ -77,7 +79,7 @@ const filmLabel = film === tutorialFilm ? "Video tutorial" : undefined;
         <span class="docs-home__hint">{tl(locale, "docs.hint")}</span>
       </a>
 
-      <nav class="docs-nav" aria-label="Manual chapters">
+      <nav class="docs-nav" aria-label={tl(locale, "docs.chapters")}>
         {
           sections.map((section) => (
             <>

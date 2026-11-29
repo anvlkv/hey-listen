@@ -22,7 +22,8 @@ changed (`scripts/build-help.mjs --if-needed`).
 
 | Source | Where it appears |
 | --- | --- |
-| `docs/manual/*.md` | `/docs/` pages, sidebar and pager |
+| `docs/manual/{en,ru,zh-CN}/*.md` | `/{locale}/docs/` pages, sidebar and pager |
+| `docs/manual/en/audio-analysis/` | `/{locale}/docs/audio-analysis/` under `en` (English-only agent reference) |
 | `landing/src/lib/videos.ts` | the chapter film above each `/docs/` page |
 | `docs/manual/assets/*.png` | copied to `public/manual-assets/` by `scripts/sync-assets.mjs` |
 | `video/` (Remotion) | the film embedded from Vimeo; `npm run render:hero` is the source render |

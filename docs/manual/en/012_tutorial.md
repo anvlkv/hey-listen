@@ -1,3 +1,10 @@
+---
+slug: 012-tutorial
+locale: en
+sourceCommit: e254eb3
+status: source
+---
+
 # 012 — Do one analysis, end to end
 
 **In short.** The chapters each teach one region of the window. This one puts them in

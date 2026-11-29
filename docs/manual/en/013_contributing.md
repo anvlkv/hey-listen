@@ -1,3 +1,10 @@
+---
+slug: 013-contributing
+locale: en
+sourceCommit: e254eb3
+status: source
+---
+
 # 013 — Contribute ideas, issues, and code
 
 **In short.** Hey Listen is free and public domain, and contributions of every size are

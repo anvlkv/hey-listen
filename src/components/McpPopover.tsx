@@ -115,8 +115,8 @@ export default function McpPopover() {
         </div>
 
         <div class="params-field">
-          <span class="params-label">Follow agent actions</span>
-          <Tooltip label="Reflect agent actions in this window (off = a detached, headless session)">
+          <span class="params-label">{t("mcp.follow")}</span>
+          <Tooltip label={t("mcp.followHint")}>
             <Switch
               class="toolbar-switch"
               checked={status()?.follow ?? true}
@@ -132,7 +132,7 @@ export default function McpPopover() {
         </div>
 
         <div class="params-field">
-          <span class="params-label">Port</span>
+          <span class="params-label">{t("mcp.port")}</span>
           <input
             ref={(node) => (portInput = node)}
             class="mcp-port"
@@ -175,7 +175,7 @@ export default function McpPopover() {
           </div>
         </Show>
 
-        <div class="params-heading">Client config</div>
+        <div class="params-heading">{t("mcp.clientConfig")}</div>
         <div class="mcp-entry">
           <Button
             class="toolbar-btn"
@@ -207,13 +207,7 @@ export default function McpPopover() {
           {copied() ? t("mcp.copied") : t("mcp.copy")}
         </Button>
         <Hint>
-          {entry() === "bridge" ? (
-            <>Reaches the running app; agent actions follow the window (the Follow toggle above).</>
-          ) : (
-            <>
-              A headless, GUI-free server (add <code>--follow</code> for a console trace).
-            </>
-          )}
+          {entry() === "bridge" ? t("mcp.hintBridge") : t("mcp.hintHeadless")}
         </Hint>
       </div>
     </Popover>

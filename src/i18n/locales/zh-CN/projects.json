@@ -414,7 +414,11 @@
     "appBinary": "应用二进制",
     "copy": "复制",
     "copied": "已复制",
-    "hint": "将其添加到 MCP 客户端设置中：应用条目需要 Hey Listen 正在运行，heylisten-mcp 可独立工作。"
+    "hint": "将其添加到 MCP 客户端设置中：应用条目需要 Hey Listen 正在运行，heylisten-mcp 可独立工作。",
+    "follow": "跟随代理操作",
+    "followHint": "在本窗口中反映代理操作（关闭 = 独立的无界面会话）",
+    "hintBridge": "连接到正在运行的应用；代理操作跟随此窗口（见上方开关）。",
+    "hintHeadless": "无界面、无 GUI 的服务器（添加 --follow 以在控制台输出跟踪信息）。"
   },
   "appearance": {
     "label": "外观",

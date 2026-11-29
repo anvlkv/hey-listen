@@ -15,6 +15,7 @@ interface Props {
   noindex?: boolean;
   /** Landing home: the header overlays the hero film instead of sitting above it. */
   home?: boolean;
+  locale: AppLocale;
 }
 
 const {
@@ -23,6 +24,7 @@ const {
   image = "manual-assets/001-shell.png",
   noindex = false,
   home = false,
+  locale,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
@@ -62,8 +64,8 @@ const alts = alternates(Astro.url.pathname);
     <slot name="head" />
   </head>
   <body class:list={{ "home-page": home }}>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <SiteHeader />
+    <a class="skip-link" href="#main">{tl(locale, "meta.skip")}</a>
+    <SiteHeader locale={locale} />
     <main id="main">
       <slot />
     </main>

@@ -1,0 +1,191 @@
+---
+import { locales, type AppLocale } from "../../i18n/locales";
+import { tl } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatTolerance, readAccuracy, type Tier } from "../../lib/accuracy";
+import { REPO } from "../../lib/site";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as AppLocale;
+const t = (key: Parameters<typeof tl>[1], vars?: Record<string, string | number>) =>
+  tl(locale, key, vars);
+
+const report = readAccuracy();
+const { version, analyzers, findings, counts } = report;
+const invariantRows = analyzers.filter((row) => row.tier === "sanity");
+
+const TIER_KEY: Record<Tier, Parameters<typeof tl>[1]> = {
+  exact: "accuracy.tierExact",
+  "cross-check": "accuracy.tierCrossCheck",
+  sanity: "accuracy.tierSanity",
+};
+
+function statusOf(row: (typeof analyzers)[number]): string {
+  if (row.findings.length > 0) {
+    return t("accuracy.statusKnown", { findings: row.findings.join(", ") });
+  }
+  if (row.tier === "sanity") return t("accuracy.statusInvariants");
+  return t("accuracy.statusMatches");
+}
+---
+
+<BaseLayout
+  title={t("accuracy.metaTitle")}
+  description={t("accuracy.metaDescription")}
+  locale={locale}
+>
+  <section class="page-hero container">
+    <p class="eyebrow">{t("accuracy.eyebrow")}</p>
+    <h1>{t("accuracy.title")}</h1>
+    <p>
+      {t("accuracy.introBefore")}<strong>{version}</strong>{t("accuracy.introAfter")}
+    </p>
+  </section>
+
+  <section class="container accuracy-page" aria-label={t("accuracy.coverageAria")}>
+    <dl class="accuracy-summary">
+      <div><dt>{t("accuracy.summaryAnalyzers")}</dt><dd>{counts.analyzers}</dd></div>
+      <div>
+        <dt>{t("accuracy.summaryChecked")}</dt>
+        <dd>{counts.exact + counts.crossCheck}</dd>
+      </div>
+      <div><dt>{t("accuracy.summaryAnalytic")}</dt><dd>{counts.exact}</dd></div>
+      <div><dt>{t("accuracy.summaryCrossChecked")}</dt><dd>{counts.crossCheck}</dd></div>
+      <div><dt>{t("accuracy.summaryInvariantOnly")}</dt><dd>{counts.sanity}</dd></div>
+      <div><dt>{t("accuracy.summaryGolden")}</dt><dd>{counts.referenceChecks}</dd></div>
+      <div><dt>{t("accuracy.summaryFixtures")}</dt><dd>{counts.generatedFixtures}</dd></div>
+      <div><dt>{t("accuracy.summaryRecordings")}</dt><dd>{counts.recordingFixtures}</dd></div>
+    </dl>
+
+    <div class="accuracy-table-wrap">
+      <table class="accuracy-table">
+        <thead>
+          <tr>
+            <th scope="col">{t("accuracy.colAnalyzer")}</th>
+            <th scope="col">{t("accuracy.colTier")}</th>
+            <th scope="col">{t("accuracy.colCheckedAgainst")}</th>
+            <th scope="col">{t("accuracy.colTolerance")}</th>
+            <th scope="col" class="accuracy-num">{t("accuracy.colFixtures")}</th>
+            <th scope="col" class="accuracy-num">{t("accuracy.colChecks")}</th>
+            <th scope="col">{t("accuracy.colStatus")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            analyzers.map((row) => (
+              <tr>
+                <td>
+                  <code>{row.id}</code>
+                </td>
+                <td>
+                  <span class:list={["accuracy-tier", `is-${row.tier}`]}>
+                    {t(TIER_KEY[row.tier])}
+                  </span>
+                </td>
+                <td>{row.source}</td>
+                <td class="accuracy-tol">
+                  {row.tier === "sanity" ? "—" : formatTolerance(row.tolerance)}
+                </td>
+                <td class="accuracy-num">{row.tier === "sanity" ? "—" : row.fixtures}</td>
+                <td class="accuracy-num">{row.tier === "sanity" ? "—" : row.checks}</td>
+                <td>{statusOf(row)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <section class="accuracy-legend" aria-label={t("accuracy.legendAria")}>
+      <h2>{t("accuracy.legendTitle")}</h2>
+      <dl class="accuracy-legend__grid">
+        <div>
+          <dt><span class="accuracy-tier is-exact">{t("accuracy.tierExact")}</span></dt>
+          <dd>{t("accuracy.legendExact")}</dd>
+        </div>
+        <div>
+          <dt><span class="accuracy-tier is-cross-check">{t("accuracy.tierCrossCheck")}</span></dt>
+          <dd>{t("accuracy.legendCrossCheck")}</dd>
+        </div>
+        <div>
+          <dt><span class="accuracy-tier is-sanity">{t("accuracy.tierSanity")}</span></dt>
+          <dd>{t("accuracy.legendSanity")}</dd>
+        </div>
+        <div>
+          <dt>{t("accuracy.legendTolerance")}</dt>
+          <dd>{t("accuracy.legendToleranceBody")}</dd>
+        </div>
+        <div>
+          <dt>{t("accuracy.legendFixtures")}</dt>
+          <dd>{t("accuracy.legendFixturesBody")}</dd>
+        </div>
+        <div>
+          <dt>{t("accuracy.legendStatus")}</dt>
+          <dd>{t("accuracy.legendStatusBody")}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="accuracy-invariants" aria-label={t("accuracy.invariantsAria")}>
+      <h2>{t("accuracy.invariantsTitle")}</h2>
+      <p class="accuracy-note">
+        {t("accuracy.invariantsNoteBefore")}
+        <a
+          class="text-link"
+          href={`${REPO}/blob/main/tests/reference/tests/test_sanity.py`}
+          target="_blank"
+          rel="noopener"
+        >
+          test_sanity.py
+        </a>
+        {t("accuracy.invariantsNoteAfter")}
+      </p>
+      <ul class="accuracy-invariants__grid">
+        {
+          invariantRows.map((row) => (
+            <li class="accuracy-invariant">
+              <code>{row.id}</code>
+              <p>{row.invariant}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    {
+      findings.length > 0 && (
+        <aside class="accuracy-findings" aria-label={t("accuracy.findingsAria")}>
+          <h2>{t("accuracy.findingsTitle")}</h2>
+          {findings.map((finding) => (
+            <p>
+              <strong>{finding.id}</strong> — {finding.title}
+            </p>
+          ))}
+          <p>
+            {t("accuracy.findingsNoteBefore")}
+            <a
+              class="text-link"
+              href={`${REPO}/blob/main/tests/reference/FINDINGS.md`}
+              target="_blank"
+              rel="noopener"
+            >
+              FINDINGS.md
+            </a>
+            {t("accuracy.findingsNoteAfter")}
+          </p>
+        </aside>
+      )
+    }
+
+    <p class="accuracy-note">
+      {t("accuracy.recordingsNoteBefore", { count: counts.recordingFixtures })}
+      <a class="text-link" href={`${REPO}/tree/main/tests/reference`} target="_blank" rel="noopener">
+        tests/reference
+      </a>
+      {t("accuracy.recordingsNoteAfter")}
+    </p>
+  </section>
+</BaseLayout>

@@ -1,3 +1,10 @@
+---
+slug: 000-install
+locale: en
+sourceCommit: e254eb3
+status: source
+---
+
 # 000 — Install, and build from source
 
 **In short.** Hey Listen is a desktop application for macOS, Windows, and Linux. Take the

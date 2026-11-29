@@ -24,11 +24,11 @@ const columns = [
   {
     title: t("footer.read"),
     links: [
-      { label: "Manual", href: link("docs/") },
-      { label: "Accuracy", href: link("accuracy/") },
-      { label: "Roadmap", href: link("roadmap/") },
-      { label: "Acknowledgements", href: link("acknowledgements/") },
-      { label: "Support", href: link("support/") },
+      { label: t("footer.manual"), href: localeHref(locale, "docs/") },
+      { label: t("nav.accuracy"), href: localeHref(locale, "accuracy/") },
+      { label: t("nav.roadmap"), href: localeHref(locale, "roadmap/") },
+      { label: t("nav.acknowledgements"), href: localeHref(locale, "acknowledgements/") },
+      { label: t("nav.support"), href: localeHref(locale, "support/") },
     ],
   },
   {
@@ -49,8 +49,8 @@ const columns = [
         <img class="brand-mark" src={link("images/icon.png")} alt="" width="32" height="32" />
         <span class="brand-name">Hey Listen</span>
       </a>
-      <p>A free workbench for exploring, measuring, and understanding sound.</p>
-      <p class="footer-small">In active development. Built with AI agents.</p>
+      <p>{t("footer.about")}</p>
+      <p class="footer-small">{t("footer.small")}</p>
     </div>
 
     {

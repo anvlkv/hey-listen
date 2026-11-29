@@ -45,14 +45,6 @@ export default function AnalyzerTab(props: {
   const t = useAnalyzerT();
   const def = () => analyzerById(props.id);
   const title = () => analyzerTitle(props.id);
-  // The per-tool params subtree is built **at tab mount**, not when the popover opens.
-  // Its form is a component of its own, and a namespace hook's first render reads a
-  // pending resource; created lazily inside the popover it would suspend, swapping this
-  // tab — the popover trigger included — for the Workbench's `<Suspense>` fallback, so
-  // the popover would close the instant it opened. (The About copy below is guarded for
-  // the same reason.)
-  // eslint-disable-next-line solid/reactivity -- a one-shot read: this prop never changes
-  const params = props.params;
   /** The about copy from the catalogue, with the registry's English prose as fallback. */
   const aboutText = () => t(`about.${props.id}`, { defaultValue: def().about });
 
@@ -136,7 +128,7 @@ export default function AnalyzerTab(props: {
               icon="sliders"
               testid={`analyzer.params.${props.id}`}
             >
-              {params}
+              {props.params}
               <Hint>{t("tab.sharedInToolbar")}</Hint>
             </Popover>
           </Show>

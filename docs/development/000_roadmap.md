@@ -198,8 +198,10 @@ node parameter names from the Rust catalogue, the five remaining frontend namesp
 (`graphs`, `compare`, `annotations`, `projects`, `errors`), locale-aware tab titles and
 command/shortcut names.
 
-### M44.D — Landing and manual (planned)
-Three-language site and in-app manual, with matching slugs and hreflang.
+### M44.D — Landing and manual ✅
+Three-language site and in-app manual, with matching slugs and hreflang. `docs/manual/`
+is now `{en,ru,zh-CN}/` with front matter; the agent reference stays English under `en/`;
+the help window follows the active locale.
 
 ## M45 — Graph guards, throughput, and agent-surface fixes (delivered, B partial)
 Compile-time graph input guards, analysis throughput, DOT round-trip and agent-surface fixes (design note `006_graph-guards-and-throughput.md`).

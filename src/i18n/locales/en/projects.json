@@ -416,7 +416,11 @@
     "appBinary": "App binary",
     "copy": "Copy",
     "copied": "Copied",
-    "hint": "Add this to your MCP client's settings: the app entry needs Hey Listen running, heylisten-mcp works standalone."
+    "hint": "Add this to your MCP client's settings: the app entry needs Hey Listen running, heylisten-mcp works standalone.",
+    "follow": "Follow agent actions",
+    "followHint": "Reflect agent actions in this window (off = a detached, headless session)",
+    "hintBridge": "Reaches the running app; agent actions follow the window (the Follow toggle above).",
+    "hintHeadless": "A headless, GUI-free server (add --follow for a console trace)."
   },
   "appearance": {
     "label": "Appearance",

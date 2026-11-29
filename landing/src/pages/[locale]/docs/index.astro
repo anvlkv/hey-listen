@@ -5,6 +5,7 @@ import { locales, type AppLocale } from "../../../i18n/locales";
 import { tl } from "../../../i18n/ui";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
 import { getDocNav, readmeId, titleFromBody } from "../../../lib/docs";
+import { localeHref } from "../../../lib/i18n";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({ params: { locale } }));
@@ -32,4 +33,12 @@ const title = titleFromBody(entry.body);
   locale={locale}
 >
   <Content />
+
+  <section>
+    <h2>{tl(locale, "docs.tutorialTitle")}</h2>
+    <p>{tl(locale, "docs.tutorialBody")}</p>
+    <p>
+      <a href={localeHref(locale, "docs/012-tutorial/")}>{tl(locale, "docs.tutorialLink")}</a>
+    </p>
+  </section>
 </DocsLayout>
