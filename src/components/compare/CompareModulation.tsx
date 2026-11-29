@@ -4,6 +4,7 @@ import { tooltip } from "../analyzer/tooltipPlugins";
 import uPlot from "uplot";
 import { createSignal, For, Show } from "solid-js";
 import Readout from "../analyzer/Readout";
+import { useNsT } from "../../lib/i18nT";
 import { ChartPlot } from "../analyzer/chartCommon";
 import { createUplotZoom } from "../analyzer/uplotZoom";
 import { mirrorCursor, syncView } from "../analyzer/syncPlugins";
@@ -49,6 +50,7 @@ export default function CompareModulation(props: {
   /** The relative display transform (the markers ignore it on a rate axis). */
   time: CompareTime;
 }) {
+  const t = useNsT("compare");
   const [band, setBand] = createSignal<Band>("am");
   /* eslint-disable solid/reactivity -- both accessors are only read inside tracked scopes */
   const sides = compareSides<ModulationResult>(() => props.comparison);
@@ -86,10 +88,10 @@ export default function CompareModulation(props: {
   return (
     <div class="analyzer-chart compare-chart" data-testid="compare.modulation">
       <div class="analyzer-readouts">
-        <Readout label="Δ AM mean" value={db(diff()?.am.stats.mean)} />
-        <Readout label="Δ AM max" value={db(diff()?.am.stats.maxAbs)} />
-        <Readout label="Δ FM mean" value={db(diff()?.fm.stats.mean)} />
-        <Readout label="Δ FM max" value={db(diff()?.fm.stats.maxAbs)} />
+        <Readout label={t("modulation.amMean")} value={db(diff()?.am.stats.mean)} />
+        <Readout label={t("modulation.amMax")} value={db(diff()?.am.stats.maxAbs)} />
+        <Readout label={t("modulation.fmMean")} value={db(diff()?.fm.stats.mean)} />
+        <Readout label={t("modulation.fmMax")} value={db(diff()?.fm.stats.maxAbs)} />
         <div class="compare-segmented" data-testid="compare.modulation.mode">
           <For each={["am", "fm"] as Band[]}>
             {(item) => (
@@ -109,8 +111,8 @@ export default function CompareModulation(props: {
 
       <CompareLegend
         delta={!!diff()}
-        aLabel={sides.a().project ?? "this project"}
-        bLabel={sides.b().project ?? "reference"}
+        aLabel={sides.a().project ?? t("legend.thisProject")}
+        bLabel={sides.b().project ?? t("legend.reference")}
       />
 
       <Show
@@ -120,8 +122,7 @@ export default function CompareModulation(props: {
             when={!aligned()}
             fallback={
               <div class="analyzer-empty" data-testid="compare.modulation.empty">
-                No modulation above the floor in this window — widen it or choose material with a
-                changing level or pitch.
+                {t("modulation.empty")}
               </div>
             }
           >
@@ -172,8 +173,12 @@ export default function CompareModulation(props: {
       <Show when={lineDelta()}>
         {(line) => (
           <div class="analyzer-hint" data-testid="compare.modulation.delta">
-            {band().toUpperCase()} Δ: mean {db(line().stats.mean)} · max |Δ|{" "}
-            {db(line().stats.maxAbs)} · {line().stats.matched} bins
+            {t("modulation.delta", {
+              band: band().toUpperCase(),
+              mean: db(line().stats.mean),
+              max: db(line().stats.maxAbs),
+              bins: line().stats.matched,
+            })}
           </div>
         )}
       </Show>
@@ -188,6 +193,7 @@ function ModSide(props: {
   result: ModulationResult | undefined;
   markers: () => ReturnType<typeof compareMarkers>;
 }) {
+  const t = useNsT("compare");
   const rates = () => props.result?.modFreqs ?? [];
   const data = (): uPlot.AlignedData => [rates(), lineOf(props.result, props.band, rates().length)];
   return (
@@ -195,7 +201,7 @@ function ModSide(props: {
       <div class="compare-side-label">{props.label}</div>
       <Show
         when={rates().length >= 2}
-        fallback={<div class="analyzer-empty">This project has no modulation spectrum.</div>}
+        fallback={<div class="analyzer-empty">{t("modulation.noSpectrum")}</div>}
       >
         <Show when={activeThemeId()} keyed>
           <SolidUplot

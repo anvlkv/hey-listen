@@ -1,4 +1,5 @@
 import { For, createSignal, Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import { NoAudioState } from "./chartCommon";
 import NoteSegmentChart from "./NoteSegmentChart";
 import {
@@ -34,6 +35,7 @@ export default function NoteMetricsView(props: {
   id: AnalyzerId;
   analysis: AnalysisHandle<AnyAnalysisResult>;
 }) {
+  const t = useAnalyzerT();
   const result = () => props.analysis.result() as NoteMetricsResult | null;
   /** The note under the chart's pointer, so its table row is easy to find. */
   const [hovered, setHovered] = createSignal<number | null>(null);
@@ -44,33 +46,33 @@ export default function NoteMetricsView(props: {
         <div class="analyzer-chart note-metrics" data-testid="analyzer.noteMetrics">
           <div class="readout-cards note-metrics-summary">
             <div class="readout-card">
-              <div class="readout-card-label">Notes</div>
+              <div class="readout-card-label">{t("readout.notes")}</div>
               <div class="readout-card-value" data-testid="noteMetrics.count">
                 {value().noteCount}
               </div>
             </div>
             <div class="readout-card">
-              <div class="readout-card-label">Gaps</div>
+              <div class="readout-card-label">{t("readout.gaps")}</div>
               <div class="readout-card-value">{value().gapCount}</div>
             </div>
             <div class="readout-card">
-              <div class="readout-card-label">Total gap</div>
+              <div class="readout-card-label">{t("readout.totalGap")}</div>
               <div class="readout-card-value">{duration(value().totalGapSecs)}</div>
             </div>
             <div class="readout-card">
-              <div class="readout-card-label">Longest gap</div>
+              <div class="readout-card-label">{t("readout.longestGap")}</div>
               <div class="readout-card-value">{duration(value().longestGapSecs)}</div>
             </div>
             <div class="readout-card">
-              <div class="readout-card-label">Median note</div>
+              <div class="readout-card-label">{t("readout.medianNote")}</div>
               <div class="readout-card-value">{duration(value().medianNoteSecs)}</div>
             </div>
             <div class="readout-card">
-              <div class="readout-card-label">Median gap</div>
+              <div class="readout-card-label">{t("readout.medianGap")}</div>
               <div class="readout-card-value">{duration(value().medianGapSecs)}</div>
             </div>
-            <div class="readout-card" title="The gate actually used">
-              <div class="readout-card-label">Gate</div>
+            <div class="readout-card" title={t("notes.gateTitle")}>
+              <div class="readout-card-label">{t("readout.gate")}</div>
               <div class="readout-card-value">{value().thresholdDb.toFixed(1)} dBFS</div>
             </div>
           </div>
@@ -79,8 +81,7 @@ export default function NoteMetricsView(props: {
             when={value().notes.length > 0}
             fallback={
               <div class="analyzer-empty" data-testid="noteMetrics.empty">
-                No notes detected in this window — lower <strong>Gate</strong>, make{" "}
-                <strong>Gate floor</strong> more negative, or use a longer window.
+                {t("empty.noNotes")}
               </div>
             }
           >
@@ -91,28 +92,20 @@ export default function NoteMetricsView(props: {
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Start</th>
-                    <th>End</th>
-                    <th>Duration</th>
-                    <th>Gap before</th>
-                    <th>Gap after</th>
-                    <th>RMS</th>
-                    <th>Peak</th>
-                    <th>Δ RMS</th>
-                    <th>Δ peak</th>
-                    <th title="Share of the note's own pitch frames with a detected pitch">
-                      Voiced
-                    </th>
-                    <th title="Median fundamental over the note's voiced frames">f0</th>
-                    <th title="Jitter proxy: spread of the detrended f0 track in cents — not clinical jitter">
-                      Jitter
-                    </th>
-                    <th title="Shimmer proxy: spread of the note's frame RMS in dB — not clinical shimmer">
-                      Shimmer
-                    </th>
-                    <th title="HNR proxy: mean 0–1 autocorrelation periodicity — not HNR in dB">
-                      HNR
-                    </th>
+                    <th>{t("notes.start")}</th>
+                    <th>{t("notes.end")}</th>
+                    <th>{t("notes.duration")}</th>
+                    <th>{t("notes.gapBefore")}</th>
+                    <th>{t("notes.gapAfter")}</th>
+                    <th>{t("readout.rms")}</th>
+                    <th>{t("readout.peak")}</th>
+                    <th>{t("notes.deltaRms")}</th>
+                    <th>{t("notes.deltaPeak")}</th>
+                    <th title={t("notes.voicedTip")}>{t("readout.voiced")}</th>
+                    <th title={t("notes.f0Tip")}>f0</th>
+                    <th title={t("notes.jitterTip")}>Jitter</th>
+                    <th title={t("notes.shimmerTip")}>Shimmer</th>
+                    <th title={t("notes.hnrTip")}>HNR</th>
                   </tr>
                 </thead>
                 <tbody>

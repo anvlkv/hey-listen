@@ -9,6 +9,7 @@ import {
 } from "../../state/sourceStorage";
 import Button from "../Button";
 import Icon from "../Icon";
+import { useNsT } from "../../lib/i18nT";
 import StorageCards from "./StorageCards";
 
 /**
@@ -20,6 +21,7 @@ import StorageCards from "./StorageCards";
  * user opens files in one click once the default matches what they want.
  */
 export default function StorageDialog() {
+  const t = useNsT("projects");
   const request = () => storageChooser();
   const open = () => request() != null;
   const [picked, setPicked] = createSignal<SourceStorage>(rememberedStorage());
@@ -56,10 +58,10 @@ export default function StorageDialog() {
         <Dialog.Content class="about-dialog" data-testid="storage.dialog">
           <header class="about-head">
             <div class="about-identity">
-              <Dialog.Title class="about-name">Store this audio</Dialog.Title>
-              <div class="about-version">Choose how the project keeps its samples</div>
+              <Dialog.Title class="about-name">{t("storage.dialogTitle")}</Dialog.Title>
+              <div class="about-version">{t("storage.dialogSubtitle")}</div>
             </div>
-            <Dialog.CloseButton class="about-close" aria-label="Close">
+            <Dialog.CloseButton class="about-close" aria-label={t("storage.close")}>
               <Icon name="xmark" />
             </Dialog.CloseButton>
           </header>
@@ -80,14 +82,14 @@ export default function StorageDialog() {
               data-testid="storage.dialog.cancel"
               onClick={() => finish(null)}
             >
-              Cancel
+              {t("storage.cancel")}
             </Button>
             <Button
               class="src-button storage-dialog-primary"
               data-testid="storage.dialog.open"
               onClick={confirm}
             >
-              Open
+              {t("storage.dialogOpen")}
             </Button>
           </div>
         </Dialog.Content>

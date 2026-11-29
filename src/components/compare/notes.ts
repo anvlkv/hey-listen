@@ -1,4 +1,5 @@
 import type { NotesDiffDto } from "../../state/compare/types";
+import type { Translate } from "../../lib/i18nT";
 
 /**
  * The `noteMetrics` compare table's rows (M25.A).
@@ -70,6 +71,7 @@ export function noteRows(diff: NotesDiffDto): NoteTableRow[] {
 }
 
 /** The row label a table shows (`#` column). */
-export function rowLabel(row: NoteTableRow, index: number): string {
-  return row.kind === "pair" ? `${index + 1}` : row.kind === "onlyA" ? "A only" : "B only";
+export function rowLabel(row: NoteTableRow, index: number, t: Translate): string {
+  if (row.kind === "pair") return `${index + 1}`;
+  return t(row.kind === "onlyA" ? "notes.rowA" : "notes.rowB");
 }

@@ -8,8 +8,9 @@ import StorageCards from "./source/StorageCards";
 import SynthSourceControls from "./source/SynthSourceControls";
 import Tooltip from "./Tooltip";
 import { createNumberDrag } from "../lib/dragNumber";
+import { useNsT } from "../lib/i18nT";
 import { openFileDialog, source } from "../state/source";
-import { setStorage, sourceStorage, storageLabel, switchBlocked } from "../state/sourceStorage";
+import { setStorage, sourceStorage, storageLabelKey, switchBlocked } from "../state/sourceStorage";
 import { openTool } from "../state/workbench";
 import {
   captureError,
@@ -39,6 +40,7 @@ import {
  * activity tabs never closes a live input.
  */
 export default function SourcePanel() {
+  const t = useNsT("projects");
   let processesRequested = false;
 
   // Numeric timing fields also accept drag-to-adjust (M7).
@@ -72,12 +74,9 @@ export default function SourcePanel() {
 
   return (
     <div class="app-source" data-testid="region.source">
-      <div class="src-heading">{source() ? "Replace source" : "Add audio"}</div>
+      <div class="src-heading">{source() ? t("source.replace") : t("source.add")}</div>
       <Show when={!source()}>
-        <span class="src-hero-hint">
-          Open a file, record from a mic / system / application, or build a synth — it becomes the
-          timeline.
-        </span>
+        <span class="src-hero-hint">{t("source.heroHint")}</span>
       </Show>
 
       <div class="src-controls">
@@ -85,10 +84,10 @@ export default function SourcePanel() {
           <SourceKindSelect />
 
           <Show when={choice() === "file"}>
-            <Tooltip label="Open audio file">
+            <Tooltip label={t("source.openFile")}>
               <Button
                 class="src-button icon-btn"
-                aria-label="Open audio file"
+                aria-label={t("source.openFileAria")}
                 disabled={recording()}
                 data-testid="source.openFile"
                 onClick={() => void openFileDialog()}
@@ -104,7 +103,10 @@ export default function SourcePanel() {
               <StorageCards
                 value={sourceStorage()}
                 onChange={setStorage}
-                disabledReason={(mode) => switchBlocked(sourceStorage(), mode)}
+                disabledReason={(mode) => {
+                  const key = switchBlocked(sourceStorage(), mode);
+                  return key ? t(key) : null;
+                }}
                 testIdPrefix="source.storage"
               />
             </Show>
@@ -112,7 +114,7 @@ export default function SourcePanel() {
 
           <Show when={choice() === "synth"}>
             <Button class="src-button" onClick={() => openTool("synth")}>
-              Open synth graph…
+              {t("source.openSynth")}
             </Button>
             <SynthSourceControls />
           </Show>
@@ -144,8 +146,9 @@ export default function SourcePanel() {
             {/* Synth and capture sources are always embedded, so only a file says how. */}
             <Show when={choice() === "file"}>
               <span class="source-storage-badge" data-testid="source.storage.badge">
-                {storageLabel(sourceStorage())}
-                {sourceStorage() === "liveLink" ? " · watching" : ""}
+                {sourceStorage() === "liveLink"
+                  ? t("source.storageBadge", { label: t(storageLabelKey(sourceStorage())) })
+                  : t(storageLabelKey(sourceStorage()))}
               </span>
             </Show>
           </div>

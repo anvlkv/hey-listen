@@ -4,6 +4,7 @@ import { cursor } from "@dschz/solid-uplot/plugins";
 import { tooltip } from "./tooltipPlugins";
 import uPlot from "uplot";
 import { Show, createMemo, createSignal, untrack } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import { type UplotZoom } from "./uplotZoom";
 import { mirrorCursor, playheadRule, syncView } from "./syncPlugins";
 import { referenceLine, semitoneGrid } from "./seriesPlugins";
@@ -154,6 +155,7 @@ export interface SeriesDrilldown {
  * an all-gap column. Nulls stay gaps (no spline, no `spanGaps`).
  */
 export default function TimeSeriesChart(props: TimeSeriesChartProps) {
+  const t = useAnalyzerT();
   // The secondary track is declared once per tool, so the tooltip's per-scale formats
   // are captured at mount alongside the (static) series/scales arrays.
   const secondaryTooltip = untrack(() => props.secondary);
@@ -322,7 +324,7 @@ export default function TimeSeriesChart(props: TimeSeriesChartProps) {
           axes={[
             {
               ...chartAxisStyle(),
-              label: "time (s)",
+              label: t("axis.time"),
               size: X_AXIS_SIZE,
               space: TIME_AXIS_SPACE,
               values: timeAxisValues,

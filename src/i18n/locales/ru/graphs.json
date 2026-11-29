@@ -1,0 +1,118 @@
+{
+  "categories": {
+    "io": "Граф",
+    "generator": "Генераторы",
+    "mixer": "Маршрутизация",
+    "math": "Математика",
+    "processor": "Фильтры",
+    "filtercv": "Фильтры (управление)",
+    "dynamics": "Динамика",
+    "modulation": "Модуляция",
+    "reverb": "Реверберация",
+    "control": "Управление",
+    "subsystem": "Подсистемы"
+  },
+  "palette": {
+    "title": "Узлы",
+    "expand": "Развернуть палитру узлов",
+    "collapse": "Свернуть палитру узлов",
+    "expandAria": "Узлы — развернуть палитру",
+    "collapseAria": "Узлы — свернуть палитру",
+    "searchPlaceholder": "Поиск узлов…",
+    "searchLabel": "Поиск узлов",
+    "noMatches": "Подходящих узлов нет",
+    "addHint": "{{label}} — {{hint}}. Нажмите, чтобы добавить, или перетащите на холст.",
+    "add": "Добавить {{label}}",
+    "insertIntoLink": "Вставить в связь"
+  },
+  "editor": {
+    "layout": "Разложить",
+    "layoutHint": "Разложить граф слева направо",
+    "resetNode": "Сбросить узел",
+    "dropOnCanvas": "Отпустите на холсте",
+    "synthNoInput": "В синтезе нет узла Input",
+    "oneInputPerGraph": "Один Input на граф"
+  },
+  "chrome": {
+    "clear": "Очистить граф",
+    "clearHint": "Удалить все узлы и связи этого графа",
+    "import": "Импорт графа",
+    "importHint": "Импортировать DOT-граф (.dot / .gv)",
+    "export": "Экспорт графа",
+    "exportHint": "Экспортировать этот граф как файл DOT",
+    "silentFilter": "Выход не подключён — граф молчит",
+    "silentSynth": "Выход не подключён — рендер молчит",
+    "silentSubsystem": "Выход не подключён — подсистема молчит"
+  },
+  "filter": {
+    "title": "Граф фильтра",
+    "description": "Формирует сигнал до прослушивания и анализа",
+    "applied": "применяется до прослушивания и анализа",
+    "bypassed": "обходится",
+    "multiOutputHint": "Граф с несколькими узлами Output воспроизводится и анализируется по одному выходу за раз",
+    "output": "Выход",
+    "outputAria": "Выход фильтра",
+    "applying": "применяется…"
+  },
+  "synth": {
+    "title": "Граф синтеза",
+    "description": "Соберите синтез fundsp и отрендерите его в таймлайн"
+  },
+  "subsystem": {
+    "title": "Подсистема {{label}}",
+    "titleFallback": "Подсистема {{node}}",
+    "hint": "{{nodeCount}} · {{linkCount}} · вложена в {{parent}}",
+    "nodeCount_one": "{{count}} узел",
+    "nodeCount_few": "{{count}} узла",
+    "nodeCount_many": "{{count}} узлов",
+    "nodeCount_other": "{{count}} узла",
+    "linkCount_one": "{{count}} связь",
+    "linkCount_few": "{{count}} связи",
+    "linkCount_many": "{{count}} связей",
+    "linkCount_other": "{{count}} связи",
+    "parentFallback": "граф",
+    "previewAria": "Просмотр подсистемы",
+    "renameHint": "Дважды щёлкните, чтобы переименовать подсистему",
+    "openTitle": "Открыть подсистему в отдельной вкладке",
+    "open_one": "{{count}} узел · Открыть",
+    "open_few": "{{count}} узла · Открыть",
+    "open_many": "{{count}} узлов · Открыть",
+    "open_other": "{{count}} узла · Открыть"
+  },
+  "table": {
+    "title": "Таблица",
+    "titleNamed": "{{node}} {{table}}",
+    "rows_one": "{{count}} строка",
+    "rows_few": "{{count}} строки",
+    "rows_many": "{{count}} строк",
+    "rows_other": "{{count}} строки",
+    "hint": "{{rows}} · по одной строке {{columns}}",
+    "import": "Импорт строк",
+    "importHint": "Загрузить строки из текстового файла (по строке {{columns}} на запись)",
+    "export": "Экспорт строк",
+    "exportHint": "Сохранить эти строки как текстовый файл (по строке {{columns}} на запись)",
+    "reset": "Сбросить таблицу",
+    "resetHint": "Сбросить таблицу к строкам каталога по умолчанию",
+    "missing": "Узел этой таблицы удалён.",
+    "previewAria": "Просмотр таблицы",
+    "figureAria": "Рисунок таблицы",
+    "captionNotes": "время → высота ↑",
+    "captionWave": "один цикл, нормализован",
+    "rowAria": "Строка {{row}} {{column}}",
+    "remove": "Удалить строку {{row}}",
+    "add": "Добавить строку",
+    "openTitle": "Редактировать строки таблицы в отдельной вкладке",
+    "open_one": "{{count}} строка · Открыть",
+    "open_few": "{{count}} строки · Открыть",
+    "open_many": "{{count}} строк · Открыть",
+    "open_other": "{{count}} строки · Открыть"
+  },
+  "snoop": {
+    "aria": "Прослушиваемая осциллограмма"
+  },
+  "warnings": {
+    "self": "Узел не может соединяться сам с собой.",
+    "inputOccupied": "У этого входа уже есть связь — каждый вход принимает один источник.",
+    "loop": "Эта связь создаст цикл."
+  }
+}

@@ -3,11 +3,13 @@ import { cursor } from "@dschz/solid-uplot/plugins";
 import uPlot from "uplot";
 import { Show, untrack } from "solid-js";
 import Readout from "../analyzer/Readout";
+import { useNsT } from "../../lib/i18nT";
 import { createUplotZoom } from "../analyzer/uplotZoom";
 import { timeTooltip } from "../analyzer/chartCommon";
 import { compareMarkers } from "./peerPlugins";
 import CompareLegend from "./CompareLegend";
 import ComparePlot from "./ComparePlot";
+import CompareSideFrame from "./CompareSideFrame";
 import CompareTimeChart from "./CompareTimeChart";
 import { compareSides, liveMarkers } from "./sides";
 import { timeAxis, valueAxis } from "./axes";
@@ -36,6 +38,7 @@ export default function CompareWaveform(props: {
   /** The relative display transform (M25.B). */
   time: CompareTime;
 }) {
+  const t = useNsT("compare");
   /* eslint-disable solid/reactivity -- both accessors are only read inside tracked scopes */
   const sides = compareSides<WaveformResult>(() => props.comparison);
   /* eslint-enable solid/reactivity */
@@ -91,18 +94,18 @@ export default function CompareWaveform(props: {
   return (
     <div class="analyzer-chart compare-chart" data-testid="compare.waveform">
       <div class="analyzer-readouts">
-        <Readout label="Δ mean" value={formatDelta(deltaValues())} />
-        <Readout label="max |Δ|" value={formatPeak(deltaValues())} />
-        <Readout label="Buckets" value={diff() ? `${diff()!.buckets}` : "—"} />
-        <Readout label="Peak A" value={db(sides.resultA()?.peakDb)} />
-        <Readout label="Peak B" value={db(sides.resultB()?.peakDb)} />
+        <Readout label={t("series.deltaMean")} value={formatDelta(deltaValues())} />
+        <Readout label={t("series.maxAbs")} value={formatPeak(deltaValues())} />
+        <Readout label={t("waveform.buckets")} value={diff() ? `${diff()!.buckets}` : "—"} />
+        <Readout label={t("waveform.peakA")} value={db(sides.resultA()?.peakDb)} />
+        <Readout label={t("waveform.peakB")} value={db(sides.resultB()?.peakDb)} />
       </div>
 
       <CompareLegend
         delta={!!diff()}
-        aLabel={sides.a().project ?? "this project"}
-        bLabel={sides.b().project ?? "reference"}
-        note="Each side is anchored at its own window start; δ shifts the reference"
+        aLabel={sides.a().project ?? t("legend.thisProject")}
+        bLabel={sides.b().project ?? t("legend.reference")}
+        note={t("waveform.legendNote")}
       />
 
       <Show
@@ -135,13 +138,13 @@ export default function CompareWaveform(props: {
               series={[
                 {},
                 {
-                  label: "A peak",
+                  label: t("waveform.aPeak"),
                   stroke: chartTheme().compareA,
                   width: 1,
                   fill: chartTheme().waveFill,
                 },
                 {
-                  label: "B peak",
+                  label: t("waveform.bPeak"),
                   stroke: chartTheme().compareB,
                   width: 1,
                 },
@@ -166,6 +169,7 @@ function WaveSide(props: {
   result: WaveformResult | undefined;
   markers: () => ReturnType<typeof compareMarkers>;
 }) {
+  const t = useNsT("compare");
   const data = (): uPlot.AlignedData => {
     const result = props.result;
     if (!result || result.max.length === 0) return [[], []];
@@ -175,32 +179,29 @@ function WaveSide(props: {
     return [rel, result.max, result.min];
   };
   return (
-    <div class="compare-side">
-      <div class="compare-side-label" style={{ color: props.color }}>
-        {props.label}
-      </div>
-      <Show
-        when={props.result && props.result.max.length > 0}
-        fallback={<div class="analyzer-empty">This project has no waveform for the window.</div>}
-      >
-        <Show when={activeThemeId()} keyed>
-          <SolidUplot
-            autoResize
-            pluginBus={analyzerBus}
-            plugins={[cursor(), props.markers()]}
-            data={data()}
-            series={[
-              {},
-              { label: "Max", stroke: props.color, width: 1 },
-              { label: "Min", stroke: props.color, width: 1 },
-            ]}
-            bands={[{ series: [1, 2], fill: chartTheme().waveFill }]}
-            scales={{ x: { time: false } }}
-            axes={[timeAxis(), valueAxis("amplitude")]}
-          />
-        </Show>
+    <CompareSideFrame
+      label={props.label}
+      color={props.color}
+      when={props.result && props.result.max.length > 0}
+      empty={t("waveform.noWaveform")}
+    >
+      <Show when={activeThemeId()} keyed>
+        <SolidUplot
+          autoResize
+          pluginBus={analyzerBus}
+          plugins={[cursor(), props.markers()]}
+          data={data()}
+          series={[
+            {},
+            { label: "Max", stroke: props.color, width: 1 },
+            { label: "Min", stroke: props.color, width: 1 },
+          ]}
+          bands={[{ series: [1, 2], fill: chartTheme().waveFill }]}
+          scales={{ x: { time: false } }}
+          axes={[timeAxis(), valueAxis("amplitude")]}
+        />
       </Show>
-    </div>
+    </CompareSideFrame>
   );
 }
 

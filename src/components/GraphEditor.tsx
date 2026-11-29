@@ -3,6 +3,8 @@ import { createEffect, createMemo, createSignal, onCleanup, Show, type JSX } fro
 import { Background, Controls, MiniMap, SolidFlow, type NodeTypes } from "@dschz/solid-flow";
 import { surplusAnchors, withDeletable } from "../lib/graph/deletable";
 import { nodeKind, type GraphScope, type NodeKindDef } from "../lib/graph";
+import { nodeLabel } from "../state/nodeLabels";
+import { useNsT } from "../lib/i18nT";
 import { layoutGraph } from "../lib/graphLayout";
 import { bezierPoints } from "../lib/graphEdges";
 import {
@@ -51,6 +53,7 @@ const flowStyle = () => themeFlow() as JSX.CSSProperties;
  * closing the tab does not lose the graph.
  */
 export default function GraphEditor(props: { graph: GraphScope; children?: JSX.Element }) {
+  const t = useNsT("graphs");
   // The flow instance, captured via `FlowBridge` on mount (user gestures only fire
   // after that), so nothing reactive is lost by keeping it in a plain variable.
   let flow: FlowApi | undefined;
@@ -102,7 +105,7 @@ export default function GraphEditor(props: { graph: GraphScope; children?: JSX.E
     const api = flow;
     if (!state || !rect || !api) return null;
     const ghost = { x: state.x, y: state.y };
-    const label = state.def.label;
+    const label = nodeLabel(state.def.kind);
     const inside =
       state.x >= rect.left &&
       state.x <= rect.right &&
@@ -113,7 +116,7 @@ export default function GraphEditor(props: { graph: GraphScope; children?: JSX.E
         label,
         ghost,
         valid: false,
-        hint: "Drop on the canvas",
+        hint: t("editor.dropOnCanvas"),
         position: null,
         splice: false,
         splicePath: null,
@@ -130,8 +133,8 @@ export default function GraphEditor(props: { graph: GraphScope; children?: JSX.E
         valid: false,
         hint:
           state.def.kind === "input" && props.graph === "synth"
-            ? "Synths have no Input node"
-            : "One Input per graph",
+            ? t("editor.synthNoInput")
+            : t("editor.oneInputPerGraph"),
         position: null,
         splice: false,
         splicePath: null,
@@ -201,9 +204,9 @@ export default function GraphEditor(props: { graph: GraphScope; children?: JSX.E
     <div class="graph-editor">
       <div class="graph-toolbar">
         {props.children}
-        <Tooltip label="Lay the graph out left to right">
+        <Tooltip label={t("editor.layoutHint")}>
           <Button class="graph-btn" data-testid="graph.layout" onClick={autoLayout}>
-            Layout
+            {t("editor.layout")}
           </Button>
         </Tooltip>
       </div>
@@ -341,7 +344,7 @@ export default function GraphEditor(props: { graph: GraphScope; children?: JSX.E
                     setMenu(null);
                   }}
                 >
-                  Reset node
+                  {t("editor.resetNode")}
                 </button>
               </div>
             )}

@@ -1,5 +1,7 @@
 import { createMemo, createSignal, For, Show } from "solid-js";
 import Readout from "../analyzer/Readout";
+import { useNsT } from "../../lib/i18nT";
+import CompareDeltaReadouts from "./CompareDeltaReadouts";
 import { buildHeatmapImage } from "../analyzer/chartCanvas";
 import type { PlotBox } from "../analyzer/chartGeometry";
 import {
@@ -14,6 +16,7 @@ import type { CompareLiveHandle } from "../../state/compare/live";
 import type { ComparisonDto, MatrixDiffDto, Span } from "../../state/compare/types";
 import CompareCanvas from "./CompareCanvas";
 import CompareLegend from "./CompareLegend";
+import CompareSideFrame from "./CompareSideFrame";
 import { compareSides } from "./sides";
 import type { CompareTime } from "./time";
 import {
@@ -51,6 +54,7 @@ export default function CompareMatrix(props: {
   /** The relative display transform (M25.B). */
   time: CompareTime;
 }) {
+  const t = useNsT("compare");
   const [mode, setMode] = createSignal<Mode>("a");
   const family = () => compareViewFamily(props.tool);
   const spectrogram = () => family() === "spectrogram";
@@ -153,10 +157,12 @@ export default function CompareMatrix(props: {
   return (
     <div class="analyzer-chart compare-chart" data-testid="compare.matrix">
       <div class="analyzer-readouts">
-        <Readout label="Δ mean" value={formatDelta(diff()?.stats.mean)} />
-        <Readout label="max |Δ|" value={formatDelta(diff()?.stats.maxAbs)} />
-        <Readout label="Grid" value={diff() ? `${diff()!.times.length} × ${diff()!.bins}` : "—"} />
-        <Readout label="Pairs" value={diff() ? `${diff()!.stats.matched}` : "—"} />
+        <CompareDeltaReadouts stats={diff()?.stats ?? null} format={formatDelta} />
+        <Readout
+          label={t("matrix.grid")}
+          value={diff() ? `${diff()!.times.length} × ${diff()!.bins}` : "—"}
+        />
+        <Readout label={t("series.pairs")} value={diff() ? `${diff()!.stats.matched}` : "—"} />
         <Show when={aligned()}>
           <div class="compare-segmented" data-testid="compare.matrix.mode">
             <For each={MODES}>
@@ -178,15 +184,19 @@ export default function CompareMatrix(props: {
 
       <CompareLegend
         delta={aligned()}
-        aLabel={sides.a().project ?? "this project"}
-        bLabel={sides.b().project ?? "reference"}
-        note="A and B share one colour range; Δ is centred on zero"
+        aLabel={sides.a().project ?? t("legend.thisProject")}
+        bLabel={sides.b().project ?? t("legend.reference")}
+        note={t("matrix.legendNote")}
       />
 
       <Show when={aligned() && sides.resultA() && sides.resultB()}>
         <Show
           when={mode() === "delta" ? deltaImage() : mode() === "a" ? imageA() : imageB()}
-          fallback={<div class="analyzer-empty">No {mode() === "delta" ? "delta" : "values"}.</div>}
+          fallback={
+            <div class="analyzer-empty">
+              {mode() === "delta" ? t("matrix.noDelta") : t("matrix.noValues")}
+            </div>
+          }
         >
           <CompareCanvas
             span={span}
@@ -221,14 +231,14 @@ export default function CompareMatrix(props: {
               }}
             />
             <span>+{formatLimit(deltaLimit(diff()!.values))}</span>
-            <span class="compare-diverging-note">B − A</span>
+            <span class="compare-diverging-note">{t("matrix.bMinusA")}</span>
           </div>
         </Show>
       </Show>
 
       <Show when={!aligned()}>
         <div class="compare-side-by-side" data-testid="compare.matrix.side">
-          <div class="compare-side-note">Grids differ — A and B are drawn separately; no Δ.</div>
+          <div class="compare-side-note">{t("matrix.gridsDiffer")}</div>
           <GridSide
             label="A"
             result={sides.resultA()}
@@ -267,27 +277,26 @@ function GridSide(props: {
     shift?: number,
   ) => void;
 }) {
+  const t = useNsT("compare");
   /** Each side's own plot starts at its window: the relative span is 0…duration. */
   const span = (): Span => ({ start: 0, end: props.result?.duration ?? 0 });
   return (
-    <div class="compare-side">
-      <div class="compare-side-label">{props.label}</div>
-      <Show
-        when={props.result && props.image}
-        fallback={<div class="analyzer-empty">This project has no grid for the window.</div>}
-      >
-        <CompareCanvas
-          span={span}
-          live={props.live}
-          time={props.time}
-          paint={(ctx, box, at) => {
-            if (props.image && props.result) {
-              props.paintGrid(ctx, box, at, props.image, props.result);
-            }
-          }}
-        />
-      </Show>
-    </div>
+    <CompareSideFrame
+      label={props.label}
+      when={props.result && props.image}
+      empty={t("matrix.noGrid")}
+    >
+      <CompareCanvas
+        span={span}
+        live={props.live}
+        time={props.time}
+        paint={(ctx, box, at) => {
+          if (props.image && props.result) {
+            props.paintGrid(ctx, box, at, props.image, props.result);
+          }
+        }}
+      />
+    </CompareSideFrame>
   );
 }
 

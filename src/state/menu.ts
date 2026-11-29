@@ -1,5 +1,6 @@
 import { invoke } from "../lib/ipc";
 import { listenThisWindow } from "../lib/windowEvents";
+import { translate } from "../lib/i18nT";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { createSignal } from "solid-js";
 import { openPath } from "./source";
@@ -62,8 +63,8 @@ async function confirmDiscard(): Promise<boolean> {
   const unsaved = await invoke<boolean>("is_dirty").catch(() => dirty());
   if (!unsaved || (await isEmptyProject())) return true;
   return invoke<boolean>("confirm", {
-    message: "You have unsaved changes. Discard them?",
-    title: "Discard changes?",
+    message: translate("projects", "confirm.discardMessage"),
+    title: translate("projects", "confirm.discardTitle"),
   });
 }
 
@@ -162,7 +163,7 @@ export async function initMenu() {
           // transient hint instead of a dialog (M25).
           const tool = focusedAnalyzer();
           if (!tool) {
-            showCompareNotice("Focus an analyzer tab, then compare.");
+            showCompareNotice(translate("errors", "compare.focusAnalyzer"));
             break;
           }
           void chooseCompareReference(tool);

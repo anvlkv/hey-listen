@@ -2,18 +2,17 @@ import type { CaptureKind as GeneratedCaptureKind } from "../../bindings/Capture
 import type { DeviceDto } from "../../bindings/DeviceDto";
 import type { ProcessDto } from "../../bindings/ProcessDto";
 import type { SourceKind } from "../../bindings/SourceKind";
+import { translate } from "../../lib/i18nT";
 
 /** Live source kinds, generated from the Rust `CaptureKind` (M15.B / ADR-28). */
 export type CaptureKind = GeneratedCaptureKind;
 /** Everything the source picker can choose, generated from the Rust `SourceKind`. */
 export type SourceChoice = SourceKind;
 
-export const KIND_LABEL: Record<CaptureKind, string> = {
-  mic: "Microphone",
-  system: "System audio",
-  process: "Application",
-  mix: "Mic + system",
-};
+/** The localised display name of a capture kind (`projects.kinds.<kind>`). */
+export function captureKindLabel(kind: CaptureKind): string {
+  return translate("projects", `kinds.${kind}`);
+}
 
 /** Enumerated capture devices / processes (ts-rs bindings). */
 export type DeviceInfo = DeviceDto;

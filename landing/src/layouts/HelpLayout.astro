@@ -1,23 +1,28 @@
 ---
 import "../styles/global.css";
 
+import { isRtl, type AppLocale } from "../i18n/locales";
+import { tl } from "../i18n/ui";
+
 /**
  * The in-app manual's document shell (Help → Hey Listen Manual).
  *
  * It renders the same `.docs-shell` as the published manual, without the landing's
  * header, nav and footer: the window is a reader for the docs that ship with the app,
- * so every link in it stays inside the manual (the core refuses anything else).
+ * so every link in it stays inside the manual (the core refuses anything else). The
+ * window follows the app's locale; `open_help_window_for` opens the matching tree.
  */
 interface Props {
   title: string;
   description: string;
+  locale: AppLocale;
 }
 
-const { title, description } = Astro.props;
+const { title, description, locale } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale} dir={isRtl(locale) ? "rtl" : "ltr"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,7 +39,7 @@ const { title, description } = Astro.props;
     </style>
   </head>
   <body class="help-body">
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{tl(locale, "meta.skip")}</a>
     <main id="main">
       <slot />
     </main>

@@ -1,5 +1,6 @@
 import { NumberField } from "@kobalte/core/number-field";
 import { Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Hint from "../Hint";
 import { createNumberDrag } from "../../lib/dragNumber";
 import { analyzerById } from "../../state/analyzer/lookup";
@@ -22,6 +23,7 @@ import type { ToolParamField } from "../../state/analyzer/types";
  * hidden when no tool declares its key.
  */
 export default function SharedModelParams() {
+  const t = useAnalyzerT();
   const pitch = () => toolsDeclaring("minF0Hz").length > 0 || toolsDeclaring("maxF0Hz").length > 0;
   const calibration = () => toolsDeclaring("calibrationDbSpl").length > 0;
 
@@ -29,18 +31,22 @@ export default function SharedModelParams() {
     <Show when={pitch() || calibration()}>
       <div class="params-form">
         <div class="params-heading">
-          Model params <span class="params-dim">applies to every matching tool</span>
+          {t("model.heading")} <span class="params-dim">{t("model.applies")}</span>
         </div>
 
         <Show when={pitch()}>
-          <ModelField option="minF0Hz" label="Min f0" testid="shared.pitch.min" />
-          <ModelField option="maxF0Hz" label="Max f0" testid="shared.pitch.max" />
-          <Hint>f0 search band for pitch tools.</Hint>
+          <ModelField option="minF0Hz" label={t("model.minF0")} testid="shared.pitch.min" />
+          <ModelField option="maxF0Hz" label={t("model.maxF0")} testid="shared.pitch.max" />
+          <Hint>{t("model.f0Hint")}</Hint>
         </Show>
 
         <Show when={calibration()}>
-          <ModelField option="calibrationDbSpl" label="Calibration" testid="shared.calibration" />
-          <Hint>0 dB SPL = uncalibrated; absolute units need a value.</Hint>
+          <ModelField
+            option="calibrationDbSpl"
+            label={t("model.calibration")}
+            testid="shared.calibration"
+          />
+          <Hint>{t("model.calibrationHint")}</Hint>
         </Show>
       </div>
     </Show>

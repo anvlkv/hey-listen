@@ -5,11 +5,13 @@ import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import solid from "@astrojs/solid-js";
 
+import { locales } from "./src/i18n/locales.ts";
 import { rehypeDocs } from "./src/lib/rehype-docs.mjs";
 
 const REPO = "https://github.com/anvlkv/hey-listen";
 
-const manualDir = fileURLToPath(new URL("../docs/manual", import.meta.url));
+// The English tree is the source; the `ru` and `zh-CN` trees use identical filenames.
+const manualDir = fileURLToPath(new URL("../docs/manual/en", import.meta.url));
 const chapters = readdirSync(manualDir)
   .filter((file) => file.endsWith(".md") && file !== "README.md")
   .map((file) => file.replace(/\.md$/, ""));
@@ -40,12 +42,18 @@ export default defineConfig({
   outDir: help ? "help-dist" : "dist",
   output: "static",
   compressHTML: true,
+  // Every locale is prefixed, including English (`/en/`). The root page redirects.
+  i18n: {
+    defaultLocale: "en",
+    locales: [...locales],
+    routing: { prefixDefaultLocale: true },
+  },
   integrations: [solid()],
   markdown: {
     // Astro 7 defaults to Sätteri. The manual needs the unified pipeline so relative
     // chapter links and screenshot paths can be rewritten for the deployed site.
     processor: unified({
-      rehypePlugins: [[rehypeDocs, { base, repo: REPO, chapters }]],
+      rehypePlugins: [[rehypeDocs, { base, repo: REPO, chapters, locales }]],
     }),
     shikiConfig: { theme: "github-dark" },
   },

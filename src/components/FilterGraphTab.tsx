@@ -2,6 +2,7 @@ import { Show } from "solid-js";
 import GraphEditor from "./GraphEditor";
 import SelectField from "./SelectField";
 import Tooltip from "./Tooltip";
+import { useNsT } from "../lib/i18nT";
 import {
   ClearGraphButton,
   GraphError,
@@ -23,6 +24,7 @@ import {
  * the Rust core (debounced) whenever it changes, and bypassed by the Toolbar toggle.
  */
 export default function FilterGraphTab() {
+  const t = useNsT("graphs");
   const nodes = () => FILTER_GRAPH.nodes.length;
   const links = () => FILTER_GRAPH.edges.length;
   const outputs = () => filterOutputs();
@@ -30,19 +32,20 @@ export default function FilterGraphTab() {
 
   return (
     <GraphEditor graph="filter">
-      <span class="graph-toolbar-title">Filter graph</span>
+      <span class="graph-toolbar-title">{t("filter.title")}</span>
       <span class="graph-toolbar-hint" data-testid="graph.hint">
-        {nodes()} node{nodes() === 1 ? "" : "s"} · {links()} link{links() === 1 ? "" : "s"} ·{" "}
-        {filterActive() ? "applied before preview & analysis" : "bypassed"}
+        {t("subsystem.nodeCount", { count: nodes() })} ·{" "}
+        {t("subsystem.linkCount", { count: links() })} ·{" "}
+        {filterActive() ? t("filter.applied") : t("filter.bypassed")}
       </span>
-      <GraphNotices graph="filter" silent="Output is not connected — the graph is silent" />
+      <GraphNotices graph="filter" silent={t("chrome.silentFilter")} />
       <Show when={outputs() > 1}>
-        <Tooltip label="A graph with several Output nodes plays and is analysed one output at a time">
+        <Tooltip label={t("filter.multiOutputHint")}>
           <label class="graph-field" data-testid="graph.channel">
-            <span>Output</span>
+            <span>{t("filter.output")}</span>
             <SelectField
               class="graph-channel-select"
-              ariaLabel="Filter output"
+              ariaLabel={t("filter.outputAria")}
               options={channelPicks()}
               value={channel()}
               onChange={(pick) => setChannel(pick)}
@@ -51,7 +54,7 @@ export default function FilterGraphTab() {
         </Tooltip>
       </Show>
       <Show when={filterApplying()}>
-        <span class="graph-status">applying…</span>
+        <span class="graph-status">{t("filter.applying")}</span>
       </Show>
       <GraphError message={filterError} />
       <GraphFileButtons graph="filter" />

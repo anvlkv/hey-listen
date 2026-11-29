@@ -1,10 +1,13 @@
 /**
  * Rehype transform for the manual.
  *
- * The repository's `docs/manual/*.md` is written to be read on GitHub: chapter
- * links end in `.md`, screenshots are `assets/…`, and two links point back into
- * `docs/`. On the published site those paths need the deployment base and the
- * `/docs/` / `/manual-assets/` routes.
+ * The repository's `docs/manual/{locale}/*.md` is written to be read on GitHub: chapter
+ * links end in `.md`, screenshots are `../assets/…`, and two links point back into
+ * `docs/`. On the published site those paths need the deployment base, the locale prefix
+ * and the `/docs/` / `/manual-assets/` routes.
+ *
+ * The agent reference is English-only, so a translated chapter's `../en/audio-analysis/…`
+ * link lands in the English tree whatever locale the page is published under.
  *
  * The transform also removes the first H1 so the docs layout can render the title
  * consistently with the landing.
@@ -13,8 +16,8 @@
 const CHAPTER_LINK = /^([0-9]{3}_[\w-]+|README)\.md(#.*)?$/i;
 const DEV_LINK = /^\.\.\/development\/(.*)$/;
 const ARCHIVE_LINK = /^\.\.\/archive\/(.*)$/;
-/** A page inside the agent skill: `graphs.md`, `./graphs.md`, `audio-analysis/graphs.md`. */
-const SKILL_LINK = /^(?:\.\/)?(?:audio-analysis\/)?([A-Za-z][\w-]*)\.md$/i;
+/** A page inside the agent skill: `graphs.md`, `./graphs.md`, `../en/audio-analysis/graphs.md`. */
+const SKILL_LINK = /^(?:\.\.\/en\/|\.\/)?(?:audio-analysis\/)?([A-Za-z][\w-]*)\.md$/i;
 
 function stripHash(href) {
   const index = href.indexOf("#");
@@ -38,14 +41,15 @@ function resolveChapter(stem, chapters) {
   return sibling ? sibling.replace(/_/g, "-") : null;
 }
 
-function rewriteHref(href, base, repo, chapters) {
+function rewriteHref(href, options) {
   if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) return href;
 
+  const { base, repo, chapters, locale } = options;
   const { path, hash } = stripHash(href);
   const chapter = CHAPTER_LINK.exec(path);
   if (chapter) {
     const slug = resolveChapter(chapter[1].replace(/\.md$/i, ""), chapters);
-    return `${base}/docs/${slug ? `${slug}/` : ""}${hash}`;
+    return `${base}/${locale}/docs/${slug ? `${slug}/` : ""}${hash}`;
   }
 
   const dev = DEV_LINK.exec(path);
@@ -66,23 +70,34 @@ function rewriteHref(href, base, repo, chapters) {
 
   const skill = SKILL_LINK.exec(path);
   if (skill) {
-    return `${base}/docs/audio-analysis/${skill[1].toLowerCase()}/${hash}`;
+    return `${base}/en/docs/audio-analysis/${skill[1].toLowerCase()}/${hash}`;
   }
 
   return href;
 }
 
 function rewriteSrc(src, base) {
-  const assets = /^\.?\/?assets\/(.+)$/.exec(src);
+  const assets = /^(?:\.\.\/|\.\/|\/)?assets\/(.+)$/.exec(src);
   return assets ? `${base}/manual-assets/${assets[1]}` : src;
 }
 
 export function rehypeDocs(options = {}) {
-  const base = (options.base ?? "").replace(/\/$/, "");
-  const repo = options.repo ?? "";
-  const chapters = options.chapters ?? [];
+  const settings = {
+    base: (options.base ?? "").replace(/\/$/, ""),
+    repo: options.repo ?? "",
+    chapters: options.chapters ?? [],
+    locales: options.locales ?? ["en", "ru", "zh-CN"],
+    locale: options.locale ?? "en",
+  };
 
-  return (tree) => {
+  /** The locale of the Markdown file being rendered, from `docs/manual/<locale>/…`. */
+  const localeOf = (file) => {
+    const path = file?.path ?? file?.history?.[0] ?? "";
+    return settings.locales.find((locale) => path.includes(`/manual/${locale}/`)) ?? settings.locale;
+  };
+
+  return (tree, file) => {
+    const locale = localeOf(file);
     let removedH1 = false;
 
     const walk = (parent) => {
@@ -100,12 +115,12 @@ export function rehypeDocs(options = {}) {
 
         if (node.type === "element" && node.tagName === "a") {
           const href = node.properties?.href;
-          if (typeof href === "string") node.properties.href = rewriteHref(href, base, repo, chapters);
+          if (typeof href === "string") node.properties.href = rewriteHref(href, { ...settings, locale });
         }
 
         if (node.type === "element" && node.tagName === "img") {
           const src = node.properties?.src;
-          if (typeof src === "string") node.properties.src = rewriteSrc(src, base);
+          if (typeof src === "string") node.properties.src = rewriteSrc(src, settings.base);
         }
 
         walk(node);

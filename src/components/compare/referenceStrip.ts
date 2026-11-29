@@ -1,4 +1,5 @@
 import { chartTheme } from "../../state/themes";
+import { translate } from "../../lib/i18nT";
 import type { Span } from "../../state/compare/types";
 import { ANNOTATION_STRIP_H } from "../annotations/strip";
 
@@ -24,7 +25,9 @@ export interface StripSurface {
 
 /** The strip's label: the reference window in **absolute** seconds. */
 export function referenceStripLabel(span: Span): string {
-  return `ref ${span.start.toFixed(2)}–${span.end.toFixed(2)} s`;
+  return translate("compare", "referenceStrip", {
+    span: `${span.start.toFixed(2)}–${span.end.toFixed(2)} s`,
+  });
 }
 
 /**

@@ -1,9 +1,8 @@
 # Localisation: English, Russian, Simplified Chinese (M44)
 
-> **Status: M44 foundation and the Rust catalogue (M44.A) implemented; M44.B–D
-> planned.** English is the source language; `ru` and `zh-CN` are shipped
-> translations. Nothing here changes project content: a `.heyl` file, an export, or
-> an MCP/CLI response stays in its canonical English form.
+> **Status: implemented (M44, M44.A–D).** English is the source language; `ru` and
+> `zh-CN` are shipped translations. Nothing here changes project content: a `.heyl`
+> file, an export, or an MCP/CLI response stays in its canonical English form.
 
 ## The goal
 
@@ -80,6 +79,13 @@ Namespaces follow the surface, not the component (`shell`, `analyzers`, `graphs`
 works on one area. A vitest suite walks the namespaces and fails on a key present in one
 locale and missing elsewhere (or extra), and on an empty string.
 
+The GUI does not restate Rust-owned metadata. Analyzer `title`/`description`, `Section`
+labels and engine option `label`/`help` arrive over IPC (`analyzer_catalog`,
+`analyzer_detail`); node and node-parameter labels do too (`graph_node_detail`). The
+stores fall back to the English Rust table while the IPC answers and after a locale
+change refresh themselves, so nothing freezes at boot. `i18next` holds only the prose the
+Rust core does not declare (about copy, view-only parameters, chart and dialog chrome).
+
 Rules that the codebase has to keep:
 
 - `useTranslation()` returns reactive `t`; call `t(...)` **inside JSX** or a memo, never
@@ -134,10 +140,13 @@ Fluent mechanics: bundles are built once from `include_str!`; `tr()` resolves in
 active locale and falls back to `en` before returning the id (never a panic in a release
 build). Message ids derive from the typed ids — `analyzer-<id>-title`,
 `analyzer-<id>-description`, `option-<analyzerId>-<key>-label`/`-help`,
-`node-<kind>-label`, `section-<id>` — so a new enum variant needs one message per locale
-and nothing else. Tests assert every message id exists in all three files, that each
-`AnalyzerId`, `Section`, option pair and node kind has one in every locale, and that the
-English catalogue matches the Rust table (the English source cannot drift).
+`node-<kind>-label`, `node-param-<key>-label` (with a kind-qualified
+`node-param-<kind>-<key>-label` override for the few keys whose meaning is node-specific,
+and the Rust table's own label as the last fallback), `section-<id>` — so a new enum
+variant needs one message per locale and nothing else. Tests assert every message id
+exists in all three files, that each `AnalyzerId`, `Section`, option pair, node kind and
+node parameter has one in every locale, and that the English catalogue matches the Rust
+table (the English source cannot drift).
 
 ## The help window and the manual
 
@@ -179,7 +188,7 @@ The Astro source is already the in-app manual. It gains i18n:
 | **M44 — Locale foundation** | `locales.ts` + `sys-locale` + store persistence + `initial_locale` / `set_app_locale` / `app:locale`; Fluent skeleton; i18next wiring and `html[lang]`/`dir`; **View → Language**; shell strings (toolbar, sidebar, activity bar, timeline chrome, Workbench watermark, menus it echoes); parity and detection tests. |
 | **M44.A — Rust catalogue** | Fluent for menu, `Section`, analyzer `title`/`description`, option `label`/`help`, node `label`, core notices; GUI reads the active locale; MCP/CLI pinned to English; enum-coverage tests. |
 | **M44.B — Analysis surfaces** | Workbench tabs, every analyzer view and chart label, shared params, palette, readouts, drilldowns, empty and loading states. |
-| **M44.C — Everything else in the app** | Filter and synth editors, DOT/table/snoop panels, compare (A/B/Δ, alignment, saved comparisons), annotations and the note editor, export rail, projects/undo, About/updates/CLI dialogs, shortcuts sheet, log and error surfaces. |
+| **M44.C — Everything else in the app** | Filter and synth editors (node and parameter labels from the Rust catalogue), DOT/table/snoop panels, compare (A/B/Δ, alignment, saved comparisons), annotations and the note editor, export rail, projects/undo, About/updates/CLI dialogs, shortcuts sheet, log and error surfaces. |
 | **M44.D — Site and manual** | Astro i18n routing, `ui.ts`, `{en,ru,zh-CN}` manual trees with front matter, agent-reference notice, hreflang, locale-aware help window, translations, landing checks. |
 
 Only M44 is load-bearing for the others; A must precede B (the analyzer UI displays

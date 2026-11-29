@@ -1,0 +1,46 @@
+{
+  "panel": {
+    "title": "Annotations",
+    "previous": "Previous annotation",
+    "next": "Next annotation",
+    "add": "Add an annotation at the analysis window",
+    "addAria": "Add annotation",
+    "collapse": "Collapse the annotations panel",
+    "collapseAria": "Collapse the annotations panel",
+    "empty": "No annotations yet. Add one with + at the analysis window, drag a span in the Timeline's annotation lane to mark a range, or right-click a chart and choose “Add annotation here”."
+  },
+  "row": {
+    "select": "Select this annotation",
+    "analyzeSpan": "Analyze this span",
+    "analyzeMoment": "Analyze this moment",
+    "analyzeAria": "Analyze this annotation",
+    "openChart": "Open the {{tool}} chart",
+    "openChartAria": "Open the chart",
+    "edit": "Edit",
+    "editAria": "Edit the annotation",
+    "popout": "Open the annotation in its own window",
+    "popoutAria": "Open the annotation in its own window",
+    "delete": "Delete",
+    "deleteAria": "Delete the annotation",
+    "annotation": "Annotation",
+    "timeline": "Timeline",
+    "collapse": "Collapse the annotation",
+    "expand": "Expand the annotation"
+  },
+  "editor": {
+    "placeholder": "Write markdown — the first line is the title",
+    "discard": "Discard the edit",
+    "discardTitle": "Discard the edit (Esc)",
+    "save": "Save the annotation",
+    "saveTitle": "Save the annotation (⌘/Ctrl+Enter)"
+  },
+  "window": {
+    "done": "Done",
+    "close": "Close",
+    "deleted": "This annotation was deleted."
+  },
+  "hint": {
+    "move": "drag to move",
+    "resize": "drag an edge to resize"
+  }
+}

@@ -1,4 +1,5 @@
 import { createEffect, createMemo, Show, untrack } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Readout from "./Readout";
 import ReframeMenu from "./ReframeMenu";
 import HeatmapColorScale from "./HeatmapColorScale";
@@ -76,8 +77,12 @@ export default function MatrixView(props: {
   id: AnalyzerId;
   analysis: AnalysisHandle<AnyAnalysisResult>;
 }) {
+  const t = useAnalyzerT();
   const config = () => analyzerById(props.id).view as MatrixViewConfig;
   const result = () => props.analysis.result() as MatrixResult | null;
+
+  const yLabel = () => t(`view.${props.id}.yLabel`, { defaultValue: config().yLabel });
+  const valueLabel = () => t(`view.${props.id}.valueLabel`, { defaultValue: config().valueLabel });
 
   /** The band's exact low/high edges (Hz): the result's own, else the descriptor's. */
   const bandEdges = (value: MatrixResult): number[] | null => {
@@ -95,14 +100,17 @@ export default function MatrixView(props: {
     const edges = bandEdges(value);
     if (edges) return formatBandRange(edges[band], edges[band + 1]);
     const position = config().bandAxisIsValue ? (value.bands[band] ?? band) : band;
-    return config().formatBand(position);
+    return t(`view.${props.id}.band`, {
+      band: position,
+      defaultValue: config().formatBand(position),
+    });
   };
 
   /** The calibration readout for a matrix tool that carries one (specific loudness). */
   const calibrationLabel = (): string => {
     const r = result();
     if (!r) return "—";
-    return r.calibrated ? `${r.calibrationDbSpl.toFixed(1)} dB SPL` : "uncalibrated";
+    return r.calibrated ? `${r.calibrationDbSpl.toFixed(1)} dB SPL` : t("heatmap.uncalibrated");
   };
 
   /**
@@ -116,9 +124,9 @@ export default function MatrixView(props: {
 
   /** The colourbar's caption: what the values are, and whether they are normalized. */
   const colorLabel = (): string => {
-    const base = config().valueLabel;
+    const base = valueLabel();
     const r = result();
-    return r?.normalized ? `${base} · normalized` : base;
+    return r?.normalized ? t("heatmap.normalized", { label: base }) : base;
   };
 
   const chart = createChartInteraction<View, Hover, MatrixResult>({
@@ -262,7 +270,8 @@ export default function MatrixView(props: {
   });
 
   const hasGrid = () => hasFrameData(result());
-  const modelLabel = () => result()?.model ?? config().axisModel;
+  const modelLabel = () =>
+    result()?.model ?? t(`view.${props.id}.axisModel`, { defaultValue: config().axisModel ?? "" });
 
   /** The zoom chrome only while the chart is in use (M36). */
   const reveal = createZoomReveal(() => !chart.atFit());
@@ -278,41 +287,43 @@ export default function MatrixView(props: {
       <div class="analyzer-readouts">
         {/* Every entry is rendered upfront (with a placeholder) so the bar has a
             stable, reserved height instead of changing as the cursor moves. */}
-        <Readout label="Time" value={chart.hover() ? `${chart.hover()!.time.toFixed(3)} s` : "—"} />
         <Readout
-          label={config().yLabel}
-          value={chart.hover() ? bandLabel(chart.hover()!.band) : "—"}
+          label={t("readout.time")}
+          value={chart.hover() ? `${chart.hover()!.time.toFixed(3)} s` : "—"}
         />
+        <Readout label={yLabel()} value={chart.hover() ? bandLabel(chart.hover()!.band) : "—"} />
         <Readout
-          label="Value"
+          label={t("readout.value")}
           value={chart.hover() ? config().formatValue(chart.hover()!.value) : "—"}
-          title={config().valueLabel}
+          title={valueLabel()}
         />
-        <Readout label="Grid" value={result() ? `${result()!.frames} × ${result()!.bins}` : "—"} />
         <Readout
-          label="Scale"
+          label={t("readout.grid")}
+          value={result() ? `${result()!.frames} × ${result()!.bins}` : "—"}
+        />
+        <Readout
+          label={t("readout.scale")}
           value={
             heatmap()
               ? `${heatmap()!.formatter(heatmap()!.min)} … ${heatmap()!.formatter(heatmap()!.max)}`
               : "—"
           }
-          title="The colour scale's domain — exactly what the pixels and the colourbar span"
+          title={t("matrix.scaleTitle")}
         />
-        <Readout label="Rate" value={result() ? formatHz(result()!.sampleRate) : "—"} />
+        <Readout
+          label={t("readout.rate")}
+          value={result() ? formatHz(result()!.sampleRate) : "—"}
+        />
         <Show when={modelLabel()}>
           {(model) => (
-            <Readout
-              label="Model"
-              value={model()}
-              title="The band-axis / value model the result reports"
-            />
+            <Readout label={t("readout.model")} value={model()} title={t("matrix.modelTitle")} />
           )}
         </Show>
         <Show when={result()?.unit}>
           <Readout
-            label="Calibration"
+            label={t("readout.calibration")}
             value={calibrationLabel()}
-            title="dB SPL of a full-scale sine; 'uncalibrated' leaves the values relative"
+            title={t("matrix.calibrationTitle")}
           />
         </Show>
       </div>
@@ -330,9 +341,7 @@ export default function MatrixView(props: {
           <Show
             when={hasGrid()}
             fallback={
-              <div class="analyzer-empty analyzer-empty-overlay">
-                No values in this window — widen the analysis window or lower the FFT size.
-              </div>
+              <div class="analyzer-empty analyzer-empty-overlay">{t("empty.emptyWindowFft")}</div>
             }
           >
             <ZoomChrome zoom={zoomChrome()} revealed={reveal.revealed()} />

@@ -185,35 +185,20 @@ Russian and Chinese (design note `004_localisation.md`).
 ### M44.A — Rust catalogue translation ✅
 Menu, analyzer, option and node labels through Fluent; agents stay English.
 
-### M44.B — Analysis surfaces (planned)
-Every analyzer view, chart and shared parameter in the active language.
+### M44.B — Analysis surfaces ✅
+Every analyzer view, chart and shared parameter in the active language. Analyzer
+`title`/`description`, section names and engine option `label`/`help` are read from the
+Rust catalogue over IPC (`analyzer_catalog` / `analyzer_detail`), not restated in the
+frontend; the frontend-owned prose (about copy, view-only params, chart and readout
+labels) lives in the `analyzers` namespace.
 
-### M44.C — Graphs, compare, annotations, dialogs (planned)
-The rest of the window, from the graph editors to the error surfaces.
+### M44.C — Graphs, compare, annotations, dialogs ✅
+The rest of the window, from the graph editors to the error surfaces: node labels and
+node parameter names from the Rust catalogue, the five remaining frontend namespaces
+(`graphs`, `compare`, `annotations`, `projects`, `errors`), locale-aware tab titles and
+command/shortcut names.
 
-### M44.D — Landing and manual (planned)
-Three-language site and in-app manual, with matching slugs and hreflang.
-
-## M45 — Graph guards, throughput, and agent-surface fixes (delivered, B partial)
-Compile-time graph input guards, analysis throughput, DOT round-trip and agent-surface fixes (design note `006_graph-guards-and-throughput.md`).
-
-### M45.A — Compile-time graph input guards ✅
-Per-port input rules: required control inputs error, safe ones default, and dead branches warn.
-
-### M45.B — Analysis throughput (partial)
-Dev-profile `fundsp` optimization, CLI `--jobs N`, and a thread-pooled channel sweep; window conditioning and shared STFT deferred.
-
-### M45.C — DOT round-trip and `synth` header bugs ✅
-Quote DOT edge ports, round-trip non-zero ports, and emit the source summary when `synth` analyzes.
-
-### M45.D — MCP + CLI help text ✅
-Downmix default, render cost, port quoting and node gotchas stated in schemas, clap help and hints.
-
-### M45.E — `audio-analysis` skill ✅
-Channel default and synth gotchas, stereo check and render cost documented in the skill.
-
-## M46 — CLI / GUI / MCP process separation ✅
-GUI, headless MCP server and stdio bridge as separate processes, with a *Follow agent actions* toggle.
-
-## M47 — Python reference suite ✅
-A Python suite cross-checking engine numbers, with per-analyzer tiers and finding F-1 xfailed.
+### M44.D — Landing and manual ✅
+Three-language site and in-app manual, with matching slugs and hreflang. `docs/manual/`
+is now `{en,ru,zh-CN}/` with front matter; the agent reference stays English under `en/`;
+the help window follows the active locale.

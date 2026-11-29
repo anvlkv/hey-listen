@@ -1,4 +1,5 @@
 import { Show, createSignal, untrack } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Button from "../Button";
 import Hint from "../Hint";
 import Popover from "../Popover";
@@ -28,6 +29,7 @@ function fileName(path: string): string {
  * user unticks the box.
  */
 export default function ExportMenu(props: { id: AnalyzerId }) {
+  const t = useAnalyzerT();
   // The tool id is fixed for a mounted tab, so read it once (the callbacks below run
   // on an event, not in a tracked scope).
   const toolId = untrack(() => props.id);
@@ -57,19 +59,19 @@ export default function ExportMenu(props: { id: AnalyzerId }) {
       const outcome = await exportAnalysis(toolId, format, {
         includeSidecar: untrack(sidecar),
       });
-      return outcome ? `Saved ${fileName(outcome.path)}` : null;
+      return outcome ? t("export.saved", { name: fileName(outcome.path) }) : null;
     });
 
   const saveChart = () =>
     run(async () => {
       const path = await exportChart(toolId);
-      return path ? `Saved ${fileName(path)}` : null;
+      return path ? t("export.saved", { name: fileName(path) }) : null;
     });
 
   const copyCsv = () =>
     run(async () => {
       await copyAnalysisCsv(toolId);
-      return "CSV copied to the clipboard";
+      return t("export.csvCopied");
     });
 
   const ready = () => source() != null && !busy();
@@ -77,8 +79,8 @@ export default function ExportMenu(props: { id: AnalyzerId }) {
 
   return (
     <Popover
-      label="Export"
-      title="Export this analysis"
+      label={t("export.label")}
+      title={t("export.title")}
       icon="file-export"
       panelClass="pop-panel-export"
       testid={`analyzer.export.${props.id}`}
@@ -91,7 +93,7 @@ export default function ExportMenu(props: { id: AnalyzerId }) {
           onClick={() => void saveData("json")}
           data-testid="export.json"
         >
-          Data → JSON…
+          {t("export.dataJson")}
         </Button>
         <Button
           class="toolbar-btn"
@@ -99,20 +101,16 @@ export default function ExportMenu(props: { id: AnalyzerId }) {
           onClick={() => void saveData("csv")}
           data-testid="export.csv"
         >
-          Data → CSV…
+          {t("export.dataCsv")}
         </Button>
         <Button
           class="toolbar-btn"
           disabled={!chartReady()}
-          title={
-            chartReady()
-              ? "Save the rendered chart as a PNG"
-              : "Open the chart to draw it before exporting an image"
-          }
+          title={chartReady() ? t("export.chartTitleReady") : t("export.chartTitleMissing")}
           onClick={() => void saveChart()}
           data-testid="export.png"
         >
-          Chart → PNG…
+          {t("export.chartPng")}
         </Button>
         <Button
           class="toolbar-btn"
@@ -120,7 +118,7 @@ export default function ExportMenu(props: { id: AnalyzerId }) {
           onClick={() => void copyCsv()}
           data-testid="export.copy"
         >
-          Copy CSV
+          {t("export.copyCsv")}
         </Button>
       </div>
       <label class="export-check">
@@ -130,10 +128,10 @@ export default function ExportMenu(props: { id: AnalyzerId }) {
           onChange={(event) => setSidecar(event.currentTarget.checked)}
           data-testid="export.sidecar"
         />
-        <span>Write CSV sidecar metadata</span>
+        <span>{t("export.sidecar")}</span>
       </label>
       <Show when={busy()}>
-        <Hint>Exporting…</Hint>
+        <Hint>{t("export.exporting")}</Hint>
       </Show>
       <Show when={error()}>
         {(message) => (
@@ -149,9 +147,7 @@ export default function ExportMenu(props: { id: AnalyzerId }) {
           </div>
         )}
       </Show>
-      <Hint>
-        JSON keeps provenance; CSV is one row per frame. Both use the current window and settings.
-      </Hint>
+      <Hint>{t("export.hint")}</Hint>
     </Popover>
   );
 }

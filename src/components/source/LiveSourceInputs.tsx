@@ -3,6 +3,7 @@ import Button from "../Button";
 import Combobox from "../Combobox";
 import Icon from "../Icon";
 import Tooltip from "../Tooltip";
+import { useNsT } from "../../lib/i18nT";
 import {
   choice,
   deviceId,
@@ -43,17 +44,18 @@ function processOptions() {
 
 /** The device / application / mix inputs for live kinds. */
 export default function LiveSourceInputs() {
+  const t = useNsT("projects");
   return (
     <>
       <Show when={choice() === "mic" || choice() === "system"}>
         <div class="src-field">
-          <span class="src-label">Device</span>
+          <span class="src-label">{t("live.device")}</span>
           <Combobox
             options={deviceOptions()}
             value={deviceId()}
             onChange={setDeviceId}
-            emptyLabel="System default"
-            label="Device"
+            emptyLabel={t("live.systemDefault")}
+            label={t("live.device")}
             disabled={recording()}
           />
         </div>
@@ -61,19 +63,19 @@ export default function LiveSourceInputs() {
 
       <Show when={choice() === "process"}>
         <div class="src-stack">
-          <span class="src-label">Application</span>
+          <span class="src-label">{t("live.application")}</span>
           <Combobox
             options={processOptions()}
             value={targetPid() == null ? null : String(targetPid())}
             onChange={(value) => setTargetPid(value == null ? null : Number(value))}
-            placeholder="Choose an application…"
-            label="Application"
+            placeholder={t("live.chooseApp")}
+            label={t("live.application")}
             disabled={recording()}
           />
-          <Tooltip label="Refresh the application list">
+          <Tooltip label={t("live.refreshApps")}>
             <Button
               class="src-mini icon-btn"
-              aria-label="Refresh applications"
+              aria-label={t("live.refreshAppsAria")}
               onClick={() => void refreshProcesses()}
             >
               <Icon name="arrows-rotate" />
@@ -88,16 +90,16 @@ export default function LiveSourceInputs() {
             options={toOptions(micDevices())}
             value={mixMicDeviceId()}
             onChange={setMixMicDeviceId}
-            emptyLabel="Mic: default"
-            label="Microphone device"
+            emptyLabel={t("live.micDefault")}
+            label={t("live.micDevice")}
             disabled={recording()}
           />
           <Combobox
             options={toOptions(systemDevices())}
             value={mixSystemDeviceId()}
             onChange={setMixSystemDeviceId}
-            emptyLabel="System: default"
-            label="System device"
+            emptyLabel={t("live.systemDefaultDevice")}
+            label={t("live.systemDevice")}
             disabled={recording()}
           />
         </div>

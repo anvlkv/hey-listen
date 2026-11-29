@@ -2,20 +2,14 @@ import { createMemo, For, Show } from "solid-js";
 import Button from "../Button";
 import Icon from "../Icon";
 import {
-  CLIPPED_NOTE,
-  NO_FRAGMENT_NOTE,
-  REFERENCE_CLOSED_NOTE,
-  REGRIDDED_NOTE,
-  SAVED_REFERENCE_NOTE,
-  UPDATE_ACTION_LABEL,
-  UPDATE_NOTE,
   commonSpanNote,
-  dismissLabel,
+  dismissKey,
   mismatchDetail,
   mismatchSummary,
   type CompareNoticeState,
   type NoticeKind,
 } from "../../state/compare/notices";
+import { useNsT } from "../../lib/i18nT";
 import { openReferenceTarget, updateFromOpenReference } from "../../state/compare/picker";
 import { savedInfo } from "../../state/compare/views";
 import type { AnalyzerId } from "../../state/analyzer";
@@ -65,6 +59,7 @@ export default function CompareNotices(props: {
   time: CompareTime;
   notices: CompareNoticeState;
 }) {
+  const t = useNsT("compare");
   const common = () => props.comparison.comparability.alignment.common;
   /** A closed reference is the failure a run reports, so it owns the failure row. */
   const closed = () => !props.saved && !props.live.open();
@@ -73,28 +68,32 @@ export default function CompareNotices(props: {
     const list: NoticeRow[] = [];
     const mismatches = props.comparison.comparability.mismatches;
     if (props.saved) {
-      list.push({ kind: "saved", testId: "compare.saved-banner", text: SAVED_REFERENCE_NOTE });
+      list.push({ kind: "saved", testId: "compare.saved-banner", text: t("notices.saved") });
     }
     // How the saved reference met this window's grid: re-gridded from its stored audio,
     // or — with none, a pre-v8 snapshot — shown on its own grid (which is why settings
     // can differ). The two are mutually exclusive: re-gridding needs the stored audio.
     if (props.comparison.comparability.regridded) {
-      list.push({ kind: "regridded", testId: "compare.regridded", text: REGRIDDED_NOTE });
+      list.push({ kind: "regridded", testId: "compare.regridded", text: t("notices.regridded") });
     } else if (
       props.saved &&
       !savedInfo(props.tool, props.id)?.hasFragment &&
       mismatches.length > 0
     ) {
-      list.push({ kind: "no-fragment", testId: "compare.no-fragment", text: NO_FRAGMENT_NOTE });
+      list.push({
+        kind: "no-fragment",
+        testId: "compare.no-fragment",
+        text: t("notices.noFragment"),
+      });
     }
     // The reference project itself is open: one click rebinds this view to it.
     if (props.saved && openReferenceTarget(props.tool, props.id)) {
       list.push({
         kind: "update",
         testId: "compare.update",
-        text: UPDATE_NOTE,
+        text: t("notices.update"),
         action: {
-          label: UPDATE_ACTION_LABEL,
+          label: t("notices.updateAction"),
           testId: "compare.update.action",
           run: () => void updateFromOpenReference(props.tool, props.id),
         },
@@ -102,24 +101,24 @@ export default function CompareNotices(props: {
     }
     const failure = props.error();
     if (closed()) {
-      list.push({ kind: "closed", testId: "compare.banner", text: REFERENCE_CLOSED_NOTE });
+      list.push({ kind: "closed", testId: "compare.banner", text: t("notices.closed") });
     } else if (failure) {
       list.push({ kind: "error", testId: "compare.error", text: failure });
     }
     // The common span, when the two shifted windows do not cover the same extent.
     const clipped = props.time.clipped();
     if (props.comparison.comparability.aligned && clipped) {
-      list.push({ kind: "span", testId: "compare.span", text: commonSpanNote(common()) });
+      list.push({ kind: "span", testId: "compare.span", text: commonSpanNote(common(), t) });
     }
     if (props.comparison.diff?.kind === "waveform" && clipped && common()) {
-      list.push({ kind: "clipped", testId: "compare.waveform.note", text: CLIPPED_NOTE });
+      list.push({ kind: "clipped", testId: "compare.waveform.note", text: t("notices.clipped") });
     }
     if (mismatches.length > 0) {
       list.push({
         kind: "mismatch",
         testId: "compare.mismatches",
-        text: mismatchSummary(mismatches),
-        detail: mismatchDetail(mismatches),
+        text: mismatchSummary(mismatches, t),
+        detail: mismatchDetail(mismatches, t),
       });
     }
     return list.filter((row) => !props.notices.isDismissed(row.kind));
@@ -157,8 +156,8 @@ export default function CompareNotices(props: {
               </Show>
               <Button
                 class="compare-notice-dismiss"
-                aria-label={dismissLabel(row.kind)}
-                title={dismissLabel(row.kind)}
+                aria-label={t(dismissKey(row.kind))}
+                title={t(dismissKey(row.kind))}
                 onClick={() => props.notices.dismiss(row.kind)}
               >
                 <Icon name="xmark" />
@@ -172,7 +171,7 @@ export default function CompareNotices(props: {
               class="compare-notice-dismiss-all"
               onClick={() => props.notices.dismissAll(rows().map((row) => row.kind))}
             >
-              Dismiss all
+              {t("notices.dismissAll")}
             </Button>
           </div>
         </Show>

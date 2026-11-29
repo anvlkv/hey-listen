@@ -2,6 +2,7 @@ import { SolidUplot } from "@dschz/solid-uplot";
 import { cursor } from "@dschz/solid-uplot/plugins";
 import { tooltip } from "./tooltipPlugins";
 import { createSignal, Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import AnalyzerTab from "./AnalyzerTab";
 import ToolParamsForm from "./ToolParamsForm";
 import Readout from "./Readout";
@@ -49,6 +50,7 @@ function dbAxisValues(_self: unknown, ticks: (number | null)[]): string[] {
  * top) with a 0 dBFS reference line.
  */
 export default function WaveformTab() {
+  const t = useAnalyzerT();
   const analysis = createAnalysis<WaveformResult>("waveform");
   const zoom = createUplotZoom("time");
   const [menu, setMenu] = createSignal<ReframeTarget | null>(null);
@@ -94,10 +96,10 @@ export default function WaveformTab() {
   const legend = (): ChartLegendEntry[] =>
     dbMode()
       ? [
-          { label: "peak (dBFS)", color: chartTheme().series, kind: "fill" },
-          { label: "0 dBFS", color: chartTheme().reference, kind: "dashed" },
+          { label: t("legend.peakDb"), color: chartTheme().series, kind: "fill" },
+          { label: t("legend.zeroDbfs"), color: chartTheme().reference, kind: "dashed" },
         ]
-      : [{ label: "min–max envelope", color: chartTheme().series, kind: "fill" }];
+      : [{ label: t("legend.envelope"), color: chartTheme().series, kind: "fill" }];
 
   return (
     <AnalyzerTab
@@ -117,17 +119,18 @@ export default function WaveformTab() {
           {(result) => (
             <div class="analyzer-chart">
               <div class="analyzer-readouts">
-                <Readout label="Peak" value={`${result().peakDb.toFixed(1)} dBFS`} />
-                <Readout label="RMS" value={`${result().rmsDb.toFixed(1)} dBFS`} />
-                <Readout label="Duration" value={`${result().duration.toFixed(3)} s`} />
-                <Readout label="Rate" value={`${result().sampleRate} Hz`} />
+                <Readout label={t("readout.peak")} value={`${result().peakDb.toFixed(1)} dBFS`} />
+                <Readout label={t("readout.rms")} value={`${result().rmsDb.toFixed(1)} dBFS`} />
+                <Readout
+                  label={t("readout.duration")}
+                  value={`${result().duration.toFixed(3)} s`}
+                />
+                <Readout label={t("readout.rate")} value={`${result().sampleRate} Hz`} />
               </div>
               <UplotChartPlot zoom={zoom} onWheel={zoom.wheel} onContextMenu={openMenu}>
                 <Show
                   when={data()[0].length >= 2}
-                  fallback={
-                    <div class="analyzer-empty">Empty window — widen the analysis window.</div>
-                  }
+                  fallback={<div class="analyzer-empty">{t("empty.emptyWindow")}</div>}
                 >
                   {/* Remount on a theme or scale-mode change: the wrapper fixes `series`
                     at mount (so a theme switch must rebuild to recolour), and the two
@@ -143,7 +146,9 @@ export default function WaveformTab() {
                         syncView("time"),
                         playheadRule(),
                         annotationMarkers("waveform"),
-                        ...(dbMode() ? [referenceLine({ value: 0, label: "0 dBFS" })] : []),
+                        ...(dbMode()
+                          ? [referenceLine({ value: 0, label: t("legend.zeroDbfs") })]
+                          : []),
                       ]}
                       onCreate={zoom.onReady}
                       data={data()}
@@ -152,7 +157,7 @@ export default function WaveformTab() {
                           ? [
                               {},
                               {
-                                label: "Peak (dBFS)",
+                                label: t("legend.peakDb"),
                                 stroke: chartTheme().series,
                                 width: 1,
                                 fill: chartTheme().waveFill,
@@ -160,8 +165,8 @@ export default function WaveformTab() {
                             ]
                           : [
                               {},
-                              { label: "Max", stroke: chartTheme().series, width: 1 },
-                              { label: "Min", stroke: chartTheme().series, width: 1 },
+                              { label: t("readout.max"), stroke: chartTheme().series, width: 1 },
+                              { label: t("readout.min"), stroke: chartTheme().series, width: 1 },
                             ]
                       }
                       bands={
@@ -175,14 +180,14 @@ export default function WaveformTab() {
                       axes={[
                         {
                           ...chartAxisStyle(),
-                          label: "time (s)",
+                          label: t("axis.time"),
                           size: X_AXIS_SIZE,
                           space: TIME_AXIS_SPACE,
                           values: timeAxisValues,
                         },
                         {
                           ...chartAxisStyle(),
-                          label: dbMode() ? "level (dBFS)" : "amplitude",
+                          label: dbMode() ? t("axis.levelDbfs") : t("axis.amplitude"),
                           size: Y_AXIS_SIZE,
                           space: Y_AXIS_SPACE,
                           values: dbMode() ? dbAxisValues : undefined,
@@ -193,7 +198,7 @@ export default function WaveformTab() {
                 </Show>
               </UplotChartPlot>
               <Show when={data()[0].length >= 2}>
-                <ChartLegend entries={legend()} note="conditioned signal" />
+                <ChartLegend entries={legend()} note={t("legend.conditionedSignal")} />
               </Show>
               <ReframeMenu target={menu()} onClose={() => setMenu(null)} tool="waveform" />
             </div>

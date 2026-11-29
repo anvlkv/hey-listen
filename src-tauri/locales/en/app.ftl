@@ -383,3 +383,62 @@ node-subgraph-label = Subgraph
 node-feedback-label = Feedback
 node-oversample-label = Oversample
 node-resample-label = Resample
+
+# --- Windows ----------------------------------------------------------------
+help-window-title = Hey Listen Manual
+
+# --- Node parameters --------------------------------------------------------
+# A shared label per parameter key; the kind-qualified overrides below win where the
+# same key means something else on one node.
+node-param-a1-label = a1
+node-param-a2-label = a2
+node-param-amp-label = Amount
+node-param-angle-label = Angle
+node-param-attack-label = Attack
+node-param-b0-label = b0
+node-param-b1-label = b1
+node-param-b2-label = b2
+node-param-bandwidth-label = BW
+node-param-capacity-label = Samples
+node-param-channel-label = Ch
+node-param-coefficient-label = Coef
+node-param-cutoff-label = Cutoff
+node-param-damping-label = Damping
+node-param-decay-label = Decay
+node-param-delay-label = Delay
+node-param-diffusion-label = Diffusion
+node-param-feedback-label = Feedback
+node-param-freq-label = Freq
+node-param-gain-label = Gain
+node-param-levels-label = Levels
+node-param-loop-label = Loop
+node-param-loop_filter-label = Loop filter
+node-param-max-label = Max
+node-param-max_delay-label = Max
+node-param-min-label = Min
+node-param-min_delay-label = Min
+node-param-mod_speed-label = Mod
+node-param-morph-label = Morph
+node-param-offset-label = Offset
+node-param-pan-label = Pan
+node-param-q-label = Q
+node-param-rate-label = Rate
+node-param-ratio-label = Ratio
+node-param-release-label = Release
+node-param-room-label = Room
+node-param-roughness-label = Rough
+node-param-separation-label = Spread
+node-param-threshold-label = Thresh
+node-param-time-label = Time
+node-param-tone-label = Tone
+node-param-value-label = Value
+node-param-variability-label = Variability
+node-param-variation-label = Depth
+node-param-width-label = Width
+
+node-param-sine_lfo-freq-label = Rate
+node-param-fir3-gain-label = Nyquist
+node-param-follow-time-label = Response
+node-param-tanh-threshold-label = Drive
+node-param-atan-threshold-label = Drive
+node-param-softsign-threshold-label = Drive

@@ -1,3 +1,4 @@
+import type { AnalyzerTranslate } from "../../lib/analyzerText";
 import { formatHz, type LevelsResult, type LraResult, type LufsResult } from "../../state/analyzer";
 
 /** A small labeled value rendered by the analyzer readout rows. */
@@ -10,27 +11,44 @@ export interface ReadoutSpec {
 /** Result kinds whose body is just readouts (no chart). */
 export type ReadoutResult = LevelsResult | LufsResult | LraResult;
 
+/** Translate a label, or fall back to its English copy when no translator is passed. */
+function label(t: AnalyzerTranslate | undefined, key: string, english: string): string {
+  return t ? t(key) : english;
+}
+
 const seconds = (value: number) => `${value.toFixed(3)} s`;
 
 /**
  * Readouts shown above the (chartless) readout tools. Every chart-backed view
  * (waveform, spectrum, spectrogram, series, matrix, rhythm, noteMetrics, modulation)
- * builds its own readouts.
+ * builds its own readouts. Labels come from the `analyzers` catalogue so they follow the
+ * active language; values are data and stay invariant. `t` is optional so a surface that
+ * has not adopted the catalogue (the compare readouts, M44.C) keeps its English copy.
  */
-export function readoutsFor(result: ReadoutResult): ReadoutSpec[] {
+export function readoutsFor(result: ReadoutResult, t?: AnalyzerTranslate): ReadoutSpec[] {
   switch (result.tool) {
     case "levels":
       return [
-        { label: "Peak", value: `${result.peakDb.toFixed(1)} dBFS` },
-        { label: "RMS", value: `${result.rmsDb.toFixed(1)} dBFS` },
-        { label: "Peak (lin)", value: result.peak.toFixed(3) },
-        { label: "RMS (lin)", value: result.rms.toFixed(3) },
-        { label: "Duration", value: seconds(result.duration) },
+        { label: label(t, "readout.peak", "Peak"), value: `${result.peakDb.toFixed(1)} dBFS` },
+        { label: label(t, "readout.rms", "RMS"), value: `${result.rmsDb.toFixed(1)} dBFS` },
+        { label: label(t, "readout.peakLin", "Peak (lin)"), value: result.peak.toFixed(3) },
+        { label: label(t, "readout.rmsLin", "RMS (lin)"), value: result.rms.toFixed(3) },
+        { label: label(t, "readout.duration", "Duration"), value: seconds(result.duration) },
       ];
     case "loudnessIntegrated":
-      return [{ label: "Integrated", value: `${result.lufs.toFixed(1)} LUFS` }];
+      return [
+        {
+          label: label(t, "readout.integrated", "Integrated"),
+          value: `${result.lufs.toFixed(1)} LUFS`,
+        },
+      ];
     case "loudnessRange":
-      return [{ label: "Loudness range", value: `${result.lra.toFixed(1)} LU` }];
+      return [
+        {
+          label: label(t, "readout.loudnessRange", "Loudness range"),
+          value: `${result.lra.toFixed(1)} LU`,
+        },
+      ];
     default:
       return [];
   }
@@ -50,6 +68,7 @@ export function seriesReadouts(
     frameSize?: number | null;
   },
   formatY: (value: number) => string,
+  t?: AnalyzerTranslate,
 ): ReadoutSpec[] {
   const frames = result.frames ?? result.values?.length ?? 0;
   const rate = result.sampleRate;
@@ -58,20 +77,24 @@ export function seriesReadouts(
     rate > 0 ? `${((samples / rate) * 1000).toFixed(1)} ms` : `${samples} samples`;
   const samplesTitle = (samples: number) => `${samples} samples at ${formatHz(rate)}`;
   const specs: ReadoutSpec[] = [
-    { label: "Frames", value: `${frames}` },
-    { label: "Hop", value: asMs(result.hopSize), title: samplesTitle(result.hopSize) },
-    { label: "Rate", value: formatHz(rate) },
+    { label: label(t, "readout.frames", "Frames"), value: `${frames}` },
+    {
+      label: label(t, "readout.hop", "Hop"),
+      value: asMs(result.hopSize),
+      title: samplesTitle(result.hopSize),
+    },
+    { label: label(t, "readout.rate", "Rate"), value: formatHz(rate) },
   ];
   if (result.frameSize != null) {
     specs.push({
-      label: "Frame",
+      label: label(t, "readout.frame", "Frame"),
       value: asMs(result.frameSize),
       title: `${samplesTitle(result.frameSize)} — the measurement window a frame value summarises`,
     });
   }
   if (frames > 0) {
-    specs.push({ label: "Min", value: formatY(result.minValue) });
-    specs.push({ label: "Max", value: formatY(result.maxValue) });
+    specs.push({ label: label(t, "readout.min", "Min"), value: formatY(result.minValue) });
+    specs.push({ label: label(t, "readout.max", "Max"), value: formatY(result.maxValue) });
   }
   return specs;
 }

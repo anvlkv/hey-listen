@@ -1,10 +1,12 @@
 import { createResource, createSignal, Show, type JSX } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Hint from "../Hint";
 import Popover from "../Popover";
 import CompareMenu from "./CompareMenu";
 import ExportMenu from "./ExportMenu";
 import { markdownPlain, renderMarkdown } from "../../lib/markdown";
 import { analyzerById, type AnalyzerId } from "../../state/analyzer";
+import { analyzerTitle } from "../../state/analyzer/catalog";
 
 /**
  * Analyzer tab shell: a toolbar (title, run status, **params** and **about**
@@ -40,15 +42,22 @@ export default function AnalyzerTab(props: {
   params?: JSX.Element;
   children: JSX.Element;
 }) {
+  const t = useAnalyzerT();
   const def = () => analyzerById(props.id);
+  const title = () => analyzerTitle(props.id);
+  /** The about copy from the catalogue, with the registry's English prose as fallback. */
+  const aboutText = () => t(`about.${props.id}`, { defaultValue: def().about });
 
   /** The run's completion as a whole percentage, clamped to the bar's 0…100 range. */
   const percent = () => Math.round(Math.min(Math.max(props.progress?.fraction ?? 0, 0), 1) * 100);
 
-  // The About panel renders the registry's markdown copy. The renderer is a
+  // The About panel renders the catalogue's markdown copy. The renderer is a
   // dynamic import, so it is only loaded once the panel is first opened.
   const [aboutOpen, setAboutOpen] = createSignal(false);
-  const [aboutHtml] = createResource(aboutOpen, () => renderMarkdown(def().about));
+  const [aboutHtml] = createResource(
+    () => (aboutOpen() ? aboutText() : false),
+    (source) => renderMarkdown(source),
+  );
 
   // The rendered copy, but only once it is ready: **reading a pending resource suspends**,
   // and this tab sits inside the Workbench's `<Suspense>` (the lazy graph tabs), so a
@@ -63,9 +72,12 @@ export default function AnalyzerTab(props: {
       data-testid={`analyzer.${props.id}`}
     >
       <div class="analyzer-toolbar">
-        <span class="analyzer-title">{def().title}</span>
+        <span class="analyzer-title">{title()}</span>
         <Show when={props.loading}>
-          <Show when={props.progress} fallback={<span class="analyzer-status">computing…</span>}>
+          <Show
+            when={props.progress}
+            fallback={<span class="analyzer-status">{t("tab.computing")}</span>}
+          >
             {(progress) => (
               <div class="analyzer-progress" data-testid="analyzer.progress">
                 <span class="analyzer-progress-label">
@@ -78,7 +90,7 @@ export default function AnalyzerTab(props: {
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={percent()}
-                  aria-label={`${def().title} progress`}
+                  aria-label={t("tab.progress", { title: title() })}
                 >
                   <div class="analyzer-progress-fill" style={{ width: `${percent()}%` }} />
                 </div>
@@ -88,10 +100,10 @@ export default function AnalyzerTab(props: {
                       type="button"
                       class="analyzer-cancel"
                       data-testid="analyzer.cancel"
-                      title="Stop this run and keep the last result"
+                      title={t("tab.cancelTitle")}
                       onClick={cancel()}
                     >
-                      Cancel
+                      {t("tab.cancel")}
                     </button>
                   )}
                 </Show>
@@ -111,27 +123,27 @@ export default function AnalyzerTab(props: {
           <CompareMenu id={props.id} />
           <Show when={props.params != null}>
             <Popover
-              label="Tool parameters"
-              title="Tool parameters"
+              label={t("tab.toolParams")}
+              title={t("tab.toolParams")}
               icon="sliders"
               testid={`analyzer.params.${props.id}`}
             >
               {props.params}
-              <Hint>Shared params live in the toolbar.</Hint>
+              <Hint>{t("tab.sharedInToolbar")}</Hint>
             </Popover>
           </Show>
           <Popover
-            label={`About ${def().title}`}
-            title={`About ${def().title}`}
+            label={t("tab.about", { title: title() })}
+            title={t("tab.about", { title: title() })}
             icon="circle-question"
             panelClass="pop-panel-about"
             testid={`analyzer.about.${props.id}`}
             onOpen={() => setAboutOpen(true)}
           >
-            <div class="about-title">{def().title}</div>
+            <div class="about-title">{title()}</div>
             <Show
               when={aboutReady()}
-              fallback={<p class="about-body">{markdownPlain(def().about)}</p>}
+              fallback={<p class="about-body">{markdownPlain(aboutText())}</p>}
             >
               {(html) => (
                 <div
@@ -155,7 +167,7 @@ export default function AnalyzerTab(props: {
           class="analyzer-busy analyzer-busy-center"
           data-testid="analyzer.busy"
           role="status"
-          aria-label="Computing"
+          aria-label={t("tab.busyComputing")}
         >
           <span class="spinner" />
         </div>
@@ -165,7 +177,7 @@ export default function AnalyzerTab(props: {
           class="analyzer-busy analyzer-busy-corner"
           data-testid="analyzer.busy"
           role="status"
-          aria-label="Recomputing"
+          aria-label={t("tab.busyRecomputing")}
         >
           <span class="spinner spinner-sm" />
         </div>

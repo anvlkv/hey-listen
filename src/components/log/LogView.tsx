@@ -1,6 +1,7 @@
 import { For, Show, createEffect, createMemo, createSignal, onCleanup, onMount } from "solid-js";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { errorMessage, invoke } from "../../lib/ipc";
+import { useNsT } from "../../lib/i18nT";
 import type { LogPath } from "../../bindings/LogPath";
 import type { LogTail } from "../../bindings/LogTail";
 import SelectTrigger, { type SelectOption } from "../SelectTrigger";
@@ -24,11 +25,6 @@ const POLL_MS = 1_000;
 const LEVELS = ["trace", "debug", "info", "warn", "error"] as const;
 type Level = (typeof LEVELS)[number];
 
-const LEVEL_OPTIONS: SelectOption<Level>[] = LEVELS.map((level) => ({
-  value: level,
-  label: level[0].toUpperCase() + level.slice(1),
-}));
-
 /** The plugin's default record format: `[date][time][target][LEVEL] message`. */
 const LEVEL_OF = /^\[[^\]]*\]\[[^\]]*\]\[[^\]]*\]\[([A-Z]+)\]/;
 
@@ -40,6 +36,7 @@ function levelOf(line: string): Level | null {
 }
 
 export default function LogView() {
+  const t = useNsT("projects");
   const [lines, setLines] = createSignal<string[]>([]);
   const [truncated, setTruncated] = createSignal(false);
   const [floor, setFloor] = createSignal<Level>("info");
@@ -50,7 +47,9 @@ export default function LogView() {
   const [copied, setCopied] = createSignal(false);
   let list: HTMLDivElement | undefined;
 
-  const levelOption = () => LEVEL_OPTIONS.find((option) => option.value === floor());
+  const levelChoices = () =>
+    LEVELS.map((value): SelectOption<Level> => ({ value, label: t(`log.levels.${value}`) }));
+  const levelOption = () => levelChoices().find((option) => option.value === floor());
 
   /** The lines the list shows: the level floor and the text filter, in file order. */
   const shown = createMemo(() => {
@@ -113,8 +112,8 @@ export default function LogView() {
         <input
           class="log-filter"
           type="search"
-          placeholder="Filter…"
-          aria-label="Filter"
+          placeholder={t("log.filter")}
+          aria-label={t("log.filterAria")}
           data-testid="log.filter"
           value={query()}
           onInput={(event) => setQuery(event.currentTarget.value)}
@@ -122,33 +121,33 @@ export default function LogView() {
         <SelectTrigger
           class="log-level"
           triggerClass="log-level-trigger"
-          options={LEVEL_OPTIONS}
+          options={levelChoices()}
           value={levelOption()}
           onChange={setFloor}
-          placeholder="Info"
-          ariaLabel="Level"
+          placeholder={t("log.levels.info")}
+          ariaLabel={t("log.level")}
         />
         <button
           class="log-btn"
           classList={{ "is-on": follow() }}
           type="button"
-          title="Scroll to the newest record"
+          title={t("log.followTitle")}
           data-testid="log.follow"
           onClick={() => setFollow(!follow())}
         >
-          Follow
+          {t("log.follow")}
         </button>
         <button class="log-btn" type="button" onClick={() => void copy()}>
-          {copied() ? "Copied" : "Copy"}
+          {copied() ? t("log.copied") : t("log.copy")}
         </button>
         <button
           class="log-btn"
           type="button"
-          title="Reveal the log file in the file manager"
+          title={t("log.openFolderTitle")}
           data-testid="log.reveal"
           onClick={() => void invoke("open_log_dir").catch(() => {})}
         >
-          Open Log Folder
+          {t("log.openFolder")}
         </button>
         <Show when={path()}>
           {(current) => (
@@ -160,10 +159,10 @@ export default function LogView() {
       </div>
       <Show when={error()}>{(message) => <p class="log-error">{message()}</p>}</Show>
       <Show when={truncated()}>
-        <p class="log-note">Showing the end of the file.</p>
+        <p class="log-note">{t("log.truncated")}</p>
       </Show>
       <div class="log-list" data-testid="log.list" ref={(el) => (list = el)}>
-        <For each={shown()} fallback={<p class="log-empty">No log lines yet.</p>}>
+        <For each={shown()} fallback={<p class="log-empty">{t("log.empty")}</p>}>
           {(line) => (
             <div
               class="log-line"

@@ -107,6 +107,7 @@
     "speed": "预览速度",
     "speedTitle": "预览速度（变速 — 改变音高）",
     "editWindow": "编辑窗口的起点、终点和时长",
-    "editWindowLabel": "以数值编辑分析窗口"
+    "editWindowLabel": "以数值编辑分析窗口",
+    "keyboardHelp": "左右方向键将播放头移动一个网格步长（按住 Shift 为十步）；Home 返回开头；End 跳到结尾；PageUp 和 PageDown 在分析窗口历史中切换。"
   }
 }

@@ -1,24 +1,22 @@
 import { createMemo, createSignal, For, onCleanup, onMount } from "solid-js";
 
+import type { AppLocale } from "../i18n/locales";
+import { tl, type UiKey } from "../i18n/ui";
 import type { Milestone, RoadmapStatus } from "../lib/roadmap";
 
 type Filter = "all" | RoadmapStatus;
 
-const FILTERS: { id: Filter; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "done", label: "Done" },
-  { id: "drafted", label: "Drafted" },
-  { id: "planned", label: "Planned" },
-];
+const FILTERS: Filter[] = ["all", "done", "drafted", "planned"];
 
-const STATUS_LABEL: Record<RoadmapStatus, string> = {
-  done: "Done",
-  drafted: "Drafted",
-  planned: "Planned",
+const STATUS_TEXT: Record<RoadmapStatus, "status.done" | "status.drafted" | "status.planned"> = {
+  done: "status.done",
+  drafted: "status.drafted",
+  planned: "status.planned",
 };
 
 interface Props {
   items: Milestone[];
+  locale: AppLocale;
 }
 
 export default function RoadmapTimeline(props: Props) {
@@ -64,22 +62,25 @@ export default function RoadmapTimeline(props: Props) {
 
   return (
     <div class="roadmap" ref={root}>
-      <div class="roadmap__filters" role="group" aria-label="Filter milestones">
+      <div class="roadmap__filters" role="group" aria-label={tl(props.locale, "roadmap.filter")}>
         <For each={FILTERS}>
           {(item) => (
             <button
               type="button"
               class="roadmap__filter"
-              aria-pressed={filter() === item.id}
-              onClick={() => choose(item.id)}
+              aria-pressed={filter() === item}
+              onClick={() => choose(item)}
             >
-              {item.label}
-              <span>{counts()[item.id]}</span>
+              {tl(props.locale, `status.${item}` as UiKey)}
+              <span>{counts()[item]}</span>
             </button>
           )}
         </For>
         <p class="roadmap__showing" aria-live="polite">
-          Showing {visible().length} of {props.items.length}
+          {tl(props.locale, "roadmap.showing", {
+            shown: visible().length,
+            total: props.items.length,
+          })}
         </p>
       </div>
 
@@ -98,7 +99,9 @@ export default function RoadmapTimeline(props: Props) {
                 <div class="milestone__head">
                   <span class="milestone__id">{item.id}</span>
                   <h2>{item.title}</h2>
-                  <span class="milestone__status">{STATUS_LABEL[item.status]}</span>
+                  <span class="milestone__status">
+                    {tl(props.locale, STATUS_TEXT[item.status])}
+                  </span>
                 </div>
                 {item.description && <p>{item.description}</p>}
               </div>

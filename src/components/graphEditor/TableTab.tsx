@@ -3,7 +3,8 @@ import Button from "../Button";
 import Icon from "../Icon";
 import Tooltip from "../Tooltip";
 import { invoke } from "../../lib/ipc";
-import { nodeKind } from "../../lib/graph";
+import { nodeLabel } from "../../state/nodeLabels";
+import { useNsT } from "../../lib/i18nT";
 import { columnAt, defaultRows, rowCount, rowWidth, rowsOf, tableDef } from "../../lib/graph/table";
 import { graphFor, hasGraph, setTableRows, warnGraph } from "../../state/graph";
 import { parseTableScope, type TableScope } from "../../state/tables";
@@ -18,6 +19,7 @@ import TableFigure from "./TableFigure";
  * export read and write one row per line, with a header naming the columns.
  */
 export default function TableTab(props: { scope: TableScope }) {
+  const t = useNsT("graphs");
   const ref = () => parseTableScope(props.scope);
   const node = createMemo(() => {
     const target = ref();
@@ -93,36 +95,44 @@ export default function TableTab(props: { scope: TableScope }) {
     <div class="table-tab">
       <div class="graph-toolbar">
         <span class="graph-toolbar-title" data-testid="graph.table.title">
-          {node() ? `${nodeKind(kind())?.label ?? kind()} ${def()?.label ?? "table"}` : "Table"}
+          {node()
+            ? t("table.titleNamed", {
+                node: nodeLabel(kind()),
+                table: def()?.label ?? t("table.title"),
+              })
+            : t("table.title")}
         </span>
         <span class="graph-toolbar-hint" data-testid="graph.table.hint">
-          {count()} row{count() === 1 ? "" : "s"} · one {labels().join(" + ")} row each
+          {t("table.hint", {
+            rows: t("table.rows", { count: count() }),
+            columns: labels().join(" + "),
+          })}
         </span>
-        <Tooltip label={`Load rows from a text file (one ${labels().join(",")} line per row)`}>
+        <Tooltip label={t("table.importHint", { columns: labels().join(",") })}>
           <Button
             class="graph-btn icon-btn"
             data-testid="graph.table.import"
-            aria-label="Import rows"
+            aria-label={t("table.import")}
             onClick={() => void importRows()}
           >
             <Icon name="file-import" />
           </Button>
         </Tooltip>
-        <Tooltip label={`Save these rows as a text file (one ${labels().join(",")} line per row)`}>
+        <Tooltip label={t("table.exportHint", { columns: labels().join(",") })}>
           <Button
             class="graph-btn icon-btn"
             data-testid="graph.table.export"
-            aria-label="Export rows"
+            aria-label={t("table.export")}
             onClick={() => void exportRows()}
           >
             <Icon name="file-export" />
           </Button>
         </Tooltip>
-        <Tooltip label="Reset the table to the catalog's default rows">
+        <Tooltip label={t("table.resetHint")}>
           <Button
             class="graph-btn icon-btn"
             data-testid="graph.table.reset"
-            aria-label="Reset table"
+            aria-label={t("table.reset")}
             onClick={() => setRows(defaultRows(kind()))}
           >
             <Icon name="arrows-rotate" />
@@ -134,7 +144,7 @@ export default function TableTab(props: { scope: TableScope }) {
         when={node()}
         fallback={
           <div class="table-empty" data-testid="graph.table.missing">
-            This table's node is gone.
+            {t("table.missing")}
           </div>
         }
       >
@@ -146,10 +156,10 @@ export default function TableTab(props: { scope: TableScope }) {
               width={220}
               height={110}
               testId="graph.table.figure"
-              label="Table figure"
+              label={t("table.figureAria")}
             />
             <span class="table-caption">
-              {def()?.key === "notes" ? "time → pitch ↑" : "one cycle, normalized"}
+              {def()?.key === "notes" ? t("table.captionNotes") : t("table.captionWave")}
             </span>
           </div>
 
@@ -171,7 +181,10 @@ export default function TableTab(props: { scope: TableScope }) {
                         min={columnAt(kind(), column())?.min ?? 0}
                         max={columnAt(kind(), column())?.max ?? 1}
                         step={columnAt(kind(), column())?.step ?? 0.01}
-                        aria-label={`Row ${index() + 1} ${labels()[column()] ?? ""}`}
+                        aria-label={t("table.rowAria", {
+                          row: index() + 1,
+                          column: labels()[column()] ?? "",
+                        })}
                         data-testid="graph.table.cell"
                         value={rows()[index() * width() + column()] ?? 0}
                         onChange={(event) =>
@@ -180,11 +193,11 @@ export default function TableTab(props: { scope: TableScope }) {
                       />
                     )}
                   </For>
-                  <Tooltip label={`Remove row ${index() + 1}`}>
+                  <Tooltip label={t("table.remove", { row: index() + 1 })}>
                     <Button
                       class="graph-btn icon-btn table-remove"
                       data-testid="graph.table.remove"
-                      aria-label={`Remove row ${index() + 1}`}
+                      aria-label={t("table.remove", { row: index() + 1 })}
                       onClick={() => removeRow(index())}
                     >
                       <Icon name="trash" />
@@ -200,7 +213,7 @@ export default function TableTab(props: { scope: TableScope }) {
                 disabled={maxRows() > 0 && count() >= maxRows()}
                 onClick={addRow}
               >
-                Add row
+                {t("table.add")}
               </Button>
             </div>
           </div>

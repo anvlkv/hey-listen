@@ -2,6 +2,8 @@ import { createMemo, createSignal, For, Show } from "solid-js";
 import { Handle, Position, type NodeProps } from "@dschz/solid-flow";
 import { graphThumbnail } from "../lib/graph/thumbnail";
 import { nodeKind, portLabel } from "../lib/graph";
+import { nodeLabel, nodeParamLabel } from "../state/nodeLabels";
+import { useNsT } from "../lib/i18nT";
 import { renameNode, updateParam, type GraphNodeData } from "../state/graph";
 import { systemScope } from "../state/subsystems";
 import { openSystem, refreshSystemTitle } from "../state/workbench";
@@ -31,6 +33,7 @@ function thumbRole(kind: string): "anchor" | "source" | "process" {
  * `"0"`, `"1"`, … so edges carry the port index (see `lib/graph/spec.ts` `handlePort`).
  */
 export default function GraphNode(props: NodeProps<GraphNodeData, "graph">) {
+  const t = useNsT("graphs");
   const def = () => nodeKind(props.data.kind);
   const inputs = () => def()?.inputPorts.length ?? 1;
   const outputs = () => def()?.outputPorts.length ?? 1;
@@ -41,7 +44,7 @@ export default function GraphNode(props: NodeProps<GraphNodeData, "graph">) {
   const thumb = createMemo(() => graphThumbnail(props.data.subgraph));
   const systemNodes = () => props.data.subgraph?.nodes.length ?? 0;
   /** A subsystem's user name wins over the kind's label. */
-  const title = () => props.data.name || def()?.label || props.data.kind;
+  const title = () => props.data.name || nodeLabel(props.data.kind) || props.data.kind;
 
   // Double-click a subsystem's title to rename it. Names live in the editor store
   // (like node positions), not in the DOT interchange.
@@ -100,7 +103,7 @@ export default function GraphNode(props: NodeProps<GraphNodeData, "graph">) {
           <div
             class="graph-node-title"
             classList={{ "graph-node-title-renamable": isSystem() }}
-            title={isSystem() ? "Double-click to rename this subsystem" : def()?.hint}
+            title={isSystem() ? t("subsystem.renameHint") : def()?.hint}
             onDblClick={startRename}
           >
             {title()}
@@ -135,6 +138,7 @@ export default function GraphNode(props: NodeProps<GraphNodeData, "graph">) {
             {(param) => (
               <ParamField
                 param={param}
+                label={nodeParamLabel(props.data.kind, param.key, param.label)}
                 value={props.data.params[param.key] ?? param.default}
                 onInput={(value) => updateParam(props.data.graph, props.id, param.key, value)}
               />
@@ -160,7 +164,7 @@ export default function GraphNode(props: NodeProps<GraphNodeData, "graph">) {
             viewBox={`0 0 ${thumb().width} ${thumb().height}`}
             preserveAspectRatio="none"
             role="img"
-            aria-label="Subsystem preview"
+            aria-label={t("subsystem.previewAria")}
           >
             <For each={thumb().links}>
               {(link) => (
@@ -194,14 +198,14 @@ export default function GraphNode(props: NodeProps<GraphNodeData, "graph">) {
             type="button"
             class="graph-node-open nodrag"
             data-testid="graph.subsystem.open"
-            title="Open this subsystem in its own tab"
+            title={t("subsystem.openTitle")}
             onPointerDown={(event) => event.stopPropagation()}
             onClick={(event) => {
               event.stopPropagation();
               openSystem(systemScope(props.data.graph, props.id));
             }}
           >
-            {systemNodes()} node{systemNodes() === 1 ? "" : "s"} · Open
+            {t("subsystem.open", { count: systemNodes() })}
           </button>
         </div>
       </Show>

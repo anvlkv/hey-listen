@@ -15,7 +15,8 @@ import {
 } from "./subsystems";
 import { parseTableScope, tableScope, type TableScope } from "./tables";
 import { graphFor, hasGraph } from "./graphHandles";
-import { nodeKind } from "../lib/graph";
+import { nodeLabel } from "./nodeLabels";
+import { translate } from "../lib/i18nT";
 import { rowCount, rowsOf } from "../lib/graph/table";
 import { dockApi } from "./dockApi";
 import { isSystemPanel, poppedViews, popoutView, systemTitle } from "./popout";
@@ -233,6 +234,24 @@ export function refreshSystemTitle(scope: SubsystemScope): void {
   dockApi()?.getPanel(scope)?.api.setTitle(systemTitle(scope));
 }
 
+/**
+ * Re-title every open tab in the active locale (M44). Tool, subsystem and table titles
+ * are locale getters, so a language switch must push them into dockview; compare tabs
+ * re-title themselves from `CompareTab`.
+ */
+export function retitlePanels(): void {
+  const api = dockApi();
+  if (!api) return;
+  for (const panel of api.panels) {
+    const id = panel.id;
+    if (isSystemPanel(id)) panel.api.setTitle(systemTitle(id as SubsystemScope));
+    else if (isTablePanel(id)) panel.api.setTitle(tableTitle(id as TableScope));
+    else if (isAnalyzerId(id) || id === "filter" || id === "synth") {
+      panel.api.setTitle(toolById(id as ToolId).title);
+    }
+  }
+}
+
 /** Close the subsystem tabs of `nodes` just deleted from `parent`. */
 export function closeSystemsUnder(parent: GraphScope, nodes: Iterable<string>): void {
   const api = dockApi();
@@ -261,12 +280,15 @@ export function openTable(scope: TableScope): void {
 /** A table tab's title: the node kind and its row count (`Sequence · 6 rows`). */
 function tableTitle(scope: TableScope): string {
   const ref = parseTableScope(scope);
-  if (!ref || !hasGraph(ref.parent)) return "Table";
+  if (!ref || !hasGraph(ref.parent)) return translate("graphs", "table.title");
   const node = graphFor(ref.parent).nodes.find((current) => current.id === ref.node);
-  if (!node) return "Table";
-  const label = nodeKind(node.data.kind)?.label ?? node.data.kind;
+  if (!node) return translate("graphs", "table.title");
+  const label = nodeLabel(node.data.kind);
   const rows = rowCount(node.data.kind, rowsOf(node.data.kind, node.data.table));
-  return `${label} · ${rows} row${rows === 1 ? "" : "s"}`;
+  return translate("projects", "tabs.table", {
+    label,
+    rows: translate("projects", "tabs.rowCount", { count: rows }),
+  });
 }
 
 /** Close the table tabs of `nodes` just deleted from `parent`. */

@@ -1,4 +1,5 @@
 import { createEffect, createSignal, Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import AnalyzerTab from "./AnalyzerTab";
 import ToolParamsForm from "./ToolParamsForm";
 import Readout from "./Readout";
@@ -21,7 +22,7 @@ import { NoAudioState, ZoomChrome, createZoomReveal, type ChartZoom } from "./ch
 import { createSpectrogramCanvas } from "./spectrogramCanvas";
 import { SPECTROGRAM_DB_RANGE } from "./spectrogramView";
 import type { PitchOverlay } from "./spectrogramRender";
-import { frequencyScaleLabel, frequencyScaleOf } from "./frequencyScale";
+import { frequencyScaleOf } from "./frequencyScale";
 import { hasFrameData } from "./chartGeometry";
 
 /** Stable sync id for this canvas chart (there are no duplicate tabs). */
@@ -45,6 +46,7 @@ const DB_RANGES = [40, 60, 80, 100, 120].map((value) => ({
  * mislabelled stretch. See `frequencyScale.ts` and `spectrogramView.ts`.
  */
 export default function SpectrogramTab() {
+  const t = useAnalyzerT();
   const analysis = createAnalysis<SpectrogramResult>("spectrogram");
   const [dbRange, setDbRange] = createSignal(SPECTROGRAM_DB_RANGE);
 
@@ -126,17 +128,25 @@ export default function SpectrogramTab() {
     const theme = chartTheme();
     const drawn = toggles();
     const rows: ChartLegendEntry[] = [];
-    if (drawn.centroid) rows.push({ label: "centroid", color: theme.overlayCentroid });
-    if (drawn.rolloff) rows.push({ label: "rolloff", color: theme.overlayRolloff });
+    if (drawn.centroid) rows.push({ label: t("legend.centroid"), color: theme.overlayCentroid });
+    if (drawn.rolloff) rows.push({ label: t("legend.rolloff"), color: theme.overlayRolloff });
     const overlay = pitchOverlay();
     if (overlay && drawn.pitch) {
-      rows.push({ label: "f0 (pYIN)", color: theme.markerBeat, kind: "dashed" });
+      rows.push({ label: t("legend.pitchTrack"), color: theme.markerBeat, kind: "dashed" });
     }
     if (overlay?.harmonics?.length && drawn.harmonics) {
-      rows.push({ label: "harmonics (median f0)", color: theme.markerBeat, kind: "dashed" });
+      rows.push({ label: t("legend.harmonicsMedian"), color: theme.markerBeat, kind: "dashed" });
     }
     return rows;
   };
+
+  /** The vertical axis title for the active frequency scale. */
+  const scaleLabel = () =>
+    frequencyScale() === "bark"
+      ? t("axis.bark")
+      : frequencyScale() === "erb"
+        ? t("axis.erb")
+        : t("axis.frequency");
 
   return (
     <AnalyzerTab
@@ -150,12 +160,12 @@ export default function SpectrogramTab() {
         <>
           <ToolParamsForm id="spectrogram" />
           <label class="params-field">
-            <span class="params-label">Dynamic range</span>
+            <span class="params-label">{t("spectrogram.dynamicRange")}</span>
             <SelectField
               options={DB_RANGES}
               value={dbRange()}
               onChange={setDbRange}
-              label="Displayed dynamic range"
+              label={t("spectrogram.dynamicRangeLabel")}
             />
           </label>
         </>
@@ -170,20 +180,23 @@ export default function SpectrogramTab() {
           {/* Every entry is rendered upfront (with a placeholder) so the bar has a
               stable, reserved height instead of changing as the cursor moves. */}
           <Readout
-            label="Time"
+            label={t("readout.time")}
             value={chart.hover() ? `${chart.hover()!.time.toFixed(3)} s` : "—"}
           />
-          <Readout label="Freq" value={chart.hover() ? formatHz(chart.hover()!.freq) : "—"} />
           <Readout
-            label="Level"
+            label={t("readout.freq")}
+            value={chart.hover() ? formatHz(chart.hover()!.freq) : "—"}
+          />
+          <Readout
+            label={t("readout.level")}
             value={chart.hover() ? `${chart.hover()!.db.toFixed(1)} dB` : "—"}
           />
           <Readout
-            label="Peak"
+            label={t("readout.peak")}
             value={analysis.result() ? `${analysis.result()!.maxDb.toFixed(1)} dB` : "—"}
           />
           <Readout
-            label="FFT"
+            label={t("readout.fft")}
             value={
               analysis.result()
                 ? `${analysis.result()!.fftSize} · hop ${analysis.result()!.hopSize}`
@@ -191,19 +204,19 @@ export default function SpectrogramTab() {
             }
           />
           <Readout
-            label="Grid"
+            label={t("readout.grid")}
             value={
               analysis.result() ? `${analysis.result()!.frames} × ${analysis.result()!.bins}` : "—"
             }
           />
           <Show when={phonLevel() > 0}>
             <Readout
-              label="Contour"
+              label={t("readout.contour")}
               value={`${phonLevel()} phon`}
               title="Equal-loudness reference level, in dB SPL."
             />
             <Readout
-              label="Ref @ cursor"
+              label={t("readout.refAtCursor")}
               value={
                 referenceAtCursor() == null ? "—" : `${referenceAtCursor()!.toFixed(1)} dB SPL`
               }
@@ -225,9 +238,7 @@ export default function SpectrogramTab() {
             <Show
               when={hasGrid()}
               fallback={
-                <div class="analyzer-empty analyzer-empty-overlay">
-                  No spectrogram data — widen the analysis window or lower the FFT size.
-                </div>
+                <div class="analyzer-empty analyzer-empty-overlay">{t("empty.noSpectrogram")}</div>
               }
             >
               <ZoomChrome zoom={zoomChrome()} revealed={reveal.revealed()} />
@@ -236,9 +247,9 @@ export default function SpectrogramTab() {
         </div>
         {/* The level colourbar spans exactly the heatmap's domain, `maxDb − range … maxDb`. */}
         <Show when={canvas.levelScale()}>
-          {(scale) => <HeatmapColorScale scale={scale()} label="level dBFS" />}
+          {(scale) => <HeatmapColorScale scale={scale()} label={t("heatmap.levelDbfs")} />}
         </Show>
-        <ChartLegend entries={legend()} note={frequencyScaleLabel(frequencyScale())} />
+        <ChartLegend entries={legend()} note={scaleLabel()} />
         <ReframeMenu
           target={chart.menu()}
           onClose={() => chart.setMenu(null)}

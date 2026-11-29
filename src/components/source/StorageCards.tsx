@@ -1,12 +1,13 @@
 import { RadioGroup } from "@kobalte/core/radio-group";
 import { For, Show } from "solid-js";
 import type { SourceStorage } from "../../bindings/SourceStorage";
-import { STORAGE_OPTIONS } from "../../state/sourceStorage";
+import { useNsT } from "../../lib/i18nT";
+import { STORAGE_MODES } from "../../state/sourceStorage";
 
 /**
  * The storage-mode chooser as three stacked radio **cards** (Kobalte `RadioGroup`).
  *
- * One card per entry of `STORAGE_OPTIONS`, so the panel and the post-pick dialog can
+ * One card per entry of `STORAGE_MODES`, so the panel and the post-pick dialog can
  * never drift apart. A mode the panel may not switch to is rendered **disabled**, with
  * the reason as its hint (and `title`): a disabled radio is announced, a hidden one is
  * not. Arrow keys move between cards and select them, as a radio group should.
@@ -18,6 +19,7 @@ export default function StorageCards(props: {
   disabledReason?: (mode: SourceStorage) => string | null;
   testIdPrefix?: string;
 }) {
+  const t = useNsT("projects");
   const prefix = () => props.testIdPrefix ?? "source.storage";
 
   /** Selected and disabled are facts of the controlled value, so they are plain classes. */
@@ -32,27 +34,27 @@ export default function StorageCards(props: {
       class="storage-cards"
       value={props.value}
       onChange={(value) => {
-        // Kobalte reports the radio's string value; map it back through the one table.
-        const option = STORAGE_OPTIONS.find((candidate) => candidate.value === value);
-        if (option) props.onChange(option.value);
+        // Kobalte reports the radio's string value; map it back through the one list.
+        const option = STORAGE_MODES.find((mode) => mode === value);
+        if (option) props.onChange(option);
       }}
       data-testid={prefix()}
-      aria-label="How this project stores its audio"
+      aria-label={t("storage.aria")}
     >
-      <For each={STORAGE_OPTIONS}>
-        {(option) => {
-          const reason = () => props.disabledReason?.(option.value) ?? null;
+      <For each={STORAGE_MODES}>
+        {(mode) => {
+          const reason = () => props.disabledReason?.(mode) ?? null;
           return (
             <RadioGroup.Item
-              value={option.value}
-              class={cardClass(option.value, reason())}
+              value={mode}
+              class={cardClass(mode, reason())}
               disabled={reason() != null}
               title={reason() ?? undefined}
-              data-testid={`${prefix()}.${option.value}`}
+              data-testid={`${prefix()}.${mode}`}
               onClick={() => {
                 // Kobalte selects from the control; the whole card is one pointer target
                 // for the user (and for a scripted click), so mirror it here.
-                if (reason() == null) props.onChange(option.value);
+                if (reason() == null) props.onChange(mode);
               }}
             >
               <RadioGroup.ItemInput />
@@ -61,9 +63,9 @@ export default function StorageCards(props: {
               </RadioGroup.ItemControl>
               <div class="storage-card-copy">
                 <RadioGroup.ItemLabel class="storage-card-label">
-                  {option.label}
+                  {t(`storage.${mode}`)}
                 </RadioGroup.ItemLabel>
-                <span class="storage-card-hint">{option.hint}</span>
+                <span class="storage-card-hint">{t(`storage.${mode}Hint`)}</span>
                 <Show when={reason()}>
                   {(text) => <span class="storage-card-blocked">{text()}</span>}
                 </Show>

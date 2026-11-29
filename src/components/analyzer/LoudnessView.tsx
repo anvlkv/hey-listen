@@ -1,4 +1,5 @@
 import { For, Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Readout from "./Readout";
 import ReframeMenu from "./ReframeMenu";
 import TimeSeriesChart, { type SecondaryTrack } from "./TimeSeriesChart";
@@ -48,6 +49,7 @@ export default function LoudnessView(props: {
   id: AnalyzerId;
   analysis: AnalysisHandle<AnyAnalysisResult>;
 }) {
+  const t = useAnalyzerT();
   const result = () => props.analysis.result() as LoudnessResult | null;
   const { zoom, menu, setMenu, openMenu } = useTimeChart(() => props.id);
 
@@ -61,9 +63,9 @@ export default function LoudnessView(props: {
         ? r.loudnessPhon
         : (r?.loudnessSone ?? []).map(() => null);
     return {
-      label: "loudness level",
+      label: t("loudness.phonTrack"),
       values,
-      yLabel: "loudness level (phon)",
+      yLabel: t("loudness.phonAxis"),
       format: phons,
       stroke: chartTheme().seriesMax,
     };
@@ -125,21 +127,25 @@ export default function LoudnessView(props: {
         value: fmtSone(percentile(values, 0.05)),
         title: "Loudness exceeded 95% of the time — the 5th percentile of the track",
       },
-      { label: "Mean", value: fmtSone(mean(values)), title: "Mean loudness over the window" },
       {
-        label: "Max",
+        label: t("readout.mean"),
+        value: fmtSone(mean(values)),
+        title: "Mean loudness over the window",
+      },
+      {
+        label: t("readout.max"),
         value: fmtSone(values.length ? Math.max(...values) : 0),
         title: "Loudest analysed frame",
       },
       {
-        label: "N5 level",
+        label: t("readout.n5Level"),
         value: `${soneToPhon(n5).toFixed(1)} phon`,
         title: "Loudness level of the N5",
       },
       ...(rms != null
         ? [
             {
-              label: "RMS",
+              label: t("readout.rms"),
               value: `${rms.toFixed(1)} dBFS`,
               title:
                 "Median per-frame RMS level over the window — a broadband level for comparison, not a perceptual scale",
@@ -149,7 +155,7 @@ export default function LoudnessView(props: {
       ...(spl != null
         ? [
             {
-              label: "SPL",
+              label: t("readout.spl"),
               value: `${spl.toFixed(1)} dB SPL`,
               title:
                 "Median per-frame absolute RMS level — present only when the run is calibrated",
@@ -157,13 +163,15 @@ export default function LoudnessView(props: {
           ]
         : []),
       {
-        label: "Model",
+        label: t("readout.model"),
         value: [r.model, r.standard && `(${r.standard})`].filter(Boolean).join(" ") || "—",
         title: "The loudness model this run implements, as the result payload reports it",
       },
       {
-        label: "Calibration",
-        value: r.calibrated ? `${r.calibrationDbSpl.toFixed(1)} dB SPL` : "relative / uncalibrated",
+        label: t("readout.calibration"),
+        value: r.calibrated
+          ? `${r.calibrationDbSpl.toFixed(1)} dB SPL`
+          : t("loudness.relativeUncalibrated"),
         title: r.calibrated
           ? "dB SPL of a full-scale sine — the sones and phons are absolute"
           : "No calibration — the sones and phons are relative",
@@ -180,7 +188,7 @@ export default function LoudnessView(props: {
               {(spec) => <Readout label={spec.label} value={spec.value} title={spec.title} />}
             </For>
             <Readout
-              label="Frames"
+              label={t("readout.frames")}
               value={`${r().times.length}`}
               title="Analysed STFT frames in the window"
             />
@@ -188,18 +196,13 @@ export default function LoudnessView(props: {
           <UplotChartPlot zoom={zoom} onWheel={zoom.wheel} onContextMenu={openMenu}>
             <Show
               when={plottable()}
-              fallback={
-                <div class="analyzer-empty">
-                  No loudness values in this window — widen the analysis window or change the FFT
-                  size.
-                </div>
-              }
+              fallback={<div class="analyzer-empty">{t("empty.noLoudness")}</div>}
             >
               <TimeSeriesChart
                 id={props.id}
                 zoom={zoom}
                 data={data()}
-                yLabel="loudness (sone)"
+                yLabel={t("view.loudness.yLabel")}
                 formatY={fmtSone}
                 sampling="block"
                 fill
@@ -209,8 +212,8 @@ export default function LoudnessView(props: {
           </UplotChartPlot>
           <ChartLegend
             entries={[
-              { label: "loudness (sone)", color: chartTheme().series, kind: "fill" },
-              { label: "loudness level (phon)", color: chartTheme().seriesMax },
+              { label: t("view.loudness.yLabel"), color: chartTheme().series, kind: "fill" },
+              { label: t("loudness.phonAxis"), color: chartTheme().seriesMax },
             ]}
             note={legendNote()}
           />

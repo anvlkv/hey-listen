@@ -1,6 +1,7 @@
 import { createMemo, untrack } from "solid-js";
 import GraphEditor from "../GraphEditor";
 import { ClearGraphButton, GraphFileButtons, GraphNotices } from "./GraphTabChrome";
+import { useNsT } from "../../lib/i18nT";
 import { graphFor, hasGraph } from "../../state/graph";
 import {
   ensureSystem,
@@ -18,6 +19,7 @@ import {
  * nested `GraphSpec`. Deleting the owning node closes this tab and drops the store.
  */
 export default function SubsystemTab(props: { scope: SubsystemScope }) {
+  const t = useNsT("graphs");
   // `GraphEditor` reads the store during render, so make it exist first. The scope
   // never changes for a mounted tab, so this is deliberately untracked.
   ensureSystem(untrack(() => props.scope));
@@ -39,7 +41,9 @@ export default function SubsystemTab(props: { scope: SubsystemScope }) {
   const title = createMemo(() => {
     const system = subsystems().find((item) => item.scope === props.scope);
     const ref = parseSystemScope(props.scope);
-    return system ? `${system.label} subsystem` : `Subsystem ${ref?.node ?? ""}`;
+    return system
+      ? t("subsystem.title", { label: system.label })
+      : t("subsystem.titleFallback", { node: ref?.node ?? "" });
   });
 
   return (
@@ -48,13 +52,13 @@ export default function SubsystemTab(props: { scope: SubsystemScope }) {
         {title()}
       </span>
       <span class="graph-toolbar-hint" data-testid="graph.hint">
-        {nodes()} node{nodes() === 1 ? "" : "s"} · {links()} link{links() === 1 ? "" : "s"} · nested
-        in {parseSystemScope(props.scope)?.parent ?? "a graph"}
+        {t("subsystem.hint", {
+          nodeCount: t("subsystem.nodeCount", { count: nodes() }),
+          linkCount: t("subsystem.linkCount", { count: links() }),
+          parent: parseSystemScope(props.scope)?.parent ?? t("subsystem.parentFallback"),
+        })}
       </span>
-      <GraphNotices
-        graph={props.scope}
-        silent="Output is not connected — the subsystem is silent"
-      />
+      <GraphNotices graph={props.scope} silent={t("chrome.silentSubsystem")} />
       <GraphFileButtons graph={props.scope} />
       <ClearGraphButton graph={props.scope} />
     </GraphEditor>

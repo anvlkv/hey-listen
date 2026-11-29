@@ -1,4 +1,5 @@
 import { createSignal, type JSX, type Setter } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import type { TooltipProps } from "@dschz/solid-uplot/plugins";
 import ChartTooltip from "./ChartTooltip";
 import EmptyState from "../EmptyState";
@@ -139,21 +140,17 @@ export function UplotChartPlot(props: {
   );
 }
 
-const NO_AUDIO_HINT =
-  "Open a file, record, or render a synth from Sources — the analysis appears here.";
-/** The overlay variant sits over a still-visible chart, so it drops the trailing hint. */
-const NO_AUDIO_HINT_OVERLAY = "Open a file, record, or render a synth from Sources.";
-
 /**
  * The analyzer "no audio to analyse" empty state. `overlay` renders it over a
  * chart (the canvas heatmaps keep their frame visible behind it).
  */
 export function NoAudioState(props: { overlay?: boolean }) {
+  const t = useAnalyzerT();
   return (
     <EmptyState
       icon="∿"
-      title="No audio to analyse"
-      hint={props.overlay ? NO_AUDIO_HINT_OVERLAY : NO_AUDIO_HINT}
+      title={t("empty.noAudioTitle")}
+      hint={props.overlay ? t("empty.noAudioHintOverlay") : t("empty.noAudioHint")}
       overlay={props.overlay}
     />
   );

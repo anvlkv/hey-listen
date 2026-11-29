@@ -1,4 +1,5 @@
 import { createSignal } from "solid-js";
+import { translate } from "../../lib/i18nT";
 import { source } from "../source";
 
 /**
@@ -18,7 +19,8 @@ export const [projectTitle, setProjectTitle] = createSignal<string | null>(null)
  */
 export const [dirty, setDirty] = createSignal(false);
 /** The project's clean display name (no unsaved marker); shared with popouts. */
-export const projectDisplayName = () => projectTitle() ?? source()?.name ?? "Untitled project";
+export const projectDisplayName = () =>
+  projectTitle() ?? source()?.name ?? translate("projects", "project.untitled");
 /** The project's display name: the explicit title, else the current source's name. */
 export const projectName = () => projectDisplayName() + (dirty() ? " *" : "");
 /** Apply the project title (used when a remote window syncs its project name). */

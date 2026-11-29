@@ -1,5 +1,6 @@
 import { rowCount, rowsOf } from "../../lib/graph/table";
 import type { GraphScope } from "../../lib/graph";
+import { useNsT } from "../../lib/i18nT";
 import { tableScope } from "../../state/tables";
 import { openTable } from "../../state/workbench";
 import TableFigure from "./TableFigure";
@@ -21,6 +22,7 @@ export default function TableCard(props: {
   kind: string;
   rows: number[] | undefined;
 }) {
+  const t = useNsT("graphs");
   const rows = () => rowsOf(props.kind, props.rows);
   const count = () => rowCount(props.kind, rows());
 
@@ -37,14 +39,14 @@ export default function TableCard(props: {
         type="button"
         class="graph-node-open nodrag"
         data-testid="graph.table.open"
-        title="Edit the table rows in their own tab"
+        title={t("table.openTitle")}
         onPointerDown={(event) => event.stopPropagation()}
         onClick={(event) => {
           event.stopPropagation();
           openTable(tableScope(props.scope, props.node));
         }}
       >
-        {count()} row{count() === 1 ? "" : "s"} · Open
+        {t("table.open", { count: count() })}
       </button>
     </div>
   );

@@ -1,3 +1,4 @@
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Icon from "../Icon";
 import Tooltip from "../Tooltip";
 
@@ -13,33 +14,34 @@ export default function ZoomControls(props: {
   onFit: () => void;
   label: string;
 }) {
+  const t = useAnalyzerT();
   return (
     <div class="zoom-controls">
-      <Tooltip label="Zoom out">
+      <Tooltip label={t("menu.zoomOut")}>
         <button
           type="button"
           class="zoom-btn icon-btn"
-          aria-label="Zoom out"
+          aria-label={t("menu.zoomOut")}
           onClick={() => props.onZoomOut()}
         >
           <Icon name="magnifying-glass-minus" />
         </button>
       </Tooltip>
-      <Tooltip label="Zoom in">
+      <Tooltip label={t("menu.zoomIn")}>
         <button
           type="button"
           class="zoom-btn icon-btn"
-          aria-label="Zoom in"
+          aria-label={t("menu.zoomIn")}
           onClick={() => props.onZoomIn()}
         >
           <Icon name="magnifying-glass-plus" />
         </button>
       </Tooltip>
-      <Tooltip label="Fit to the whole window">
+      <Tooltip label={t("menu.fit")}>
         <button
           type="button"
           class="zoom-btn icon-btn"
-          aria-label="Fit to the whole window"
+          aria-label={t("menu.fit")}
           onClick={() => props.onFit()}
         >
           <Icon name="expand" />

@@ -1,0 +1,303 @@
+---
+import AnalysisTabs from "../../components/AnalysisTabs.tsx";
+import CopyButton from "../../components/CopyButton.tsx";
+import FeatureIcon from "../../components/FeatureIcon.astro";
+import FeatureSection from "../../components/FeatureSection.astro";
+import HeroVideo from "../../components/HeroVideo.tsx";
+import ImageDeck from "../../components/ImageDeck.tsx";
+import { locales, type AppLocale } from "../../i18n/locales";
+import { tl } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { analysisTabs, exportCards, sourceCards } from "../../lib/feature-content";
+import { localeHref } from "../../lib/i18n";
+import { readPackageVersion } from "../../lib/repo";
+import { link, REPO } from "../../lib/site";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as AppLocale;
+const t = (key: Parameters<typeof tl>[1]) => tl(locale, key);
+const version = readPackageVersion();
+const releaseUrl = `${REPO}/releases/latest`;
+const docsHref = localeHref(locale, "docs/");
+
+const cliSnippet = `hey-listen-cli analyze call.flac --tool tempo --json`;
+const mcpSnippet = `{
+  "mcpServers": {
+    "hey-listen": { "command": "heylisten-mcp" }
+  }
+}`;
+const tree = `hey-listen/
+  src/         SolidJS frontend
+  src-tauri/   Rust core, CLI, and MCP
+  docs/        manual and design notes
+  landing/     this page`;
+---
+
+<BaseLayout title={t("meta.homeTitle")} description={t("meta.homeDescription")} locale={locale}>
+  <section class="hero" id="home">
+    <div class="hero-film-wrap">
+      <HeroVideo client:load videoId="1250801590" alt={t("hero.filmAlt")} />
+      <p class="hero-film-credit">
+        {t("hero.music")}{" "}
+        <a
+          href="https://commons.wikimedia.org/wiki/File:Grieg_Holberg_Suite_1_Praeludium.ogg"
+          target="_blank"
+          rel="noopener"
+        >
+          Edvard Grieg, Holberg Suite, Praeludium
+        </a>{" "}
+        (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">
+          CC BY-SA 3.0
+        </a>)
+      </p>
+    </div>
+
+    <div class="container hero-copy">
+      <p class="eyebrow">{t("hero.eyebrow")}</p>
+      <h1>{t("hero.titleLead")}<br /><span>{t("hero.titleAccent")}</span></h1>
+      <p class="hero-lede">{t("hero.lede")}</p>
+      <div class="hero-actions">
+        <a class="button" href="#download">{t("hero.download")}</a>
+        <a class="button button--ghost" href={docsHref}>{t("hero.manual")}</a>
+      </div>
+      <p class="hero-meta">{t("hero.meta")}</p>
+    </div>
+  </section>
+
+  <section class="brief container" aria-labelledby="brief-title">
+    <h2 id="brief-title" class="sr-only">{t("brief.title")}</h2>
+    <p class="brief-lede">{t("brief.lede")}</p>
+
+    <div class="notes">
+      <article class="note">
+        <span class="note__icon" aria-hidden="true"><FeatureIcon name="development" /></span>
+        <div>
+          <h3>{t("brief.devTitle")}</h3>
+          <p>{t("brief.devBody")}</p>
+        </div>
+      </article>
+      <article class="note">
+        <span class="note__icon" aria-hidden="true"><FeatureIcon name="ai" /></span>
+        <div>
+          <h3>{t("brief.aiTitle")}</h3>
+          <p>{t("brief.aiBody")}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="features" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">{t("features.eyebrow")}</p>
+        <h2 id="features-title">{t("features.title")}</h2>
+        <p>{t("features.lede")}</p>
+      </header>
+
+      <FeatureSection
+        id="sources"
+        label={t("features.sources.label")}
+        icon="source"
+        title={t("features.sources.title")}
+      >
+        <p>{t("features.sources.body")}</p>
+        <ul class="points">
+          <li>{t("features.sources.p1")}</li>
+          <li>{t("features.sources.p2")}</li>
+          <li>{t("features.sources.p3")}</li>
+        </ul>
+        <p>
+          <a class="text-link" href={localeHref(locale, "docs/002-sources/")}>
+            {t("features.sources.link")}
+          </a>
+        </p>
+
+        <ImageDeck
+          client:visible
+          slot="media"
+          cards={sourceCards(locale)}
+          label={t("features.sources.deck")}
+          locale={locale}
+        />
+      </FeatureSection>
+
+      <FeatureSection
+        id="analysis"
+        label={t("features.analysis.label")}
+        icon="analysis"
+        title={t("features.analysis.title")}
+      >
+        <p>{t("features.analysis.body")}</p>
+        <ul class="points">
+          <li>{t("features.analysis.p1")}</li>
+          <li>{t("features.analysis.p2")}</li>
+          <li>{t("features.analysis.p3")}</li>
+        </ul>
+        <p>
+          <a class="text-link" href={localeHref(locale, "docs/005-analyzers/")}>
+            {t("features.analysis.link")}
+          </a>
+        </p>
+
+        <figure slot="media" class="shot-frame">
+          <img
+            src={link("images/analysis-workbench.png")}
+            alt={t("features.analysis.imgAlt")}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{t("features.analysis.caption")}</figcaption>
+        </figure>
+
+        <AnalysisTabs client:visible slot="below" tabs={analysisTabs(locale)} locale={locale} />
+      </FeatureSection>
+
+      <FeatureSection
+        id="graphs"
+        label={t("features.graphs.label")}
+        icon="graph"
+        title={t("features.graphs.title")}
+        reverse
+      >
+        <p>{t("features.graphs.body")}</p>
+        <ul class="points">
+          <li>{t("features.graphs.p1")}</li>
+          <li>{t("features.graphs.p2")}</li>
+          <li>{t("features.graphs.p3")}</li>
+        </ul>
+        <p>
+          <a class="text-link" href={localeHref(locale, "docs/004-graphs/")}>
+            {t("features.graphs.link")}
+          </a>
+        </p>
+
+        <figure slot="media" class="shot-frame">
+          <img
+            src={link("manual-assets/004-filter.png")}
+            alt={t("features.graphs.imgAlt")}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{t("features.graphs.caption")}</figcaption>
+        </figure>
+      </FeatureSection>
+
+      <FeatureSection
+        id="agents"
+        label={t("features.agents.label")}
+        icon="terminal"
+        title={t("features.agents.title")}
+      >
+        <p>
+          {t("features.agents.body")}<code>hey-listen-cli</code>.
+        </p>
+        <ul class="points">
+          <li>{t("features.agents.p1")}</li>
+          <li>{t("features.agents.p2")}</li>
+          <li>{t("features.agents.p3")}</li>
+        </ul>
+        <p><a class="text-link" href={docsHref}>{t("features.agents.link")}</a></p>
+
+        <div slot="media" class="code-stack">
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span>{t("features.agents.shell")}</span>
+              <CopyButton client:visible text={cliSnippet} />
+            </div>
+            <pre><code>{cliSnippet}</code></pre>
+          </div>
+          <div class="code-card">
+            <div class="code-card__bar">
+              <span>{t("features.agents.mcp")}</span>
+              <CopyButton client:visible text={mcpSnippet} />
+            </div>
+            <pre><code>{mcpSnippet}</code></pre>
+          </div>
+          <p class="code-note">{t("features.agents.note")}</p>
+        </div>
+      </FeatureSection>
+
+      <FeatureSection
+        id="export"
+        label={t("features.export.label")}
+        icon="export"
+        title={t("features.export.title")}
+        reverse
+      >
+        <p>
+          {t("features.export.bodyBefore")}<code>.heyl</code>{t("features.export.bodyAfter")}
+        </p>
+        <ul class="points">
+          <li>{t("features.export.p1")}</li>
+          <li>{t("features.export.p2")}</li>
+          <li>{t("features.export.p3")}</li>
+        </ul>
+        <p>
+          <a class="text-link" href={localeHref(locale, "docs/009-projects/")}>
+            {t("features.export.link")}
+          </a>
+        </p>
+
+        <div slot="media">
+          <ImageDeck
+            client:visible
+            cards={exportCards(locale)}
+            variant="panel"
+            label={t("features.export.deck")}
+            locale={locale}
+          />
+        </div>
+      </FeatureSection>
+
+      <FeatureSection
+        id="open"
+        label={t("features.open.label")}
+        icon="open"
+        title={t("features.open.title")}
+      >
+        <p>{t("features.open.body")}</p>
+        <ul class="points">
+          <li>{t("features.open.p1")}</li>
+          <li>{t("features.open.p2")}</li>
+          <li>{t("features.open.p3")}</li>
+        </ul>
+        <p>
+          <a class="text-link" href={REPO} target="_blank" rel="noopener">
+            {t("features.open.link")}
+          </a>
+        </p>
+
+        <div slot="media" class="code-card code-card--tree">
+          <div class="code-card__bar">
+            <span>{t("features.open.repo")}</span>
+          </div>
+          <pre><code>{tree}</code></pre>
+        </div>
+      </FeatureSection>
+    </div>
+  </section>
+
+  <section class="download" id="download" aria-labelledby="download-title">
+    <div class="container download-inner">
+      <p class="eyebrow">{t("download.eyebrow")}</p>
+      <h2 id="download-title">{t("download.title")}</h2>
+      <p class="download-lede">{t("download.lede")}</p>
+      <div class="download-actions">
+        <a class="button button--large" href={releaseUrl}>
+          {t("download.action")}
+          <span class="button-version">v{version}</span>
+        </a>
+        <a class="button button--ghost" href={docsHref}>{t("download.manual")}</a>
+      </div>
+      <ul class="download-facts">
+        <li>{t("download.f1")}</li>
+        <li>{t("download.f2")}</li>
+        <li>{t("download.f3")}</li>
+      </ul>
+      <p class="download-note">{t("download.note")}</p>
+    </div>
+  </section>
+</BaseLayout>

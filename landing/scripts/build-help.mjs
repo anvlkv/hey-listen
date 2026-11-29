@@ -22,7 +22,9 @@ const LANDING = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ROOT = path.resolve(LANDING, "..");
 const OUT_DIR = path.join(LANDING, "help-dist");
 const DEST = path.join(ROOT, "public", "help");
-const ENTRY = path.join(DEST, "docs", "index.html");
+/** The locales the manual ships in; each has its own `/help/{locale}/docs/` tree. */
+const LOCALES = ["en", "ru", "zh-CN"];
+const ENTRY = path.join(DEST, "en", "docs", "index.html");
 
 /** The trees whose edits make the bundled copy stale (`docs/manual` is the source). */
 const INPUTS = [
@@ -75,7 +77,14 @@ run("astro.mjs", ["build"], { LANDING_HELP: "1", PUBLIC_HELP: "1" });
 // bundle — the landing's own pages, screenshots and hero film stay out of it.
 rmSync(DEST, { recursive: true, force: true });
 mkdirSync(path.join(DEST, "_astro"), { recursive: true });
-cpSync(path.join(OUT_DIR, "docs"), path.join(DEST, "docs"), { recursive: true });
+for (const locale of LOCALES) {
+  const from = path.join(OUT_DIR, locale, "docs");
+  if (!existsSync(from)) {
+    console.error(`help: ${locale} manual is missing from the build`);
+    process.exit(1);
+  }
+  cpSync(from, path.join(DEST, locale, "docs"), { recursive: true });
+}
 cpSync(path.join(OUT_DIR, "manual-assets"), path.join(DEST, "manual-assets"), {
   recursive: true,
 });
@@ -93,7 +102,7 @@ const collect = (dir) => {
     }
   }
 };
-collect(path.join(DEST, "docs"));
+for (const locale of LOCALES) collect(path.join(DEST, locale, "docs"));
 if (assets.size === 0) {
   console.error("help: the built chapters reference no assets — the build is broken");
   process.exit(1);

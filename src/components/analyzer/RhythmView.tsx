@@ -2,6 +2,7 @@ import { SolidUplot, type UplotPluginFactory } from "@dschz/solid-uplot";
 import { cursor, type TooltipProps } from "@dschz/solid-uplot/plugins";
 import { tooltip } from "./tooltipPlugins";
 import { createMemo, createSignal, Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import ChartTooltip from "./ChartTooltip";
 import Readout from "./Readout";
 import ReframeMenu, { type ReframeTarget } from "./ReframeMenu";
@@ -32,13 +33,6 @@ import {
 } from "../../state/analyzer";
 
 type MarkerKind = "beats" | "onsets" | "downbeats";
-
-/** The event kinds a rhythm view can draw, with the copy the legend names them by. */
-const MARKER_LABEL: Record<MarkerKind, string> = {
-  onsets: "onset",
-  beats: "beat",
-  downbeats: "downbeat",
-};
 
 interface MarkerSet {
   kind: MarkerKind;
@@ -156,6 +150,7 @@ export default function RhythmView(props: {
   id: AnalyzerId;
   analysis: AnalysisHandle<AnyAnalysisResult>;
 }) {
+  const t = useAnalyzerT();
   const config = () => analyzerById(props.id).view as RhythmViewConfig;
   const result = () => props.analysis.result() as RhythmResult | null;
   const zoom = createUplotZoom("time");
@@ -180,7 +175,7 @@ export default function RhythmView(props: {
     const theme = chartTheme();
     return config().markers.map((kind) => ({
       kind,
-      label: MARKER_LABEL[kind],
+      label: t(`rhythm.${kind}`),
       times: kind === "onsets" ? r.onsetTimes : kind === "beats" ? r.beatTimes : r.downbeatTimes,
       color: theme[MARKER_FIELD[kind]],
       width: MARKER_WIDTH[kind],
@@ -189,7 +184,7 @@ export default function RhythmView(props: {
 
   /** The envelope and every marker set, each mapped to its theme colour. */
   const legend = (): ChartLegendEntry[] => [
-    { label: "onset strength", color: chartTheme().series },
+    { label: t("legend.onsetStrength"), color: chartTheme().series },
     ...markers().map((marker) => ({
       label: marker.label,
       color: marker.color,
@@ -207,27 +202,27 @@ export default function RhythmView(props: {
 
   /** The legend's trailing fact: which marks are drawn, and that downbeats are heavier. */
   const markerNote = () =>
-    config().markers.includes("downbeats") ? "downbeats drawn heavier" : undefined;
+    config().markers.includes("downbeats") ? t("legend.downbeatsHeavier") : undefined;
 
   return (
     <div class="analyzer-chart">
       <div class="analyzer-readouts">
-        <Show when={result()} fallback={<Readout label="Tempo" value="—" />}>
+        <Show when={result()} fallback={<Readout label={t("readout.tempo")} value="—" />}>
           {(r) => (
             <>
               <Readout
-                label="Tempo"
+                label={t("readout.tempo")}
                 value={r().bpm > 0 ? `${r().bpm.toFixed(1)} BPM` : "—"}
-                title="Estimated tempo"
+                title={t("rhythm.tempoTip")}
               />
               <Readout
-                label="Confidence"
+                label={t("readout.confidence")}
                 value={`${(r().confidence * 100).toFixed(0)}%`}
-                title="Tempo estimate confidence"
+                title={t("rhythm.confidenceTip")}
               />
-              <Readout label="Onsets" value={`${r().onsetTimes.length}`} />
-              <Readout label="Beats" value={`${r().beatTimes.length}`} />
-              <Readout label="Downbeats" value={`${r().downbeatTimes.length}`} />
+              <Readout label={t("readout.onset")} value={`${r().onsetTimes.length}`} />
+              <Readout label={t("readout.beats")} value={`${r().beatTimes.length}`} />
+              <Readout label={t("readout.downbeats")} value={`${r().downbeatTimes.length}`} />
             </>
           )}
         </Show>
@@ -236,11 +231,7 @@ export default function RhythmView(props: {
         <Show when={result()} fallback={<NoAudioState />}>
           <Show
             when={data()[0].length >= 2}
-            fallback={
-              <div class="analyzer-empty">
-                No onset activity in this window — try a longer window or a smaller FFT size.
-              </div>
-            }
+            fallback={<div class="analyzer-empty">{t("rhythm.noOnsets")}</div>}
           >
             <Show when={activeThemeId()} keyed>
               <SolidUplot
@@ -260,7 +251,7 @@ export default function RhythmView(props: {
                 series={[
                   {},
                   {
-                    label: "Onset strength",
+                    label: t("legend.onsetStrength"),
                     stroke: chartTheme().series,
                     width: 1,
                     fill: chartTheme().waveFill,
@@ -269,8 +260,8 @@ export default function RhythmView(props: {
                 ]}
                 scales={{ x: { time: false }, y: { range: paddedYRange } }}
                 axes={[
-                  { ...chartAxisStyle(), label: "time (s)" },
-                  { ...chartAxisStyle(), label: "onset strength" },
+                  { ...chartAxisStyle(), label: t("axis.time") },
+                  { ...chartAxisStyle(), label: t("rhythm.onsetStrengthAxis") },
                 ]}
               />
             </Show>
@@ -279,14 +270,14 @@ export default function RhythmView(props: {
       </UplotChartPlot>
       <ChartLegend entries={legend()} note={markerNote()} />
       <Show when={tempogram()}>
-        {(t) => (
+        {(tempo) => (
           <>
             {/* The tempogram's own legend names the curve and the chosen rate (M36). */}
             <ChartLegend
               entries={[
-                { label: "tempo salience (autocorrelation)", color: chartTheme().series },
+                { label: t("legend.tempoSalience"), color: chartTheme().series },
                 {
-                  label: "chosen tempo",
+                  label: t("legend.chosenTempo"),
                   color: chartTheme().reference,
                   kind: "dashed",
                   value: result()?.bpm ? `${result()!.bpm.toFixed(1)} BPM` : null,
@@ -298,11 +289,11 @@ export default function RhythmView(props: {
                 <SolidUplot
                   autoResize
                   pluginBus={analyzerBus}
-                  data={[t().bpm, t().salience]}
+                  data={[tempo().bpm, tempo().salience]}
                   series={[
                     {},
                     {
-                      label: "Salience",
+                      label: t("rhythm.salience"),
                       stroke: chartTheme().series,
                       width: 1,
                       fill: chartTheme().waveFill,
@@ -313,10 +304,10 @@ export default function RhythmView(props: {
                     y: { range: paddedYRange },
                   }}
                   axes={[
-                    { ...chartAxisStyle(), label: "BPM", size: X_AXIS_SIZE },
+                    { ...chartAxisStyle(), label: t("axis.bpm"), size: X_AXIS_SIZE },
                     {
                       ...chartAxisStyle(),
-                      label: "salience",
+                      label: t("axis.salience"),
                       size: Y_AXIS_SIZE,
                       space: Y_AXIS_SPACE,
                     },

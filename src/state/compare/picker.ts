@@ -1,6 +1,7 @@
 import { createSignal } from "solid-js";
 import type { SavedComparisonInfo } from "../../bindings/SavedComparisonInfo";
 import { invoke } from "../../lib/ipc";
+import { translate } from "../../lib/i18nT";
 import type { AnalyzerId } from "../analyzer";
 import { dockApi } from "../workbench";
 import { comparePanelId } from "./id";
@@ -83,9 +84,7 @@ export function closeComparePicker() {
 export async function chooseCompareReference(tool: AnalyzerId, id: string | null = null) {
   const [targets, saved] = await Promise.all([refreshCompareTargets(), refreshCompareSaved(tool)]);
   if (targets.length === 0 && saved.length === 0) {
-    showCompareNotice(
-      "A comparison needs two projects (or a saved comparison). Open another window (File → New Window), then compare again.",
-    );
+    showCompareNotice(translate("errors", "compare.needProjects"));
     return;
   }
   setPickerId(id);
@@ -109,7 +108,7 @@ export async function pickCompareTarget(tool: AnalyzerId, target: CompareTargetD
   const id = pickerId();
   closeComparePicker();
   if (!target.ready) {
-    showCompareNotice(`“${target.name}” has no audio source yet.`);
+    showCompareNotice(translate("errors", "compare.noSource", { name: target.name }));
     return;
   }
   if (id) {
@@ -159,7 +158,7 @@ export async function updateFromOpenReference(tool: AnalyzerId, id: string): Pro
 
 /** A project's one-line shape label (`48 kHz · 1 ch · 12.4 s`). */
 export function shapeLabel(source: CompareTargetDto["source"]): string {
-  if (!source) return "no source";
+  if (!source) return translate("compare", "picker.noSource");
   const rate =
     source.sampleRate >= 1000
       ? `${(source.sampleRate / 1000).toFixed(1)} kHz`
@@ -170,7 +169,7 @@ export function shapeLabel(source: CompareTargetDto["source"]): string {
 
 /** A target's analysis window label (`0.00–2.40 s`). */
 export function targetWindowLabel(target: CompareTargetDto): string {
-  if (!target.window) return "window —";
+  if (!target.window) return translate("compare", "picker.noWindow");
   const { start, end } = target.window;
   return `${start.toFixed(2)}–${end.toFixed(2)} s`;
 }

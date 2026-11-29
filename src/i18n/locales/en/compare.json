@@ -1,0 +1,174 @@
+{
+  "tab": {
+    "emptyTitle": "Compare with another project",
+    "emptyHint": "A comparison needs two projects — or a saved comparison. Open another window (File → New Window), then pick it here.",
+    "choose": "Choose a project…",
+    "waiting": "Waiting for the reference project…",
+    "retry": "Retry",
+    "comparing": "Comparing…",
+    "comparingElapsed": "Comparing… {{seconds}} s",
+    "title": "Compare: {{tool}} — {{a}} ↔ {{b}}",
+    "aFallback": "A",
+    "bFallback": "B"
+  },
+  "header": {
+    "compare": "Compare: {{tool}}",
+    "aligned": "Aligned",
+    "gridsDiffer": "Grids differ",
+    "filtersDiffer": "Filters differ",
+    "referenceClosed": "Reference closed",
+    "savedReference": "Saved reference",
+    "referenceAria": "Reference project",
+    "savedOption": "Saved: {{name}}",
+    "noSourceOption": "{{name}} (no source)",
+    "closedOption": "{{name}} (closed)",
+    "showReference": "Show reference",
+    "openReference": "Open reference",
+    "showReferenceTitle": "Bring the reference project's window to the front",
+    "openReferenceTitle": "Open the reference project in its own window",
+    "fineTune": "Fine-tune B",
+    "reset": "Reset",
+    "thisProject": "this project",
+    "channelMix": "mix",
+    "channelLeft": "L",
+    "channelRight": "R",
+    "channelNumber": "ch {{number}}"
+  },
+  "picker": {
+    "title": "Compare with…",
+    "close": "Close",
+    "hint": "Pick another open project, or one of this project's saved comparisons. Each side keeps its own source, filter, analysis window and params — the comparison is read-only.",
+    "saved": "Saved: {{name}}",
+    "savedHint": "“{{name}}” is open — pick it above to reconnect live (the saved snapshot stays as it was).",
+    "noSourceTitle": "This project has no audio source yet",
+    "filtered": "filtered",
+    "empty": "No other project is open and this project has no saved comparison. Use File → New Window, then compare again.",
+    "noSource": "no source",
+    "noWindow": "window —"
+  },
+  "legend": {
+    "a": "A · {{name}}",
+    "b": "B · {{name}}",
+    "delta": "Δ (B − A)",
+    "thisProject": "this project",
+    "reference": "reference"
+  },
+  "notices": {
+    "saved": "Saved reference — the reference from the last saved comparison. Pick a live project to reconnect.",
+    "closed": "Reference project closed — showing the last result. Live updates are stopped.",
+    "clipped": "The windows differ — the delta is clipped to the shorter window, and the other envelope is sampled at this side's bucket times.",
+    "regridded": "The reference audio is stored with the comparison, so it was re-analysed on this window's grid.",
+    "noFragment": "This saved reference has no stored audio (saved before v8), so it is shown on its own grid.",
+    "update": "The reference project is open, so the comparison can be refreshed from it.",
+    "updateAction": "Update from the open reference",
+    "noMeeting": "The shifted windows do not meet — adjust the fine-tune offset",
+    "commonSpan": "Delta over the common span {{span}}",
+    "mismatchAligned": "The two results share a grid, so B − A is computed.",
+    "mismatchLine": "{{key}}: {{a}} → {{b}}",
+    "dismissAll": "Dismiss all",
+    "dismiss": {
+      "saved": "Dismiss the saved-reference notice",
+      "closed": "Dismiss the reference-closed notice",
+      "error": "Dismiss the error notice",
+      "span": "Dismiss the common-span notice",
+      "clipped": "Dismiss the clipping notice",
+      "mismatch": "Dismiss the differing-settings notice",
+      "regridded": "Dismiss the re-gridded notice",
+      "no-fragment": "Dismiss the no-stored-audio notice",
+      "update": "Dismiss the update-reference notice"
+    },
+    "mismatch_one": "{{count}} setting differs — open to see it",
+    "mismatch_other": "{{count}} settings differ — open to see them"
+  },
+  "readouts": {
+    "field": "Field",
+    "noComparable": "No comparable values in this window.",
+    "noDelta": "No delta: {{reasons}}.",
+    "fields": {
+      "peak": "Peak",
+      "rms": "RMS",
+      "peakDb": "Peak (dB)",
+      "rmsDb": "RMS (dB)",
+      "lufs": "Integrated",
+      "lra": "LRA"
+    }
+  },
+  "series": {
+    "deltaMean": "Δ mean",
+    "maxAbs": "max |Δ|",
+    "pairs": "Pairs",
+    "correlation": "r",
+    "correlationTitle": "Pearson correlation between A and B over the matched frames",
+    "deltaLine": "Δ line",
+    "noResult": "This project has no result for the window."
+  },
+  "spectrum": {
+    "bins": "Bins",
+    "curve": "Curve",
+    "correlationTitle": "Pearson correlation between A and B over the matched bins",
+    "curveTitle": "The quantity the chart and the Δ line plot",
+    "noSpectrum": "This project has no spectrum for the window."
+  },
+  "waveform": {
+    "buckets": "Buckets",
+    "peakA": "Peak A",
+    "peakB": "Peak B",
+    "aPeak": "A peak",
+    "bPeak": "B peak",
+    "legendNote": "Each side is anchored at its own window start; δ shifts the reference",
+    "noWaveform": "This project has no waveform for the window."
+  },
+  "events": {
+    "legendNote": "A above · B below · linked = matched · dashed = one side only",
+    "matched": "{{count}} matched",
+    "onlyA": "{{count}} only A",
+    "onlyB": "{{count}} only B",
+    "meanDt": "mean |Δt| {{value}}",
+    "summary": "{{matched}} · {{onlyA}} · {{onlyB}}",
+    "kinds": {
+      "onsets": "Onsets",
+      "beats": "Beats",
+      "downbeats": "Downbeats"
+    }
+  },
+  "matrix": {
+    "grid": "Grid",
+    "legendNote": "A and B share one colour range; Δ is centred on zero",
+    "noDelta": "No delta.",
+    "noValues": "No values.",
+    "gridsDiffer": "Grids differ — A and B are drawn separately; no Δ.",
+    "noGrid": "This project has no grid for the window.",
+    "bMinusA": "B − A"
+  },
+  "modulation": {
+    "amMean": "Δ AM mean",
+    "amMax": "Δ AM max",
+    "fmMean": "Δ FM mean",
+    "fmMax": "Δ FM max",
+    "empty": "No modulation above the floor in this window — widen it or choose material with a changing level or pitch.",
+    "noSpectrum": "This project has no modulation spectrum.",
+    "delta": "{{band}} Δ: mean {{mean}} · max |Δ| {{max}} · {{bins}} bins"
+  },
+  "notes": {
+    "matched": "Matched {{count}}",
+    "onlyA": "Only A {{count}}",
+    "onlyB": "Only B {{count}}",
+    "meanDt": "mean |Δt| {{value}}",
+    "legendNote": "A above · B below · dashed = one side only",
+    "rowA": "A only",
+    "rowB": "B only",
+    "headers": {
+      "aStart": "A start",
+      "bStart": "B start",
+      "dt": "Δt",
+      "aDuration": "A duration",
+      "bDuration": "B duration",
+      "durationDelta": "Δduration",
+      "aRms": "A RMS",
+      "bRms": "B RMS",
+      "rmsDelta": "Δ RMS"
+    },
+    "empty": "No detected notes to compare in this window — lower Gate or widen the window."
+  },
+  "referenceStrip": "ref {{span}}"
+}

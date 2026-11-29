@@ -1,5 +1,6 @@
 import { NumberField } from "@kobalte/core/number-field";
 import { Switch } from "@kobalte/core/switch";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Hint from "../Hint";
 import SelectField from "../SelectField";
 import Tooltip from "../Tooltip";
@@ -7,7 +8,6 @@ import SharedModelParams from "./SharedModelParams";
 import { createNumberDrag } from "../../lib/dragNumber";
 import {
   ANALYSIS_RATES,
-  FFT_SIZE_HELP,
   FFT_SIZES,
   HOP_OPTIONS,
   WINDOW_FNS,
@@ -34,15 +34,39 @@ import {
  *
  */
 export default function SharedParamsForm() {
+  const t = useAnalyzerT();
   const fftOptions = FFT_SIZES.map((size) => ({ value: size, label: `${size}` }));
-  const hopOptions = HOP_OPTIONS.map((option) => ({ value: option.value, label: option.label }));
+  const hopOptions = () =>
+    HOP_OPTIONS.map((option) => ({
+      value: option.value,
+      label: t(`shared.hopOptions.${option.key}.label`),
+    }));
+  const windowOptions = () =>
+    WINDOW_FNS.map((option) => ({
+      value: option.value,
+      label: t(`shared.windowFns.${option.key}.label`),
+    }));
+  const rateOptions = () =>
+    ANALYSIS_RATES.map((option) => ({
+      value: option.value,
+      label: t(`shared.rates.${option.key}.label`),
+    }));
 
   // "When to use which" help for the current choice, surfaced as each field's
-  // tooltip. The per-option copy lives in `state/analysis.ts`.
-  const fftHelp = () => FFT_SIZE_HELP[fftSize()];
-  const hopHelp = () => HOP_OPTIONS.find((option) => option.value === hop())?.help;
-  const windowHelp = () => WINDOW_FNS.find((option) => option.value === windowFn())?.help;
-  const rateHelp = () => ANALYSIS_RATES.find((option) => option.value === resampleTo())?.help;
+  // tooltip. The per-option copy lives in the `analyzers` catalogue.
+  const fftHelp = () => t(`shared.fftHelp.${fftSize()}`);
+  const hopHelp = () => {
+    const option = HOP_OPTIONS.find((entry) => entry.value === hop());
+    return option ? t(`shared.hopOptions.${option.key}.help`) : undefined;
+  };
+  const windowHelp = () => {
+    const option = WINDOW_FNS.find((entry) => entry.value === windowFn());
+    return option ? t(`shared.windowFns.${option.key}.help`) : undefined;
+  };
+  const rateHelp = () => {
+    const option = ANALYSIS_RATES.find((entry) => entry.value === resampleTo());
+    return option ? t(`shared.rates.${option.key}.help`) : undefined;
+  };
 
   // The frequency-range fields also accept drag-to-adjust (M7).
   const freqMinDrag = createNumberDrag({
@@ -61,55 +85,60 @@ export default function SharedParamsForm() {
   return (
     <div class="params-form">
       <div class="params-heading">
-        Shared params <span class="params-dim">synced across tools</span>
+        {t("shared.heading")} <span class="params-dim">{t("shared.synced")}</span>
       </div>
 
       <Tooltip label={fftHelp()}>
         <label class="params-field">
-          <span class="params-label">FFT size</span>
+          <span class="params-label">{t("shared.fftSize")}</span>
           <SelectField
             options={fftOptions}
             value={fftSize()}
             onChange={setFftSize}
-            label="FFT size"
+            label={t("shared.fftSize")}
           />
         </label>
       </Tooltip>
 
       <Tooltip label={hopHelp()}>
         <label class="params-field">
-          <span class="params-label">Hop / overlap</span>
-          <SelectField options={hopOptions} value={hop()} onChange={setHop} label="Hop / overlap" />
+          <span class="params-label">{t("shared.hop")}</span>
+          <SelectField
+            options={hopOptions()}
+            value={hop()}
+            onChange={setHop}
+            label={t("shared.hop")}
+          />
         </label>
       </Tooltip>
 
       <Tooltip label={windowHelp()}>
         <label class="params-field">
-          <span class="params-label">Window</span>
+          <span class="params-label">{t("shared.window")}</span>
           <SelectField
-            options={WINDOW_FNS}
+            options={windowOptions()}
             value={windowFn()}
             onChange={setWindowFn}
-            label="Window function"
+            label={t("shared.windowLabel")}
           />
         </label>
       </Tooltip>
 
       <Tooltip label={rateHelp()}>
         <label class="params-field">
-          <span class="params-label">Analysis rate</span>
+          <span class="params-label">{t("shared.analysisRate")}</span>
           <SelectField
-            options={ANALYSIS_RATES}
+            options={rateOptions()}
             value={resampleTo()}
             onChange={setResampleTo}
-            label="Analysis sample rate"
+            label={t("shared.analysisRateLabel")}
           />
         </label>
       </Tooltip>
 
       <div class="params-field">
-        <span class="params-label">Randomized overlap</span>
-        <Tooltip label="Average a second STFT offset by half a hop (breaks the frame grid)">
+        <span class="params-label">{t("shared.randomized")}</span>
+        <Tooltip label={t("shared.randomizedHelp")}>
           <Switch
             class="params-switch"
             checked={randomizedOverlap()}
@@ -123,9 +152,9 @@ export default function SharedParamsForm() {
         </Tooltip>
       </div>
 
-      <Tooltip label="Band-limit spectral tools to this Hz range (0 Hz max means up to Nyquist). Pitch tools use their own Min f0 / Max f0 in the tool params.">
+      <Tooltip label={t("shared.frequencyRangeHelp")}>
         <div class="params-field params-range">
-          <span class="params-label">Frequency range</span>
+          <span class="params-label">{t("shared.frequencyRange")}</span>
           <div class="params-range-inputs">
             <NumberField
               class="params-num"
@@ -137,7 +166,7 @@ export default function SharedParamsForm() {
             >
               <NumberField.Input
                 class={`src-num num-drag${freqMinDrag.dragging() ? " num-dragging" : ""}`}
-                aria-label="Minimum frequency (Hz)"
+                aria-label={t("shared.minFreq")}
                 {...freqMinDrag.handlers}
               />
             </NumberField>
@@ -152,8 +181,8 @@ export default function SharedParamsForm() {
             >
               <NumberField.Input
                 class={`src-num num-drag${freqMaxDrag.dragging() ? " num-dragging" : ""}`}
-                placeholder="Nyquist"
-                aria-label="Maximum frequency (Hz)"
+                placeholder={t("shared.nyquist")}
+                aria-label={t("shared.maxFreq")}
                 {...freqMaxDrag.handlers}
               />
             </NumberField>
@@ -164,7 +193,7 @@ export default function SharedParamsForm() {
 
       <SharedModelParams />
 
-      <Hint>0 Hz max = Nyquist. The band limit applies to spectral tools.</Hint>
+      <Hint>{t("shared.hint")}</Hint>
     </div>
   );
 }

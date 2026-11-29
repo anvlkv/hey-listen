@@ -1,10 +1,11 @@
 import type { LoadedProjectDto } from "../../bindings/LoadedProjectDto";
 import { invoke } from "../../lib/ipc";
 import { pcmStream } from "../../lib/pcmStream";
+import { translate } from "../../lib/i18nT";
 import { applySharedParams } from "../analysis";
 import { loadToolOptions, seedResults } from "../analyzer";
 import {
-  KIND_LABEL,
+  captureKindLabel,
   recording,
   setChoice,
   setDeviceId,
@@ -78,26 +79,26 @@ function fileProbe(path: string, loaded: LoadedProjectDto): ProbeInfo {
 }
 
 function sourceName(descriptor: SourceDescriptorDto | null): string {
-  if (!descriptor) return "Source";
+  if (!descriptor) return translate("projects", "source.fallbackName");
   switch (descriptor.kind) {
     case "file":
-      return descriptor.path ? basename(descriptor.path) : "Audio file";
+      return descriptor.path ? basename(descriptor.path) : translate("projects", "kinds.file");
     case "synth":
-      return "Synth";
+      return translate("projects", "source.synthName");
     default:
-      return KIND_LABEL[descriptor.kind as CaptureKind] ?? descriptor.kind;
+      return captureKindLabel(descriptor.kind as CaptureKind);
   }
 }
 
 function sourceDetail(descriptor: SourceDescriptorDto | null): string {
-  if (!descriptor) return "project audio";
+  if (!descriptor) return translate("projects", "source.detailProject");
   switch (descriptor.kind) {
     case "file":
-      return "file";
+      return translate("projects", "source.detailFile");
     case "synth":
-      return "fundsp synth";
+      return translate("projects", "source.detailSynth");
     default:
-      return "live capture";
+      return translate("projects", "source.detailLive");
   }
 }
 

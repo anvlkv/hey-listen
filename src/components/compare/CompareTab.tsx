@@ -1,6 +1,7 @@
 import { createEffect, Match, on, Show, Switch, untrack } from "solid-js";
 import Button from "../Button";
 import EmptyState from "../EmptyState";
+import { useNsT } from "../../lib/i18nT";
 import CompareHeader from "./CompareHeader";
 import CompareNotices from "./CompareNotices";
 import CompareEvents from "./CompareEvents";
@@ -12,7 +13,8 @@ import CompareSeries from "./CompareSeries";
 import CompareSpectrum from "./CompareSpectrum";
 import CompareWaveform from "./CompareWaveform";
 import { compareTime } from "./time";
-import { analyzerById, type AnalyzerId } from "../../state/analyzer";
+import type { AnalyzerId } from "../../state/analyzer";
+import { analyzerTitle } from "../../state/analyzer/catalog";
 import { createComparison } from "../../state/compare/run";
 import { createCompareLive } from "../../state/compare/live";
 import { compareNotices, resetNotices } from "../../state/compare/notices";
@@ -43,6 +45,7 @@ export default function CompareTab(props: {
   offset: () => number;
   onOffset: (seconds: number) => void;
 }) {
+  const t = useNsT("compare");
   const binding = () => props.binding();
   /** Only a live reference is polled for markers / revision (M25.C hides B's markers). */
   const live = createCompareLive(() => (binding()?.kind === "live" ? binding()!.reference : null));
@@ -94,9 +97,11 @@ export default function CompareTab(props: {
     const api = dockApi();
     const panel = api?.getPanel(comparePanelId(props.tool, props.id));
     if (!api || !panel) return;
-    const title = `Compare: ${analyzerById(props.tool).title} — ${
-      comparison.a.project ?? "A"
-    } ↔ ${comparison.b.project ?? "B"}`;
+    const title = t("tab.title", {
+      tool: analyzerTitle(props.tool),
+      a: comparison.a.project ?? t("tab.aFallback"),
+      b: comparison.b.project ?? t("tab.bFallback"),
+    });
     if (panel.title === title) return;
     panel.api.setTitle(title);
     // The E2E hook is stamped by matching a tab's text to its title, so re-stamp after
@@ -116,7 +121,9 @@ export default function CompareTab(props: {
    */
   const comparingLabel = () => {
     const seconds = run.elapsed();
-    return seconds >= 1 ? `Comparing… ${Math.round(seconds)} s` : "Comparing…";
+    return seconds >= 1
+      ? t("tab.comparingElapsed", { seconds: Math.round(seconds) })
+      : t("tab.comparing");
   };
 
   return (
@@ -126,14 +133,14 @@ export default function CompareTab(props: {
         fallback={
           <EmptyState
             icon="⇄"
-            title="Compare with another project"
-            hint="A comparison needs two projects — or a saved comparison. Open another window (File → New Window), then pick it here."
+            title={t("tab.emptyTitle")}
+            hint={t("tab.emptyHint")}
             action={
               <Button
                 class="compare-btn"
                 onClick={() => void chooseCompareReference(props.tool, props.id)}
               >
-                Choose a project…
+                {t("tab.choose")}
               </Button>
             }
           />
@@ -147,7 +154,7 @@ export default function CompareTab(props: {
                 when={run.error()}
                 fallback={
                   <div class="analyzer-empty" data-testid="compare.loading">
-                    {run.loading() ? comparingLabel() : "Waiting for the reference project…"}
+                    {run.loading() ? comparingLabel() : t("tab.waiting")}
                   </div>
                 }
               >
@@ -155,7 +162,7 @@ export default function CompareTab(props: {
                   <div class="compare-error" data-testid="compare.error">
                     <div class="compare-error-text">{error()}</div>
                     <Button class="compare-btn" onClick={retry}>
-                      Retry
+                      {t("tab.retry")}
                     </Button>
                   </div>
                 )}

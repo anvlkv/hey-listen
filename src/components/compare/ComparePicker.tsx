@@ -1,6 +1,7 @@
 import { Dialog } from "@kobalte/core/dialog";
 import { For, Show } from "solid-js";
 import Icon from "../Icon";
+import { useNsT } from "../../lib/i18nT";
 import {
   closeComparePicker,
   compareNotice,
@@ -25,6 +26,7 @@ import {
  * shows a notice instead.
  */
 export default function ComparePicker() {
+  const t = useNsT("compare");
   const open = () => pickerTool() != null;
   /** An open project whose display name matches a saved reference (a reconnect hint). */
   const openMatch = (name: string) =>
@@ -36,15 +38,12 @@ export default function ComparePicker() {
         <Dialog.Overlay class="compare-overlay" />
         <Dialog.Content class="compare-dialog" data-testid="compare.picker">
           <header class="compare-dialog-head">
-            <Dialog.Title class="compare-dialog-title">Compare with…</Dialog.Title>
-            <Dialog.CloseButton class="about-close" aria-label="Close">
+            <Dialog.Title class="compare-dialog-title">{t("picker.title")}</Dialog.Title>
+            <Dialog.CloseButton class="about-close" aria-label={t("picker.close")}>
               <Icon name="xmark" />
             </Dialog.CloseButton>
           </header>
-          <Dialog.Description class="compare-dialog-hint">
-            Pick another open project, or one of this project's saved comparisons. Each side keeps
-            its own source, filter, analysis window and params — the comparison is read-only.
-          </Dialog.Description>
+          <Dialog.Description class="compare-dialog-hint">{t("picker.hint")}</Dialog.Description>
           <ul class="compare-targets">
             <For each={compareSaved()}>
               {(saved) => (
@@ -58,7 +57,9 @@ export default function ComparePicker() {
                       if (tool) void pickSavedComparison(tool, saved);
                     }}
                   >
-                    <span class="compare-target-name">Saved: {saved.referenceName}</span>
+                    <span class="compare-target-name">
+                      {t("picker.saved", { name: saved.referenceName })}
+                    </span>
                     <span class="compare-target-meta">
                       {shapeLabel(saved.source)} · {savedWindowLabel(saved)} · {saved.id}
                     </span>
@@ -66,8 +67,7 @@ export default function ComparePicker() {
                   <Show when={openMatch(saved.referenceName)}>
                     {(target) => (
                       <p class="compare-dialog-hint" data-testid="compare.saved.hint">
-                        “{target().name}” is open — pick it above to reconnect live (the saved
-                        snapshot stays as it was).
+                        {t("picker.savedHint", { name: target().name })}
                       </p>
                     )}
                   </Show>
@@ -82,7 +82,7 @@ export default function ComparePicker() {
                     class="compare-target"
                     data-testid={`compare.target.${target.label}`}
                     disabled={!target.ready}
-                    title={target.ready ? undefined : "This project has no audio source yet"}
+                    title={target.ready ? undefined : t("picker.noSourceTitle")}
                     onClick={() => {
                       const tool = pickerTool();
                       if (tool) void pickCompareTarget(tool, target);
@@ -91,7 +91,7 @@ export default function ComparePicker() {
                     <span class="compare-target-name">{target.name}</span>
                     <span class="compare-target-meta">
                       {shapeLabel(target.source)} · {targetWindowLabel(target)}
-                      {target.hasFilter ? " · filtered" : ""}
+                      {target.hasFilter ? ` · ${t("picker.filtered")}` : ""}
                     </span>
                   </button>
                 </li>
@@ -99,10 +99,7 @@ export default function ComparePicker() {
             </For>
           </ul>
           <Show when={compareTargets().length === 0 && compareSaved().length === 0}>
-            <p class="compare-dialog-hint">
-              No other project is open and this project has no saved comparison. Use File → New
-              Window, then compare again.
-            </p>
+            <p class="compare-dialog-hint">{t("picker.empty")}</p>
           </Show>
         </Dialog.Content>
       </Dialog.Portal>

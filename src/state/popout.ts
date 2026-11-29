@@ -1,5 +1,6 @@
 import { createSignal } from "solid-js";
 import { invoke } from "../lib/ipc";
+import { translate } from "../lib/i18nT";
 import { parseSystemScope } from "../lib/graph";
 import { isAnalyzerId } from "./analyzer/lookup";
 import { subsystems, type SubsystemScope } from "./subsystems";
@@ -36,7 +37,9 @@ export function isGraphView(view: string | undefined): boolean {
 /** A subsystem tab's window title: its user name, or a plain fallback when it is gone. */
 export function systemTitle(scope: SubsystemScope): string {
   const system = subsystems().find((item) => item.scope === scope);
-  return system ? `Subsystem · ${system.label}` : "Subsystem";
+  return system
+    ? translate("projects", "tabs.system", { label: system.label })
+    : translate("projects", "tabs.systemFallback");
 }
 
 /** A popout view's window title: a tool's title, or the subsystem's own title. */

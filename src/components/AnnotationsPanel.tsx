@@ -3,6 +3,7 @@ import Button from "./Button";
 import Icon from "./Icon";
 import ScrollArea from "./ScrollArea";
 import Tooltip from "./Tooltip";
+import { useNsT } from "../lib/i18nT";
 import {
   createAnnotation,
   defaultAnnotationTool,
@@ -33,6 +34,7 @@ import { AnnotationRow } from "./annotations/AnnotationRow";
  * recreated, and a plain value read inside the `<For>` mapper would not be reactive.
  */
 export default function AnnotationsPanel(props: { style?: JSX.CSSProperties }) {
+  const t = useNsT("annotations");
   const [expanded, setExpanded] = createSignal<Record<string, boolean>>({});
 
   const add = () => createAnnotation({ timeSecs: windowStart(), tool: defaultAnnotationTool() });
@@ -40,48 +42,48 @@ export default function AnnotationsPanel(props: { style?: JSX.CSSProperties }) {
   return (
     <aside class="app-annotations" data-testid="region.annotations" style={props.style}>
       <div class="annotations-header">
-        <span class="annotations-title">Annotations</span>
+        <span class="annotations-title">{t("panel.title")}</span>
         <span class="annotations-count" data-testid="annotations.count">
           {annotationsSorted().length}
         </span>
         <div class="annotations-header-actions">
-          <Tooltip label="Previous annotation">
+          <Tooltip label={t("panel.previous")}>
             <Button
               class="annotation-icon"
               data-testid="annotations.prev"
-              aria-label="Previous annotation"
+              aria-label={t("panel.previous")}
               disabled={annotationsSorted().length === 0}
               onClick={selectPreviousAnnotation}
             >
               <Icon name="chevron-up" />
             </Button>
           </Tooltip>
-          <Tooltip label="Next annotation">
+          <Tooltip label={t("panel.next")}>
             <Button
               class="annotation-icon"
               data-testid="annotations.next"
-              aria-label="Next annotation"
+              aria-label={t("panel.next")}
               disabled={annotationsSorted().length === 0}
               onClick={selectNextAnnotation}
             >
               <Icon name="chevron-down" />
             </Button>
           </Tooltip>
-          <Tooltip label="Add an annotation at the analysis window">
+          <Tooltip label={t("panel.add")}>
             <Button
               class="annotation-icon"
               data-testid="annotations.add"
-              aria-label="Add annotation"
+              aria-label={t("panel.addAria")}
               onClick={add}
             >
               <Icon name="plus" />
             </Button>
           </Tooltip>
-          <Tooltip label="Collapse the annotations panel">
+          <Tooltip label={t("panel.collapse")}>
             <Button
               class="annotation-icon"
               data-testid="annotations.collapse"
-              aria-label="Collapse the annotations panel"
+              aria-label={t("panel.collapseAria")}
               onClick={() => setAnnotationsPanelOpen(false)}
             >
               <Icon name="angle-right" />
@@ -95,9 +97,7 @@ export default function AnnotationsPanel(props: { style?: JSX.CSSProperties }) {
           when={annotationsSorted().length > 0}
           fallback={
             <div class="annotations-empty" data-testid="annotations.empty">
-              No annotations yet. Add one with <strong>+</strong> at the analysis window, drag a
-              span in the Timeline's annotation lane to mark a range, or right-click a chart and
-              choose “Add annotation here”.
+              {t("panel.empty")}
             </div>
           }
         >

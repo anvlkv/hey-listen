@@ -16,13 +16,9 @@ import {
 import type { CompareLiveHandle } from "../../state/compare/live";
 import type { CompareBinding } from "../../state/compare/views";
 import type { CompareSideDto, ComparisonDto } from "../../state/compare/types";
-import {
-  NO_FRAGMENT_NOTE,
-  REGRIDDED_NOTE,
-  mismatchSummary,
-  spanLabel,
-} from "../../state/compare/notices";
+import { mismatchSummary, spanLabel } from "../../state/compare/notices";
 import { compareSideColor } from "./palette";
+import { useNsT, type Translate } from "../../lib/i18nT";
 
 /** The select value that reconnects the compare view to the project's saved snapshot. */
 const SAVED_VALUE = "__saved__";
@@ -52,6 +48,7 @@ export default function CompareHeader(props: {
   onBindingChange: (binding: CompareBinding) => void;
   onRetry: () => void;
 }) {
+  const t = useNsT("compare");
   // The picker's options are the live projects (refreshed when the header mounts), plus
   // this tool's latest saved comparison. Several saved comparisons may exist; the full
   // picker (tab menu / toolbar) lists them all.
@@ -71,7 +68,7 @@ export default function CompareHeader(props: {
   const options = createMemo(() => {
     const targets = compareTargets().map((target) => ({
       value: target.label,
-      label: `${target.name}${target.ready ? "" : " (no source)"}`,
+      label: target.ready ? target.name : t("header.noSourceOption", { name: target.name }),
     }));
     const saved = latestSaved();
     const savedOption =
@@ -79,7 +76,9 @@ export default function CompareHeader(props: {
         ? [
             {
               value: SAVED_VALUE,
-              label: `Saved: ${props.saved ? props.reference : (saved?.referenceName ?? props.reference)}`,
+              label: t("header.savedOption", {
+                name: props.saved ? props.reference : (saved?.referenceName ?? props.reference),
+              }),
             },
           ]
         : [];
@@ -89,7 +88,7 @@ export default function CompareHeader(props: {
     if (!props.saved && !known && props.reference) {
       return [
         ...savedOption,
-        { value: props.reference, label: `${props.reference} (closed)` },
+        { value: props.reference, label: t("header.closedOption", { name: props.reference }) },
         ...targets,
       ];
     }
@@ -117,9 +116,9 @@ export default function CompareHeader(props: {
   }
 
   const badge = () => {
-    if (!comparability().aligned) return { text: "Grids differ", cls: "warn" };
-    if (comparability().filtersDiffer) return { text: "Filters differ", cls: "warn" };
-    return { text: "Aligned", cls: "ok" };
+    if (!comparability().aligned) return { text: t("header.gridsDiffer"), cls: "warn" };
+    if (comparability().filtersDiffer) return { text: t("header.filtersDiffer"), cls: "warn" };
+    return { text: t("header.aligned"), cls: "ok" };
   };
 
   /**
@@ -129,27 +128,29 @@ export default function CompareHeader(props: {
    */
   const badgeTitle = () => {
     const facts = props.comparison.comparability;
-    if (facts.regridded) return REGRIDDED_NOTE;
+    if (facts.regridded) return t("notices.regridded");
     if (props.saved && savedCapabilities(props.tool, props.id)?.hasFragment === false) {
-      return NO_FRAGMENT_NOTE;
+      return t("notices.noFragment");
     }
-    return mismatchSummary(facts.mismatches);
+    return mismatchSummary(facts.mismatches, t);
   };
 
   return (
     <header class="compare-header" data-testid="compare.header">
       <div class="compare-title">
-        <div class="compare-title-tool">Compare: {analyzerById(props.tool).title}</div>
+        <div class="compare-title-tool">
+          {t("header.compare", { tool: analyzerById(props.tool).title })}
+        </div>
         <div class="compare-side-line">
           <span class="compare-side-chip" style={{ background: compareSideColor(0) }} />
           <span class="compare-side-text">
-            <span class="compare-side-letter">A</span> {sideLine(a())}
+            <span class="compare-side-letter">A</span> {sideLine(a(), t)}
           </span>
         </div>
         <div class="compare-side-line">
           <span class="compare-side-chip" style={{ background: compareSideColor(1) }} />
           <span class="compare-side-text">
-            <span class="compare-side-letter">B</span> {sideLine(b())}
+            <span class="compare-side-letter">B</span> {sideLine(b(), t)}
           </span>
         </div>
       </div>
@@ -164,12 +165,12 @@ export default function CompareHeader(props: {
         </span>
         <Show when={!props.saved && !props.live.open()}>
           <span class="compare-badge closed" data-testid="compare.peer-closed">
-            Reference closed
+            {t("header.referenceClosed")}
           </span>
         </Show>
         <Show when={props.saved}>
           <span class="compare-badge saved" data-testid="compare.saved">
-            Saved reference
+            {t("header.savedReference")}
           </span>
         </Show>
         {/* Remounted (`keyed`) when the target list changes: an in-place `options` update
@@ -180,7 +181,7 @@ export default function CompareHeader(props: {
           {(list) => (
             <SelectField
               class="compare-reference-select"
-              ariaLabel="Reference project"
+              ariaLabel={t("header.referenceAria")}
               options={list}
               value={props.saved ? SAVED_VALUE : props.reference}
               onChange={(value) =>
@@ -195,28 +196,24 @@ export default function CompareHeader(props: {
         </Show>
         <Show when={!props.saved && !props.live.open()}>
           <Button class="compare-btn" onClick={props.onRetry}>
-            Retry
+            {t("tab.retry")}
           </Button>
         </Show>
         <Show when={props.saved || props.live.open()}>
           <Button
             class="compare-btn"
             data-testid="compare.reference-window"
-            title={
-              props.saved
-                ? "Open the reference project in its own window"
-                : "Bring the reference project's window to the front"
-            }
+            title={props.saved ? t("header.openReferenceTitle") : t("header.showReferenceTitle")}
             onClick={() => void openReference()}
           >
-            {props.saved ? "Open reference" : "Show reference"}
+            {props.saved ? t("header.openReference") : t("header.showReference")}
           </Button>
         </Show>
       </div>
 
       <Show when={props.timeAxis}>
         <div class="compare-offset" data-testid="compare.offset.row">
-          <span class="compare-offset-label">Fine-tune B</span>
+          <span class="compare-offset-label">{t("header.fineTune")}</span>
           <input
             class="compare-offset-slider"
             data-testid="compare.offset"
@@ -225,7 +222,7 @@ export default function CompareHeader(props: {
             max="1"
             step="0.001"
             value={props.offset}
-            aria-label="Fine-tune B"
+            aria-label={t("header.fineTune")}
             onInput={(event) => props.onOffset(Number(event.currentTarget.value))}
           />
           <span class="compare-offset-value" data-testid="compare.offset.value">
@@ -237,7 +234,7 @@ export default function CompareHeader(props: {
             data-testid="compare.offset.reset"
             onClick={() => props.onOffset(0)}
           >
-            Reset
+            {t("header.reset")}
           </Button>
         </div>
       </Show>
@@ -246,16 +243,17 @@ export default function CompareHeader(props: {
 }
 
 /** One compact side line: `project · window · channel`. */
-function sideLine(side: CompareSideDto): string {
-  return `${side.project ?? "this project"} · ${spanLabel(side.window)} · ${channelLabel(
+function sideLine(side: CompareSideDto, t: Translate): string {
+  return `${side.project ?? t("header.thisProject")} · ${spanLabel(side.window)} · ${channelLabel(
     side.params.channel,
+    t,
   )}`;
 }
 
 /** A channel index as the timeline names it (`mix`, `L`, `R`, `ch 3`). */
-function channelLabel(channel: number | null | undefined): string {
-  if (channel == null) return "mix";
-  if (channel === 0) return "L";
-  if (channel === 1) return "R";
-  return `ch ${channel + 1}`;
+function channelLabel(channel: number | null | undefined, t: Translate): string {
+  if (channel == null) return t("header.channelMix");
+  if (channel === 0) return t("header.channelLeft");
+  if (channel === 1) return t("header.channelRight");
+  return t("header.channelNumber", { number: channel + 1 });
 }

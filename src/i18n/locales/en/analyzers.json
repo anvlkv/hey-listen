@@ -1,0 +1,583 @@
+{
+  "about": {
+    "waveform": "**What it shows.** The signal's shape over time — its outer envelope — with the window's peak and RMS levels in dBFS.\n\n**Why use it.** Spot clipping, silence, sudden level jumps, and transients at a glance. It charts the *conditioned* signal (channel choice, filter, and any resample applied), so it matches what playback and the other tools hear. Full-scale buckets are marked at the plot edges, and the readout counts them.\n\n**Linked spectrogram.** Turn this on to stack the spectrogram under the waveform: level, transients and spectral content then share one time axis, so a change you see in the envelope can be traced to the band that caused it.",
+    "levels": "**What it shows.** Peak and RMS levels of the conditioned signal, both as linear amplitude and in dBFS.\n\n**Why use it.** A quick check that audio is present, not clipping, and in a sensible range. It is the waveform tool without the drawing, so it stays fast on long windows.",
+    "frameRms": "**What it shows.** The signal's amplitude envelope: the RMS level of short consecutive frames, in dBFS.\n\n**Why use it.** Follow loudness through a call or a phrase without EBU R128's 400 ms smoothing — useful for short notes, breaths, and level changes. Unlike *Loudness (momentary)* it is a plain amplitude measure (no K-weighting), so it agrees with the waveform's RMS. Set **Gate** to turn frames far below the window peak into gaps (0 = off).",
+    "spectrum": "**What it shows.** The spectrum averaged over the window — level at each frequency — so steady tones stand out as peaks.\n\n**Why use it.** Find a signal's main frequencies, see where noise sits, or compare takes. Drag-select to zoom, and hover for the frequency and level under the pointer.\n\n**Layers.** *Mean* is the average; *Min* and *Max* show the quietest and loudest frame at each frequency. The shared FFT size, hop, window, channel, and frequency range apply.\n\n**Frequency scale.** Choose linear or log Hz, or the auditory **Bark** / **ERB-rate** axis. The ticks then read in that unit, the cursor still reports the physical frequency, and *Band guides* can mark octave or critical bands.\n\n**Peaks.** Prominent local maxima are labelled in Hz (the loudest few only — a label per FFT-bin wiggle would tell you nothing).\n\n**Equal-loudness contour.** Choose a *phon* level to overlay a reference curve of the level a pure tone needs at each frequency to sound equally loud. The curve is in **dB SPL** while the spectrum is **dBFS**, so it is drawn on its own right-hand axis and only lines up when the spectrum is calibrated.",
+    "spectrogram": "**What it shows.** Frequency up the side, time across, and colour for level (dBFS).\n\n**Why use it.** Follow how energy moves — transients, harmonics, and noise — and see at a glance whether a sound is steady or changing. The shared FFT settings apply; the per-tool control sets the displayed dynamic range.\n\n**Contours.** *Centroid* and *Rolloff* can be drawn on top to trace the spectrum's centre of mass and the frequency below which most energy lies. *Pitch* overlays an F0 track from a pYIN analysis of the same window (a separate engine run, not derived from the heatmap), and *Harmonics* adds the multiples of its median F0 as faint rules.\n\n**Frequency scale.** Choose linear or log Hz, or the auditory **Bark** / **ERB-rate** axis; the frequency labels read in that unit while the cursor still reports Hz.\n\n**Equal-loudness contour.** Choose a *phon* level to read the reference level a pure tone needs at the cursor's frequency (dB SPL). The heatmap itself is dBFS, so the two scales are shown separately.",
+    "melSpectrogram": "**What it shows.** A time × band heatmap of log-mel energy, where bands are spaced the way hearing is — closer together at low frequencies.\n\n**Why use it.** It matches perception better than a plain spectrogram and is the usual starting point for speech and music models. Choose the band count here; the shared FFT size and hop apply.",
+    "mfcc": "**What it shows.** A few coefficients per moment that summarise the shape of the spectrum — roughly, its *timbre*.\n\n**Why use it.** It condenses a whole spectrum into a handful of numbers, which makes sounds easy to compare and is a common feature for speech and music models. The first coefficients carry most of the shape; add more for finer detail.",
+    "chromagram": "**What it shows.** Twelve rows, one per pitch class (C through B), with every octave of a note folded into the same row.\n\n**Why use it.** Read chords, key, and harmony without wading through harmonics. Tonal music shows clear rows; percussion and noise spread across all of them.",
+    "spectralCentroid": "**What it shows.** Where the spectrum's energy sits on average — its *centre of mass* — as a single frequency over time.\n\n**Why use it.** A quick brightness and timbre track: it rises for cymbals, fricatives, and bright mixes, and falls for bass and dark material. Useful for comparing the tone of two takes. Set **Gate** to leave silent pre-roll and background out of the measurement (0 = off).",
+    "spectralFlux": "**What it shows.** How much the spectrum changes from one moment to the next; spikes mark attacks.\n\n**Why use it.** Reveals note and drum hits, and is the signal behind the onset and tempo tools. A good way to see rhythm in the sound itself rather than in the beat grid.",
+    "spectralRolloff": "**What it shows.** The frequency below which a chosen share of the energy lies — 85% by default.\n\n**Why use it.** Another brightness measure: low and steady for bass-heavy or tonal material, high for noise and bright mixes. Raise the share to reach further into the high-frequency tail.",
+    "spectralFlatness": "**What it shows.** A score from 0 to 1: close to 0 for a clear tone, close to 1 for noise.\n\n**Why use it.** Separates tonal from noisy stretches — useful for finding hiss, breaths, cymbals, and pitched passages.",
+    "spectralContrast": "**What it shows.** For each octave band, how far the strongest peak sits above the band's noise floor, in dB.\n\n**Why use it.** High values mean strong harmonics; low values mean a broad, noisy band. Helps tell music from speech and noise.",
+    "spectralBandwidth": "**What it shows.** The width of the spectrum around its centre of mass, in Hz.\n\n**Why use it.** Narrow for a single tone, wide for noise and dense mixes — a simple gauge of how complex or full a sound is.",
+    "spectralEntropy": "**What it shows.** A disorder score: low when energy concentrates in a few frequencies, high when it spreads across many.\n\n**Why use it.** Separates clean tones and chords from noise and crowded material. Read it alongside *flatness*.",
+    "spectralCrest": "**What it shows.** How far the strongest frequency stands out from the average, moment by moment.\n\n**Why use it.** High for sharp, tonal spectra and near 1 for flat noise — good for spotting tonal events inside a noisy bed.",
+    "harmonicRatio": "**What it shows.** The **maximum normalized autocorrelation** over the f0 search range, from 0 to 1 — how strongly the signal repeats at its best-matching lag.\n\n**What it is not.** It is *not* HNR in dB. Broadband noise can still score high (some lag correlates), and per-cycle jitter or detune barely move it. Use *Spectral flatness* for noisiness, and treat the per-note *HNR* proxy as the same correlation score rather than a dB ratio.\n\n**Why use it.** Near 1 for sustained pitched notes and vowels, near 0 for hiss and unvoiced speech. Set the expected fundamental range below, and **Gate** to leave background frames out.",
+    "zeroCrossingRate": "**What it shows.** How often the signal changes sign, as a rate from 0 to 1.\n\n**Why use it.** A classic cue for noisy or high-frequency content versus low tones, and for voiced versus unvoiced speech. It also helps separate percussive from tonal material.",
+    "modulation": "**What it shows.** Two spectra over the same **modulation-rate** axis: the *amplitude* envelope's spectrum (AM — tremolo, breathing, a pulse) and the *pitch* track's residual spectrum in cents (FM — vibrato, a trill). A single rate is not enough: slow breathing and a fast trill can coexist, and both peaks appear here.\n\n**Why use it.** Tell a fast amplitude flutter from a fast pitch trill, read their rates and depths, and compare how strongly each is present. The readouts give the top rate on each side, the AM depth and peak-to-trough range, and the FM run's span and cents depth.\n\n**How it works.** The AM spectrum comes from the frame-RMS envelope (linear amplitude, detrended, Hann-windowed, zero-padded FFT). The FM spectrum comes from the **longest voiced run**: range-limited YIN, converted to cents around its median, then the same detrend and FFT. The analysable rate is clamped to ~45% of the slower analysis rate, so the effective range is reported rather than silently aliased; the FM half is blank when no run is long enough. The FM half also needs a *non-staircase* cents track: a run that visits only a few quantized levels reports `fmReliable: 0` and no FM rate, instead of inventing a vibrato. A steady run is reliable and simply reports no rate.\n\n**Per note.** Turn on **Per note** to run the same measurement over each detected note segment and list its own AM rate, depth and FM rate beside the window result.",
+    "pitchPyin": "**What it shows.** The fundamental frequency (the perceived pitch) over time; unvoiced moments are left blank.\n\n**Why use it.** The most reliable of the three pitch tools and a good default for monophonic melody or speech. Smoothing keeps it steadier and less prone to octave jumps than plain YIN.\n\n**Range.** Set the f0 range below like the other pitch trackers; the search is not limited to 2 kHz (the default 50–2000 Hz is only a starting point).\n\n**Reliability.** A median from only a handful of voiced frames is not a pitch: below **8 voiced frames** the result's `f0Reliable` is false and the summary omits the median. Read `voicedFrames` / `voicedFraction` before trusting a track.\n\n**Confidence.** The track is drawn with the detector's **per-frame confidence** on a second, fixed 0–1 axis; the dashed 0.5 rule is a reading guide, not the detector's decision threshold. pYIN also reports its **candidate distributions**: the heatmap under the chart shows the probability of each semitone-bin candidate per frame, and frames with a comparable candidate an octave away are ringed on the f0 track.",
+    "pitchYin": "**What it shows.** A pitch estimate for every moment, with no smoothing between frames.\n\n**Why use it.** Faster than pYIN and often similar on clean material, but it can jump an octave. Adjust the f0 range and threshold below to trade sensitivity for stability; this detector is not limited to 2 kHz.\n\n**Reliability.** Below **8 voiced frames** `f0Reliable` is false and the summary omits the median; check `voicedFrames` / `voicedFraction` first.",
+    "pitchAutocorr": "**What it shows.** The pitch found by comparing the signal with a delayed copy of itself.\n\n**Why use it.** Cheap and dependable on strongly periodic sounds, but sensitive to the range you expect. Set that range below, and prefer pYIN on noisy or changing material.\n\n**Reliability.** Below **8 voiced frames** `f0Reliable` is false and the summary omits the median; check `voicedFrames` / `voicedFraction` first.",
+    "noteMetrics": "**What it shows.** The audio's **note segments**: each run above an amplitude gate with its start, end, duration, the silence before and after, its RMS and peak level, and a short normalized envelope. Summary cards give the note / gap counts and the median durations; the table lists every note.\n\n**Why use it.** Count calls or syllables, measure how long the gaps are, and compare levels between notes without reading an envelope by eye. The gate is `max(gate floor, window peak − gate)` with hysteresis, so quiet background noise does not split a note. Set **Syllable gap** to also group notes into `syllables` across short gaps; amplitude belongs to the syllable, not an individual note. Pair it with **Amplitude envelope** (`frameRms`) to see what the gate sees; *Loudness (momentary)* is a 400 ms R128 block and smears short calls.\n\n**Voice-quality proxies (per note).** *Jitter* is the spread of the note's linearly detrended YIN f0 track in cents; *shimmer* is the spread of its frame RMS in dB; *HNR* is the mean 0–1 autocorrelation periodicity (`harmonic_ratio`), not HNR in dB. They are **proxies**, not clinical measures, and stay blank when a note is too short or too unvoiced to measure.\n\n**Not annotations.** These are **detected audio notes**, not the project's user-authored annotations (the right-hand rail's markdown annotations).",
+    "tempo": "**What it shows.** A tempo estimate in BPM, a confidence score, and the beat grid it found.\n\n**Why use it.** Gives a starting grid for editing or checking a performance. Best on steady, percussive material; sparse or freely played music can read as half or double time.",
+    "onsets": "**What it shows.** Peaks in the spectral-flux envelope: moments where the spectrum changed sharply. The detector is **not gated**, so noise can produce events (roughly nine per second on a quiet field recording).\n\n**Why use it.** A quick cross-check for attacks and transients. For gated sound segments with start/end/duration use **Note segments** (`noteMetrics`), and for the fine envelope itself use **Amplitude envelope** (`frameRms`).",
+    "downbeats": "**What it shows.** Beat times, with the beats likely to begin a bar marked as downbeats.\n\n**Why use it.** Gives a bar grid for rhythmic music, so you can line up loops, cuts, or notes. Works best with a clear bass drum; set beats per bar below.",
+    "loudnessIntegrated": "**What it shows.** One loudness figure for the window, in LUFS, measured the EBU R128 / ITU-R BS.1770 way — including the *gating* that skips near-silence.\n\n**Why use it.** Streaming platforms normalise to this number (often −14 LUFS), so it tells you how loud your material will feel next to everything else.",
+    "loudnessMomentary": "**What it shows.** Loudness as it changes through the window, with −14 LUFS marked as a **streaming reference** (not a universal target). The active analysis block length is named beside the chart.\n\n**Why use it.** Spot level changes, drops, and dynamics. By default it uses short 400 ms blocks (EBU R128); choose a custom window for fixed, non-overlapping blocks.",
+    "loudnessRange": "**What it shows.** The spread between the quiet and loud passages of the window, in LU.\n\n**Why use it.** A high range means wide dynamics; a low range means compressed, even material. Useful for matching the feel of a mix or checking a master.",
+    "criticalBands": "**What it shows.** A time × band heatmap that integrates the spectrum into critical bands — the bandwidths the ear resolves. Each row is one band, and the y-axis labels its centre frequency in Hz.\n\n**Why use it.** It groups energy the way hearing does, which makes the distribution of energy across the spectrum easier to read than a dense spectrogram. Choose the *Bark* scale (the Zwicker / MPEG convention) or the *ERB* scale (used by the Moore–Glasberg loudness models). The shared FFT size, hop, window, channel, and frequency range apply.",
+    "loudness": "**What it shows.** The perceived loudness of each analysis frame: `N` in sones and `LN` in phons, from the stationary Moore–Glasberg model (the ISO 532-2 family) on the ERB-rate axis. The summary reports the N5 (the loudness exceeded 5% of the time — an upper-tail percentile), the mean and the maximum.\n\n**Not EBU R128.** The *Integrated LUFS*, *Loudness (momentary)* and *Loudness range* tools measure programme level in LUFS/LU. This tool estimates how loud the sound *seems*, which is a different model and is not numerically interchangeable.\n\n**Calibration matters.** With *Calibration* at 0 the input is **uncalibrated** and the sones are relative. Set it to the dB SPL of a full-scale sine to read absolute sones and phons. This is a published approximation, not an ISO conformance claim.",
+    "specificLoudness": "**What it shows.** A time × ERB-band heatmap of specific loudness `N'(z)`: how much loudness each band contributes. The vertical axis is the ERB rate (in Cam); each row is labelled by its band-centre frequency in Hz, and the colourbar reports the intensity in sone/Cam (a linear density, shown on a logarithmic colour scale).\n\n**Why use it.** It shows *where* in the spectrum the perceived loudness comes from — a bright, high-frequency sound has its specific loudness pushed up in the upper rows, while a low rumble sits at the bottom. It is the distribution the *Loudness (sone/phon)* tool integrates to a total, so the two share the same model and calibration.\n\n**Not EBU R128.** The LUFS tools measure programme level; this is the Moore–Glasberg perceptual model. With *Calibration* at 0 the values are relative (uncalibrated).",
+    "sharpness": "**What it shows.** Perceived sharpness per analysis frame, in acum, computed from the specific-loudness distribution: the distribution is weighted toward its high-frequency part, so a brighter sound scores higher than a dull, low-frequency one at the same loudness. A 1 kHz reference tone reads about 1 acum. The panel under the chart decomposes each frame into per-band contributions.\n\n**Why use it.** Sharpness separates a dull thud from a piercing, metallic or hissy sound, which a physical brightness measure such as the spectral centroid only approximates.\n\n**Calibration matters.** With *Calibration* at 0 the input is **uncalibrated** and the values are relative. Set it to the dB SPL of a full-scale sine to read absolute acum, sharing the loudness model's calibration. This is a documented approximation of the perceived quantity, not a conformance claim for any standard.",
+    "roughness": "**What it shows.** Perceived roughness per analysis frame, in asper: the harsh, buzzy quality of rapidly beating energy. The sound is split into critical bands, each band's envelope is filtered near **70 Hz**, and the result is weighted across bands and across frequency. A 1 kHz tone at 60 dB SPL, 100 % amplitude-modulated at 70 Hz, reads about 1 asper; a steady carrier reads about 0. The panels under the chart show the per-band contribution and, for the cursor's frame, the band × rate grid.\n\n**Why use it.** It separates a harsh, buzzy or rough sound — a rolled \"r\", distortion, a growl — from a smooth one with the same spectrum. Slow pulsing belongs to *Fluctuation strength*, not here.\n\n**Calibration matters.** With *Calibration* at 0 the input is **uncalibrated** and the values are relative; set it to the dB SPL of a full-scale sine to read absolute asper and to let quiet sound score lower. This is a documented band-envelope model approximation of the perceived quantity, not a conformance claim for any standard.",
+    "fluctuationStrength": "**What it shows.** Perceived fluctuation strength per analysis frame, in vacil: the slow pulsing or wobble of a sound. It is the same band-envelope model as *Roughness* with the modulation filter moved down to **4 Hz**. A 1 kHz tone at 60 dB SPL, 100 % amplitude-modulated at 4 Hz, reads about 1 vacil; a steady carrier reads about 0. The panels under the chart show the per-band contribution and, for the cursor's frame, the band × rate grid.\n\n**Why use it.** It rates tremolo, rumbling machinery and distant helicopters — fluctuations too slow to sound rough but fast enough to pulse. Rapid beating belongs to *Roughness*.\n\n**Calibration matters.** With *Calibration* at 0 the input is **uncalibrated** and the values are relative; set it to the dB SPL of a full-scale sine to read absolute vacil and to let quiet sound score lower. This is a documented band-envelope model approximation of the perceived quantity, not a conformance claim for any standard.",
+    "masking": "**What it shows.** The averaged spectrum of the window with its **threshold in quiet** `Tq(f)` and the **global masking threshold** `Tg(i)` overlaid, on a level panel. `Tg` combines `Tq` with the contribution of every tonal and non-tonal masker, spread over the Bark distance. Below it, a separate **SMR** panel plots `SMR(i) = L(i) − Tg(i)` with a `0 dB` threshold rule and its own y-axis; masked bins (`SMR < 0`) are also drawn as bands between the spectrum and `Tg`.\n\n**Why use it.** It answers which components are likely inaudible under their neighbours — a quiet partial next to a loud one, or energy below the threshold in quiet.\n\n**Model and calibration.** This is the MPEG-style codec masking model, not a universal predictor of human detection. `Tq` is always dB SPL: with *Calibration* at 0 the spectrum is **uncalibrated** (dBFS) and the two scales are mixed by construction, so set it to the dB SPL of a full-scale sine for an absolute reading.",
+    "tonality": "**What it shows.** Per analysis frame, the share of the spectrum's power that sits in **tonal** bins: `H = E_tonal / E_total` (0–1). Tonal bins are the local maxima the *Masking* tool also treats as maskers, so the two share one detection rule. A pure tone reads near 1; broadband noise reads near 0.\n\n**A documented proxy, not a standard.** There is no single universal \"tonality\" number: the value depends entirely on how a tonal line is detected. This is a simple, repeatable band-energy ratio, not a standardized perceptual metric and not numerically interchangeable with one. Use it to compare a window against another with the same settings.\n\n**Calibration** only shifts every level by the same amount, so it does not change the ratio; an uncalibrated run is still labelled as such for consistency with the other perception tools.",
+    "spatial": "**What it shows.** The **normalized inter-channel correlation** `ρ_LR` per analysis frame, plus the window's **mid** `(L + R) / 2` and **side** `(L − R) / 2` RMS in dBFS. Correlation near 1 means the channels carry the same signal (a centred, mono-like image); near 0 means they are unrelated (wide, decorrelated stereo); negative values mean they move in opposition.\n\n**Stereo only.** This tool reads the **left and right channels before** the shared channel selector, so the *Channel* param does not apply and a mono source returns no result. The filter still runs on each channel independently.\n\n**Acoustic cues, not a width model.** Mid/side energy and inter-channel correlation describe stereo structure. Perceived width also depends on the playback configuration and the listening room, so do not read ρ as a width score."
+  },
+  "params": {
+    "waveform": {
+      "dbScale": {
+        "label": "dB scale",
+        "help": "Plot the envelope in dBFS (0 dBFS at the top) instead of linear amplitude."
+      },
+      "linkedPair": {
+        "label": "Linked spectrogram",
+        "help": "Stack the spectrogram under the waveform, sharing one time axis — the linked primary diagnostic."
+      }
+    },
+    "spectrum": {
+      "showMean": { "label": "Mean layer" },
+      "showMin": { "label": "Min layer" },
+      "showMax": { "label": "Max layer" },
+      "frequencyScale": {
+        "label": "Frequency scale",
+        "help": "Linear or log Hz, or the auditory Bark / ERB-rate axis. Ticks read in the chosen unit; the cursor still reports Hz.",
+        "options": { "0": "Linear Hz", "1": "Log Hz", "2": "Bark", "3": "ERB rate" }
+      },
+      "bandGuides": {
+        "label": "Band guides",
+        "help": "Mark octave-band or auditory critical-band boundaries behind the spectrum.",
+        "options": { "0": "Off", "1": "Octave bands", "2": "Bark bands", "3": "ERB bands" }
+      },
+      "phonLevel": {
+        "label": "Equal-loudness",
+        "help": "Overlay an equal-loudness contour reference at this phon level, in dB SPL. Off by default; it is only comparable when the spectrum is calibrated.",
+        "options": { "0": "Off" }
+      }
+    },
+    "spectrogram": {
+      "frequencyScale": {
+        "label": "Frequency scale",
+        "help": "Linear or log Hz, or the auditory Bark / ERB-rate axis. The frequency labels read in the chosen unit; the cursor still reports Hz.",
+        "options": { "0": "Linear Hz", "1": "Log Hz", "2": "Bark", "3": "ERB rate" }
+      },
+      "showCentroid": {
+        "label": "Centroid",
+        "help": "Overlay the spectral centroid (the spectrum's centre of mass) as a contour on the heatmap."
+      },
+      "showRolloff": {
+        "label": "Rolloff",
+        "help": "Overlay the spectral rolloff frequency (85% of the energy lies below it) as a contour on the heatmap."
+      },
+      "showPitch": {
+        "label": "Pitch track",
+        "help": "Compose the F0 track from a pYIN analysis of the same window as a dashed contour on the heatmap. Off by default: it runs the pitch detector in addition to the spectrogram."
+      },
+      "showHarmonics": {
+        "label": "Harmonics",
+        "help": "Mark the multiples of the median F0 as faint horizontal rules."
+      },
+      "phonLevel": {
+        "label": "Equal-loudness",
+        "help": "Read the equal-loudness contour's reference level at the cursor's frequency, in dB SPL. Off by default.",
+        "options": { "0": "Off" }
+      }
+    },
+    "modulation": {
+      "detrend": {
+        "options": { "0": "Mean only", "1": "Linear" }
+      }
+    },
+    "criticalBands": {
+      "scale": {
+        "options": { "0": "Bark", "1": "ERB" }
+      }
+    },
+    "loudnessMomentary": {
+      "windowMs": {
+        "options": { "0": "EBU R128 (400 ms)" }
+      }
+    }
+  },
+  "palette": {
+    "title": "Command Palette",
+    "hint": "Search commands, tools, and open tabs. Enter runs the highlighted row.",
+    "placeholder": "Type a command or tool…",
+    "commands": "Commands",
+    "tools": "Tools",
+    "openTabs": "Open tabs",
+    "empty": "No matching commands or tools.",
+    "graph": "Graph"
+  },
+  "tab": {
+    "computing": "computing…",
+    "cancel": "Cancel",
+    "cancelTitle": "Stop this run and keep the last result",
+    "progress": "{{title}} progress",
+    "toolParams": "Tool parameters",
+    "toolParamsOnly": "this tool only",
+    "sharedInToolbar": "Shared params live in the toolbar.",
+    "about": "About {{title}}",
+    "openTool": "Open {{title}} for the underlying data this track is derived from (same window and cursor)",
+    "busyComputing": "Computing",
+    "busyRecomputing": "Recomputing"
+  },
+  "shared": {
+    "heading": "Shared params",
+    "synced": "synced across tools",
+    "fftSize": "FFT size",
+    "fftHelp": {
+      "512": "Shortest window: fastest and best time resolution (good for transients), but coarse frequency bins — low annotations and close partials blur together.",
+      "1024": "Finer frequency bins than 512 while staying responsive; a good fit for speech and percussive material.",
+      "2048": "Balanced default — a good compromise between frequency detail and time resolution.",
+      "4096": "Finer frequency detail; the longer window smooths fast transients. Best for sustained tones.",
+      "8192": "Finest frequency resolution; the longest window blurs transients. Best for steady low-frequency or harmonic content."
+    },
+    "hop": "Hop / overlap",
+    "window": "Window",
+    "windowLabel": "Window function",
+    "analysisRate": "Analysis rate",
+    "analysisRateLabel": "Analysis sample rate",
+    "randomized": "Randomized overlap",
+    "randomizedHelp": "Average a second STFT offset by half a hop (breaks the frame grid)",
+    "frequencyRange": "Frequency range",
+    "frequencyRangeHelp": "Band-limit spectral tools to this Hz range (0 Hz max means up to Nyquist). Pitch tools use their own Min f0 / Max f0 in the tool params.",
+    "minFreq": "Minimum frequency (Hz)",
+    "maxFreq": "Maximum frequency (Hz)",
+    "nyquist": "Nyquist",
+    "hint": "0 Hz max = Nyquist. The band limit applies to spectral tools.",
+    "hopOptions": {
+      "p25": {
+        "label": "75% overlap (hop ¼)",
+        "help": "Most time detail and the smoothest spectrograms, at ~4× the compute. A good default."
+      },
+      "p50": {
+        "label": "50% overlap (hop ½)",
+        "help": "Balanced time resolution and compute — the usual STFT default."
+      },
+      "p75": {
+        "label": "25% overlap (hop ¾)",
+        "help": "Cheaper, coarser time resolution: fewer frames per second."
+      },
+      "p100": {
+        "label": "No overlap (hop 1)",
+        "help": "Fewest frames and cheapest; use when only averaged / long-term results matter."
+      }
+    },
+    "windowFns": {
+      "hann": {
+        "label": "Hann",
+        "help": "~4-bin main lobe with low side lobes (~−31 dB). The general-purpose default, especially with 50–75% overlap."
+      },
+      "hamming": {
+        "label": "Hamming",
+        "help": "Similar main-lobe width to Hann but lower side lobes (~−43 dB); good when adjacent tones differ in level."
+      },
+      "blackman": {
+        "label": "Blackman",
+        "help": "Widest main lobe (~6 bins) with very low side lobes (~−57 dB); use when strong tones would mask weak nearby components."
+      },
+      "rectangular": {
+        "label": "Rectangular",
+        "help": "No taper: narrowest main lobe (best frequency resolution) but highest leakage (~−13 dB). Use for transients or whole-period frames."
+      }
+    },
+    "rates": {
+      "source": {
+        "label": "Source rate",
+        "help": "Analyse at the source's own rate — no resampling, no extra cost."
+      },
+      "r22050": {
+        "label": "22 050 Hz",
+        "help": "Halve the rate: faster analysis with an 11 025 Hz Nyquist ceiling — fine for speech and voice-band work."
+      },
+      "r44100": {
+        "label": "44 100 Hz",
+        "help": "Resample to the CD rate — useful for comparing sources recorded at different rates."
+      },
+      "r48000": {
+        "label": "48 000 Hz",
+        "help": "Resample to 48 kHz — useful for comparing sources recorded at different rates."
+      }
+    }
+  },
+  "model": {
+    "heading": "Model params",
+    "applies": "applies to every matching tool",
+    "minF0": "Min f0",
+    "maxF0": "Max f0",
+    "calibration": "Calibration",
+    "f0Hint": "f0 search band for pitch tools.",
+    "calibrationHint": "0 dB SPL = uncalibrated; absolute units need a value."
+  },
+  "readout": {
+    "peak": "Peak",
+    "rms": "RMS",
+    "peakLin": "Peak (lin)",
+    "rmsLin": "RMS (lin)",
+    "duration": "Duration",
+    "integrated": "Integrated",
+    "loudnessRange": "Loudness range",
+    "frames": "Frames",
+    "hop": "Hop",
+    "rate": "Rate",
+    "frame": "Frame",
+    "min": "Min",
+    "max": "Max",
+    "time": "Time",
+    "freq": "Freq",
+    "level": "Level",
+    "grid": "Grid",
+    "scale": "Scale",
+    "model": "Model",
+    "calibration": "Calibration",
+    "value": "Value",
+    "contour": "Contour",
+    "refAtCursor": "Ref @ cursor",
+    "fft": "FFT",
+    "voiced": "Voiced",
+    "f0Range": "f0 range",
+    "confidence": "Confidence",
+    "ambiguous": "Ambiguous",
+    "clipped": "Clipped",
+    "tempo": "Tempo",
+    "onset": "Onsets",
+    "beats": "Beats",
+    "downbeats": "Downbeats",
+    "notes": "Notes",
+    "gaps": "Gaps",
+    "totalGap": "Total gap",
+    "longestGap": "Longest gap",
+    "medianNote": "Median note",
+    "medianGap": "Median gap",
+    "gate": "Gate",
+    "smr": "SMR",
+    "masked": "Masked",
+    "maskers": "Maskers",
+    "maskersValue": "{{count}} ({{tonal}} tonal)",
+    "amTopRate": "AM top rate",
+    "amDepth": "AM depth",
+    "amPeakTrough": "AM peak–trough",
+    "fmTopRate": "FM top rate",
+    "fmPeakPeak": "FM peak–peak",
+    "fmStd": "FM σ",
+    "fmRun": "FM run",
+    "range": "Range",
+    "n5": "N5",
+    "n50": "N50",
+    "n95": "N95",
+    "mean": "Mean",
+    "n5Level": "N5 level",
+    "spl": "SPL",
+    "frameCount": "{{count}} frames",
+    "frameCount_one": "{{count}} frame",
+    "frameCount_other": "{{count}} frames",
+    "bucketCount": "{{count}} buckets",
+    "bucketCount_one": "{{count}} bucket",
+    "bucketCount_other": "{{count}} buckets",
+    "binCount": "{{count}} bins",
+    "binCount_one": "{{count}} bin",
+    "binCount_other": "{{count}} bins"
+  },
+  "empty": {
+    "noAudioTitle": "No audio to analyse",
+    "noAudioHint": "Open a file, record, or render a synth from Sources — the analysis appears here.",
+    "noAudioHintOverlay": "Open a file, record, or render a synth from Sources.",
+    "noValues": "No values in this window — widen the analysis window or change the FFT size.",
+    "emptyWindow": "Empty window — widen the analysis window.",
+    "emptyWindowFft": "Empty window — widen the analysis window or lower the FFT size.",
+    "noSpectrogram": "No spectrogram data — widen the analysis window or lower the FFT size.",
+    "noOnsets": "No onset activity in this window — try a longer window or a smaller FFT size.",
+    "noLoudness": "No loudness values in this window — widen the analysis window or change the FFT size.",
+    "noModulation": "No modulation above the floor in this window — widen the analysis window, lower Min rate, or choose material with a changing level or pitch.",
+    "noNotes": "No notes detected in this window — lower Gate, make Gate floor more negative, or use a longer window.",
+    "pitchNoVoiced": "No voiced frames — the signal may be unpitched or polyphonic, or its fundamental may lie outside {{range}}.",
+    "pitchAdvicePyin": "pYIN only searches that fixed window — use YIN or autocorrelation above 2 kHz.",
+    "pitchAdviceOther": "Adjust Min f0 / Max f0 in the tool params to widen it.",
+    "detectorRange": "the detector's range"
+  },
+  "legend": {
+    "f0": "f0",
+    "voicingProbability": "voicing probability",
+    "periodicity": "periodicity",
+    "confidenceScale": "confidence (0–1)",
+    "confidenceGuide": "confidence guide {{value}}",
+    "confidenceThreshold": "confidence {{value}} (guide)",
+    "octaveAmbiguous": "octave-ambiguous frame",
+    "perFrameConfidence": "per-frame confidence",
+    "perFrameConfidenceRings": "per-frame confidence · rings mark octave-ambiguous frames",
+    "oneSamplePerFrameCentre": "one sample per frame centre",
+    "blockSamples": "block samples",
+    "stepsAtEachSample": "steps at each sample",
+    "conditionedSignal": "conditioned signal",
+    "peakDb": "peak (dBFS)",
+    "zeroDbfs": "0 dBFS",
+    "envelope": "min–max envelope",
+    "positivePeak": "positive peak",
+    "negativePeak": "negative peak",
+    "rms": "RMS",
+    "centroid": "centroid",
+    "rolloff": "rolloff",
+    "pitchTrack": "f0 (pYIN)",
+    "harmonicsMedian": "harmonics (median f0)",
+    "meanLayer": "mean",
+    "minLayer": "min",
+    "maxLayer": "max",
+    "onsetStrength": "onset strength",
+    "tempoSalience": "tempo salience (autocorrelation)",
+    "chosenTempo": "chosen tempo",
+    "downbeatsHeavier": "downbeats drawn heavier",
+    "rate": "rate",
+    "peaks_one": "{{count}} peak",
+    "peaks_other": "{{count}} peaks",
+    "notEnoughVoiced": "no voiced run long enough"
+  },
+  "view": {
+    "frameRms": { "yLabel": "level (dBFS)" },
+    "melSpectrogram": {
+      "yLabel": "mel band",
+      "valueLabel": "log-mel energy",
+      "axisModel": "mel",
+      "band": "mel {{band}}"
+    },
+    "mfcc": { "yLabel": "coefficient", "valueLabel": "cepstral coefficient", "axisModel": "mfcc" },
+    "chromagram": { "yLabel": "pitch class", "valueLabel": "chroma", "axisModel": "chroma" },
+    "spectralCentroid": { "yLabel": "centroid (Hz)" },
+    "spectralFlux": { "yLabel": "flux" },
+    "spectralRolloff": { "yLabel": "rolloff (Hz)" },
+    "spectralFlatness": { "yLabel": "flatness", "boundedMeaning": "0 = tonal · 1 = noise-like" },
+    "spectralContrast": {
+      "yLabel": "octave band",
+      "valueLabel": "contrast",
+      "axisModel": "octave bands"
+    },
+    "spectralBandwidth": { "yLabel": "bandwidth (Hz)" },
+    "spectralEntropy": { "yLabel": "entropy (bits)" },
+    "spectralCrest": { "yLabel": "crest factor" },
+    "harmonicRatio": {
+      "yLabel": "harmonic ratio",
+      "boundedMeaning": "normalized autocorrelation · 0 = aperiodic, 1 = perfectly periodic"
+    },
+    "zeroCrossingRate": {
+      "yLabel": "zero-crossing rate",
+      "boundedMeaning": "0 = no sign changes · 1 = a sign change every sample"
+    },
+    "pitchPyin": { "yLabel": "f0 (Hz)" },
+    "pitchYin": { "yLabel": "f0 (Hz)" },
+    "pitchAutocorr": { "yLabel": "f0 (Hz)" },
+    "loudnessMomentary": {
+      "yLabel": "loudness (LUFS)",
+      "reference": "-14 LUFS (streaming reference)",
+      "contextLabel": "Window",
+      "contextTitle": "The loudness block length this track was measured with (0 = EBU R128's 400 ms blocks)."
+    },
+    "criticalBands": {
+      "yLabel": "band (Hz)",
+      "valueLabel": "band level",
+      "axisModel": "critical bands"
+    },
+    "loudness": { "yLabel": "loudness (sone)" },
+    "specificLoudness": {
+      "yLabel": "ERB rate (Cam)",
+      "valueLabel": "specific loudness",
+      "axisModel": "ERB rate"
+    },
+    "sharpness": { "yLabel": "sharpness (acum)" },
+    "roughness": { "yLabel": "roughness (asper)" },
+    "fluctuationStrength": { "yLabel": "fluctuation (vacil)" },
+    "tonality": {
+      "yLabel": "tonality",
+      "boundedMeaning": "share of the spectrum's power in tonal bins (0–1)"
+    },
+    "spatial": {
+      "yLabel": "correlation",
+      "boundedMeaning": "normalized inter-channel correlation · −1 anti-phase, 0 unrelated, 1 identical"
+    }
+  },
+  "menu": {
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fit": "Fit to the whole window",
+    "reframeAria": "Set analysis window",
+    "reframeTitle": "Set window at {{time}} s",
+    "setStart": "Set window start here",
+    "setEnd": "Set window end here",
+    "addAnnotation": "Add annotation here"
+  },
+  "compare": {
+    "label": "Compare",
+    "title": "Open a new comparison",
+    "heading": "Compare {{tool}} with…",
+    "openOtherProject": "Open another project window to compare.",
+    "noSource": "This project has no audio source yet",
+    "savedPrefix": "Saved: {{name}}",
+    "filtered": " · filtered",
+    "eachSideKeeps": "Each side keeps its own settings; the comparison is read-only."
+  },
+  "export": {
+    "label": "Export",
+    "title": "Export this analysis",
+    "dataJson": "Data → JSON…",
+    "dataCsv": "Data → CSV…",
+    "chartPng": "Chart → PNG…",
+    "copyCsv": "Copy CSV",
+    "chartTitleReady": "Save the rendered chart as a PNG",
+    "chartTitleMissing": "Open the chart to draw it before exporting an image",
+    "sidecar": "Write CSV sidecar metadata",
+    "exporting": "Exporting…",
+    "hint": "JSON keeps provenance; CSV is one row per frame. Both use the current window and settings.",
+    "saved": "Saved {{name}}",
+    "csvCopied": "CSV copied to the clipboard"
+  },
+  "heatmap": {
+    "levelDbfs": "level dBFS",
+    "normalized": "{{label}} · normalized",
+    "uncalibrated": "uncalibrated"
+  },
+  "spectrogram": {
+    "dynamicRange": "Dynamic range",
+    "dynamicRangeLabel": "Displayed dynamic range"
+  },
+  "signal": {
+    "clippedTitle": "Buckets whose peak reaches full scale (max ≥ 1 or min ≤ −1).",
+    "freqTitle": "The frequency under the cursor on the spectrogram half."
+  },
+  "matrix": {
+    "scaleTitle": "The colour scale's domain — exactly what the pixels and the colourbar span",
+    "modelTitle": "The band-axis / value model the result reports",
+    "calibrationTitle": "dB SPL of a full-scale sine; 'uncalibrated' leaves the values relative"
+  },
+  "masking": {
+    "spectrum": "spectrum",
+    "thresholdQuiet": "threshold in quiet (Tq)",
+    "thresholdGlobal": "masking threshold (Tg)",
+    "smrRight": "SMR (right axis)",
+    "maskedNegative": "masked (SMR < 0)",
+    "tonalMasker": "tonal masker",
+    "residualMasker": "residual masker",
+    "calibrated": "{{value}} dB SPL calibrated",
+    "uncalibrated": "uncalibrated — spectrum dBFS, Tq dB SPL",
+    "maskersNote": "{{count}} maskers"
+  },
+  "loudness": {
+    "phonTrack": "loudness level",
+    "phonAxis": "loudness level (phon)",
+    "relativeUncalibrated": "relative / uncalibrated"
+  },
+  "modulation": {
+    "legendAm": "AM (amplitude modulation)",
+    "legendFm": "FM (pitch modulation, cents)",
+    "legendAmPeak": "AM peak rate",
+    "legendFmPeak": "FM peak rate",
+    "legendBand": "model-sensitive band",
+    "legendNote": "AM = frame-RMS envelope · FM = pitch residual (cents) · relative dB",
+    "regionFluctuation": "fluctuation (~4 Hz)",
+    "regionRoughness": "roughness (~70 Hz)",
+    "rateAxis": "modulation rate (Hz)",
+    "levelAxis": "relative level (dB)",
+    "empty": "No modulation above the floor in this window — widen the analysis window, lower Min rate, or choose material with a changing level or pitch.",
+    "fmBlankNoRun": "FM is blank: no voiced run is long enough to measure. The AM spectrum is still shown; lengthen the window or lower Min voiced run.",
+    "fmBlankSteady": "FM is blank: the analysed voiced run barely changes pitch (under 2 ¢ of spread), so no rate is reported.",
+    "notesIndex": "#",
+    "notesStart": "Start",
+    "notesEnd": "End",
+    "notesAmRate": "AM rate",
+    "notesAmDepth": "AM depth",
+    "notesFmRate": "FM rate",
+    "notesFmPeak": "FM peak–peak"
+  },
+  "notes": {
+    "gateTitle": "The gate actually used",
+    "start": "Start",
+    "end": "End",
+    "duration": "Duration",
+    "gapBefore": "Gap before",
+    "gapAfter": "Gap after",
+    "deltaRms": "Δ RMS",
+    "deltaPeak": "Δ peak",
+    "voicedTip": "Share of the note's own pitch frames with a detected pitch",
+    "f0Tip": "Median fundamental over the note's voiced frames",
+    "jitterTip": "Jitter proxy: spread of the detrended f0 track in cents — not clinical jitter",
+    "shimmerTip": "Shimmer proxy: spread of the note's frame RMS in dB — not clinical shimmer",
+    "hnrTip": "HNR proxy: mean 0–1 autocorrelation periodicity — not HNR in dB",
+    "tipNote": "Note",
+    "tipSpan": "Span",
+    "tipDuration": "Duration",
+    "tipGaps": "Gaps",
+    "tipGapsValue": "{{before}} before · {{after}} after",
+    "tipRmsPeak": "RMS / peak",
+    "tipDeltaLoudest": "Δ loudest",
+    "tipVoicedF0": "Voiced / f0",
+    "tipJitterShimmer": "Jitter / shimmer",
+    "tipHnr": "HNR proxy",
+    "tipGap": "Gap",
+    "tipWhere": "Where",
+    "tipBetween": "between notes",
+    "tipSilence": "{{kind}} silence",
+    "tipMedianF0": "median f0",
+    "reference": " · reference",
+    "legendEnvelope": "envelope",
+    "legendRms": "RMS",
+    "legendPeak": "peak",
+    "legendVoiced": "voiced",
+    "legendGap": "gap",
+    "legendMedianF0": "median f0 (pitch lane)",
+    "gateLegend": "gate {{value}} dBFS",
+    "level": "Level",
+    "levelAxis": "level (dBFS)",
+    "timeAxis": "time (s)",
+    "pitchAxis": "f0 (Hz)",
+    "medianF0": "median f0"
+  },
+  "rhythm": {
+    "onsets": "onset",
+    "beats": "beat",
+    "downbeats": "downbeat",
+    "onsetStrengthAxis": "onset strength",
+    "bpmAxis": "BPM",
+    "salienceAxis": "salience",
+    "salience": "Salience",
+    "tempoTip": "Estimated tempo",
+    "confidenceTip": "Tempo estimate confidence",
+    "tempoAxis": "time (s)",
+    "noOnsets": "No onset activity in this window — try a longer window or a smaller FFT size."
+  },
+  "axis": {
+    "time": "time (s)",
+    "frequency": "frequency (Hz)",
+    "bark": "Bark rate (z)",
+    "erb": "ERB rate",
+    "reference": "reference (dB SPL)",
+    "amplitude": "amplitude",
+    "levelDbfs": "level (dBFS)",
+    "levelDb": "level (dB)",
+    "levelDbspl": "level (dB SPL)",
+    "relativeLevel": "relative level (dB)",
+    "onsetStrength": "onset strength",
+    "bpm": "BPM",
+    "salience": "salience"
+  },
+  "drilldown": {
+    "bandRate": "band × rate",
+    "weight": "weight {{value}}",
+    "rateTitle": "One frame's band × modulation-rate depths — 0 is steady",
+    "rowBand": "band (Hz)",
+    "rowSemitone": "semitone (Hz)",
+    "cellCandidate": "candidate probability"
+  }
+}

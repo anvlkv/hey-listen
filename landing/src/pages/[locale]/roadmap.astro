@@ -1,0 +1,42 @@
+---
+import RoadmapTimeline from "../../components/RoadmapTimeline.tsx";
+import { locales, type AppLocale } from "../../i18n/locales";
+import { tl } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { readRoadmap } from "../../lib/roadmap";
+import { NEW_BUG, NEW_FEATURE } from "../../lib/site";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as AppLocale;
+const t = (key: Parameters<typeof tl>[1]) => tl(locale, key);
+const { intro, milestones } = readRoadmap();
+---
+
+<BaseLayout
+  title={t("roadmap.metaTitle")}
+  description={t("roadmap.metaDescription")}
+  locale={locale}
+>
+  <section class="page-hero container">
+    <p class="eyebrow">{t("roadmap.eyebrow")}</p>
+    <h1>{t("roadmap.title")}</h1>
+    <p>{intro}</p>
+  </section>
+
+  <section class="container roadmap-page" aria-label={t("roadmap.milestones")}>
+    <RoadmapTimeline client:idle items={milestones} locale={locale} />
+
+    <aside class="roadmap-cta">
+      <p class="eyebrow">{t("roadmap.next")}</p>
+      <h2>{t("roadmap.idea")}</h2>
+      <p>{t("roadmap.body")}</p>
+      <div class="roadmap-cta__actions">
+        <a class="button button--large" href={NEW_FEATURE}>{t("roadmap.propose")}</a>
+        <a class="button button--ghost button--large" href={NEW_BUG}>{t("roadmap.report")}</a>
+      </div>
+    </aside>
+  </section>
+</BaseLayout>

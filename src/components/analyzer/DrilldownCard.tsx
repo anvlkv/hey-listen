@@ -1,4 +1,5 @@
 import { For, Show, createMemo, createSignal, onCleanup, onMount } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import type { TooltipProps } from "@dschz/solid-uplot/plugins";
 import { rgba } from "color2k";
 import { placeFloating } from "../../lib/floatingCard";
@@ -70,12 +71,25 @@ export default function DrilldownCard(props: {
   /** The model's weighted rate, named in the rate grid's caption. */
   rateTarget?: number;
 }) {
+  const t = useAnalyzerT();
   const frame = createMemo(() => nearestFrame(props.grid, props.cursor.time));
   const profile = createMemo(() => frameProfile(props.grid, frame()) ?? []);
   const peak = createMemo(() => Math.max(...profile(), 0));
   const time = createMemo(() => props.grid.times[frame()] ?? props.cursor.time);
   const rate = createMemo(() => props.rate ?? null);
   const rateRamp = createMemo(() => (rate() ? rateScale(rate()!) : null));
+
+  /** The structural row/cell names, localised; a payload's own label stays as data. */
+  const rowLabel = () =>
+    props.grid.rowLabel === "band (Hz)"
+      ? t("drilldown.rowBand")
+      : props.grid.rowLabel === "semitone (Hz)"
+        ? t("drilldown.rowSemitone")
+        : props.grid.rowLabel;
+  const cellLabel = () =>
+    props.grid.cellLabel === "candidate probability"
+      ? t("drilldown.cellCandidate")
+      : props.grid.cellLabel;
 
   const [card, setCard] = createSignal<HTMLDivElement>();
   /** The card's measured box, so placement knows its own height before flipping. */
@@ -131,7 +145,7 @@ export default function DrilldownCard(props: {
       </For>
 
       <Show when={profile().length > 0}>
-        <div class="drilldown-card-caption">{props.grid.cellLabel}</div>
+        <div class="drilldown-card-caption">{cellLabel()}</div>
         <div class="drilldown-bars">
           <For each={profile()}>
             {(value) => (
@@ -146,7 +160,7 @@ export default function DrilldownCard(props: {
         </div>
         <div class="drilldown-axis">
           <span>{formatRow(props.grid.rowCentres[0] ?? 0)}</span>
-          <span>{props.grid.rowLabel}</span>
+          <span>{rowLabel()}</span>
           <span>{formatRow(props.grid.rowCentres[props.grid.rows - 1] ?? 0)}</span>
         </div>
 
@@ -166,9 +180,9 @@ export default function DrilldownCard(props: {
         {(snapshot) => (
           <>
             <div class="drilldown-axis drilldown-rate-caption">
-              <span>band × rate</span>
+              <span>{t("drilldown.bandRate")}</span>
               <Show when={props.rateTarget}>
-                <span>weight {formatRow(props.rateTarget!)}</span>
+                <span>{t("drilldown.weight", { value: formatRow(props.rateTarget!) })}</span>
               </Show>
               <span>
                 {formatRow(snapshot().rates[0])} –{" "}
@@ -178,7 +192,7 @@ export default function DrilldownCard(props: {
             <div
               class="drilldown-rate"
               style={{ "--drilldown-rate-cols": `${snapshot().rates.length}` }}
-              title="One frame's band × modulation-rate depths — 0 is steady"
+              title={t("drilldown.rateTitle")}
             >
               <For each={snapshot().values}>
                 {(value) => <i style={{ "--drilldown-fill": cellColor(rateRamp()!, value) }} />}

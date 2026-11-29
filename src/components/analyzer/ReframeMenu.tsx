@@ -1,4 +1,5 @@
 import { createEffect, createSignal, onCleanup, Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import { Portal } from "solid-js/web";
 import { source } from "../../state/source";
 import { createAnnotation } from "../../state/annotations";
@@ -37,6 +38,7 @@ export default function ReframeMenu(props: {
   /** The chart's analyzer id — the tool an annotation added here is attached to. */
   tool?: AnalyzerId;
 }) {
+  const t = useAnalyzerT();
   let menu!: HTMLDivElement;
   const [hover, setHover] = createSignal<"start" | "end" | "annotation" | null>(null);
 
@@ -91,11 +93,13 @@ export default function ReframeMenu(props: {
             ref={(node) => (menu = node)}
             class="reframe-menu"
             role="menu"
-            aria-label="Set analysis window"
+            aria-label={t("menu.reframeAria")}
             onContextMenu={(event) => event.preventDefault()}
             style={{ position: "fixed", left: `${target().x}px`, top: `${target().y}px` }}
           >
-            <div class="reframe-menu-title">Set window at {target().time.toFixed(3)} s</div>
+            <div class="reframe-menu-title">
+              {t("menu.reframeTitle", { time: target().time.toFixed(3) })}
+            </div>
             <button
               type="button"
               role="menuitem"
@@ -105,7 +109,7 @@ export default function ReframeMenu(props: {
               onPointerLeave={() => setHover(null)}
               onClick={() => apply("start")}
             >
-              Set window start here
+              {t("menu.setStart")}
             </button>
             <button
               type="button"
@@ -116,7 +120,7 @@ export default function ReframeMenu(props: {
               onPointerLeave={() => setHover(null)}
               onClick={() => apply("end")}
             >
-              Set window end here
+              {t("menu.setEnd")}
             </button>
             <button
               type="button"
@@ -127,7 +131,7 @@ export default function ReframeMenu(props: {
               onPointerLeave={() => setHover(null)}
               onClick={addAnnotation}
             >
-              Add annotation here
+              {t("menu.addAnnotation")}
             </button>
           </div>
         </Portal>

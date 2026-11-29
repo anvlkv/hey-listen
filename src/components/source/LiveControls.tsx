@@ -7,6 +7,7 @@ import Icon from "../Icon";
 import SegmentedMeter from "../SegmentedMeter";
 import Tooltip from "../Tooltip";
 import type { NumberDrag } from "../../lib/dragNumber";
+import { useNsT } from "../../lib/i18nT";
 import { formatClock, meterDbLabel, meterPercent } from "../../lib/format";
 import {
   applyGain,
@@ -39,6 +40,7 @@ function readout() {
 
 /** Gain, level meter, timing, and record/stop controls for live kinds. */
 export default function LiveControls(props: { startDrag: NumberDrag; stopDrag: NumberDrag }) {
+  const t = useNsT("projects");
   return (
     <>
       <Slider
@@ -48,19 +50,19 @@ export default function LiveControls(props: { startDrag: NumberDrag; stopDrag: N
         minValue={0}
         maxValue={4}
         step={0.05}
-        aria-label="Input gain"
+        aria-label={t("live.inputGain")}
       >
-        <Slider.Label class="src-label">Gain</Slider.Label>
+        <Slider.Label class="src-label">{t("live.gain")}</Slider.Label>
         <Slider.Track class="gain-track">
           <Slider.Fill class="gain-fill" />
-          <Slider.Thumb class="gain-thumb" aria-label="Input gain">
-            <Slider.Input class="gain-input" aria-label="Input gain" />
+          <Slider.Thumb class="gain-thumb" aria-label={t("live.inputGain")}>
+            <Slider.Input class="gain-input" aria-label={t("live.inputGain")} />
           </Slider.Thumb>
         </Slider.Track>
         <span class="src-readout">{Math.round(gain() * 100)}%</span>
       </Slider>
 
-      <Tooltip label={monitoring() ? "Input level — live" : "Input level"}>
+      <Tooltip label={monitoring() ? t("live.levelLive") : t("live.levelPlain")}>
         <Meter
           class="src-field"
           value={meterPercent(level())}
@@ -68,7 +70,7 @@ export default function LiveControls(props: { startDrag: NumberDrag; stopDrag: N
           maxValue={100}
           getValueLabel={() => meterDbLabel(level())}
         >
-          <Meter.Label class="src-label">Level</Meter.Label>
+          <Meter.Label class="src-label">{t("live.level")}</Meter.Label>
           <Meter.Track class="src-meter">
             <SegmentedMeter value={meterPercent(level())} segments={18} />
           </Meter.Track>
@@ -78,7 +80,7 @@ export default function LiveControls(props: { startDrag: NumberDrag; stopDrag: N
 
       <Show when={!recording()}>
         <div class="src-field src-timing">
-          <Tooltip label="Delay before recording begins, in seconds (drag up/down to change)">
+          <Tooltip label={t("live.startHint")}>
             <NumberField
               class="src-numfield"
               value={startDelay()}
@@ -87,7 +89,7 @@ export default function LiveControls(props: { startDrag: NumberDrag; stopDrag: N
               step={1}
               format={false}
             >
-              <NumberField.Label class="src-label">Start in</NumberField.Label>
+              <NumberField.Label class="src-label">{t("live.startIn")}</NumberField.Label>
               <NumberField.Input
                 class={`src-num num-drag${props.startDrag.dragging() ? " num-dragging" : ""}`}
                 {...props.startDrag.handlers}
@@ -96,7 +98,7 @@ export default function LiveControls(props: { startDrag: NumberDrag; stopDrag: N
           </Tooltip>
           <span class="src-unit">s</span>
 
-          <Tooltip label="Stop automatically after this many seconds (0 = until stopped); drag up/down to change">
+          <Tooltip label={t("live.stopHint")}>
             <NumberField
               class="src-numfield"
               value={targetDuration()}
@@ -105,7 +107,7 @@ export default function LiveControls(props: { startDrag: NumberDrag; stopDrag: N
               step={1}
               format={false}
             >
-              <NumberField.Label class="src-label">Stop after</NumberField.Label>
+              <NumberField.Label class="src-label">{t("live.stopAfter")}</NumberField.Label>
               <NumberField.Input
                 class={`src-num num-drag${props.stopDrag.dragging() ? " num-dragging" : ""}`}
                 placeholder="0"
@@ -120,15 +122,15 @@ export default function LiveControls(props: { startDrag: NumberDrag; stopDrag: N
       <div class="src-actions">
         <Show when={countdown() != null}>
           <Button class="src-button" onClick={cancelCountdown}>
-            Cancel ({countdown()})
+            {t("live.cancel", { seconds: countdown() })}
           </Button>
         </Show>
         <Show when={countdown() == null && !recording()}>
-          <Tooltip label="Record">
+          <Tooltip label={t("live.record")}>
             <Button
               class="src-button src-record icon-btn"
               data-testid="source.record"
-              aria-label="Record"
+              aria-label={t("live.record")}
               onClick={() => void startCapture()}
             >
               <Icon name="record-vinyl" />
@@ -136,22 +138,22 @@ export default function LiveControls(props: { startDrag: NumberDrag; stopDrag: N
           </Tooltip>
         </Show>
         <Show when={recording()}>
-          <Tooltip label={paused() ? "Resume" : "Pause"}>
+          <Tooltip label={paused() ? t("live.resume") : t("live.pause")}>
             <Button
               class="src-button icon-btn"
               data-testid="source.pause"
-              aria-label={paused() ? "Resume recording" : "Pause recording"}
+              aria-label={paused() ? t("live.resumeAria") : t("live.pauseAria")}
               onClick={() => void togglePause()}
             >
               <Icon name={paused() ? "circle-play" : "circle-pause"} />
             </Button>
           </Tooltip>
           <span class="src-readout">{readout()}</span>
-          <Tooltip label="Stop">
+          <Tooltip label={t("live.stop")}>
             <Button
               class="src-button src-stop icon-btn"
               data-testid="source.stop"
-              aria-label="Stop recording"
+              aria-label={t("live.stopAria")}
               onClick={() => void stopCapture()}
             >
               <Icon name="stop" />

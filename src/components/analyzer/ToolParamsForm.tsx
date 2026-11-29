@@ -1,6 +1,7 @@
 import { NumberField } from "@kobalte/core/number-field";
 import { Switch as KSwitch } from "@kobalte/core/switch";
 import { For, Match, Show, Switch, untrack } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import SelectField from "../SelectField";
 import Tooltip from "../Tooltip";
 import { createNumberDrag } from "../../lib/dragNumber";
@@ -11,6 +12,7 @@ import {
   type AnalyzerId,
   type ToolParamField,
 } from "../../state/analyzer";
+import { optionHelp, optionLabel } from "../../state/analyzer/optionMeta";
 
 /**
  * Per-tool params (not shared), rendered in the analyzer's params popover below the
@@ -19,32 +21,68 @@ import {
  *
  */
 export default function ToolParamsForm(props: { id: AnalyzerId }) {
+  const t = useAnalyzerT();
   const fields = () => analyzerById(props.id).params ?? [];
+
+  /** A field's label: engine options from Rust, view-only options from the catalogue. */
+  const labelOf = (field: ToolParamField) =>
+    field.target === "view"
+      ? t(`params.${props.id}.${field.key}.label`, { defaultValue: field.label })
+      : optionLabel(props.id, field.key, field.label);
+
+  /** A field's help line, resolved the same way (view-only copy lives in the catalogue). */
+  const helpOf = (field: ToolParamField) =>
+    field.target === "view"
+      ? t(`params.${props.id}.${field.key}.help`, { defaultValue: field.title ?? field.label })
+      : optionHelp(props.id, field.key, field.title ?? field.label);
+
+  /** Select choices: catalogue copy where it exists, the descriptor's label otherwise. */
+  const optionsOf = (field: ToolParamField) =>
+    (field.options ?? []).map((option) => ({
+      value: option.value,
+      label: t(`params.${props.id}.${field.key}.options.${option.value}`, {
+        defaultValue: option.label,
+      }),
+    }));
 
   return (
     <Show when={fields().length > 0}>
       <div class="params-form params-tool">
         <div class="params-heading">
-          Tool params <span class="params-dim">this tool only</span>
+          {t("tab.toolParams")} <span class="params-dim">{t("tab.toolParamsOnly")}</span>
         </div>
         <For each={fields()}>
           {(field) => (
-            <Switch fallback={<NumericParam id={props.id} field={field} />}>
+            <Switch
+              fallback={
+                <NumericParam
+                  id={props.id}
+                  field={field}
+                  label={labelOf(field)}
+                  help={helpOf(field)}
+                />
+              }
+            >
               <Match when={field.kind === "select"}>
-                <Tooltip label={field.title ?? field.label}>
+                <Tooltip label={helpOf(field)}>
                   <label class="params-field" data-testid={`toolparam.${props.id}.${field.key}`}>
-                    <span class="params-label">{field.label}</span>
+                    <span class="params-label">{labelOf(field)}</span>
                     <SelectField
-                      options={field.options ?? []}
+                      options={optionsOf(field)}
                       value={toolOptions[props.id][field.key]}
                       onChange={(value) => setToolOption(props.id, field.key, value)}
-                      label={field.label}
+                      label={labelOf(field)}
                     />
                   </label>
                 </Tooltip>
               </Match>
               <Match when={field.kind === "toggle"}>
-                <ToggleParam id={props.id} field={field} />
+                <ToggleParam
+                  id={props.id}
+                  field={field}
+                  label={labelOf(field)}
+                  help={helpOf(field)}
+                />
               </Match>
             </Switch>
           )}
@@ -64,18 +102,23 @@ export default function ToolParamsForm(props: { id: AnalyzerId }) {
  * responded. The working "Randomized overlap" row in `SharedParamsForm` is a `div` for the
  * same reason. The accessible name comes from the input's `aria-label`.
  */
-function ToggleParam(props: { id: AnalyzerId; field: ToolParamField }) {
+function ToggleParam(props: {
+  id: AnalyzerId;
+  field: ToolParamField;
+  label: string;
+  help: string;
+}) {
   const on = () => toolOptions[props.id][props.field.key] !== 0;
   return (
     <div class="params-field" data-testid={`toolparam.${props.id}.${props.field.key}`}>
-      <span class="params-label">{props.field.label}</span>
-      <Tooltip label={props.field.title ?? props.field.label}>
+      <span class="params-label">{props.label}</span>
+      <Tooltip label={props.help}>
         <KSwitch
           class="params-switch"
           checked={on()}
           onChange={(checked) => setToolOption(props.id, props.field.key, checked ? 1 : 0)}
         >
-          <KSwitch.Input class="params-switch-input" aria-label={props.field.label} />
+          <KSwitch.Input class="params-switch-input" aria-label={props.label} />
           <KSwitch.Control class="params-switch-control">
             <KSwitch.Thumb class="params-switch-thumb" />
           </KSwitch.Control>
@@ -86,7 +129,12 @@ function ToggleParam(props: { id: AnalyzerId; field: ToolParamField }) {
 }
 
 /** A numeric tool param, draggable up/down as well as typed (M7). */
-function NumericParam(props: { id: AnalyzerId; field: ToolParamField }) {
+function NumericParam(props: {
+  id: AnalyzerId;
+  field: ToolParamField;
+  label: string;
+  help: string;
+}) {
   const drag = createNumberDrag({
     value: () => toolOptions[props.id][props.field.key],
     onInput: (value) =>
@@ -97,12 +145,12 @@ function NumericParam(props: { id: AnalyzerId; field: ToolParamField }) {
   });
 
   return (
-    <Tooltip label={props.field.title ?? props.field.label}>
+    <Tooltip label={props.help}>
       <label
         class="params-field params-field-num"
         data-testid={`toolparam.${props.id}.${props.field.key}`}
       >
-        <span class="params-label">{props.field.label}</span>
+        <span class="params-label">{props.label}</span>
         <div class="params-range-inputs">
           <NumberField
             class="params-num"
@@ -121,7 +169,7 @@ function NumericParam(props: { id: AnalyzerId; field: ToolParamField }) {
           >
             <NumberField.Input
               class={`src-num num-drag${drag.dragging() ? " num-dragging" : ""}`}
-              aria-label={props.field.label}
+              aria-label={props.label}
               {...drag.handlers}
             />
           </NumberField>

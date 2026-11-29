@@ -1,18 +1,9 @@
 import { For, Show } from "solid-js";
 import { readoutsFor, type ReadoutResult } from "../analyzer/readouts";
 import CompareLegend from "./CompareLegend";
+import { useNsT, type Translate } from "../../lib/i18nT";
 import { shapeLabel } from "../../state/compare/picker";
 import type { ComparisonDto, MismatchDto } from "../../state/compare/types";
-
-/** Human names for the scalar fields a readout comparison reports. */
-const FIELD_LABELS: Record<string, string> = {
-  peak: "Peak",
-  rms: "RMS",
-  peakDb: "Peak (dB)",
-  rmsDb: "RMS (dB)",
-  lufs: "Integrated",
-  lra: "LRA",
-};
 
 /** One field's value with the unit its key implies. */
 function formatField(key: string, value: number): string {
@@ -36,6 +27,7 @@ function formatDeltaField(key: string, value: number): string {
  * same numbers an agent reads are visible here.
  */
 export default function CompareReadouts(props: { comparison: ComparisonDto }) {
+  const t = useNsT("compare");
   const fields = () =>
     props.comparison.diff?.kind === "scalar" ? props.comparison.diff.fields : [];
   const sideA = () => props.comparison.a;
@@ -49,17 +41,21 @@ export default function CompareReadouts(props: { comparison: ComparisonDto }) {
   return (
     <div class="compare-readouts">
       <CompareLegend
-        aLabel={sideA().project ?? "this project"}
-        bLabel={sideB().project ?? "reference"}
+        aLabel={sideA().project ?? t("header.thisProject")}
+        bLabel={sideB().project ?? t("header.reference")}
       />
       <div class="compare-summary">
         <div class="compare-summary-side">
-          <div class="compare-summary-label">A · {sideA().project ?? "this project"}</div>
+          <div class="compare-summary-label">
+            {t("legend.a", { name: sideA().project ?? t("header.thisProject") })}
+          </div>
           <div class="compare-summary-text">{sideA().summary.text}</div>
           <div class="compare-summary-meta">{shapeLabel(sideA().source)}</div>
         </div>
         <div class="compare-summary-side">
-          <div class="compare-summary-label">B · {sideB().project ?? "reference"}</div>
+          <div class="compare-summary-label">
+            {t("legend.b", { name: sideB().project ?? t("header.reference") })}
+          </div>
           <div class="compare-summary-text">{sideB().summary.text}</div>
           <div class="compare-summary-meta">{shapeLabel(sideB().source)}</div>
         </div>
@@ -67,12 +63,12 @@ export default function CompareReadouts(props: { comparison: ComparisonDto }) {
 
       <Show
         when={props.comparison.diff}
-        fallback={<div class="analyzer-empty">{mismatchText(props.comparison)}</div>}
+        fallback={<div class="analyzer-empty">{mismatchText(props.comparison, t)}</div>}
       >
         <table class="compare-table" data-testid="compare.readouts">
           <thead>
             <tr>
-              <th>Field</th>
+              <th>{t("readouts.field")}</th>
               <th>A</th>
               <th>B</th>
               <th>Δ</th>
@@ -82,7 +78,9 @@ export default function CompareReadouts(props: { comparison: ComparisonDto }) {
             <For each={fields()}>
               {(field) => (
                 <tr>
-                  <td class="compare-field">{FIELD_LABELS[field.key] ?? field.key}</td>
+                  <td class="compare-field">
+                    {t(`readouts.fields.${field.key}`, { defaultValue: field.key })}
+                  </td>
                   <td>{formatField(field.key, field.a)}</td>
                   <td>{formatField(field.key, field.b)}</td>
                   <td class="compare-delta">{formatDeltaField(field.key, field.delta)}</td>
@@ -115,15 +113,23 @@ export default function CompareReadouts(props: { comparison: ComparisonDto }) {
 }
 
 /** The "why there is no delta" line, or the generic empty state. */
-function mismatchText(comparison: ComparisonDto): string {
+function mismatchText(comparison: ComparisonDto, t: Translate): string {
   if (comparison.comparability.mismatches.length === 0) {
-    return "No comparable values in this window.";
+    return t("readouts.noComparable");
   }
-  return `No delta: ${comparison.comparability.mismatches.map(describeMismatch).join("; ")}.`;
+  return t("readouts.noDelta", {
+    reasons: comparison.comparability.mismatches
+      .map((mismatch) => describeMismatch(mismatch, t))
+      .join("; "),
+  });
 }
 
-function describeMismatch(mismatch: MismatchDto): string {
-  return `${mismatch.key} ${formatValue(mismatch.a)} → ${formatValue(mismatch.b)}`;
+function describeMismatch(mismatch: MismatchDto, t: Translate): string {
+  return t("notices.mismatchLine", {
+    key: mismatch.key,
+    a: formatValue(mismatch.a),
+    b: formatValue(mismatch.b),
+  });
 }
 
 function formatValue(value: unknown): string {

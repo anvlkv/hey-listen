@@ -377,9 +377,7 @@ export default function Timeline() {
         </Show>
       </TimelineContextMenu>
       <p id="timeline-keyboard-help" class="timeline-sr">
-        Left and right arrows move the playhead by one grid step (Shift for ten); Home returns to
-        the start; End jumps to the end; PageUp and PageDown step through the analysis-window
-        history.
+        {t("timeline.keyboardHelp")}
       </p>
       <p
         class="timeline-sr"

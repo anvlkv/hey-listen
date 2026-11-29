@@ -1,6 +1,7 @@
 import { invoke } from "../lib/ipc";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { batch, createSignal } from "solid-js";
+import { translate } from "../lib/i18nT";
 import { pcmStream } from "../lib/pcmStream";
 import type { ProbeInfo } from "../bindings/ProbeInfo";
 import type { SourceStorage } from "../bindings/SourceStorage";
@@ -273,8 +274,8 @@ export async function openPath(
   // The MCP server can pass `confirm = false` when the agent explicitly replaces.
   if (confirm && source() != null) {
     const ok = await invoke<boolean>("confirm", {
-      message: "Replacing the current source discards the existing audio.",
-      title: "Replace source?",
+      message: translate("projects", "confirm.replaceMessage"),
+      title: translate("projects", "confirm.replaceTitle"),
     });
     if (!ok) return false;
   }

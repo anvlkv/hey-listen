@@ -1,5 +1,6 @@
 import { createSignal, onCleanup, onMount } from "solid-js";
 import { invoke } from "../../lib/ipc";
+import { useNsT } from "../../lib/i18nT";
 
 /** What `graph_snoop` returns (Rust `SnoopView`). */
 interface SnoopView {
@@ -21,6 +22,7 @@ const HEIGHT = 44;
  * node is on screen. Values are absolute peaks, drawn as a symmetric envelope.
  */
 export default function SnoopTrace(props: { scope: string; node: string }) {
+  const t = useNsT("graphs");
   const [samples, setSamples] = createSignal<number[]>([]);
   let timer: number | undefined;
 
@@ -70,7 +72,7 @@ export default function SnoopTrace(props: { scope: string; node: string }) {
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       preserveAspectRatio="none"
       role="img"
-      aria-label="Snooped waveform"
+      aria-label={t("snoop.aria")}
     >
       <line class="graph-snoop-axis" x1="0" y1={mid} x2={WIDTH} y2={mid} />
       <polygon class="graph-snoop-fill" points={envelope()} />

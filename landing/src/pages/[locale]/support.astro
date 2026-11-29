@@ -1,0 +1,78 @@
+---
+import { locales, type AppLocale } from "../../i18n/locales";
+import { tl } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { localeHref } from "../../lib/i18n";
+import { NEW_BUG, NEW_FEATURE, NEW_STORY, REPO } from "../../lib/site";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as AppLocale;
+const t = (key: Parameters<typeof tl>[1]) => tl(locale, key);
+---
+
+<BaseLayout title={t("support.metaTitle")} description={t("support.metaDescription")} locale={locale}>
+  <section class="page-hero container">
+    <p class="eyebrow">{t("support.eyebrow")}</p>
+    <h1>{t("support.title")}</h1>
+    <p>{t("support.body")}</p>
+  </section>
+
+  <section class="container support-grid" aria-label={t("support.aria")}>
+    <div class="support-ways">
+      <article class="support-step">
+        <p class="support-step__index">01</p>
+        <h2>{t("support.step1Title")}</h2>
+        <p>{t("support.step1Body")}</p>
+        <div class="roadmap-cta__actions">
+          <a class="button" href={REPO} target="_blank" rel="noopener">
+            {t("support.step1Action")}
+          </a>
+        </div>
+      </article>
+
+      <article class="support-step">
+        <p class="support-step__index">02</p>
+        <h2>{t("support.step2Title")}</h2>
+        <p>{t("support.step2Body")}</p>
+        <ul class="points">
+          <li>{t("support.point1")}</li>
+          <li>{t("support.point2")}</li>
+          <li>{t("support.point3")}</li>
+        </ul>
+        <div class="roadmap-cta__actions">
+          <a class="button" href={NEW_BUG} target="_blank" rel="noopener">
+            {t("support.bug")}
+          </a>
+          <a class="button button--ghost" href={NEW_FEATURE} target="_blank" rel="noopener">
+            {t("support.feature")}
+          </a>
+          <a class="button button--ghost" href={NEW_STORY} target="_blank" rel="noopener">
+            {t("support.story")}
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <aside class="donate-card" aria-labelledby="donate-heading">
+      <p class="eyebrow">{t("support.optional")}</p>
+      <h2 id="donate-heading">{t("support.donateTitle")}</h2>
+      <p>{t("support.donateBody")}</p>
+      <div class="donate-frame">
+        <iframe
+          src="https://nowpayments.io/embeds/donation-widget?api_key=HG884X0-W3HMPWD-GGW2CW7-HSFHEQX"
+          title={t("support.donateTitle")}
+          width="346"
+          height="623"
+          loading="lazy"></iframe>
+      </div>
+      <p class="donate-card__note">{t("support.donateNote")}</p>
+    </aside>
+  </section>
+
+  <p class="container page-back">
+    <a class="text-link" href={localeHref(locale)}>{t("support.back")}</a>
+  </p>
+</BaseLayout>

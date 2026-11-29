@@ -5,6 +5,7 @@ import Hint from "./Hint";
 import Icon from "./Icon";
 import Popover from "./Popover";
 import Tooltip from "./Tooltip";
+import { useNsT } from "../lib/i18nT";
 import {
   DEFAULT_MCP_PORT,
   copyText,
@@ -29,6 +30,7 @@ import {
  * (`src/state/mcpSettings.ts`); this is just a view.
  */
 export default function McpPopover() {
+  const t = useNsT("projects");
   // The port field is edited locally and committed on blur / Enter, so typing does
   // not rebind the server on every keystroke.
   const [portDraft, setPortDraft] = createSignal("");
@@ -86,18 +88,18 @@ export default function McpPopover() {
 
   return (
     <Popover
-      label="MCP"
-      title="Model Context Protocol server (let an AI agent drive the app)"
+      label={t("mcp.label")}
+      title={t("mcp.title")}
       icon="plug"
       testid="toolbar.mcp"
       onOpen={open}
     >
       <div class="params-form mcp-panel">
-        <div class="params-heading">MCP server</div>
+        <div class="params-heading">{t("mcp.server")}</div>
 
         <div class="params-field">
-          <span class="params-label">Enabled</span>
-          <Tooltip label="Serve Hey Listen as MCP tools on a loopback port">
+          <span class="params-label">{t("mcp.enabled")}</span>
+          <Tooltip label={t("mcp.enabledHint")}>
             <Switch
               class="toolbar-switch"
               checked={status()?.enabled ?? false}
@@ -113,24 +115,7 @@ export default function McpPopover() {
         </div>
 
         <div class="params-field">
-          <span class="params-label">Follow agent actions</span>
-          <Tooltip label="Reflect agent actions in this window (off = a detached, headless session)">
-            <Switch
-              class="toolbar-switch"
-              checked={status()?.follow ?? true}
-              disabled={mcpBusy()}
-              onChange={(follow) => void setMcpFollow(follow)}
-            >
-              <Switch.Input class="toolbar-switch-input" data-testid="mcp.follow" />
-              <Switch.Control class="toolbar-switch-control">
-                <Switch.Thumb class="toolbar-switch-thumb" />
-              </Switch.Control>
-            </Switch>
-          </Tooltip>
-        </div>
-
-        <div class="params-field">
-          <span class="params-label">Port</span>
+          <span class="params-label">{t("mcp.port")}</span>
           <input
             ref={(node) => (portInput = node)}
             class="mcp-port"
@@ -156,9 +141,9 @@ export default function McpPopover() {
           />
           <Show
             when={endpoint()}
-            fallback={<span>{status()?.enabled ? "not listening" : "off"}</span>}
+            fallback={<span>{status()?.enabled ? t("mcp.notListening") : t("mcp.off")}</span>}
           >
-            {(value) => <span>listening on {value()}</span>}
+            {(value) => <span>{t("mcp.listening", { endpoint: value() })}</span>}
           </Show>
         </div>
 
@@ -173,25 +158,25 @@ export default function McpPopover() {
           </div>
         </Show>
 
-        <div class="params-heading">Client config</div>
-        <div class="mcp-entry">
-          <Button
-            class="toolbar-btn"
-            aria-pressed={entry() === "bridge"}
-            data-testid="mcp.entry.bridge"
-            onClick={() => setEntry("bridge")}
-          >
-            heylisten-mcp
-          </Button>
-          <Button
-            class="toolbar-btn"
-            aria-pressed={entry() === "cli"}
-            data-testid="mcp.entry.cli"
-            onClick={() => setEntry("cli")}
-          >
-            hey-listen-cli
-          </Button>
-        </div>
+        <div class="params-heading">{t("mcp.clientConfig")}</div>
+        <Show when={status()?.bridgeBinary}>
+          <div class="mcp-entry">
+            <Button
+              class="toolbar-btn"
+              aria-pressed={entry() === "app"}
+              onClick={() => setEntry("app")}
+            >
+              {t("mcp.appBinary")}
+            </Button>
+            <Button
+              class="toolbar-btn"
+              aria-pressed={entry() === "bridge"}
+              onClick={() => setEntry("bridge")}
+            >
+              heylisten-mcp
+            </Button>
+          </div>
+        </Show>
         <pre class="mcp-snippet" data-testid="mcp.snippet">
           {status() ? mcpSnippet(status()!, entry()) : ""}
         </pre>
@@ -202,17 +187,9 @@ export default function McpPopover() {
           data-testid="mcp.copy"
         >
           <Icon name={copied() ? "check" : "copy"} />
-          {copied() ? "Copied" : "Copy"}
+          {copied() ? t("mcp.copied") : t("mcp.copy")}
         </Button>
-        <Hint>
-          {entry() === "bridge" ? (
-            <>Reaches the running app; agent actions follow the window (the Follow toggle above).</>
-          ) : (
-            <>
-              A headless, GUI-free server (add <code>--follow</code> for a console trace).
-            </>
-          )}
-        </Hint>
+        <Hint>{t("mcp.hint")}</Hint>
       </div>
     </Popover>
   );

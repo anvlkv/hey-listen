@@ -1,6 +1,7 @@
 import { Dialog } from "@kobalte/core/dialog";
 import { onCleanup, Show } from "solid-js";
 import { brokenLink, setBrokenLink, type BrokenLinkChoice } from "../../state/sourceStorage";
+import { useNsT } from "../../lib/i18nT";
 import Button from "../Button";
 import Icon from "../Icon";
 
@@ -14,6 +15,7 @@ import Icon from "../Icon";
  * was saved with.
  */
 export default function BrokenLinkDialog() {
+  const t = useNsT("projects");
   const request = () => brokenLink();
   const open = () => request() != null;
   const saveMode = () => request()?.mode !== "open";
@@ -36,20 +38,18 @@ export default function BrokenLinkDialog() {
         <Dialog.Content class="about-dialog" data-testid="source.link.missing">
           <header class="about-head">
             <div class="about-identity">
-              <Dialog.Title class="about-name">The linked audio is missing</Dialog.Title>
+              <Dialog.Title class="about-name">{t("brokenLink.title")}</Dialog.Title>
               <div class="about-version">
-                {saveMode() ? "Saving this project" : "The project opened without its audio"}
+                {saveMode() ? t("brokenLink.saving") : t("brokenLink.opened")}
               </div>
             </div>
-            <Dialog.CloseButton class="about-close" aria-label="Close">
+            <Dialog.CloseButton class="about-close" aria-label={t("storage.close")}>
               <Icon name="xmark" />
             </Dialog.CloseButton>
           </header>
 
           <Dialog.Description class="about-blurb">
-            {saveMode()
-              ? "The file this project links to could not be read. Locate it again, or save the audio that is already in memory."
-              : "The file this project links to could not be read, so the timeline is empty. Locate it to restore the audio."}
+            {saveMode() ? t("brokenLink.blurbSave") : t("brokenLink.blurbOpen")}
           </Dialog.Description>
 
           <Show when={request()?.path}>
@@ -66,9 +66,9 @@ export default function BrokenLinkDialog() {
               data-testid="source.link.locate"
               onClick={() => finish("locate")}
             >
-              Locate file…
+              {t("brokenLink.locate")}
             </Button>
-            <span class="source-link-hint">Pick the audio again; the project links to it.</span>
+            <span class="source-link-hint">{t("brokenLink.locateHint")}</span>
 
             <Show when={saveMode()}>
               <Button
@@ -76,11 +76,9 @@ export default function BrokenLinkDialog() {
                 data-testid="source.link.embed"
                 onClick={() => finish("embed")}
               >
-                Embed this audio
+                {t("brokenLink.embed")}
               </Button>
-              <span class="source-link-hint">
-                Save the samples already in memory inside the project file.
-              </span>
+              <span class="source-link-hint">{t("brokenLink.embedHint")}</span>
             </Show>
 
             <Button
@@ -88,10 +86,10 @@ export default function BrokenLinkDialog() {
               data-testid="source.link.cancel"
               onClick={() => finish("cancel")}
             >
-              Cancel
+              {t("storage.cancel")}
             </Button>
             <span class="source-link-hint">
-              {saveMode() ? "Leave the project unsaved." : "Keep the empty timeline."}
+              {saveMode() ? t("brokenLink.cancelHintSave") : t("brokenLink.cancelHintOpen")}
             </span>
           </div>
         </Dialog.Content>

@@ -1,4 +1,5 @@
 import { For } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import SegmentedMeter from "../SegmentedMeter";
 import type { LevelsResult } from "../../state/analyzer";
 
@@ -18,9 +19,10 @@ function pct(db: number): number {
  * the levels tool is the one place a *meter*, not a chart, is what the tool is. See
  */
 export default function LevelMeters(props: { result: LevelsResult }) {
+  const t = useAnalyzerT();
   const rows = () => [
-    { key: "peak", label: "Peak", db: props.result.peakDb, hold: props.result.peakDb },
-    { key: "rms", label: "RMS", db: props.result.rmsDb, hold: props.result.peakDb },
+    { key: "peak", label: t("readout.peak"), db: props.result.peakDb, hold: props.result.peakDb },
+    { key: "rms", label: t("readout.rms"), db: props.result.rmsDb, hold: props.result.peakDb },
   ];
 
   return (

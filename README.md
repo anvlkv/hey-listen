@@ -36,12 +36,30 @@ update itself from **Help → Check for Updates**.
 
 Requirements:
 
-- Rust 1.90+
-- Node.js 22.19+
-- Linux only: the Tauri and audio backend development headers —
-  `libwebkit2gtk-4.1-dev libgtk-3-dev libglib2.0-dev libayatana-appindicator3-dev
-  librsvg2-dev patchelf pkg-config libasound2-dev libpipewire-0.3-dev
-  libspa-0.2-dev libclang-dev` (Ubuntu 24.04 or newer).
+Two processes, one boundary: a Rust core (all audio I/O, decode, analysis, the
+project file, and cross-window UI state) and a SolidJS frontend (layout, tabs,
+graph editing, charts). They talk only over the Tauri IPC boundary; PCM crosses
+solely through ordered `tauri::ipc::Channel` streams. Analysis runs off the main
+thread with debounced auto-run.
+
+## Documentation
+
+`docs/` is organised into three areas — see [`docs/README.md`](docs/README.md):
+
+- [`docs/manual/en/`](docs/manual/en/) — how to use the app, chapter by chapter (`ru/` and
+  `zh-CN/` are the translated trees).
+- [`docs/development/`](docs/development/) — compact, current notes; start with the
+  [roadmap](docs/development/000_roadmap.md).
+- `docs/archive/` — frozen design history. Do not edit it; write the current answer
+  under `development/`.
+
+Also useful: [Agent skill — audio analysis](.agents/skills/audio-analysis/SKILL.md).
+
+## Build and dependencies
+
+Requires Rust ≥ 1.90 and Node ≥ 22.19 (the E2E toolchain's `undici` uses
+`zlib.createZstdDecompress`, added in Node 22.19). Prefer the npm Tauri CLI over a
+`cargo`-installed one (they drift).
 
 ```sh
 npm install

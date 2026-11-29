@@ -1,0 +1,461 @@
+{
+  "project": {
+    "untitled": "Проект без названия"
+  },
+  "tabs": {
+    "system": "Подсистема · {{label}}",
+    "systemFallback": "Подсистема",
+    "table": "{{label}} · {{rows}}",
+    "tableFallback": "Таблица",
+    "rowCount_one": "{{count}} строка",
+    "rowCount_few": "{{count}} строки",
+    "rowCount_many": "{{count}} строк",
+    "rowCount_other": "{{count}} строки"
+  },
+  "menu": {
+    "changeReference": "Сменить эталон…",
+    "compareWith": "Сравнить с…",
+    "popOut": "Открыть в отдельном окне",
+    "closeTab": "Закрыть вкладку",
+    "exportJson": "Экспорт данных (JSON)…",
+    "exportCsv": "Экспорт данных (CSV)…",
+    "exportPng": "Экспорт графика (PNG)…",
+    "exportAll": "Экспорт всех открытых анализов…"
+  },
+  "source": {
+    "add": "Добавить аудио",
+    "replace": "Заменить источник",
+    "heroHint": "Откройте файл, запишите с микрофона / системы / приложения или соберите синтез — это станет таймлайном.",
+    "openFile": "Открыть аудиофайл",
+    "openFileAria": "Открыть аудиофайл",
+    "openSynth": "Открыть граф синтеза…",
+    "watching": "слежение",
+    "storageBadge": "{{label}} · слежение",
+    "length": "Длительность",
+    "lengthHint": "Длительность рендера в секундах (потяните вверх/вниз, чтобы изменить)",
+    "liveHint": "Перезаписывать источник синтеза на месте при изменении графа, чтобы анализ следовал за ним",
+    "live": "Вживую",
+    "liveRendering": "рендер",
+    "liveOn": "вкл.",
+    "liveOff": "выкл.",
+    "liveCap": "Вживую ограничено {{seconds}} с — для большей длины используйте «Отрендерить»",
+    "render": "Отрендерить",
+    "rendering": "Рендер…",
+    "synthName": "Синтез",
+    "fallbackName": "Источник",
+    "detailProject": "аудио проекта",
+    "detailFile": "файл",
+    "detailSynth": "синтез fundsp",
+    "detailLive": "живой захват"
+  },
+  "kinds": {
+    "file": "Аудиофайл",
+    "mic": "Микрофон",
+    "system": "Системный звук",
+    "process": "Приложение",
+    "mix": "Микрофон + система",
+    "synth": "Синтез (граф)"
+  },
+  "live": {
+    "device": "Устройство",
+    "systemDefault": "Системное по умолчанию",
+    "application": "Приложение",
+    "chooseApp": "Выберите приложение…",
+    "refreshApps": "Обновить список приложений",
+    "refreshAppsAria": "Обновить приложения",
+    "micDefault": "Микр.: по умолчанию",
+    "systemDefaultDevice": "Система: по умолчанию",
+    "micDevice": "Устройство микрофона",
+    "systemDevice": "Системное устройство",
+    "inputGain": "Входное усиление",
+    "gain": "Усиление",
+    "level": "Уровень",
+    "levelLive": "Входной уровень — вживую",
+    "levelPlain": "Входной уровень",
+    "startIn": "Начать через",
+    "startHint": "Задержка перед записью в секундах (потяните вверх/вниз, чтобы изменить)",
+    "stopAfter": "Остановить через",
+    "stopHint": "Автоматически остановить через столько секунд (0 = до остановки); потяните вверх/вниз, чтобы изменить",
+    "cancel": "Отмена ({{seconds}})",
+    "record": "Запись",
+    "resume": "Продолжить",
+    "pause": "Пауза",
+    "resumeAria": "Продолжить запись",
+    "pauseAria": "Приостановить запись",
+    "stop": "Стоп",
+    "stopAria": "Остановить запись"
+  },
+  "storage": {
+    "aria": "Как проект хранит своё аудио",
+    "embedded": "Встроено",
+    "embeddedHint": "Сэмплы сохраняются внутри файла проекта.",
+    "linked": "Связано",
+    "linkedHint": "Проект ссылается на аудиофайл — храните их вместе.",
+    "liveLink": "Живая связь",
+    "liveLinkHint": "Ссылается на файл и перезагружает его при любом изменении файла.",
+    "linkBlocked": "Замените источник, чтобы связать его.",
+    "dialogTitle": "Хранение этого аудио",
+    "dialogSubtitle": "Выберите, как проект хранит сэмплы",
+    "dialogOpen": "Открыть",
+    "cancel": "Отмена",
+    "close": "Закрыть"
+  },
+  "brokenLink": {
+    "title": "Связанное аудио отсутствует",
+    "saving": "Сохранение этого проекта",
+    "opened": "Проект открыт без своего аудио",
+    "blurbSave": "Файл, на который ссылается проект, не удалось прочитать. Найдите его снова или сохраните аудио, которое уже в памяти.",
+    "blurbOpen": "Файл, на который ссылается проект, не удалось прочитать, поэтому таймлайн пуст. Найдите его, чтобы восстановить аудио.",
+    "locate": "Найти файл…",
+    "locateHint": "Выберите аудио снова; проект будет ссылаться на него.",
+    "embed": "Встроить это аудио",
+    "embedHint": "Сохранить сэмплы, уже находящиеся в памяти, внутри файла проекта.",
+    "cancelHintSave": "Оставить проект несохранённым.",
+    "cancelHintOpen": "Оставить пустой таймлайн."
+  },
+  "export": {
+    "heading": "Экспорт аудио",
+    "hero": "Окно анализа источника проекта, как файл.",
+    "range": "Диапазон",
+    "format": "Формат",
+    "formatAria": "Формат экспорта",
+    "depth": "Разрядность",
+    "depthAria": "Разрядность экспорта",
+    "channels": "Каналы",
+    "channelsAria": "Каналы экспорта",
+    "channel": "Канал",
+    "channelAria": "Канал экспорта",
+    "allChannels": "Все каналы",
+    "mono": "Сведение (моно)",
+    "single": "Один канал",
+    "applyFilter": "Применить граф фильтра",
+    "applyFilterHint": "Применить граф фильтра к экспортируемому аудио (независимо от переключателя фильтра в приложении)",
+    "composeFilterHint": "Соберите граф фильтра, чтобы экспортировать отфильтрованное аудио",
+    "outputChannels_one": "{{count}} выходной канал из графа",
+    "outputChannels_few": "{{count}} выходных канала из графа",
+    "outputChannels_many": "{{count}} выходных каналов из графа",
+    "outputChannels_other": "{{count}} выходных канала из графа",
+    "run": "Экспортировать аудио…",
+    "exporting": "Экспорт…",
+    "peak": "Пик {{value}}",
+    "clipped": "клиппинг",
+    "openFirst": "Сначала откройте или запишите источник в разделе «Источники»."
+  },
+  "about": {
+    "blurb": "Захват, фильтрация и анализ аудио — из файлов, живых входов и синтеза. Построено на Tauri, SolidJS и Rust DSP.",
+    "build": "Сборка",
+    "app": "Приложение",
+    "projectFormat": "Формат проекта",
+    "commit": "Коммит",
+    "buildLabel": "Сборка",
+    "updates": "Обновления",
+    "unavailable": "недоступно",
+    "acknowledgements": "Построено на Tauri, SolidJS и Rust, с благодарностью каждому сопровождающему open-source, перечисленному в ACKNOWLEDGEMENTS.md.",
+    "viewAcknowledgements": "Открыть благодарности",
+    "fontAwesomeLicense": "Лицензия Font Awesome:",
+    "foot": "полные благодарности в репозитории.",
+    "close": "Закрыть",
+    "tagline": "Рабочая среда анализа аудио",
+    "dirty": "{{commit}} (изменено)"
+  },
+  "updates": {
+    "checking": "Проверка обновлений…",
+    "upToDate": "Hey Listen {{version}} обновлён.",
+    "available": "Доступна версия {{version}} (у вас {{current}}).",
+    "downloadingPercent": "Загрузка… {{percent}}%",
+    "downloadingSize": "Загрузка… {{size}}",
+    "ready": "Обновление установлено. Перезапустите Hey Listen, чтобы использовать его.",
+    "idle": "Обновления устанавливаются только по вашему запросу.",
+    "install": "Скачать и установить",
+    "restart": "Перезапустить",
+    "check": "Проверить обновления…"
+  },
+  "cli": {
+    "title": "Командная строка",
+    "subtitle": "Установите {{name}} для скриптов и CI",
+    "blurb": "Копирует командную строку, встроенную в это приложение, в вашу папку bin. Она обновляется вместе с приложением, поэтому обновление Hey Listen обновляет и её.",
+    "status": "Состояние",
+    "reading": "Чтение состояния установки…",
+    "installedAt": "Установлено в:",
+    "notInstalled": "Не установлено. Будет установлено в:",
+    "appVersion": "Версия приложения {{version}}",
+    "recorded": "установлено из {{version}}",
+    "noRecorded": "нет записанной версии",
+    "stale": "Установленная копия не соответствует этому приложению. Обновите её, чтобы установить встроенную {{version}}.",
+    "onPath": "Папка установки есть в PATH — запускайте {{name}} из терминала.",
+    "notOnPath": "Папки установки нет в PATH — добавьте её или запускайте {{name}} по полному пути.",
+    "install": "Установить",
+    "update": "Обновить",
+    "repair": "Восстановить",
+    "installing": "Установка…",
+    "removing": "Удаление…",
+    "uninstall": "Удалить",
+    "installed": "Установлено в {{path}}.",
+    "removed": "Командная строка удалена.",
+    "nothing": "Ничего не было установлено.",
+    "close": "Закрыть"
+  },
+  "shortcuts": {
+    "title": "Сочетания клавиш",
+    "hint": "Выберите «Изменить», чтобы записать новое сочетание. Escape отменяет, Backspace отвязывает.",
+    "resetAll": "Сбросить всё",
+    "searchPlaceholder": "Поиск сочетаний…",
+    "native": "Системное меню",
+    "nativeScope": "задано системным меню",
+    "default": "По умолчанию",
+    "current": "Текущее",
+    "modified": "изменено",
+    "edit": "Изменить",
+    "pressKeys": "Нажмите клавиши…",
+    "scopes": {
+      "global": "глобально",
+      "timeline": "таймлайн",
+      "workbench": "рабочая область",
+      "graph": "граф",
+      "annotations": "аннотации",
+      "dialog": "диалог"
+    },
+    "nativeLabels": {
+      "newProject": "Новый проект",
+      "openProject": "Открыть проект…",
+      "save": "Сохранить",
+      "saveAs": "Сохранить как…",
+      "newWindow": "Новое окно",
+      "manual": "Руководство Hey Listen",
+      "quit": "Выход"
+    },
+    "notice": {
+      "modifiers": "Только модификаторы не являются сочетанием — нажмите ещё клавишу.",
+      "unbound": "{{title}} отвязано.",
+      "reserved": "{{key}} зарезервирована для навигации.",
+      "cannotUse": "Эта клавиша не может использоваться в сочетании.",
+      "usedBy": "Уже используется в «{{title}}».",
+      "bound": "{{title}} привязано к {{binding}}.",
+      "resetAll": "Все сочетания сброшены к значениям по умолчанию."
+    }
+  },
+  "log": {
+    "filter": "Фильтр…",
+    "filterAria": "Фильтр",
+    "level": "Уровень",
+    "follow": "Следовать",
+    "followTitle": "Прокрутить к новейшей записи",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "openFolder": "Открыть папку журнала",
+    "openFolderTitle": "Показать файл журнала в файловом менеджере",
+    "truncated": "Показан конец файла.",
+    "empty": "Записей в журнале пока нет.",
+    "levels": {
+      "trace": "Трассировка",
+      "debug": "Отладка",
+      "info": "Инфо",
+      "warn": "Предупр.",
+      "error": "Ошибка"
+    }
+  },
+  "confirm": {
+    "discardTitle": "Отменить изменения?",
+    "discardMessage": "У вас есть несохранённые изменения. Отменить их?",
+    "replaceTitle": "Заменить источник?",
+    "replaceMessage": "Замена текущего источника отбросит существующее аудио."
+  },
+  "notices": {
+    "firstProject": "Это первый проект в папке.",
+    "lastProject": "Это последний проект в папке."
+  },
+  "commands": {
+    "categories": {
+      "Transport": "Воспроизведение",
+      "Timeline": "Таймлайн",
+      "Navigate": "Навигация",
+      "Annotations": "Аннотации",
+      "Graph": "Граф",
+      "App": "Приложение"
+    },
+    "undo": {
+      "title": "Отменить"
+    },
+    "redo": {
+      "title": "Повторить"
+    },
+    "transport_playPause": {
+      "title": "Играть / Пауза"
+    },
+    "transport_stop": {
+      "title": "Стоп"
+    },
+    "transport_loop": {
+      "title": "Цикл"
+    },
+    "transport_seekBack": {
+      "title": "Назад"
+    },
+    "transport_seekForward": {
+      "title": "Вперёд"
+    },
+    "transport_seekBack10x": {
+      "title": "Назад на 10×"
+    },
+    "transport_seekForward10x": {
+      "title": "Вперёд на 10×"
+    },
+    "transport_seekFrameBack": {
+      "title": "Назад на один кадр"
+    },
+    "transport_seekFrameForward": {
+      "title": "Вперёд на один кадр"
+    },
+    "transport_returnToStart": {
+      "title": "В начало"
+    },
+    "transport_jumpToEnd": {
+      "title": "В конец"
+    },
+    "transport_windowPrevious": {
+      "title": "Предыдущее окно анализа"
+    },
+    "transport_windowNext": {
+      "title": "Следующее окно анализа"
+    },
+    "transport_setWindowStartHere": {
+      "title": "Начало окна в позиции курсора"
+    },
+    "transport_setWindowEndHere": {
+      "title": "Конец окна в позиции курсора"
+    },
+    "transport_followPlayhead": {
+      "title": "Следовать за курсором"
+    },
+    "timeline_zoomToWindow": {
+      "title": "Масштаб по окну"
+    },
+    "timeline_fitAll": {
+      "title": "Показать всё"
+    },
+    "timeline_zoomIn": {
+      "title": "Приблизить"
+    },
+    "timeline_zoomOut": {
+      "title": "Отдалить"
+    },
+    "annotations_addAtPlayhead": {
+      "title": "Добавить аннотацию у курсора"
+    },
+    "annotations_togglePanel": {
+      "title": "Показать/скрыть панель аннотаций"
+    },
+    "annotations_analyzeSelected": {
+      "title": "Анализировать выбранную аннотацию"
+    },
+    "annotations_editSelected": {
+      "title": "Изменить выбранную аннотацию"
+    },
+    "annotations_deleteSelected": {
+      "title": "Удалить выбранную аннотацию"
+    },
+    "navigate_commandPalette": {
+      "title": "Палитра команд"
+    },
+    "navigate_keyboardShortcuts": {
+      "title": "Сочетания клавиш"
+    },
+    "navigate_nextRegion": {
+      "title": "Следующая аннотация"
+    },
+    "navigate_previousRegion": {
+      "title": "Предыдущая аннотация"
+    },
+    "navigate_focusAnalyzerSearch": {
+      "title": "Фокус на поиске анализаторов"
+    },
+    "navigate_nextWorkbenchTab": {
+      "title": "Следующая вкладка"
+    },
+    "navigate_previousWorkbenchTab": {
+      "title": "Предыдущая вкладка"
+    },
+    "navigate_activateWorkbenchTab1": {
+      "title": "Вкладка 1"
+    },
+    "navigate_activateWorkbenchTab2": {
+      "title": "Вкладка 2"
+    },
+    "navigate_activateWorkbenchTab3": {
+      "title": "Вкладка 3"
+    },
+    "navigate_activateWorkbenchTab4": {
+      "title": "Вкладка 4"
+    },
+    "navigate_activateWorkbenchTab5": {
+      "title": "Вкладка 5"
+    },
+    "navigate_activateWorkbenchTab6": {
+      "title": "Вкладка 6"
+    },
+    "navigate_activateWorkbenchTab7": {
+      "title": "Вкладка 7"
+    },
+    "navigate_activateWorkbenchTab8": {
+      "title": "Вкладка 8"
+    },
+    "navigate_activateWorkbenchTab9": {
+      "title": "Вкладка 9"
+    },
+    "graph_renderSynth": {
+      "title": "Отрендерить синтез"
+    }
+  },
+  "mcp": {
+    "label": "MCP",
+    "title": "Сервер Model Context Protocol (позволяет ИИ-агенту управлять приложением)",
+    "server": "Сервер MCP",
+    "enabled": "Включён",
+    "enabledHint": "Открывать Hey Listen как инструменты MCP на loopback-порту",
+    "port": "Порт",
+    "listening": "прослушивание на {{endpoint}}",
+    "notListening": "не слушает",
+    "off": "выкл.",
+    "clientConfig": "Конфигурация клиента",
+    "appBinary": "Бинарник приложения",
+    "copy": "Копировать",
+    "copied": "Скопировано",
+    "hint": "Добавьте это в настройки вашего MCP-клиента: записи приложения нужен запущенный Hey Listen, heylisten-mcp работает автономно."
+  },
+  "appearance": {
+    "label": "Оформление",
+    "title": "Масштаб интерфейса и тема",
+    "uiScale": "Масштаб интерфейса",
+    "textSize": "Размер текста",
+    "decrease": "Уменьшить шрифт интерфейса",
+    "increase": "Увеличить шрифт интерфейса",
+    "theme": "Тема",
+    "mode": "Режим",
+    "modeName": "Режим: {{mode}}",
+    "modes": {
+      "auto": "Авто",
+      "dark": "Тёмная",
+      "light": "Светлая"
+    },
+    "darkTheme": "Тёмная тема",
+    "lightTheme": "Светлая тема",
+    "darkSlotAria": "Тема тёмного слота",
+    "lightSlotAria": "Тема светлого слота",
+    "themes": "Темы",
+    "importHint": "Импортировать файл .heyltheme",
+    "importAria": "Импорт темы",
+    "exportHint": "Экспортировать текущую тему",
+    "exportAria": "Экспорт темы",
+    "deleteBuiltin": "Встроенные темы нельзя удалить",
+    "deleteHint": "Удалить текущую тему",
+    "deleteAria": "Удалить тему",
+    "revealHint": "Показать папку тем",
+    "revealAria": "Показать папку тем",
+    "imported": "Импортирована «{{name}}».",
+    "exported": "Экспортирована «{{name}}».",
+    "deleted": "Тема удалена.",
+    "importFailed": "Ошибка импорта: {{message}}",
+    "exportFailed": "Ошибка экспорта: {{message}}",
+    "deleteFailed": "Ошибка удаления: {{message}}"
+  }
+}
