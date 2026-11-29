@@ -7,4 +7,3 @@ import { version } from "../../package.json";
  */
 export const APP_NAME = "Hey Listen";
 export const APP_VERSION: string = version;
-export const APP_TAGLINE = "Audio analysis workbench";

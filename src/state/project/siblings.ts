@@ -1,6 +1,7 @@
 import { createSignal } from "solid-js";
 import type { AdjacentProjects } from "../../bindings/AdjacentProjects";
 import { invoke } from "../../lib/ipc";
+import { translate } from "../../lib/i18nT";
 import { loadProject } from "./load";
 import { projectPath, setProjectError } from "./signals";
 
@@ -44,7 +45,7 @@ export async function refreshAdjacentProjects(path: string | null): Promise<void
 export async function openAdjacentProject(direction: -1 | 1): Promise<void> {
   const path = projectPath();
   if (!path) {
-    setProjectError("Save this project before stepping to another project in the folder.");
+    setProjectError(translate("errors", "project.saveFirst"));
     return;
   }
 
@@ -57,9 +58,7 @@ export async function openAdjacentProject(direction: -1 | 1): Promise<void> {
   }
   if (!next) {
     setProjectError(
-      direction < 0
-        ? "This is the first project in the folder."
-        : "This is the last project in the folder.",
+      translate("projects", direction < 0 ? "notices.firstProject" : "notices.lastProject"),
     );
     return;
   }

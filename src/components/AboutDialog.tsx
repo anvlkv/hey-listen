@@ -3,7 +3,8 @@ import { createResource } from "solid-js";
 import Icon from "./Icon";
 import AboutUpdates from "./AboutUpdates";
 import { invoke } from "../lib/ipc";
-import { APP_NAME, APP_TAGLINE, APP_VERSION } from "../lib/appInfo";
+import { useNsT } from "../lib/i18nT";
+import { APP_NAME, APP_VERSION } from "../lib/appInfo";
 import { FONT_AWESOME } from "../lib/attributions";
 import type { BuildInfo } from "../bindings/BuildInfo";
 
@@ -21,6 +22,7 @@ export default function AboutDialog(props: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const t = useNsT("projects");
   const openLink = (url: string) => {
     void invoke("open_external_url", { url }).catch((err) =>
       console.error("could not open the link", err),
@@ -33,13 +35,13 @@ export default function AboutDialog(props: {
     () => props.open,
     async (open) => (open ? invoke<BuildInfo>("build_info") : null),
   );
-  const pending = () => (build.error ? "unavailable" : "…");
+  const pending = () => (build.error ? t("about.unavailable") : "…");
   const appVersion = () => `v${build()?.version ?? APP_VERSION}`;
   const formatVersion = () => (build() ? `v${build()!.formatVersion}` : pending());
   const commit = () => {
     const info = build();
     if (!info) return pending();
-    return info.commitDirty ? `${info.commit} (dirty)` : info.commit;
+    return info.commitDirty ? t("about.dirty", { commit: info.commit }) : info.commit;
   };
   const buildLabel = () => {
     const info = build();
@@ -56,37 +58,34 @@ export default function AboutDialog(props: {
             <div class="about-identity">
               <Dialog.Title class="about-name">{APP_NAME}</Dialog.Title>
               <div class="about-version">
-                v{APP_VERSION} · {APP_TAGLINE}
+                v{APP_VERSION} · {t("about.tagline")}
               </div>
             </div>
-            <Dialog.CloseButton class="about-close" aria-label="Close">
+            <Dialog.CloseButton class="about-close" aria-label={t("about.close")}>
               <Icon name="xmark" />
             </Dialog.CloseButton>
           </header>
 
-          <Dialog.Description class="about-blurb">
-            Capture, filter, and analyze audio — from files, live inputs, and synthesis. Built on
-            Tauri, SolidJS, and Rust DSP.
-          </Dialog.Description>
+          <Dialog.Description class="about-blurb">{t("about.blurb")}</Dialog.Description>
 
           <section class="about-section" data-testid="about.build">
-            <h3 class="about-heading">Build</h3>
+            <h3 class="about-heading">{t("about.build")}</h3>
             <dl class="about-meta">
-              <dt>App</dt>
+              <dt>{t("about.app")}</dt>
               <dd data-testid="about.version">{appVersion()}</dd>
-              <dt>Project format</dt>
+              <dt>{t("about.projectFormat")}</dt>
               <dd data-testid="about.formatVersion">{formatVersion()}</dd>
-              <dt>Commit</dt>
+              <dt>{t("about.commit")}</dt>
               <dd class="about-meta-value" data-testid="about.commit">
                 {commit()}
               </dd>
-              <dt>Build</dt>
+              <dt>{t("about.buildLabel")}</dt>
               <dd class="about-meta-value">{buildLabel()}</dd>
             </dl>
           </section>
 
           <section class="about-section">
-            <h3 class="about-heading">Updates</h3>
+            <h3 class="about-heading">{t("about.updates")}</h3>
             <AboutUpdates />
           </section>
 
@@ -102,10 +101,7 @@ export default function AboutDialog(props: {
           </section>
 
           <section class="about-section">
-            <p class="about-text">
-              Built on Tauri, SolidJS and Rust, with thanks to every open-source maintainer listed
-              in <span class="about-mono">ACKNOWLEDGEMENTS.md</span>.
-            </p>
+            <p class="about-text">{t("about.acknowledgements")}</p>
             <button
               type="button"
               class="about-link about-link-button"
@@ -113,14 +109,13 @@ export default function AboutDialog(props: {
                 openLink("https://github.com/anvlkv/hey-listen/blob/main/ACKNOWLEDGEMENTS.md")
               }
             >
-              View acknowledgements
+              {t("about.viewAcknowledgements")}
             </button>
           </section>
 
           <p class="about-foot">
-            Font Awesome license:{" "}
-            <span class="about-mono">public/fonts/fontawesome/LICENSE.txt</span> · full
-            acknowledgements in the repository.
+            {t("about.fontAwesomeLicense")}{" "}
+            <span class="about-mono">public/fonts/fontawesome/LICENSE.txt</span> · {t("about.foot")}
           </p>
         </Dialog.Content>
       </Dialog.Portal>

@@ -4,6 +4,7 @@ import Button from "../Button";
 import Tooltip from "../Tooltip";
 import { GraphError } from "../graphEditor/GraphTabChrome";
 import { createNumberDrag } from "../../lib/dragNumber";
+import { useNsT } from "../../lib/i18nT";
 import { LIVE_MAX_SECONDS, liveTooLong } from "../../lib/synthPlan";
 import {
   liveEnabled,
@@ -25,6 +26,7 @@ import {
  * the editing chrome — it renders in the project window.
  */
 export default function SynthSourceControls() {
+  const t = useNsT("projects");
   // The length field is draggable as well as typed (M7). It lives in the store because
   // the Live scheduler re-renders on its changes (`state/synthLive.ts`).
   const lengthDrag = createNumberDrag({
@@ -38,9 +40,9 @@ export default function SynthSourceControls() {
 
   return (
     <div class="src-controls">
-      <Tooltip label="Rendered length, in seconds (drag up/down to change)">
+      <Tooltip label={t("source.lengthHint")}>
         <label class="src-field">
-          <span class="src-label">Length</span>
+          <span class="src-label">{t("source.length")}</span>
           <input
             class={`src-num nodrag num-drag${lengthDrag.dragging() ? " num-dragging" : ""}`}
             data-testid="synth.length"
@@ -56,16 +58,20 @@ export default function SynthSourceControls() {
         </label>
       </Tooltip>
 
-      <Tooltip label="Overwrite the synth source in place as the graph changes, so the analysis follows">
+      <Tooltip label={t("source.liveHint")}>
         <Switch
           class="toolbar-switch src-live-switch"
           checked={liveEnabled()}
           onChange={(enabled) => setLiveEnabled(enabled)}
         >
           <Switch.Label class="toolbar-label">
-            Live
+            {t("source.live")}
             <span class="src-live-state">
-              {liveRendering() ? "rendering" : liveEnabled() ? "on" : "off"}
+              {liveRendering()
+                ? t("source.liveRendering")
+                : liveEnabled()
+                  ? t("source.liveOn")
+                  : t("source.liveOff")}
             </span>
           </Switch.Label>
           <Switch.Input class="toolbar-switch-input" data-testid="synth.live" />
@@ -77,7 +83,7 @@ export default function SynthSourceControls() {
 
       <Show when={liveEnabled() && liveTooLong(length())}>
         <span class="graph-warn" data-testid="synth.live.cap">
-          Live is limited to {LIVE_MAX_SECONDS} s — use Render once for longer
+          {t("source.liveCap", { seconds: LIVE_MAX_SECONDS })}
         </span>
       </Show>
 
@@ -87,7 +93,7 @@ export default function SynthSourceControls() {
         disabled={rendering()}
         onClick={() => void renderSynth(length())}
       >
-        {rendering() ? "Rendering…" : "Render"}
+        {rendering() ? t("source.rendering") : t("source.render")}
       </Button>
 
       <GraphError message={synthError} />

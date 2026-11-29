@@ -1,0 +1,17 @@
+{
+  "project": {
+    "saveFirst": "Save this project before stepping to another project in the folder."
+  },
+  "export": {
+    "noSource": "Open an audio source first.",
+    "emptyWindow": "The analysis window is empty."
+  },
+  "capture": {
+    "chooseApplication": "Choose an application to capture."
+  },
+  "compare": {
+    "needProjects": "A comparison needs two projects (or a saved comparison). Open another window (File → New Window), then compare again.",
+    "noSource": "“{{name}}” has no audio source yet.",
+    "focusAnalyzer": "Focus an analyzer tab, then compare."
+  }
+}

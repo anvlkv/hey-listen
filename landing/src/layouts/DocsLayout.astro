@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import HelpLayout from "./HelpLayout.astro";
+import type { AppLocale } from "../i18n/locales";
+import { tl } from "../i18n/ui";
 import type { DocNavItem } from "../lib/docs";
-import { link } from "../lib/site";
+import { localeHref } from "../lib/i18n";
 
 interface Heading {
   depth: number;
@@ -23,9 +25,10 @@ interface Props {
   headings: Heading[];
   prev?: Link;
   next?: Link;
+  locale: AppLocale;
 }
 
-const { title, description, nav, current, headings, prev, next } = Astro.props;
+const { title, description, nav, current, headings, prev, next, locale } = Astro.props;
 
 const isCurrent = (item: DocNavItem) => item.id === current;
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
@@ -38,15 +41,23 @@ const help = import.meta.env.PUBLIC_HELP === "1";
 const Layout = help ? HelpLayout : BaseLayout;
 ---
 
-<Layout title={`${title} — Hey Listen manual`} description={description}>
+<Layout
+  title={`${title} — ${tl(locale, "docs.suffix")}`}
+  description={description}
+  locale={locale}
+>
   <div class="container docs-shell" class:list={{ "docs-shell--help": help }}>
     <aside class="docs-sidebar">
-      <a class="docs-home" href={link("docs/")} class:list={{ "is-current": current === "readme" }}>
-        <span class="docs-home__label">Manual</span>
-        <span class="docs-home__hint">How to use Hey Listen</span>
+      <a
+        class="docs-home"
+        href={localeHref(locale, "docs/")}
+        class:list={{ "is-current": current === "readme" }}
+      >
+        <span class="docs-home__label">{tl(locale, "docs.manual")}</span>
+        <span class="docs-home__hint">{tl(locale, "docs.hint")}</span>
       </a>
 
-      <nav class="docs-nav" aria-label="Manual chapters">
+      <nav class="docs-nav" aria-label={tl(locale, "docs.chapters")}>
         <ol>
           {
             chapters.map((item) => (
@@ -63,7 +74,7 @@ const Layout = help ? HelpLayout : BaseLayout;
         {
           agentPages.length > 0 && (
             <>
-              <p class="docs-nav__label">For agents</p>
+              <p class="docs-nav__label">{tl(locale, "docs.forAgents")}</p>
               <ol>
                 {agentPages.map((item) => (
                   <li>
@@ -81,11 +92,11 @@ const Layout = help ? HelpLayout : BaseLayout;
     </aside>
 
     <details class="docs-drawer">
-      <summary>Manual chapters</summary>
-      <nav aria-label="Manual chapters">
+      <summary>{tl(locale, "docs.chapters")}</summary>
+      <nav aria-label={tl(locale, "docs.chapters")}>
         <ol>
           <li>
-            <a href={link("docs/")}>Manual</a>
+            <a href={localeHref(locale, "docs/")}>{tl(locale, "docs.manual")}</a>
           </li>
           {
             chapters.map((item) => (
@@ -99,7 +110,7 @@ const Layout = help ? HelpLayout : BaseLayout;
           {
             agentPages.length > 0 && (
               <li>
-                <span class="docs-nav__label">For agents</span>
+                <span class="docs-nav__label">{tl(locale, "docs.forAgents")}</span>
               </li>
             )
           }
@@ -118,7 +129,7 @@ const Layout = help ? HelpLayout : BaseLayout;
 
     <article class="docs-content">
       <header class="docs-head">
-        <p class="eyebrow">Manual</p>
+        <p class="eyebrow">{tl(locale, "docs.manual")}</p>
         <h1>{title}</h1>
       </header>
 
@@ -128,10 +139,10 @@ const Layout = help ? HelpLayout : BaseLayout;
 
       {
         (prev || next) && (
-          <nav class="docs-pager" aria-label="Manual navigation">
+          <nav class="docs-pager" aria-label={tl(locale, "docs.chapters")}>
             {prev ? (
               <a class="docs-pager__card" href={prev.href}>
-                <span>Previous</span>
+                <span>{tl(locale, "docs.previous")}</span>
                 <strong>{prev.title}</strong>
               </a>
             ) : (
@@ -139,7 +150,7 @@ const Layout = help ? HelpLayout : BaseLayout;
             )}
             {next ? (
               <a class="docs-pager__card docs-pager__card--next" href={next.href}>
-                <span>Next</span>
+                <span>{tl(locale, "docs.next")}</span>
                 <strong>{next.title}</strong>
               </a>
             ) : (
@@ -153,8 +164,8 @@ const Layout = help ? HelpLayout : BaseLayout;
     {
       toc.length > 0 && (
         <aside class="docs-toc">
-          <p>On this page</p>
-          <nav aria-label="On this page">
+          <p>{tl(locale, "docs.onThisPage")}</p>
+          <nav aria-label={tl(locale, "docs.onThisPage")}>
             {toc.map((heading) => (
               <a href={`#${heading.slug}`} class:list={{ "is-sub": heading.depth === 3 }}>
                 {heading.text}

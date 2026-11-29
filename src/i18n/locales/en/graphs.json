@@ -1,0 +1,108 @@
+{
+  "categories": {
+    "io": "Graph",
+    "generator": "Generators",
+    "mixer": "Routing",
+    "math": "Math",
+    "processor": "Filters",
+    "filtercv": "Filters (control)",
+    "dynamics": "Dynamics",
+    "modulation": "Modulation",
+    "reverb": "Reverb",
+    "control": "Control",
+    "subsystem": "Subsystems"
+  },
+  "palette": {
+    "title": "Nodes",
+    "expand": "Expand the node palette",
+    "collapse": "Collapse the node palette",
+    "expandAria": "Nodes — expand palette",
+    "collapseAria": "Nodes — collapse palette",
+    "searchPlaceholder": "Search nodes…",
+    "searchLabel": "Search nodes",
+    "noMatches": "No matching nodes",
+    "addHint": "{{label}} — {{hint}}. Click to add, or drag onto the canvas.",
+    "add": "Add {{label}}",
+    "insertIntoLink": "Insert into link"
+  },
+  "editor": {
+    "layout": "Layout",
+    "layoutHint": "Lay the graph out left to right",
+    "resetNode": "Reset node",
+    "dropOnCanvas": "Drop on the canvas",
+    "synthNoInput": "Synths have no Input node",
+    "oneInputPerGraph": "One Input per graph"
+  },
+  "chrome": {
+    "clear": "Clear graph",
+    "clearHint": "Remove every node and link from this graph",
+    "import": "Import graph",
+    "importHint": "Import a DOT graph (.dot / .gv)",
+    "export": "Export graph",
+    "exportHint": "Export this graph as a DOT file",
+    "silentFilter": "Output is not connected — the graph is silent",
+    "silentSynth": "Output is not connected — the render is silent",
+    "silentSubsystem": "Output is not connected — the subsystem is silent"
+  },
+  "filter": {
+    "title": "Filter graph",
+    "description": "Shape the signal before preview and analysis",
+    "applied": "applied before preview & analysis",
+    "bypassed": "bypassed",
+    "multiOutputHint": "A graph with several Output nodes plays and is analysed one output at a time",
+    "output": "Output",
+    "outputAria": "Filter output",
+    "applying": "applying…"
+  },
+  "synth": {
+    "title": "Synth graph",
+    "description": "Build a fundsp synth and render it to the timeline"
+  },
+  "subsystem": {
+    "title": "{{label}} subsystem",
+    "titleFallback": "Subsystem {{node}}",
+    "hint": "{{nodeCount}} · {{linkCount}} · nested in {{parent}}",
+    "nodeCount_one": "{{count}} node",
+    "nodeCount_other": "{{count}} nodes",
+    "linkCount_one": "{{count}} link",
+    "linkCount_other": "{{count}} links",
+    "parentFallback": "a graph",
+    "previewAria": "Subsystem preview",
+    "renameHint": "Double-click to rename this subsystem",
+    "openTitle": "Open this subsystem in its own tab",
+    "open_one": "{{count}} node · Open",
+    "open_other": "{{count}} nodes · Open"
+  },
+  "table": {
+    "title": "Table",
+    "titleNamed": "{{node}} {{table}}",
+    "rows_one": "{{count}} row",
+    "rows_other": "{{count}} rows",
+    "hint": "{{rows}} · one {{columns}} row each",
+    "import": "Import rows",
+    "importHint": "Load rows from a text file (one {{columns}} line per row)",
+    "export": "Export rows",
+    "exportHint": "Save these rows as a text file (one {{columns}} line per row)",
+    "reset": "Reset table",
+    "resetHint": "Reset the table to the catalog's default rows",
+    "missing": "This table's node is gone.",
+    "previewAria": "Table preview",
+    "figureAria": "Table figure",
+    "captionNotes": "time → pitch ↑",
+    "captionWave": "one cycle, normalized",
+    "rowAria": "Row {{row}} {{column}}",
+    "remove": "Remove row {{row}}",
+    "add": "Add row",
+    "openTitle": "Edit the table rows in their own tab",
+    "open_one": "{{count}} row · Open",
+    "open_other": "{{count}} rows · Open"
+  },
+  "snoop": {
+    "aria": "Snooped waveform"
+  },
+  "warnings": {
+    "self": "A node cannot connect to itself.",
+    "inputOccupied": "That input already has a connection — each input takes one source.",
+    "loop": "That connection would create a loop."
+  }
+}

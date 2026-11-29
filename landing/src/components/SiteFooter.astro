@@ -1,30 +1,41 @@
 ---
+import type { AppLocale } from "../i18n/locales";
+import { tl } from "../i18n/ui";
+import { localeHref } from "../lib/i18n";
 import { ISSUES, link, PROFILE, REPO, UNLICENSE } from "../lib/site";
+
+interface Props {
+  locale: AppLocale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof tl>[1]) => tl(locale, key);
+const home = localeHref(locale);
 
 const columns = [
   {
-    title: "Explore",
+    title: t("footer.explore"),
     links: [
-      { label: "Home", href: link("") },
-      { label: "Features", href: `${link("")}#features` },
-      { label: "Download", href: `${link("")}#download` },
+      { label: t("nav.home"), href: home },
+      { label: t("nav.features"), href: `${home}#features` },
+      { label: t("nav.download"), href: `${home}#download` },
     ],
   },
   {
-    title: "Read",
+    title: t("footer.read"),
     links: [
-      { label: "Manual", href: link("docs/") },
-      { label: "Roadmap", href: link("roadmap/") },
-      { label: "Acknowledgements", href: link("acknowledgements/") },
-      { label: "Support", href: link("support/") },
+      { label: t("footer.manual"), href: localeHref(locale, "docs/") },
+      { label: t("nav.roadmap"), href: localeHref(locale, "roadmap/") },
+      { label: t("nav.acknowledgements"), href: localeHref(locale, "acknowledgements/") },
+      { label: t("nav.support"), href: localeHref(locale, "support/") },
     ],
   },
   {
-    title: "Code",
+    title: t("footer.code"),
     links: [
-      { label: "GitHub", href: REPO, external: true },
-      { label: "Issues", href: ISSUES, external: true },
-      { label: "Unlicense", href: UNLICENSE, external: true },
+      { label: t("footer.github"), href: REPO, external: true },
+      { label: t("footer.issues"), href: ISSUES, external: true },
+      { label: t("footer.unlicense"), href: UNLICENSE, external: true },
     ],
   },
 ];
@@ -33,12 +44,12 @@ const columns = [
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-about">
-      <a class="brand" href={link("")}>
+      <a class="brand" href={home}>
         <img class="brand-mark" src={link("images/icon.png")} alt="" width="32" height="32" />
         <span class="brand-name">Hey Listen</span>
       </a>
-      <p>A free workbench for listening and measuring audio.</p>
-      <p class="footer-small">In active development. Built with AI agents.</p>
+      <p>{t("footer.about")}</p>
+      <p class="footer-small">{t("footer.small")}</p>
     </div>
 
     {
@@ -64,10 +75,11 @@ const columns = [
   </div>
 
   <div class="container footer-bottom">
-    <p>Released into the public domain under the Unlicense.</p>
+    <p>{t("footer.publicDomain")}</p>
     <p>
-      Made by <a href={PROFILE} target="_blank" rel="noopener">a.nvlkv</a>. This landing is
-      built from the repository with Astro.
+      {t("footer.madeBy")} <a href={PROFILE} target="_blank" rel="noopener">a.nvlkv</a>{t(
+        "footer.builtWith",
+      )}
     </p>
   </div>
 </footer>

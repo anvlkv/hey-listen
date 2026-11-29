@@ -1,4 +1,5 @@
 import { For } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import { formatRate } from "./modulationCommon";
 import type { ModulationNote } from "../../bindings/ModulationNote";
 
@@ -24,16 +25,17 @@ const amRate = (note: ModulationNote) => {
  * this list is the readouts and nothing heavy.
  */
 export default function ModulationNotes(props: { notes: ModulationNote[] }) {
+  const t = useAnalyzerT();
   return (
     <div class="mod-notes" data-testid="modulation.notes">
       <div class="mod-notes-row mod-notes-head">
-        <span>#</span>
-        <span>Start</span>
-        <span>End</span>
-        <span>AM rate</span>
-        <span>AM depth</span>
-        <span>FM rate</span>
-        <span>FM peak–peak</span>
+        <span>{t("modulation.notesIndex")}</span>
+        <span>{t("modulation.notesStart")}</span>
+        <span>{t("modulation.notesEnd")}</span>
+        <span>{t("modulation.notesAmRate")}</span>
+        <span>{t("modulation.notesAmDepth")}</span>
+        <span>{t("modulation.notesFmRate")}</span>
+        <span>{t("modulation.notesFmPeak")}</span>
       </div>
       <For each={props.notes}>
         {(note, index) => (

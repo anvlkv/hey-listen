@@ -1,5 +1,6 @@
 import uPlot from "uplot";
 import { For, Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Readout from "./Readout";
 import FrequencyChart, { type FrequencyReference } from "./FrequencyChart";
 import type { ChartLegendEntry } from "./chartLegend";
@@ -94,6 +95,7 @@ export default function MaskingView(props: {
   id: AnalyzerId;
   analysis: AnalysisHandle<AnyAnalysisResult>;
 }) {
+  const t = useAnalyzerT();
   const result = () => props.analysis.result() as MaskingResult | null;
   const levelZoom = createUplotZoom("freq");
 
@@ -157,20 +159,20 @@ export default function MaskingView(props: {
   };
 
   /** A calibrated run measures dB SPL; otherwise the spectrum is relative. */
-  const levelLabel = () => (result()?.calibrated ? "level (dB SPL)" : "relative level (dB)");
+  const levelLabel = () => (result()?.calibrated ? t("axis.levelDbspl") : t("axis.relativeLevel"));
 
   const legend = (): ChartLegendEntry[] => {
     const rows: ChartLegendEntry[] = [
-      { label: "spectrum", color: chartTheme().seriesMean },
-      { label: "threshold in quiet (Tq)", color: chartTheme().seriesMin, kind: "dashed" },
-      { label: "masking threshold (Tg)", color: chartTheme().seriesMax, kind: "dashed" },
-      { label: "SMR (right axis)", color: chartTheme().markerDownbeat },
-      { label: "masked (SMR < 0)", color: chartTheme().markerDownbeat, kind: "fill" },
+      { label: t("masking.spectrum"), color: chartTheme().seriesMean },
+      { label: t("masking.thresholdQuiet"), color: chartTheme().seriesMin, kind: "dashed" },
+      { label: t("masking.thresholdGlobal"), color: chartTheme().seriesMax, kind: "dashed" },
+      { label: t("masking.smrRight"), color: chartTheme().markerDownbeat },
+      { label: t("masking.maskedNegative"), color: chartTheme().markerDownbeat, kind: "fill" },
     ];
     if (maskers().length > 0) {
       rows.push(
-        { label: "tonal masker", color: chartTheme().markerBeat },
-        { label: "residual masker", color: chartTheme().filtered, kind: "dashed" },
+        { label: t("masking.tonalMasker"), color: chartTheme().markerBeat },
+        { label: t("masking.residualMasker"), color: chartTheme().filtered, kind: "dashed" },
       );
     }
     return rows;
@@ -180,10 +182,10 @@ export default function MaskingView(props: {
     const r = result();
     if (!r) return undefined;
     const calibration = r.calibrated
-      ? `${r.calibrationDbSpl.toFixed(1)} dB SPL calibrated`
-      : "uncalibrated — spectrum dBFS, Tq dB SPL";
+      ? t("masking.calibrated", { value: r.calibrationDbSpl.toFixed(1) })
+      : t("masking.uncalibrated");
     const count = maskers().length;
-    return count > 0 ? `${calibration} · ${count} maskers` : calibration;
+    return count > 0 ? `${calibration} · ${t("masking.maskersNote", { count })}` : calibration;
   };
 
   const readouts = () => {
@@ -197,36 +199,36 @@ export default function MaskingView(props: {
     const tonalCount = maskers().filter((masker) => masker.tonal).length;
     return [
       {
-        label: "SMR",
+        label: t("readout.smr"),
         value: `${min.toFixed(1)} … ${max.toFixed(1)} dB`,
         title:
           "Signal-to-mask ratio range — positive means above the estimated threshold (its own panel below)",
       },
       {
-        label: "Masked",
-        value: `${maskedBins} / ${smr.length} bins`,
+        label: t("readout.masked"),
+        value: `${maskedBins} / ${t("readout.binCount", { count: smr.length })}`,
         title: "Bins whose level sits under the global masking threshold",
       },
       ...(maskerCount > 0
         ? [
             {
-              label: "Maskers",
-              value: `${maskerCount} (${tonalCount} tonal)`,
+              label: t("readout.maskers"),
+              value: t("readout.maskersValue", { count: maskerCount, tonal: tonalCount }),
               title:
                 "Tonal and residual maskers the model spread over the Bark axis — the vertical rules on the level panel",
             },
           ]
         : []),
       {
-        label: "Calibration",
-        value: r.calibrated ? `${r.calibrationDbSpl.toFixed(1)} dB SPL` : "uncalibrated",
+        label: t("readout.calibration"),
+        value: r.calibrated ? `${r.calibrationDbSpl.toFixed(1)} dB SPL` : t("heatmap.uncalibrated"),
         title: r.calibrated
           ? "dB SPL of a full-scale sine"
           : "No calibration — the spectrum is relative (dBFS) while Tq is dB SPL",
       },
-      { label: "FFT", value: `${r.fftSize}` },
-      { label: "Frames", value: `${r.frames}` },
-      { label: "Rate", value: `${r.sampleRate} Hz` },
+      { label: t("readout.fft"), value: `${r.fftSize}` },
+      { label: t("readout.frames"), value: `${r.frames}` },
+      { label: t("readout.rate"), value: `${r.sampleRate} Hz` },
     ];
   };
 
@@ -240,11 +242,7 @@ export default function MaskingView(props: {
         </div>
         <Show
           when={hasData()}
-          fallback={
-            <div class="analyzer-empty">
-              Empty window — widen the analysis window or lower the FFT size.
-            </div>
-          }
+          fallback={<div class="analyzer-empty">{t("empty.emptyWindowFft")}</div>}
         >
           <div class="analyzer-plot">
             <FrequencyChart
@@ -252,25 +250,25 @@ export default function MaskingView(props: {
               data={data()}
               series={[
                 {
-                  label: "masked",
+                  label: t("readout.masked"),
                   stroke: chartTheme().markerDownbeat,
                   width: 1,
                   alpha: 0.4,
                   paths: maskedBands,
                 },
                 {
-                  label: "spectrum",
+                  label: t("masking.spectrum"),
                   stroke: chartTheme().seriesMean,
                   width: 1.5,
                 },
                 {
-                  label: "threshold in quiet",
+                  label: t("masking.thresholdQuiet"),
                   stroke: chartTheme().seriesMin,
                   width: 1,
                   dash: [4, 3],
                 },
                 {
-                  label: "masking threshold",
+                  label: t("masking.thresholdGlobal"),
                   stroke: chartTheme().seriesMax,
                   width: 1,
                   dash: [4, 3],

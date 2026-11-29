@@ -1,5 +1,8 @@
 import { createMemo, createSignal, For, onCleanup, onMount } from "solid-js";
 
+import type { AppLocale } from "../i18n/locales";
+import { tl } from "../i18n/ui";
+
 export interface DeckCard {
   id: string;
   label: string;
@@ -16,6 +19,7 @@ interface Props {
   variant?: "rail" | "panel";
   /** The accessible name of the dot group. */
   label?: string;
+  locale: AppLocale;
 }
 
 const ROTATE_MS = 4200;
@@ -84,13 +88,17 @@ export default function ImageDeck(props: Props) {
         <span>{front()?.caption}</span>
       </div>
 
-      <div class="image-deck__dots" role="group" aria-label={props.label ?? "Choose a slide"}>
+      <div
+        class="image-deck__dots"
+        role="group"
+        aria-label={props.label ?? tl(props.locale, "deck.choose")}
+      >
         <For each={props.cards}>
           {(card, index) => (
             <button
               type="button"
               class="image-deck__dot"
-              aria-label={`Show ${card.label}`}
+              aria-label={tl(props.locale, "deck.show", { label: card.label })}
               aria-pressed={frontIndex() === index()}
               onClick={() => show(index())}
             />

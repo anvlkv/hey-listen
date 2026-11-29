@@ -107,6 +107,7 @@
     "speed": "Preview speed",
     "speedTitle": "Preview speed (varispeed — shifts pitch)",
     "editWindow": "Edit the window start, end and duration",
-    "editWindowLabel": "Edit the analysis window numerically"
+    "editWindowLabel": "Edit the analysis window numerically",
+    "keyboardHelp": "Left and right arrows move the playhead by one grid step (Shift for ten); Home returns to the start; End jumps to the end; PageUp and PageDown step through the analysis-window history."
   }
 }

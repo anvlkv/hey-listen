@@ -1,16 +1,13 @@
 import i18next from "i18next";
 import { expect, it } from "vitest";
 import { isRtl, localeNames, locales, normaliseLocale } from "../lib/locales";
-import en from "../i18n/locales/en/shell.json";
+import { catalogues, namespaces } from "../i18n/catalogues";
 import ru from "../i18n/locales/ru/shell.json";
-import zhCN from "../i18n/locales/zh-CN/shell.json";
 
 /**
  * M44 foundation checks: the one locale list, the detection normaliser, catalogue parity
  * across the shipped locales, Russian plurals and English fallback.
  */
-
-const catalogs = { en, ru, "zh-CN": zhCN } as const;
 
 /** Flatten a nested catalogue to `a.b.c` leaves. */
 function flatten(value: unknown, prefix = ""): Record<string, string> {
@@ -45,18 +42,21 @@ it("declares a name and a direction for every locale", () => {
   }
 });
 
-it("keeps every shell key in every locale, with no extras and no empty strings", () => {
-  const english = flatten(catalogs.en);
-  const englishBases = new Set(Object.keys(english).map(baseKey));
-  for (const locale of locales) {
-    const flat = flatten(catalogs[locale]);
-    const bases = new Set(Object.keys(flat).map(baseKey));
-    expect(bases, `${locale} keys`).toEqual(englishBases);
-    for (const [key, value] of Object.entries(flat)) {
-      expect(value.trim(), `${locale} ${key}`).not.toBe("");
+it.each(namespaces)(
+  "keeps every %s key in every locale, with no extras and no empty strings",
+  (namespace) => {
+    const english = flatten(catalogues.en[namespace]);
+    const englishBases = new Set(Object.keys(english).map(baseKey));
+    for (const locale of locales) {
+      const flat = flatten(catalogues[locale][namespace]);
+      const bases = new Set(Object.keys(flat).map(baseKey));
+      expect(bases, `${locale} ${namespace} keys`).toEqual(englishBases);
+      for (const [key, value] of Object.entries(flat)) {
+        expect(value.trim(), `${locale} ${namespace} ${key}`).not.toBe("");
+      }
     }
-  }
-});
+  },
+);
 
 it("selects Russian plurals at 1, 2, 5 and 21", async () => {
   const instance = i18next.createInstance();

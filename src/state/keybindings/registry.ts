@@ -13,6 +13,7 @@ import {
 import { toggleTransportFollow } from "../../audio/transportFollow";
 import { nudgeStep } from "../../components/timeline/announce";
 import { invoke } from "../../lib/ipc";
+import { translate } from "../../lib/i18nT";
 import {
   analyzeAnnotation,
   annotations,
@@ -36,7 +37,7 @@ import { announcePlayhead } from "../timelineAnnounce";
 import { nextWindow, previousWindow } from "../windowHistory";
 import { cycleWorkbenchTab, openTool, openTools } from "../workbench";
 import { openCommandPalette, openShortcutsWindow } from "./dialogs";
-import type { CommandDef, CommandId } from "./types";
+import type { CommandCategory, CommandDef, CommandId } from "./types";
 
 /**
  * The command registry.
@@ -45,6 +46,11 @@ import type { CommandDef, CommandId } from "./types";
  * (`DEFAULT_BINDINGS` merged with user overrides), so bindings are never duplicated in
  * this file. Commands call store/action functions rather than components, so the registry
  * stays testable without the shell.
+ *
+ * A title and category label are **derived from the typed id** through the getters in
+ * [`command`], never restated here: `projects.commands.<id>.title` and
+ * `projects.commands.categories.<categoryId>`. That is what lets the palette (which
+ * M44.B left on the English `title`) and the shortcuts sheet localise both.
  */
 
 /** Whether a source is open; every transport and timeline command needs one. */
@@ -52,6 +58,27 @@ const hasSource = () => source() != null;
 
 /** Whether an annotation is selected; the annotation-scope commands need one. */
 const hasSelection = () => selectedAnnotationId() != null;
+
+/** The catalogue key for a command id (its dots become underscores for i18next). */
+function titleKey(id: CommandId): string {
+  return `commands.${id.split(".").join("_")}.title`;
+}
+
+/** One command with its display strings derived from the typed ids. */
+function command(
+  def: Omit<CommandDef, "title" | "category"> & { categoryId: CommandCategory },
+): CommandDef {
+  const { categoryId } = def;
+  return {
+    ...def,
+    get title() {
+      return translate("projects", titleKey(def.id));
+    },
+    get category() {
+      return translate("projects", `commands.categories.${categoryId}`);
+    },
+  };
+}
 
 /** Seek by `steps` nudge steps (1% of the visible span each), then announce. */
 function seekSteps(steps: number) {
@@ -66,17 +93,16 @@ function seekFrames(frames: number) {
 }
 
 /** A history step: enabled only when the core has somewhere to step. */
-function historyStep(id: "undo" | "redo", title: string, enabled: () => boolean): CommandDef {
-  return {
+function historyStep(id: "undo" | "redo", enabled: () => boolean): CommandDef {
+  return command({
     id,
-    title,
-    category: "App",
+    categoryId: "App",
     scope: "global",
     when: enabled,
     run: () => void invoke(id).catch((err) => console.error(`could not run ${id}`, err)),
     allowInInput: false,
     allowRepeat: false,
-  };
+  });
 }
 
 /** Optional overrides for a transport command. */
@@ -86,36 +112,30 @@ interface TransportOptions {
 }
 
 /** A `global`, source-gated transport command. */
-function transport(
-  id: CommandId,
-  title: string,
-  run: () => void,
-  options: TransportOptions = {},
-): CommandDef {
-  return {
+function transport(id: CommandId, run: () => void, options: TransportOptions = {}): CommandDef {
+  return command({
     id,
-    title,
-    category: "Transport",
+    categoryId: "Transport",
     scope: "global",
     when: options.when ?? hasSource,
     run,
     allowRepeat: options.allowRepeat ?? false,
-  };
+  });
 }
 
 /** A `global`, source-gated timeline (view) command. */
-function timelineCommand(id: CommandId, title: string, run: () => void): CommandDef {
-  return { id, title, category: "Timeline", scope: "global", when: hasSource, run };
+function timelineCommand(id: CommandId, run: () => void): CommandDef {
+  return command({ id, categoryId: "Timeline", scope: "global", when: hasSource, run });
 }
 
 /** An `annotations`-scope command that acts on the selected annotation. */
-function annotationCommand(id: CommandId, title: string, run: () => void): CommandDef {
-  return { id, title, category: "Annotations", scope: "annotations", when: hasSelection, run };
+function annotationCommand(id: CommandId, run: () => void): CommandDef {
+  return command({ id, categoryId: "Annotations", scope: "annotations", when: hasSelection, run });
 }
 
 /** A `global` navigate command. */
-function navigate(id: CommandId, title: string, run: () => void): CommandDef {
-  return { id, title, category: "Navigate", scope: "global", run };
+function navigate(id: CommandId, run: () => void): CommandDef {
+  return command({ id, categoryId: "Navigate", scope: "global", run });
 }
 
 /** The nine "activate Workbench tab N" ids, in tab order. */
@@ -133,120 +153,115 @@ const ACTIVATE_TAB_IDS = [
 
 /** Activate the Workbench tab at `index` (0-based) when one is open there. */
 function activateWorkbenchTab(id: CommandId, index: number): CommandDef {
-  return navigate(id, `Activate Workbench tab ${index + 1}`, () => {
+  return navigate(id, () => {
     const target = openTools()[index];
     if (target) void openTool(target);
   });
 }
 
 export const COMMANDS: CommandDef[] = [
-  historyStep("undo", "Undo", canUndo),
-  historyStep("redo", "Redo", canRedo),
+  historyStep("undo", canUndo),
+  historyStep("redo", canRedo),
 
-  transport("transport.playPause", "Play / Pause", () => {
+  transport("transport.playPause", () => {
     const status = transportStatus();
     if (status === "playing") pause();
     else if (status === "paused") resume();
     else playWindow();
   }),
-  transport("transport.stop", "Stop", () => stop()),
-  transport("transport.loop", "Loop", () => setTransportLoop(!transportLoop())),
-  transport("transport.seekBack", "Seek back", () => seekSteps(-1), { allowRepeat: true }),
-  transport("transport.seekForward", "Seek forward", () => seekSteps(1), { allowRepeat: true }),
-  transport("transport.seekBack10x", "Seek back 10×", () => seekSteps(-10), { allowRepeat: true }),
-  transport("transport.seekForward10x", "Seek forward 10×", () => seekSteps(10), {
-    allowRepeat: true,
-  }),
-  transport("transport.seekFrameBack", "Seek one frame back", () => seekFrames(-1), {
-    allowRepeat: true,
-  }),
-  transport("transport.seekFrameForward", "Seek one frame forward", () => seekFrames(1), {
-    allowRepeat: true,
-  }),
-  transport("transport.returnToStart", "Return to start", () => {
+  transport("transport.stop", () => stop()),
+  transport("transport.loop", () => setTransportLoop(!transportLoop())),
+  transport("transport.seekBack", () => seekSteps(-1), { allowRepeat: true }),
+  transport("transport.seekForward", () => seekSteps(1), { allowRepeat: true }),
+  transport("transport.seekBack10x", () => seekSteps(-10), { allowRepeat: true }),
+  transport("transport.seekForward10x", () => seekSteps(10), { allowRepeat: true }),
+  transport("transport.seekFrameBack", () => seekFrames(-1), { allowRepeat: true }),
+  transport("transport.seekFrameForward", () => seekFrames(1), { allowRepeat: true }),
+  transport("transport.returnToStart", () => {
     returnToStart();
     announcePlayhead();
   }),
-  transport("transport.jumpToEnd", "Jump to end", () => {
+  transport("transport.jumpToEnd", () => {
     seek(source()?.duration ?? 0);
     announcePlayhead();
   }),
-  transport("transport.windowPrevious", "Previous analysis window", () => previousWindow()),
-  transport("transport.windowNext", "Next analysis window", () => nextWindow()),
-  transport("transport.setWindowStartHere", "Set window start at playhead", () =>
-    setWindowStart(transportPosition()),
-  ),
-  transport("transport.setWindowEndHere", "Set window end at playhead", () =>
-    setWindowEnd(transportPosition()),
-  ),
-  transport("transport.followPlayhead", "Toggle follow playhead", () => toggleTransportFollow()),
+  transport("transport.windowPrevious", () => previousWindow()),
+  transport("transport.windowNext", () => nextWindow()),
+  transport("transport.setWindowStartHere", () => setWindowStart(transportPosition())),
+  transport("transport.setWindowEndHere", () => setWindowEnd(transportPosition())),
+  transport("transport.followPlayhead", () => toggleTransportFollow()),
 
-  timelineCommand("timeline.zoomToWindow", "Zoom to window", () => zoomToWindow()),
-  timelineCommand("timeline.fitAll", "Fit all", () => fitAll()),
-  timelineCommand("timeline.zoomIn", "Zoom in", () => zoomIn()),
-  timelineCommand("timeline.zoomOut", "Zoom out", () => zoomOut()),
+  timelineCommand("timeline.zoomToWindow", () => zoomToWindow()),
+  timelineCommand("timeline.fitAll", () => fitAll()),
+  timelineCommand("timeline.zoomIn", () => zoomIn()),
+  timelineCommand("timeline.zoomOut", () => zoomOut()),
 
-  {
+  command({
     id: "annotations.addAtPlayhead",
-    title: "Add annotation at playhead",
-    category: "Annotations",
+    categoryId: "Annotations",
     scope: "global",
     when: hasSource,
     run: () => {
       createAnnotation({ timeSecs: transportPosition(), tool: defaultAnnotationTool() });
     },
-  },
-  {
+  }),
+  command({
     id: "annotations.togglePanel",
-    title: "Toggle Annotations panel",
-    category: "Annotations",
+    categoryId: "Annotations",
     scope: "global",
     run: () => toggleAnnotationsPanel(),
-  },
-  annotationCommand("annotations.analyzeSelected", "Analyze selected annotation", () => {
+  }),
+  annotationCommand("annotations.analyzeSelected", () => {
     const id = selectedAnnotationId();
     if (id) analyzeAnnotation(id);
   }),
-  annotationCommand("annotations.editSelected", "Edit selected annotation", () => {
+  annotationCommand("annotations.editSelected", () => {
     const id = selectedAnnotationId();
     if (id) setEditingAnnotationId(id);
   }),
-  annotationCommand("annotations.deleteSelected", "Delete selected annotation", () => {
+  annotationCommand("annotations.deleteSelected", () => {
     const id = selectedAnnotationId();
     if (id) deleteAnnotation(id);
   }),
 
-  {
-    ...navigate("navigate.commandPalette", "Command palette", () => openCommandPalette()),
+  command({
+    id: "navigate.commandPalette",
+    categoryId: "Navigate",
+    scope: "global",
     allowInInput: true,
-  },
-  navigate("navigate.keyboardShortcuts", "Keyboard shortcuts", () => openShortcutsWindow()),
-  {
-    ...navigate("navigate.nextRegion", "Select next annotation", () => selectNextAnnotation()),
+    run: () => openCommandPalette(),
+  }),
+  navigate("navigate.keyboardShortcuts", () => openShortcutsWindow()),
+  command({
+    id: "navigate.nextRegion",
+    categoryId: "Navigate",
+    scope: "global",
     when: () => annotations().length > 0,
-  },
-  {
-    ...navigate("navigate.previousRegion", "Select previous annotation", () =>
-      selectPreviousAnnotation(),
-    ),
+    run: () => selectNextAnnotation(),
+  }),
+  command({
+    id: "navigate.previousRegion",
+    categoryId: "Navigate",
+    scope: "global",
     when: () => annotations().length > 0,
-  },
-  {
-    ...navigate("navigate.focusAnalyzerSearch", "Focus analyzer search", () =>
-      focusAnalyzerSearch(),
-    ),
+    run: () => selectPreviousAnnotation(),
+  }),
+  command({
+    id: "navigate.focusAnalyzerSearch",
+    categoryId: "Navigate",
+    scope: "global",
     when: () => sidebarOpen(),
-  },
-  navigate("navigate.nextWorkbenchTab", "Next Workbench tab", () => cycleWorkbenchTab(1)),
-  navigate("navigate.previousWorkbenchTab", "Previous Workbench tab", () => cycleWorkbenchTab(-1)),
+    run: () => focusAnalyzerSearch(),
+  }),
+  navigate("navigate.nextWorkbenchTab", () => cycleWorkbenchTab(1)),
+  navigate("navigate.previousWorkbenchTab", () => cycleWorkbenchTab(-1)),
   ...ACTIVATE_TAB_IDS.map((id, index) => activateWorkbenchTab(id, index)),
 
-  {
+  command({
     id: "graph.renderSynth",
-    title: "Render synth",
-    category: "Graph",
+    categoryId: "Graph",
     scope: "graph",
     when: () => !rendering(),
     run: () => void renderSynth(5),
-  },
+  }),
 ];

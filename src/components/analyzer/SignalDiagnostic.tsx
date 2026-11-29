@@ -3,6 +3,7 @@ import { cursor } from "@dschz/solid-uplot/plugins";
 import { tooltip } from "./tooltipPlugins";
 import type uPlot from "uplot";
 import { createEffect, createMemo, Show, untrack } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Readout from "./Readout";
 import ChartLegend, { type ChartLegendEntry } from "./chartLegend";
 import type { UplotZoom } from "./uplotZoom";
@@ -74,6 +75,7 @@ export default function SignalDiagnostic(props: {
    */
   zoom: UplotZoom;
 }) {
+  const t = useAnalyzerT();
   const waveform = createAnalysis<WaveformResult>("waveform");
   const spectrogram = createAnalysis<SpectrogramResult>("spectrogram");
   const zoom = untrack(() => props.zoom);
@@ -147,18 +149,21 @@ export default function SignalDiagnostic(props: {
   const legend = (): ChartLegendEntry[] => {
     const theme = chartTheme();
     const rows: ChartLegendEntry[] = [
-      { label: "positive peak", color: theme.seriesMax },
-      { label: "negative peak", color: theme.seriesMin },
-      { label: "RMS", color: theme.seriesMean },
+      { label: t("legend.positivePeak"), color: theme.seriesMax },
+      { label: t("legend.negativePeak"), color: theme.seriesMin },
+      { label: t("legend.rms"), color: theme.seriesMean },
     ];
     const tracks = canvas.overlays();
     const drawn = toggles();
-    if (tracks && drawn.centroid) rows.push({ label: "centroid", color: theme.overlayCentroid });
-    if (tracks && drawn.rolloff) rows.push({ label: "rolloff", color: theme.overlayRolloff });
+    if (tracks && drawn.centroid)
+      rows.push({ label: t("legend.centroid"), color: theme.overlayCentroid });
+    if (tracks && drawn.rolloff)
+      rows.push({ label: t("legend.rolloff"), color: theme.overlayRolloff });
     // Added with the composed pitch track (Phase 2): `f0` then `harmonics`.
-    if (tracks?.pitch) rows.push({ label: "f0", color: theme.markerBeat, kind: "dashed" });
+    if (tracks?.pitch)
+      rows.push({ label: t("legend.f0"), color: theme.markerBeat, kind: "dashed" });
     if (tracks?.harmonics?.length) {
-      rows.push({ label: "harmonics", color: theme.markerBeat, kind: "dashed" });
+      rows.push({ label: t("legend.harmonicsMedian"), color: theme.markerBeat, kind: "dashed" });
     }
     return rows;
   };
@@ -167,33 +172,37 @@ export default function SignalDiagnostic(props: {
     <div class="analyzer-chart signal-diagnostic" data-testid="waveform.signalDiagnostic">
       <div class="analyzer-readouts">
         <Readout
-          label="Peak"
+          label={t("readout.peak")}
           value={waveform.result() ? `${waveform.result()!.peakDb.toFixed(1)} dBFS` : "—"}
         />
         <Readout
-          label="RMS"
+          label={t("readout.rms")}
           value={waveform.result() ? `${waveform.result()!.rmsDb.toFixed(1)} dBFS` : "—"}
         />
         <Readout
-          label="Clipped"
-          value={waveform.result() ? `${waveform.result()!.clippedBuckets} buckets` : "—"}
-          title="Buckets whose peak reaches full scale (max ≥ 1 or min ≤ −1)."
+          label={t("readout.clipped")}
+          value={
+            waveform.result()
+              ? t("readout.bucketCount", { count: waveform.result()!.clippedBuckets })
+              : "—"
+          }
+          title={t("signal.clippedTitle")}
         />
         <Readout
-          label="Duration"
+          label={t("readout.duration")}
           value={waveform.result() ? `${waveform.result()!.duration.toFixed(3)} s` : "—"}
         />
         <Readout
-          label="Freq"
+          label={t("readout.freq")}
           value={heatmap.hover() ? formatHz(heatmap.hover()!.freq) : "—"}
-          title="The frequency under the cursor on the spectrogram half."
+          title={t("signal.freqTitle")}
         />
       </div>
       <div class="signal-diagnostic-pair">
         <UplotChartPlot class="signal-diagnostic-waveform" zoom={zoom} onWheel={zoom.wheel}>
           <Show
             when={data()[0].length >= 2}
-            fallback={<div class="analyzer-empty">Empty window — widen the analysis window.</div>}
+            fallback={<div class="analyzer-empty">{t("empty.emptyWindow")}</div>}
           >
             {/* Remount on a theme switch: the wrapper fixes `series` at mount, so a
                 theme must rebuild the chart to recolour it. */}
@@ -214,23 +223,23 @@ export default function SignalDiagnostic(props: {
                 data={data()}
                 series={[
                   {},
-                  { label: "Positive peak", stroke: chartTheme().seriesMax, width: 1 },
-                  { label: "Negative peak", stroke: chartTheme().seriesMin, width: 1 },
-                  { label: "RMS", stroke: chartTheme().seriesMean, width: 1.5 },
+                  { label: t("legend.positivePeak"), stroke: chartTheme().seriesMax, width: 1 },
+                  { label: t("legend.negativePeak"), stroke: chartTheme().seriesMin, width: 1 },
+                  { label: t("legend.rms"), stroke: chartTheme().seriesMean, width: 1.5 },
                 ]}
                 bands={[{ series: [1, 2], fill: chartTheme().waveFill }]}
                 scales={{ x: { time: false } }}
                 axes={[
                   {
                     ...chartAxisStyle(),
-                    label: "time (s)",
+                    label: t("axis.time"),
                     size: X_AXIS_SIZE,
                     space: TIME_AXIS_SPACE,
                     values: timeAxisValues,
                   },
                   {
                     ...chartAxisStyle(),
-                    label: "amplitude",
+                    label: t("axis.amplitude"),
                     size: Y_AXIS_SIZE,
                     space: Y_AXIS_SPACE,
                   },

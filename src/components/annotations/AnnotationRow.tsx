@@ -4,6 +4,8 @@ import Icon from "../Icon";
 import Tooltip from "../Tooltip";
 import type { Annotation } from "../../bindings/Annotation";
 import { analyzerById, isAnalyzerId } from "../../state/analyzer";
+import { analyzerTitle } from "../../state/analyzer/catalog";
+import { useNsT } from "../../lib/i18nT";
 import { VIEW_ICONS } from "../../lib/icons";
 import {
   analyzeAnnotation,
@@ -39,6 +41,7 @@ export function AnnotationRow(props: {
   onToggleExpand: () => void;
   onPopout: () => void;
 }): JSX.Element {
+  const t = useNsT("annotations");
   const selected = () => selectedAnnotationId() === props.annotation.id;
   const editing = () => editingAnnotationId() === props.annotation.id;
 
@@ -46,7 +49,10 @@ export function AnnotationRow(props: {
     const tool = props.annotation.tool;
     return tool && isAnalyzerId(tool) ? analyzerById(tool) : null;
   };
-  const toolTitle = () => def()?.title ?? "Timeline";
+  const toolTitle = () =>
+    (props.annotation.tool && isAnalyzerId(props.annotation.tool)
+      ? analyzerTitle(props.annotation.tool)
+      : null) ?? t("row.timeline");
 
   // Current values (live) with the frozen snapshot struck through when it differs.
   const live = createMemo(() => liveValues(props.annotation));
@@ -65,17 +71,17 @@ export function AnnotationRow(props: {
           type="button"
           class="annotation-title"
           onClick={() => selectAnnotation(props.annotation.id)}
-          title="Select this annotation"
+          title={t("row.select")}
           data-testid={`annotation.heading.${props.annotation.id}`}
         >
-          {annotationHeading(props.annotation.body) || "Annotation"}
+          {annotationHeading(props.annotation.body) || t("row.annotation")}
         </button>
         <div class="annotation-titlebar-actions">
-          <Tooltip label={props.annotation.range ? "Analyze this span" : "Analyze this moment"}>
+          <Tooltip label={props.annotation.range ? t("row.analyzeSpan") : t("row.analyzeMoment")}>
             <Button
               class="annotation-icon"
               data-testid={`annotation.analyze.${props.annotation.id}`}
-              aria-label="Analyze this annotation"
+              aria-label={t("row.analyzeAria")}
               onClick={() => analyzeAnnotation(props.annotation.id)}
             >
               <Icon name={props.annotation.range ? "arrows-left-right-to-line" : "crosshairs"} />
@@ -83,11 +89,11 @@ export function AnnotationRow(props: {
           </Tooltip>
           <Show when={def()}>
             {(tool) => (
-              <Tooltip label={`Open the ${tool().title} chart`}>
+              <Tooltip label={t("row.openChart", { tool: toolTitle() })}>
                 <Button
                   class="annotation-icon"
                   data-testid={`annotation.open.${props.annotation.id}`}
-                  aria-label="Open the chart"
+                  aria-label={t("row.openChartAria")}
                   onClick={() => selectAnnotation(props.annotation.id)}
                 >
                   <Icon name={VIEW_ICONS[tool().view.kind]} />
@@ -95,31 +101,31 @@ export function AnnotationRow(props: {
               </Tooltip>
             )}
           </Show>
-          <Tooltip label="Edit">
+          <Tooltip label={t("row.edit")}>
             <Button
               class="annotation-icon"
               data-testid={`annotation.edit.${props.annotation.id}`}
-              aria-label="Edit the annotation"
+              aria-label={t("row.editAria")}
               onClick={() => setEditingAnnotationId(editing() ? null : props.annotation.id)}
             >
               <Icon name="pencil" />
             </Button>
           </Tooltip>
-          <Tooltip label="Open the annotation in its own window">
+          <Tooltip label={t("row.popout")}>
             <Button
               class="annotation-icon"
               data-testid={`annotation.popout.${props.annotation.id}`}
-              aria-label="Open the annotation in its own window"
+              aria-label={t("row.popoutAria")}
               onClick={() => props.onPopout()}
             >
               <Icon name="arrow-up-right-from-square" />
             </Button>
           </Tooltip>
-          <Tooltip label="Delete">
+          <Tooltip label={t("row.delete")}>
             <Button
               class="annotation-icon"
               data-testid={`annotation.delete.${props.annotation.id}`}
-              aria-label="Delete the annotation"
+              aria-label={t("row.deleteAria")}
               onClick={() => deleteAnnotation(props.annotation.id)}
             >
               <Icon name="trash" />
@@ -173,6 +179,7 @@ function AnnotationBody(props: {
   expanded: () => boolean;
   onToggle: () => void;
 }): JSX.Element {
+  const t = useNsT("annotations");
   const rest = () => annotationBody(props.body);
   const [html] = createResource(rest, (text) => renderMarkdown(text));
   const long = () =>
@@ -194,7 +201,7 @@ function AnnotationBody(props: {
           <button
             type="button"
             class="annotation-body-toggle"
-            aria-label={props.expanded() ? "Collapse the annotation" : "Expand the annotation"}
+            aria-label={props.expanded() ? t("row.collapse") : t("row.expand")}
             onClick={() => props.onToggle()}
           >
             <Icon name={props.expanded() ? "chevron-up" : "chevron-down"} />

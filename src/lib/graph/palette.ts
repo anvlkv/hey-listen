@@ -19,20 +19,6 @@ export function isSubsystemKind(kind: string | undefined): boolean {
   return !!kind && nodeKind(kind)?.subsystem === true;
 }
 
-const CATEGORY_LABELS: Record<NodeCategory, string> = {
-  io: "Graph",
-  generator: "Generators",
-  mixer: "Routing",
-  math: "Math",
-  processor: "Filters",
-  filtercv: "Filters (control)",
-  dynamics: "Dynamics",
-  modulation: "Modulation",
-  reverb: "Reverb",
-  control: "Control",
-  subsystem: "Subsystems",
-};
-
 const CATEGORY_ORDER: NodeCategory[] = [
   "io",
   "generator",
@@ -49,11 +35,13 @@ const CATEGORY_ORDER: NodeCategory[] = [
 
 /**
  * The palette for a graph scope, grouped for display. A subsystem may hold both
- * generators and an `input`, so it sees the whole catalog.
+ * generators and an `input`, so it sees the whole catalog. The group keeps its category
+ * **id** so the UI can translate it (`graphs.categories.<id>`) rather than restating the
+ * name here.
  */
-export function paletteFor(scope: GraphScope): { category: string; kinds: NodeKindDef[] }[] {
+export function paletteFor(scope: GraphScope): { category: NodeCategory; kinds: NodeKindDef[] }[] {
   return CATEGORY_ORDER.map((category) => ({
-    category: CATEGORY_LABELS[category],
+    category,
     kinds: NODE_KINDS.filter((def) => {
       if (scope === "filter") return !def.synthOnly;
       if (scope === "synth") return !def.filterOnly;

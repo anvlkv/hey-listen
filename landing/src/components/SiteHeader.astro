@@ -1,6 +1,16 @@
 ---
 import GithubIcon from "./GithubIcon.astro";
-import { link, REPO } from "../lib/site";
+import { localeNames, locales, type AppLocale } from "../i18n/locales";
+import { tl } from "../i18n/ui";
+import { localeHref, switchLocaleHref } from "../lib/i18n";
+import { REPO, link } from "../lib/site";
+
+interface Props {
+  locale: AppLocale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof tl>[1]) => tl(locale, key);
 
 interface NavItem {
   label: string;
@@ -11,34 +21,45 @@ interface NavItem {
   spy?: string;
 }
 
+const home = localeHref(locale);
 const nav: NavItem[] = [
-  { label: "Home", href: `${link("")}#home`, match: link(""), spy: "home" },
-  { label: "Features", href: `${link("")}#features`, spy: "features" },
-  { label: "Download", href: `${link("")}#download`, spy: "download" },
-  { label: "Docs", href: link("docs/"), match: link("docs/") },
-  { label: "Roadmap", href: link("roadmap/"), match: link("roadmap/") },
-  { label: "Acknowledgements", href: link("acknowledgements/"), match: link("acknowledgements/") },
-  { label: "Support", href: link("support/"), match: link("support/") },
-  { label: "GitHub", href: REPO, external: true },
+  { label: t("nav.home"), href: `${home}#home`, match: home, spy: "home" },
+  { label: t("nav.features"), href: `${home}#features`, spy: "features" },
+  { label: t("nav.download"), href: `${home}#download`, spy: "download" },
+  { label: t("nav.docs"), href: localeHref(locale, "docs/"), match: localeHref(locale, "docs/") },
+  { label: t("nav.roadmap"), href: localeHref(locale, "roadmap/"), match: localeHref(locale, "roadmap/") },
+  {
+    label: t("nav.acknowledgements"),
+    href: localeHref(locale, "acknowledgements/"),
+    match: localeHref(locale, "acknowledgements/"),
+  },
+  { label: t("nav.support"), href: localeHref(locale, "support/"), match: localeHref(locale, "support/") },
+  { label: t("nav.github"), href: REPO, external: true },
 ];
+
+const languageLinks = locales.map((id) => ({
+  id,
+  name: localeNames[id],
+  href: switchLocaleHref(Astro.url.pathname, id),
+}));
 
 const pathname = Astro.url.pathname;
 
 function isActive(item: NavItem): boolean {
   if (!item.match) return false;
-  if (item.match === link("")) return pathname === item.match || pathname === `${link("")}`;
+  if (item.match === home) return pathname === item.match || pathname === home;
   return pathname === item.match || pathname.startsWith(item.match);
 }
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href={link("")} aria-label="Hey Listen home">
+    <a class="brand" href={home} aria-label={t("nav.homeLabel")}>
       <img class="brand-mark" src={link("images/icon.png")} alt="" width="32" height="32" />
       <span class="brand-name">Hey Listen</span>
     </a>
 
-    <nav class="nav" aria-label="Primary">
+    <nav class="nav" aria-label={t("nav.primary")}>
       {
         nav.map((item) => (
           <a
@@ -56,11 +77,27 @@ function isActive(item: NavItem): boolean {
       }
     </nav>
 
+    <nav class="lang-switch" aria-label={t("nav.language")}>
+      {
+        languageLinks.map((item) => (
+          <a
+            href={item.href}
+            hreflang={item.id}
+            lang={item.id}
+            class:list={{ "is-current": item.id === locale }}
+            aria-current={item.id === locale ? "page" : undefined}
+          >
+            {item.name}
+          </a>
+        ))
+      }
+    </nav>
+
     <details class="nav-drawer">
-      <summary aria-label="Open menu">
+      <summary aria-label={t("nav.openMenu")}>
         <span></span><span></span><span></span>
       </summary>
-      <nav aria-label="Primary">
+      <nav aria-label={t("nav.primary")}>
         {
           nav.map((item) => (
             <a
@@ -76,6 +113,21 @@ function isActive(item: NavItem): boolean {
             </a>
           ))
         }
+        <div class="lang-switch lang-switch--drawer" aria-label={t("nav.language")}>
+          {
+            languageLinks.map((item) => (
+              <a
+                href={item.href}
+                hreflang={item.id}
+                lang={item.id}
+                class:list={{ "is-current": item.id === locale }}
+                aria-current={item.id === locale ? "page" : undefined}
+              >
+                {item.name}
+              </a>
+            ))
+          }
+        </div>
       </nav>
     </details>
   </div>

@@ -18,41 +18,21 @@ import { source } from "./source";
  * capture sources are always embedded, so their cards never show.
  */
 
-/** One card of the chooser: the mode, its label and the one-line hint under it. */
-export interface StorageOption {
-  value: SourceStorage;
-  label: string;
-  hint: string;
-}
+/** The three modes, in card order — the one list the Sources rail and the post-pick
+ * dialog both render. Their labels and hints are the `projects.storage.<mode>` keys; never
+ * spell the prose out again. */
+export const STORAGE_MODES: readonly SourceStorage[] = ["embedded", "linked", "liveLink"];
 
-/**
- * The three modes, in card order — the one table the Sources rail and the post-pick
- * dialog both render. Never spell the modes out again: import this.
- */
-export const STORAGE_OPTIONS: readonly StorageOption[] = [
-  { value: "embedded", label: "Embedded", hint: "The samples are saved inside the project file." },
-  {
-    value: "linked",
-    label: "Linked",
-    hint: "The project points at the audio file — keep them together.",
-  },
-  {
-    value: "liveLink",
-    label: "Live link",
-    hint: "Points at the file and reloads it whenever the file changes.",
-  },
-];
-
-/** The card label for `mode` (the panel's badge and the dialog's headings). */
-export function storageLabel(mode: SourceStorage): string {
-  return STORAGE_OPTIONS.find((option) => option.value === mode)?.label ?? "Embedded";
+/** The card label's i18next key for `mode` (the panel's badge and the dialog's headings). */
+export function storageLabelKey(mode: SourceStorage): string {
+  return `storage.${mode}`;
 }
 
 /** Parse a wire mode (`embedded` / `linked` / `liveLink`); an unknown value is an error. */
 export function parseStorage(value: string): SourceStorage {
-  const match = STORAGE_OPTIONS.find((option) => option.value === value);
+  const match = STORAGE_MODES.find((mode) => mode === value);
   if (!match) throw new Error(`unknown storage: ${value}`);
-  return match.value;
+  return match;
 }
 
 /**
@@ -74,7 +54,7 @@ const STORAGE_KEY = "hey-listen:source-storage";
 function loadRemembered(): SourceStorage {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return STORAGE_OPTIONS.find((option) => option.value === raw)?.value ?? "embedded";
+    return STORAGE_MODES.find((mode) => mode === raw) ?? "embedded";
   } catch {
     return "embedded";
   }
@@ -106,7 +86,7 @@ export const [sourceStorage, setSourceStorage] = createSignal<SourceStorage>("em
  * allowed, and `linked ↔ liveLink` only adds or removes the watcher.
  */
 export function switchBlocked(from: SourceStorage, to: SourceStorage): string | null {
-  return from === "embedded" && to !== "embedded" ? "Replace the source to link it." : null;
+  return from === "embedded" && to !== "embedded" ? "storage.linkBlocked" : null;
 }
 
 /** Switch the current source's mode; a blocked pair leaves it unchanged. */

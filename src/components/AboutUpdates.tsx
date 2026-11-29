@@ -1,5 +1,6 @@
 import { Match, Show, Switch } from "solid-js";
 import { APP_VERSION } from "../lib/appInfo";
+import { useNsT } from "../lib/i18nT";
 import { checkForUpdates, installUpdate, restartToUpdate, updateState } from "../state/update";
 
 /**
@@ -11,6 +12,7 @@ import { checkForUpdates, installUpdate, restartToUpdate, updateState } from "..
  * it.
  */
 export default function AboutUpdates() {
+  const t = useNsT("projects");
   const state = updateState;
   const percent = () => {
     const { received, total } = state();
@@ -20,18 +22,21 @@ export default function AboutUpdates() {
 
   return (
     <div class="about-updates" data-testid="about.updates">
-      <Switch fallback={<p class="about-text">Updates install only when you ask.</p>}>
+      <Switch fallback={<p class="about-text">{t("updates.idle")}</p>}>
         <Match when={state().phase === "checking"}>
-          <p class="about-text">Checking for updates…</p>
+          <p class="about-text">{t("updates.checking")}</p>
         </Match>
         <Match when={state().phase === "upToDate"}>
-          <p class="about-text">Hey Listen {APP_VERSION} is up to date.</p>
+          <p class="about-text">{t("updates.upToDate", { version: APP_VERSION })}</p>
         </Match>
         <Match when={state().phase === "available" ? state().update : null}>
           {(update) => (
             <>
               <p class="about-text">
-                Version {update().version} is available (you have {update().currentVersion}).
+                {t("updates.available", {
+                  version: update().version,
+                  current: update().currentVersion,
+                })}
               </p>
               <Show when={update().notes}>
                 {(notes) => <pre class="about-updates-notes">{notes()}</pre>}
@@ -42,8 +47,8 @@ export default function AboutUpdates() {
         <Match when={state().phase === "downloading"}>
           <p class="about-text">
             {state().total != null
-              ? `Downloading… ${percent()}%`
-              : `Downloading… ${megabytes(state().received)}`}
+              ? t("updates.downloadingPercent", { percent: percent() })
+              : t("updates.downloadingSize", { size: megabytes(state().received) })}
           </p>
           <Show when={state().total}>
             <div
@@ -58,7 +63,7 @@ export default function AboutUpdates() {
           </Show>
         </Match>
         <Match when={state().phase === "ready"}>
-          <p class="about-text">The update is installed. Restart Hey Listen to use it.</p>
+          <p class="about-text">{t("updates.ready")}</p>
         </Match>
       </Switch>
 
@@ -80,7 +85,7 @@ export default function AboutUpdates() {
               data-testid="about.updates.install"
               onClick={() => void installUpdate()}
             >
-              Download and install
+              {t("updates.install")}
             </button>
           }
         >
@@ -90,7 +95,7 @@ export default function AboutUpdates() {
             data-testid="about.updates.restart"
             onClick={() => void restartToUpdate()}
           >
-            Restart Now
+            {t("updates.restart")}
           </button>
         </Show>
       </Show>
@@ -101,7 +106,7 @@ export default function AboutUpdates() {
           data-testid="about.updates.check"
           onClick={() => void checkForUpdates()}
         >
-          Check for Updates…
+          {t("updates.check")}
         </button>
       </Show>
     </div>

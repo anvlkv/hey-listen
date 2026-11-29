@@ -1,23 +1,27 @@
 ---
+import { defaultLocale } from "../i18n/locales";
+import { tl } from "../i18n/ui";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { link } from "../lib/site";
+import { localeHref } from "../lib/i18n";
+
+// Astro serves this file for any unmatched route on GitHub Pages.
+const locale = defaultLocale;
+const t = (key: Parameters<typeof tl>[1]) => tl(locale, key);
 ---
 
 <BaseLayout
-  title="Not found — Hey Listen"
-  description="That page is not here."
+  title={t("notfound.metaTitle")}
+  description={t("notfound.metaDescription")}
+  locale={locale}
   noindex
 >
   <section class="page-hero container">
-    <p class="eyebrow">404</p>
-    <h1>That page is not here.</h1>
-    <p>
-      The link may be old, or the page may have moved. The manual and the roadmap are
-      the two places worth trying first.
-    </p>
+    <p class="eyebrow">{t("notfound.eyebrow")}</p>
+    <h1>{t("notfound.title")}</h1>
+    <p>{t("notfound.body")}</p>
     <div class="hero-actions">
-      <a class="button" href={link("")}>Back to the landing</a>
-      <a class="button button--ghost" href={link("docs/")}>Read the manual</a>
+      <a class="button" href={localeHref(locale)}>{t("notfound.home")}</a>
+      <a class="button button--ghost" href={localeHref(locale, "docs/")}>{t("notfound.manual")}</a>
     </div>
   </section>
 </BaseLayout>

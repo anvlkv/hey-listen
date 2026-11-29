@@ -1,8 +1,9 @@
 import { Dialog } from "@kobalte/core/dialog";
 import { createEffect, createMemo, createSignal, For, on, Show } from "solid-js";
+import { useAnalyzerT } from "../lib/analyzerText";
 import ScrollArea, { type ScrollAreaApi } from "./ScrollArea";
-import { ANALYZER_SECTIONS } from "../state/analyzer/defs";
 import { analyzerById, isAnalyzerId } from "../state/analyzer/lookup";
+import { analyzerDescription, analyzerTitle, sectionLabel } from "../state/analyzer/catalog";
 import { paletteOpen, setPaletteOpen } from "../state/keybindings/dialogs";
 import { formatBinding, type Platform } from "../state/keybindings/parse";
 import { rankPaletteItems, type PaletteItem } from "../state/keybindings/palette";
@@ -32,12 +33,11 @@ interface PaletteRow {
   run: () => void;
 }
 
-/** The display name of an analyzer's section, or `"Graph"` for the two graph editors. */
-function toolCategory(id: ToolId): string {
-  if (id === "filter" || id === "synth") return "Graph";
-  if (!isAnalyzerId(id)) return "";
-  const section = analyzerById(id).section;
-  return ANALYZER_SECTIONS.find((entry) => entry.id === section)?.title ?? section;
+/** The localised tool title, description and category a palette row shows. */
+interface ToolText {
+  title: string;
+  description: string;
+  category: string;
 }
 
 /** One row per command, with its current binding as a display chip. */
@@ -60,32 +60,36 @@ function commandRows(): PaletteRow[] {
 }
 
 /** One row per Workbench tool (the graph editors plus every analyzer). */
-function toolRows(): PaletteRow[] {
-  return TOOLS.map((tool) => ({
-    key: `tool:${tool.id}`,
-    item: {
-      id: tool.id,
-      title: tool.title,
-      category: toolCategory(tool.id),
-      description: tool.description,
-      kind: "tool",
-    },
-    run: () => void openTool(tool.id),
-  }));
+function toolRows(localize: (id: ToolId) => ToolText): PaletteRow[] {
+  return TOOLS.map((tool) => {
+    const text = localize(tool.id);
+    return {
+      key: `tool:${tool.id}`,
+      item: {
+        id: tool.id,
+        title: text.title,
+        category: text.category,
+        description: text.description,
+        kind: "tool",
+      },
+      run: () => void openTool(tool.id),
+    };
+  });
 }
 
 /** One row per tab already open in the Workbench. */
-function tabRows(): PaletteRow[] {
+function tabRows(localize: (id: ToolId) => ToolText): PaletteRow[] {
   return openTools().flatMap((id) => {
     const tool = TOOLS.find((entry) => entry.id === id);
     if (!tool) return [];
+    const text = localize(tool.id);
     return [
       {
         key: `tab:${tool.id}`,
         item: {
           id: tool.id,
-          title: tool.title,
-          category: toolCategory(tool.id),
+          title: text.title,
+          category: text.category,
           kind: "tool" as const,
         },
         run: () => void openTool(tool.id),
@@ -107,6 +111,7 @@ function rankRows(query: string, rows: PaletteRow[]): PaletteRow[] {
 const optionId = (key: string | undefined) => `palette-option-${key ?? ""}`;
 
 export default function CommandPalette() {
+  const t = useAnalyzerT();
   const [search, setSearch] = createSignal("");
   const [highlight, setHighlight] = createSignal(0);
   let input!: HTMLInputElement;
@@ -122,12 +127,27 @@ export default function CommandPalette() {
 
   // Sections keep their fixed order (Commands, Tools, Open tabs) and are ranked
   // independently; `start` is the row's index in the flattened highlight order.
+  const localize = (id: ToolId): ToolText => {
+    if (id === "filter" || id === "synth") {
+      const tool = TOOLS.find((entry) => entry.id === id)!;
+      return { title: tool.title, description: tool.description, category: t("palette.graph") };
+    }
+    if (isAnalyzerId(id)) {
+      return {
+        title: analyzerTitle(id),
+        description: analyzerDescription(id),
+        category: sectionLabel(analyzerById(id).section),
+      };
+    }
+    return { title: id, description: "", category: "" };
+  };
+
   const groups = createMemo(() => {
     const query = search();
     const sections = [
-      { title: "Commands", rows: rankRows(query, commandRows()) },
-      { title: "Tools", rows: rankRows(query, toolRows()) },
-      { title: "Open tabs", rows: rankRows(query, tabRows()) },
+      { title: t("palette.commands"), rows: rankRows(query, commandRows()) },
+      { title: t("palette.tools"), rows: rankRows(query, toolRows(localize)) },
+      { title: t("palette.openTabs"), rows: rankRows(query, tabRows(localize)) },
     ].filter((section) => section.rows.length > 0);
 
     let offset = 0;
@@ -192,10 +212,8 @@ export default function CommandPalette() {
       <Dialog.Portal>
         <Dialog.Overlay class="about-overlay" />
         <Dialog.Content class="palette-dialog" data-testid="palette.dialog" onKeyDown={onKeyDown}>
-          <Dialog.Title class="palette-title">Command Palette</Dialog.Title>
-          <Dialog.Description class="palette-hint">
-            Search commands, tools, and open tabs. Enter runs the highlighted row.
-          </Dialog.Description>
+          <Dialog.Title class="palette-title">{t("palette.title")}</Dialog.Title>
+          <Dialog.Description class="palette-hint">{t("palette.hint")}</Dialog.Description>
 
           <input
             ref={(node) => (input = node)}
@@ -209,7 +227,7 @@ export default function CommandPalette() {
               activePosition() >= 0 ? optionId(flatRows()[activePosition()]?.key) : undefined
             }
             aria-autocomplete="list"
-            placeholder="Type a command or tool…"
+            placeholder={t("palette.placeholder")}
             value={search()}
             onInput={(event) => {
               setSearch(event.currentTarget.value);
@@ -258,7 +276,7 @@ export default function CommandPalette() {
                 )}
               </For>
               <Show when={flatRows().length === 0}>
-                <div class="palette-empty">No matching commands or tools.</div>
+                <div class="palette-empty">{t("palette.empty")}</div>
               </Show>
             </div>
           </ScrollArea>

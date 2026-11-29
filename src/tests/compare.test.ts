@@ -15,6 +15,7 @@ import { identicalWindows, bucketTimes } from "../components/compare/waveform";
 import { pairingSummary } from "../components/compare/events";
 import { noteRows } from "../components/compare/notes";
 import { shapeLabel } from "../state/compare/picker";
+import { initI18n } from "../i18n";
 import type { MatrixDiffDto, NotesDiffDto } from "../state/compare/types";
 
 /**
@@ -190,7 +191,8 @@ it("a differing window aligns on time, not on index", () => {
   expect(merged.delta).toEqual([null, null, null, null]);
 });
 
-it("a source shape label is human-readable", () => {
+it("a source shape label is human-readable", async () => {
+  await initI18n("en");
   expect(shapeLabel({ sampleRate: 48000, channels: 2, duration: 12.34 })).toBe(
     "48.0 kHz · stereo · 12.3 s",
   );
@@ -219,16 +221,35 @@ it("a waveform only overlays on an identical window", () => {
 });
 
 it("an event pairing summarizes both sides", () => {
+  const t = (key: string, options: Record<string, unknown> = {}) => {
+    switch (key) {
+      case "events.summary":
+        return `${options.matched} · ${options.onlyA} · ${options.onlyB}`;
+      case "events.matched":
+        return `${options.count} matched`;
+      case "events.onlyA":
+        return `${options.count} only A`;
+      case "events.onlyB":
+        return `${options.count} only B`;
+      case "events.meanDt":
+        return `mean |Δt| ${options.value}`;
+      default:
+        return key;
+    }
+  };
   expect(
-    pairingSummary({
-      matched: 2,
-      onlyA: 1,
-      onlyB: 0,
-      meanAbsDt: 0.01,
-      pairs: [],
-      onlyATimes: [],
-      onlyBTimes: [],
-    }),
+    pairingSummary(
+      {
+        matched: 2,
+        onlyA: 1,
+        onlyB: 0,
+        meanAbsDt: 0.01,
+        pairs: [],
+        onlyATimes: [],
+        onlyBTimes: [],
+      },
+      t,
+    ),
   ).toBe("2 matched · 1 only A · 0 only B · mean |Δt| 10.0 ms");
 });
 

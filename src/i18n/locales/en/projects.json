@@ -1,0 +1,457 @@
+{
+  "project": {
+    "untitled": "Untitled project"
+  },
+  "tabs": {
+    "system": "Subsystem · {{label}}",
+    "systemFallback": "Subsystem",
+    "table": "{{label}} · {{rows}}",
+    "tableFallback": "Table",
+    "rowCount_one": "{{count}} row",
+    "rowCount_other": "{{count}} rows"
+  },
+  "menu": {
+    "changeReference": "Change reference…",
+    "compareWith": "Compare with…",
+    "popOut": "Pop out to window",
+    "closeTab": "Close tab",
+    "exportJson": "Export data (JSON)…",
+    "exportCsv": "Export data (CSV)…",
+    "exportPng": "Export chart (PNG)…",
+    "exportAll": "Export all open analyses…"
+  },
+  "source": {
+    "add": "Add audio",
+    "replace": "Replace source",
+    "heroHint": "Open a file, record from a mic / system / application, or build a synth — it becomes the timeline.",
+    "openFile": "Open audio file",
+    "openFileAria": "Open audio file",
+    "openSynth": "Open synth graph…",
+    "watching": "watching",
+    "storageBadge": "{{label}} · watching",
+    "length": "Length",
+    "lengthHint": "Rendered length, in seconds (drag up/down to change)",
+    "liveHint": "Overwrite the synth source in place as the graph changes, so the analysis follows",
+    "live": "Live",
+    "liveRendering": "rendering",
+    "liveOn": "on",
+    "liveOff": "off",
+    "liveCap": "Live is limited to {{seconds}} s — use Render once for longer",
+    "render": "Render",
+    "rendering": "Rendering…",
+    "synthName": "Synth",
+    "fallbackName": "Source",
+    "detailProject": "project audio",
+    "detailFile": "file",
+    "detailSynth": "fundsp synth",
+    "detailLive": "live capture"
+  },
+  "kinds": {
+    "file": "Audio file",
+    "mic": "Microphone",
+    "system": "System audio",
+    "process": "Application",
+    "mix": "Mic + system",
+    "synth": "Synth (graph)"
+  },
+  "live": {
+    "device": "Device",
+    "systemDefault": "System default",
+    "application": "Application",
+    "chooseApp": "Choose an application…",
+    "refreshApps": "Refresh the application list",
+    "refreshAppsAria": "Refresh applications",
+    "micDefault": "Mic: default",
+    "systemDefaultDevice": "System: default",
+    "micDevice": "Microphone device",
+    "systemDevice": "System device",
+    "inputGain": "Input gain",
+    "gain": "Gain",
+    "level": "Level",
+    "levelLive": "Input level — live",
+    "levelPlain": "Input level",
+    "startIn": "Start in",
+    "startHint": "Delay before recording begins, in seconds (drag up/down to change)",
+    "stopAfter": "Stop after",
+    "stopHint": "Stop automatically after this many seconds (0 = until stopped); drag up/down to change",
+    "cancel": "Cancel ({{seconds}})",
+    "record": "Record",
+    "resume": "Resume",
+    "pause": "Pause",
+    "resumeAria": "Resume recording",
+    "pauseAria": "Pause recording",
+    "stop": "Stop",
+    "stopAria": "Stop recording"
+  },
+  "storage": {
+    "aria": "How this project stores its audio",
+    "embedded": "Embedded",
+    "embeddedHint": "The samples are saved inside the project file.",
+    "linked": "Linked",
+    "linkedHint": "The project points at the audio file — keep them together.",
+    "liveLink": "Live link",
+    "liveLinkHint": "Points at the file and reloads it whenever the file changes.",
+    "linkBlocked": "Replace the source to link it.",
+    "dialogTitle": "Store this audio",
+    "dialogSubtitle": "Choose how the project keeps its samples",
+    "dialogOpen": "Open",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "brokenLink": {
+    "title": "The linked audio is missing",
+    "saving": "Saving this project",
+    "opened": "The project opened without its audio",
+    "blurbSave": "The file this project links to could not be read. Locate it again, or save the audio that is already in memory.",
+    "blurbOpen": "The file this project links to could not be read, so the timeline is empty. Locate it to restore the audio.",
+    "locate": "Locate file…",
+    "locateHint": "Pick the audio again; the project links to it.",
+    "embed": "Embed this audio",
+    "embedHint": "Save the samples already in memory inside the project file.",
+    "cancelHintSave": "Leave the project unsaved.",
+    "cancelHintOpen": "Keep the empty timeline."
+  },
+  "export": {
+    "heading": "Export audio",
+    "hero": "The analysis window of the project source, as a file.",
+    "range": "Range",
+    "format": "Format",
+    "formatAria": "Export format",
+    "depth": "Depth",
+    "depthAria": "Export depth",
+    "channels": "Channels",
+    "channelsAria": "Export channels",
+    "channel": "Channel",
+    "channelAria": "Export channel",
+    "allChannels": "All channels",
+    "mono": "Downmix (mono)",
+    "single": "Single channel",
+    "applyFilter": "Apply the filter graph",
+    "applyFilterHint": "Apply the filter graph to the exported audio (independent of the app's filter switch)",
+    "composeFilterHint": "Compose a filter graph to export filtered audio",
+    "outputChannels_one": "{{count}} output channel from the graph",
+    "outputChannels_other": "{{count}} output channels from the graph",
+    "run": "Export audio…",
+    "exporting": "Exporting…",
+    "peak": "Peak {{value}}",
+    "clipped": "clipped",
+    "openFirst": "Open or record a source in Sources first."
+  },
+  "about": {
+    "blurb": "Capture, filter, and analyze audio — from files, live inputs, and synthesis. Built on Tauri, SolidJS, and Rust DSP.",
+    "build": "Build",
+    "app": "App",
+    "projectFormat": "Project format",
+    "commit": "Commit",
+    "buildLabel": "Build",
+    "updates": "Updates",
+    "unavailable": "unavailable",
+    "acknowledgements": "Built on Tauri, SolidJS and Rust, with thanks to every open-source maintainer listed in ACKNOWLEDGEMENTS.md.",
+    "viewAcknowledgements": "View acknowledgements",
+    "fontAwesomeLicense": "Font Awesome license:",
+    "foot": "full acknowledgements in the repository.",
+    "close": "Close",
+    "tagline": "Audio analysis workbench",
+    "dirty": "{{commit}} (dirty)"
+  },
+  "updates": {
+    "checking": "Checking for updates…",
+    "upToDate": "Hey Listen {{version}} is up to date.",
+    "available": "Version {{version}} is available (you have {{current}}).",
+    "downloadingPercent": "Downloading… {{percent}}%",
+    "downloadingSize": "Downloading… {{size}}",
+    "ready": "The update is installed. Restart Hey Listen to use it.",
+    "idle": "Updates install only when you ask.",
+    "install": "Download and install",
+    "restart": "Restart Now",
+    "check": "Check for Updates…"
+  },
+  "cli": {
+    "title": "Command Line Tool",
+    "subtitle": "Install {{name}} for scripts and CI",
+    "blurb": "Copies the command line tool bundled with this app to your user bin folder. It stays in step with the app, so updating Hey Listen updates it too.",
+    "status": "Status",
+    "reading": "Reading the install state…",
+    "installedAt": "Installed at:",
+    "notInstalled": "Not installed. It installs to:",
+    "appVersion": "App version {{version}}",
+    "recorded": "installed from {{version}}",
+    "noRecorded": "no recorded version",
+    "stale": "The installed copy does not match this app. Update it to install the bundled {{version}}.",
+    "onPath": "The install folder is on your PATH — run {{name}} from a terminal.",
+    "notOnPath": "The install folder is not on your PATH — add it, or run {{name}} by its full path.",
+    "install": "Install",
+    "update": "Update",
+    "repair": "Repair",
+    "installing": "Installing…",
+    "removing": "Removing…",
+    "uninstall": "Uninstall",
+    "installed": "Installed to {{path}}.",
+    "removed": "The command line tool was removed.",
+    "nothing": "Nothing was installed.",
+    "close": "Close"
+  },
+  "shortcuts": {
+    "title": "Keyboard Shortcuts",
+    "hint": "Choose Edit to record a new chord. Escape cancels, Backspace unbinds.",
+    "resetAll": "Reset all",
+    "searchPlaceholder": "Search shortcuts…",
+    "native": "Native menu",
+    "nativeScope": "fixed by the system menu",
+    "default": "Default",
+    "current": "Current",
+    "modified": "modified",
+    "edit": "Edit",
+    "pressKeys": "Press keys…",
+    "scopes": {
+      "global": "global",
+      "timeline": "timeline",
+      "workbench": "workbench",
+      "graph": "graph",
+      "annotations": "annotations",
+      "dialog": "dialog"
+    },
+    "nativeLabels": {
+      "newProject": "New Project",
+      "openProject": "Open Project…",
+      "save": "Save",
+      "saveAs": "Save As…",
+      "newWindow": "New Window",
+      "manual": "Hey Listen Manual",
+      "quit": "Quit"
+    },
+    "notice": {
+      "modifiers": "Modifiers alone are not a shortcut — press a key too.",
+      "unbound": "Unbound {{title}}.",
+      "reserved": "{{key}} is reserved for navigation.",
+      "cannotUse": "That key cannot be used in a shortcut.",
+      "usedBy": "Already used by “{{title}}”.",
+      "bound": "Bound {{title}} to {{binding}}.",
+      "resetAll": "All shortcuts were reset to their defaults."
+    }
+  },
+  "log": {
+    "filter": "Filter…",
+    "filterAria": "Filter",
+    "level": "Level",
+    "follow": "Follow",
+    "followTitle": "Scroll to the newest record",
+    "copy": "Copy",
+    "copied": "Copied",
+    "openFolder": "Open Log Folder",
+    "openFolderTitle": "Reveal the log file in the file manager",
+    "truncated": "Showing the end of the file.",
+    "empty": "No log lines yet.",
+    "levels": {
+      "trace": "Trace",
+      "debug": "Debug",
+      "info": "Info",
+      "warn": "Warn",
+      "error": "Error"
+    }
+  },
+  "confirm": {
+    "discardTitle": "Discard changes?",
+    "discardMessage": "You have unsaved changes. Discard them?",
+    "replaceTitle": "Replace source?",
+    "replaceMessage": "Replacing the current source discards the existing audio."
+  },
+  "notices": {
+    "firstProject": "This is the first project in the folder.",
+    "lastProject": "This is the last project in the folder."
+  },
+  "commands": {
+    "categories": {
+      "Transport": "Transport",
+      "Timeline": "Timeline",
+      "Navigate": "Navigate",
+      "Annotations": "Annotations",
+      "Graph": "Graph",
+      "App": "App"
+    },
+    "undo": {
+      "title": "Undo"
+    },
+    "redo": {
+      "title": "Redo"
+    },
+    "transport_playPause": {
+      "title": "Play / Pause"
+    },
+    "transport_stop": {
+      "title": "Stop"
+    },
+    "transport_loop": {
+      "title": "Loop"
+    },
+    "transport_seekBack": {
+      "title": "Seek back"
+    },
+    "transport_seekForward": {
+      "title": "Seek forward"
+    },
+    "transport_seekBack10x": {
+      "title": "Seek back 10×"
+    },
+    "transport_seekForward10x": {
+      "title": "Seek forward 10×"
+    },
+    "transport_seekFrameBack": {
+      "title": "Seek one frame back"
+    },
+    "transport_seekFrameForward": {
+      "title": "Seek one frame forward"
+    },
+    "transport_returnToStart": {
+      "title": "Return to start"
+    },
+    "transport_jumpToEnd": {
+      "title": "Jump to end"
+    },
+    "transport_windowPrevious": {
+      "title": "Previous analysis window"
+    },
+    "transport_windowNext": {
+      "title": "Next analysis window"
+    },
+    "transport_setWindowStartHere": {
+      "title": "Set window start at playhead"
+    },
+    "transport_setWindowEndHere": {
+      "title": "Set window end at playhead"
+    },
+    "transport_followPlayhead": {
+      "title": "Toggle follow playhead"
+    },
+    "timeline_zoomToWindow": {
+      "title": "Zoom to window"
+    },
+    "timeline_fitAll": {
+      "title": "Fit all"
+    },
+    "timeline_zoomIn": {
+      "title": "Zoom in"
+    },
+    "timeline_zoomOut": {
+      "title": "Zoom out"
+    },
+    "annotations_addAtPlayhead": {
+      "title": "Add annotation at playhead"
+    },
+    "annotations_togglePanel": {
+      "title": "Toggle Annotations panel"
+    },
+    "annotations_analyzeSelected": {
+      "title": "Analyze selected annotation"
+    },
+    "annotations_editSelected": {
+      "title": "Edit selected annotation"
+    },
+    "annotations_deleteSelected": {
+      "title": "Delete selected annotation"
+    },
+    "navigate_commandPalette": {
+      "title": "Command palette"
+    },
+    "navigate_keyboardShortcuts": {
+      "title": "Keyboard shortcuts"
+    },
+    "navigate_nextRegion": {
+      "title": "Select next annotation"
+    },
+    "navigate_previousRegion": {
+      "title": "Select previous annotation"
+    },
+    "navigate_focusAnalyzerSearch": {
+      "title": "Focus analyzer search"
+    },
+    "navigate_nextWorkbenchTab": {
+      "title": "Next Workbench tab"
+    },
+    "navigate_previousWorkbenchTab": {
+      "title": "Previous Workbench tab"
+    },
+    "navigate_activateWorkbenchTab1": {
+      "title": "Activate Workbench tab 1"
+    },
+    "navigate_activateWorkbenchTab2": {
+      "title": "Activate Workbench tab 2"
+    },
+    "navigate_activateWorkbenchTab3": {
+      "title": "Activate Workbench tab 3"
+    },
+    "navigate_activateWorkbenchTab4": {
+      "title": "Activate Workbench tab 4"
+    },
+    "navigate_activateWorkbenchTab5": {
+      "title": "Activate Workbench tab 5"
+    },
+    "navigate_activateWorkbenchTab6": {
+      "title": "Activate Workbench tab 6"
+    },
+    "navigate_activateWorkbenchTab7": {
+      "title": "Activate Workbench tab 7"
+    },
+    "navigate_activateWorkbenchTab8": {
+      "title": "Activate Workbench tab 8"
+    },
+    "navigate_activateWorkbenchTab9": {
+      "title": "Activate Workbench tab 9"
+    },
+    "graph_renderSynth": {
+      "title": "Render synth"
+    }
+  },
+  "mcp": {
+    "label": "MCP",
+    "title": "Model Context Protocol server (let an AI agent drive the app)",
+    "server": "MCP server",
+    "enabled": "Enabled",
+    "enabledHint": "Serve Hey Listen as MCP tools on a loopback port",
+    "port": "Port",
+    "listening": "listening on {{endpoint}}",
+    "notListening": "not listening",
+    "off": "off",
+    "clientConfig": "Client config",
+    "appBinary": "App binary",
+    "copy": "Copy",
+    "copied": "Copied",
+    "hint": "Add this to your MCP client's settings: the app entry needs Hey Listen running, heylisten-mcp works standalone."
+  },
+  "appearance": {
+    "label": "Appearance",
+    "title": "UI scale and theme",
+    "uiScale": "UI scale",
+    "textSize": "Text size",
+    "decrease": "Decrease UI font size",
+    "increase": "Increase UI font size",
+    "theme": "Theme",
+    "mode": "Mode",
+    "modeName": "{{mode}} mode",
+    "modes": {
+      "auto": "Auto",
+      "dark": "Dark",
+      "light": "Light"
+    },
+    "darkTheme": "Dark theme",
+    "lightTheme": "Light theme",
+    "darkSlotAria": "Dark slot theme",
+    "lightSlotAria": "Light slot theme",
+    "themes": "Themes",
+    "importHint": "Import a .heyltheme file",
+    "importAria": "Import theme",
+    "exportHint": "Export the current theme",
+    "exportAria": "Export theme",
+    "deleteBuiltin": "Built-in themes cannot be deleted",
+    "deleteHint": "Delete the current theme",
+    "deleteAria": "Delete theme",
+    "revealHint": "Reveal the themes folder",
+    "revealAria": "Reveal themes folder",
+    "imported": "Imported “{{name}}”.",
+    "exported": "Exported “{{name}}”.",
+    "deleted": "Theme deleted.",
+    "importFailed": "Import failed: {{message}}",
+    "exportFailed": "Export failed: {{message}}",
+    "deleteFailed": "Delete failed: {{message}}"
+  }
+}

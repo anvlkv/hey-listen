@@ -1,0 +1,59 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+
+import { locales, type AppLocale } from "../../../i18n/locales";
+import { tl } from "../../../i18n/ui";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import { getDocNav, slugOf, titleFromBody } from "../../../lib/docs";
+
+export async function getStaticPaths() {
+  const byLocale = await Promise.all(
+    locales.map(async (locale) => {
+      const nav = await getDocNav(locale);
+      const entries = await getCollection(
+        "docs",
+        (entry) => entry.id.startsWith(`${locale}/`) && slugOf(entry.id) !== "readme",
+      );
+
+      return entries.map((entry) => {
+        const slug = slugOf(entry.id);
+        const index = nav.findIndex((item) => item.id === slug);
+        return {
+          params: { locale, slug },
+          props: {
+            entry,
+            locale,
+            nav,
+            prev: index > 0 ? nav[index - 1] : undefined,
+            next: index >= 0 && index < nav.length - 1 ? nav[index + 1] : undefined,
+          },
+        };
+      });
+    }),
+  );
+  return byLocale.flat();
+}
+
+const { entry, locale, nav, prev, next } = Astro.props as {
+  entry: CollectionEntry<"docs">;
+  locale: AppLocale;
+  nav: Awaited<ReturnType<typeof getDocNav>>;
+  prev?: { title: string; href: string };
+  next?: { title: string; href: string };
+};
+const { Content, headings } = await render(entry);
+const title = titleFromBody(entry.body);
+---
+
+<DocsLayout
+  title={title}
+  description={tl(locale, "docs.pageDescription", { title })}
+  nav={nav}
+  current={slugOf(entry.id)}
+  headings={headings}
+  prev={prev ? { title: prev.title, href: prev.href } : undefined}
+  next={next ? { title: next.title, href: next.href } : undefined}
+  locale={locale}
+>
+  <Content />
+</DocsLayout>

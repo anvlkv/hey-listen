@@ -1,5 +1,6 @@
 import { DockviewComponent, themeDark, themeLight, type ContextMenuItem } from "dockview";
 import "dockview/dist/styles/dockview.css";
+import i18next from "i18next";
 import { createEffect, onCleanup, onMount } from "solid-js";
 import { useTranslation } from "solid-i18next";
 import { render } from "solid-js/web";
@@ -16,10 +17,12 @@ import {
   setOpenTools,
   syncOpenTools,
   popoutView,
+  retitlePanels,
   isSystemPanel,
   refreshPoppedViews,
   type ToolId,
 } from "../state/workbench";
+import { useNsT } from "../lib/i18nT";
 import { chooseCompareReference } from "../state/compare/picker";
 import { parseComparePanel } from "../state/compare/id";
 import { popoutCompare, closeCompare } from "../state/compare/views";
@@ -59,6 +62,8 @@ function WatermarkHint() {
 }
 
 export default function Workbench() {
+  // The Workbench tab chrome (context menu) is project-surface copy.
+  const t = useNsT("projects");
   // The workbench mounts dockview into the `<section>` host (an `HTMLElement`).
   let host!: HTMLElement;
   let dockview: DockviewComponent | undefined;
@@ -69,6 +74,10 @@ export default function Workbench() {
   const dockTheme = () => (resolvedTheme() === "light" ? themeLight : themeDark);
 
   onMount(() => {
+    // Tab titles are locale getters pushed into dockview at open time; a language switch
+    // must re-push them (compare tabs re-title themselves).
+    i18next.on("languageChanged", retitlePanels);
+    onCleanup(() => i18next.off("languageChanged", retitlePanels));
     dockview = new DockviewComponent(host, {
       theme: dockTheme(),
       // Tabs are dragged by pointer, not HTML5 DnD: the WebView does not drive
@@ -84,22 +93,22 @@ export default function Workbench() {
         if (compare) {
           return [
             {
-              label: "Change reference…",
+              label: t("menu.changeReference"),
               action: () => void chooseCompareReference(compare.tool, compare.id),
             },
             {
-              label: "Pop out to window",
+              label: t("menu.popOut"),
               action: () => void popoutCompare(compare.tool, compare.id),
             },
             "separator",
-            { label: "Close tab", action: () => closeCompare(compare.tool, compare.id) },
+            { label: t("menu.closeTab"), action: () => closeCompare(compare.tool, compare.id) },
           ];
         }
         if (id === "filter" || id === "synth" || isSystemPanel(id)) {
           return [
-            { label: "Pop out to window", action: () => void popoutView(id) },
+            { label: t("menu.popOut"), action: () => void popoutView(id) },
             "separator",
-            { label: "Close tab", action: () => panel.api.close() },
+            { label: t("menu.closeTab"), action: () => panel.api.close() },
           ];
         }
         const tool = isAnalyzerId(id) ? id : null;
@@ -108,36 +117,36 @@ export default function Workbench() {
           ...(tool
             ? [
                 {
-                  label: "Compare with…",
+                  label: t("menu.compareWith"),
                   action: () => void chooseCompareReference(tool),
                 },
               ]
             : []),
-          { label: "Pop out to window", action: () => void popoutView(id) },
+          { label: t("menu.popOut"), action: () => void popoutView(id) },
           // Exports (M12): the same actions as the tab's Export popover. Errors are
           // reported in the popover; a menu action has nowhere to show them, so log.
           ...(tool
             ? [
                 {
-                  label: "Export data (JSON)…",
+                  label: t("menu.exportJson"),
                   action: () => void exportAnalysis(tool, "json").catch(reportExportError),
                 },
                 {
-                  label: "Export data (CSV)…",
+                  label: t("menu.exportCsv"),
                   action: () => void exportAnalysis(tool, "csv").catch(reportExportError),
                 },
                 {
-                  label: "Export chart (PNG)…",
+                  label: t("menu.exportPng"),
                   action: () => void exportChart(tool).catch(reportExportError),
                 },
                 {
-                  label: "Export all open analyses…",
+                  label: t("menu.exportAll"),
                   action: () => void exportAllOpenAnalyses().catch(reportExportError),
                 },
               ]
             : []),
           "separator",
-          { label: "Close tab", action: () => panel.api.close() },
+          { label: t("menu.closeTab"), action: () => panel.api.close() },
         ];
       },
       createComponent: (options) => {

@@ -4,6 +4,8 @@ import { tooltip } from "../analyzer/tooltipPlugins";
 import uPlot from "uplot";
 import { createEffect, createMemo, createRoot, For, Show, untrack } from "solid-js";
 import Readout from "../analyzer/Readout";
+import { useNsT } from "../../lib/i18nT";
+import CompareDeltaReadouts from "./CompareDeltaReadouts";
 import { createUplotZoom } from "../analyzer/uplotZoom";
 import { mirrorCursor, syncView } from "../analyzer/syncPlugins";
 import { timeTooltip } from "../analyzer/chartCommon";
@@ -11,6 +13,7 @@ import { paddedYRange } from "../analyzer/range";
 import { compareMarkers } from "./peerPlugins";
 import CompareLegend from "./CompareLegend";
 import ComparePlot from "./ComparePlot";
+import CompareSideFrame from "./CompareSideFrame";
 import { compareSides, liveMarkers } from "./sides";
 import { timeAxis, valueAxis } from "./axes";
 import { mergeSeries } from "./align";
@@ -43,6 +46,7 @@ export default function CompareEvents(props: {
   /** The relative display transform (M25.B). */
   time: CompareTime;
 }) {
+  const t = useNsT("compare");
   /* eslint-disable solid/reactivity -- both accessors are only read inside tracked scopes */
   const sides = compareSides<RhythmResult>(() => props.comparison);
   /* eslint-enable solid/reactivity */
@@ -93,18 +97,19 @@ export default function CompareEvents(props: {
   return (
     <div class="analyzer-chart compare-chart" data-testid="compare.events">
       <div class="analyzer-readouts" data-testid="compare.events.summary">
-        <Readout label="Δ mean" value={formatDelta(envelopeDelta()?.stats.mean)} />
-        <Readout label="max |Δ|" value={formatDelta(envelopeDelta()?.stats.maxAbs)} />
+        <CompareDeltaReadouts stats={envelopeDelta()?.stats ?? null} format={formatDelta} />
         <For each={sets()}>
-          {(set) => <Readout label={set.label} value={pairingSummary(set.pairing)} />}
+          {(set) => (
+            <Readout label={t(`events.kinds.${set.kind}`)} value={pairingSummary(set.pairing, t)} />
+          )}
         </For>
       </div>
 
       <CompareLegend
         delta
-        aLabel={sides.a().project ?? "this project"}
-        bLabel={sides.b().project ?? "reference"}
-        note="A above · B below · linked = matched · dashed = one side only"
+        aLabel={sides.a().project ?? t("legend.thisProject")}
+        bLabel={sides.b().project ?? t("legend.reference")}
+        note={t("events.legendNote")}
       />
 
       <Show
@@ -308,33 +313,29 @@ function EnvelopeSide(props: {
   shift: number;
   markers: () => ReturnType<typeof compareMarkers>;
 }) {
+  const t = useNsT("compare");
   const Tooltip = timeTooltip((value) => value.toFixed(4));
   const times = () =>
     props.rhythm ? displayTimes(props.rhythm.times, props.origin, props.shift) : [];
   return (
-    <div class="compare-side">
-      <div class="compare-side-label" style={{ color: props.color }}>
-        {props.label}
-      </div>
-      <Show
-        when={props.rhythm}
-        fallback={<div class="analyzer-empty">This project has no result for the window.</div>}
-      >
-        {(rhythm) => (
-          <Show when={activeThemeId()} keyed>
-            <SolidUplot
-              autoResize
-              pluginBus={analyzerBus}
-              plugins={[cursor(), tooltip(Tooltip), props.markers()]}
-              data={[times(), rhythm().onsetStrength]}
-              series={[{}, { label: props.label, stroke: props.color, width: 1 }]}
-              scales={{ x: { time: false }, y: { range: paddedYRange } }}
-              axes={[timeAxis(), valueAxis("onset strength")]}
-            />
-          </Show>
-        )}
+    <CompareSideFrame
+      label={props.label}
+      color={props.color}
+      when={props.rhythm}
+      empty={t("series.noResult")}
+    >
+      <Show when={activeThemeId()} keyed>
+        <SolidUplot
+          autoResize
+          pluginBus={analyzerBus}
+          plugins={[cursor(), tooltip(Tooltip), props.markers()]}
+          data={[times(), props.rhythm!.onsetStrength]}
+          series={[{}, { label: props.label, stroke: props.color, width: 1 }]}
+          scales={{ x: { time: false }, y: { range: paddedYRange } }}
+          axes={[timeAxis(), valueAxis("onset strength")]}
+        />
       </Show>
-    </div>
+    </CompareSideFrame>
   );
 }
 

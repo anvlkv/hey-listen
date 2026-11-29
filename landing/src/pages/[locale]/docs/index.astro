@@ -1,0 +1,35 @@
+---
+import { getEntry, render } from "astro:content";
+
+import { locales, type AppLocale } from "../../../i18n/locales";
+import { tl } from "../../../i18n/ui";
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import { getDocNav, readmeId, titleFromBody } from "../../../lib/docs";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as AppLocale;
+const nav = await getDocNav(locale);
+const entry = await getEntry("docs", readmeId(locale));
+
+if (!entry) {
+  throw new Error(`docs/manual/${locale}/README.md is missing`);
+}
+
+const { Content, headings } = await render(entry);
+const title = titleFromBody(entry.body);
+---
+
+<DocsLayout
+  title={title}
+  description={tl(locale, "docs.indexDescription")}
+  nav={nav}
+  current="readme"
+  headings={headings}
+  next={nav[0] ? { title: nav[0].title, href: nav[0].href } : undefined}
+  locale={locale}
+>
+  <Content />
+</DocsLayout>

@@ -1,0 +1,17 @@
+{
+  "project": {
+    "saveFirst": "在切换到文件夹中的其他项目之前，请先保存此项目。"
+  },
+  "export": {
+    "noSource": "请先打开音频源。",
+    "emptyWindow": "分析窗口为空。"
+  },
+  "capture": {
+    "chooseApplication": "请选择要采集的应用程序。"
+  },
+  "compare": {
+    "needProjects": "对比需要两个项目（或一个已保存的对比）。打开另一个窗口（文件 → 新窗口），然后再次对比。",
+    "noSource": "“{{name}}”尚无音频源。",
+    "focusAnalyzer": "请聚焦一个分析器标签页，然后对比。"
+  }
+}

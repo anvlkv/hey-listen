@@ -4,6 +4,9 @@ import { tooltip } from "../analyzer/tooltipPlugins";
 import uPlot from "uplot";
 import { Show } from "solid-js";
 import Readout from "../analyzer/Readout";
+import { useNsT } from "../../lib/i18nT";
+import CompareDeltaReadouts from "./CompareDeltaReadouts";
+import CompareSideFrame from "./CompareSideFrame";
 import { chartAxisStyle, frequencyDbTooltip } from "../analyzer/chartCommon";
 import { FREQ_AXIS_SPACE, X_AXIS_SIZE, Y_AXIS_SIZE, Y_AXIS_SPACE } from "../analyzer/axisFormat";
 import {
@@ -26,6 +29,7 @@ import type { CompareLiveHandle } from "../../state/compare/live";
 import type { ComparisonDto, SpectrumDiffDto } from "../../state/compare/types";
 
 const dB = (value: number) => `${value.toFixed(1)} dB`;
+const formatDb = (value: number | null) => (value == null ? "—" : dB(value));
 
 /** The shared frequency / level axes (used by the overlay and each side's plot). */
 const freqAxis = (scale: FrequencyScale) => ({
@@ -55,6 +59,7 @@ export default function CompareSpectrum(props: {
   /** The relative display transform (the markers ignore it on a frequency axis). */
   time: CompareTime;
 }) {
+  const t = useNsT("compare");
   /* eslint-disable solid/reactivity -- both accessors are only read inside tracked scopes */
   const sides = compareSides<AnyAnalysisResult>(() => props.comparison);
   /* eslint-enable solid/reactivity */
@@ -136,31 +141,24 @@ export default function CompareSpectrum(props: {
   return (
     <div class="analyzer-chart compare-chart">
       <div class="analyzer-readouts">
+        <CompareDeltaReadouts stats={diff()?.stats ?? null} format={formatDb} />
+        <Readout label={t("spectrum.bins")} value={diff() ? `${diff()!.freqs.length}` : "—"} />
         <Readout
-          label="Δ mean"
-          value={diff()?.stats.mean != null ? dB(diff()!.stats.mean!) : "—"}
-        />
-        <Readout
-          label="max |Δ|"
-          value={diff()?.stats.maxAbs != null ? dB(diff()!.stats.maxAbs!) : "—"}
-        />
-        <Readout label="Bins" value={diff() ? `${diff()!.freqs.length}` : "—"} />
-        <Readout
-          label="r"
+          label={t("series.correlation")}
           value={diff()?.stats.correlation != null ? diff()!.stats.correlation!.toFixed(3) : "—"}
-          title="Pearson correlation between A and B over the matched bins"
+          title={t("spectrum.correlationTitle")}
         />
         <Readout
-          label="Curve"
+          label={t("spectrum.curve")}
           value={curveA()?.label ?? curveB()?.label ?? "—"}
-          title="The quantity the chart and the Δ line plot"
+          title={t("spectrum.curveTitle")}
         />
       </div>
 
       <CompareLegend
         delta={(overlay()?.delta.length ?? 0) > 0}
-        aLabel={sides.a().project ?? "this project"}
-        bLabel={sides.b().project ?? "reference"}
+        aLabel={sides.a().project ?? t("legend.thisProject")}
+        bLabel={sides.b().project ?? t("legend.reference")}
       />
 
       <Show
@@ -216,29 +214,25 @@ function SideSpectrum(props: {
   yScale: uPlot.Scale;
   markers: () => ReturnType<typeof compareMarkers>;
 }) {
+  const t = useNsT("compare");
   return (
-    <div class="compare-side">
-      <div class="compare-side-label" style={{ color: props.color }}>
-        {props.label}
-      </div>
-      <Show
-        when={props.curve}
-        fallback={<div class="analyzer-empty">This project has no spectrum for the window.</div>}
-      >
-        {(curve) => (
-          <Show when={activeThemeId()} keyed>
-            <SolidUplot
-              autoResize
-              pluginBus={analyzerBus}
-              plugins={[props.markers()]}
-              data={[frequencyColumn(curve().freqs, props.scale), curve().values]}
-              series={[{}, { label: props.label, stroke: props.color, width: 1.2 }]}
-              scales={{ x: props.xScale, y: props.yScale }}
-              axes={[freqAxis(props.scale), levelAxis()]}
-            />
-          </Show>
-        )}
+    <CompareSideFrame
+      label={props.label}
+      color={props.color}
+      when={props.curve}
+      empty={t("spectrum.noSpectrum")}
+    >
+      <Show when={activeThemeId()} keyed>
+        <SolidUplot
+          autoResize
+          pluginBus={analyzerBus}
+          plugins={[props.markers()]}
+          data={[frequencyColumn(props.curve!.freqs, props.scale), props.curve!.values]}
+          series={[{}, { label: props.label, stroke: props.color, width: 1.2 }]}
+          scales={{ x: props.xScale, y: props.yScale }}
+          axes={[freqAxis(props.scale), levelAxis()]}
+        />
       </Show>
-    </div>
+    </CompareSideFrame>
   );
 }

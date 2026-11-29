@@ -1,4 +1,5 @@
 import { handlePort, type GraphScope } from "../../lib/graph";
+import { translate } from "../../lib/i18nT";
 import { clearGraphWarning, graphFor } from "../../state/graph";
 
 /** Whether `to` is reachable from `from` following existing edges. */
@@ -29,13 +30,13 @@ export function connectionProblem(
   target: string,
   targetHandle?: string | null,
 ): string | null {
-  if (source === target) return "A node cannot connect to itself.";
+  if (source === target) return translate("graphs", "warnings.self");
   const port = handlePort(targetHandle);
   const occupied = graphFor(graph).edges.some(
     (edge) => edge.target === target && handlePort(edge.targetHandle) === port,
   );
-  if (occupied) return "That input already has a connection — each input takes one source.";
-  if (reaches(graph, target, source)) return "That connection would create a loop.";
+  if (occupied) return translate("graphs", "warnings.inputOccupied");
+  if (reaches(graph, target, source)) return translate("graphs", "warnings.loop");
   return null;
 }
 

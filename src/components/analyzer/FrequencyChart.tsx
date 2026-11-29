@@ -3,6 +3,7 @@ import { cursor } from "@dschz/solid-uplot/plugins";
 import { tooltip } from "./tooltipPlugins";
 import uPlot from "uplot";
 import { Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import ChartLegend, { type ChartLegendEntry } from "./chartLegend";
 import { type UplotZoom } from "./uplotZoom";
 import { mirrorCursor, syncView } from "./syncPlugins";
@@ -17,7 +18,6 @@ import {
   frequencyAxisTransform,
   frequencyColumn,
   frequencyScaleAxisValues,
-  frequencyScaleLabel,
   frequencyScaleXScale,
   type FrequencyScale,
 } from "./frequencyScale";
@@ -95,7 +95,12 @@ export interface FrequencyChartProps {
  * other frequency charts is always on physical Hz (see `frequencyScale.ts`).
  */
 export default function FrequencyChart(props: FrequencyChartProps) {
+  const t = useAnalyzerT();
   const scale = () => props.frequencyScale ?? "linearHz";
+
+  /** The axis title in the unit the ticks are drawn in. */
+  const scaleAxisLabel = () =>
+    scale() === "bark" ? t("axis.bark") : scale() === "erb" ? t("axis.erb") : t("axis.frequency");
 
   /** The axis coordinate ↔ Hz conversion, shared by the sync plugins and the readouts. */
   const transform = () => frequencyAxisTransform(scale);
@@ -169,14 +174,14 @@ export default function FrequencyChart(props: FrequencyChartProps) {
     const list: uPlot.Axis[] = [
       {
         ...chartAxisStyle(),
-        label: frequencyScaleLabel(scale()),
+        label: scaleAxisLabel(),
         size: X_AXIS_SIZE,
         space: FREQ_AXIS_SPACE,
         values: frequencyScaleAxisValues(scale()),
       },
       {
         ...chartAxisStyle(),
-        label: props.yLabel ?? "level (dB)",
+        label: props.yLabel ?? t("axis.levelDb"),
         size: Y_AXIS_SIZE,
         space: Y_AXIS_SPACE,
       },
@@ -186,7 +191,7 @@ export default function FrequencyChart(props: FrequencyChartProps) {
         ...chartAxisStyle(),
         scale: "y2",
         side: 1,
-        label: props.reference.axisLabel ?? "reference (dB SPL)",
+        label: props.reference.axisLabel ?? t("axis.reference"),
         size: Y_AXIS_SIZE,
         space: Y_AXIS_SPACE,
         // One grid: both axes are dB, but the quantities are not comparable.

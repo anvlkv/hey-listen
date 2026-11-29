@@ -3,6 +3,9 @@ import { cursor } from "@dschz/solid-uplot/plugins";
 import uPlot from "uplot";
 import { createMemo, createSignal, Show, untrack } from "solid-js";
 import Readout from "../analyzer/Readout";
+import { useNsT } from "../../lib/i18nT";
+import CompareDeltaReadouts from "./CompareDeltaReadouts";
+import CompareSideFrame from "./CompareSideFrame";
 import { createUplotZoom } from "../analyzer/uplotZoom";
 import { timeTooltip } from "../analyzer/chartCommon";
 import { paddedYRange } from "../analyzer/range";
@@ -55,6 +58,7 @@ type TrackView = Pick<SeriesViewConfig, "yLabel" | "formatY" | "yScale" | "yRang
  * the chart joins A's `time` sync group.
  */
 export default function CompareSeries(props: CompareSeriesProps) {
+  const t = useNsT("compare");
   const view = (): TrackView => analyzerById(props.tool).view as SeriesViewConfig;
   /* eslint-disable solid/reactivity -- both accessors are only read inside tracked scopes */
   const sides = compareSides<AnyAnalysisResult>(() => props.comparison);
@@ -122,13 +126,12 @@ export default function CompareSeries(props: CompareSeriesProps) {
   return (
     <div class="analyzer-chart compare-chart">
       <div class="analyzer-readouts">
-        <Readout label="Δ mean" value={formatDelta(diff()?.stats.mean)} />
-        <Readout label="max |Δ|" value={formatDelta(diff()?.stats.maxAbs)} />
-        <Readout label="Pairs" value={diff() ? `${diff()!.stats.matched}` : "—"} />
+        <CompareDeltaReadouts stats={diff()?.stats ?? null} format={formatDelta} />
+        <Readout label={t("series.pairs")} value={diff() ? `${diff()!.stats.matched}` : "—"} />
         <Readout
-          label="r"
+          label={t("series.correlation")}
           value={diff()?.stats.correlation != null ? diff()!.stats.correlation!.toFixed(3) : "—"}
-          title="Pearson correlation between A and B over the matched frames"
+          title={t("series.correlationTitle")}
         />
         <Show when={diff()}>
           <button
@@ -137,15 +140,15 @@ export default function CompareSeries(props: CompareSeriesProps) {
             aria-pressed={showDelta()}
             onClick={() => setShowDelta((on) => !on)}
           >
-            Δ line
+            {t("series.deltaLine")}
           </button>
         </Show>
       </div>
 
       <CompareLegend
         delta={showDelta()}
-        aLabel={sides.a().project ?? "this project"}
-        bLabel={sides.b().project ?? "reference"}
+        aLabel={sides.a().project ?? t("legend.thisProject")}
+        bLabel={sides.b().project ?? t("legend.reference")}
       />
 
       <Show
@@ -201,7 +204,7 @@ export default function CompareSeries(props: CompareSeriesProps) {
                   ...(showDelta()
                     ? [
                         {
-                          label: "Δ (B − A)",
+                          label: t("legend.delta"),
                           stroke: chartTheme().compareDelta,
                           width: 1,
                           dash: [5, 3],
@@ -230,28 +233,26 @@ function SidePlot(props: {
   scale: uPlot.Scale;
   markers: () => ReturnType<typeof compareMarkers>;
 }) {
+  const t = useNsT("compare");
   return (
-    <div class="compare-side">
-      <div class="compare-side-label" style={{ color: props.color }}>
-        {props.label}
-      </div>
-      <Show
-        when={props.times.length > 0 && props.values}
-        fallback={<div class="analyzer-empty">This project has no result for the window.</div>}
-      >
-        <Show when={activeThemeId()} keyed>
-          <SolidUplot
-            autoResize
-            pluginBus={analyzerBus}
-            plugins={[cursor(), props.markers()]}
-            data={[props.times, props.values ?? []]}
-            series={[{}, { label: props.label, stroke: props.color, width: 1.2 }]}
-            scales={{ x: { time: false }, y: props.scale }}
-            axes={[timeAxis(), valueAxis(props.view.yLabel)]}
-          />
-        </Show>
+    <CompareSideFrame
+      label={props.label}
+      color={props.color}
+      when={props.times.length > 0 && props.values}
+      empty={t("series.noResult")}
+    >
+      <Show when={activeThemeId()} keyed>
+        <SolidUplot
+          autoResize
+          pluginBus={analyzerBus}
+          plugins={[cursor(), props.markers()]}
+          data={[props.times, props.values ?? []]}
+          series={[{}, { label: props.label, stroke: props.color, width: 1.2 }]}
+          scales={{ x: { time: false }, y: props.scale }}
+          axes={[timeAxis(), valueAxis(props.view.yLabel)]}
+        />
       </Show>
-    </div>
+    </CompareSideFrame>
   );
 }
 

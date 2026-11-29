@@ -25,12 +25,13 @@ import {
   type ThemeMode,
 } from "../../state/themes";
 import { FONT_SCALE_MAX, FONT_SCALE_MIN, fontScale, nudgeFontScale } from "../../state/settings";
+import { useNsT } from "../../lib/i18nT";
 import type { IconName } from "../../lib/icons";
 
-const MODE_LABEL: Record<ThemeMode, string> = {
-  auto: "Auto",
-  dark: "Dark",
-  light: "Light",
+const MODE_LABEL: Record<ThemeMode, "auto" | "dark" | "light"> = {
+  auto: "auto",
+  dark: "dark",
+  light: "light",
 };
 
 /** The icon for each theme mode. */
@@ -46,6 +47,7 @@ const MODE_ICON: Record<ThemeMode, IconName> = {
  * `state/themes/`); this is the view plus the file-dialog actions.
  */
 export default function AppearancePopover() {
+  const t = useNsT("projects");
   const [themeMessage, setThemeMessage] = createSignal<string | null>(null);
   const [themePath, setThemePath] = createSignal("");
 
@@ -66,9 +68,9 @@ export default function AppearancePopover() {
       const summary = await importThemeFile(path);
       // Adopt the imported theme in the slot the user is currently looking at.
       setSlotTheme(activeSlot(), summary.id);
-      setThemeMessage(`Imported “${summary.name}”.`);
+      setThemeMessage(t("appearance.imported", { name: summary.name }));
     } catch (err) {
-      setThemeMessage(`Import failed: ${String(err)}`);
+      setThemeMessage(t("appearance.importFailed", { message: String(err) }));
     }
   }
 
@@ -79,9 +81,9 @@ export default function AppearancePopover() {
     if (!path) return;
     try {
       await exportThemeFile(theme.meta.id, path);
-      setThemeMessage(`Exported “${theme.meta.name}”.`);
+      setThemeMessage(t("appearance.exported", { name: theme.meta.name }));
     } catch (err) {
-      setThemeMessage(`Export failed: ${String(err)}`);
+      setThemeMessage(t("appearance.exportFailed", { message: String(err) }));
     }
   }
 
@@ -91,42 +93,42 @@ export default function AppearancePopover() {
     setThemeMessage(null);
     try {
       await deleteTheme(id);
-      setThemeMessage("Theme deleted.");
+      setThemeMessage(t("appearance.deleted"));
     } catch (err) {
-      setThemeMessage(`Delete failed: ${String(err)}`);
+      setThemeMessage(t("appearance.deleteFailed", { message: String(err) }));
     }
   }
 
   return (
     <Popover
-      label="Appearance"
-      title="UI scale and theme"
+      label={t("appearance.label")}
+      title={t("appearance.title")}
       icon="circle-half-stroke"
       testid="toolbar.view"
       onOpen={() => void refreshThemes()}
     >
       <div class="params-form">
         <div class="params-heading">
-          UI scale <span class="params-dim">{Math.round(fontScale() * 100)}%</span>
+          {t("appearance.uiScale")} <span class="params-dim">{Math.round(fontScale() * 100)}%</span>
         </div>
         <div class="params-field">
-          <span class="params-label">Text size</span>
+          <span class="params-label">{t("appearance.textSize")}</span>
           <div class="toolbar-group">
-            <Tooltip label="Decrease UI font size">
+            <Tooltip label={t("appearance.decrease")}>
               <Button
                 class="toolbar-btn toolbar-btn-scale icon-btn"
                 disabled={fontScale() <= FONT_SCALE_MIN}
-                aria-label="Decrease UI font size"
+                aria-label={t("appearance.decrease")}
                 onClick={() => nudgeFontScale(-1)}
               >
                 <Icon name="minus" />
               </Button>
             </Tooltip>
-            <Tooltip label="Increase UI font size">
+            <Tooltip label={t("appearance.increase")}>
               <Button
                 class="toolbar-btn toolbar-btn-scale icon-btn"
                 disabled={fontScale() >= FONT_SCALE_MAX}
-                aria-label="Increase UI font size"
+                aria-label={t("appearance.increase")}
                 onClick={() => nudgeFontScale(1)}
               >
                 <Icon name="plus" />
@@ -136,18 +138,24 @@ export default function AppearancePopover() {
         </div>
 
         <div class="params-heading">
-          Theme <span class="params-dim">{activeTheme().meta.name}</span>
+          {t("appearance.theme")} <span class="params-dim">{activeTheme().meta.name}</span>
         </div>
         <div class="params-field">
-          <span class="params-label">Mode</span>
+          <span class="params-label">{t("appearance.mode")}</span>
           <div class="toolbar-group">
             <For each={THEME_MODES}>
               {(mode) => (
-                <Tooltip label={`${MODE_LABEL[mode]} mode`}>
+                <Tooltip
+                  label={t("appearance.modeName", {
+                    mode: t(`appearance.modes.${MODE_LABEL[mode]}`),
+                  })}
+                >
                   <Button
                     class="toolbar-btn toolbar-btn-theme icon-btn"
                     aria-pressed={themePreference().mode === mode}
-                    aria-label={`${MODE_LABEL[mode]} mode`}
+                    aria-label={t("appearance.modeName", {
+                      mode: t(`appearance.modes.${MODE_LABEL[mode]}`),
+                    })}
                     onClick={() => setThemeMode(mode)}
                   >
                     <Icon name={MODE_ICON[mode]} />
@@ -158,41 +166,41 @@ export default function AppearancePopover() {
           </div>
         </div>
         <div class="params-field">
-          <span class="params-label">Dark theme</span>
+          <span class="params-label">{t("appearance.darkTheme")}</span>
           <SelectField
             options={themeOptions()}
             value={themePreference().darkThemeId}
             onChange={(id) => setSlotTheme("dark", id)}
-            ariaLabel="Dark slot theme"
+            ariaLabel={t("appearance.darkSlotAria")}
             disabled={themePreference().mode === "light"}
           />
         </div>
         <div class="params-field">
-          <span class="params-label">Light theme</span>
+          <span class="params-label">{t("appearance.lightTheme")}</span>
           <SelectField
             options={themeOptions()}
             value={themePreference().lightThemeId}
             onChange={(id) => setSlotTheme("light", id)}
-            ariaLabel="Light slot theme"
+            ariaLabel={t("appearance.lightSlotAria")}
             disabled={themePreference().mode === "dark"}
           />
         </div>
         <div class="params-field">
-          <span class="params-label">Themes</span>
+          <span class="params-label">{t("appearance.themes")}</span>
           <div class="params-actions">
-            <Tooltip label="Import a .heyltheme file">
+            <Tooltip label={t("appearance.importHint")}>
               <Button
                 class="toolbar-btn icon-btn"
-                aria-label="Import theme"
+                aria-label={t("appearance.importAria")}
                 onClick={() => void onImportTheme()}
               >
                 <Icon name="file-import" />
               </Button>
             </Tooltip>
-            <Tooltip label="Export the current theme">
+            <Tooltip label={t("appearance.exportHint")}>
               <Button
                 class="toolbar-btn icon-btn"
-                aria-label="Export theme"
+                aria-label={t("appearance.exportAria")}
                 onClick={() => void onExportTheme()}
               >
                 <Icon name="file-export" />
@@ -201,23 +209,23 @@ export default function AppearancePopover() {
             <Tooltip
               label={
                 isBuiltinTheme(activeThemeId())
-                  ? "Built-in themes cannot be deleted"
-                  : "Delete the current theme"
+                  ? t("appearance.deleteBuiltin")
+                  : t("appearance.deleteHint")
               }
             >
               <Button
                 class="toolbar-btn icon-btn"
                 disabled={isBuiltinTheme(activeThemeId())}
-                aria-label="Delete theme"
+                aria-label={t("appearance.deleteAria")}
                 onClick={() => void onDeleteTheme()}
               >
                 <Icon name="trash" />
               </Button>
             </Tooltip>
-            <Tooltip label="Reveal the themes folder">
+            <Tooltip label={t("appearance.revealHint")}>
               <Button
                 class="toolbar-btn icon-btn"
-                aria-label="Reveal themes folder"
+                aria-label={t("appearance.revealAria")}
                 onClick={() => void revealThemeDir()}
               >
                 <Icon name="folder-open" />

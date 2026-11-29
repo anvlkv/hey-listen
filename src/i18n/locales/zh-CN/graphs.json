@@ -1,0 +1,103 @@
+{
+  "categories": {
+    "io": "图",
+    "generator": "生成器",
+    "mixer": "路由",
+    "math": "数学",
+    "processor": "滤波器",
+    "filtercv": "滤波器（控制）",
+    "dynamics": "动态",
+    "modulation": "调制",
+    "reverb": "混响",
+    "control": "控制",
+    "subsystem": "子系统"
+  },
+  "palette": {
+    "title": "节点",
+    "expand": "展开节点面板",
+    "collapse": "收起节点面板",
+    "expandAria": "节点 — 展开面板",
+    "collapseAria": "节点 — 收起面板",
+    "searchPlaceholder": "搜索节点…",
+    "searchLabel": "搜索节点",
+    "noMatches": "没有匹配的节点",
+    "addHint": "{{label}} — {{hint}}。点击添加，或拖到画布上。",
+    "add": "添加 {{label}}",
+    "insertIntoLink": "插入到连线"
+  },
+  "editor": {
+    "layout": "布局",
+    "layoutHint": "将图从左到右排列",
+    "resetNode": "重置节点",
+    "dropOnCanvas": "放在画布上",
+    "synthNoInput": "合成器没有 Input 节点",
+    "oneInputPerGraph": "每个图只能有一个 Input"
+  },
+  "chrome": {
+    "clear": "清空图",
+    "clearHint": "移除该图中的所有节点和连线",
+    "import": "导入图",
+    "importHint": "导入 DOT 图（.dot / .gv）",
+    "export": "导出图",
+    "exportHint": "将此图导出为 DOT 文件",
+    "silentFilter": "输出未连接 — 图没有声音",
+    "silentSynth": "输出未连接 — 渲染没有声音",
+    "silentSubsystem": "输出未连接 — 子系统没有声音"
+  },
+  "filter": {
+    "title": "滤波图",
+    "description": "在试听和分析前塑造信号",
+    "applied": "在试听和分析前应用",
+    "bypassed": "已旁路",
+    "multiOutputHint": "有多个 Output 节点的图会逐个输出播放和分析",
+    "output": "输出",
+    "outputAria": "滤波输出",
+    "applying": "正在应用…"
+  },
+  "synth": {
+    "title": "合成图",
+    "description": "构建 fundsp 合成器并渲染到时间轴"
+  },
+  "subsystem": {
+    "title": "{{label}} 子系统",
+    "titleFallback": "子系统 {{node}}",
+    "hint": "{{nodeCount}} · {{linkCount}} · 嵌套于 {{parent}}",
+    "nodeCount_other": "{{count}} 个节点",
+    "linkCount_other": "{{count}} 条连线",
+    "parentFallback": "图",
+    "previewAria": "子系统预览",
+    "renameHint": "双击重命名此子系统",
+    "openTitle": "在独立标签页中打开此子系统",
+    "open_other": "{{count}} 个节点 · 打开"
+  },
+  "table": {
+    "title": "表格",
+    "titleNamed": "{{node}} {{table}}",
+    "rows_other": "{{count}} 行",
+    "hint": "{{rows}} · 每行 {{columns}}",
+    "import": "导入行",
+    "importHint": "从文本文件加载行（每行一个 {{columns}}）",
+    "export": "导出行",
+    "exportHint": "将这些行保存为文本文件（每行一个 {{columns}}）",
+    "reset": "重置表格",
+    "resetHint": "将表格重置为目录的默认行",
+    "missing": "此表格的节点已不存在。",
+    "previewAria": "表格预览",
+    "figureAria": "表格图示",
+    "captionNotes": "时间 → 音高 ↑",
+    "captionWave": "一个周期，已归一化",
+    "rowAria": "第 {{row}} 行 {{column}}",
+    "remove": "删除第 {{row}} 行",
+    "add": "添加行",
+    "openTitle": "在独立标签页中编辑表格行",
+    "open_other": "{{count}} 行 · 打开"
+  },
+  "snoop": {
+    "aria": "探测波形"
+  },
+  "warnings": {
+    "self": "节点不能连接到自身。",
+    "inputOccupied": "该输入已有连接 — 每个输入只接受一个源。",
+    "loop": "该连接会形成循环。"
+  }
+}

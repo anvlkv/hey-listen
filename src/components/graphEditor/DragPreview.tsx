@@ -1,6 +1,7 @@
 import { Show } from "solid-js";
 import { Portal } from "solid-js/web";
 import Icon from "../Icon";
+import { useNsT } from "../../lib/i18nT";
 import { DROP_NODE_HEIGHT, DROP_NODE_WIDTH } from "./placement";
 
 /** Everything the palette drag overlay needs, resolved by `GraphEditor`. */
@@ -29,6 +30,7 @@ export interface DragPreviewState {
  * coordinate space; the ghost is portaled to `<body>` so it is never clipped.
  */
 export default function DragPreview(props: { state: DragPreviewState | null }) {
+  const t = useNsT("graphs");
   return (
     <Show when={props.state}>
       {(state) => (
@@ -76,7 +78,7 @@ export default function DragPreview(props: { state: DragPreviewState | null }) {
                   class="graph-drag-hint graph-drag-hint-splice"
                   data-testid="graph.drop.splice"
                 >
-                  Insert into link
+                  {t("palette.insertIntoLink")}
                 </span>
               </Show>
             </div>

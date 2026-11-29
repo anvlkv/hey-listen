@@ -2,6 +2,7 @@ import { SolidUplot } from "@dschz/solid-uplot";
 import { cursor, type TooltipProps } from "@dschz/solid-uplot/plugins";
 import { tooltip } from "./tooltipPlugins";
 import { createMemo, createSignal, Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import ReframeMenu, { type ReframeTarget } from "./ReframeMenu";
 import { createUplotZoom } from "./uplotZoom";
 import { mirrorCursor, playheadRule, syncView } from "./syncPlugins";
@@ -60,6 +61,7 @@ export default function NoteSegmentChart(props: {
   /** Told which note is under the pointer so the table can highlight its row. */
   onHover?: (index: number | null) => void;
 }) {
+  const t = useAnalyzerT();
   const zoom = createUplotZoom("time");
   const [menu, setMenu] = createSignal<ReframeTarget | null>(null);
 
@@ -104,7 +106,7 @@ export default function NoteSegmentChart(props: {
               when={gap()}
               fallback={
                 <div class="chart-tooltip-row">
-                  <span class="chart-tooltip-label">gap</span>
+                  <span class="chart-tooltip-label">{t("notes.tipGap")}</span>
                   <span class="chart-tooltip-value">—</span>
                 </div>
               }
@@ -112,17 +114,19 @@ export default function NoteSegmentChart(props: {
               {(found) => (
                 <>
                   <div class="chart-tooltip-row">
-                    <span class="chart-tooltip-label">Gap</span>
+                    <span class="chart-tooltip-label">{t("notes.tipGap")}</span>
                     <span class="chart-tooltip-value">{duration(found().durationSecs)}</span>
                   </div>
                   <div class="chart-tooltip-row">
-                    <span class="chart-tooltip-label">Where</span>
+                    <span class="chart-tooltip-label">{t("notes.tipWhere")}</span>
                     <span class="chart-tooltip-value">
-                      {found().kind === "between" ? "between notes" : `${found().kind} silence`}
+                      {found().kind === "between"
+                        ? t("notes.tipBetween")
+                        : t("notes.tipSilence", { kind: found().kind })}
                     </span>
                   </div>
                   <div class="chart-tooltip-row">
-                    <span class="chart-tooltip-label">Span</span>
+                    <span class="chart-tooltip-label">{t("notes.tipSpan")}</span>
                     <span class="chart-tooltip-value">
                       {found().startSecs.toFixed(3)} – {found().endSecs.toFixed(3)} s
                     </span>
@@ -135,56 +139,58 @@ export default function NoteSegmentChart(props: {
           {(found) => (
             <>
               <div class="chart-tooltip-row">
-                <span class="chart-tooltip-label">Note</span>
+                <span class="chart-tooltip-label">{t("notes.tipNote")}</span>
                 <span class="chart-tooltip-value">
                   {found().index + 1} / {notes().length}
-                  {found().index === props.result()?.referenceNoteIndex ? " · reference" : ""}
+                  {found().index === props.result()?.referenceNoteIndex ? t("notes.reference") : ""}
                 </span>
               </div>
               <div class="chart-tooltip-row">
-                <span class="chart-tooltip-label">Span</span>
+                <span class="chart-tooltip-label">{t("notes.tipSpan")}</span>
                 <span class="chart-tooltip-value">
                   {found().note.startSecs.toFixed(3)} – {found().note.endSecs.toFixed(3)} s
                 </span>
               </div>
               <div class="chart-tooltip-row">
-                <span class="chart-tooltip-label">Duration</span>
+                <span class="chart-tooltip-label">{t("notes.tipDuration")}</span>
                 <span class="chart-tooltip-value">{duration(found().note.durationSecs)}</span>
               </div>
               <div class="chart-tooltip-row">
-                <span class="chart-tooltip-label">Gaps</span>
+                <span class="chart-tooltip-label">{t("notes.tipGaps")}</span>
                 <span class="chart-tooltip-value">
-                  {duration(found().note.gapBeforeSecs)} before ·{" "}
-                  {duration(found().note.gapAfterSecs)} after
+                  {t("notes.tipGapsValue", {
+                    before: duration(found().note.gapBeforeSecs),
+                    after: duration(found().note.gapAfterSecs),
+                  })}
                 </span>
               </div>
               <div class="chart-tooltip-row">
-                <span class="chart-tooltip-label">RMS / peak</span>
+                <span class="chart-tooltip-label">{t("notes.tipRmsPeak")}</span>
                 <span class="chart-tooltip-value">
                   {level(found().note.rmsDb)} · {level(found().note.peakDb)}
                 </span>
               </div>
               <div class="chart-tooltip-row">
-                <span class="chart-tooltip-label">Δ loudest</span>
+                <span class="chart-tooltip-label">{t("notes.tipDeltaLoudest")}</span>
                 <span class="chart-tooltip-value">
                   {relative(found().note.rmsDbRelLoudest)} ·{" "}
                   {relative(found().note.peakDbRelLoudest)}
                 </span>
               </div>
               <div class="chart-tooltip-row">
-                <span class="chart-tooltip-label">Voiced / f0</span>
+                <span class="chart-tooltip-label">{t("notes.tipVoicedF0")}</span>
                 <span class="chart-tooltip-value">
                   {percent(found().note.voicedFraction)} · {hz(found().note.f0MedianHz)}
                 </span>
               </div>
               <div class="chart-tooltip-row">
-                <span class="chart-tooltip-label">Jitter / shimmer</span>
+                <span class="chart-tooltip-label">{t("notes.tipJitterShimmer")}</span>
                 <span class="chart-tooltip-value">
                   {cents(found().note.jitterProxyCents)} · {spread(found().note.shimmerProxyDb)}
                 </span>
               </div>
               <div class="chart-tooltip-row">
-                <span class="chart-tooltip-label">HNR proxy</span>
+                <span class="chart-tooltip-label">{t("notes.tipHnr")}</span>
                 <span class="chart-tooltip-value">{periodicity(found().note.hnrProxy)}</span>
               </div>
             </>
@@ -201,7 +207,7 @@ export default function NoteSegmentChart(props: {
       <div class="chart-tooltip note-segment-tooltip">
         <div class="chart-tooltip-x">t {tip.cursor.xValue.toFixed(3)} s</div>
         <div class="chart-tooltip-row">
-          <span class="chart-tooltip-label">median f0</span>
+          <span class="chart-tooltip-label">{t("notes.tipMedianF0")}</span>
           <span class="chart-tooltip-value">{hz(note()?.note.f0MedianHz ?? null)}</span>
         </div>
       </div>
@@ -211,19 +217,19 @@ export default function NoteSegmentChart(props: {
   const openMenu = createUplotReframeHandler(zoom, setMenu);
   /** The chart's marks, as the shared legend renders them (the colours are theme roles). */
   const legend = (): ChartLegendEntry[] => [
-    { label: "envelope", color: chartTheme().series },
-    { label: "RMS", color: chartTheme().axis },
-    { label: "peak", color: chartTheme().seriesMax, kind: "dashed" },
-    { label: "voiced", color: chartTheme().series, kind: "split" },
-    { label: "gap", color: chartTheme().axis, kind: "fill" },
-    ...(hasF0() ? [{ label: "median f0 (pitch lane)", color: chartTheme().markerBeat }] : []),
+    { label: t("notes.legendEnvelope"), color: chartTheme().series },
+    { label: t("notes.legendRms"), color: chartTheme().axis },
+    { label: t("notes.legendPeak"), color: chartTheme().seriesMax, kind: "dashed" },
+    { label: t("notes.legendVoiced"), color: chartTheme().series, kind: "split" },
+    { label: t("notes.legendGap"), color: chartTheme().axis, kind: "fill" },
+    ...(hasF0() ? [{ label: t("notes.legendMedianF0"), color: chartTheme().markerBeat }] : []),
   ];
 
   return (
     <div class="note-segments-chart" data-testid="noteMetrics.chart">
       <ChartLegend
         entries={legend()}
-        note={`gate ${props.result()?.thresholdDb.toFixed(1)} dBFS`}
+        note={t("notes.gateLegend", { value: props.result()?.thresholdDb.toFixed(1) })}
       />
       <div class="note-segments-plots">
         <UplotChartPlot
@@ -258,7 +264,7 @@ export default function NoteSegmentChart(props: {
               series={[
                 {},
                 {
-                  label: "Level",
+                  label: t("notes.level"),
                   stroke: chartTheme().series,
                   width: 1,
                   spanGaps: false,
@@ -268,14 +274,14 @@ export default function NoteSegmentChart(props: {
               axes={[
                 {
                   ...chartAxisStyle(),
-                  label: "time (s)",
+                  label: t("axis.time"),
                   size: X_AXIS_SIZE,
                   space: TIME_AXIS_SPACE,
                   values: timeAxisValues,
                 },
                 {
                   ...chartAxisStyle(),
-                  label: "level (dBFS)",
+                  label: t("notes.levelAxis"),
                   // Both lanes keep the same left margin, so their time axes align.
                   size: NOTE_AXIS_SIZE,
                   space: Y_AXIS_SPACE,
@@ -303,7 +309,7 @@ export default function NoteSegmentChart(props: {
                 series={[
                   {},
                   {
-                    label: "median f0",
+                    label: t("notes.medianF0"),
                     scale: "f0",
                     stroke: chartTheme().markerBeat,
                     width: 2,
@@ -317,7 +323,7 @@ export default function NoteSegmentChart(props: {
                   {
                     ...chartAxisStyle(),
                     scale: "f0",
-                    label: "f0 (Hz)",
+                    label: t("notes.pitchAxis"),
                     size: NOTE_AXIS_SIZE,
                     space: Y_AXIS_SPACE,
                     values: frequencyAxisValues,

@@ -1,6 +1,7 @@
 import { createSignal, onMount, untrack, type JSX } from "solid-js";
 import Button from "../Button";
 import Icon from "../Icon";
+import { useNsT } from "../../lib/i18nT";
 import type { Annotation } from "../../bindings/Annotation";
 import { updateAnnotation } from "../../state/annotations";
 
@@ -17,6 +18,7 @@ export function AnnotationEditor(props: {
   annotation: Annotation;
   onClose: () => void;
 }): JSX.Element {
+  const t = useNsT("annotations");
   // One-shot seed: the draft is an edit buffer, not a live view of the annotation.
   const [draft, setDraft] = createSignal(untrack(() => props.annotation.body));
   let field: HTMLTextAreaElement | undefined;
@@ -42,7 +44,7 @@ export function AnnotationEditor(props: {
         }}
         class="annotation-textarea"
         data-testid={`annotation.bodyInput.${props.annotation.id}`}
-        placeholder="Write markdown — the first line is the title"
+        placeholder={t("editor.placeholder")}
         value={draft()}
         onInput={(event) => setDraft(event.currentTarget.value)}
         onKeyDown={(event) => {
@@ -59,18 +61,18 @@ export function AnnotationEditor(props: {
       <div class="annotation-editor-actions">
         <Button
           class="annotation-icon"
-          title="Discard the edit (Esc)"
+          title={t("editor.discardTitle")}
           data-testid={`annotation.cancel.${props.annotation.id}`}
-          aria-label="Discard the edit"
+          aria-label={t("editor.discard")}
           onClick={() => props.onClose()}
         >
           <Icon name="xmark" />
         </Button>
         <Button
           class="annotation-icon annotation-icon-primary"
-          title="Save the annotation (⌘/Ctrl+Enter)"
+          title={t("editor.saveTitle")}
           data-testid={`annotation.done.${props.annotation.id}`}
-          aria-label="Save the annotation"
+          aria-label={t("editor.save")}
           onClick={commit}
         >
           <Icon name="check" />

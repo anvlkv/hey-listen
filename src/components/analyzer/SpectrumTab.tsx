@@ -1,4 +1,5 @@
 import { createMemo, createSignal, Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import AnalyzerTab from "./AnalyzerTab";
 import ToolParamsForm from "./ToolParamsForm";
 import Readout from "./Readout";
@@ -49,6 +50,7 @@ const LAYERS: [Layer, Layer, Layer] = [
  * frequency axis offers linear / log Hz and the auditory Bark / ERB rates.
  */
 export default function SpectrumTab() {
+  const t = useAnalyzerT();
   const analysis = createAnalysis<SpectrumResult>("spectrum");
   /** The per-tool frequency-axis scale (view-only; the engine never sees it). */
   const frequencyScale = () => frequencyScaleOf(toolOptions.spectrum?.frequencyScale);
@@ -83,7 +85,7 @@ export default function SpectrumTab() {
     if (!result || phon <= 0) return undefined;
     return {
       values: result.freqs.map((freq) => contourAt(phon, freq)),
-      label: `${phon} phon contour`,
+      label: `${t("readout.contour")} ${phon} phon`,
       stroke: chartTheme().reference,
       dash: [6, 4],
     };
@@ -124,9 +126,15 @@ export default function SpectrumTab() {
   };
 
   /** The drawn layers, named in the shared legend (a band stands for min + max together). */
+  const layerLabel = (key: LayerKey) =>
+    key === "showMin"
+      ? t("legend.minLayer")
+      : key === "showMax"
+        ? t("legend.maxLayer")
+        : t("legend.meanLayer");
   const legend = (): ChartLegendEntry[] =>
     LAYERS.filter((layer) => layerOn(layer.key)).map((layer) => ({
-      label: layer.label,
+      label: layerLabel(layer.key),
       color: chartTheme()[layer.stroke],
       kind: layer.key === "showMean" ? "line" : "dashed",
     }));
@@ -146,20 +154,23 @@ export default function SpectrumTab() {
           <div class="analyzer-chart">
             <div class="analyzer-readouts">
               <Readout
-                label="Peak"
+                label={t("readout.peak")}
                 value={`${formatHz(result().peakHz)} · ${result().peakDb.toFixed(1)} dB`}
               />
-              <Readout label="FFT" value={`${result().fftSize} · hop ${result().hopSize}`} />
-              <Readout label="Frames" value={`${result().frames}`} />
-              <Readout label="Rate" value={`${result().sampleRate} Hz`} />
+              <Readout
+                label={t("readout.fft")}
+                value={`${result().fftSize} · hop ${result().hopSize}`}
+              />
+              <Readout label={t("readout.frames")} value={`${result().frames}`} />
+              <Readout label={t("readout.rate")} value={`${result().sampleRate} Hz`} />
               <Show when={phonLevel() > 0}>
                 <Readout
-                  label="Contour"
+                  label={t("readout.contour")}
                   value={`${phonLevel()} phon`}
                   title="Equal-loudness reference curve, in dB SPL."
                 />
                 <Readout
-                  label="Ref @ cursor"
+                  label={t("readout.refAtCursor")}
                   value={
                     referenceAtCursor() == null ? "—" : `${referenceAtCursor()!.toFixed(1)} dB SPL`
                   }
@@ -170,11 +181,7 @@ export default function SpectrumTab() {
             <div class="analyzer-plot">
               <Show
                 when={hasData()}
-                fallback={
-                  <div class="analyzer-empty">
-                    Empty window — widen the analysis window or lower the FFT size.
-                  </div>
-                }
+                fallback={<div class="analyzer-empty">{t("empty.emptyWindowFft")}</div>}
               >
                 {/* Remount when the axis mode, an overlay or the theme changes: the
                     wrapper fixes `scales` and `series` at mount, so a log↔Bark switch —
@@ -183,7 +190,7 @@ export default function SpectrumTab() {
                   zoom={zoom}
                   data={data()}
                   series={LAYERS.map((layer) => ({
-                    label: layer.label,
+                    label: layerLabel(layer.key),
                     stroke: chartTheme()[layer.stroke],
                     width: layer.width,
                     dash: layer.dash,
@@ -207,7 +214,7 @@ export default function SpectrumTab() {
             </div>
             <ChartLegend
               entries={legend()}
-              note={peaks().length > 0 ? `${peaks().length} peaks` : undefined}
+              note={peaks().length > 0 ? t("legend.peaks", { count: peaks().length }) : undefined}
             />
           </div>
         )}

@@ -1,6 +1,6 @@
 import { createSignal, type Accessor } from "solid-js";
 import type { Annotation } from "../../bindings/Annotation";
-import { analyzerById, isAnalyzerId, type AnalyzerId } from "../../state/analyzer";
+import { isAnalyzerId, type AnalyzerId } from "../../state/analyzer";
 import {
   annotationById,
   createAnnotation,
@@ -10,7 +10,9 @@ import {
   selectAnnotation,
   setSelectedAnnotation,
 } from "../../state/annotations";
-import { annotationLabel, annotationSpan, annotationTimeText } from "../../lib/annotation";
+import { annotationHeading, annotationSpan, annotationTimeText } from "../../lib/annotation";
+import { translate } from "../../lib/i18nT";
+import { analyzerTitle } from "../../state/analyzer/catalog";
 import { source } from "../../state/source";
 import type { AnnotationEdge, RuleSpan } from "./rules";
 
@@ -296,11 +298,14 @@ function drawHintChip(
  * can do with it — the lane's handles are small, so the hint teaches them).
  */
 export function annotationHintText(annotation: Annotation): string {
+  const label = annotationHeading(annotation.body) || translate("annotations", "row.annotation");
   const tool =
     annotation.tool && isAnalyzerId(annotation.tool)
-      ? analyzerById(annotation.tool).title
-      : "Timeline";
+      ? analyzerTitle(annotation.tool)
+      : translate("annotations", "row.timeline");
   const values = annotation.values ? ` · ${annotation.values.text}` : "";
-  const action = annotation.range ? "drag an edge to resize" : "drag to move";
-  return `${annotationLabel(annotation)} · ${tool} · ${annotationTimeText(annotation)}${values} — ${action}`;
+  const action = annotation.range
+    ? translate("annotations", "hint.resize")
+    : translate("annotations", "hint.move");
+  return `${label} · ${tool} · ${annotationTimeText(annotation)}${values} — ${action}`;
 }

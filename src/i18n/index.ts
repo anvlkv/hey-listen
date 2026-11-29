@@ -2,8 +2,8 @@
  * The frontend i18n instance (M44).
  *
  * Namespaces follow the **surface**, not the component, so a file stays small and a
- * translator works on one area. M44 ships `shell`; later milestones add `analyzers`,
- * `graphs`, `compare`, `annotations`, `projects` and `errors`.
+ * translator works on one area: `shell`, `analyzers`, `graphs`, `compare`,
+ * `annotations`, `projects` and `errors` (see `catalogues.ts`).
  *
  * English is the source language and the fallback. A missing key renders the English
  * string, never a raw key, because `fallbackLng` is English and a key that exists in no
@@ -11,14 +11,12 @@
  */
 import i18next from "i18next";
 import { defaultLocale, isRtl, normaliseLocale, type AppLocale } from "../lib/locales";
-import en from "./locales/en/shell.json";
-import ru from "./locales/ru/shell.json";
-import zhCN from "./locales/zh-CN/shell.json";
+import { catalogues, namespaces } from "./catalogues";
 
 export const resources = {
-  en: { shell: en },
-  ru: { shell: ru },
-  "zh-CN": { shell: zhCN },
+  en: catalogues.en,
+  ru: catalogues.ru,
+  "zh-CN": catalogues["zh-CN"],
 } as const;
 
 /** Initialise i18next once, before the first render. Safe to call repeatedly. */
@@ -31,7 +29,7 @@ export function initI18n(initialLocale?: string | null): Promise<unknown> {
     lng: normaliseLocale(initialLocale),
     fallbackLng: defaultLocale,
     defaultNS: "shell",
-    ns: ["shell"],
+    ns: [...namespaces],
     interpolation: { escapeValue: false },
     returnEmptyString: false,
   });

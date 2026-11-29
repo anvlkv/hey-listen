@@ -4,17 +4,22 @@ import { glob } from "astro/loaders";
 /**
  * The published manual is the repository's `docs/manual/`, not a copy. The content
  * layer reads it in place, so a chapter edited in `docs/` is what the site builds.
- * `readme` becomes the `/docs/` index; the numbered chapters keep their order in the
- * URL and sidebar. `docs/manual/audio-analysis/` is a symlink to the agent skill, so
- * the skill's reference pages publish beside the chapters under
- * `/docs/audio-analysis/…`.
+ *
+ * The tree is locale-first — `docs/manual/{en,ru,zh-CN}/…` with identical filenames and
+ * slugs — so every entry id carries its locale: `en/001-shell`, `ru/001-shell`,
+ * `zh-CN/readme`. `readme` becomes that locale's `/docs/` index; the numbered chapters
+ * keep their order in the URL and sidebar. `docs/manual/en/audio-analysis/` is a symlink
+ * to the agent skill (English-only), so its pages publish under `/en/docs/audio-analysis/`.
  */
 const docs = defineCollection({
   loader: glob({
     base: "../docs/manual",
     pattern: "**/*.md",
-    generateId: ({ entry }) =>
-      entry.replace(/\.md$/, "").replace(/_/g, "-").toLowerCase(),
+    generateId: ({ entry }) => {
+      const [locale, ...rest] = entry.replace(/\.md$/, "").split("/");
+      const slug = rest.join("/").replace(/_/g, "-").toLowerCase();
+      return slug ? `${locale}/${slug}` : locale;
+    },
   }),
 });
 

@@ -31,10 +31,6 @@ export const MOD_REFERENCE_REGIONS: { from: number; to: number; label: string }[
   { from: 40, to: 100, label: "roughness (~70 Hz)" },
 ];
 
-/** What the AM and FM halves are, for the chart's legend caption. */
-export const MOD_LEGEND_NOTE =
-  "AM = frame-RMS envelope · FM = pitch residual (cents) · relative dB";
-
 /** Axis tick labels from uPlot's numeric splits (it may pass null minor splits). */
 export function rateAxisValues(_self: unknown, ticks: (number | null)[]): string[] {
   return ticks.map((tick) => (tick == null ? "" : formatRate(tick)));

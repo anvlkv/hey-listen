@@ -1,13 +1,15 @@
 //! The **manual** window (Help → Hey Listen Manual).
 //!
 //! The chapters are the same ones the published site shows, built into the app bundle
-//! (`help/docs/`, written by `npm run help`) and rendered with docs-only chrome. The
-//! window is a **reader**: it never leaves that tree, and an outside address is handed to
-//! the system browser instead of replacing the page.
+//! (`help/{locale}/docs/`, written by `npm run help`) and rendered with docs-only chrome.
+//! The window is a **reader**: it never leaves that tree, and an outside address is handed
+//! to the system browser instead of replacing the page. It opens in the app's locale and
+//! follows a language change by swapping only the locale segment of its current page.
 
-use tauri::{AppHandle, Manager, Url, WebviewUrl, WebviewWindowBuilder};
+use tauri::{AppHandle, Manager, Runtime, Url, WebviewUrl, WebviewWindowBuilder};
 
 use super::raise;
+use crate::i18n;
 
 /// Label of the app-wide manual window.
 pub(super) const HELP_LABEL: &str = "help";
@@ -24,22 +26,64 @@ pub(crate) fn open_help_window_for<R: tauri::Runtime>(app: &AppHandle<R>) -> Res
         return Ok(());
     }
 
+    let locale = i18n::active();
+    let path = format!("help/{locale}/docs/index.html");
     // In `tauri dev` the tree is served by Vite, so the app origin is the dev server.
     let dev = app.config().build.dev_url.clone();
-    WebviewWindowBuilder::new(
-        app,
-        HELP_LABEL,
-        WebviewUrl::App("help/docs/index.html".into()),
-    )
-    .title("Hey Listen Manual")
-    // Wide enough for the three-column docs layout (the landing hides the on-page
-    // contents at 1080 px).
-    .inner_size(1140.0, 820.0)
-    .min_inner_size(620.0, 480.0)
-    .on_navigation(move |url| manual_navigation(url, dev.as_ref()))
-    .build()
-    .map_err(|err| err.to_string())?;
+    WebviewWindowBuilder::new(app, HELP_LABEL, WebviewUrl::App(path.into()))
+        .title(i18n::tr("help-window-title"))
+        // Wide enough for the three-column docs layout (the landing hides the on-page
+        // contents at 1080 px).
+        .inner_size(1140.0, 820.0)
+        .min_inner_size(620.0, 480.0)
+        .on_navigation(move |url| manual_navigation(url, dev.as_ref()))
+        .build()
+        .map_err(|err| err.to_string())?;
     Ok(())
+}
+
+/// Keep an open manual window on the same page after a language change.
+///
+/// Called from the locale paths that already run off the menu/event thread; no window
+/// exists means nothing to do. Only the locale segment changes, so a chapter and its
+/// anchor survive the switch.
+pub(crate) fn retarget_help_locale<R: Runtime>(app: &AppHandle<R>, locale: &str) {
+    let Some(window) = app.get_webview_window(HELP_LABEL) else {
+        return;
+    };
+    let Ok(url) = window.url() else {
+        return;
+    };
+    let Some(path) = swap_locale_segment(url.path(), locale) else {
+        return;
+    };
+    let mut target = url;
+    target.set_path(&path);
+    if let Err(err) = window.set_title(&i18n::tr("help-window-title")) {
+        log::warn!("could not retitle the manual: {err}");
+    }
+    if let Err(err) = window.navigate(target) {
+        log::warn!("could not switch the manual to {locale}: {err}");
+    }
+}
+
+/// Swap the locale segment of a `/help/{locale}/…` path. Returns `None` when the path is
+/// not a manual path or its second segment is not a supported locale.
+fn swap_locale_segment(path: &str, locale: &str) -> Option<String> {
+    let tail = path.strip_prefix("/help/")?;
+    let (current, rest) = match tail.split_once('/') {
+        Some(pair) => pair,
+        None => (tail, ""),
+    };
+    if !i18n::SUPPORTED.contains(&current) {
+        return None;
+    }
+    let next = i18n::normalise(locale);
+    Some(if rest.is_empty() {
+        format!("/help/{next}")
+    } else {
+        format!("/help/{next}/{rest}")
+    })
 }
 
 /// Whether the manual window may load `url`.
@@ -127,5 +171,35 @@ mod tests {
             &parse("http://localhost:9999/help/docs/index.html"),
             Some(&dev)
         ));
+    }
+
+    #[test]
+    fn language_changes_keep_the_manual_page() {
+        let path = "/help/en/docs/001-shell/index.html";
+        assert_eq!(
+            swap_locale_segment(path, "ru").as_deref(),
+            Some("/help/ru/docs/001-shell/index.html")
+        );
+        assert_eq!(
+            swap_locale_segment(path, "zh-Hans").as_deref(),
+            Some("/help/zh-CN/docs/001-shell/index.html")
+        );
+        // An unsupported request still names a real locale.
+        assert_eq!(
+            swap_locale_segment(path, "xx-YY").as_deref(),
+            Some("/help/en/docs/001-shell/index.html")
+        );
+        assert_eq!(
+            swap_locale_segment("/help/ru", "en").as_deref(),
+            Some("/help/en")
+        );
+    }
+
+    #[test]
+    fn only_a_manual_path_with_a_locale_is_retargeted() {
+        assert_eq!(swap_locale_segment("/index.html", "ru"), None);
+        assert_eq!(swap_locale_segment("/help/docs/index.html", "ru"), None);
+        assert_eq!(swap_locale_segment("/help/fr/docs/index.html", "ru"), None);
+        assert_eq!(swap_locale_segment("/other/en/docs/", "ru"), None);
     }
 }

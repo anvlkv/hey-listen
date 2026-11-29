@@ -1,5 +1,8 @@
 import { createSignal, For } from "solid-js";
 
+import { tl } from "../i18n/ui";
+import type { AppLocale } from "../i18n/locales";
+
 export interface AnalysisTab {
   id: string;
   label: string;
@@ -14,6 +17,7 @@ export interface AnalysisTab {
 
 interface Props {
   tabs: AnalysisTab[];
+  locale: AppLocale;
 }
 
 /** The analyzer sections, as a keyboard-operable tab set with the activity bar's icons. */
@@ -42,7 +46,7 @@ export default function AnalysisTabs(props: Props) {
 
   return (
     <div class="analysis">
-      <div class="analysis__tablist" role="tablist" aria-label="Analysis sections">
+      <div class="analysis__tablist" role="tablist" aria-label={tl(props.locale, "tabs.aria")}>
         <For each={props.tabs}>
           {(tab, index) => (
             <button

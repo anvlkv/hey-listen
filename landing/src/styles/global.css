@@ -263,6 +263,45 @@ h4 {
   background: var(--accent-soft);
 }
 
+/* --- Language switcher ---------------------------------------------------- */
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.15rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.lang-switch a {
+  padding: 0.28rem 0.5rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.lang-switch a:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lang-switch a.is-current {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.lang-switch--drawer {
+  display: flex;
+  margin: 0.35rem 0.2rem 0.1rem;
+  border: 0;
+  padding: 0;
+}
+
 /* --- Buttons and links ---------------------------------------------------- */
 
 .button {
@@ -1806,7 +1845,8 @@ h4 {
 }
 
 @media (max-width: 980px) {
-  .nav {
+  .nav,
+  .site-header .lang-switch:not(.lang-switch--drawer) {
     display: none;
   }
 

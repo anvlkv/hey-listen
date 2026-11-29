@@ -188,11 +188,20 @@ Russian and Chinese (design note `004_localisation.md`).
 ### M44.A — Rust catalogue translation ✅
 Menu, analyzer, option and node labels through Fluent; agents stay English.
 
-### M44.B — Analysis surfaces (planned)
-Every analyzer view, chart and shared parameter in the active language.
+### M44.B — Analysis surfaces ✅
+Every analyzer view, chart and shared parameter in the active language. Analyzer
+`title`/`description`, section names and engine option `label`/`help` are read from the
+Rust catalogue over IPC (`analyzer_catalog` / `analyzer_detail`), not restated in the
+frontend; the frontend-owned prose (about copy, view-only params, chart and readout
+labels) lives in the `analyzers` namespace.
 
-### M44.C — Graphs, compare, annotations, dialogs (planned)
-The rest of the window, from the graph editors to the error surfaces.
+### M44.C — Graphs, compare, annotations, dialogs ✅
+The rest of the window, from the graph editors to the error surfaces: node labels and
+node parameter names from the Rust catalogue, the five remaining frontend namespaces
+(`graphs`, `compare`, `annotations`, `projects`, `errors`), locale-aware tab titles and
+command/shortcut names.
 
-### M44.D — Landing and manual (planned)
-Three-language site and in-app manual, with matching slugs and hreflang.
+### M44.D — Landing and manual ✅
+Three-language site and in-app manual, with matching slugs and hreflang. `docs/manual/`
+is now `{en,ru,zh-CN}/` with front matter; the agent reference stays English under `en/`;
+the help window follows the active locale.

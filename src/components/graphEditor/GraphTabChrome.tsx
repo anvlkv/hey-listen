@@ -3,6 +3,7 @@ import Button from "../Button";
 import Icon from "../Icon";
 import Tooltip from "../Tooltip";
 import { invoke } from "../../lib/ipc";
+import { useNsT } from "../../lib/i18nT";
 import type { GraphScope, GraphSpec } from "../../lib/graph";
 import { toSpec } from "../../lib/graph";
 import {
@@ -57,12 +58,13 @@ export function GraphError(props: { message: Accessor<string | null> }) {
 
 /** Reset one graph editor to its seed. */
 export function ClearGraphButton(props: { graph: GraphScope }) {
+  const t = useNsT("graphs");
   return (
-    <Tooltip label="Remove every node and link from this graph">
+    <Tooltip label={t("chrome.clearHint")}>
       <Button
         class="graph-btn icon-btn"
         data-testid="graph.clear"
-        aria-label="Clear graph"
+        aria-label={t("chrome.clear")}
         onClick={() => {
           // Clearing a graph also clears the subsystems it contains.
           resetSystems(props.graph);
@@ -77,6 +79,7 @@ export function ClearGraphButton(props: { graph: GraphScope }) {
 
 /** Import a `.dot` (or legacy JSON) graph file, replacing this editor's graph. */
 export function ImportGraphButton(props: { graph: GraphScope }) {
+  const t = useNsT("graphs");
   async function open() {
     try {
       const path = await invoke<string | null>("pick_graph_file");
@@ -89,11 +92,11 @@ export function ImportGraphButton(props: { graph: GraphScope }) {
     }
   }
   return (
-    <Tooltip label="Import a DOT graph (.dot / .gv)">
+    <Tooltip label={t("chrome.importHint")}>
       <Button
         class="graph-btn icon-btn"
         data-testid="graph.import"
-        aria-label="Import graph"
+        aria-label={t("chrome.import")}
         onClick={() => void open()}
       >
         <Icon name="file-import" />
@@ -104,6 +107,7 @@ export function ImportGraphButton(props: { graph: GraphScope }) {
 
 /** Export this editor's graph as a shareable `.dot` file. */
 export function ExportGraphButton(props: { graph: GraphScope }) {
+  const t = useNsT("graphs");
   async function save() {
     try {
       const layout = graphLayout(props.graph);
@@ -121,11 +125,11 @@ export function ExportGraphButton(props: { graph: GraphScope }) {
     }
   }
   return (
-    <Tooltip label="Export this graph as a DOT file">
+    <Tooltip label={t("chrome.exportHint")}>
       <Button
         class="graph-btn icon-btn"
         data-testid="graph.export"
-        aria-label="Export graph"
+        aria-label={t("chrome.export")}
         onClick={() => void save()}
       >
         <Icon name="file-export" />

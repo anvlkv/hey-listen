@@ -1,5 +1,6 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { createEffect, createMemo, createSignal, For, onCleanup, Show } from "solid-js";
+import { useNsT } from "../lib/i18nT";
 import { DEFAULT_BINDINGS } from "../state/keybindings/defaults";
 import {
   findConflict,
@@ -9,7 +10,7 @@ import {
 } from "../state/keybindings/parse";
 import { COMMANDS } from "../state/keybindings/registry";
 import { getBinding, isModified, resetAllBindings, setBinding } from "../state/keybindings/store";
-import type { CommandDef, CommandId } from "../state/keybindings/types";
+import type { CommandCategory, CommandDef, CommandId } from "../state/keybindings/types";
 import ScrollArea from "./ScrollArea";
 
 /**
@@ -32,7 +33,7 @@ import ScrollArea from "./ScrollArea";
 const PLATFORM: Platform = /Mac|iPhone|iPad/.test(navigator.platform) ? "mac" : "other";
 
 /** The window's group order. */
-const CATEGORY_ORDER: CommandDef["category"][] = [
+const CATEGORY_ORDER: CommandCategory[] = [
   "Transport",
   "Timeline",
   "Navigate",
@@ -42,14 +43,14 @@ const CATEGORY_ORDER: CommandDef["category"][] = [
 ];
 
 /** Fixed native-menu accelerators (text only: the OS menu owns these). */
-const NATIVE_MENU: { label: string; binding: string }[] = [
-  { label: "New Project", binding: "Mod+N" },
-  { label: "Open Project…", binding: "Mod+O" },
-  { label: "Save", binding: "Mod+S" },
-  { label: "Save As…", binding: "Shift+Mod+S" },
-  { label: "New Window", binding: "Shift+Mod+N" },
-  { label: "Hey Listen Manual", binding: "F1" },
-  { label: "Quit", binding: "Mod+Q" },
+const NATIVE_MENU: { key: string; binding: string }[] = [
+  { key: "newProject", binding: "Mod+N" },
+  { key: "openProject", binding: "Mod+O" },
+  { key: "save", binding: "Mod+S" },
+  { key: "saveAs", binding: "Shift+Mod+S" },
+  { key: "newWindow", binding: "Shift+Mod+N" },
+  { key: "manual", binding: "F1" },
+  { key: "quit", binding: "Mod+Q" },
 ];
 
 /** Modifier keys carry no chord of their own. */
@@ -88,6 +89,7 @@ function display(binding: string | null): string {
 }
 
 export default function ShortcutsWindow() {
+  const t = useNsT("projects");
   const [search, setSearch] = createSignal("");
   const [recording, setRecording] = createSignal<CommandId | null>(null);
   const [notice, setNotice] = createSignal<string | null>(null);
@@ -98,16 +100,19 @@ export default function ShortcutsWindow() {
       return !needle || text.toLowerCase().includes(needle);
     };
     return CATEGORY_ORDER.map((category) => ({
-      title: category,
+      title: t(`commands.categories.${category}`),
       commands: COMMANDS.filter(
         (command) =>
-          command.category === category && matches(`${command.title} ${command.category}`),
+          command.categoryId === category && matches(`${command.title} ${command.category}`),
       ),
     })).filter((group) => group.commands.length > 0);
   });
 
   const nativeRows = createMemo(() =>
-    NATIVE_MENU.filter((entry) => {
+    NATIVE_MENU.map((entry) => ({
+      ...entry,
+      label: t(`shortcuts.nativeLabels.${entry.key}`),
+    })).filter((entry) => {
       const needle = search().trim().toLowerCase();
       return !needle || entry.label.toLowerCase().includes(needle);
     }),
@@ -133,24 +138,24 @@ export default function ShortcutsWindow() {
       return;
     }
     if (MODIFIER_KEYS.has(event.key)) {
-      setNotice("Modifiers alone are not a shortcut — press a key too.");
+      setNotice(t("shortcuts.notice.modifiers"));
       return;
     }
     // A bare Backspace/Delete unbinds; with a modifier it is an ordinary chord.
     if ((event.key === "Backspace" || event.key === "Delete") && !hasModifier(event)) {
       setBinding(command.id, null);
       setRecording(null);
-      setNotice(`Unbound ${command.title}.`);
+      setNotice(t("shortcuts.notice.unbound", { title: command.title }));
       return;
     }
     if (RESERVED_KEYS.has(event.key) && !hasModifier(event)) {
-      setNotice(`${event.key} is reserved for navigation.`);
+      setNotice(t("shortcuts.notice.reserved", { key: event.key }));
       return;
     }
 
     const candidate = candidateBinding(event);
     if (!candidate) {
-      setNotice("That key cannot be used in a shortcut.");
+      setNotice(t("shortcuts.notice.cannotUse"));
       return;
     }
 
@@ -162,13 +167,13 @@ export default function ShortcutsWindow() {
     );
     if (conflict) {
       const title = COMMANDS.find((other) => other.id === conflict.id)?.title ?? conflict.id;
-      setNotice(`Already used by “${title}”.`);
+      setNotice(t("shortcuts.notice.usedBy", { title }));
       return;
     }
 
     setBinding(command.id, candidate);
     setRecording(null);
-    setNotice(`Bound ${command.title} to ${display(candidate)}.`);
+    setNotice(t("shortcuts.notice.bound", { title: command.title, binding: display(candidate) }));
   }
 
   // Arm the capture-phase recorder only while a row is recording.
@@ -198,10 +203,8 @@ export default function ShortcutsWindow() {
     <section class="shortcuts-dialog" data-testid="shortcuts.dialog">
       <header class="shortcuts-head">
         <div class="shortcuts-identity">
-          <h2 class="shortcuts-title">Keyboard Shortcuts</h2>
-          <p class="shortcuts-hint">
-            Choose <em>Edit</em> to record a new chord. Escape cancels, Backspace unbinds.
-          </p>
+          <h2 class="shortcuts-title">{t("shortcuts.title")}</h2>
+          <p class="shortcuts-hint">{t("shortcuts.hint")}</p>
         </div>
         <button
           type="button"
@@ -210,10 +213,10 @@ export default function ShortcutsWindow() {
           onClick={() => {
             resetAllBindings();
             setRecording(null);
-            setNotice("All shortcuts were reset to their defaults.");
+            setNotice(t("shortcuts.notice.resetAll"));
           }}
         >
-          Reset all
+          {t("shortcuts.resetAll")}
         </button>
       </header>
 
@@ -221,7 +224,7 @@ export default function ShortcutsWindow() {
         class="palette-input shortcuts-search"
         data-testid="shortcuts.search"
         type="search"
-        placeholder="Search shortcuts…"
+        placeholder={t("shortcuts.searchPlaceholder")}
         value={search()}
         onInput={(event) => setSearch(event.currentTarget.value)}
       />
@@ -248,21 +251,23 @@ export default function ShortcutsWindow() {
                     <div class="shortcuts-row" data-testid={`shortcuts.row.${command.id}`}>
                       <span class="shortcuts-row-main">
                         <span class="shortcuts-row-title">{command.title}</span>
-                        <span class="shortcuts-row-scope">{command.scope}</span>
+                        <span class="shortcuts-row-scope">
+                          {t(`shortcuts.scopes.${command.scope}`)}
+                        </span>
                       </span>
                       <span class="shortcuts-chips">
-                        <kbd class="shortcuts-chip" title="Default">
+                        <kbd class="shortcuts-chip" title={t("shortcuts.default")}>
                           {display(initial)}
                         </kbd>
                         <kbd
                           class="shortcuts-chip shortcuts-chip-current"
-                          title="Current"
+                          title={t("shortcuts.current")}
                           classList={{ "shortcuts-chip-changed": isModified(command.id) }}
                         >
                           {display(current())}
                         </kbd>
                         <Show when={isModified(command.id)}>
-                          <span class="shortcuts-modified">modified</span>
+                          <span class="shortcuts-modified">{t("shortcuts.modified")}</span>
                         </Show>
                       </span>
                       <button
@@ -275,7 +280,7 @@ export default function ShortcutsWindow() {
                           setNotice(null);
                         }}
                       >
-                        {isRecording() ? "Press keys…" : "Edit"}
+                        {isRecording() ? t("shortcuts.pressKeys") : t("shortcuts.edit")}
                       </button>
                     </div>
                   );
@@ -287,13 +292,13 @@ export default function ShortcutsWindow() {
 
         <Show when={nativeRows().length > 0}>
           <section class="shortcuts-group">
-            <h3 class="shortcuts-group-title">Native menu</h3>
+            <h3 class="shortcuts-group-title">{t("shortcuts.native")}</h3>
             <For each={nativeRows()}>
               {(entry) => (
                 <div class="shortcuts-row shortcuts-row-native">
                   <span class="shortcuts-row-main">
                     <span class="shortcuts-row-title">{entry.label}</span>
-                    <span class="shortcuts-row-scope">fixed by the system menu</span>
+                    <span class="shortcuts-row-scope">{t("shortcuts.nativeScope")}</span>
                   </span>
                   <span class="shortcuts-chips">
                     <kbd class="shortcuts-chip">{display(entry.binding)}</kbd>

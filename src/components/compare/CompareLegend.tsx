@@ -1,5 +1,6 @@
 import ChartLegend, { type ChartLegendEntry } from "../analyzer/chartLegend";
 import { chartTheme } from "../../state/themes";
+import { useNsT } from "../../lib/i18nT";
 import { compareSideColor } from "./palette";
 
 /**
@@ -18,13 +19,20 @@ export default function CompareLegend(props: {
   bLabel?: string;
   note?: string;
 }) {
+  const t = useNsT("compare");
   const entries = (): ChartLegendEntry[] => {
     const rows: ChartLegendEntry[] = [
-      { label: `A · ${props.aLabel ?? "this project"}`, color: compareSideColor(0) },
-      { label: `B · ${props.bLabel ?? "reference"}`, color: compareSideColor(1) },
+      {
+        label: t("legend.a", { name: props.aLabel ?? t("legend.thisProject") }),
+        color: compareSideColor(0),
+      },
+      {
+        label: t("legend.b", { name: props.bLabel ?? t("legend.reference") }),
+        color: compareSideColor(1),
+      },
     ];
     if (props.delta) {
-      rows.push({ label: "Δ (B − A)", color: chartTheme().compareDelta, kind: "dashed" });
+      rows.push({ label: t("legend.delta"), color: chartTheme().compareDelta, kind: "dashed" });
     }
     return rows;
   };

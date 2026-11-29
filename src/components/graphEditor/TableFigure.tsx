@@ -1,5 +1,6 @@
 import { For, Match, Switch } from "solid-js";
 import { cyclePath, pianoRoll, rowWidth, rowsOf, tableRole } from "../../lib/graph/table";
+import { useNsT } from "../../lib/i18nT";
 
 /**
  * The figure a table's rows add up to: a **waveform cycle** for a wavetable's partials,
@@ -16,6 +17,7 @@ export default function TableFigure(props: {
   testId?: string;
   label?: string;
 }) {
+  const t = useNsT("graphs");
   const boxWidth = () => props.width ?? 120;
   const boxHeight = () => props.height ?? 36;
   const columns = () => rowWidth(props.kind);
@@ -30,7 +32,7 @@ export default function TableFigure(props: {
       viewBox={`0 0 ${boxWidth()} ${boxHeight()}`}
       preserveAspectRatio="none"
       role="img"
-      aria-label={props.label ?? "Table preview"}
+      aria-label={props.label ?? t("table.previewAria")}
     >
       <Switch>
         <Match when={role() === "notes"}>

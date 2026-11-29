@@ -6,6 +6,7 @@ import type { AudioExportDepth } from "../bindings/AudioExportDepth";
 import type { AudioExportFormat } from "../bindings/AudioExportFormat";
 import type { ExportedAudio } from "../bindings/ExportedAudio";
 import { invoke } from "../lib/ipc";
+import { translate } from "../lib/i18nT";
 import { channelOptions } from "./analysis";
 import { filterActive, filterComposed, filterOutputs, filterSpec } from "./graph";
 import { source } from "./source";
@@ -41,12 +42,8 @@ export const FORMAT_LABELS: Record<AudioExportFormat, string> = {
   aiff: "AIFF",
 };
 
-/** The channel modes, in display order. */
-export const CHANNEL_MODE_LABELS: Record<AudioExportChannels, string> = {
-  all: "All channels",
-  mono: "Downmix (mono)",
-  single: "Single channel",
-};
+/** The channel modes, in display order (their labels are `projects.export.*` keys). */
+export const CHANNEL_MODES: readonly AudioExportChannels[] = ["all", "mono", "single"];
 
 const STORAGE_KEY = "hey-listen:audio-export";
 
@@ -144,10 +141,10 @@ export function exportChannelChoices() {
     .map((option) => ({ value: option.value as number, label: option.label }));
 }
 
-/** Why the export cannot run, or `null` when it can. */
+/** Why the export cannot run, as an `errors` catalogue key, or `null` when it can. */
 export function blockedReason(): string | null {
-  if (!source()) return "Open an audio source first.";
-  if (!(windowEnd() > windowStart())) return "The analysis window is empty.";
+  if (!source()) return "export.noSource";
+  if (!(windowEnd() > windowStart())) return "export.emptyWindow";
   return null;
 }
 
@@ -177,7 +174,7 @@ export function exportFileName(): string {
 export async function exportAudio(): Promise<ExportedAudio | null> {
   const reason = blockedReason();
   if (reason) {
-    setExportError(reason);
+    setExportError(translate("errors", reason));
     return null;
   }
   const path = await invoke<string | null>("pick_audio_export_path", {

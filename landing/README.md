@@ -22,12 +22,13 @@ changed (`scripts/build-help.mjs --if-needed`).
 
 | Source | Where it appears |
 | --- | --- |
-| `docs/manual/*.md` | `/docs/` pages, sidebar and pager |
+| `docs/manual/{en,ru,zh-CN}/*.md` | `/{locale}/docs/` pages, sidebar and pager |
+| `docs/manual/en/audio-analysis/` | `/{locale}/docs/audio-analysis/` under `en` (English-only agent reference) |
 | `docs/manual/assets/*.png` | copied to `public/manual-assets/` by `scripts/sync-assets.mjs` |
 | `video/` (Remotion) | the film embedded from YouTube; `npm run render:hero` is the source render |
 | running app captures | `public/images/analyzers/`, `sources/`, `export-popover.png` |
-| `docs/development/000_roadmap.md` | `/roadmap/` timeline |
-| `ACKNOWLEDGEMENTS.md` | `/acknowledgements/` |
+| `docs/development/000_roadmap.md` | `/{locale}/roadmap/` timeline |
+| `ACKNOWLEDGEMENTS.md` | `/{locale}/acknowledgements/` |
 | `package.json` | the download version |
 
 `public/manual-assets/` is generated and git-ignored. `scripts/sync-assets.mjs`
@@ -56,8 +57,12 @@ film.
 
 ## Notes
 
-- The deployment base is `/hey-listen`; internal links go through `src/lib/site.ts`.
-  The help build uses `/help` and `src/layouts/HelpLayout.astro` instead of the landing
+- Every page lives under `/{locale}/` (`en`, `ru`, `zh-CN`); `/` redirects to `/en/`.
+  `scripts/check-i18n.mjs` verifies the UI dictionaries, the manual trees and the
+  `locales.ts` copy.
+- The deployment base is `/hey-listen`; internal links go through `src/lib/site.ts` and
+  `src/lib/i18n.ts`. The help build uses `/help` and the manual tree under
+  `/help/{locale}/docs/`, with `src/layouts/HelpLayout.astro` instead of the landing
   chrome (`PUBLIC_HELP=1`).
 - `scripts/astro.mjs` disables Astro telemetry so builds work in CI and in a sandbox.
 - The manual link rewriter falls back to the chapter with the same number when a

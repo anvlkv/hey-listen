@@ -3,7 +3,9 @@ import Button from "../Button";
 import Icon from "../Icon";
 import type { Annotation } from "../../bindings/Annotation";
 import { invoke } from "../../lib/ipc";
-import { analyzerById, isAnalyzerId } from "../../state/analyzer";
+import { isAnalyzerId } from "../../state/analyzer";
+import { analyzerTitle } from "../../state/analyzer/catalog";
+import { useNsT, type Translate } from "../../lib/i18nT";
 import { annotationById, updateAnnotation } from "../../state/annotations";
 import { flushUiState } from "../../state/uiSync";
 import { annotationTimeText } from "../../lib/annotation";
@@ -18,6 +20,7 @@ import { annotationTimeText } from "../../lib/annotation";
  * values), Escape closes without saving.
  */
 export default function AnnotationWindow(props: { annotationId: string }): JSX.Element {
+  const t = useNsT("annotations");
   const annotation = () => annotationById(props.annotationId);
   // One-shot seed: the draft is an edit buffer, not a live view of the annotation.
   const [draft, setDraft] = createSignal(untrack(annotation)?.body ?? "");
@@ -50,15 +53,15 @@ export default function AnnotationWindow(props: { annotationId: string }): JSX.E
     <div class="annotation-window" data-testid="annotations.window">
       <Show
         when={annotation()}
-        fallback={<div class="annotations-empty">This annotation was deleted.</div>}
+        fallback={<div class="annotations-empty">{t("window.deleted")}</div>}
       >
         {(current) => (
           <>
             <div class="annotation-popout-header">
               <span class="annotation-popout-title">
-                {toolTitle(current())} · {annotationTimeText(current())}
+                {toolTitle(current(), t)} · {annotationTimeText(current())}
               </span>
-              <Button class="annotation-icon" aria-label="Close" onClick={close}>
+              <Button class="annotation-icon" aria-label={t("window.close")} onClick={close}>
                 <Icon name="xmark" />
               </Button>
             </div>
@@ -87,7 +90,7 @@ export default function AnnotationWindow(props: { annotationId: string }): JSX.E
                 data-testid="annotations.window.done"
                 onClick={commit}
               >
-                Done
+                {t("window.done")}
               </Button>
             </div>
           </>
@@ -98,8 +101,8 @@ export default function AnnotationWindow(props: { annotationId: string }): JSX.E
 }
 
 /** The heading's tool label: the analyzer's title, or "Timeline" for an unanchored annotation. */
-function toolTitle(annotation: Annotation): string {
+function toolTitle(annotation: Annotation, t: Translate): string {
   return annotation.tool && isAnalyzerId(annotation.tool)
-    ? analyzerById(annotation.tool).title
-    : "Timeline";
+    ? analyzerTitle(annotation.tool)
+    : t("row.timeline");
 }

@@ -1,0 +1,173 @@
+{
+  "tab": {
+    "emptyTitle": "与另一个项目对比",
+    "emptyHint": "对比需要两个项目，或一个已保存的对比。打开另一个窗口（文件 → 新窗口），然后在此选择它。",
+    "choose": "选择项目…",
+    "waiting": "正在等待参考项目…",
+    "retry": "重试",
+    "comparing": "正在对比…",
+    "comparingElapsed": "正在对比… {{seconds}} 秒",
+    "title": "对比：{{tool}} — {{a}} ↔ {{b}}",
+    "aFallback": "A",
+    "bFallback": "B"
+  },
+  "header": {
+    "compare": "对比：{{tool}}",
+    "aligned": "已对齐",
+    "gridsDiffer": "网格不同",
+    "filtersDiffer": "滤波器不同",
+    "referenceClosed": "参考项目已关闭",
+    "savedReference": "已保存的参考",
+    "referenceAria": "参考项目",
+    "savedOption": "已保存：{{name}}",
+    "noSourceOption": "{{name}}（无音源）",
+    "closedOption": "{{name}}（已关闭）",
+    "showReference": "显示参考",
+    "openReference": "打开参考",
+    "showReferenceTitle": "将参考项目的窗口置于最前",
+    "openReferenceTitle": "在独立窗口中打开参考项目",
+    "fineTune": "微调 B",
+    "reset": "重置",
+    "thisProject": "此项目",
+    "channelMix": "混音",
+    "channelLeft": "左",
+    "channelRight": "右",
+    "channelNumber": "声道 {{number}}"
+  },
+  "picker": {
+    "title": "对比对象…",
+    "close": "关闭",
+    "hint": "选择另一个已打开的项目，或此项目已保存的一个对比。每一侧保留自己的音源、滤波器、分析窗口和参数 — 对比只读。",
+    "saved": "已保存：{{name}}",
+    "savedHint": "“{{name}}”已打开 — 在上方选择它以重新实时连接（保存的快照保持不变）。",
+    "noSourceTitle": "此项目尚无音频源",
+    "filtered": "已滤波",
+    "empty": "没有其他打开的项目，此项目也没有已保存的对比。使用 文件 → 新窗口，然后再次对比。",
+    "noSource": "无音源",
+    "noWindow": "窗口 —"
+  },
+  "legend": {
+    "a": "A · {{name}}",
+    "b": "B · {{name}}",
+    "delta": "Δ (B − A)",
+    "thisProject": "此项目",
+    "reference": "参考"
+  },
+  "notices": {
+    "saved": "已保存的参考 — 来自上次保存对比的参考。选择一个实时项目以重新连接。",
+    "closed": "参考项目已关闭 — 正在显示最后结果。实时更新已停止。",
+    "clipped": "窗口不同 — 差值被裁剪到较短的窗口，另一侧的包络按此侧的分桶时间采样。",
+    "regridded": "参考音频随对比一起存储，因此已按此窗口的网格重新分析。",
+    "noFragment": "此已保存的参考没有存储音频（保存于 v8 之前），因此按它自己的网格显示。",
+    "update": "参考项目已打开，因此可以从它刷新对比。",
+    "updateAction": "从打开的参考更新",
+    "noMeeting": "平移后的窗口没有交集 — 请调整微调偏移",
+    "commonSpan": "差值覆盖公共区间 {{span}}",
+    "mismatchAligned": "两个结果共享同一网格，因此计算 B − A。",
+    "mismatchLine": "{{key}}：{{a}} → {{b}}",
+    "dismissAll": "全部忽略",
+    "dismiss": {
+      "saved": "忽略已保存参考通知",
+      "closed": "忽略参考已关闭通知",
+      "error": "忽略错误通知",
+      "span": "忽略公共区间通知",
+      "clipped": "忽略裁剪通知",
+      "mismatch": "忽略设置不同通知",
+      "regridded": "忽略重新网格化通知",
+      "no-fragment": "忽略无存储音频通知",
+      "update": "忽略更新参考通知"
+    },
+    "mismatch_other": "{{count}} 项设置不同 — 展开查看"
+  },
+  "readouts": {
+    "field": "字段",
+    "noComparable": "此窗口中没有可比较的值。",
+    "noDelta": "没有差值：{{reasons}}。",
+    "fields": {
+      "peak": "峰值",
+      "rms": "RMS",
+      "peakDb": "峰值 (dB)",
+      "rmsDb": "RMS (dB)",
+      "lufs": "整体响度",
+      "lra": "LRA"
+    }
+  },
+  "series": {
+    "deltaMean": "Δ 均值",
+    "maxAbs": "最大 |Δ|",
+    "pairs": "配对",
+    "correlation": "r",
+    "correlationTitle": "A 与 B 在匹配帧上的皮尔逊相关",
+    "deltaLine": "Δ 线",
+    "noResult": "此项目在该窗口没有结果。"
+  },
+  "spectrum": {
+    "bins": "频带",
+    "curve": "曲线",
+    "correlationTitle": "A 与 B 在匹配频带上的皮尔逊相关",
+    "curveTitle": "图表和 Δ 线所绘制的量",
+    "noSpectrum": "此项目在该窗口没有频谱。"
+  },
+  "waveform": {
+    "buckets": "分桶",
+    "peakA": "峰值 A",
+    "peakB": "峰值 B",
+    "aPeak": "A 峰值",
+    "bPeak": "B 峰值",
+    "legendNote": "每一侧锚定在自己的窗口起点；δ 平移参考",
+    "noWaveform": "此项目在该窗口没有波形。"
+  },
+  "events": {
+    "legendNote": "A 在上 · B 在下 · 连线 = 匹配 · 虚线 = 仅一侧",
+    "matched": "{{count}} 匹配",
+    "onlyA": "{{count}} 仅 A",
+    "onlyB": "{{count}} 仅 B",
+    "meanDt": "平均 |Δt| {{value}}",
+    "summary": "{{matched}} · {{onlyA}} · {{onlyB}}",
+    "kinds": {
+      "onsets": "起音",
+      "beats": "拍",
+      "downbeats": "强拍"
+    }
+  },
+  "matrix": {
+    "grid": "网格",
+    "legendNote": "A 和 B 共享一个颜色范围；Δ 以零为中心",
+    "noDelta": "没有差值。",
+    "noValues": "没有数值。",
+    "gridsDiffer": "网格不同 — A 和 B 分开绘制；没有 Δ。",
+    "noGrid": "此项目在该窗口没有网格。",
+    "bMinusA": "B − A"
+  },
+  "modulation": {
+    "amMean": "Δ AM 均值",
+    "amMax": "Δ AM 最大",
+    "fmMean": "Δ FM 均值",
+    "fmMax": "Δ FM 最大",
+    "empty": "此窗口中没有高于底噪的调制 — 扩大窗口，或选择电平或音高有变化的素材。",
+    "noSpectrum": "此项目没有调制频谱。",
+    "delta": "{{band}} Δ：均值 {{mean}} · 最大 |Δ| {{max}} · {{bins}} 个频带"
+  },
+  "notes": {
+    "matched": "匹配 {{count}}",
+    "onlyA": "仅 A {{count}}",
+    "onlyB": "仅 B {{count}}",
+    "meanDt": "平均 |Δt| {{value}}",
+    "legendNote": "A 在上 · B 在下 · 虚线 = 仅一侧",
+    "rowA": "仅 A",
+    "rowB": "仅 B",
+    "headers": {
+      "aStart": "A 起点",
+      "bStart": "B 起点",
+      "dt": "Δt",
+      "aDuration": "A 时长",
+      "bDuration": "B 时长",
+      "durationDelta": "Δ 时长",
+      "aRms": "A RMS",
+      "bRms": "B RMS",
+      "rmsDelta": "Δ RMS"
+    },
+    "empty": "此窗口中没有可对比的检测音符 — 降低 Gate 或扩大窗口。"
+  },
+  "referenceStrip": "参考 {{span}}"
+}

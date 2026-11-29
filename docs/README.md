@@ -4,17 +4,22 @@ Three areas, one owner per question:
 
 | Area | Question it answers | Audience |
 | --- | --- | --- |
-| [`manual/`](manual/) | How do I use the app? | Users |
+| [`manual/`](manual/en/) | How do I use the app? | Users |
 | [`development/`](development/) | What are we building, and what is next? | Contributors |
 | [`archive/`](archive/) | What did we decide, and why? | Reference |
 
-## [`manual/`](manual/) — using Hey Listen
+## [`manual/`](manual/en/) — using Hey Listen
 
 Chapter-by-chapter and task-oriented: every chapter is layered summary → the task →
 options and keys → agent → CLI, and illustrated with element screenshots from the same
-example project. The agent reference (`audio-analysis/`, a symlink to the packaged skill)
-is published with the manual, under *For agents*. Start at
-[`manual/README.md`](manual/README.md).
+example project. Start at [`manual/en/README.md`](manual/en/README.md).
+
+The manual ships in three locales with identical filenames and slugs:
+[`en/`](manual/en/), [`ru/`](manual/ru/), [`zh-CN/`](manual/zh-CN/). English is the
+source; `ru` and `zh-CN` are machine translations (`status: machine-translated`). The
+agent reference (`audio-analysis/`, a symlink to the packaged skill) is English-only and
+lives under `en/`, so the translated chapters link to it with a one-line notice.
+Screenshots stay shared at `manual/assets/`.
 
 ## [`development/`](development/) — building Hey Listen
 

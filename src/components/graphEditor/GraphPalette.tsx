@@ -1,6 +1,8 @@
 import { createSignal, For, onCleanup, Show, type JSX } from "solid-js";
 import { Panel } from "@dschz/solid-flow";
 import { paletteFor, type GraphScope, type NodeKindDef } from "../../lib/graph";
+import { nodeLabel } from "../../state/nodeLabels";
+import { useNsT } from "../../lib/i18nT";
 import { addNode } from "../../state/graph";
 import Icon from "../Icon";
 import ScrollArea from "../ScrollArea";
@@ -33,6 +35,7 @@ type GraphPaletteProps = {
  * released in place is a click (the button's `onClick` adds the node).
  */
 export default function GraphPalette(props: GraphPaletteProps): JSX.Element {
+  const t = useNsT("graphs");
   const [query, setQuery] = createSignal("");
   const [collapsed, setCollapsed] = createSignal(false);
   /** A palette press/drag is active; node tooltips are forced shut while it is. */
@@ -61,7 +64,8 @@ export default function GraphPalette(props: GraphPaletteProps): JSX.Element {
         kinds: needle
           ? group.kinds.filter(
               (def) =>
-                def.label.toLowerCase().includes(needle) || def.kind.toLowerCase().includes(needle),
+                nodeLabel(def.kind).toLowerCase().includes(needle) ||
+                def.kind.toLowerCase().includes(needle),
             )
           : group.kinds,
       }))
@@ -141,18 +145,18 @@ export default function GraphPalette(props: GraphPaletteProps): JSX.Element {
     >
       <div class="graph-palette-head">
         <Tooltip
-          label={collapsed() ? "Expand the node palette" : "Collapse the node palette"}
+          label={collapsed() ? t("palette.expand") : t("palette.collapse")}
           class="tooltip-grow"
         >
           <button
             type="button"
             class="graph-palette-toggle icon-btn"
             aria-expanded={!collapsed()}
-            aria-label={collapsed() ? "Nodes — expand palette" : "Nodes — collapse palette"}
+            aria-label={collapsed() ? t("palette.expandAria") : t("palette.collapseAria")}
             onClick={() => setCollapsed(!collapsed())}
           >
             <Icon name={collapsed() ? "angle-right" : "angle-down"} />
-            Nodes
+            {t("palette.title")}
           </button>
         </Tooltip>
       </div>
@@ -162,8 +166,8 @@ export default function GraphPalette(props: GraphPaletteProps): JSX.Element {
           <input
             type="text"
             class="graph-palette-search nodrag nopan"
-            placeholder="Search nodes…"
-            aria-label="Search nodes"
+            placeholder={t("palette.searchPlaceholder")}
+            aria-label={t("palette.searchLabel")}
             value={query()}
             onInput={(event) => setQuery(event.currentTarget.value)}
           />
@@ -172,7 +176,7 @@ export default function GraphPalette(props: GraphPaletteProps): JSX.Element {
           <For each={groups()}>
             {(group) => (
               <div class="graph-palette-group">
-                <div class="graph-palette-title">{group.category}</div>
+                <div class="graph-palette-title">{t(`categories.${group.category}`)}</div>
                 <div class="graph-palette-buttons">
                   <For each={group.kinds}>
                     {(def) => (
@@ -182,8 +186,8 @@ export default function GraphPalette(props: GraphPaletteProps): JSX.Element {
                           placement="right"
                           label={
                             def.hint
-                              ? `${def.label} — ${def.hint}. Click to add, or drag onto the canvas.`
-                              : `Add ${def.label}`
+                              ? t("palette.addHint", { label: nodeLabel(def.kind), hint: def.hint })
+                              : t("palette.add", { label: nodeLabel(def.kind) })
                           }
                         >
                           <button
@@ -202,7 +206,7 @@ export default function GraphPalette(props: GraphPaletteProps): JSX.Element {
                               addNode(props.graph, def);
                             }}
                           >
-                            {def.label}
+                            {nodeLabel(def.kind)}
                           </button>
                         </Tooltip>
                       </Show>
@@ -213,7 +217,7 @@ export default function GraphPalette(props: GraphPaletteProps): JSX.Element {
             )}
           </For>
           <Show when={groups().length === 0}>
-            <div class="graph-palette-title">No matching nodes</div>
+            <div class="graph-palette-title">{t("palette.noMatches")}</div>
           </Show>
         </ScrollArea>
       </Show>

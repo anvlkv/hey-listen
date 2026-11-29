@@ -2,6 +2,7 @@ import { SolidUplot } from "@dschz/solid-uplot";
 import { cursor } from "@dschz/solid-uplot/plugins";
 import { tooltip } from "./tooltipPlugins";
 import { Show } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Readout from "./Readout";
 import { createUplotZoom } from "./uplotZoom";
 import { mirrorCursor, syncView } from "./syncPlugins";
@@ -12,7 +13,6 @@ import ModulationNotes from "./ModulationNotes";
 import { verticalMarks, verticalRegions, type VerticalMark } from "./verticalMarkers";
 import {
   formatRate,
-  MOD_LEGEND_NOTE,
   MOD_REFERENCE_REGIONS,
   MOD_Y_RANGE,
   ModulationTooltip,
@@ -63,8 +63,16 @@ export default function ModulationView(props: {
   id: AnalyzerId;
   analysis: AnalysisHandle<AnyAnalysisResult>;
 }) {
+  const t = useAnalyzerT();
   const result = () => props.analysis.result() as ModulationResult | null;
   const zoom = createUplotZoom(MOD_GROUP);
+
+  /** The model's reference bands, named in the active language (drawn on the plot). */
+  const regions = () =>
+    MOD_REFERENCE_REGIONS.map((region, index) => ({
+      ...region,
+      label: t(index === 0 ? "modulation.regionFluctuation" : "modulation.regionRoughness"),
+    }));
 
   // Export the rendered AM/FM spectrum (M12).
   useUplotImage(() => props.id, zoom.instance);
@@ -114,37 +122,37 @@ export default function ModulationView(props: {
         <div class="analyzer-chart" data-testid="modulation.chart">
           <div class="analyzer-readouts">
             <Readout
-              label="AM top rate"
+              label={t("readout.amTopRate")}
               value={topAm() == null ? "—" : formatRate(topAm()!)}
               title="Strongest amplitude-modulation rate"
             />
             <Readout
-              label="AM depth"
+              label={t("readout.amDepth")}
               value={percent(value().amDepth)}
               title="(max − min) / (max + min) of the linear amplitude envelope"
             />
             <Readout
-              label="AM peak–trough"
+              label={t("readout.amPeakTrough")}
               value={readout(value().amPeakToTroughDb, "dB")}
               title="Range of the frame-RMS envelope over the window"
             />
             <Readout
-              label="FM top rate"
+              label={t("readout.fmTopRate")}
               value={topFm() == null ? "—" : formatRate(topFm()!)}
               title="Strongest pitch-modulation rate in the longest voiced run"
             />
             <Readout
-              label="FM peak–peak"
+              label={t("readout.fmPeakPeak")}
               value={readout(value().fmPeakToPeakCents, "¢", 0)}
               title="Peak-to-peak depth of the detrended pitch track, in cents"
             />
             <Readout
-              label="FM σ"
+              label={t("readout.fmStd")}
               value={readout(value().fmStdCents, "¢", 0)}
               title="Standard deviation of the detrended pitch track, in cents"
             />
             <Readout
-              label="FM run"
+              label={t("readout.fmRun")}
               value={
                 value().fmRunStartSecs == null
                   ? "—"
@@ -153,12 +161,12 @@ export default function ModulationView(props: {
               title="The voiced run the FM spectrum was measured over (source seconds)"
             />
             <Readout
-              label="Voiced"
+              label={t("readout.voiced")}
               value={`${(value().voicedFraction * 100).toFixed(0)}%`}
               title="Share of the window's pitch frames the detector found voiced"
             />
             <Readout
-              label="Range"
+              label={t("readout.range")}
               value={`${formatRate(value().effectiveModMinHz)} – ${formatRate(
                 value().effectiveModMaxHz,
               )}`}
@@ -172,34 +180,39 @@ export default function ModulationView(props: {
 
           <ChartLegend
             entries={[
-              { label: "AM (amplitude modulation)", color: chartTheme().series },
-              { label: "FM (pitch modulation, cents)", color: chartTheme().seriesMax },
+              { label: t("modulation.legendAm"), color: chartTheme().series },
+              { label: t("modulation.legendFm"), color: chartTheme().seriesMax },
               ...(value().amPeaks.length
-                ? [{ label: "AM peak rate", color: chartTheme().series, kind: "dashed" as const }]
+                ? [
+                    {
+                      label: t("modulation.legendAmPeak"),
+                      color: chartTheme().series,
+                      kind: "dashed" as const,
+                    },
+                  ]
                 : []),
               ...(value().fmPeaks.length
                 ? [
                     {
-                      label: "FM peak rate",
+                      label: t("modulation.legendFmPeak"),
                       color: chartTheme().seriesMax,
                       kind: "dashed" as const,
                     },
                   ]
                 : []),
-              { label: "model-sensitive band", color: chartTheme().grid, kind: "fill" as const },
+              {
+                label: t("modulation.legendBand"),
+                color: chartTheme().grid,
+                kind: "fill" as const,
+              },
             ]}
-            note={MOD_LEGEND_NOTE}
+            note={t("modulation.legendNote")}
           />
 
           <UplotChartPlot zoom={zoom} label={rangeLabel()} onWheel={zoom.wheel}>
             <Show
               when={plottable()}
-              fallback={
-                <div class="analyzer-empty">
-                  No modulation above the floor in this window — widen the analysis window, lower{" "}
-                  <strong>Min rate</strong>, or choose material with a changing level or pitch.
-                </div>
-              }
+              fallback={<div class="analyzer-empty">{t("modulation.empty")}</div>}
             >
               <Show when={activeThemeId()} keyed>
                 <SolidUplot
@@ -210,7 +223,7 @@ export default function ModulationView(props: {
                     tooltip(ModulationTooltip),
                     mirrorCursor(MOD_GROUP),
                     syncView(MOD_GROUP),
-                    verticalRegions(() => MOD_REFERENCE_REGIONS),
+                    verticalRegions(regions),
                     verticalMarks(peakMarks),
                   ]}
                   onCreate={zoom.onReady}
@@ -239,14 +252,14 @@ export default function ModulationView(props: {
                   axes={[
                     {
                       ...chartAxisStyle(),
-                      label: "modulation rate (Hz)",
+                      label: t("modulation.rateAxis"),
                       size: X_AXIS_SIZE,
                       space: FREQ_AXIS_SPACE,
                       values: rateAxisValues,
                     },
                     {
                       ...chartAxisStyle(),
-                      label: "relative level (dB)",
+                      label: t("modulation.levelAxis"),
                       size: Y_AXIS_SIZE,
                       space: Y_AXIS_SPACE,
                     },
@@ -260,15 +273,9 @@ export default function ModulationView(props: {
             <div class="analyzer-hint">
               <Show
                 when={value().fmRunStartSecs == null}
-                fallback={
-                  <>
-                    FM is blank: the analysed voiced run barely changes pitch (under 2 ¢ of spread),
-                    so no rate is reported.
-                  </>
-                }
+                fallback={<>{t("modulation.fmBlankSteady")}</>}
               >
-                FM is blank: no voiced run is long enough to measure. The AM spectrum is still
-                shown; lengthen the window or lower <strong>Min voiced run</strong>.
+                {t("modulation.fmBlankNoRun")}
               </Show>
             </div>
           </Show>

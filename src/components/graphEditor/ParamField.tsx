@@ -9,6 +9,8 @@ import type { ParamDef } from "../../lib/graph";
  */
 export default function ParamField(props: {
   param: ParamDef;
+  /** The localised parameter name; the static registry's `label` is the fallback. */
+  label?: string;
   value: number;
   onInput: (value: number) => void;
 }) {
@@ -24,7 +26,7 @@ export default function ParamField(props: {
 
   return (
     <label class="graph-param">
-      <span class="graph-param-label">{props.param.label}</span>
+      <span class="graph-param-label">{props.label ?? props.param.label}</span>
       <input
         class={`graph-param-input nodrag nopan num-drag${drag.dragging() ? " num-dragging" : ""}`}
         type="number"

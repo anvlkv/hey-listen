@@ -1,5 +1,6 @@
 import { createMemo, For, Show } from "solid-js";
 import { duration, level, span } from "../analyzer/noteMetricsFormat";
+import { useNsT } from "../../lib/i18nT";
 import type { PlotBox } from "../analyzer/chartGeometry";
 import { chartTheme } from "../../state/themes";
 import type { NoteMetric } from "../../bindings/NoteMetric";
@@ -30,6 +31,7 @@ export default function CompareNotes(props: {
   /** The relative display transform (M25.B). */
   time: CompareTime;
 }) {
+  const t = useNsT("compare");
   /* eslint-disable solid/reactivity -- both accessors are only read inside tracked scopes */
   const sides = compareSides<NoteMetricsResult>(() => props.comparison);
   /* eslint-enable solid/reactivity */
@@ -118,20 +120,23 @@ export default function CompareNotes(props: {
   return (
     <div class="analyzer-chart compare-chart" data-testid="compare.notes">
       <div class="analyzer-readouts">
-        <span class="compare-legend-a">Matched {diff()?.matched ?? "—"}</span>
-        <span class="compare-legend-b">Only A {diff()?.onlyA ?? "—"}</span>
-        <span class="compare-legend-b">Only B {diff()?.onlyB ?? "—"}</span>
+        <span class="compare-legend-a">
+          {t("notes.matched", { count: diff()?.matched ?? "—" })}
+        </span>
+        <span class="compare-legend-b">{t("notes.onlyA", { count: diff()?.onlyA ?? "—" })}</span>
+        <span class="compare-legend-b">{t("notes.onlyB", { count: diff()?.onlyB ?? "—" })}</span>
         <span>
-          mean |Δt|{" "}
-          {diff()?.meanAbsDt == null ? "—" : `${(diff()!.meanAbsDt! * 1000).toFixed(1)} ms`}
+          {t("notes.meanDt", {
+            value: diff()?.meanAbsDt == null ? "—" : `${(diff()!.meanAbsDt! * 1000).toFixed(1)} ms`,
+          })}
         </span>
       </div>
 
       <CompareLegend
         delta
-        aLabel={sides.a().project ?? "this project"}
-        bLabel={sides.b().project ?? "reference"}
-        note="A above · B below · dashed = one side only"
+        aLabel={sides.a().project ?? t("legend.thisProject")}
+        bLabel={sides.b().project ?? t("legend.reference")}
+        note={t("notes.legendNote")}
       />
 
       <CompareCanvas
@@ -147,15 +152,15 @@ export default function CompareNotes(props: {
           <thead>
             <tr>
               <th>#</th>
-              <th>A start</th>
-              <th>B start</th>
-              <th>Δt</th>
-              <th>A duration</th>
-              <th>B duration</th>
-              <th>Δduration</th>
-              <th>A RMS</th>
-              <th>B RMS</th>
-              <th>Δ RMS</th>
+              <th>{t("notes.headers.aStart")}</th>
+              <th>{t("notes.headers.bStart")}</th>
+              <th>{t("notes.headers.dt")}</th>
+              <th>{t("notes.headers.aDuration")}</th>
+              <th>{t("notes.headers.bDuration")}</th>
+              <th>{t("notes.headers.durationDelta")}</th>
+              <th>{t("notes.headers.aRms")}</th>
+              <th>{t("notes.headers.bRms")}</th>
+              <th>{t("notes.headers.rmsDelta")}</th>
             </tr>
           </thead>
           <tbody>
@@ -165,7 +170,7 @@ export default function CompareNotes(props: {
                   classList={{ "is-reference": row.kind !== "pair" }}
                   data-testid={`compare.notes.row.${index()}`}
                 >
-                  <td>{rowLabel(row, index())}</td>
+                  <td>{rowLabel(row, index(), t)}</td>
                   <td>{row.aStart == null ? "—" : span(row.aStart)}</td>
                   <td>{row.bStart == null ? "—" : span(row.bStart)}</td>
                   <td>{row.dt == null ? "—" : ms(row.dt)}</td>
@@ -182,8 +187,7 @@ export default function CompareNotes(props: {
         </table>
         <Show when={rows().length === 0}>
           <div class="analyzer-empty" data-testid="compare.notes.empty">
-            No detected notes to compare in this window — lower <strong>Gate</strong> or widen the
-            window.
+            {t("notes.empty")}
           </div>
         </Show>
       </div>

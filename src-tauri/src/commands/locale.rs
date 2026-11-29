@@ -19,5 +19,7 @@ pub fn initial_locale(app: AppHandle, candidates: Vec<String>) -> String {
 /// Change the active locale: persist it, rebuild the menu and broadcast `app:locale`.
 #[tauri::command]
 pub fn set_app_locale(app: AppHandle, locale: String) -> String {
-    i18n::set_app_locale(&app, &locale).to_string()
+    let chosen = i18n::set_app_locale(&app, &locale);
+    crate::commands::window::help::retarget_help_locale(&app, chosen);
+    chosen.to_string()
 }

@@ -10,7 +10,7 @@
  */
 import "./monitor";
 
-export { KIND_LABEL } from "./types";
+export { captureKindLabel } from "./types";
 export type { CaptureKind, SourceChoice } from "./types";
 export {
   devices,

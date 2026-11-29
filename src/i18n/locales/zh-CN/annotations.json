@@ -1,0 +1,46 @@
+{
+  "panel": {
+    "title": "批注",
+    "previous": "上一个批注",
+    "next": "下一个批注",
+    "add": "在分析窗口添加批注",
+    "addAria": "添加批注",
+    "collapse": "收起批注面板",
+    "collapseAria": "收起批注面板",
+    "empty": "还没有批注。用 + 在分析窗口添加一条，在时间轴的批注轨道上拖动出一段范围，或右键点击图表并选择“在此添加批注”。"
+  },
+  "row": {
+    "select": "选择此批注",
+    "analyzeSpan": "分析此区间",
+    "analyzeMoment": "分析此时刻",
+    "analyzeAria": "分析此批注",
+    "openChart": "打开“{{tool}}”图表",
+    "openChartAria": "打开图表",
+    "edit": "编辑",
+    "editAria": "编辑批注",
+    "popout": "在独立窗口中打开批注",
+    "popoutAria": "在独立窗口中打开批注",
+    "delete": "删除",
+    "deleteAria": "删除批注",
+    "annotation": "批注",
+    "timeline": "时间轴",
+    "collapse": "收起批注",
+    "expand": "展开批注"
+  },
+  "editor": {
+    "placeholder": "编写 Markdown — 第一行是标题",
+    "discard": "放弃编辑",
+    "discardTitle": "放弃编辑 (Esc)",
+    "save": "保存批注",
+    "saveTitle": "保存批注 (⌘/Ctrl+Enter)"
+  },
+  "window": {
+    "done": "完成",
+    "close": "关闭",
+    "deleted": "此批注已被删除。"
+  },
+  "hint": {
+    "move": "拖动以移动",
+    "resize": "拖动边缘以调整"
+  }
+}

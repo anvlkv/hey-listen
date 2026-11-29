@@ -5,6 +5,7 @@ import { listenThisWindow } from "../../lib/windowEvents";
 import { createEffect, createRoot, on } from "solid-js";
 import { PeakAccumulator } from "../../lib/waveform";
 import { METER_FLOOR_LINEAR } from "../../lib/format";
+import { translate } from "../../lib/i18nT";
 import type { CaptureInfo } from "../../bindings/CaptureInfo";
 import type { CaptureEvent } from "../../bindings/CaptureEvent";
 import { channel, channelFor } from "../analysis";
@@ -35,7 +36,7 @@ import {
   targetPid,
 } from "./signals";
 import { refreshDevices } from "./enumerate";
-import { KIND_LABEL, usesDevices, type CaptureKind } from "./types";
+import { captureKindLabel, usesDevices, type CaptureKind } from "./types";
 
 /**
  * Live-capture session engine (flexaudio sources): the growing PCM buffer, the
@@ -163,8 +164,8 @@ function appendChunk(target: Session, data: Float32Array) {
 
 function publish(source: Session, live: boolean) {
   setSource({
-    name: KIND_LABEL[source.kind],
-    detail: "live capture",
+    name: captureKindLabel(source.kind),
+    detail: translate("projects", "source.detailLive"),
     sampleRate: source.sampleRate,
     channels: source.channels,
     frames: source.frames,
@@ -310,7 +311,7 @@ export async function startCapture() {
   setCaptureError(null);
   setError(null);
   if (kind === "process" && targetPid() == null) {
-    setCaptureError("Choose an application to capture.");
+    setCaptureError(translate("errors", "capture.chooseApplication"));
     return;
   }
 

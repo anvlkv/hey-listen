@@ -1,4 +1,5 @@
 import { For, Show, createMemo } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import Readout from "./Readout";
 import ReframeMenu from "./ReframeMenu";
 import TimeSeriesChart, { type SecondaryTrack, type SeriesDrilldown } from "./TimeSeriesChart";
@@ -13,6 +14,7 @@ import type { HeatmapScale } from "./heatmapScale";
 import { coverage, seriesReadouts } from "./readouts";
 import { percentile, present } from "../../lib/percentiles";
 import { activeThemeId, chartTheme } from "../../state/themes";
+import { analyzerTitle } from "../../state/analyzer/catalog";
 import {
   analyzerById,
   toolOptions,
@@ -36,19 +38,6 @@ function effectivePitchRange(result: SeriesResult): string | null {
   return `${Math.round(pitch.effectiveMinF0Hz)}–${Math.round(pitch.effectiveMaxF0Hz)} Hz`;
 }
 
-/** Empty-state copy for a pitch chart: name the range that was actually searched. */
-function pitchEmptyHint(id: AnalyzerId, result: SeriesResult): string {
-  const range = effectivePitchRange(result) ?? "the detector's range";
-  const advice =
-    id === "pitchPyin"
-      ? "pYIN only searches that fixed window — use YIN or autocorrelation above 2 kHz."
-      : "Adjust Min f0 / Max f0 in the tool params to widen it.";
-  return (
-    "No voiced frames — the signal may be unpitched or polyphonic, or its fundamental " +
-    `may lie outside ${range}. ${advice}`
-  );
-}
-
 /**
  * A drill-down's domain, in its own unit, with the unit written **once**: the scale's
  * formatter appends it to every value, and a legend entry needs one short range.
@@ -62,16 +51,11 @@ function domainText(grid: DrilldownGrid, scale: HeatmapScale): string {
   return `${short(scale.min)} – ${short(scale.max)}${tail}`;
 }
 
-/** The tooltip / axis name of the confidence track the descriptor declares. */
-function confidenceLabel(kind: "voicing" | "periodicity"): string {
-  return kind === "voicing" ? "voicing probability" : "periodicity";
-}
-
-/** How a track's samples relate to time, for the legend's trailing fact. */
-const SAMPLING_NOTE: Record<NonNullable<SeriesViewConfig["sampling"]>, string> = {
-  "frame-centre": "one sample per frame centre",
-  block: "block samples",
-  step: "steps at each sample",
+/** How a track's samples relate to time, for the legend's trailing fact (catalogue key). */
+const SAMPLING_KEY: Record<NonNullable<SeriesViewConfig["sampling"]>, string> = {
+  "frame-centre": "oneSamplePerFrameCentre",
+  block: "blockSamples",
+  step: "stepsAtEachSample",
 };
 
 /**
@@ -91,10 +75,29 @@ export default function SeriesView(props: {
   id: AnalyzerId;
   analysis: AnalysisHandle<AnyAnalysisResult>;
 }) {
+  const t = useAnalyzerT();
   const view = () => analyzerById(props.id).view as SeriesViewConfig;
   const pitch = () => view().pitchDisplay;
   const result = () => props.analysis.result() as SeriesResult | null;
   const { zoom, menu, setMenu, openMenu } = useTimeChart(() => props.id);
+
+  /** The y-axis label (and the legend's primary mark) from the catalogue, with the
+   * descriptor's English copy as fallback. */
+  const yLabel = () => t(`view.${props.id}.yLabel`, { defaultValue: view().yLabel });
+  /** What a bounded scale means, localised (e.g. flatness 0 = tonal). */
+  const boundedMeaning = () =>
+    t(`view.${props.id}.boundedMeaning`, { defaultValue: view().boundedMeaning ?? "" });
+  /** The name of the confidence track the descriptor declares. */
+  const confidenceLabel = (kind: "voicing" | "periodicity") =>
+    kind === "voicing" ? t("legend.voicingProbability") : t("legend.periodicity");
+
+  /** Empty-state copy for a pitch chart: name the range that was actually searched. */
+  const pitchEmptyHint = (found: SeriesResult): string => {
+    const range = effectivePitchRange(found) ?? t("empty.detectorRange");
+    const advice =
+      props.id === "pitchPyin" ? t("empty.pitchAdvicePyin") : t("empty.pitchAdviceOther");
+    return `${t("empty.pitchNoVoiced", { range })} ${advice}`;
+  };
 
   const data = (): [number[], (number | null)[]] => timeSeriesData(result(), (r) => r.values);
 
@@ -117,7 +120,7 @@ export default function SeriesView(props: {
     return {
       label: confidenceLabel(display.confidence),
       values,
-      yLabel: "confidence (0–1)",
+      yLabel: t("legend.confidenceScale"),
       format: (value) => value.toFixed(2),
       stroke: chartTheme().seriesMax,
       yRange: [0, 1],
@@ -135,7 +138,7 @@ export default function SeriesView(props: {
       : [
           {
             value: threshold,
-            label: `confidence ${threshold.toFixed(2)} (guide)`,
+            label: t("legend.confidenceThreshold", { value: threshold.toFixed(2) }),
             scale: "y2",
           },
         ];
@@ -203,31 +206,34 @@ export default function SeriesView(props: {
   const pitchLegend = (): ChartLegendEntry[] => {
     const display = pitch();
     if (!display) return [];
-    const rows: ChartLegendEntry[] = [{ label: "f0", color: chartTheme().series }];
+    const rows: ChartLegendEntry[] = [{ label: t("legend.f0"), color: chartTheme().series }];
     if (display.confidence !== "none") {
       rows.push({ label: confidenceLabel(display.confidence), color: chartTheme().seriesMax });
     }
     if (display.confidenceThreshold != null && display.confidence !== "none") {
       rows.push({
-        label: `confidence guide ${display.confidenceThreshold.toFixed(2)}`,
+        label: t("legend.confidenceGuide", { value: display.confidenceThreshold.toFixed(2) }),
         color: chartTheme().reference,
         kind: "dashed",
       });
     }
     if (ambiguousCount() > 0) {
-      rows.push({ label: "octave-ambiguous frame", color: chartTheme().markerBeat });
+      rows.push({ label: t("legend.octaveAmbiguous"), color: chartTheme().markerBeat });
     }
     return rows;
   };
 
   /** An ordinary feature track's marks: its line, and the sampling model beside it. */
   const featureLegend = (): ChartLegendEntry[] => [
-    { label: view().yLabel, color: chartTheme().series, kind: view().fill ? "fill" : "line" },
+    { label: yLabel(), color: chartTheme().series, kind: view().fill ? "fill" : "line" },
   ];
 
   /** The legend's trailing fact: what a bounded scale means, and how it was sampled. */
   const legendNote = (): string | undefined =>
-    [view().boundedMeaning, view().sampling ? SAMPLING_NOTE[view().sampling!] : undefined]
+    [
+      view().boundedMeaning ? boundedMeaning() : undefined,
+      view().sampling ? t(`legend.${SAMPLING_KEY[view().sampling!]}`) : undefined,
+    ]
       .filter(Boolean)
       .join(" · ") || undefined;
 
@@ -236,19 +242,19 @@ export default function SeriesView(props: {
       {(r) => (
         <div class="analyzer-chart">
           <div class="analyzer-readouts">
-            <For each={seriesReadouts(r(), view().formatY)}>
+            <For each={seriesReadouts(r(), view().formatY, t)}>
               {(spec) => <Readout label={spec.label} value={spec.value} title={spec.title} />}
             </For>
             <Show when={pitch()}>
               <Readout
-                label="Voiced"
+                label={t("readout.voiced")}
                 value={`${(voicedShare(r()) * 100).toFixed(0)}%`}
                 title="Share of analysed frames with a detected pitch"
               />
               <Show when={effectivePitchRange(r())}>
                 {(range) => (
                   <Readout
-                    label="f0 range"
+                    label={t("readout.f0Range")}
                     value={range()}
                     title="The fundamental-frequency window the detector actually searched"
                   />
@@ -256,15 +262,15 @@ export default function SeriesView(props: {
               </Show>
               <Show when={confidenceMedian() != null}>
                 <Readout
-                  label="Confidence"
-                  value={`${confidenceMedian()!.toFixed(2)} median`}
+                  label={t("readout.confidence")}
+                  value={`${confidenceMedian()!.toFixed(2)}`}
                   title="Median per-frame confidence over voiced frames. Per-frame only — candidate probabilities are the drill-down heatmap below."
                 />
               </Show>
               <Show when={ambiguousFlags()}>
                 <Readout
-                  label="Ambiguous"
-                  value={`${ambiguousCount()} frames`}
+                  label={t("readout.ambiguous")}
+                  value={t("readout.frameCount", { count: ambiguousCount() })}
                   title="Voiced frames whose f0 has a comparable pitch candidate an octave away — drawn as rings on the track"
                 />
               </Show>
@@ -272,18 +278,17 @@ export default function SeriesView(props: {
             <Show when={view().context}>
               {(context) => (
                 <Readout
-                  label={context().label}
+                  label={t(`view.${props.id}.contextLabel`, { defaultValue: context().label })}
                   value={context().format(toolOptions[props.id]?.[context().option] ?? 0)}
-                  title={context().title}
+                  title={t(`view.${props.id}.contextTitle`, {
+                    defaultValue: context().title ?? "",
+                  })}
                 />
               )}
             </Show>
             <Show when={view().supportingTool}>
               {(tool) => (
-                <ToolLink
-                  id={tool()}
-                  title={`Open ${analyzerById(tool()).title} for the underlying data this track is derived from (same window and cursor)`}
-                />
+                <ToolLink id={tool()} title={t("tab.openTool", { title: analyzerTitle(tool()) })} />
               )}
             </Show>
           </div>
@@ -292,9 +297,7 @@ export default function SeriesView(props: {
               when={plottable()}
               fallback={
                 <div class="analyzer-empty">
-                  {pitch()
-                    ? pitchEmptyHint(props.id, r())
-                    : "No values in this window — widen the analysis window or change the FFT size."}
+                  {pitch() ? pitchEmptyHint(r()) : t("empty.noValues")}
                 </div>
               }
             >
@@ -302,7 +305,7 @@ export default function SeriesView(props: {
                 id={props.id}
                 zoom={zoom}
                 data={data()}
-                yLabel={view().yLabel}
+                yLabel={yLabel()}
                 formatY={view().formatY}
                 seriesStyle={view().style}
                 sampling={view().sampling}
@@ -329,8 +332,8 @@ export default function SeriesView(props: {
               note={
                 pitch()
                   ? ambiguousCount() > 0
-                    ? "per-frame confidence · rings mark octave-ambiguous frames"
-                    : "per-frame confidence"
+                    ? t("legend.perFrameConfidenceRings")
+                    : t("legend.perFrameConfidence")
                   : legendNote()
               }
             />

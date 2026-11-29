@@ -95,6 +95,8 @@ pub fn on_menu_event<R: Runtime>(app: &AppHandle<R>, event: &MenuEvent) {
         let locale = locale.to_string();
         tauri::async_runtime::spawn(async move {
             crate::i18n::set_app_locale(&handle, &locale);
+            // Keep an already-open manual on the same page in the new language.
+            crate::commands::window::help::retarget_help_locale(&handle, &locale);
         });
         return;
     }

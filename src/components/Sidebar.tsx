@@ -1,5 +1,6 @@
 import { createMemo, For, Match, Show, Switch, type JSX } from "solid-js";
 import { useTranslation } from "solid-i18next";
+import { useAnalyzerT } from "../lib/analyzerText";
 import Icon from "./Icon";
 import MarkdownHint from "./MarkdownHint";
 import ScrollArea from "./ScrollArea";
@@ -10,12 +11,8 @@ import { GRAPH_ICONS, VIEW_ICONS, type IconName } from "../lib/icons";
 import { markdownSummary } from "../lib/markdown";
 import { openTool, openSystem, openTools, toolById, type ToolDef } from "../state/workbench";
 import { subsystems } from "../state/subsystems";
-import {
-  ANALYZER_SECTIONS,
-  analyzersInSection,
-  matchesQuery,
-  type AnalyzerDef,
-} from "../state/analyzer";
+import { ANALYZER_SECTIONS, analyzersInSection, type AnalyzerDef } from "../state/analyzer";
+import { analyzerDescription, analyzerTitle, sectionLabel } from "../state/analyzer/catalog";
 import { activeTab, isAnalyzerTab, isGraphTab, isSourcesTab } from "../state/activityBar";
 import { analyzerQuery, setAnalyzerQuery } from "../state/sidebarSearch";
 
@@ -41,16 +38,6 @@ type SidebarTool = ToolDef & { hint: JSX.Element; icon: IconName };
 /** How much copy a row's hover hint keeps, in plain characters. */
 const HINT_CHARS = 280;
 
-// Analyzers carry markdown `about` copy (what it shows, when to use it). The hint keeps
-// its first paragraphs, formatted; the full copy lives in the tab's About popover.
-const toTool = (def: AnalyzerDef): SidebarTool => ({
-  id: def.id,
-  title: def.title,
-  description: def.description,
-  hint: <MarkdownHint source={markdownSummary(def.about, HINT_CHARS)} />,
-  icon: VIEW_ICONS[def.view.kind],
-});
-
 /** The two graph editors as Sidebar cards (the activity bar's `graph` tab). */
 const graphTools = (): SidebarTool[] =>
   (["filter", "synth"] as const).map((id) => {
@@ -67,8 +54,33 @@ function parentLabel(t: (key: string) => string, parent: string): string {
 }
 
 export default function Sidebar(props: { style?: JSX.CSSProperties }) {
+  // `t` is the shell catalogue (sidebar chrome); `ta` the analyzer catalogue (about copy).
   const [t] = useTranslation();
-  const matches = (def: AnalyzerDef) => matchesQuery(def, analyzerQuery());
+  const ta = useAnalyzerT();
+
+  // Analyzers carry markdown `about` copy (what it shows, when to use it). The hint keeps
+  // its first paragraphs, formatted; the full copy lives in the tab's About popover.
+  const toTool = (def: AnalyzerDef): SidebarTool => ({
+    id: def.id,
+    title: analyzerTitle(def.id),
+    description: analyzerDescription(def.id),
+    hint: (
+      <MarkdownHint
+        source={markdownSummary(ta(`about.${def.id}`, { defaultValue: def.about }), HINT_CHARS)}
+      />
+    ),
+    icon: VIEW_ICONS[def.view.kind],
+  });
+
+  /** The search matches the localised title and description as well as the keywords. */
+  const matches = (def: AnalyzerDef) => {
+    const needle = analyzerQuery().trim().toLowerCase();
+    if (!needle) return true;
+    const haystack = [analyzerTitle(def.id), analyzerDescription(def.id), ...def.keywords]
+      .join(" ")
+      .toLowerCase();
+    return needle.split(/\s+/).every((term) => haystack.includes(term));
+  };
 
   const section = () => {
     const active = activeTab();
@@ -144,9 +156,7 @@ export default function Sidebar(props: { style?: JSX.CSSProperties }) {
                     </div>
                   }
                 >
-                  <div class="sidebar-subtitle">
-                    {section() ? t(`section.${section()!.id}`) : ""}
-                  </div>
+                  <div class="sidebar-subtitle">{section() ? sectionLabel(section()!.id) : ""}</div>
                   <Tools tools={sectionTools()} />
                 </Show>
               }

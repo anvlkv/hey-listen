@@ -47,7 +47,8 @@ thread with debounced auto-run.
 
 `docs/` is organised into three areas — see [`docs/README.md`](docs/README.md):
 
-- [`docs/manual/`](docs/manual/) — how to use the app, chapter by chapter.
+- [`docs/manual/en/`](docs/manual/en/) — how to use the app, chapter by chapter (`ru/` and
+  `zh-CN/` are the translated trees).
 - [`docs/development/`](docs/development/) — compact, current notes; start with the
   [roadmap](docs/development/000_roadmap.md).
 - `docs/archive/` — frozen design history. Do not edit it; write the current answer

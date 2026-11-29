@@ -1,0 +1,33 @@
+---
+import { marked } from "marked";
+
+import { locales, type AppLocale } from "../../i18n/locales";
+import { tl } from "../../i18n/ui";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { readRepoFile } from "../../lib/repo";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as AppLocale;
+const t = (key: Parameters<typeof tl>[1]) => tl(locale, key);
+
+const source = readRepoFile("ACKNOWLEDGEMENTS.md")
+  .replace(/^#\s+.+\r?\n/, "")
+  .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2190}-\u{21FF}]|\u{FE0F}/gu, "");
+
+const html = marked.parse(source, { gfm: true, async: false });
+---
+
+<BaseLayout title={t("ack.metaTitle")} description={t("ack.metaDescription")} locale={locale}>
+  <section class="page-hero container">
+    <p class="eyebrow">{t("ack.eyebrow")}</p>
+    <h1>{t("ack.title")}</h1>
+    <p>
+      {t("ack.bodyBefore")}<code>ACKNOWLEDGEMENTS.md</code>{t("ack.bodyAfter")}
+    </p>
+  </section>
+
+  <section class="container prose prose--wide" set:html={html}></section>
+</BaseLayout>

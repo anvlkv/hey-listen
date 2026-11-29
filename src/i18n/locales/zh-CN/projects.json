@@ -1,0 +1,455 @@
+{
+  "project": {
+    "untitled": "未命名项目"
+  },
+  "tabs": {
+    "system": "子系统 · {{label}}",
+    "systemFallback": "子系统",
+    "table": "{{label}} · {{rows}}",
+    "tableFallback": "表格",
+    "rowCount_other": "{{count}} 行"
+  },
+  "menu": {
+    "changeReference": "更换参照…",
+    "compareWith": "与…比较",
+    "popOut": "弹出为窗口",
+    "closeTab": "关闭标签页",
+    "exportJson": "导出数据（JSON）…",
+    "exportCsv": "导出数据（CSV）…",
+    "exportPng": "导出图表（PNG）…",
+    "exportAll": "导出所有已打开的分析…"
+  },
+  "source": {
+    "add": "添加音频",
+    "replace": "替换音源",
+    "heroHint": "打开文件、从麦克风 / 系统 / 应用录制，或构建合成器 — 它会成为时间轴。",
+    "openFile": "打开音频文件",
+    "openFileAria": "打开音频文件",
+    "openSynth": "打开合成图…",
+    "watching": "监视中",
+    "storageBadge": "{{label}} · 监视中",
+    "length": "长度",
+    "lengthHint": "渲染长度，单位为秒（上下拖动以更改）",
+    "liveHint": "图更改时就地覆盖合成器音源，以便分析跟随",
+    "live": "实时",
+    "liveRendering": "渲染中",
+    "liveOn": "开",
+    "liveOff": "关",
+    "liveCap": "实时模式限制为 {{seconds}} 秒 — 更长请使用“渲染”",
+    "render": "渲染",
+    "rendering": "正在渲染…",
+    "synthName": "合成器",
+    "fallbackName": "音源",
+    "detailProject": "项目音频",
+    "detailFile": "文件",
+    "detailSynth": "fundsp 合成",
+    "detailLive": "实时采集"
+  },
+  "kinds": {
+    "file": "音频文件",
+    "mic": "麦克风",
+    "system": "系统音频",
+    "process": "应用",
+    "mix": "麦克风 + 系统",
+    "synth": "合成器（图）"
+  },
+  "live": {
+    "device": "设备",
+    "systemDefault": "系统默认",
+    "application": "应用",
+    "chooseApp": "选择应用…",
+    "refreshApps": "刷新应用列表",
+    "refreshAppsAria": "刷新应用",
+    "micDefault": "麦克风：默认",
+    "systemDefaultDevice": "系统：默认",
+    "micDevice": "麦克风设备",
+    "systemDevice": "系统设备",
+    "inputGain": "输入增益",
+    "gain": "增益",
+    "level": "电平",
+    "levelLive": "输入电平 — 实时",
+    "levelPlain": "输入电平",
+    "startIn": "开始于",
+    "startHint": "开始录制前的延迟，单位为秒（上下拖动以更改）",
+    "stopAfter": "停止于",
+    "stopHint": "这么多秒后自动停止（0 = 直到手动停止）；上下拖动以更改",
+    "cancel": "取消 ({{seconds}})",
+    "record": "录制",
+    "resume": "继续",
+    "pause": "暂停",
+    "resumeAria": "继续录制",
+    "pauseAria": "暂停录制",
+    "stop": "停止",
+    "stopAria": "停止录制"
+  },
+  "storage": {
+    "aria": "此项目如何存储音频",
+    "embedded": "内嵌",
+    "embeddedHint": "采样保存在项目文件内部。",
+    "linked": "链接",
+    "linkedHint": "项目指向音频文件 — 请将它们放在一起。",
+    "liveLink": "实时链接",
+    "liveLinkHint": "指向文件，并在文件更改时重新加载。",
+    "linkBlocked": "替换音源以进行链接。",
+    "dialogTitle": "存储此音频",
+    "dialogSubtitle": "选择项目如何保留其采样",
+    "dialogOpen": "打开",
+    "cancel": "取消",
+    "close": "关闭"
+  },
+  "brokenLink": {
+    "title": "链接的音频缺失",
+    "saving": "正在保存此项目",
+    "opened": "项目在缺少音频的情况下打开",
+    "blurbSave": "无法读取此项目链接的文件。请重新定位它，或保存已在内存中的音频。",
+    "blurbOpen": "无法读取此项目链接的文件，因此时间轴为空。定位它以恢复音频。",
+    "locate": "定位文件…",
+    "locateHint": "再次选择音频；项目将链接到它。",
+    "embed": "内嵌此音频",
+    "embedHint": "将已在内存中的采样保存到项目文件内。",
+    "cancelHintSave": "保持项目未保存。",
+    "cancelHintOpen": "保留空的时间轴。"
+  },
+  "export": {
+    "heading": "导出音频",
+    "hero": "项目音源的分析窗口，保存为文件。",
+    "range": "范围",
+    "format": "格式",
+    "formatAria": "导出格式",
+    "depth": "位深",
+    "depthAria": "导出位深",
+    "channels": "声道",
+    "channelsAria": "导出声道",
+    "channel": "声道",
+    "channelAria": "导出声道",
+    "allChannels": "所有声道",
+    "mono": "下混（单声道）",
+    "single": "单个声道",
+    "applyFilter": "应用滤波图",
+    "applyFilterHint": "对导出的音频应用滤波图（独立于应用的滤波器开关）",
+    "composeFilterHint": "构建滤波图以导出滤波后的音频",
+    "outputChannels_other": "图中 {{count}} 个输出声道",
+    "run": "导出音频…",
+    "exporting": "正在导出…",
+    "peak": "峰值 {{value}}",
+    "clipped": "削波",
+    "openFirst": "请先在音源中打开或录制一个源。"
+  },
+  "about": {
+    "blurb": "采集、滤波和分析音频 — 来自文件、实时输入和合成。基于 Tauri、SolidJS 和 Rust DSP 构建。",
+    "build": "构建",
+    "app": "应用",
+    "projectFormat": "项目格式",
+    "commit": "提交",
+    "buildLabel": "构建",
+    "updates": "更新",
+    "unavailable": "不可用",
+    "acknowledgements": "基于 Tauri、SolidJS 和 Rust 构建，感谢 ACKNOWLEDGEMENTS.md 中列出的每一位开源维护者。",
+    "viewAcknowledgements": "查看致谢",
+    "fontAwesomeLicense": "Font Awesome 许可证：",
+    "foot": "完整致谢见代码仓库。",
+    "close": "关闭",
+    "tagline": "音频分析工作台",
+    "dirty": "{{commit}}（已修改）"
+  },
+  "updates": {
+    "checking": "正在检查更新…",
+    "upToDate": "Hey Listen {{version}} 已是最新。",
+    "available": "版本 {{version}} 可用（当前为 {{current}}）。",
+    "downloadingPercent": "正在下载… {{percent}}%",
+    "downloadingSize": "正在下载… {{size}}",
+    "ready": "更新已安装。重启 Hey Listen 以使用它。",
+    "idle": "仅在你请求时安装更新。",
+    "install": "下载并安装",
+    "restart": "立即重启",
+    "check": "检查更新…"
+  },
+  "cli": {
+    "title": "命令行工具",
+    "subtitle": "安装 {{name}} 以用于脚本和 CI",
+    "blurb": "将此应用捆绑的命令行工具复制到你的用户 bin 文件夹。它与应用保持同步，因此更新 Hey Listen 也会更新它。",
+    "status": "状态",
+    "reading": "正在读取安装状态…",
+    "installedAt": "安装于：",
+    "notInstalled": "未安装。将安装到：",
+    "appVersion": "应用版本 {{version}}",
+    "recorded": "安装自 {{version}}",
+    "noRecorded": "无记录版本",
+    "stale": "已安装的副本与此应用不匹配。请更新它以安装捆绑的 {{version}}。",
+    "onPath": "安装文件夹在 PATH 中 — 可在终端中运行 {{name}}。",
+    "notOnPath": "安装文件夹不在 PATH 中 — 请添加它，或使用完整路径运行 {{name}}。",
+    "install": "安装",
+    "update": "更新",
+    "repair": "修复",
+    "installing": "正在安装…",
+    "removing": "正在移除…",
+    "uninstall": "卸载",
+    "installed": "已安装到 {{path}}。",
+    "removed": "命令行工具已移除。",
+    "nothing": "未安装任何内容。",
+    "close": "关闭"
+  },
+  "shortcuts": {
+    "title": "键盘快捷键",
+    "hint": "选择“编辑”以录制新组合键。Escape 取消，Backspace 取消绑定。",
+    "resetAll": "全部重置",
+    "searchPlaceholder": "搜索快捷键…",
+    "native": "系统菜单",
+    "nativeScope": "由系统菜单固定",
+    "default": "默认",
+    "current": "当前",
+    "modified": "已修改",
+    "edit": "编辑",
+    "pressKeys": "请按键…",
+    "scopes": {
+      "global": "全局",
+      "timeline": "时间轴",
+      "workbench": "工作区",
+      "graph": "图",
+      "annotations": "批注",
+      "dialog": "对话框"
+    },
+    "nativeLabels": {
+      "newProject": "新建项目",
+      "openProject": "打开项目…",
+      "save": "保存",
+      "saveAs": "另存为…",
+      "newWindow": "新窗口",
+      "manual": "Hey Listen 手册",
+      "quit": "退出"
+    },
+    "notice": {
+      "modifiers": "仅修饰键不是快捷键 — 请再按一个键。",
+      "unbound": "已取消绑定 {{title}}。",
+      "reserved": "{{key}} 保留用于导航。",
+      "cannotUse": "该键不能用于快捷键。",
+      "usedBy": "已被“{{title}}”使用。",
+      "bound": "已将 {{title}} 绑定到 {{binding}}。",
+      "resetAll": "所有快捷键已重置为默认值。"
+    }
+  },
+  "log": {
+    "filter": "筛选…",
+    "filterAria": "筛选",
+    "level": "级别",
+    "follow": "跟随",
+    "followTitle": "滚动到最新记录",
+    "copy": "复制",
+    "copied": "已复制",
+    "openFolder": "打开日志文件夹",
+    "openFolderTitle": "在文件管理器中显示日志文件",
+    "truncated": "正在显示文件末尾。",
+    "empty": "暂无日志行。",
+    "levels": {
+      "trace": "跟踪",
+      "debug": "调试",
+      "info": "信息",
+      "warn": "警告",
+      "error": "错误"
+    }
+  },
+  "confirm": {
+    "discardTitle": "放弃更改？",
+    "discardMessage": "你有未保存的更改。要放弃它们吗？",
+    "replaceTitle": "替换音源？",
+    "replaceMessage": "替换当前音源会丢弃现有音频。"
+  },
+  "notices": {
+    "firstProject": "这是文件夹中的第一个项目。",
+    "lastProject": "这是文件夹中的最后一个项目。"
+  },
+  "commands": {
+    "categories": {
+      "Transport": "播放",
+      "Timeline": "时间轴",
+      "Navigate": "导航",
+      "Annotations": "批注",
+      "Graph": "图",
+      "App": "应用"
+    },
+    "undo": {
+      "title": "撤销"
+    },
+    "redo": {
+      "title": "重做"
+    },
+    "transport_playPause": {
+      "title": "播放 / 暂停"
+    },
+    "transport_stop": {
+      "title": "停止"
+    },
+    "transport_loop": {
+      "title": "循环"
+    },
+    "transport_seekBack": {
+      "title": "后退"
+    },
+    "transport_seekForward": {
+      "title": "前进"
+    },
+    "transport_seekBack10x": {
+      "title": "后退 10×"
+    },
+    "transport_seekForward10x": {
+      "title": "前进 10×"
+    },
+    "transport_seekFrameBack": {
+      "title": "后退一帧"
+    },
+    "transport_seekFrameForward": {
+      "title": "前进一帧"
+    },
+    "transport_returnToStart": {
+      "title": "回到开头"
+    },
+    "transport_jumpToEnd": {
+      "title": "跳到结尾"
+    },
+    "transport_windowPrevious": {
+      "title": "上一个分析窗口"
+    },
+    "transport_windowNext": {
+      "title": "下一个分析窗口"
+    },
+    "transport_setWindowStartHere": {
+      "title": "在此设置窗口起点"
+    },
+    "transport_setWindowEndHere": {
+      "title": "在此设置窗口终点"
+    },
+    "transport_followPlayhead": {
+      "title": "切换跟随播放头"
+    },
+    "timeline_zoomToWindow": {
+      "title": "缩放到窗口"
+    },
+    "timeline_fitAll": {
+      "title": "适应全部"
+    },
+    "timeline_zoomIn": {
+      "title": "放大"
+    },
+    "timeline_zoomOut": {
+      "title": "缩小"
+    },
+    "annotations_addAtPlayhead": {
+      "title": "在播放头添加批注"
+    },
+    "annotations_togglePanel": {
+      "title": "切换批注面板"
+    },
+    "annotations_analyzeSelected": {
+      "title": "分析所选批注"
+    },
+    "annotations_editSelected": {
+      "title": "编辑所选批注"
+    },
+    "annotations_deleteSelected": {
+      "title": "删除所选批注"
+    },
+    "navigate_commandPalette": {
+      "title": "命令面板"
+    },
+    "navigate_keyboardShortcuts": {
+      "title": "键盘快捷键"
+    },
+    "navigate_nextRegion": {
+      "title": "选择下一个批注"
+    },
+    "navigate_previousRegion": {
+      "title": "选择上一个批注"
+    },
+    "navigate_focusAnalyzerSearch": {
+      "title": "聚焦分析器搜索"
+    },
+    "navigate_nextWorkbenchTab": {
+      "title": "下一个工作区标签页"
+    },
+    "navigate_previousWorkbenchTab": {
+      "title": "上一个工作区标签页"
+    },
+    "navigate_activateWorkbenchTab1": {
+      "title": "激活工作区标签页 1"
+    },
+    "navigate_activateWorkbenchTab2": {
+      "title": "激活工作区标签页 2"
+    },
+    "navigate_activateWorkbenchTab3": {
+      "title": "激活工作区标签页 3"
+    },
+    "navigate_activateWorkbenchTab4": {
+      "title": "激活工作区标签页 4"
+    },
+    "navigate_activateWorkbenchTab5": {
+      "title": "激活工作区标签页 5"
+    },
+    "navigate_activateWorkbenchTab6": {
+      "title": "激活工作区标签页 6"
+    },
+    "navigate_activateWorkbenchTab7": {
+      "title": "激活工作区标签页 7"
+    },
+    "navigate_activateWorkbenchTab8": {
+      "title": "激活工作区标签页 8"
+    },
+    "navigate_activateWorkbenchTab9": {
+      "title": "激活工作区标签页 9"
+    },
+    "graph_renderSynth": {
+      "title": "渲染合成器"
+    }
+  },
+  "mcp": {
+    "label": "MCP",
+    "title": "Model Context Protocol 服务器（让 AI 代理驱动应用）",
+    "server": "MCP 服务器",
+    "enabled": "启用",
+    "enabledHint": "在回环端口上将 Hey Listen 作为 MCP 工具提供",
+    "port": "端口",
+    "listening": "正在监听 {{endpoint}}",
+    "notListening": "未监听",
+    "off": "关闭",
+    "clientConfig": "客户端配置",
+    "appBinary": "应用二进制",
+    "copy": "复制",
+    "copied": "已复制",
+    "hint": "将其添加到 MCP 客户端设置中：应用条目需要 Hey Listen 正在运行，heylisten-mcp 可独立工作。"
+  },
+  "appearance": {
+    "label": "外观",
+    "title": "界面缩放与主题",
+    "uiScale": "界面缩放",
+    "textSize": "文字大小",
+    "decrease": "减小界面字号",
+    "increase": "增大界面字号",
+    "theme": "主题",
+    "mode": "模式",
+    "modeName": "{{mode}}模式",
+    "modes": {
+      "auto": "自动",
+      "dark": "深色",
+      "light": "浅色"
+    },
+    "darkTheme": "深色主题",
+    "lightTheme": "浅色主题",
+    "darkSlotAria": "深色槽主题",
+    "lightSlotAria": "浅色槽主题",
+    "themes": "主题",
+    "importHint": "导入 .heyltheme 文件",
+    "importAria": "导入主题",
+    "exportHint": "导出当前主题",
+    "exportAria": "导出主题",
+    "deleteBuiltin": "内置主题无法删除",
+    "deleteHint": "删除当前主题",
+    "deleteAria": "删除主题",
+    "revealHint": "显示主题文件夹",
+    "revealAria": "显示主题文件夹",
+    "imported": "已导入“{{name}}”。",
+    "exported": "已导出“{{name}}”。",
+    "deleted": "主题已删除。",
+    "importFailed": "导入失败：{{message}}",
+    "exportFailed": "导出失败：{{message}}",
+    "deleteFailed": "删除失败：{{message}}"
+  }
+}

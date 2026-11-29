@@ -1,8 +1,10 @@
 import { createSignal, For, Show, untrack } from "solid-js";
+import { useAnalyzerT } from "../../lib/analyzerText";
 import type { SavedComparisonInfo } from "../../bindings/SavedComparisonInfo";
 import Hint from "../Hint";
 import Popover from "../Popover";
-import { analyzerById, type AnalyzerId } from "../../state/analyzer";
+import type { AnalyzerId } from "../../state/analyzer";
+import { analyzerTitle } from "../../state/analyzer/catalog";
 import type { CompareTargetDto } from "../../state/compare/types";
 import {
   refreshCompareSaved,
@@ -21,6 +23,7 @@ import { openCompare, openCompareSaved } from "../../state/compare/views";
  * the full dialog (also reachable from the tab menu) is [`ComparePicker`].
  */
 export default function CompareMenu(props: { id: AnalyzerId }) {
+  const t = useAnalyzerT();
   // The tool id is fixed for a mounted tab, so read it once (the handlers run on events).
   const tool = untrack(() => props.id);
   const [targets, setTargets] = createSignal<CompareTargetDto[]>([]);
@@ -39,17 +42,17 @@ export default function CompareMenu(props: { id: AnalyzerId }) {
 
   return (
     <Popover
-      label="Compare"
-      title="Open a new comparison"
+      label={t("compare.label")}
+      title={t("compare.title")}
       icon="code-compare"
       panelClass="pop-panel-compare"
       testid={`analyzer.compare.${props.id}`}
       onOpen={() => void load()}
     >
-      <div class="compare-menu-title">Compare {analyzerById(tool).title} with…</div>
+      <div class="compare-menu-title">{t("compare.heading", { tool: analyzerTitle(tool) })}</div>
       <Show
         when={!ready() || targets().length > 0 || saved().length > 0}
-        fallback={<Hint>Open another project window to compare.</Hint>}
+        fallback={<Hint>{t("compare.openOtherProject")}</Hint>}
       >
         <div class="compare-menu-list">
           <For each={targets()}>
@@ -59,13 +62,13 @@ export default function CompareMenu(props: { id: AnalyzerId }) {
                 class="compare-menu-item"
                 data-testid={`analyzer.compare.target.${target.label}`}
                 disabled={!target.ready}
-                title={target.ready ? undefined : "This project has no audio source yet"}
+                title={target.ready ? undefined : t("compare.noSource")}
                 onClick={() => void openCompare(tool, target.label)}
               >
                 <span class="compare-menu-name">{target.name}</span>
                 <span class="compare-menu-meta">
                   {targetWindowLabel(target)}
-                  {target.hasFilter ? " · filtered" : ""}
+                  {target.hasFilter ? t("compare.filtered") : ""}
                 </span>
               </button>
             )}
@@ -78,14 +81,16 @@ export default function CompareMenu(props: { id: AnalyzerId }) {
                 data-testid={`analyzer.compare.saved.${info.id}`}
                 onClick={() => void openCompareSaved(tool, undefined, info)}
               >
-                <span class="compare-menu-name">Saved: {info.referenceName}</span>
+                <span class="compare-menu-name">
+                  {t("compare.savedPrefix", { name: info.referenceName })}
+                </span>
                 <span class="compare-menu-meta">{savedWindowLabel(info)}</span>
               </button>
             )}
           </For>
         </div>
       </Show>
-      <Hint>Each side keeps its own settings; the comparison is read-only.</Hint>
+      <Hint>{t("compare.eachSideKeeps")}</Hint>
     </Popover>
   );
 }

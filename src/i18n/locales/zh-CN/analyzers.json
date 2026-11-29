@@ -1,0 +1,539 @@
+{
+  "about": {
+    "waveform": "**显示什么。** 信号随时间的形状——其外包络——以及该窗口的峰值与 RMS 电平（dBFS）。\n\n**为什么用。** 一眼看出削波、静音、电平突变和瞬态。它绘制的是*处理后*的信号（声道选择、滤波器以及任何重采样），因此与播放和其他工具听到的一致。满量程分桶在绘图边缘标记，读数会统计它们。\n\n**联动频谱图。** 打开它可在波形下方堆叠频谱图：电平、瞬态和频谱内容共用一条时间轴，于是包络上看到的变化可以追溯到造成它的频带。",
+    "levels": "**显示什么。** 处理后信号的峰值与 RMS 电平，既有线性幅度也有 dBFS。\n\n**为什么用。** 快速检查是否有音频、是否未削波、是否在合理范围内。它就是不带绘图的波形工具，因此在长窗口上依然很快。",
+    "frameRms": "**显示什么。** 信号的幅度包络：连续短帧的 RMS 电平，单位为 dBFS。\n\n**为什么用。** 在不使用 EBU R128 的 400 毫秒平滑的情况下跟踪一段叫声或一句话的响度——适合短音符、呼吸和电平变化。与*响度（瞬时）*不同，它是纯幅度度量（无 K 加权），因此与波形的 RMS 一致。设置**门限**可把远低于窗口峰值的帧变为空隙（0 = 关闭）。",
+    "spectrum": "**显示什么。** 窗口内平均的频谱——各频率的电平——于是稳定的音调凸显为峰值。\n\n**为什么用。** 找出信号的主要频率、看噪声落在哪里，或比较不同录音。拖选可缩放，悬停可看指针下的频率与电平。\n\n**图层。** *平均*是均值；*最小*和*最大*显示每个频率上最安静与最响的帧。共享的 FFT 大小、跳步、窗、声道和频率范围均生效。\n\n**频率标度。** 选择线性或对数 Hz，或听觉 **Bark** / **ERB** 轴。刻度随之以该单位显示，光标仍报告物理频率，*频带参考线*可标出倍频程或临界频带。\n\n**峰值。** 显著的局部极大值以 Hz 标注（只标最响的几个——为每个 FFT 分箱的抖动加标签毫无意义）。\n\n**等响曲线。** 选择 *phon* 电平以叠加参考曲线，表示纯音在各频率上达到等响所需的电平。曲线单位为 **dB SPL**，而频谱为 **dBFS**，因此画在独立的右轴上，仅在频谱已校准时对齐。",
+    "spectrogram": "**显示什么。** 频率在侧边，时间横向，颜色表示电平（dBFS）。\n\n**为什么用。** 跟踪能量如何移动——瞬态、谐波和噪声——并一眼看出声音是稳定还是在变化。共享的 FFT 设置生效；工具内控制设定显示的动态范围。\n\n**轮廓。** *质心*和*滚降*可叠加以描绘频谱的质心以及大部分能量所在的频率以下。*音高*叠加来自同一窗口 pYIN 分析的 F0 轨迹（单独一次引擎运行，并非由热图导出），*谐波*则把其中位 F0 的倍数画成细线。\n\n**频率标度。** 选择线性或对数 Hz，或听觉 **Bark** / **ERB** 轴；频率标签以该单位显示，光标仍报告 Hz。\n\n**等响曲线。** 选择 *phon* 电平以读取光标频率处纯音所需的参考电平（dB SPL）。热图本身为 dBFS，因此两种标度分开显示。",
+    "melSpectrogram": "**显示什么。** 对数梅尔能量的时间 × 频带热图，频带按听觉方式间隔——低频处更密。\n\n**为什么用。** 它比普通频谱图更贴近感知，是语音与音乐模型的常见起点。在此选择频带数；共享的 FFT 大小与跳步生效。",
+    "mfcc": "**显示什么。** 每一时刻的几个系数，概括频谱的形状——大致是其*音色*。\n\n**为什么用。** 把整个频谱压缩成少量数字，便于比较声音，也是语音与音乐模型的常见特征。前几个系数承载主要形状；需要更细的细节就增加。",
+    "chromagram": "**显示什么。** 十二行，每音级一行（C 到 B），音符的每个八度折入同一行。\n\n**为什么用。** 无需在谐波中跋涉即可读取和弦、调性和和声。有调性音乐显示清晰的各行；打击乐和噪声则散布在所有行。",
+    "spectralCentroid": "**显示什么。** 频谱能量平均所在之处——其*质心*——作为随时间变化的单一频率。\n\n**为什么用。** 快速的亮度与音色轨迹：对镲片、擦音和明亮混音上升，对低音和暗淡素材下降。便于比较两段录音的音色。设置**门限**可将静音前导与环境声排除在测量之外（0 = 关闭）。",
+    "spectralFlux": "**显示什么。** 频谱从一个时刻到下一个时刻变化了多少；尖峰标记起音。\n\n**为什么用。** 揭示音符与鼓击，是起音和速度工具背后的信号。是看声音本身中的节奏（而非节拍网格）的好方法。",
+    "spectralRolloff": "**显示什么。** 所选比例的能量所在频率以下——默认为 85%。\n\n**为什么用。** 另一种亮度度量：对重低音或有调性素材低而平稳，对噪声和明亮混音高。提高比例可深入到高频尾部。",
+    "spectralFlatness": "**显示什么。** 0 到 1 的分数：接近 0 表示清晰的音调，接近 1 表示噪声。\n\n**为什么用。** 将有调性片段与噪声片段分开——适合查找嘶声、呼吸、镲片和有音高的段落。",
+    "spectralContrast": "**显示什么。** 对每个倍频程频带，最强峰值高出该频带噪声底多少，以 dB 计。\n\n**为什么用。** 高值表示强谐波；低值表示宽而噪的频带。有助于区分音乐、语音与噪声。",
+    "spectralBandwidth": "**显示什么。** 频谱围绕其质心的宽度，单位为 Hz。\n\n**为什么用。** 单一音调时窄，噪声和密集混音时宽——衡量声音复杂或饱满程度的简单指标。",
+    "spectralEntropy": "**显示什么。** 无序度分数：能量集中在少数频率时低，散布在许多频率时高。\n\n**为什么用。** 把干净的音调与和弦同噪声和拥挤的素材分开。可与*平坦度*一起读取。",
+    "spectralCrest": "**显示什么。** 最强频率相对平均值突出多少，逐时刻计。\n\n**为什么用。** 对尖锐的有调性频谱高，对平坦噪声接近 1——适合在噪声床中发现有调性事件。",
+    "harmonicRatio": "**显示什么。** f0 搜索范围内**最大归一化自相关**，从 0 到 1——信号在最佳匹配延迟处重复的强度。\n\n**它不是什么。** 它*不是*以 dB 计的 HNR。宽带噪声仍可能得分很高（某个延迟会相关），而逐周期抖动或失谐几乎不影响它。用*频谱平坦度*看噪声性，并把每音的 *HNR* 代理当作同一相关分数，而非 dB 比值。\n\n**为什么用。** 对持续的有音高音符和元音接近 1，对嘶声和清音接近 0。在下方设置预期基频范围，并用**门限**排除背景帧。",
+    "zeroCrossingRate": "**显示什么。** 信号改变符号的频率，以 0 到 1 的比率表示。\n\n**为什么用。** 区分噪声或高频内容与低音的经典线索，也用于区分浊音与清音。还助于将有调性素材与打击乐分开。",
+    "modulation": "**显示什么。** 同一**调制率**轴上的两个频谱：*幅度*包络的频谱（AM——颤音、呼吸、脉动）和*音高*轨迹的残差频谱（以音分计，FM——颤音、震音）。单一速率不够：缓慢的呼吸与快速震音可以共存，两个峰都会出现在这里。\n\n**为什么用。** 区分快速幅度抖动与快速音高震音，读出它们的速率与深度，并比较各自存在的强度。读数给出两侧的最高速率、AM 深度与峰谷范围，以及 FM 段的跨度与音分深度。\n\n**工作原理。** AM 频谱来自逐帧 RMS 包络（线性幅度、去趋势、Hann 窗、补零 FFT）。FM 频谱来自**最长的浊音段**：限范围 YIN，围绕中位数转换为音分，再作同样的去趋势与 FFT。可分析的速率被限制在较慢分析速率的约 45%，因此报告的是有效范围而非静默混叠；当没有足够长的段时，FM 一半为空。FM 一半还需要*非阶梯式*的音分轨迹：只停留在少数量化电平的段会报告 `fmReliable: 0` 且无 FM 速率，而不是凭空制造颤音。稳定的段是可靠的，只是不报告速率。\n\n**每音符。** 打开**每音符**可对每个检测到的音符段运行同样的测量，并在窗口结果旁列出其自身的 AM 速率、深度和 FM 速率。",
+    "pitchPyin": "**显示什么。** 随时间变化的基频（感知音高）；清音时刻留空。\n\n**为什么用。** 三种音高工具中最可靠者，是单声部旋律或语音的良好默认。相较普通 YIN，平滑使它更平稳、更不易发生八度跳变。\n\n**范围。** 像其他音高跟踪器一样在下方设置 f0 范围；搜索不限于 2 kHz（默认 50–2000 Hz 只是起点）。\n\n**可靠性。** 仅由少数浊音帧得出的中位数不是音高：低于 **8 个浊音帧**时结果的 `f0Reliable` 为 false，摘要省略中位数。信任轨迹前先读 `voicedFrames` / `voicedFraction`。\n\n**置信度。** 轨迹在第二条固定的 0–1 轴上绘制检测器的**逐帧置信度**；虚线 0.5 是阅读参考，不是检测器的判定阈值。pYIN 还报告**候选分布**：图下的热图显示每帧各半音分箱候选的概率，存在可比八度外候选的帧会在 f0 轨迹上被圈出。",
+    "pitchYin": "**显示什么。** 每个时刻的音高估计，帧间无平滑。\n\n**为什么用。** 比 pYIN 快，在干净素材上往往相近，但可能跳八度。下方调整 f0 范围与阈值以换取灵敏度或稳定性；此检测器不限于 2 kHz。\n\n**可靠性。** 低于 **8 个浊音帧**时 `f0Reliable` 为 false，摘要省略中位数；先检查 `voicedFrames` / `voicedFraction`。",
+    "pitchAutocorr": "**显示什么。** 通过把信号与其延迟副本比较得到的音高。\n\n**为什么用。** 对强周期性声音廉价而可靠，但对预期范围敏感。在下方设置该范围，噪声或变化素材上优先用 pYIN。\n\n**可靠性。** 低于 **8 个浊音帧**时 `f0Reliable` 为 false，摘要省略中位数；先检查 `voicedFrames` / `voicedFraction`。",
+    "noteMetrics": "**显示什么。** 音频的**音符段**：每个高于幅度门限的连续段及其起止、时长、前后静音、RMS 与峰值电平，以及一段短的归一化包络。摘要卡给出音符/空隙计数与中位时长；表格列出每个音符。\n\n**为什么用。** 计数叫声或音节、测量空隙长度、比较音符间电平，而无需用眼读包络。门限为 `max(门限底, 窗口峰值 − 门限)` 并带迟滞，因此安静背景噪声不会劈开音符。设置**音节间隙**还可跨短空隙把音符归为`音节`；幅度属于音节，而非单个音符。与**幅度包络**（`frameRms`）对照可看门限所见；*响度（瞬时）*是 400 毫秒 R128 块，会抹开短叫声。\n\n**嗓音质量代理（每音符）。** *抖动*是音符线性去趋势 YIN f0 轨迹在音分上的散布；*闪烁*是其帧 RMS 在 dB 上的散布；*HNR* 是 0–1 自相关周期性的均值（`harmonic_ratio`），不是以 dB 计的 HNR。它们是**代理**，不是临床度量，当音符太短或太清时留空。\n\n**不是标注。** 这些是**检测到的音频音符**，不是项目用户撰写的标注（右侧栏的 Markdown 标注）。",
+    "tempo": "**显示什么。** 以 BPM 计的速度估计、置信度分数，以及找到的节拍网格。\n\n**为什么用。** 为剪辑或检查演奏提供起始网格。最适合稳定、打击性素材；稀疏或自由演奏的音乐可能被读成一半或两倍速度。",
+    "onsets": "**显示什么。** 频谱通量包络中的峰值：频谱急剧变化的时刻。检测器**无门限**，因此噪声也会产生事件（安静的现场录音上大约每秒九个）。\n\n**为什么用。** 快速交叉检查起音与瞬态。对于带起止与时长、经门限的段，用**音符段**（`noteMetrics`）；对于精细包络本身，用**幅度包络**（`frameRms`）。",
+    "downbeats": "**显示什么。** 节拍时间，其中可能开始小节的拍标记为强拍。\n\n**为什么用。** 为有节奏的音乐提供小节网格，便于对齐循环、剪切或音符。有清晰底鼓时效果最好；在下方设置每小节拍数。",
+    "loudnessIntegrated": "**显示什么。** 该窗口的一个响度值（LUFS），按 EBU R128 / ITU-R BS.1770 方法测量——包括跳过近静音的*门控*。\n\n**为什么用。** 流媒体平台会归一化到这个数（常为 −14 LUFS），因此它告诉你素材相对其他内容听起来有多响。",
+    "loudnessMomentary": "**显示什么。** 响度在窗口内的变化，−14 LUFS 标为**流媒体参考**（非通用目标）。当前分析块长度在图旁注明。\n\n**为什么用。** 发现电平变化、下陷和动态。默认使用短的 400 毫秒块（EBU R128）；选择自定义窗口可获得固定、不重叠的块。",
+    "loudnessRange": "**显示什么。** 窗口内安静与响亮段之间的跨度，单位为 LU。\n\n**为什么用。** 范围高表示动态大；范围低表示压缩、均匀的素材。适合匹配混音的感觉或检查母带。",
+    "criticalBands": "**显示什么。** 把频谱积分到临界频带（耳朵可分辨的带宽）的时间 × 频带热图。每行一个频带，y 轴以其中心频率（Hz）标注。\n\n**为什么用。** 按听觉方式分组能量，使能量在频谱上的分布比密集频谱图更易读。选择 *Bark* 标度（Zwicker / MPEG 惯例）或 *ERB* 标度（Moore–Glasberg 响度模型使用）。共享的 FFT 大小、跳步、窗、声道和频率范围生效。",
+    "loudness": "**显示什么。** 每个分析帧的感知响度：以 sone 计的 `N` 和以 phon 计的 `LN`，来自 ERB 轴上的稳态 Moore–Glasberg 模型（ISO 532-2 家族）。摘要报告 N5（被超过 5% 时间的响度——上尾百分位）、均值与最大值。\n\n**不是 EBU R128。** *积分 LUFS*、*响度（瞬时）*和*响度范围*工具以 LUFS/LU 测量节目电平。本工具估计声音*听起来*有多响，是另一种模型，数值不可互换。\n\n**校准很重要。** *校准*为 0 时输入**未校准**，sone 是相对值。设为满量程正弦的 dB SPL 可读取绝对 sone 与 phon。这是已发表的近似，而非 ISO 符合性声明。",
+    "specificLoudness": "**显示什么。** 比响度 `N'(z)` 的时间 × ERB 频带热图：每个频带贡献多少响度。纵轴为 ERB 率（Cam）；每行以其频带中心频率（Hz）标注，色条以 sone/Cam 报告强度（线性密度，以对数色标显示）。\n\n**为什么用。** 它显示感知响度*来自*频谱何处——明亮的高频声音其比响度在上部行被推高，而低沉的隆隆声位于底部。它是*响度（sone/phon）*工具积分成总值的分布，因此二者共享同一模型与校准。\n\n**不是 EBU R128。** LUFS 工具测量节目电平；这是 Moore–Glasberg 感知模型。*校准*为 0 时数值为相对（未校准）。",
+    "sharpness": "**显示什么。** 每个分析帧的感知锐度（acum），由比响度分布计算：分布向高频部分加权，因此在相同响度下明亮声音比暗淡低频声音得分更高。1 kHz 参考音约为 1 acum。图下面板把每帧分解为各频带贡献。\n\n**为什么用。** 锐度把沉闷的重击与刺耳、金属或嘶嘶声区分开，而频谱质心等物理亮度度量只能近似。\n\n**校准很重要。** *校准*为 0 时输入**未校准**，数值为相对值。设为满量程正弦的 dB SPL 可读取绝对 acum，与响度模型共享校准。这是对感知量的有文献近似，而非对任何标准的符合性声明。",
+    "roughness": "**显示什么。** 每个分析帧的感知粗糙度（asper）：快速拍频能量的刺耳、嗡嗡特质。声音被分成临界频带，各频带包络在 **70 Hz** 附近滤波，结果跨频带与频率加权。1 kHz 音在 60 dB SPL、以 70 Hz 作 100% 幅度调制时约为 1 asper；稳定载波约为 0。图下面板显示各频带贡献，以及光标帧的频带 × 速率网格。\n\n**为什么用。** 它把刺耳、嗡嗡或粗糙的声音——卷舌的「r」、失真、低吼——与频谱相同的平滑声音区分开。缓慢脉动属于*波动强度*，不在此。\n\n**校准很重要。** *校准*为 0 时输入**未校准**，数值为相对值；设为满量程正弦的 dB SPL 可读取绝对 asper，并让安静声音得分更低。这是对感知量的有文献频带包络近似，而非对任何标准的符合性声明。",
+    "fluctuationStrength": "**显示什么。** 每个分析帧的感知波动强度（vacil）：声音缓慢的脉动或摇摆。它与*粗糙度*是同一频带包络模型，只是调制滤波器下移到 **4 Hz**。1 kHz 音在 60 dB SPL、以 4 Hz 作 100% 幅度调制时约为 1 vacil；稳定载波约为 0。图下面板显示各频带贡献，以及光标帧的频带 × 速率网格。\n\n**为什么用。** 它评估颤音、隆隆机械和远处直升机——慢到不显粗糙、却快到会脉动的波动。快速拍频属于*粗糙度*。\n\n**校准很重要。** *校准*为 0 时输入**未校准**，数值为相对值；设为满量程正弦的 dB SPL 可读取绝对 vacil，并让安静声音得分更低。这是对感知量的有文献频带包络近似，而非对任何标准的符合性声明。",
+    "masking": "**显示什么。** 窗口的平均频谱，叠加其**空谷阈值** `Tq(f)` 与**全局掩蔽阈值** `Tg(i)`，画在电平面板上。`Tg` 将 `Tq` 与每个有声调及无调性掩蔽者的贡献（按 Bark 距离散布）组合。其下独立 **SMR** 面板绘制 `SMR(i) = L(i) − Tg(i)`，带 `0 dB` 阈值线和自己的 y 轴；被掩蔽的分箱（`SMR < 0`）也画成频谱与 `Tg` 之间的条带。\n\n**为什么用。** 它回答哪些成分在邻域下可能听不见——响亮成分旁的安静分音，或低于空谷阈值的能量。\n\n**模型与校准。** 这是 MPEG 风格编解码掩蔽模型，不是人类检测的通用预测器。`Tq` 始终为 dB SPL：*校准*为 0 时频谱**未校准**（dBFS），两种标度在构造上混合，因此设为满量程正弦的 dB SPL 以获得绝对读数。",
+    "tonality": "**显示什么。** 每个分析帧中，频谱功率落在**有调性**分箱的比例：`H = E_tonal / E_total`（0–1）。有调性分箱即*掩蔽*工具也当作掩蔽者的局部极大值，因此二者共享一条检测规则。纯音接近 1；宽带噪声接近 0。\n\n**有文献的代理，而非标准。** 没有单一通用的「调性」数值：其值完全取决于如何检测有调性线。这是一个简单、可重复的频带能量比，不是标准化感知度量，数值上不可与之互换。用它在相同设置下把一个窗口与另一个比较。\n\n**校准**只是把每个电平平移相同量，因此不改变比值；未校准的运行仍照那样标注，以与其他感知工具一致。",
+    "spatial": "**显示什么。** 每个分析帧的**归一化通道间相关** `ρ_LR`，以及窗口的**中** `(L + R) / 2` 与**侧** `(L − R) / 2` RMS（dBFS）。相关接近 1 表示通道承载同一信号（居中、近似单声道声像）；接近 0 表示无关（宽阔、去相关的立体声）；负值表示反相运动。\n\n**仅立体声。** 本工具在共享声道选择器**之前**读取**左右通道**，因此*声道*参数不适用，单声道源无结果。滤波器仍在每个通道上独立运行。\n\n**声学线索，而非宽度模型。** 中/侧能量与通道间相关描述立体声结构。感知宽度还取决于播放配置与听音室，因此不要把 ρ 读作宽度分数。"
+  },
+  "params": {
+    "waveform": {
+      "dbScale": {
+        "label": "dB 标度",
+        "help": "以 dBFS 绘制包络（0 dBFS 在顶部），而非线性幅度。"
+      },
+      "linkedPair": {
+        "label": "联动频谱图",
+        "help": "把频谱图堆叠在波形下方，共用一条时间轴——联动的主诊断视图。"
+      }
+    },
+    "spectrum": {
+      "showMean": { "label": "平均层" },
+      "showMin": { "label": "最小层" },
+      "showMax": { "label": "最大层" },
+      "frequencyScale": {
+        "label": "频率标度",
+        "help": "线性或对数 Hz，或听觉 Bark / ERB 轴。刻度以所选单位显示；光标仍报告 Hz。",
+        "options": { "0": "线性 Hz", "1": "对数 Hz", "2": "Bark", "3": "ERB" }
+      },
+      "bandGuides": {
+        "label": "频带参考线",
+        "help": "在频谱后标出倍频程或听觉临界频带边界。",
+        "options": { "0": "关闭", "1": "倍频程频带", "2": "Bark 频带", "3": "ERB 频带" }
+      },
+      "phonLevel": {
+        "label": "等响",
+        "help": "在该 phon 电平叠加等响参考（dB SPL）。默认关闭；仅在频谱已校准时可比。",
+        "options": { "0": "关闭" }
+      }
+    },
+    "spectrogram": {
+      "frequencyScale": {
+        "label": "频率标度",
+        "help": "线性或对数 Hz，或听觉 Bark / ERB 轴。频率标签以所选单位显示；光标仍报告 Hz。",
+        "options": { "0": "线性 Hz", "1": "对数 Hz", "2": "Bark", "3": "ERB" }
+      },
+      "showCentroid": { "label": "质心", "help": "在热图上以轮廓叠加频谱质心（频谱的质量中心）。" },
+      "showRolloff": {
+        "label": "滚降",
+        "help": "在热图上以轮廓叠加频谱滚降频率（85% 的能量在其下）。"
+      },
+      "showPitch": {
+        "label": "音高轨迹",
+        "help": "把同一窗口 pYIN 分析的 F0 轨迹作为虚线轮廓叠加在热图上。默认关闭：会在频谱图之外再运行音高检测器。"
+      },
+      "showHarmonics": { "label": "谐波", "help": "把中位 F0 的倍数标为细的水平线。" },
+      "phonLevel": {
+        "label": "等响",
+        "help": "读取光标频率处等响参考电平（dB SPL）。默认关闭。",
+        "options": { "0": "关闭" }
+      }
+    },
+    "modulation": {
+      "detrend": { "options": { "0": "仅均值", "1": "线性" } }
+    },
+    "criticalBands": {
+      "scale": { "options": { "0": "Bark", "1": "ERB" } }
+    },
+    "loudnessMomentary": {
+      "windowMs": { "options": { "0": "EBU R128（400 毫秒）" } }
+    }
+  },
+  "palette": {
+    "title": "命令面板",
+    "hint": "搜索命令、工具和打开的标签页。Enter 运行高亮行。",
+    "placeholder": "输入命令或工具…",
+    "commands": "命令",
+    "tools": "工具",
+    "openTabs": "打开的标签页",
+    "empty": "没有匹配的命令或工具。",
+    "graph": "图"
+  },
+  "tab": {
+    "computing": "计算中…",
+    "cancel": "取消",
+    "cancelTitle": "停止此次运行并保留上次结果",
+    "progress": "{{title}} 进度",
+    "toolParams": "工具参数",
+    "toolParamsOnly": "仅此工具",
+    "sharedInToolbar": "共享参数位于工具栏。",
+    "about": "关于 {{title}}",
+    "openTool": "打开 {{title}} 查看该轨迹的底层数据（相同窗口与光标）",
+    "busyComputing": "计算中",
+    "busyRecomputing": "重新计算中"
+  },
+  "shared": {
+    "heading": "共享参数",
+    "synced": "在所有工具间同步",
+    "fftSize": "FFT 大小",
+    "fftHelp": {
+      "512": "最短窗口：最快、时间分辨率最好（适合瞬态），但频率分箱粗——较低的分音和邻近分音会糊在一起。",
+      "1024": "比 512 更细的频率分箱，同时保持响应；适合语音和打击性素材。",
+      "2048": "平衡的默认值——频率细节与时间分辨率的良好折中。",
+      "4096": "更细的频率细节；较长的窗口会平滑快速瞬态。最适合持续音调。",
+      "8192": "最细的频率分辨率；最长的窗口会模糊瞬态。最适合稳定的低频或谐波内容。"
+    },
+    "hop": "跳步 / 重叠",
+    "window": "窗",
+    "windowLabel": "窗函数",
+    "analysisRate": "分析速率",
+    "analysisRateLabel": "分析采样率",
+    "randomized": "随机重叠",
+    "randomizedHelp": "对偏移半个跳步的第二 STFT 求平均（打破帧网格）",
+    "frequencyRange": "频率范围",
+    "frequencyRangeHelp": "把频谱工具限制在该 Hz 范围（0 Hz 最大值表示到奈奎斯特）。音高工具在工具参数中使用自己的 Min f0 / Max f0。",
+    "minFreq": "最低频率（Hz）",
+    "maxFreq": "最高频率（Hz）",
+    "nyquist": "奈奎斯特",
+    "hint": "0 Hz 最大值 = 奈奎斯特。频带限制适用于频谱工具。",
+    "hopOptions": {
+      "p25": {
+        "label": "75% 重叠（跳步 ¼）",
+        "help": "最多时间细节和最平滑的频谱图，代价约 4× 计算。良好默认。"
+      },
+      "p50": { "label": "50% 重叠（跳步 ½）", "help": "时间分辨率与计算平衡——常见的 STFT 默认。" },
+      "p75": { "label": "25% 重叠（跳步 ¾）", "help": "更省、时间分辨率更粗：每秒帧数更少。" },
+      "p100": {
+        "label": "无重叠（跳步 1）",
+        "help": "帧数最少、最省；仅当只关心平均/长期结果时使用。"
+      }
+    },
+    "windowFns": {
+      "hann": {
+        "label": "Hann",
+        "help": "约 4 个分箱的主瓣，旁瓣低（约 −31 dB）。通用默认，尤其配合 50–75% 重叠。"
+      },
+      "hamming": {
+        "label": "Hamming",
+        "help": "主瓣宽度与 Hann 相近但旁瓣更低（约 −43 dB）；适合相邻音调电平不同时。"
+      },
+      "blackman": {
+        "label": "Blackman",
+        "help": "主瓣最宽（约 6 个分箱），旁瓣极低（约 −57 dB）；适合强音调会掩蔽邻近弱成分时。"
+      },
+      "rectangular": {
+        "label": "矩形",
+        "help": "无渐变：主瓣最窄（最佳频率分辨率）但泄漏最高（约 −13 dB）。用于瞬态或整周期帧。"
+      }
+    },
+    "rates": {
+      "source": { "label": "源速率", "help": "以源自身速率分析——无重采样、无额外开销。" },
+      "r22050": {
+        "label": "22 050 Hz",
+        "help": "速率减半：分析更快，奈奎斯特上限 11 025 Hz——适合语音和话音频带工作。"
+      },
+      "r44100": { "label": "44 100 Hz", "help": "重采样到 CD 速率——适合比较以不同速率录制的源。" },
+      "r48000": { "label": "48 000 Hz", "help": "重采样到 48 kHz——适合比较以不同速率录制的源。" }
+    }
+  },
+  "model": {
+    "heading": "模型参数",
+    "applies": "适用于所有匹配的工具",
+    "minF0": "Min f0",
+    "maxF0": "Max f0",
+    "calibration": "校准",
+    "f0Hint": "音高工具的 f0 搜索范围。",
+    "calibrationHint": "0 dB SPL = 未校准；绝对单位需要一个值。"
+  },
+  "readout": {
+    "peak": "峰值",
+    "rms": "RMS",
+    "peakLin": "峰值（线性）",
+    "rmsLin": "RMS（线性）",
+    "duration": "时长",
+    "integrated": "积分",
+    "loudnessRange": "响度范围",
+    "frames": "帧",
+    "hop": "跳步",
+    "rate": "速率",
+    "frame": "帧",
+    "min": "最小",
+    "max": "最大",
+    "time": "时间",
+    "freq": "频率",
+    "level": "电平",
+    "grid": "网格",
+    "scale": "标度",
+    "model": "模型",
+    "calibration": "校准",
+    "value": "值",
+    "contour": "轮廓",
+    "refAtCursor": "光标处参考",
+    "fft": "FFT",
+    "voiced": "浊音",
+    "f0Range": "f0 范围",
+    "confidence": "置信度",
+    "ambiguous": "歧义",
+    "clipped": "削波",
+    "tempo": "速度",
+    "onset": "起音",
+    "beats": "节拍",
+    "downbeats": "强拍",
+    "notes": "音符",
+    "gaps": "空隙",
+    "totalGap": "总空隙",
+    "longestGap": "最长空隙",
+    "medianNote": "中位音符",
+    "medianGap": "中位空隙",
+    "gate": "门限",
+    "smr": "SMR",
+    "masked": "被掩蔽",
+    "maskers": "掩蔽者",
+    "maskersValue": "{{count}}（{{tonal}} 个有调性）",
+    "amTopRate": "AM 最高速率",
+    "amDepth": "AM 深度",
+    "amPeakTrough": "AM 峰–谷",
+    "fmTopRate": "FM 最高速率",
+    "fmPeakPeak": "FM 峰–峰",
+    "fmStd": "FM σ",
+    "fmRun": "FM 段",
+    "range": "范围",
+    "n5": "N5",
+    "n50": "N50",
+    "n95": "N95",
+    "mean": "均值",
+    "n5Level": "N5 电平",
+    "spl": "SPL",
+    "frameCount_other": "{{count}} 帧",
+    "bucketCount_other": "{{count}} 桶",
+    "binCount_other": "{{count}} 个分箱"
+  },
+  "empty": {
+    "noAudioTitle": "没有可分析的音频",
+    "noAudioHint": "在「来源」中打开文件、录音或渲染合成——分析会出现在这里。",
+    "noAudioHintOverlay": "在「来源」中打开文件、录音或渲染合成。",
+    "noValues": "此窗口没有值——扩大分析窗口或更改 FFT 大小。",
+    "emptyWindow": "空窗口——扩大分析窗口。",
+    "emptyWindowFft": "空窗口——扩大分析窗口或降低 FFT 大小。",
+    "noSpectrogram": "无频谱图数据——扩大分析窗口或降低 FFT 大小。",
+    "noOnsets": "此窗口没有起音活动——尝试更长的窗口或更小的 FFT 大小。",
+    "noLoudness": "此窗口没有响度值——扩大分析窗口或更改 FFT 大小。",
+    "noModulation": "此窗口没有高于底噪的调制——扩大分析窗口、降低最小速率，或选择电平或音高有变化的素材。",
+    "noNotes": "此窗口未检测到音符——降低门限、让门限底更负，或使用更长的窗口。",
+    "pitchNoVoiced": "没有浊音帧——信号可能无音高或是复调的，或其基频位于 {{range}} 之外。",
+    "pitchAdvicePyin": "pYIN 只在该固定窗口内搜索——高于 2 kHz 时用 YIN 或自相关。",
+    "pitchAdviceOther": "在工具参数中调整 Min f0 / Max f0 以扩大范围。",
+    "detectorRange": "检测器的范围"
+  },
+  "legend": {
+    "f0": "f0",
+    "voicingProbability": "浊音概率",
+    "periodicity": "周期性",
+    "confidenceScale": "置信度（0–1）",
+    "confidenceGuide": "置信度参考 {{value}}",
+    "confidenceThreshold": "置信度 {{value}}（参考）",
+    "octaveAmbiguous": "八度歧义帧",
+    "perFrameConfidence": "逐帧置信度",
+    "perFrameConfidenceRings": "逐帧置信度 · 圆环标出八度歧义帧",
+    "oneSamplePerFrameCentre": "每帧中心一个采样",
+    "blockSamples": "块采样",
+    "stepsAtEachSample": "每个采样处阶跃",
+    "conditionedSignal": "处理后的信号",
+    "peakDb": "峰值（dBFS）",
+    "zeroDbfs": "0 dBFS",
+    "envelope": "最小–最大包络",
+    "positivePeak": "正峰值",
+    "negativePeak": "负峰值",
+    "rms": "RMS",
+    "centroid": "质心",
+    "rolloff": "滚降",
+    "pitchTrack": "f0（pYIN）",
+    "harmonicsMedian": "谐波（中位 f0）",
+    "meanLayer": "平均",
+    "minLayer": "最小",
+    "maxLayer": "最大",
+    "onsetStrength": "起音强度",
+    "tempoSalience": "速度显著性（自相关）",
+    "chosenTempo": "选定速度",
+    "downbeatsHeavier": "强拍画得更重",
+    "rate": "速率",
+    "peaks_other": "{{count}} 个峰值",
+    "notEnoughVoiced": "没有足够长的浊音段"
+  },
+  "view": {
+    "frameRms": { "yLabel": "电平（dBFS）" },
+    "melSpectrogram": {
+      "yLabel": "梅尔频带",
+      "valueLabel": "对数梅尔能量",
+      "axisModel": "梅尔",
+      "band": "梅尔 {{band}}"
+    },
+    "mfcc": { "yLabel": "系数", "valueLabel": "倒谱系数", "axisModel": "MFCC" },
+    "chromagram": { "yLabel": "音级", "valueLabel": "色度", "axisModel": "色度" },
+    "spectralCentroid": { "yLabel": "质心（Hz）" },
+    "spectralFlux": { "yLabel": "通量" },
+    "spectralRolloff": { "yLabel": "滚降（Hz）" },
+    "spectralFlatness": { "yLabel": "平坦度", "boundedMeaning": "0 = 有调性 · 1 = 类噪声" },
+    "spectralContrast": {
+      "yLabel": "倍频程频带",
+      "valueLabel": "对比度",
+      "axisModel": "倍频程频带"
+    },
+    "spectralBandwidth": { "yLabel": "带宽（Hz）" },
+    "spectralEntropy": { "yLabel": "熵（比特）" },
+    "spectralCrest": { "yLabel": "峰值因数" },
+    "harmonicRatio": {
+      "yLabel": "谐波比",
+      "boundedMeaning": "归一化自相关 · 0 = 非周期，1 = 完全周期"
+    },
+    "zeroCrossingRate": {
+      "yLabel": "过零率",
+      "boundedMeaning": "0 = 无符号变化 · 1 = 每个采样变号"
+    },
+    "pitchPyin": { "yLabel": "f0（Hz）" },
+    "pitchYin": { "yLabel": "f0（Hz）" },
+    "pitchAutocorr": { "yLabel": "f0（Hz）" },
+    "loudnessMomentary": {
+      "yLabel": "响度（LUFS）",
+      "reference": "−14 LUFS（流媒体参考）",
+      "contextLabel": "窗口",
+      "contextTitle": "该轨迹测量所用的响度块长度（0 = EBU R128 的 400 毫秒块）。"
+    },
+    "criticalBands": { "yLabel": "频带（Hz）", "valueLabel": "频带电平", "axisModel": "临界频带" },
+    "loudness": { "yLabel": "响度（sone）" },
+    "specificLoudness": {
+      "yLabel": "ERB 率（Cam）",
+      "valueLabel": "比响度",
+      "axisModel": "ERB 率"
+    },
+    "sharpness": { "yLabel": "锐度（acum）" },
+    "roughness": { "yLabel": "粗糙度（asper）" },
+    "fluctuationStrength": { "yLabel": "波动（vacil）" },
+    "tonality": { "yLabel": "调性", "boundedMeaning": "频谱功率落在有调性分箱中的比例（0–1）" },
+    "spatial": { "yLabel": "相关", "boundedMeaning": "归一化通道间相关 · −1 反相，0 无关，1 相同" }
+  },
+  "menu": {
+    "zoomOut": "缩小",
+    "zoomIn": "放大",
+    "fit": "适应整个窗口",
+    "reframeAria": "设置分析窗口",
+    "reframeTitle": "在 {{time}} 秒处设置窗口",
+    "setStart": "在此设置窗口起点",
+    "setEnd": "在此设置窗口终点",
+    "addAnnotation": "在此添加标注"
+  },
+  "compare": {
+    "label": "比较",
+    "title": "打开新比较",
+    "heading": "将 {{tool}} 与…比较",
+    "openOtherProject": "打开另一个项目窗口以比较。",
+    "noSource": "此项目尚无音频源",
+    "savedPrefix": "已保存：{{name}}",
+    "filtered": " · 已滤波",
+    "eachSideKeeps": "每一侧保留自己的设置；比较为只读。"
+  },
+  "export": {
+    "label": "导出",
+    "title": "导出此分析",
+    "dataJson": "数据 → JSON…",
+    "dataCsv": "数据 → CSV…",
+    "chartPng": "图表 → PNG…",
+    "copyCsv": "复制 CSV",
+    "chartTitleReady": "将渲染的图表保存为 PNG",
+    "chartTitleMissing": "先打开图表绘制它，再导出图像",
+    "sidecar": "写入 CSV 伴生元数据",
+    "exporting": "导出中…",
+    "hint": "JSON 保留来源信息；CSV 每帧一行。二者都使用当前窗口和设置。",
+    "saved": "已保存 {{name}}",
+    "csvCopied": "CSV 已复制到剪贴板"
+  },
+  "heatmap": {
+    "levelDbfs": "电平 dBFS",
+    "normalized": "{{label}} · 归一化",
+    "uncalibrated": "未校准"
+  },
+  "spectrogram": {
+    "dynamicRange": "动态范围",
+    "dynamicRangeLabel": "显示动态范围"
+  },
+  "signal": {
+    "clippedTitle": "峰值达到满量程的桶（最大 ≥ 1 或最小 ≤ −1）。",
+    "freqTitle": "频谱图一半中光标下的频率。"
+  },
+  "matrix": {
+    "scaleTitle": "色标范围——正是像素与色条所覆盖的范围",
+    "modelTitle": "结果所报告的频带轴 / 值模型",
+    "calibrationTitle": "满量程正弦的 dB SPL；「未校准」使数值保持相对"
+  },
+  "masking": {
+    "spectrum": "频谱",
+    "thresholdQuiet": "空谷阈值（Tq）",
+    "thresholdGlobal": "掩蔽阈值（Tg）",
+    "smrRight": "SMR（右轴）",
+    "maskedNegative": "被掩蔽（SMR < 0）",
+    "tonalMasker": "有调性掩蔽者",
+    "residualMasker": "残差掩蔽者",
+    "calibrated": "{{value}} dB SPL 已校准",
+    "uncalibrated": "未校准——频谱 dBFS，Tq dB SPL",
+    "maskersNote": "{{count}} 个掩蔽者"
+  },
+  "loudness": {
+    "phonTrack": "响度级",
+    "phonAxis": "响度级（phon）",
+    "relativeUncalibrated": "相对 / 未校准"
+  },
+  "modulation": {
+    "legendAm": "AM（幅度调制）",
+    "legendFm": "FM（音高调制，音分）",
+    "legendAmPeak": "AM 峰值速率",
+    "legendFmPeak": "FM 峰值速率",
+    "legendBand": "模型敏感频带",
+    "legendNote": "AM = 逐帧 RMS 包络 · FM = 音高残差（音分） · 相对 dB",
+    "regionFluctuation": "波动（约 4 Hz）",
+    "regionRoughness": "粗糙度（约 70 Hz）",
+    "rateAxis": "调制率（Hz）",
+    "levelAxis": "相对电平（dB）",
+    "empty": "此窗口没有高于底噪的调制——扩大分析窗口、降低最小速率，或选择电平或音高有变化的素材。",
+    "fmBlankNoRun": "FM 为空：没有足够长的浊音段可测量。AM 频谱仍显示；加长窗口或降低最小浊音段。",
+    "fmBlankSteady": "FM 为空：所分析的浊音段音高几乎不变（散布小于 2 ¢），因此不报告速率。",
+    "notesIndex": "#",
+    "notesStart": "起点",
+    "notesEnd": "终点",
+    "notesAmRate": "AM 速率",
+    "notesAmDepth": "AM 深度",
+    "notesFmRate": "FM 速率",
+    "notesFmPeak": "FM 峰–峰"
+  },
+  "notes": {
+    "gateTitle": "实际使用的门限",
+    "start": "起点",
+    "end": "终点",
+    "duration": "时长",
+    "gapBefore": "前空隙",
+    "gapAfter": "后空隙",
+    "deltaRms": "Δ RMS",
+    "deltaPeak": "Δ 峰值",
+    "voicedTip": "音符自身音高帧中检测到音高的比例",
+    "f0Tip": "音符浊音帧的基频中位数",
+    "jitterTip": "抖动代理：去趋势 f0 轨迹在音分上的散布——非临床抖动",
+    "shimmerTip": "闪烁代理：音符帧 RMS 在 dB 上的散布——非临床闪烁",
+    "hnrTip": "HNR 代理：0–1 自相关周期性的均值——非以 dB 计的 HNR",
+    "tipNote": "音符",
+    "tipSpan": "跨度",
+    "tipDuration": "时长",
+    "tipGaps": "空隙",
+    "tipGapsValue": "前 {{before}} · 后 {{after}}",
+    "tipRmsPeak": "RMS / 峰值",
+    "tipDeltaLoudest": "Δ 相对最响",
+    "tipVoicedF0": "浊音 / f0",
+    "tipJitterShimmer": "抖动 / 闪烁",
+    "tipHnr": "HNR 代理",
+    "tipGap": "空隙",
+    "tipWhere": "位置",
+    "tipBetween": "音符之间",
+    "tipSilence": "{{kind}}静音",
+    "tipMedianF0": "中位 f0",
+    "reference": " · 参考",
+    "legendEnvelope": "包络",
+    "legendRms": "RMS",
+    "legendPeak": "峰值",
+    "legendVoiced": "浊音",
+    "legendGap": "空隙",
+    "legendMedianF0": "中位 f0（音高带）",
+    "gateLegend": "门限 {{value}} dBFS",
+    "level": "电平",
+    "levelAxis": "电平（dBFS）",
+    "timeAxis": "时间（s）",
+    "pitchAxis": "f0（Hz）",
+    "medianF0": "中位 f0"
+  },
+  "rhythm": {
+    "onsets": "起音",
+    "beats": "节拍",
+    "downbeats": "强拍",
+    "onsetStrengthAxis": "起音强度",
+    "bpmAxis": "BPM",
+    "salienceAxis": "显著性",
+    "salience": "显著性",
+    "tempoTip": "估计速度",
+    "confidenceTip": "速度估计置信度",
+    "tempoAxis": "时间（s）",
+    "noOnsets": "此窗口没有起音活动——尝试更长的窗口或更小的 FFT 大小。"
+  },
+  "axis": {
+    "time": "时间（s）",
+    "frequency": "频率（Hz）",
+    "bark": "Bark 率（z）",
+    "erb": "ERB 率",
+    "reference": "参考（dB SPL）",
+    "amplitude": "幅度",
+    "levelDbfs": "电平（dBFS）",
+    "levelDb": "电平（dB）",
+    "levelDbspl": "电平（dB SPL）",
+    "relativeLevel": "相对电平（dB）",
+    "onsetStrength": "起音强度",
+    "bpm": "BPM",
+    "salience": "显著性"
+  },
+  "drilldown": {
+    "bandRate": "频带 × 速率",
+    "weight": "权重 {{value}}",
+    "rateTitle": "单帧的频带 × 调制率深度——0 为稳定",
+    "rowBand": "频带（Hz）",
+    "rowSemitone": "半音（Hz）",
+    "cellCandidate": "候选概率"
+  }
+}
