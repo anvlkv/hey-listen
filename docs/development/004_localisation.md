@@ -203,9 +203,23 @@ Rust metadata), and D is independent of B/C.
   `AnalyzerId` / `Section` / node kind has metadata in every locale; `SUPPORTED` matches
   `src/lib/locales.ts`; `set_app_locale` persists and rejects unsupported ids; MCP and CLI
   report English regardless of a stored preference.
-- **E2E**: the menu's Language group changes the shell's copy and `html[lang]`, survives
-  a restart, and reopens the help window on the matching manual page; a deliberately
-  missing key renders English (a dev-only fixture namespace).
+- **E2E** (`e2e/specs/u-locale.spec.ts`): one file, one surface per assertion — a
+  language switch re-renders the Solid shell (`html[lang]`/`dir`, the Sidebar's search box
+  and the Workbench watermark), the Rust catalogue lands over IPC (sidebar analyzer title,
+  section label, engine option label from `analyzer_detail`) and the open tabs re-title,
+  the saved preference wins over the webview's languages (via `initial_locale`, the boot
+  query) and an unsupported id normalises to English, and the bundled manual ships every
+  locale with matching chapter slugs.
+  Expected strings are read from the shipped catalogues (`e2e/support/locale.ts`), so an
+  assertion says "the app shows what we ship" instead of restating a translation.
+  `e2e/support/localeHook.ts` pins **every** spec file to English first: the locale is
+  persisted, process-global state, so a file must not inherit the previous file's — or the
+  developer's own — preference.
+  The native **View → Language** item and the Help window's menu entry are OS/app chrome
+  the driver cannot click (menu accelerators are consumed before the webview), so the spec
+  drives the same `set_app_locale` command the menu handler calls — exactly as `menuAction`
+  stands in for the File/Edit items. Restart persistence is proven through `initial_locale`
+  rather than a relaunch.
 - **Landing**: `check:landing` verifies every `UiKey` exists per locale, every manual slug
   exists in all three trees, and the two `locales.ts` copies are identical.
 
