@@ -1,88 +1,91 @@
 # Hey Listen
 
-An audio analysis workbench: capture, filter, and analyze sound from files, live inputs, and synthesis.
+**An audio analysis workbench. Hear more. Spend less time searching.**
 
-> **AI assistance:** This project was scaffolded and developed with the help of AI
+Open a recording, capture live audio, or create a sound with a synthesizer. Explore it by hand, or ask an agent to surface moments worth a closer listen. Then inspect the measurements and decide what they mean.
+
+\<p align="center">   \<img src="landing/public/images/analysis-workbench.png" alt="Hey Listen audio analysis workbench" width="100%"> \</p>
+
+\<p align="center">   \<a href="[https://github.com/anvlkv/hey-listen/releases/latest](https://github.com/anvlkv/hey-listen/releases/latest)">Download Hey Listen\</a> ·   \<a href="[https://anvlkv.github.io/hey-listen/docs/](https://anvlkv.github.io/hey-listen/docs/)">User manual\</a> ·   \<a href="[https://anvlkv.github.io/hey-listen/roadmap/](https://anvlkv.github.io/hey-listen/roadmap/)">Roadmap\</a> \</p>
+
+\<p align="center">   Free and public domain · macOS · Windows · Linux \</p>
+
+
+> **AI assistance:** This project was developed with the help of AI
 > coding agents. AI-generated code and documentation should be reviewed before
 > relying on it.
 
-## What it does
+## Explore sound
 
-<img src="src-tauri/icons/icon.png" alt="Hey Listen app icon" width="160">
+**Bring your audio.** Open audio files, record from a microphone, capture system audio or an individual application's output, or generate sound using a synthesizer.
 
-- **Source.** Open an audio file, capture live (microphone, system loopback,
-  per-process, or mic+system mix), or synthesize with fundsp. One window = one
-  project = one source.
-- **Filter.** A Filter graph runs upstream of playback *and* every analyzer; a
-  Synth tab renders fundsp synthesis into the timeline.
-- **Analyze.** Every analyzer in `AnalyzerId`, computed off the main thread so the UI stays live:
-  waveform, levels, and the frame-RMS amplitude envelope; spectrum, spectrogram, mel
-  spectrogram, MFCC, chromagram, and the spectral descriptors; pitch (pYIN / YIN /
-  autocorrelation); tempo, onsets, and downbeats; and EBU R128 loudness. Shared params
-  stay synced across tools; dockable tabs, no duplicates.
-- **Save.** Raw audio plus source, graphs, setup, and layout go into one binary
-  `.heyl` project file.
+**See what you're hearing.** Explore your audio through six groups of analysis tools:
 
-**Drive it from an agent.** A built-in
-[Model Context Protocol](https://modelcontextprotocol.io) server lets an AI agent
-open sources, run every tool, edit graphs, preview, and save on the live window.
+- **Time** — waveform, levels, and amplitude envelope.
+- **Spectral** — spectrum, spectrogram, mel bands, chroma, and spectral descriptors.
+- **Pitch** — pitch tracking and note segmentation.
+- **Rhythm** — tempo, onsets, and downbeats.
+- **Loudness** — programme loudness and loudness range.
+- **Perception** — auditory models, sharpness, roughness, masking, and spatial cues.
 
-**Batch it from a shell.** `hey-listen-cli analyze <FILE>...` runs the same engine
-over files with no window, printing one JSON object per file/tool.
+**Shape the signal.** Build visual Filter graphs to process audio before playback and analysis. Create Synth graphs to generate audio directly in the timeline.
+
+**Compare and keep your findings.** Compare measurements across projects, annotate interesting moments, and save your work in a `.heyl` project.
+
+**Take your data with you.** Export audio as WAV, FLAC, or AIFF. Export analysis results as JSON or CSV, and charts as PNG.
+
+## Work with agents and scripts
+
+Hey Listen can be explored interactively or operated programmatically.
+
+- **MCP** — an AI agent can interact with the running application, explore sources, run analyses, modify graphs, preview audio, compare projects, and save results.
+- **CLI** — run the same analysis engine from a terminal, without opening the application.
+
+The tools provide measurements and data for further exploration. An agent can help interpret them, but its explanations are not a substitute for inspecting the results.
 
 ## For developers
 
-The one rule worth reading first: **Timeline, Sidebar, Workbench, Source, and
-Annotations are fixed regions, not tabs.** The only tabs are the Workbench tabs —
-the graph editors (filter / synth) and the analyzer tools — and they live inside the
-Workbench, managed by `dockview`.
+Hey Listen is built with **Rust, Tauri 2, SolidJS, and TypeScript**.
 
-Two processes, one boundary: a Rust core (all audio I/O, decode, analysis, the
-project file, and cross-window UI state) and a SolidJS frontend (layout, tabs,
-graph editing, charts). They talk only over the Tauri IPC boundary; PCM crosses
-solely through ordered `tauri::ipc::Channel` streams. Analysis runs off the main
-thread with debounced auto-run.
+The Rust core handles audio input, decoding, processing, analysis, projects, and the CLI/MCP interfaces. The SolidJS frontend provides the application interface, graph editors, and visualizations.
 
-## Documentation
+### Run locally
 
-`docs/` is organised into three areas — see [`docs/README.md`](docs/README.md):
-
-- [`docs/manual/`](docs/manual/) — how to use the app, chapter by chapter.
-- [`docs/development/`](docs/development/) — compact, current notes; start with the
-  [roadmap](docs/development/000_roadmap.md).
-- `docs/archive/` — frozen design history. Do not edit it; write the current answer
-  under `development/`.
-
-Also useful: [Agent skill — audio analysis](.agents/skills/audio-analysis/SKILL.md).
-
-## Build and dependencies
-
-Requires Rust ≥ 1.90 and Node ≥ 22.19 (the E2E toolchain's `undici` uses
-`zlib.createZstdDecompress`, added in Node 22.19). Prefer the npm Tauri CLI over a
-`cargo`-installed one (they drift).
+Requirements: Rust 1.90+ and Node.js 22.19+.
 
 ```sh
 npm install
 npm run tauri dev
 ```
 
-Other scripts: `npm run dev` (Vite only), `npm run build`, `npm run typecheck`.
-UI QA: `npm run lighthouse` runs a full-category baseline across every preview surface
-and laptop viewport, plus a `color-contrast` sweep across every built-in theme.
-Run `cargo check` in `src-tauri/` for the Rust side — the first build is slow
-(many deps). Run `cargo test` after changing a boundary type: it regenerates the
-TypeScript bindings in `src/bindings/`.
+### Useful commands
 
-The core stack: [Tauri 2](https://v2.tauri.app) +
-[SolidJS](https://www.solidjs.com)/TypeScript/Vite, with
-[`@kobalte/core`](https://kobalte.dev) primitives, [`dockview`](https://dockview.dev)
-for the Workbench tabs, [`@dschz/solid-flow`](https://github.com/dsnchz/solid-flow)
-for the graph editor, and [`@dschz/solid-uplot`](https://github.com/dsnchz/solid-uplot) +
-`uplot` for charts. Audio in Rust: [`flexaudio`](https://crates.io/crates/flexaudio)
-(capture), [`symphonia`](https://crates.io/crates/symphonia) (decode),
-[`fundsp`](https://crates.io/crates/fundsp) (filter/synth), and
-[`oxiaudio`](https://crates.io/crates/oxiaudio) (analysis). Full versions,
-rationale, and licenses are in `src-tauri/Cargo.toml`.
+```sh
+npm run build       # Build the frontend
+npm run typecheck   # Check TypeScript
+npm run test:unit   # Run unit tests
+cargo check --manifest-path src-tauri/Cargo.toml
+```
 
-If `npm install` hits `EPERM` from a root-owned `~/.npm`, use a project-local
-cache: `npm_config_cache=/Users/anvlkv/Projects/hey-listen/.npm-cache npm install`.
+### Project layout
+
+```text
+src/         SolidJS frontend
+src-tauri/   Rust application and audio engine
+docs/        User manual and development notes
+landing/     Website and published documentation
+```
+
+See the [development documentation](docs/development/000_roadmap.md) for the current project direction and technical notes.
+
+## Contributing
+
+Bug reports, ideas, and feature proposals are welcome in [GitHub Issues](https://github.com/anvlkv/hey-listen/issues).
+
+## Project status
+
+Hey Listen is in active development. AI agents have contributed to its code and documentation. Check each analyzer's description and settings when interpreting measurements.
+
+## License
+
+[Unlicense](LICENSE) — a public-domain dedication.
