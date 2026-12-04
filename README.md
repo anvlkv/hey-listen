@@ -6,7 +6,7 @@ Open a recording, capture live audio, or create a sound with a synthesizer. Expl
 
 <p align="center">   <img src="landing/public/images/analysis-workbench.png" alt="Hey Listen audio analysis workbench" width="100%"> </p>
 
-<p align="center">   <a href="[https://github.com/anvlkv/hey-listen/releases/latest](https://github.com/anvlkv/hey-listen/releases/latest)">Download Hey Listen</a> ·   <a href="[https://anvlkv.github.io/hey-listen/docs/](https://anvlkv.github.io/hey-listen/docs/)">User manual</a> ·   <a href="[https://anvlkv.github.io/hey-listen/roadmap/](https://anvlkv.github.io/hey-listen/roadmap/)">Roadmap</a> </p>
+<p align="center">   <a href="https://github.com/anvlkv/hey-listen/releases/latest">Download Hey Listen</a> ·   <a href="https://anvlkv.github.io/hey-listen/docs/">User manual</a> ·   <a href="https://anvlkv.github.io/hey-listen/roadmap/">Roadmap</a> </p>
 
 <p align="center">   Free and public domain · macOS · Windows · Linux </p>
 
