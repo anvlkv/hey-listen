@@ -23,6 +23,17 @@ sets are disjoint.
 | M45.D | MCP + CLI help text |
 | M45.E | The `audio-analysis` skill |
 
+## Status
+
+Delivered: **M45.A**, **M45.C**, **M45.D**, **M45.E**, and M45.B parts **B.1** (dev-profile
+`fundsp` opt-level), **B.3 files** (CLI `analyze --jobs N`) and **B.3 channels** (the
+`channels:[…]` sweep runs on a bounded thread pool, numerically identical to a per-channel
+run). Deferred: B.2, the `--windows`/multi-tool halves of B.3, and B.4 — see *Deferred*.
+
+`InputRule` lives on `NodeDef` (serialized into `nodeCatalog.json`); `enforce_inputs` runs
+inside `compile::build_with_ids`, so every caller (render, CLI, `set_filter_graph`, project
+open) gets the hard error while `SynthSession::sync` keeps the previous net on `Err`.
+
 ## M45.A — Graph input guards
 
 ### Model
@@ -217,6 +228,25 @@ The skill is the router in `SKILL.md`; content stays in the file that owns the t
 3. M45.C.2 (`synth` header).
 4. M45.B.1 (build profile), then B.2, then B.3, then B.4.
 5. M45.D, then M45.E — written against the delivered behaviour.
+
+## Deferred
+
+B.2 (condition-once) and the `--windows`/multi-tool halves of B.3 share one blocker: the
+assembly lives in `session::run_analysis_one`, which mutates `&mut HeadlessSession`
+(`effective_params`/`effective_options`, `self.window`, and the result cache). The channels
+sweep was tractable because it resolves those once, slices once (`analysis::batch::slice_window`)
+and fans out `run_region_with` over read-only data; the general case also needs the envelope
+builder (now `dispatch::envelope::analysis_envelope`) plus a **conditioned-buffer cache** keyed
+on `(source revision, start/end, channel, resample_to, filter)` — `AudioState.revision` already
+bumps on source *and* filter change, so it is a safe stand-in. Compute on threads, collect in
+input order, store on one thread (the cache is `&mut self`).
+
+B.4 (one shared STFT feeding the spectral tools) is the largest refactor and must be
+bit-identical to saved snapshots; verify against them before landing.
+
+Follow-up found during delivery: the **app-side** `get_graph` (TypeScript,
+`src/state/mcp/dispatch.ts`) still returns only `{graph, layout, dot}` — it does not yet
+surface the `warnings` array the headless path computes. The graph editor should show them.
 
 ## Out of scope
 
