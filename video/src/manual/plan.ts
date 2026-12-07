@@ -8,9 +8,23 @@ import { FPS, manifest, type GuideChapter, type GuideShot } from "./manifest";
  * timed to music: the guide is read at reading speed, chapter by chapter.
  */
 
-const CARD_SECONDS = 3.6;
+const CARD_SECONDS = 4.6;
 const MIN_STEP_SECONDS = 2.6;
 const MAX_STEP_SECONDS = 12;
+
+/**
+ * Frames each step's sequence overlaps the one after it, so adjacent framings
+ * **cross-dissolve** instead of both fading to the backdrop (a black flash at every cut).
+ */
+const STEP_OVERLAP = 12;
+
+/** One interaction/success placed on the step's edited timeline. */
+export type GuideStepEvent = {
+  /** Frame inside the step (the step starts at frame 0 of its own sequence). */
+  frame: number;
+  kind: "interaction" | "success";
+  label: string;
+};
 
 export type GuideScene =
   | {
@@ -29,7 +43,27 @@ export type GuideScene =
       stepTotal: number;
       from: number;
       durationInFrames: number;
+      /** Clicks and dings the capture logged for this step, on its edited timeline. */
+      events: GuideStepEvent[];
     };
+
+/** Map a chapter's `at` fractions onto one step's edited length. */
+function stepEvents(
+  chapter: GuideChapter,
+  shotId: string,
+  durationInFrames: number,
+): GuideStepEvent[] {
+  return (chapter.events ?? [])
+    .filter((event) => event.step === shotId && event.kind !== "step")
+    .map((event) => ({
+      frame: Math.max(
+        0,
+        Math.min(durationInFrames - 1, Math.round(event.at * durationInFrames)),
+      ),
+      kind: event.kind as "interaction" | "success",
+      label: event.label,
+    }));
+}
 
 /** How long a caption takes to read, in seconds (clamped per step). */
 export function readingSeconds(text: string): number {
@@ -64,7 +98,8 @@ export function buildChapterScenes(
     from,
     durationInFrames: cardFrames,
   });
-  from += cardFrames;
+  // The first step starts before the card ends, so the two cross-dissolve.
+  from = cardFrames - STEP_OVERLAP;
 
   const stepTotal = chapter.shots.length;
   for (let stepIndex = 0; stepIndex < stepTotal; stepIndex++) {
@@ -81,18 +116,24 @@ export function buildChapterScenes(
       stepTotal,
       from,
       durationInFrames,
+      events: stepEvents(chapter, shot.id, durationInFrames),
     });
-    from += durationInFrames;
+    from += durationInFrames - STEP_OVERLAP;
   }
   return scenes;
 }
 
-/** Length of one chapter's video, in frames. */
-export function chapterDurationInFrames(chapter: GuideChapter): number {
-  return buildChapterScenes(chapter, 0, 1).reduce(
-    (total, scene) => total + scene.durationInFrames,
+/** The end of a scene list, in frames (overlapping starts mean durations do not add up). */
+export function scenesEndInFrames(scenes: GuideScene[]): number {
+  return scenes.reduce(
+    (end, scene) => Math.max(end, scene.from + scene.durationInFrames),
     0,
   );
+}
+
+/** Length of one chapter's video, in frames. */
+export function chapterDurationInFrames(chapter: GuideChapter): number {
+  return scenesEndInFrames(buildChapterScenes(chapter, 0, 1));
 }
 
 /** Flatten every chapter into an absolute-frame timeline (the combined preview). */
@@ -109,7 +150,7 @@ export function buildScenes(chapters: GuideChapter[]): GuideScene[] {
       scene.from += offset;
       scenes.push(scene);
     }
-    offset += local.reduce((total, scene) => total + scene.durationInFrames, 0);
+    offset += scenesEndInFrames(local);
   }
   return scenes;
 }
@@ -118,5 +159,5 @@ export const SCENES = buildScenes(manifest.chapters);
 
 export const GUIDE_DURATION_IN_FRAMES = Math.max(
   FPS * 3,
-  SCENES.reduce((total, scene) => total + scene.durationInFrames, 0),
+  scenesEndInFrames(SCENES),
 );

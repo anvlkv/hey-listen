@@ -2,6 +2,7 @@ import type React from "react";
 import { manifest } from "./manifest";
 import { buildChapterScenes } from "./plan";
 import { EmptyGuide, GuideScenes } from "./GuideScenes";
+import { ChapterMusic } from "./components/GuideAudio";
 
 /**
  * One chapter of the manual as its own video.
@@ -19,12 +20,15 @@ export const ManualChapter: React.FC<{ chapterId: string }> = ({
   if (!chapter) return <EmptyGuide />;
 
   return (
-    <GuideScenes
-      scenes={buildChapterScenes(
-        chapter,
-        chapterIndex,
-        manifest.chapters.length,
-      )}
-    />
+    <>
+      <ChapterMusic chapter={chapter} />
+      <GuideScenes
+        scenes={buildChapterScenes(
+          chapter,
+          chapterIndex,
+          manifest.chapters.length,
+        )}
+      />
+    </>
   );
 };

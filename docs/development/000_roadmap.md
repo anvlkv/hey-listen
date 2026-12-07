@@ -161,12 +161,17 @@ composition.
 
 ## M35.B — Video how-to guide ✅
 Every manual chapter replayed as its own narrated video: one capture spec per chapter
-(`npm run capture:manual-video`) writes its own shots and manifest, and the Remotion
-`ManualChapter-<id>` compositions render one video per chapter. Each step carries an
-explanatory caption, its keyboard shortcuts and the real cursor the capture moved; the
-film pushes into the recorded region the caption names, and draws the macOS menu bar and
-window chrome for the system menus and extra windows a screen capture cannot contain.
-Infrastructure and chapter 001 first, then the remaining chapters of `docs/manual/`.
+(`npm run capture:manual-video`) writes its own shots, timetable and manifest, and the
+Remotion `ManualChapter-<id>` compositions render one video per chapter. Each step is a
+**burst of real interaction** (not a still), with an explanatory caption, its keyboard
+shortcuts and the real cursor; the film pushes into and spotlights the recorded region the
+caption names, cross-dissolves adjacent steps, and draws the macOS menu bar and window
+chrome for the system menus and extra windows a screen capture cannot contain. The
+capture's **timetable** logs every interaction and success; one agent per chapter composes
+a stereo ambient synth graph plus click/ding one-shots (`npm run capture:manual-audio`),
+and the film places those accents from the timetable. Infrastructure and chapter 001 are
+complete; the remaining chapters of `docs/manual/` follow the same pipeline (bursts +
+timetable + one soundtrack agent each).
 
 ## M36 — Informative, telling charts ✅
 Charts that are truthful, linked and legible.

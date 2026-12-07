@@ -47,6 +47,7 @@
     "manual.wdio.conf.ts",
     "hero.wdio.conf.ts",
     "manual-video.wdio.conf.ts",
+    "manual-audio.wdio.conf.ts",
   ],
 
   // The files knip may analyse: the app, the suite, the repo scripts and the root

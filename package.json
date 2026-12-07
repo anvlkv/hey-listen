@@ -29,6 +29,7 @@
     "capture:manual": "wdio run manual.wdio.conf.ts",
     "capture:hero": "wdio run hero.wdio.conf.ts",
     "capture:manual-video": "wdio run manual-video.wdio.conf.ts",
+    "capture:manual-audio": "wdio run manual-audio.wdio.conf.ts",
     "lighthouse": "tsx scripts/lighthouse/run.ts",
     "lighthouse:fixtures": "tsx scripts/lighthouse/generate-fixtures.ts",
     "lighthouse:serve": "tsx scripts/lighthouse/serve.ts",

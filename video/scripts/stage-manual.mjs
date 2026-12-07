@@ -1,8 +1,8 @@
 // Stages the captured video-guide assets into `public/manual/`.
 //
 // `staticFile()` only serves `public/`, while `story-assets/manual/` is the committed
-// source of truth. This copies the merged manifest and every chapter's PNGs so the
-// composition can be previewed and rendered.
+// source of truth. This copies the merged manifest, every chapter's PNGs, the chapter
+// soundtracks the audio capture generated, and the app logo the cover uses.
 //
 // Usage: npm run stage:manual   (runs the merge first)
 
@@ -13,6 +13,8 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = join(root, "story-assets", "manual");
 const target = join(root, "public", "manual");
+/** The app icon, used as the cover's logo (the repo root, not the video workspace). */
+const logo = join(root, "..", "public", "icon.png");
 
 const manifest = JSON.parse(
   await readFile(join(source, "manifest.json"), "utf8"),
@@ -21,6 +23,9 @@ const manifest = JSON.parse(
 await rm(target, { recursive: true, force: true });
 await mkdir(target, { recursive: true });
 await cp(join(source, "manifest.json"), join(target, "manifest.json"));
+await cp(logo, join(target, "logo.png")).catch(() => {
+  console.warn(`[stage-manual] no logo at ${logo}; the cover will draw without it`);
+});
 
 for (const chapter of manifest.chapters ?? []) {
   await cp(
@@ -30,6 +35,12 @@ for (const chapter of manifest.chapters ?? []) {
       recursive: true,
     },
   );
+  for (const file of Object.values(chapter.audio ?? {})) {
+    await cp(
+      join(source, chapter.id, file),
+      join(target, chapter.id, file),
+    ).catch(() => {});
+  }
 }
 
 console.log(

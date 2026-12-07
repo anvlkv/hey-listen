@@ -3,6 +3,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { config as base } from "./wdio.conf.ts";
+import { chainedPrepare } from "./e2e/support/wdioHooks.ts";
 
 /**
  * WebdriverIO config for the **landing hero film capture** (M35.A) — not the E2E suite.
@@ -29,13 +30,9 @@ export const config: typeof base = {
   // so it runs far past the suite's 120 s analysis ceiling. Scope a longer timeout here
   // so `npm run test:e2e` keeps its tight one.
   mochaOpts: { ...base.mochaOpts, timeout: 20 * 60_000 },
-  async onPrepare(config, capabilities) {
-    // Keep the base behavior (kill stale apps, generate fixtures) intact. WDIO types a
-    // hook as `Fn | Fn[]` (a config may chain hooks), so normalize before calling.
-    const prepare = base.onPrepare;
-    for (const hook of Array.isArray(prepare) ? prepare : prepare ? [prepare] : []) {
-      await hook(config, capabilities);
-    }
+  // Keep the base behavior (kill stale apps, generate fixtures) intact, then create the
+  // hero asset directory the capture writes into.
+  onPrepare: chainedPrepare(base, async () => {
     await mkdir(path.join(HERO_DIR, "shots"), { recursive: true });
-  },
+  }),
 };

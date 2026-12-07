@@ -1,5 +1,5 @@
 import type React from "react";
-import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import {
   APP_W,
   FILM_H,
@@ -9,7 +9,10 @@ import {
   type GuideChapter,
   type GuideShot,
 } from "../manifest";
+import type { GuideStepEvent } from "../plan";
 import { GuideCursor } from "./GuideCursor";
+import { GuideHighlight } from "./GuideHighlight";
+import { GuideStepAudio } from "./GuideAudio";
 import { ShotFrame } from "./ShotFrame";
 import { MacWindow } from "./MacWindow";
 import { MENU_BAR_H, MacMenuBar } from "./MacMenuBar";
@@ -23,12 +26,17 @@ import {
 const CONTENT_H = FILM_H - TOP_BAR - CAPTION_BAR;
 const FIT_MARGIN = 120;
 
+/** A gentle settle at the head of every step so consecutive framings never snap. */
+const SETTLE_FRAMES = 22;
+
 /**
  * One captured step, framed by its `focus` rect.
  *
  * The app surface is drawn at `APP_W x shot.appHeight` inside a camera that centres the
- * focus rect in the content area and scales it up enough to read. A step with no focus
- * shows the whole window, with a slow 2 % drift so the frame does not feel frozen.
+ * focus rect and scales it up enough to read. The camera **settles** from a slightly wider
+ * framing rather than snapping, drifts slowly for the whole step, and the focus rect gets
+ * a spotlight (dimmed surroundings + a glowing outline). Interaction frames logged by the
+ * capture drive a click ripple and an audible tick.
  */
 export const GuideStep: React.FC<{
   chapter: GuideChapter;
@@ -36,7 +44,15 @@ export const GuideStep: React.FC<{
   stepIndex: number;
   stepTotal: number;
   durationInFrames: number;
-}> = ({ chapter, shot, stepIndex, stepTotal, durationInFrames }) => {
+  events: GuideStepEvent[];
+}> = ({
+  chapter,
+  shot,
+  stepIndex,
+  stepTotal,
+  durationInFrames,
+  events,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   // A shot may come from another window (the shortcuts dialog), so its aspect is its own.
@@ -55,6 +71,9 @@ export const GuideStep: React.FC<{
         height: rect.height * appH,
       }
     : null;
+  // A full-width band (toolbar, Timeline) or the whole app is not a subject to spot; the
+  // whole window already reads. Narrow/compact regions get the spotlight.
+  const spot = box && box.width < APP_W * 0.9 ? box : null;
 
   const wholeScale = Math.min(
     (FILM_W - FIT_MARGIN) / APP_W,
@@ -67,13 +86,22 @@ export const GuideStep: React.FC<{
       )
     : wholeScale;
   const baseScale = Math.min(2.4, Math.max(wholeScale, focusScale));
-  const drift = box
-    ? 1
-    : interpolate(frame, [0, durationInFrames], [1, 1.02], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-      });
-  const scale = baseScale * drift;
+
+  // Settle in from a slightly wider framing, then drift outward very slowly.
+  const settleFloor = Math.max(0.94, wholeScale / baseScale);
+  const settle =
+    frame < SETTLE_FRAMES
+      ? interpolate(frame, [0, SETTLE_FRAMES], [settleFloor, 1], {
+          easing: Easing.out(Easing.cubic),
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 1;
+  const drift = interpolate(frame, [0, durationInFrames], [1, 1.025], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const scale = baseScale * settle * drift;
 
   const centreX = box ? box.x + box.width / 2 : APP_W / 2;
   const centreY = box ? box.y + box.height / 2 : appH / 2;
@@ -92,15 +120,33 @@ export const GuideStep: React.FC<{
       ? (contentH - scaledH) / 2
       : Math.min(0, Math.max(contentH - scaledH, wantY));
 
+  // Matches the scene overlap so the outgoing and incoming steps cross-dissolve.
+  const fade = Math.min(12, Math.max(7, Math.round(durationInFrames * 0.12)));
   const opacity = interpolate(
     frame,
-    [0, 7, durationInFrames - 7, durationInFrames],
+    [0, fade, durationInFrames - fade, durationInFrames],
     [0, 1, 1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+    {
+      easing: Easing.inOut(Easing.quad),
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    },
   );
 
   const progress = burstProgress(shot, frame / fps);
   const hasCursor = shot.frames.some((item) => item.cursor);
+  // The subject rectangle after the camera transform, for the screen-space spotlight.
+  const screenBox = spot
+    ? {
+        x: cameraX + spot.x * scale,
+        y: cameraY + spot.y * scale,
+        width: spot.width * scale,
+        height: spot.height * scale,
+      }
+    : null;
+  const interactions = events
+    .filter((event) => event.kind === "interaction")
+    .map((event) => event.frame);
 
   return (
     <div
@@ -111,6 +157,8 @@ export const GuideStep: React.FC<{
         backgroundColor: "#0B0914",
       }}
     >
+      <GuideStepAudio chapter={chapter} events={events} />
+
       {shot.chrome === "mac" ? (
         <MacWindow chapterId={chapter.id} shot={shot} progress={progress} />
       ) : (
@@ -148,9 +196,19 @@ export const GuideStep: React.FC<{
                 progress={progress}
                 appHeight={appH}
                 scale={scale}
+                clicks={interactions}
               />
             ) : null}
           </div>
+          {screenBox ? (
+            <GuideHighlight
+              box={screenBox}
+              contentWidth={FILM_W}
+              contentHeight={contentH}
+              frame={frame}
+              durationInFrames={durationInFrames}
+            />
+          ) : null}
         </div>
       )}
 

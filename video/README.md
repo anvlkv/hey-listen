@@ -21,15 +21,24 @@ coordinates onto the frame.
 ## Manual video guide
 
 The `ManualGuide` composition follows `docs/manual/` chapter by chapter. Each chapter is
-captured by its own spec under `e2e/manual/guide/`; every step carries a caption, its
-shortcut chips and the recorded cursor, and pushes into the region the caption names.
-The deliverable is **one video per chapter** (`ManualChapter-<id>`); the combined
-`ManualGuide` is only a preview. System menus and extra windows cannot be in a webview
-capture, so the film draws them: macOS menu bars/dropdowns and rounded window chrome
-with traffic lights.
+captured by its own spec under `e2e/manual/guide/` as a series of **interaction bursts**
+(not stills): the pointer moves, panels respond and tabs open. Every step carries a
+caption, its shortcut chips, the recorded cursor and a **timetable** of the interactions
+and successes the capture logged. The film pushes into — and spotlights — the region the
+caption names, cross-dissolves adjacent steps, and places a click sound at every logged
+interaction and a ding at every success.
+
+The soundtrack is **one agent-composed fundsp synth graph per chapter**
+(`story-assets/manual/<id>/{music,click,ding}.dot`), rendered to WAV by the app's own
+`render_synth` → `export_audio` commands. The chapter's `music.dot` is a stereo ambient
+bed; `click.dot`/`ding.dot` are the accents. The deliverable is **one video per chapter**
+(`ManualChapter-<id>`); the combined `ManualGuide` is only a preview. System menus and
+extra windows cannot be in a webview capture, so the film draws them: macOS menu
+bars/dropdowns and rounded window chrome with traffic lights.
 
 ```console
-npm run capture:manual-video   # from the repo root, with the desktop app
+npm run capture:manual-video   # from the repo root, with the desktop app (frames + timetable)
+npm run capture:manual-audio   # render the chapter synth graphs to WAV (one agent per chapter)
 npm run merge:manual           # fold the per-chapter manifests into one
 npm run dev                    # preview ManualGuide and every ManualChapter
 npm run render:manual          # one output/manual/manual-<id>.mp4 per chapter

@@ -32,6 +32,21 @@ export type GuideMenu = {
   selected: string;
 };
 
+/** One logged interaction/success, timed as a fraction (0–1) inside its step. */
+export type GuideEvent = {
+  step: string;
+  kind: "step" | "interaction" | "success";
+  label: string;
+  at: number;
+};
+
+/** The chapter's generated soundtrack files (present once the audio capture ran). */
+export type GuideAudio = {
+  music?: string;
+  click?: string;
+  ding?: string;
+};
+
 export type GuideShot = {
   id: string;
   kind: "still" | "burst";
@@ -56,6 +71,10 @@ export type GuideChapter = {
   id: string;
   title: string;
   summary: string;
+  /** The agent-composed soundtrack, when the audio capture has run. */
+  audio?: GuideAudio | null;
+  /** Every interaction and success, as an `at` fraction inside its step. */
+  events?: GuideEvent[];
   shots: GuideShot[];
 };
 
@@ -84,6 +103,10 @@ export const shotHeight = (shot: GuideShot): number =>
 
 export const shotSrc = (chapterId: string, image: string) =>
   `manual/${chapterId}/${image}`;
+
+/** A chapter's soundtrack file, staged under `public/manual/<id>/`. */
+export const chapterAudioSrc = (chapterId: string, file: string) =>
+  `manual/${chapterId}/${file}`;
 
 /** Cursor position in app px for a fractional frame of a shot. */
 export const cursorPoint = (

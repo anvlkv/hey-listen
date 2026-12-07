@@ -2,30 +2,46 @@
 
 The manual's chapters, replayed as a narrated video. The written manual stays the source
 of truth; the film is another surface over the same app, captured the same way the
-manual's screenshots are.
+manual's screenshots are. **One video per chapter**, rendered to
+`video/output/manual/manual-<id>.mp4`.
 
 ## Shape
 
 ```
-e2e/manual/guide/001_shell.spec.ts … 011_errors.spec.ts   one spec per chapter
-e2e/support/guideCapture.ts                               steps, shots, chapter manifest
+e2e/manual/guide/001_shell.spec.ts … 011_errors.spec.ts   one spec per chapter (frames)
+e2e/manual/audio/001_music.spec.ts                        one spec per chapter (soundtrack)
+e2e/support/guideCapture.ts                               steps, bursts, timetable, chapter manifest
 e2e/support/guideSession.ts                               shell prep + runChapter
+e2e/support/manualAudio.ts                                render_synth -> export_audio
 manual-video.wdio.conf.ts                                 npm run capture:manual-video
+manual-audio.wdio.conf.ts                                 npm run capture:manual-audio
+video/story-assets/manual/<id>/{music,click,ding}.dot      agent-composed synth graphs (committed)
 video/src/manual/                                         Remotion ManualChapter compositions
-video/scripts/merge-manual.mjs                            chapters -> one manifest
-video/scripts/stage-manual.mjs                            manifest + PNGs -> public/manual
+video/scripts/merge-manual.mjs                            chapters -> one manifest (+ events, audio)
+video/scripts/stage-manual.mjs                            manifest + PNGs + WAVs + logo -> public/manual
 video/scripts/render-manual.mjs                           one video per chapter
 ```
 
 A **chapter spec** is declarative: a title, a one-sentence promise, and steps. A step is
-a caption, optional shortcut chips, an optional `focus` rect, and either a still (with a
-cursor target) or a burst (`frames` + `act`). The step's `before` hook puts the app in
-the state the shot needs; `after` puts it back.
+a caption, optional shortcut chips, an optional `focus` rect, and a **burst**
+(`frames` + `act`) rather than a still, so the shot contains real motion — the pointer
+moves, panels respond, tabs open. `before` puts the app in the state the shot needs;
+`after` puts it back.
 
-`captureChapter` writes `video/story-assets/manual/<id>/shots/` and
-`video/story-assets/manual/chapters/<id>.json` (both gitignored). `merge-manual.mjs`
-sorts the chapters, strips capture-time bookkeeping and writes the committed
-`story-assets/manual/manifest.json`; the Remotion composition imports that file.
+## The timetable
+
+Every step is logged while it is captured: a `step` event when it begins, and explicit
+`markGuide("interaction" | "success", label)` calls inside `before`/`act` when something
+meaningful happens. `captureChapter` writes these with each step's wall-clock span;
+`merge-manual.mjs` folds them into a capture-independent **`at` fraction** (0–1 inside
+the step). The film maps that fraction onto the step's edited length, so a re-capture with
+different timing does not churn the committed manifest.
+
+The timetable drives everything that must line up with the picture:
+
+- an **interaction** → a click sound and a cursor ripple at that frame;
+- a **success** → a ding;
+- the same fractions place the caption's emphasis without hand-timing the edit.
 
 ## Film rules
 
@@ -33,36 +49,62 @@ sorts the chapters, strips capture-time bookkeeping and writes the committed
   mode, on the example project (`analysis-example.heyl`) unless the chapter is about a
   different source. A step captured in another window (the shortcuts or log dialog)
   keeps its own viewport; the film uses each shot's geometry.
+- **Bursts, not stills.** Each step captures a sequence of consecutive real states, so the
+  film plays an interaction instead of faking a push-in.
 - **Captions are the manual's words, shortened.** A step's duration is the longer of its
   intended `seconds` and its reading time (~2.7 words/s), so nothing flashes past.
-- **Push into the subject.** `focus` names a rect recorded with the frame (the activity
-  bar, an analyzer panel, a popover); the camera centres and enlarges it. A step without
-  a focus shows the whole window with a slow drift.
-- **The cursor is recorded, not faked.** Bursts sweep a real hover (`heroHover`), and the
-  manifest carries the pointer per frame.
+- **Push in and spotlight.** `focus` names a rect recorded with the frame; the camera
+  centres and enlarges it, and a spotlight dims the surroundings around a glowing outline.
+  Full-width bands (Toolbar, Timeline) are not spotlit — the whole window already reads.
+- **Cross-dissolve, never a dip to black.** Adjacent step sequences overlap by
+  `STEP_OVERLAP` frames, so the outgoing and incoming framings dissolve into each other.
+  The chapter's cover is fully lit from frame 0 (with the app logo) and only fades into
+  the first step at its end.
+- **The cursor is recorded, not faked.** Bursts sweep a real hover, and the manifest
+  carries the pointer per frame; a step that does not hover one records none.
 - **Shortcuts are chips, not prose.** Each step lists only the chords that belong to it.
 - **System chrome is synthesized.** A webview capture cannot contain the macOS menu bar
   or a second window, so the film draws them: `menu` renders the bar and open dropdown
   (`MacMenuBar`), and `chrome: "mac"` puts a captured dialog inside a rounded window
   with traffic lights (`MacWindow`).
 
+## Soundtrack
+
+One **agent per chapter** composes three fundsp synth graphs with the `audio-analysis`
+skill, checked in beside the shots:
+
+- `music.dot` — a stereo ambient bed for focus/learning (two `output` nodes, so the
+  render is genuinely stereo);
+- `click.dot` — a soft interaction tick;
+- `ding.dot` — a bell-like success.
+
+`npm run capture:manual-audio` parses each graph with `graph_from_dot`, renders it with
+`render_synth` and writes it with `export_audio` (32-bit float WAV). The bed is rendered
+longer than the chapter; the accents are placed from the timetable. Each agent also writes
+an experience report under `docs/development/agent-reports/<chapter>_music.md`.
+
 If a chapter has no capture, `ManualGuide` renders an empty state naming
-`npm run capture:manual-video`, so a fresh checkout never shows a broken frame.
+`npm run capture:manual-video`, so a fresh checkout never shows a broken frame. A chapter
+with frames but no WAVs simply plays silent.
 
 ## Commands
 
 ```sh
-npm run capture:manual-video   # WebdriverIO + the desktop app; writes per-chapter assets
+npm run capture:manual-video   # WebdriverIO + the desktop app; frames + timetable
+npm run capture:manual-audio   # render each chapter's synth graphs to WAV
 cd video && npm run merge:manual
 cd video && npm run dev        # preview HeroFilm, ManualGuide and every ManualChapter
 cd video && npm run render:manual   # one output/manual/manual-<id>.mp4 per chapter
 cd video && npm run render:manual -- --chapter=001   # just one chapter (`-- --webm` for VP9)
 ```
 
+`render:manual` runs `stage:manual` first (npm's `prerender:manual` hook), which merges the
+chapters and copies the PNGs, WAVs and `public/icon.png` into `public/manual/`.
+
 ## Validation
 
 - `npm run test:e2e:typecheck` covers the chapter specs and the capture helpers.
 - `cd video && npx tsc --noEmit` covers the composition (it also needs a captured hero
   manifest, as `HeroFilm` always has).
-- `npm run capture:manual-video` is the real gate: it drives the app the way the manual
-  describes and fails on a stale selector.
+- `npm run capture:manual-video` / `capture:manual-audio` are the real gates: they drive
+  the app the way the manual describes and fail on a stale selector or a bad graph.

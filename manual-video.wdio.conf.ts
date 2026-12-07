@@ -3,6 +3,7 @@ import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { config as base } from "./wdio.conf.ts";
+import { chainedPrepare } from "./e2e/support/wdioHooks.ts";
 
 /**
  * WebdriverIO config for the **manual video guide capture** (M35.B) — not the E2E suite.
@@ -28,13 +29,9 @@ export const config: typeof base = {
   // Eleven chapters, each opening the example project and capturing several full-window
   // stills and bursts — far past the suite's per-test ceiling.
   mochaOpts: { ...base.mochaOpts, timeout: 20 * 60_000 },
-  async onPrepare(config, capabilities) {
-    // Keep the base behavior (kill stale apps, generate fixtures) intact. WDIO types a
-    // hook as `Fn | Fn[]`, so normalize before calling.
-    const prepare = base.onPrepare;
-    for (const hook of Array.isArray(prepare) ? prepare : prepare ? [prepare] : []) {
-      await hook(config, capabilities);
-    }
+  // Keep the base behavior (kill stale apps, generate fixtures) intact, then create the
+  // chapter manifest directory.
+  onPrepare: chainedPrepare(base, async () => {
     await mkdir(path.join(GUIDE_DIR, "chapters"), { recursive: true });
-  },
+  }),
 };
