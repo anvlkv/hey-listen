@@ -20,6 +20,9 @@ requested mode. The filter + synth graphs have their own `GraphSpec`/DOT form �
 | [`analyzers.md`](analyzers.md) | Every analyzer: result family, options, usage hint. |
 | [`graphs.md`](graphs.md) | Filter + synth graphs: node catalog, GraphSpec/DOT, subsystems, snoop, sound design. |
 
+These files live next to this one — read them as `<skill dir>/graphs.md`, not a bare
+`graphs.md`.
+
 You should not need the Hey Listen source — the MCP tool list + `get_state` + this skill
 are the surface.
 
