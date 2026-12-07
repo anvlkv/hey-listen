@@ -300,9 +300,15 @@ fn run_renders_a_synth() {
     let path = write_synth_graph("hey_listen_cli_synth_run.json");
     let request = synth_request(&path, 0.5, vec!["levels".into()]);
 
-    let value = run_single(&request);
-    assert_eq!(value["file"], path);
-    assert_eq!(value["result"]["tool"], "levels");
+    let mut out = Vec::new();
+    assert_eq!(run(&request, &mut out), 0);
+    let values = lines(&out);
+    // The rendered-source summary comes first, then one envelope per tool.
+    assert_eq!(values.len(), 2);
+    assert_eq!(values[0]["file"], path);
+    assert_eq!(values[0]["source"]["sampleRate"], 48_000);
+    assert_eq!(values[1]["file"], path);
+    assert_eq!(values[1]["result"]["tool"], "levels");
     let _ = std::fs::remove_file(&path);
 }
 

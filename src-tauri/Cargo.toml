@@ -15,7 +15,7 @@ resolver = "2"
 # the bundle then takes this crate's `CARGO_PKG_VERSION`
 # process).
 [workspace.package]
-version = "0.9.0"
+version = "0.9.1"
 edition = "2021"
 license = "Unlicense"
 
@@ -138,4 +138,10 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.oxifft]
+opt-level = 3
+
+# The graph DSP engine (`render_frames` / `SynthSession`): a serial per-sample
+# `net.tick` loop, so an unoptimized dev build makes even a short render take
+# minutes. Optimize it like the analysis crates above.
+[profile.dev.package.fundsp]
 opt-level = 3

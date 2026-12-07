@@ -25,6 +25,7 @@ mod args;
 mod cache;
 mod channels;
 mod compare;
+mod envelope;
 mod export;
 mod project;
 mod session;

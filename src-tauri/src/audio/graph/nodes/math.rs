@@ -1,6 +1,6 @@
 //! Signal arithmetic: binary `A op B` nodes plus the unary `abs` / `invert`.
 
-use super::{def, NodeDef};
+use super::{def, guarded, InputRule, NodeDef};
 
 pub(super) const MATH: &[NodeDef] = &[
     def!(
@@ -21,23 +21,25 @@ pub(super) const MATH: &[NodeDef] = &[
         [],
         "Subtracts B from A (A − B)."
     ),
-    def!(
+    guarded!(
         "multiply",
         "Multiply",
         Math,
         ["A", "B"],
         ["out"],
         [],
-        "Multiplies two signals (A × B) — ring-mod, or a VCA with a control input."
+        "Multiplies two signals (A × B) — ring-mod, or a VCA with a control input.",
+        [InputRule::Optional, InputRule::Required]
     ),
-    def!(
+    guarded!(
         "divide",
         "Divide",
         Math,
         ["A", "B"],
         ["out"],
         [],
-        "Divides A by B (A ÷ B)."
+        "Divides A by B (A ÷ B).",
+        [InputRule::Optional, InputRule::Required]
     ),
     def!(
         "min",

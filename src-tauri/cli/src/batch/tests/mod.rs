@@ -18,6 +18,7 @@ mod console;
 mod migrate;
 mod options;
 mod output;
+mod parallel;
 mod parse;
 mod parse_nodes;
 mod parse_project;
@@ -148,6 +149,7 @@ pub(super) fn analyze_request(files: Vec<String>, tools: Vec<String>) -> Request
         out: None,
         pretty: false,
         fail_fast: false,
+        jobs: 0,
     }
 }
 

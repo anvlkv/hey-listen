@@ -1,7 +1,7 @@
 //! DOT interchange tests: round-trip, keyed params, ports and errors (M39).
 
 use super::nodes;
-use super::{dot, GraphEdge, GraphError, GraphNode, GraphSpec};
+use super::{dot, GraphError, GraphNode, GraphSpec};
 
 fn empty_spec(kind: &str) -> GraphSpec {
     GraphSpec {
@@ -68,54 +68,6 @@ fn a_wavetable_round_trips_as_one_packed_attribute() {
 }
 
 #[test]
-fn a_multi_port_graph_round_trips() {
-    let spec = GraphSpec {
-        nodes: vec![
-            GraphNode {
-                id: "in".to_string(),
-                kind: "input".to_string(),
-                params: vec![],
-                subgraph: None,
-            },
-            GraphNode {
-                id: "lp".to_string(),
-                kind: "lowpass_cv".to_string(),
-                params: vec![],
-                subgraph: None,
-            },
-            GraphNode {
-                id: "out".to_string(),
-                kind: "output".to_string(),
-                params: vec![],
-                subgraph: None,
-            },
-        ],
-        edges: vec![
-            GraphEdge {
-                from: "in".to_string(),
-                from_port: 0,
-                to: "lp".to_string(),
-                to_port: 0,
-            },
-            GraphEdge {
-                from: "lp".to_string(),
-                from_port: 0,
-                to: "out".to_string(),
-                to_port: 0,
-            },
-        ],
-    };
-    let text = dot::emit(&spec).unwrap();
-    assert!(text.contains("lp [kind=\"lowpass_cv\""));
-    assert!(text.contains("label=\"<audio> audio | <cut> cut | <Q> Q | <out> out\""));
-    assert!(text.contains("in -> lp:audio"));
-    let parsed = dot::parse(&text).unwrap();
-    assert_eq!(parsed.edges[0].to_port, 0);
-    assert_eq!(parsed.edges[1].from_port, 0);
-    assert_eq!(dot::emit(&parsed).unwrap(), text);
-}
-
-#[test]
 fn the_documented_shapes_parse() {
     let simple = r#"
         digraph {
@@ -171,25 +123,6 @@ fn keyed_params_must_exist_and_be_in_range() {
     assert!(matches!(
         dot::parse(missing_kind).unwrap_err(),
         GraphError::MissingKind(_)
-    ));
-}
-
-#[test]
-fn ports_must_be_named_on_multi_port_nodes() {
-    let text = r#"digraph { a [kind="sine"]; b [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"]; a -> b; }"#;
-    assert!(matches!(
-        dot::parse(text).unwrap_err(),
-        GraphError::MissingPort(_)
-    ));
-
-    let unknown = r#"digraph { a [kind="sine"]; b [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"]; a -> b:zzz; }"#;
-    let err = dot::parse(unknown).unwrap_err();
-    assert!(matches!(err, GraphError::UnknownPort(_)));
-
-    let bad_label = r#"digraph { b [kind="lowpass_cv", label="<audio> audio"]; }"#;
-    assert!(matches!(
-        dot::parse(bad_label).unwrap_err(),
-        GraphError::BadLabel(_)
     ));
 }
 

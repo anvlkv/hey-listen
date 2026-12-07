@@ -15,6 +15,7 @@
 //! hold the data types, [`support`] the shared signal helpers, and [`tools`] the
 //! per-family tool implementations plus the [`run`] dispatcher.
 
+mod batch;
 mod cancel;
 pub mod compare;
 mod progress;
@@ -35,6 +36,8 @@ pub use summary::*;
 pub use tools::*;
 pub use types::*;
 
+/// One slice of a project window, shared by the window runner and the channels sweep.
+pub(crate) use batch::slice_window;
 /// The `frameRms` widening as a **response-only** hint (see [`widened_hop_from`]).
 pub(crate) use support::widened_hop_from;
 
@@ -198,36 +201,7 @@ pub fn run_window_with(
 
     // Slice the windowed region (a copy) and read the active filter under the lock,
     // then release it before the CPU-bound work runs.
-    let (region, channels, sample_rate, filter) = {
-        let guard = state
-            .audio
-            .source
-            .lock()
-            .unwrap_or_else(|poison| poison.into_inner());
-        let source = guard.as_ref().ok_or(AnalysisError::NoSource)?;
-
-        let channels = source.channels.max(1) as usize;
-        let frames = source.samples.len() / channels;
-        let sample_rate = source.sample_rate.max(1);
-
-        let first = ((start.max(0.0) * f64::from(sample_rate)).floor() as usize).min(frames);
-        let last = ((end.max(0.0) * f64::from(sample_rate)).ceil() as usize)
-            .min(frames)
-            .max(first);
-        if last <= first {
-            return Err(AnalysisError::EmptyWindow);
-        }
-        let region = source.samples[first * channels..last * channels].to_vec();
-
-        let filter = state
-            .audio
-            .filter
-            .lock()
-            .unwrap_or_else(|poison| poison.into_inner())
-            .clone();
-
-        (region, source.channels.max(1), sample_rate, filter)
-    };
+    let (region, channels, sample_rate, filter) = slice_window(state, start, end)?;
     cancel.check()?;
 
     run_region_with(

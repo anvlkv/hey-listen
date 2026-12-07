@@ -34,7 +34,7 @@ pub(super) const FILTERS: &[NodeDef] =
             seconds_step("time", "Time", 1.2, 0.01, 4.0, 0.1),
             param("tone", "Tone", 0.5, 0.0, 1.0, 0.01, None)
         ],
-        "Convolution reverb: convolves the signal with a synthetic decaying-noise impulse response."
+        "Convolution with a synthetic decaying-noise IR: fully wet and unit-energy-normalised, so it is quiet with a short tail; prefer `reverb_stereo` for tails."
     ),
         def!(
             "lowpass",

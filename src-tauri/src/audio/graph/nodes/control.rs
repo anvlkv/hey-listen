@@ -1,6 +1,6 @@
 //! Control sources and signal followers, plus the trigger/delay-signal nodes.
 
-use super::{def, param, seconds, NodeDef};
+use super::{def, guarded, param, seconds, InputRule, NodeDef};
 
 pub(super) const CONTROL: &[NodeDef] = &[
     def!(
@@ -31,7 +31,7 @@ pub(super) const CONTROL: &[NodeDef] = &[
             param("amp", "Amount", 1.0, -2.0, 2.0, 0.01, None),
             param("offset", "Offset", 0.0, -1.0, 1.0, 0.01, None)
         ],
-        "A slow sine oscillator for modulating parameters."
+        "A slow sine oscillator — output is `±amp + offset` (amp ≤ 2, offset ≤ 1), not Hz; scale with `multiply` and add a `dc` base for an Hz offset."
     ),
     def!(
         "follow",
@@ -54,7 +54,7 @@ pub(super) const CONTROL: &[NodeDef] = &[
         ],
         "Follows the signal with separate rise (attack) and fall (release) times."
     ),
-    def!(
+    guarded!(
         "hold",
         "Hold",
         Control,
@@ -69,9 +69,10 @@ pub(super) const CONTROL: &[NodeDef] = &[
             0.01,
             None
         )],
-        "Sample-and-hold the signal; input 1 = trigger signal (hold rate in Hz)."
+        "Sample-and-hold the signal; input 1 = trigger signal (hold rate in Hz).",
+        [InputRule::Required]
     ),
-    def!(
+    guarded!(
         "tap",
         "Tap delay (cv)",
         Control,
@@ -81,9 +82,10 @@ pub(super) const CONTROL: &[NodeDef] = &[
             seconds("min", "Min", 0.0, 0.0, 10.0),
             seconds("max", "Max", 1.0, 0.0, 10.0)
         ],
-        "Variable delay; input 1 = delay signal in seconds (clamped to min..max)."
+        "Variable delay; input 1 = delay signal in seconds (clamped to min..max).",
+        [InputRule::Required]
     ),
-    def!(
+    guarded!(
         "tap_linear",
         "Tap delay (linear, cv)",
         Control,
@@ -93,7 +95,8 @@ pub(super) const CONTROL: &[NodeDef] = &[
             seconds("min", "Min", 0.0, 0.0, 10.0),
             seconds("max", "Max", 1.0, 0.0, 10.0)
         ],
-        "Like Tap delay, with linear interpolation — smooth pitch when the time moves."
+        "Like Tap delay, with linear interpolation — smooth pitch when the time moves.",
+        [InputRule::Required]
     ),
     def!(
         "snoop",

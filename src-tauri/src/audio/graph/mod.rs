@@ -44,6 +44,7 @@ mod session;
 mod snoop;
 mod types;
 mod units;
+mod validate;
 
 pub use channels::{input_channels, output_channels};
 pub use compile::*;
@@ -57,14 +58,19 @@ pub use render::*;
 pub use session::*;
 pub use snoop::{read as snoop_read, SnoopView};
 pub use types::*;
+pub use validate::warnings;
 
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
 mod tests_dot;
 #[cfg(test)]
+mod tests_dot_ports;
+#[cfg(test)]
 mod tests_nodes;
 #[cfg(test)]
 mod tests_output;
 #[cfg(test)]
 mod tests_tables;
+#[cfg(test)]
+mod validate_tests;

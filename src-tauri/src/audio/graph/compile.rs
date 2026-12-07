@@ -371,6 +371,8 @@ pub(super) fn build_with_ids(
         }
         net.connect(from, edge.from_port, to, edge.to_port);
     }
+    // Reject a required input left unwired; default the optional-with-a-truthful-default.
+    super::validate::enforce_inputs(spec, &ids, &occupied, &mut net, sample_rate)?;
 
     // The anchors bridge to the net's global inputs/outputs. Input node `i` reads global
     // input `i`, in node order (the order `input_channels` reports, so a renderer can fill

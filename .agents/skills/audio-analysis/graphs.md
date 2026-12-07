@@ -322,7 +322,10 @@ anywhere you want to *see* the level — cheap, and it catches clipping (envelop
 6. **Hygiene, in order.** `declick` first (fade-in), `dcblock` per channel (remove DC), `gain`
    for headroom, `limiter` **last** (never clip). Watch gain when layering — a channel sums
    everything wired into it, so keep each layer ≤ ~0.5 and a final `limiter` to catch
-   peaks. Use `snoop` to confirm you're not pinning at ±1.
+   peaks. Use `snoop` to confirm you're not pinning at ±1. Keep peaks **≥3 dB below
+   0 dBFS** — the `limiter` is a safety net, not a level tool.
+7. **Verify.** Run `levels` twice, at `channel: 0` then `1`; a **peak difference** between
+   the two proves real (decorrelated) stereo, not a mono copy.
 
 ## Workflow
 
@@ -349,7 +352,8 @@ anywhere you want to *see* the level — cheap, and it catches clipping (envelop
 3. **`fir3`'s "gain" is the Nyquist gain**, not an amplitude: `0` = full low-pass, `1` =
    pass-through.
 4. **`pluck` is a single shot** — triggered at t=0, then decays. `decay` is in **1/s**,
-   `damping` in 0..1.
+   `damping` in 0..1. `decay` is **not** a T60 knob: at ≥ ~4 it self-oscillates (RMS
+   *grows*) — keep it ≤ ~4.
 5. **`allpole_delay` takes samples, not seconds**; `resonator`'s second param is a bandwidth
    in **Hz**; reverb `room` is in **metres**.
 6. **Stereo is explicit** — the global input is mono, so a stereo chain needs
@@ -360,3 +364,15 @@ anywhere you want to *see* the level — cheap, and it catches clipping (envelop
 8. **`render_synth` replaces the source** (the whole timeline). The Live path
    (`update_synth_source`) overwrites in place, preserving window/zoom/annotations; it is a
    persisted app-chrome preference, not per-project state.
+9. **Compass-initial port names must be quoted in DOT.** A bare port token starting with a
+   compass letter (`cut`, `center`, `coef`) can read as a compass point — write
+   `a -> lp:"cut"`, not `a -> lp:cut`.
+10. **An `*_cv` filter with no signal into `cut` is silent.** The unwired control input is
+    0 Hz (~−120 dBFS), so the filter kills the band. Always wire `cut` — `dc(hz)` for a
+    static cutoff, or the `sine_lfo` chain below for movement.
+11. **`sine_lfo` swings `±amp + offset`** (amp ≤ 2, offset ≤ 1) — it is **not** in Hz and
+    cannot drive a cutoff directly. Scale it by `multiply`/`dc`, then add a `dc` base:
+    `sine_lfo -> mul:B; dc(hz) -> mul:A; mul -> add:B; dc(base) -> add:A; add -> lp:"cut"`.
+12. **`convolve` is fully wet, noise-based and unit-energy-normalised** — a quiet, diffuse
+    result with a shorter tail than its `time` implies. For an audible, controllable tail use
+    `reverb_stereo` (2→2; wrap in `split … join`).

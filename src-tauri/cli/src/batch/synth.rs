@@ -42,6 +42,14 @@ pub(super) fn run_synth(
         );
         return 0;
     }
+    // With tools, print the rendered source summary first so rate/channels/duration are
+    // visible alongside the analysis envelopes.
+    emit(
+        out,
+        &json!({ "file": path, "source": summary }),
+        request.pretty,
+    );
+
     let tools = tools_for(request);
     if run_tools(
         session,

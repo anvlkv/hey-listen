@@ -4,6 +4,7 @@
     "label": "Input",
     "category": "io",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -31,6 +32,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [],
     "params": [
       {
@@ -57,6 +59,7 @@
       "A",
       "B"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -74,6 +77,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "L",
       "R"
@@ -93,6 +97,7 @@
       "L",
       "R"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -111,6 +116,7 @@
       "A",
       "B"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -129,6 +135,7 @@
       "A",
       "B"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -146,6 +153,10 @@
     "inputPorts": [
       "A",
       "B"
+    ],
+    "inputRules": [
+      "optional",
+      "required"
     ],
     "outputPorts": [
       "out"
@@ -165,6 +176,10 @@
       "A",
       "B"
     ],
+    "inputRules": [
+      "optional",
+      "required"
+    ],
     "outputPorts": [
       "out"
     ],
@@ -183,6 +198,7 @@
       "A",
       "B"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -201,6 +217,7 @@
       "A",
       "B"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -218,6 +235,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -235,6 +253,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -252,6 +271,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -279,6 +299,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -306,6 +327,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -331,7 +353,7 @@
     ],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Convolution reverb: convolves the signal with a synthetic decaying-noise impulse response.",
+    "hint": "Convolution with a synthetic decaying-noise IR: fully wet and unit-energy-normalised, so it is quiet with a short tail; prefer `reverb_stereo` for tails.",
     "subsystem": false,
     "table": null
   },
@@ -342,6 +364,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -378,6 +401,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -414,6 +438,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -450,6 +475,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -486,6 +512,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -522,6 +549,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -558,6 +586,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -603,6 +632,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -648,6 +678,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -693,6 +724,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -729,6 +761,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -756,6 +789,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -783,6 +817,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -810,6 +845,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -846,6 +882,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -882,6 +919,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -918,6 +956,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -963,6 +1002,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -980,6 +1020,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1007,6 +1048,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1070,6 +1112,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1087,6 +1130,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1114,6 +1158,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1150,6 +1195,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1177,6 +1223,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1204,6 +1251,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "L",
       "R"
@@ -1233,6 +1281,7 @@
       "audio",
       "pan"
     ],
+    "inputRules": [],
     "outputPorts": [
       "L",
       "R"
@@ -1252,6 +1301,7 @@
       "L",
       "R"
     ],
+    "inputRules": [],
     "outputPorts": [
       "L",
       "R"
@@ -1291,13 +1341,20 @@
       "cut",
       "Q"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Low-pass driven by control signals — inputs: audio, cutoff, Q.",
+    "hint": "Low-pass driven by control signals — inputs: audio, cutoff, Q. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1310,13 +1367,20 @@
       "cut",
       "Q"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "High-pass driven by control signals — inputs: audio, cutoff, Q.",
+    "hint": "High-pass driven by control signals — inputs: audio, cutoff, Q. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1329,13 +1393,20 @@
       "cut",
       "Q"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Band-pass driven by control signals — inputs: audio, cutoff, Q.",
+    "hint": "Band-pass driven by control signals — inputs: audio, cutoff, Q. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1348,13 +1419,20 @@
       "cut",
       "Q"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Notch driven by control signals — inputs: audio, cutoff, Q.",
+    "hint": "Notch driven by control signals — inputs: audio, cutoff, Q. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1367,13 +1445,20 @@
       "cut",
       "Q"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Peaking filter driven by control signals — inputs: audio, cutoff, Q.",
+    "hint": "Peaking filter driven by control signals — inputs: audio, cutoff, Q. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1386,13 +1471,20 @@
       "cut",
       "Q"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "All-pass driven by control signals — inputs: audio, cutoff, Q.",
+    "hint": "All-pass driven by control signals — inputs: audio, cutoff, Q. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1406,13 +1498,23 @@
       "Q",
       "gain"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      },
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Bell EQ driven by control signals — inputs: audio, cutoff, Q, gain.",
+    "hint": "Bell EQ driven by control signals — inputs: audio, cutoff, Q, gain. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1426,13 +1528,23 @@
       "Q",
       "gain"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      },
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Low shelf driven by control signals — inputs: audio, cutoff, Q, gain.",
+    "hint": "Low shelf driven by control signals — inputs: audio, cutoff, Q, gain. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1446,13 +1558,23 @@
       "Q",
       "gain"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      },
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "High shelf driven by control signals — inputs: audio, cutoff, Q, gain.",
+    "hint": "High shelf driven by control signals — inputs: audio, cutoff, Q, gain. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1465,13 +1587,20 @@
       "cut",
       "Q"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Moog ladder low-pass driven by control signals — inputs: audio, cutoff, Q.",
+    "hint": "Moog ladder low-pass driven by control signals — inputs: audio, cutoff, Q. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1484,13 +1613,20 @@
       "cut",
       "Q"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Resonant low-pass driven by control signals — inputs: audio, cutoff, Q.",
+    "hint": "Resonant low-pass driven by control signals — inputs: audio, cutoff, Q. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1503,13 +1639,20 @@
       "cut",
       "Q"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      }
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Resonant band-pass driven by control signals — inputs: audio, cutoff, Q.",
+    "hint": "Resonant band-pass driven by control signals — inputs: audio, cutoff, Q. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1522,13 +1665,18 @@
       "center",
       "bw"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      "optional"
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Resonator driven by control signals — inputs: audio, center, bandwidth.",
+    "hint": "Resonator driven by control signals — inputs: audio, center, bandwidth. Wire `center` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1542,13 +1690,21 @@
       "Q",
       "morph"
     ],
+    "inputRules": [
+      "required",
+      "required",
+      {
+        "defaulted": 1.0
+      },
+      "optional"
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Morphing filter driven by control signals — inputs: audio, cutoff, Q, morph.",
+    "hint": "Morphing filter driven by control signals — inputs: audio, cutoff, Q, morph. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1560,13 +1716,17 @@
       "audio",
       "cut"
     ],
+    "inputRules": [
+      "required",
+      "required"
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "Butterworth low-pass with a control-driven cutoff — inputs: audio, cutoff.",
+    "hint": "Butterworth low-pass with a control-driven cutoff — inputs: audio, cutoff. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1578,13 +1738,17 @@
       "audio",
       "cut"
     ],
+    "inputRules": [
+      "required",
+      "required"
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "One-pole low-pass with a control-driven cutoff — inputs: audio, cutoff.",
+    "hint": "One-pole low-pass with a control-driven cutoff — inputs: audio, cutoff. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1596,13 +1760,17 @@
       "audio",
       "cut"
     ],
+    "inputRules": [
+      "required",
+      "required"
+    ],
     "outputPorts": [
       "out"
     ],
     "params": [],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "One-pole high-pass with a control-driven cutoff — inputs: audio, cutoff.",
+    "hint": "One-pole high-pass with a control-driven cutoff — inputs: audio, cutoff. Wire `cut` (0 Hz silences it).",
     "subsystem": false,
     "table": null
   },
@@ -1613,6 +1781,10 @@
     "inputPorts": [
       "audio",
       "delay"
+    ],
+    "inputRules": [
+      "required",
+      "optional"
     ],
     "outputPorts": [
       "out"
@@ -1631,6 +1803,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1658,6 +1831,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1685,6 +1859,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1712,6 +1887,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1739,6 +1915,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1766,6 +1943,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1803,6 +1981,7 @@
       "L",
       "R"
     ],
+    "inputRules": [],
     "outputPorts": [
       "L",
       "R"
@@ -1840,6 +2019,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1894,6 +2074,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1939,6 +2120,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -1984,6 +2166,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2038,6 +2221,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2074,6 +2258,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2111,6 +2296,7 @@
       "audio",
       "coef"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2139,6 +2325,7 @@
       "L",
       "R"
     ],
+    "inputRules": [],
     "outputPorts": [
       "L",
       "R"
@@ -2186,6 +2373,7 @@
       "L",
       "R"
     ],
+    "inputRules": [],
     "outputPorts": [
       "L",
       "R"
@@ -2251,6 +2439,7 @@
       "L",
       "R"
     ],
+    "inputRules": [],
     "outputPorts": [
       "L",
       "R"
@@ -2298,6 +2487,7 @@
       "L",
       "R"
     ],
+    "inputRules": [],
     "outputPorts": [
       "L",
       "R"
@@ -2333,6 +2523,7 @@
     "label": "Constant",
     "category": "control",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2358,6 +2549,7 @@
     "label": "Sine LFO",
     "category": "control",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2392,7 +2584,7 @@
     ],
     "filterOnly": false,
     "synthOnly": false,
-    "hint": "A slow sine oscillator for modulating parameters.",
+    "hint": "A slow sine oscillator — output is `±amp + offset` (amp ≤ 2, offset ≤ 1), not Hz; scale with `multiply` and add a `dc` base for an Hz offset.",
     "subsystem": false,
     "table": null
   },
@@ -2403,6 +2595,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2430,6 +2623,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2467,6 +2661,9 @@
       "audio",
       "trigger"
     ],
+    "inputRules": [
+      "required"
+    ],
     "outputPorts": [
       "out"
     ],
@@ -2494,6 +2691,9 @@
     "inputPorts": [
       "audio",
       "time"
+    ],
+    "inputRules": [
+      "required"
     ],
     "outputPorts": [
       "out"
@@ -2532,6 +2732,9 @@
       "audio",
       "time"
     ],
+    "inputRules": [
+      "required"
+    ],
     "outputPorts": [
       "out"
     ],
@@ -2568,6 +2771,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2593,6 +2797,7 @@
     "label": "Sine",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2618,6 +2823,7 @@
     "label": "Wave synth",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2695,6 +2901,7 @@
     "label": "Saw",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2720,6 +2927,7 @@
     "label": "Square",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2745,6 +2953,7 @@
     "label": "Triangle",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2772,6 +2981,7 @@
     "inputPorts": [
       "freq"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2789,6 +2999,7 @@
     "inputPorts": [
       "freq"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2806,6 +3017,7 @@
     "inputPorts": [
       "freq"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2823,6 +3035,7 @@
     "inputPorts": [
       "freq"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2838,6 +3051,7 @@
     "label": "Ramp",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2863,6 +3077,7 @@
     "label": "Rössler",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2878,6 +3093,7 @@
     "label": "Lorenz",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2893,6 +3109,7 @@
     "label": "Organ",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2918,6 +3135,7 @@
     "label": "Hammond",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2943,6 +3161,7 @@
     "label": "Soft saw",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -2968,6 +3187,7 @@
     "label": "Pulse",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3002,6 +3222,7 @@
     "label": "Poly saw",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3027,6 +3248,7 @@
     "label": "Poly square",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3052,6 +3274,7 @@
     "label": "Poly pulse",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3086,6 +3309,7 @@
     "label": "DSF saw",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3120,6 +3344,7 @@
     "label": "DSF square",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3154,6 +3379,7 @@
     "label": "Pluck",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3188,7 +3414,7 @@
     ],
     "filterOnly": false,
     "synthOnly": true,
-    "hint": "A plucked-string (Karplus–Strong) tone that decays over time.",
+    "hint": "A plucked-string (Karplus–Strong) tone that decays over time; `decay` is not a T60, and ≥ ~4 self-oscillates — keep ≤ ~4.",
     "subsystem": false,
     "table": null
   },
@@ -3197,6 +3423,7 @@
     "label": "White noise",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3212,6 +3439,7 @@
     "label": "Pink noise",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3227,6 +3455,7 @@
     "label": "Brown noise",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3242,6 +3471,7 @@
     "label": "MLS",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3257,6 +3487,7 @@
     "label": "Zero",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3272,6 +3503,7 @@
     "label": "Impulse",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3289,6 +3521,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3306,6 +3539,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3323,6 +3557,7 @@
     "inputPorts": [
       "in"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3340,6 +3575,7 @@
     "inputPorts": [
       "speed"
     ],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],
@@ -3355,6 +3591,7 @@
     "label": "Sequence",
     "category": "generator",
     "inputPorts": [],
+    "inputRules": [],
     "outputPorts": [
       "out"
     ],

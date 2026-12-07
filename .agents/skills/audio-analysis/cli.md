@@ -33,7 +33,7 @@ a project's saved setup; the saved window is used when `--start`/`--end` are abs
 | `-t, --tool <ID>` | Analyzer id; repeatable; required unless `--all`. |
 | `--all` | Run every analyzer. |
 | `--start <SEC>` / `--end <SEC>` | Window (default `0` / full duration). |
-| `--windows <FILE>` | Many windows in one process: one `start,end[,tool…]` per line (`#` comments). Not with `--start`/`--end`. |
+| `--windows <FILE>` | Many windows in one process: one `start,end[,tool…]` per line (`#` comments). Not with `--start`/`--end`. Runs **sequentially** — no promised concurrency. |
 | `-p, --param <K=V>` | Patch a **shared** param (repeatable): `fftSize`, `hop` (fraction of `fftSize`), `windowFn`, `channel`, `resampleTo`, `freqMinHz`, `freqMaxHz`, `randomizedOverlap`. |
 | `-o, --option [TOOL.]K=V` | Patch a **per-tool** option (repeatable). `-o mfcc.nMfcc=13`; bare `-o K=V` scopes to the sole `--tool`. **Run `analyzers <ID>` for exact keys/defaults/ranges.** |
 | `--filter <FILE\|DOT>` | Apply a filter graph (DOT file/string; legacy JSON accepted) before analysis. |
@@ -82,8 +82,15 @@ the CLI face of the headless `render_synth` → analyze sequence.
 | `--summary` / `--full` / `--pretty` / `--format` / `--csv` / `--out` | Same as `analyze`. |
 
 With **no `-t` and no `--all`**, `synth` reports the rendered source summary instead of
-analyzing it. With tools, each line is the same `{ tool, window, params, options, summary,
-result }` envelope `analyze` prints (the `file` is the rendered source).
+analyzing it. With tools, `synth` prints a `{ "file", "source": summary }` line (source
+rate/channels/duration) **before** the tool envelopes, then each line is the same
+`{ tool, window, params, options, summary, result }` envelope `analyze` prints (the `file` is
+the rendered source).
+
+**Render cost.** Debug builds run `fundsp` slowly — render **5–10 s** for level checks and
+only the delivered length for a final take. `loudnessIntegrated` over long windows is very
+slow. `levels` (like every analyzer) reads the **downmix unless** `-p channel=N` selects one;
+run `channel=0` and `channel=1` to compare channels.
 
 ```bash
 # Render a pad and read its loudness:

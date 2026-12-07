@@ -42,8 +42,11 @@ pub(super) fn tools() -> Vec<Value> {
             "render_synth",
             "Render synth",
             ToolClass::REPLACE,
-            "Render the Synth graph to audio and adopt it as the source. Pass `replace: true` \
-             to skip the confirmation the UI would show. Send `graph` as a **DOT string** \
+            "Render the Synth graph to audio and adopt it as the source (**replaces** the \
+             current source). Renders `seconds` (default 5) and returns the rendered \
+             source's summary. Use short renders (5–10 s) to level-check a graph before a \
+             full render; debug-build `fundsp` renders are slow. Pass `replace: true` to \
+             skip the confirmation the UI would show. Send `graph` as a **DOT string** \
              (the canonical form; `get_graph` reads the current one back as DOT) or `graphFile` \
              for a `.dot` / `.gv` path; a legacy JSON `GraphSpec` is still accepted. In the \
              app, a supplied graph replaces the synth editor's graph first; headless without \
@@ -86,10 +89,13 @@ pub(super) fn tools() -> Vec<Value> {
              these are written back to the project unless `transient: true`. The gated series \
              tools accept `gateDb`/`gateFloorDb` (0 = off); `noteMetrics` accepts \
              `syllableGapMs`; pitch results carry `voicedFrames`/`f0Reliable` and modulation \
-             carries `fmReliable`. `channels: [0, 1, 2]` runs the tool once per output \
-             channel and returns one envelope each under `channels` (the way to compare a \
-             filter graph's bands in one call; a sweep is always transient). Call \
-             `get_analyzer` \
+             carries `fmReliable`. The default `channel` is `null` = the **downmix** of all \
+             channels, **not channel 0**; set `params.channel` to analyse one channel. \
+             `channels: [0, 1, 2]` runs the tool once per output channel (in parallel) and \
+             returns one envelope each under `channels` (the way to compare a filter graph's \
+             bands in one call; a sweep is always transient). Long windows are costly: start \
+             with `summaryOnly: true`, escalate to the compact result, then `includeData` + \
+             `maxPoints` only when you need the arrays. Call `get_analyzer` \
              for the option keys, their ranges, the result family, and the summary keys.",
             json!({
                 "type": "object",
@@ -97,7 +103,7 @@ pub(super) fn tools() -> Vec<Value> {
                     "tool": { "type": "string", "description": "An analyzer id from list_analyzers." },
                     "start": { "type": "number", "description": "Analysis window start (source seconds)." },
                     "end": { "type": "number", "description": "Analysis window end (source seconds)." },
-                    "params": { "type": "object", "description": "Partial shared params to apply first (written back unless `transient`)." },
+                    "params": { "type": "object", "description": "Partial shared params to apply first (written back unless `transient`). `channel` defaults to null = downmix, not channel 0." },
                     "options": { "type": "object", "description": "Per-tool option overrides (written back unless `transient`). Keys are canonical camelCase; snake_case aliases are accepted, and an unknown key fails. `get_analyzer` reports each tool's option metadata." },
                     "display": { "type": "boolean", "description": "Open/focus the analyzer tab (default true). Set false to compute without touching the Workbench." },
                     "transient": { "type": "boolean", "description": "Apply `start`/`end`/`params`/`options` to this call only, without writing them back to the project (default false)." },
@@ -106,7 +112,7 @@ pub(super) fn tools() -> Vec<Value> {
                     "maxPoints": { "type": "integer", "minimum": 2, "description": "With `includeData`, thin series/matrix arrays to at most this many points (keeping first/last). Event and note lists are never thinned; scalars are unchanged." },
                     "previewRecords": { "type": "integer", "minimum": 1, "maximum": 50, "description": "Records kept in each compact event/note/object list preview (default 5)." },
                     "axis": { "type": "string", "enum": ["array", "compact"], "description": "With `includeData`, `compact` turns a `times` array into `{ start, hop, length, end }` (`firstHop`/`lastHop` carry a differing edge frame; default `array`)." },
-                    "channels": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 15 }, "minItems": 2, "maxItems": 16, "description": "Run the tool once per output channel and return one envelope each under `channels`, with `channel` on each entry. Overrides `params.channel` and is always transient (it never writes a channel back)." },
+                    "channels": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 15 }, "minItems": 2, "maxItems": 16, "description": "Run the tool once per output channel (in parallel) and return one envelope each under `channels`, with `channel` on each entry. Overrides `params.channel` and is always transient (it never writes a channel back)." },
                 },
                 "required": ["tool"],
                 "additionalProperties": false,
@@ -148,6 +154,7 @@ pub(super) fn tools() -> Vec<Value> {
             ToolClass::SETTINGS,
             "Update the shared analysis params (fftSize, hop, randomizedOverlap, windowFn, \
              channel, resampleTo, freqMinHz, freqMaxHz). Only the supplied keys change. \
+             `channel` defaults to null = the **downmix** of all channels, **not channel 0**. \
              `hop` is the hop as a fraction of `fftSize` (`0.25` = 75% overlap, `1` = no \
              overlap), not a sample count.",
             json!({

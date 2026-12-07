@@ -109,9 +109,10 @@ the effective `window`/`params`/`options`, and `result`:
    defaults are mixed across tools (check `get_state.toolOptions`). Summarize with
    level-gated medians, not min/max (they land on silent frames).
 
-3. **`channel` (default 0) picks the analyzed channel; the louder channel varies per
-   instant.** Check **both** channels — for seams (level) *and* for brightness claims (a
-   "brightest" readout can be a panned-channel artifact).
+3. **`channel` defaults to `null` — a downmix of all channels, not channel `0`.** Set
+   `channel=0`/`1` to analyze one channel; the louder channel varies per instant. Check
+   **both** channels — for seams (level) *and* for brightness claims (a "brightest"
+   readout can be a panned-channel artifact).
 
 4. **`hop` is a fraction of `fftSize`, not samples** (`0.25` = 75% overlap; `1` = none).
 

@@ -146,10 +146,26 @@ fn endpoint(node: &str, def: Option<&NodeDef>, side: PortSide, port: usize) -> S
     };
     let name = ports.get(port).copied().unwrap_or_default();
     if ports.len() > 1 {
-        format!("{}:{name}", dot_id(node))
+        // Only a name beginning with a compass letter (`n`/`e`/`s`/`w`/`c`) needs quoting:
+        // unquoted, the DOT parser reads the leading letter as a compass point
+        // (`cut` -> node `ut`). Other names (`audio`, `L`, `A`) round-trip unquoted.
+        if needs_quoting(name) {
+            format!("{}:\"{}\"", dot_id(node), name)
+        } else {
+            format!("{}:{}", dot_id(node), name)
+        }
     } else {
         dot_id(node)
     }
+}
+
+/// Whether a port name must be quoted on emit: the DOT parser treats a leading compass
+/// letter (`n`, `e`, `s`, `w`, `c`) as a compass point.
+fn needs_quoting(name: &str) -> bool {
+    matches!(
+        name.as_bytes().first(),
+        Some(b'n' | b'e' | b's' | b'w' | b'c')
+    )
 }
 
 /// A DOT id, quoted unless it is a plain identifier.

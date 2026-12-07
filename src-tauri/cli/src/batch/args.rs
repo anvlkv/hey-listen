@@ -166,6 +166,12 @@ fn common(matches: &dyn ArgSource) -> Result<Request, String> {
         out: string(matches, "out").map(export_args::output_target),
         pretty: flag(matches, "pretty"),
         fail_fast: flag(matches, "fail-fast"),
+        jobs: match string(matches, "jobs") {
+            Some(text) => text
+                .parse::<usize>()
+                .map_err(|_| format!("invalid --jobs: {text}"))?,
+            None => 0,
+        },
     };
     Ok(request)
 }

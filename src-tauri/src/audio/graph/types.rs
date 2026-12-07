@@ -104,6 +104,12 @@ pub enum GraphError {
     BadEdge(String),
     #[error("two connections feed the same input ({0}); each input takes one source")]
     InputConflict(String),
+    #[error("the '{port}' input of '{node}' is unconnected; {hint}")]
+    UnconnectedInput {
+        node: String,
+        port: String,
+        hint: &'static str,
+    },
     #[error("the graph contains a connection cycle")]
     Cycle,
     #[error("could not stream rendered audio: {0}")]

@@ -64,8 +64,9 @@ pub(super) fn tools() -> Vec<Value> {
             ToolClass::OBSERVE,
             "Read a graph editor (`filter` or `synth`) back as **DOT** — the canonical text \
              form — plus, in the app, the editor layout. `GraphSpec → DOT → GraphSpec` is \
-             identity, so edit the text and send it back with `set_filter_graph` / \
-             `render_synth`.",
+             identity — edge port names are quoted (`lp:\"cut\"`) — so edit the text and send \
+             it back with `set_filter_graph` / `render_synth`. The response's `warnings` array \
+             flags an output with no input and a node that never reaches an output.",
             json!({
                 "type": "object",
                 "properties": {
@@ -85,7 +86,9 @@ pub(super) fn tools() -> Vec<Value> {
             "List the filter/synth node catalog: kind, label, category, port names, param \
              specs (key/default/min/max/step/unit) and hint. One Rust table feeds this, the \
              DOT parser and the editor palette, so a port or key you see here is the one DOT \
-             accepts.",
+             accepts. An edge port whose name begins with a compass letter (`cut`, `center`, \
+             `coef`) **must be quoted**: `a -> lp:\"cut\"` — unquoted, the parser reads the \
+             leading letter as a compass point.",
             json!({
                 "type": "object",
                 "properties": {},
@@ -97,7 +100,10 @@ pub(super) fn tools() -> Vec<Value> {
             "Get node",
             ToolClass::OBSERVE,
             "Explain one node kind from `list_nodes`, with a **ready-to-paste DOT skeleton**: \
-             the record label naming each port and every parameter at its default.",
+             the record label naming each port and every parameter at its default. The \
+             skeleton is the **node only** (no edges), so any edge you author must quote a port \
+             whose name begins with a compass letter (`cut`, `center`, `coef`): \
+             `a -> lp:\"cut\"`.",
             json!({
                 "type": "object",
                 "properties": {

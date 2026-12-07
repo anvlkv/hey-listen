@@ -145,7 +145,8 @@ impl HeadlessSession {
             .map(graph::emit)
             .transpose()
             .map_err(|err| err.to_string())?;
-        Ok(json!({ "graph": graph, "dot": dot, "spec": spec }))
+        let warnings = spec.as_ref().map(graph::warnings).unwrap_or_default();
+        Ok(json!({ "graph": graph, "dot": dot, "spec": spec, "warnings": warnings }))
     }
 
     pub(super) fn source_summary(&self) -> Value {
@@ -316,35 +317,11 @@ impl HeadlessSession {
             }
         };
 
-        // The summary is computed from the full result, before any shaping, so it is the
-        // same in all three modes.
-        let summary = analysis::summarize(&result);
-        let shaped = analysis::shape_result_with_preview(
-            &result,
-            output.shape,
-            output.max_points,
-            output.axis,
-            output.preview_records,
-        );
-
-        // Echo the effective settings the call ran with. The result already carries the
-        // `tool` tag, so it is not repeated here; `display` is a UI-only concern (a
-        // no-op headless).
-        let mut envelope = json!({
-            "window": { "start": start, "end": end },
-            "params": serde_json::to_value(&params).unwrap_or(Value::Null),
-            "options": Value::Object(analyzers::effective_options(tool, Some(&options))),
-            "summary": summary,
-        });
-        // Response-only: `result.hopSize` stays the effective hop, so say which hop was
-        // asked for when the engine widened it (see `analysis::widened_hop_from`).
-        if let Some(requested) = analysis::widened_hop_from(&result, &options) {
-            envelope["hopWidenedFromSamples"] = json!(requested);
-        }
-        if let Some(value) = shaped {
-            envelope["result"] = value;
-        }
-        Ok(envelope)
+        // The summary, shaped result and echoed settings are the shared envelope
+        // (`envelope.rs`), so the single run and the channels sweep cannot drift.
+        Ok(super::envelope::analysis_envelope(
+            tool, start, end, &params, &options, &result, &output,
+        ))
     }
 }
 

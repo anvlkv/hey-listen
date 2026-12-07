@@ -42,10 +42,19 @@ enum Batch {
     /// List the analyzer catalog, or explain one analyzer's options
     Analyzers(AnalyzersArgs),
     /// Run analyzer(s) over audio file(s) or saved project(s) (.heyl)
+    ///
+    /// The default channel is the downmix of all channels, not channel 0; set `-p channel=N`
+    /// for one channel. Long windows are costly: start with `--summary`.
     Analyze(AnalyzeArgs),
     /// List the filter/synth node catalog, or explain one kind (with a DOT skeleton)
+    ///
+    /// The printed skeleton is the node only (no edges); any edge you author must quote a
+    /// port whose name begins with a compass letter (`cut`, `center`, `coef`): `a -> lp:"cut"`.
     Nodes(AnalyzersArgs),
     /// Render a synth graph and (optionally) analyze the result
+    ///
+    /// With tools it prints a `{ file, source }` summary line before the tool envelopes;
+    /// use short renders (`--seconds 5`) to level-check. Debug-build `fundsp` renders are slow.
     Synth(SynthArgs),
     /// List, get, add, update or delete the annotations in a project file (.heyl)
     Annotations(AnnotationsArgs),
@@ -81,7 +90,7 @@ struct ToolArgs {
 /// `-p` / `-o` patches, shared by `analyze` / `synth` / `compare` / `project`.
 #[derive(Args)]
 struct PatchArgs {
-    /// Shared param patch K=V (repeatable)
+    /// Shared param patch K=V (repeatable; `channel` defaults to the downmix, not channel 0)
     #[arg(short, long, value_name = "K=V")]
     param: Vec<String>,
     /// Per-tool option patch [TOOL.]K=V (repeatable); `analyzers <ID>` lists the keys
@@ -133,9 +142,12 @@ struct AnalyzeArgs {
     /// Window end in seconds (default: full duration)
     #[arg(long, value_name = "SEC")]
     end: Option<String>,
-    /// Window list file: one `start,end[,tool,tool…]` per line (# comments allowed)
+    /// Window list file: one `start,end[,tool,tool…]` per line (# comments allowed); runs sequentially
     #[arg(long, value_name = "FILE")]
     windows: Option<String>,
+    /// Worker threads for files (0 = auto, 1 = strict serial); ignored with --out/--csv
+    #[arg(short = 'j', long, value_name = "N", default_value = "0")]
+    jobs: String,
     #[command(flatten)]
     patches: PatchArgs,
     /// Apply a filter graph (DOT file/string; legacy JSON accepted) before analysis

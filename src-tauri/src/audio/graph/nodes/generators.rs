@@ -250,7 +250,7 @@ pub(super) const GENERATORS: &[NodeDef] = &[
             param("decay", "Decay", 1.0, 0.0, 8.0, 0.05, Some("1/s")),
             param("damping", "Damping", 0.5, 0.0, 1.0, 0.01, None)
         ],
-        "A plucked-string (Karplus–Strong) tone that decays over time."
+        "A plucked-string (Karplus–Strong) tone that decays over time; `decay` is not a T60, and ≥ ~4 self-oscillates — keep ≤ ~4."
     ),
     synth_node!(
         "white",

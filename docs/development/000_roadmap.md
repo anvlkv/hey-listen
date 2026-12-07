@@ -213,28 +213,31 @@ The rest of the window, from the graph editors to the error surfaces.
 ### M44.D — Landing and manual (planned)
 Three-language site and in-app manual, with matching slugs and hreflang.
 
-## M45 — Graph guards, throughput, and agent-surface fixes (planned)
+## M45 — Graph guards, throughput, and agent-surface fixes (delivered, B partial)
 A graph that cannot make sound fails at compile time (or gets a sensible default) instead
 of rendering silence; a multi-tool analysis conditions the window once and runs independent
 units in parallel; the DOT round-trip and the `synth` source header are fixed; and the
 MCP/CLI help and the `audio-analysis` skill describe the fixed behaviour (design note
 `006_graph-guards-and-throughput.md`).
 
-### M45.A — Compile-time graph input guards (planned)
-Per-port `InputRule` on the node catalog; required control inputs error, safe ones default;
-reachability warnings for dead branches and unwired outputs.
+### M45.A — Compile-time graph input guards (delivered)
+Per-port `InputRule` on the node catalog; required control inputs error (`GraphError::UnconnectedInput`),
+safe ones default (`Q`/`gain` → `dc` inserted by the compiler); reachability warnings for dead
+branches and unwired outputs (surfaced headless via `get_graph.warnings`).
 
-### M45.B — Analysis throughput (planned)
-Optimize the dev `fundsp` build, condition once per window, and parallelize channels,
-windows, files and tools over a bounded pool.
+### M45.B — Analysis throughput (partial)
+Delivered: dev-profile `fundsp` optimization (B.1); CLI `analyze --jobs N` over files (B.3); the
+`channels:[…]` sweep runs on a bounded thread pool with identical numerics (B.3).
+Deferred: condition-once per window (B.2), `--windows`/multi-tool parallelism, shared STFT (B.4)
+— see the note's *Deferred* section for the blocker and the recipe.
 
-### M45.C — DOT round-trip and `synth` header bugs (planned)
-Quote port names in DOT edges; add round-trip tests for non-zero ports; emit the rendered
-source summary when `synth` analyzes.
+### M45.C — DOT round-trip and `synth` header bugs (delivered)
+Quote port names in DOT edges; round-trip tests for non-zero ports (`cut`/`center`/`coef`); emit
+the rendered source summary when `synth` analyzes.
 
-### M45.D — MCP + CLI help text (planned)
+### M45.D — MCP + CLI help text (delivered)
 State the downmix default, render cost, port quoting, and node gotchas in the schemas,
 clap help and catalog hints.
 
-### M45.E — `audio-analysis` skill (planned)
+### M45.E — `audio-analysis` skill (delivered)
 Correct the channel default and document the synth gotchas, stereo check and render cost.

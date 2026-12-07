@@ -77,6 +77,19 @@ pub struct NodeParam {
     pub unit: Option<&'static str>,
 }
 
+/// What the compiler must do with an input port that has no incoming edge.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, ts_rs::TS)]
+#[serde(rename_all = "snake_case")]
+#[ts(export)]
+pub enum InputRule {
+    /// `0` is meaningful (Q, trigger, time, morph).
+    Optional,
+    /// Unwired means silence or NaN: the graph does not compile.
+    Required,
+    /// Unwired: the compiler inserts a constant value.
+    Defaulted(f32),
+}
+
 /// One node kind: the editor's palette entry, the compiler's port table and the DOT
 /// parser's param/port vocabulary.
 #[derive(Debug, Clone, Copy, Serialize, ts_rs::TS)]
@@ -88,6 +101,8 @@ pub struct NodeDef {
     pub category: NodeCategory,
     /// One name per input, in port order (empty for a generator).
     pub input_ports: &'static [&'static str],
+    /// What an unwired input port means, in port order (empty = every port optional).
+    pub input_rules: &'static [InputRule],
     /// One name per output, in port order (empty for the graph exit).
     pub output_ports: &'static [&'static str],
     pub params: &'static [NodeParam],
@@ -191,6 +206,7 @@ macro_rules! def {
             label: $label,
             category: super::NodeCategory::$cat,
             input_ports: &[$($ip),*],
+            input_rules: &[],
             output_ports: &[$($op),*],
             params: &[$($param),*],
             filter_only: false,
@@ -200,6 +216,15 @@ macro_rules! def {
             table: None,
         }
     };
+}
+
+/// A node whose inputs need more than the default [`InputRule::Optional`].
+macro_rules! guarded {
+    ($kind:literal, $label:literal, $cat:ident, [$($ip:literal),*], [$($op:literal),*], [$($param:expr),*], $hint:literal, [$($rule:expr),*]) => {{
+        let mut def = def!($kind, $label, $cat, [$($ip),*], [$($op),*], [$($param),*], $hint);
+        def.input_rules = &[$($rule),*];
+        def
+    }};
 }
 
 macro_rules! filter_node {
@@ -227,7 +252,15 @@ macro_rules! subsystem_node {
     }};
 }
 
-pub(crate) use {def, filter_node, subsystem_node, synth_node};
+pub(crate) use {def, filter_node, guarded, subsystem_node, synth_node};
+
+/// The rule for input `port`; ports past the table's end are [`InputRule::Optional`].
+pub fn input_rule(def: &NodeDef, port: usize) -> InputRule {
+    def.input_rules
+        .get(port)
+        .copied()
+        .unwrap_or(InputRule::Optional)
+}
 
 /// Every node kind, in palette order.
 pub fn all() -> &'static [NodeDef] {
