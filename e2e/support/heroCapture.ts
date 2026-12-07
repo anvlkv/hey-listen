@@ -137,6 +137,11 @@ function setCursor(cursor: HeroCursor | null): void {
   lastCursor = cursor;
 }
 
+/** Forget the pointer a previous shot left, so a step without a hover shows none. */
+export function clearRecordedCursor(): void {
+  setCursor(null);
+}
+
 /**
  * Hover an element **and remember where**, so the frame records a drawable cursor.
  *

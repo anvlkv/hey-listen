@@ -1,6 +1,10 @@
-import {Composition} from "remotion";
-import {HeroFilm} from "./HeroFilm";
-import {LOOP_DURATION_SECONDS} from "./hero/manifest";
+import { Composition } from "remotion";
+import { HeroFilm } from "./HeroFilm";
+import { ManualGuide } from "./manual/ManualGuide";
+import { ManualChapter } from "./manual/ManualChapter";
+import { chapterDurationInFrames, GUIDE_DURATION_IN_FRAMES } from "./manual/plan";
+import { manifest as manualManifest } from "./manual/manifest";
+import { LOOP_DURATION_SECONDS } from "./hero/manifest";
 
 const FPS = 30;
 
@@ -8,13 +12,35 @@ const FPS = 30;
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
-      id="HeroFilm"
-      component={HeroFilm}
-      durationInFrames={Math.round(LOOP_DURATION_SECONDS * FPS)}
-      fps={FPS}
-      width={1600}
-      height={900}
-    />
+    <>
+      <Composition
+        id="HeroFilm"
+        component={HeroFilm}
+        durationInFrames={Math.round(LOOP_DURATION_SECONDS * FPS)}
+        fps={FPS}
+        width={1600}
+        height={900}
+      />
+      <Composition
+        id="ManualGuide"
+        component={ManualGuide}
+        durationInFrames={GUIDE_DURATION_IN_FRAMES}
+        fps={FPS}
+        width={1600}
+        height={900}
+      />
+      {manualManifest.chapters.map((chapter) => (
+        <Composition
+          key={chapter.id}
+          id={`ManualChapter-${chapter.id}`}
+          component={ManualChapter}
+          defaultProps={{ chapterId: chapter.id }}
+          durationInFrames={chapterDurationInFrames(chapter)}
+          fps={FPS}
+          width={1600}
+          height={900}
+        />
+      ))}
+    </>
   );
 };

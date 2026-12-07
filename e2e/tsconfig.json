@@ -19,6 +19,7 @@
     "../screenshots.wdio.conf.ts",
     "../manual.wdio.conf.ts",
     "../hero.wdio.conf.ts",
+    "../manual-video.wdio.conf.ts",
     "**/*.ts"
   ]
 }

@@ -18,6 +18,25 @@ as screenshots and short bursts, cut to the Grieg loop. The edit lives in
 `story-assets/SCENARIO.md`; the code reads the capture manifest and maps its normalized
 coordinates onto the frame.
 
+## Manual video guide
+
+The `ManualGuide` composition follows `docs/manual/` chapter by chapter. Each chapter is
+captured by its own spec under `e2e/manual/guide/`; every step carries a caption, its
+shortcut chips and the recorded cursor, and pushes into the region the caption names.
+The deliverable is **one video per chapter** (`ManualChapter-<id>`); the combined
+`ManualGuide` is only a preview. System menus and extra windows cannot be in a webview
+capture, so the film draws them: macOS menu bars/dropdowns and rounded window chrome
+with traffic lights.
+
+```console
+npm run capture:manual-video   # from the repo root, with the desktop app
+npm run merge:manual           # fold the per-chapter manifests into one
+npm run dev                    # preview ManualGuide and every ManualChapter
+npm run render:manual          # one output/manual/manual-<id>.mp4 per chapter
+npm run render:manual -- --chapter=001   # just one chapter
+npm run render:manual -- --webm  # also render VP9 copies
+```
+
 ```console
 npm run stage:hero   # story-assets/hero -> public/hero (images + audio)
 npm run dev          # preview HeroFilm

@@ -1,4 +1,9 @@
 import raw from "../../story-assets/hero/manifest.json";
+import {
+  burstProgress,
+  cursorPoint as sharedCursorPoint,
+  type CursorPoint,
+} from "../shared/geometry";
 
 /**
  * The capture manifest (v3) and the mapping from its normalized coordinates to the
@@ -15,20 +20,13 @@ import raw from "../../story-assets/hero/manifest.json";
  * title bar intact.
  */
 
-export type Rect = {x: number; y: number; width: number; height: number};
+export type Rect = { x: number; y: number; width: number; height: number };
 
-export type CursorPoint = {
-  /** CSS px inside the captured viewport. */
-  x: number;
-  y: number;
-  /** Normalized 0-1, origin top-left. */
-  nx: number;
-  ny: number;
-};
+export type { CursorPoint };
 
 export type Frame = {
   image: string;
-  imageSize: {width: number; height: number};
+  imageSize: { width: number; height: number };
   atMs: number;
   rects: Record<string, Rect>;
   cursor?: CursorPoint;
@@ -48,9 +46,9 @@ export type Manifest = {
   version: number;
   source: string;
   audio: string;
-  loop: {sourceStart: number; sourceEnd: number; duration: number};
-  capture: {width: number; height: number; dpr: number};
-  dissolves: {from: string; to: string}[];
+  loop: { sourceStart: number; sourceEnd: number; duration: number };
+  capture: { width: number; height: number; dpr: number };
+  dissolves: { from: string; to: string }[];
   shots: Shot[];
 };
 
@@ -68,7 +66,7 @@ const byId = new Map(manifest.shots.map((shot) => [shot.id, shot]));
 export const getShot = (id: string): Shot | undefined => byId.get(id);
 
 /** The theme-dissolve pairs the capture declared (SCENARIO §4). */
-export const dissolves: {from: string; to: string}[] = manifest.dissolves;
+export const dissolves: { from: string; to: string }[] = manifest.dissolves;
 
 /** The shot that dissolves into `id`, if the capture paired one. */
 export const dissolveSource = (id: string): string | undefined =>
@@ -92,33 +90,11 @@ export const toApp = (rect: Rect) => ({
 });
 
 /** Cursor position in composition px for a fractional frame of a burst. */
-export const cursorPoint = (
-  shot: Shot,
-  progress: number,
-): {x: number; y: number} | null => {
-  const count = shot.frames.length;
-  if (count === 0) return null;
-  const clamped = Math.min(Math.max(progress, 0), count - 1);
-  const index = Math.min(count - 1, Math.floor(clamped));
-  const next = Math.min(count - 1, index + 1);
-  const a = shot.frames[index].cursor;
-  const b = shot.frames[next].cursor;
-  if (!a && !b) return null;
-  const from = a ?? b!;
-  const to = b ?? a!;
-  const blend = clamped - index;
-  const nx = from.nx + (to.nx - from.nx) * blend;
-  const ny = from.ny + (to.ny - from.ny) * blend;
-  return {x: nx * APP_W, y: ny * APP_H};
-};
+export const cursorPoint = (shot: Shot, progress: number) =>
+  sharedCursorPoint(shot, progress, APP_W, APP_H);
 
 /**
  * Fractional frame index of a burst at `seconds` into the shot. The last frame
  * holds for the rest of the scene.
  */
-export const burstProgress = (shot: Shot, seconds: number): number => {
-  const count = shot.frames.length;
-  if (count <= 1) return 0;
-  const t = Math.min(Math.max(seconds / shot.seconds, 0), 1);
-  return t * (count - 1);
-};
+export { burstProgress };

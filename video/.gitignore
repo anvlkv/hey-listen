@@ -5,6 +5,7 @@ dist
 
 # Ignore the output video from Git but not videos you import into src/.
 out
+output/
 
 # Staged hero-film assets: captured frames copied into `public/` for the Remotion render.
 # The source of truth is `story-assets/hero/` (see story-assets/SCENARIO.md).
@@ -12,3 +13,10 @@ public/hero/
 
 # Captured hero frames + manifest are regenerable by `npm run capture:hero`; never commit them.
 story-assets/hero/
+
+# The manual video guide's staged PNGs, per-chapter shots and intermediate chapter
+# manifests are regenerable by `npm run capture:manual-video`; the merged manifest is
+# committed (deterministic; it describes the edit).
+public/manual/
+story-assets/manual/*/shots/
+story-assets/manual/chapters/

@@ -53,6 +53,10 @@ number depends on.
 
 ## A project to follow along
 
+The same chapters are also available as a narrated video guide: each chapter is replayed
+against the running app, with captions, keyboard shortcuts and the real cursor. It is
+recorded from the app itself, so it cannot drift from the written page.
+
 The examples come from one recording: a Grieg prelude with a 31-second loop framed as the
 analysis window, and the annotations that record why that loop was chosen. When you open
 that project and follow a chapter, the numbers in one picture match the next. The

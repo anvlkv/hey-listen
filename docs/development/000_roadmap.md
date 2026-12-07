@@ -154,8 +154,19 @@ An Astro landing with Solid islands; the manual, roadmap and acknowledgements pu
 beside it. The same chapters are bundled as the in-app **Help → Hey Listen Manual**
 window (`F1`): docs-only chrome, no browser, offline.
 
-## M35.A — Remotion workflow film (drafted)
-A short film for the top of the landing.
+## M35.A — Remotion workflow film ✅
+The 31.2 s landing hero: a real Hey Listen session captured as stills and interaction
+bursts (`npm run capture:hero`) and cut to the Grieg loop by the Remotion `HeroFilm`
+composition.
+
+## M35.B — Video how-to guide ✅
+Every manual chapter replayed as its own narrated video: one capture spec per chapter
+(`npm run capture:manual-video`) writes its own shots and manifest, and the Remotion
+`ManualChapter-<id>` compositions render one video per chapter. Each step carries an
+explanatory caption, its keyboard shortcuts and the real cursor the capture moved; the
+film pushes into the recorded region the caption names, and draws the macOS menu bar and
+window chrome for the system menus and extra windows a screen capture cannot contain.
+Infrastructure and chapter 001 first, then the remaining chapters of `docs/manual/`.
 
 ## M36 — Informative, telling charts ✅
 Charts that are truthful, linked and legible.

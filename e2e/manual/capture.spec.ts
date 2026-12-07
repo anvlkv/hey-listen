@@ -21,19 +21,16 @@ import { captureElement, captureRegion, hoverAt, trimUniform } from "../support/
 import { compareToolFromMain, compareView, waitForCompareChart } from "../support/compare.ts";
 import { FIXTURES, GRAPH_FIXTURES, SUBSYSTEM_FIXTURES } from "../support/fixtures.ts";
 import { importGraph } from "../support/graph.ts";
+import { settleGraphLayout } from "../support/manualGraph.ts";
 import { expectLogErrors } from "../support/logs.ts";
 import { analyzerAbout, analyzerPanel, SEL } from "../support/selectors.ts";
+import { closeShortcutsWindow, openShortcutsWindow } from "../support/shortcuts.ts";
 import {
   setInputValue,
   openTimelineMenu,
   closeTimelineMenu,
 } from "../support/timelinePrecision.ts";
-import {
-  closeCurrentWindow,
-  closeWindowsMatching,
-  openProjectWindow,
-  windowLabels,
-} from "../support/windows.ts";
+import { closeCurrentWindow, closeWindowsMatching, openProjectWindow } from "../support/windows.ts";
 import {
   canvasHasInk,
   click,
@@ -49,7 +46,6 @@ import {
   pickOption,
   prepareFilePicker,
   prepareSynthSource,
-  pressChord,
   textOf,
   waitFor,
   waitForAnalyzer,
@@ -99,21 +95,9 @@ async function forceDefaultTheme(): Promise<void> {
 
 /** Open the Keyboard Shortcuts window, capture it, and return to `main`. */
 async function captureShortcuts(): Promise<void> {
-  await pressChord("?");
-  await browser.waitUntil(async () => (await windowLabels()).includes("shortcuts"), {
-    timeout: 15_000,
-    timeoutMsg: "the shortcuts window never opened",
-  });
-  await browser.tauri.switchWindow("shortcuts");
-  await waitFor(
-    async () => (await count(SEL.shortcutsDialog)) === 1,
-    "the shortcuts window never rendered",
-  );
-  await browser.pause(400);
+  await openShortcutsWindow();
   await capture(SEL.shortcutsDialog, "008-shortcuts");
-  await closeCurrentWindow();
-  await browser.tauri.switchWindow("main");
-  await waitForShell();
+  await closeShortcutsWindow();
 }
 
 const shot = (name: string) => path.join(ASSETS_DIR, `${name}.png`);
@@ -141,19 +125,6 @@ async function openProjectAt(file: string, name: string): Promise<void> {
     `the toolbar never showed the "${name}" project`,
     30_000,
   );
-}
-
-/**
- * Lay an imported graph out and fit the canvas to it.
- *
- * `autoLayout` fits on the next frame, before the fresh node cards have measured, so a
- * single fit can pick the wrong zoom: run it twice, once the graph has settled.
- */
-async function settleGraphLayout(): Promise<void> {
-  await click(SEL.graphLayout);
-  await browser.pause(700);
-  await click(SEL.graphLayout);
-  await browser.pause(700);
 }
 
 /** Open the Annotations rail when it is collapsed. */
