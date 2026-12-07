@@ -34,7 +34,6 @@ export const GuideScenes: React.FC<{ scenes: GuideScene[] }> = ({ scenes }) => (
               stepIndex={scene.stepIndex}
               stepTotal={scene.stepTotal}
               durationInFrames={scene.durationInFrames}
-              events={scene.events}
             />
           )}
         </Sequence>

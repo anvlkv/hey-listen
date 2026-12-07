@@ -2,13 +2,8 @@ import { Composition } from "remotion";
 import { HeroFilm } from "./HeroFilm";
 import { ManualGuide } from "./manual/ManualGuide";
 import { ManualChapter } from "./manual/ManualChapter";
-import {
-  CHAPTERS,
-  chapterDurationInFrames,
-  GUIDE_DURATION_IN_FRAMES,
-} from "./manual/plan";
-import { Tutorial } from "./tutorial/Tutorial";
-import { tutorialChapter, tutorialDurationInFrames } from "./tutorial/plan";
+import { chapterDurationInFrames, GUIDE_DURATION_IN_FRAMES } from "./manual/plan";
+import { manifest as manualManifest } from "./manual/manifest";
 import { LOOP_DURATION_SECONDS } from "./hero/manifest";
 
 const FPS = 30;
@@ -34,7 +29,7 @@ export const RemotionRoot: React.FC = () => {
         width={1600}
         height={900}
       />
-      {CHAPTERS.map((chapter) => (
+      {manualManifest.chapters.map((chapter) => (
         <Composition
           key={chapter.id}
           id={`ManualChapter-${chapter.id}`}
@@ -46,14 +41,6 @@ export const RemotionRoot: React.FC = () => {
           height={900}
         />
       ))}
-      <Composition
-        id="AudioAnalysisTutorial"
-        component={Tutorial}
-        durationInFrames={tutorialChapter ? tutorialDurationInFrames(tutorialChapter) : FPS * 3}
-        fps={FPS}
-        width={1600}
-        height={900}
-      />
     </>
   );
 };

@@ -14,5 +14,12 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": false
   },
-  "include": ["**/*.ts"]
+  "include": [
+    "../wdio.conf.ts",
+    "../screenshots.wdio.conf.ts",
+    "../manual.wdio.conf.ts",
+    "../hero.wdio.conf.ts",
+    "../manual-video.wdio.conf.ts",
+    "**/*.ts"
+  ]
 }

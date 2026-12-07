@@ -69,11 +69,9 @@ sound" to "here is the file", and links back to the chapter that owns each step.
 
 ## A project to follow along
 
-The chapters that teach the window are also available as a narrated video guide: each is
-replayed against the running app, with captions, keyboard shortcuts and the real cursor. It
-is recorded from the app itself, so it cannot drift from the written page. There is also one
-longer film, [Do one analysis, end to end](012_tutorial.md), which runs the chapters in
-order; it is written out as well, so you can follow it without sound.
+The same chapters are also available as a narrated video guide: each chapter is replayed
+against the running app, with captions, keyboard shortcuts and the real cursor. It is
+recorded from the app itself, so it cannot drift from the written page.
 
 The examples come from one recording: a Grieg prelude with a 31-second loop framed as the
 analysis window, and the annotations that record why that loop was chosen. When you open

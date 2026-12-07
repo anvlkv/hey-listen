@@ -4,9 +4,16 @@
  * The project name and its unsaved dot, the per-tab data export, and the audio export
  * of the analysis window.
  */
-import { SEL } from "../../support/selectors.ts";
-import { guideRects, hoverTour, markGuide } from "../../support/guideCapture.ts";
-import { exportPopoverBurst, exportRailBurst } from "../../support/guideBursts.ts";
+import { activityTab, SEL } from "../../support/selectors.ts";
+import {
+  click,
+  count,
+  dismissPopovers,
+  openTool,
+  waitFor,
+  waitForAnalyzer,
+} from "../../support/helpers.ts";
+import { guideRects } from "../../support/guideCapture.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
 import type { GuideChapter } from "../../support/guideCapture.ts";
 
@@ -27,12 +34,7 @@ const CHAPTER: GuideChapter = {
         selected: "Save",
       },
       shortcut: ["Cmd/Ctrl+S", "Shift+Cmd/Ctrl+S", "Cmd/Ctrl+Z"],
-      seconds: 4.8,
-      frames: 6,
-      act: async (index) => {
-        await hoverTour([SEL.projectName, SEL.toolbar])(index);
-        if (index === 1) markGuide("success", "the name and its dot show unsaved work");
-      },
+      seconds: 4.6,
     },
     {
       id: "02-data",
@@ -40,18 +42,32 @@ const CHAPTER: GuideChapter = {
         "Any analyzer exports its own evidence: JSON with the settings, CSV with a sidecar, the chart as PNG, or all open analyses at once.",
       focus: "popover.export",
       extraRects: guideRects(),
-      seconds: 5,
-      frames: 7,
-      ...exportPopoverBurst("the export carries its settings"),
+      seconds: 4.8,
+      before: async () => {
+        await openTool("spectrum");
+        await waitForAnalyzer("spectrum");
+        await click('[data-testid="analyzer.export.spectrum"]');
+        await waitFor(
+          async () => (await count(".pop-panel-export")) > 0,
+          "the analysis export menu did not open",
+        );
+      },
+      after: dismissPopovers,
     },
     {
       id: "03-audio",
       caption:
         "The Export rail writes the analysis window as audio: format, depth, channels, and whether the filter graph is applied.",
       focus: "export",
-      seconds: 4.8,
-      frames: 7,
-      ...exportRailBurst("the window is written as audio"),
+      seconds: 4.6,
+      cursor: { selector: SEL.exportRun },
+      before: async () => {
+        await click(activityTab("export"));
+        await waitFor(
+          async () => (await count(SEL.exportRegion)) > 0,
+          "the Export rail did not open",
+        );
+      },
     },
   ],
 };

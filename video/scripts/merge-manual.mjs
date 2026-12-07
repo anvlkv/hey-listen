@@ -2,14 +2,12 @@
 // one manifest the Remotion composition imports.
 //
 // Each capture spec writes `story-assets/manual/chapters/<id>.json` and its PNGs under
-// `story-assets/manual/<id>/shots/`. The audio capture writes the chapter's `music.wav`,
-// `click.wav` and `ding.wav` beside them. This script sorts the chapters, folds each
-// chapter's timetable into capture-independent step fractions, records which audio files
-// exist, and writes `story-assets/manual/manifest.json`.
+// `story-assets/manual/<id>/shots/`. This script sorts the chapters, checks that every
+// chapter was captured at the same viewport, and writes
+// `story-assets/manual/manifest.json` next to them.
 //
 // Usage: npm run merge:manual   (also runs before `dev` and `render:manual`)
 
-import { existsSync } from "node:fs";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,42 +22,13 @@ const files = (await readdir(chaptersDir).catch(() => []))
   .filter((name) => name.endsWith(".json"))
   .sort();
 
-const round3 = (value) => Math.round(value * 1000) / 1000;
-const clamp01 = (value) => Math.max(0, Math.min(1, value));
+const chapters = [];
+for (const file of files) {
+  chapters.push(await readJson(join(chaptersDir, file)));
+}
 
-/**
- * Fold a capture's wall-clock timetable into `at` fractions (0–1) inside each step, so a
- * re-capture with slightly different timing does not churn the committed manifest.
- */
-const normalizeTimetable = (timetable) => {
-  if (!timetable?.steps?.length) return [];
-  const spans = new Map(
-    timetable.steps.map((step) => [step.id, Math.max(step.endSec - step.startSec, 0.001)]),
-  );
-  const starts = new Map(timetable.steps.map((step) => [step.id, step.startSec]));
-  return (timetable.events ?? []).map((event) => {
-    const start = starts.get(event.step) ?? 0;
-    const span = spans.get(event.step) ?? 1;
-    return {
-      step: event.step,
-      kind: event.kind,
-      label: event.label,
-      at: round3(clamp01((event.atSec - start) / span)),
-    };
-  });
-};
-
-/** Which generated audio files accompany a chapter (the agent-composed soundtrack). */
-const chapterAudio = (id) => {
-  const audio = {};
-  for (const name of ["music", "click", "ding"]) {
-    if (existsSync(join(manual, id, `${name}.wav`))) audio[name] = `${name}.wav`;
-  }
-  return Object.keys(audio).length > 0 ? audio : null;
-};
-
-// Strip capture-time bookkeeping: the film reads steps, frames, rects and events only, and
-// a deterministic manifest keeps a re-capture diff to what actually changed.
+// Strip capture-time bookkeeping: the film reads steps, frames and rects only, and a
+// deterministic manifest keeps a re-capture diff to what actually changed.
 const normalizeFrame = (frame) => {
   const copy = { ...frame };
   delete copy.capturedAt;
@@ -75,19 +44,12 @@ const normalizeShot = (shot) => {
   copy.frames = (shot.frames ?? []).map(normalizeFrame);
   return copy;
 };
-const chapters = [];
-for (const file of files) {
-  const chapter = await readJson(join(chaptersDir, file));
-  chapters.push({
-    id: chapter.id,
-    kind: chapter.kind ?? "chapter",
-    title: chapter.title,
-    summary: chapter.summary,
-    audio: chapterAudio(chapter.id),
-    events: normalizeTimetable(chapter.timetable),
-    shots: (chapter.shots ?? []).map(normalizeShot),
-  });
-}
+const normalizeChapter = (chapter) => ({
+  id: chapter.id,
+  title: chapter.title,
+  summary: chapter.summary,
+  shots: (chapter.shots ?? []).map(normalizeShot),
+});
 
 const firstShot = chapters[0]?.shots?.[0];
 let capture = null;
@@ -103,9 +65,9 @@ if (firstShot) {
 }
 
 const manifest = {
-  version: 2,
+  version: 1,
   capture,
-  chapters,
+  chapters: chapters.map(normalizeChapter),
 };
 
 await writeFile(

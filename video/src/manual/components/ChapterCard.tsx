@@ -1,5 +1,5 @@
 import type React from "react";
-import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import type { GuideChapter } from "../manifest";
 import { MONO, OVERLAY, SANS } from "../../hero/theme";
 
@@ -15,12 +15,10 @@ export const ChapterCard: React.FC<{
 }> = ({ chapter, chapterIndex, chapterTotal, durationInFrames }) => {
   const frame = useCurrentFrame();
 
-  // The cover is the video's first frame: it is fully lit from frame 0 (no fade from
-  // black), and only fades out into the first step at the very end.
   const opacity = interpolate(
     frame,
-    [durationInFrames - 10, durationInFrames],
-    [1, 0],
+    [0, 10, durationInFrames - 10, durationInFrames],
+    [0, 1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const rise = interpolate(frame, [0, 14], [18, 0], {
@@ -60,7 +58,7 @@ export const ChapterCard: React.FC<{
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 16,
+            gap: 12,
             fontFamily: MONO,
             fontSize: 15,
             letterSpacing: "0.22em",
@@ -68,7 +66,16 @@ export const ChapterCard: React.FC<{
             textTransform: "uppercase",
           }}
         >
-          <span>Hey Listen · video guide</span>
+          <span
+            style={{
+              width: 9,
+              height: 9,
+              borderRadius: 9,
+              backgroundColor: OVERLAY.accent,
+              boxShadow: `0 0 14px ${OVERLAY.accentSoft}`,
+            }}
+          />
+          Hey Listen · video guide
         </div>
 
         <div style={{ display: "flex", alignItems: "baseline", gap: 26 }}>
@@ -106,41 +113,6 @@ export const ChapterCard: React.FC<{
         >
           {chapter.summary}
         </div>
-      </div>
-
-      <div
-        style={{
-          position: "absolute",
-          right: 84,
-          bottom: 56,
-          display: "flex",
-          alignItems: "flex-end",
-          gap: 20,
-        }}
-      >
-        <div
-          style={{
-            textAlign: "right",
-            fontFamily: MONO,
-            fontSize: 15,
-            letterSpacing: "0.16em",
-            textTransform: "uppercase",
-            color: OVERLAY.muted,
-            paddingBottom: 10,
-          }}
-        >
-          heylisten
-        </div>
-        <Img
-          src={staticFile("manual/logo.png")}
-          style={{
-            width: 208,
-            height: 208,
-            borderRadius: 46,
-            border: `1px solid ${OVERLAY.hair}`,
-            boxShadow: `0 0 60px ${OVERLAY.accentSoft}, 0 18px 46px rgba(0, 0, 0, 0.45)`,
-          }}
-        />
       </div>
 
       <div

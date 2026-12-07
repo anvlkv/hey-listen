@@ -8,23 +8,13 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const manifestPath = join(root, "story-assets", "manual", "manifest.json");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
-
-/** Where the videos point a viewer who wants the written guide, and the app itself. */
-const SITE_URL = "https://anvlkv.github.io/hey-listen/";
-const MANUAL_URL = `${SITE_URL}docs/`;
-
-/**
- * Output scale: the composition is authored at 1600×900; 1.2 renders a 1920×1080
- * deliverable, and the `txt` beside each file carries its Vimeo/YouTube metadata.
- */
-const OUTPUT_SCALE = "1.2";
 
 if (!manifest.chapters?.length) {
   console.error(
@@ -46,40 +36,6 @@ const bin = candidates.find((path) => existsSync(path)) ?? "remotion";
 const formats = [["mp4", []]];
 if (process.argv.includes("--webm")) formats.push(["webm", ["--codec", "vp9"]]);
 
-/** The upload blurb Vimeo and YouTube take: title, description and the site link. */
-const descriptionFor = (chapter) =>
-  [
-    `Hey Listen — ${chapter.id}: ${chapter.title}`,
-    "",
-    chapter.summary,
-    "",
-    `Written guide: ${MANUAL_URL}`,
-    `Hey Listen: ${SITE_URL}`,
-  ].join("\n");
-
-/** The tutorial is a standalone film: its own composition, its own file name, its blurb. */
-const isTutorial = (chapter) => chapter.kind === "tutorial";
-const compositionFor = (chapter) =>
-  isTutorial(chapter) ? "AudioAnalysisTutorial" : `ManualChapter-${chapter.id}`;
-const fileBase = (chapter) => (isTutorial(chapter) ? "tutorial" : `manual-${chapter.id}`);
-
-/** The tutorial's blurb: a longer description for a lengthier film. */
-const tutorialDescription = (chapter) =>
-  [
-    chapter.title,
-    "",
-    chapter.summary,
-    "",
-    "A complete pass at audio analysis in Hey Listen: characterise a recording with the " +
-      "spectrum, spectrogram, loudness, pitch and tempo tools; frame the part that matters " +
-      "with the analysis window; find a seamless loop and check the seam on level, " +
-      "brightness and pitch; keep the evidence as annotations; then export the data or save " +
-      "the whole project.",
-    "",
-    `Written manual: ${MANUAL_URL}`,
-    `Hey Listen: ${SITE_URL}`,
-  ].join("\n");
-
 const chapterArg = process.argv
   .find((argument) => argument.startsWith("--chapter="))
   ?.split("=")[1];
@@ -92,35 +48,19 @@ if (chapters.length === 0) {
 }
 
 for (const chapter of chapters) {
-  const composition = compositionFor(chapter);
-  const base = fileBase(chapter);
+  const composition = `ManualChapter-${chapter.id}`;
   for (const [extension, extra] of formats) {
-    const output = join(media, `${base}.${extension}`);
+    const output = join(media, `manual-${chapter.id}.${extension}`);
     console.log(`[render-manual] ${composition} -> ${output}`);
     execFileSync(
       bin,
-      [
-        "render",
-        "src/index.ts",
-        composition,
-        output,
-        `--scale=${OUTPUT_SCALE}`,
-        ...extra,
-        "--overwrite",
-      ],
+      ["render", "src/index.ts", composition, output, ...extra, "--overwrite"],
       {
         cwd: root,
         stdio: "inherit",
       },
     );
   }
-  const descriptionPath = join(media, `${base}.txt`);
-  await writeFile(
-    descriptionPath,
-    `${isTutorial(chapter) ? tutorialDescription(chapter) : descriptionFor(chapter)}\n`,
-    "utf8",
-  );
-  console.log(`[render-manual] description -> ${descriptionPath}`);
 }
 
 console.log(
