@@ -54,7 +54,7 @@ const RAW_SCENES: SceneSpec[] = [
     shot: "01-timeline-zoom",
     kicker: "Sources",
     caption:
-      "One recording, one window. The Timeline holds the whole track; the loop plays the marked 31.2 s.",
+      "One recording, one window. The Timeline holds the whole track; the loop plays the part you framed.",
     shortcuts: ["Z", "0"],
     subject: "timeline.canvas",
     beats: [
@@ -84,7 +84,7 @@ const RAW_SCENES: SceneSpec[] = [
     shot: "02-centroid-dark",
     kicker: "Analysis",
     caption:
-      "The agent reads the spectral centroid and pins the loop — the quiet lulls are the seam.",
+      "The agent reads the spectral centroid and pins the loop where the music goes quiet — the quiet lulls are the seam.",
     shortcuts: ["N"],
     subject: "analyzer.spectralCentroid.canvas",
     beats: [{atSec: 0.8, kind: "interaction", label: "sweep the centroid"}],
@@ -108,7 +108,7 @@ const RAW_SCENES: SceneSpec[] = [
     shot: "03-centroid-light",
     kicker: "Themes",
     caption:
-      "The same chart in the light theme: the bright phrase crosses 1 kHz at 58.80 s.",
+      "The same chart in the light theme: the palette changes; the measurement does not.",
     shortcuts: ["E"],
     subject: "analyzer.spectralCentroid.canvas",
     beats: [{atSec: 1.5, kind: "success", label: "light theme"}],
@@ -136,7 +136,7 @@ const RAW_SCENES: SceneSpec[] = [
     shot: "04-centroid-dip-light",
     kicker: "Analysis",
     caption:
-      "Then the plunge at 62.85 s — the loop's darkest point, down to 165 Hz.",
+      "Then the plunge — the loop's darkest point, where the music drops to its lowest register.",
     shortcuts: ["N"],
     subject: "analyzer.spectralCentroid.canvas",
     beats: [{atSec: 1.3, kind: "interaction", label: "sweep the plunge"}],
@@ -157,7 +157,7 @@ const RAW_SCENES: SceneSpec[] = [
     toSec: 16.2,
     shot: "05-chromagram-light",
     kicker: "Analysis",
-    caption: "A chromagram checks the harmony across the seam: C 20 %, A 15 %.",
+    caption: "A chromagram checks the harmony across the seam, so the join never changes key.",
     subject: "analyzer.chromagram.canvas",
     beats: [{atSec: 0.9, kind: "interaction", label: "cross the chroma bands"}],
     scale: [
@@ -178,11 +178,11 @@ const RAW_SCENES: SceneSpec[] = [
     shot: "06-roughness-light",
     kicker: "Analysis",
     caption:
-      "Roughness peaks at 68.17 s; hover opens the 24-band × 24-rate drill-down.",
+      "Roughness peaks at the most restless moment; hover opens the band-by-rate drill-down.",
     subject: "drilldown.card",
     beats: [
       {atSec: 1.5, kind: "interaction", label: "hover the drill-down"},
-      {atSec: 1.9, kind: "success", label: "24 bands × 24 rates"},
+      {atSec: 1.9, kind: "success", label: "every band, every rate"},
     ],
     scale: [
       [0, 1.3],

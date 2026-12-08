@@ -5,7 +5,7 @@ import ChapterVideo from "../components/ChapterVideo.astro";
 import type { DocNavItem } from "../lib/docs";
 import { chapterNumber } from "../lib/docs";
 import { link } from "../lib/site";
-import { chapterFilm } from "../lib/videos";
+import { chapterFilm, tutorialFilm } from "../lib/videos";
 
 interface Heading {
   depth: number;
@@ -57,6 +57,8 @@ const Layout = help ? HelpLayout : BaseLayout;
  * manual is the offline copy, so it must not reach for Vimeo.
  */
 const film = help ? undefined : chapterFilm(chapterNumber(current));
+/** The capstone chapter plays the one longer film, so it is labelled as a tutorial. */
+const filmLabel = film === tutorialFilm ? "Video tutorial" : undefined;
 ---
 
 <Layout
@@ -75,24 +77,11 @@ const film = help ? undefined : chapterFilm(chapterNumber(current));
         <span class="docs-home__hint">{tl(locale, "docs.hint")}</span>
       </a>
 
-      <nav class="docs-nav" aria-label={tl(locale, "docs.chapters")}>
-        <ol>
-          {
-            chapters.map((item) => (
-              <li>
-                <a href={item.href} class:list={{ "is-current": isCurrent(item) }}>
-                  <span class="docs-nav__number">{item.number}</span>
-                  <span>{item.title}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ol>
-
+      <nav class="docs-nav" aria-label="Manual chapters">
         {
           sections.map((section) => (
             <>
-              <p class="docs-nav__label">{tl(locale, "docs.forAgents")}</p>
+              {section.label && <p class="docs-nav__label">{section.label}</p>}
               <ol>
                 {section.items.map((item) => (
                   <li>
@@ -117,28 +106,21 @@ const film = help ? undefined : chapterFilm(chapterNumber(current));
             <a href={localeHref(locale, "docs/")}>{tl(locale, "docs.manual")}</a>
           </li>
           {
-            chapters.map((item) => (
-              <li>
-                <a href={item.href} aria-current={isCurrent(item) ? "page" : undefined}>
-                  {item.number} — {item.title}
-                </a>
-              </li>
-            ))
-          }
-          {
-            agentPages.length > 0 && (
-              <li>
-                <span class="docs-nav__label">{tl(locale, "docs.forAgents")}</span>
-              </li>
-            )
-          }
-          {
-            agentPages.map((item) => (
-              <li>
-                <a href={item.href} aria-current={isCurrent(item) ? "page" : undefined}>
-                  {item.title}
-                </a>
-              </li>
+            sections.map((section) => (
+              <>
+                {section.label && (
+                  <li>
+                    <span class="docs-nav__label">{section.label}</span>
+                  </li>
+                )}
+                {section.items.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={isCurrent(item) ? "page" : undefined}>
+                      {item.number ? `${item.number} — ${item.title}` : item.title}
+                    </a>
+                  </li>
+                ))}
+              </>
             ))
           }
         </ol>
@@ -151,7 +133,7 @@ const film = help ? undefined : chapterFilm(chapterNumber(current));
         <h1>{title}</h1>
       </header>
 
-      {film && <ChapterVideo film={film} title={title} />}
+      {film && <ChapterVideo film={film} title={title} label={filmLabel} />}
 
       <div class="prose">
         <slot />

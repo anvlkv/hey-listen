@@ -44,12 +44,19 @@ const normalizeShot = (shot) => {
   copy.frames = (shot.frames ?? []).map(normalizeFrame);
   return copy;
 };
-const normalizeChapter = (chapter) => ({
-  id: chapter.id,
-  title: chapter.title,
-  summary: chapter.summary,
-  shots: (chapter.shots ?? []).map(normalizeShot),
-});
+const chapters = [];
+for (const file of files) {
+  const chapter = await readJson(join(chaptersDir, file));
+  chapters.push({
+    id: chapter.id,
+    kind: chapter.kind ?? "chapter",
+    title: chapter.title,
+    summary: chapter.summary,
+    audio: chapterAudio(chapter.id),
+    events: normalizeTimetable(chapter.timetable),
+    shots: (chapter.shots ?? []).map(normalizeShot),
+  });
+}
 
 const firstShot = chapters[0]?.shots?.[0];
 let capture = null;

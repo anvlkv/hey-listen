@@ -5,9 +5,11 @@ interface Props {
   film: ChapterFilm;
   /** The chapter's title, for the frame's accessible name. */
   title: string;
+  /** The caption's label: a chapter's "Video walkthrough", or "Video tutorial". */
+  label?: string;
 }
 
-const { film, title } = Astro.props;
+const { film, title, label = "Video walkthrough" } = Astro.props;
 
 /**
  * A chapter's walkthrough film, above its text.
@@ -36,7 +38,7 @@ const embed = `https://player.vimeo.com/video/${film.vimeoId}?${new URLSearchPar
       referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
   <figcaption class="chapter-film__caption">
-    <span class="chapter-film__label">Video walkthrough</span>
+    <span class="chapter-film__label">{label}</span>
     <span class="chapter-film__meta">
       {runtime(film.seconds)} ·
       <a href={`https://vimeo.com/${film.vimeoId}`} rel="noopener">Watch on Vimeo</a>

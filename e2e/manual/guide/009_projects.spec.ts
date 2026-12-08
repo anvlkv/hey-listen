@@ -4,16 +4,9 @@
  * The project name and its unsaved dot, the per-tab data export, and the audio export
  * of the analysis window.
  */
-import { activityTab, SEL } from "../../support/selectors.ts";
-import {
-  click,
-  count,
-  dismissPopovers,
-  openTool,
-  waitFor,
-  waitForAnalyzer,
-} from "../../support/helpers.ts";
+import { SEL } from "../../support/selectors.ts";
 import { guideRects, hoverTour, markGuide } from "../../support/guideCapture.ts";
+import { exportPopoverBurst, exportRailBurst } from "../../support/guideBursts.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
 import type { GuideChapter } from "../../support/guideCapture.ts";
 
@@ -49,20 +42,7 @@ const CHAPTER: GuideChapter = {
       extraRects: guideRects(),
       seconds: 5,
       frames: 7,
-      before: async () => {
-        await openTool("spectrum");
-        await waitForAnalyzer("spectrum");
-        await click('[data-testid="analyzer.export.spectrum"]');
-        await waitFor(
-          async () => (await count(".pop-panel-export")) > 0,
-          "the analysis export menu did not open",
-        );
-      },
-      act: async (index) => {
-        await hoverTour(['[data-testid="analyzer.export.spectrum"]', ".pop-panel-export"])(index);
-        if (index === 1) markGuide("success", "the export carries its settings");
-      },
-      after: dismissPopovers,
+      ...exportPopoverBurst("the export carries its settings"),
     },
     {
       id: "03-audio",
@@ -71,19 +51,7 @@ const CHAPTER: GuideChapter = {
       focus: "export",
       seconds: 4.8,
       frames: 7,
-      before: async () => {
-        await click(activityTab("export"));
-        await waitFor(
-          async () => (await count(SEL.exportRegion)) > 0,
-          "the Export rail did not open",
-        );
-      },
-      act: async (index) => {
-        await hoverTour([SEL.exportFormat, SEL.exportDepth, SEL.exportChannels, SEL.exportRun])(
-          index,
-        );
-        if (index === 3) markGuide("success", "the window is written as audio");
-      },
+      ...exportRailBurst("the window is written as audio"),
     },
   ],
 };

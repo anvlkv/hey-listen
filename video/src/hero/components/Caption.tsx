@@ -19,19 +19,21 @@ export const Caption: React.FC<{
   const frame = useCurrentFrame();
   if (!spec.caption) return null;
 
+  // The caption is short by design, so it should sit on screen, not flash past: it is
+  // fully lit from frame 14 and holds until the last few frames of the scene.
   const opacity = Math.min(
-    interpolate(frame, [7, 22], [0, 1], {
+    interpolate(frame, [4, 14], [0, 1], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     }),
-    interpolate(frame, [durationInFrames - 20, durationInFrames - 7], [1, 0], {
+    interpolate(frame, [durationInFrames - 12, durationInFrames - 3], [1, 0], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     }),
   );
   if (opacity <= 0.001) return null;
 
-  const rise = interpolate(frame, [7, 24], [10, 0], {
+  const rise = interpolate(frame, [4, 16], [8, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

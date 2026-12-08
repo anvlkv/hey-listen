@@ -46,10 +46,9 @@
     // Manual screenshot capture for `docs/manual/` and the landing (both are GUI-only,
     // outside `e2e/specs/` so CI never picks them up).
     "e2e/manual/**/*.spec.ts",
-    "screenshots.wdio.conf.ts",
-    "manual.wdio.conf.ts",
-    "hero.wdio.conf.ts",
-    "manual-video.wdio.conf.ts",
+    // The WebdriverIO configs: `wdio` resolves them by **path** from `package.json`, so
+    // no import reaches them. `*.ts` also covers the shared `root.ts` they import.
+    "e2e/configs/*.ts",
   ],
 
   // The files knip may analyse: the app, the suite, the repo scripts and the root

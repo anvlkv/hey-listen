@@ -17,8 +17,7 @@ import { fromRoot } from "./root.ts";
  * `@wdio/tauri-service` and the **embedded** driver (`tauri-plugin-wdio-webdriver`)
  * — no external driver, and the only macOS route that needs no API key. See
  *
- * Build first: `npm run build:e2e` (`appBinaryPath` → `src-tauri/target/release/`; the
- * embedded driver exists only in the `e2e`-feature build, not the shipped one).
+ * Build first: `npm run tauri build` (`appBinaryPath` → `src-tauri/target/release/`).
  *
  * Every config in this folder resolves its paths from `root.ts`, so the suite can be
  * started from any directory.
@@ -153,12 +152,10 @@ export const config: Options.Testrunner & {
   reporters: ["spec", ["json", {}]],
   mochaOpts: {
     ui: "bdd",
-    // Two Mocha root hook plugins. `logHooks.ts`: every spec file starts with an empty app
-    // log and fails when it ends with an error the spec did not declare. `localeHook.ts`:
-    // every file starts in English, whatever the previous file (or the machine) left in the
-    // persisted preference. Root hooks are the only shape that can fail a file — a WDIO
-    // `after` hook error is swallowed.
-    require: ["./e2e/support/logHooks.ts", "./e2e/support/localeHook.ts"],
+    // `logHooks.ts` as a Mocha root hook plugin: every spec file starts with an empty app
+    // log and fails when it ends with an error the spec did not declare. Root hooks are
+    // the only shape that can fail a file — a WDIO `after` hook error is swallowed. See
+    require: [fromRoot("e2e", "support", "logHooks.ts")],
     // Analysis can be slow on the longest fixture; a generous per-test ceiling.
     timeout: 120_000,
   },

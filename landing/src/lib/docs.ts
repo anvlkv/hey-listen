@@ -12,7 +12,13 @@ export interface DocNavItem {
   group: "manual" | "tutorial" | "agent";
 }
 
-/** The manual's title is its first H1 (front matter carries slug/locale/status only). */
+/**
+ * The capstone pass (`012_tutorial.md`) walks the whole window in order, so the sidebar
+ * lists it under **Tutorials** instead of among the chapters that each own one region.
+ */
+export const TUTORIAL_ID = "012-tutorial";
+
+/** The manual has no frontmatter; its first H1 is the chapter title. */
 export function titleFromBody(body?: string): string {
   const match = /^#\s+(.+)$/m.exec(body ?? "");
   return match ? match[1].trim().replace(/`/g, "") : "Untitled";
@@ -28,28 +34,22 @@ function navTitle(id: string, body?: string): string {
   return chapterNumber(id) ? title.replace(/^\d{3}\s*—\s*/, "") : title;
 }
 
-/** An entry id is `<locale>/<slug>`; the slug is what the URL carries. */
-export function slugOf(id: string): string {
-  return id.slice(id.indexOf("/") + 1);
+/** Which sidebar section a page belongs to. */
+function groupOf(id: string): DocNavItem["group"] {
+  if (id.startsWith("audio-analysis/")) return "agent";
+  return id === TUTORIAL_ID ? "tutorial" : "manual";
 }
 
-/** The readme entry id for a locale. */
-export function readmeId(locale: AppLocale): string {
-  return `${locale}/readme`;
-}
-
-export async function getDocNav(locale: AppLocale): Promise<DocNavItem[]> {
-  const prefix = `${locale}/`;
-  const entries = await getCollection("docs", (entry) => entry.id.startsWith(prefix));
+export async function getDocNav(): Promise<DocNavItem[]> {
+  const entries = await getCollection("docs");
   return entries
-    .map((entry) => ({ entry, slug: slugOf(entry.id) }))
-    .filter(({ slug }) => slug !== "readme")
-    .sort((a, b) => a.slug.localeCompare(b.slug))
-    .map(({ entry, slug }) => ({
-      id: slug,
-      title: navTitle(slug, entry.body),
-      href: localeHref(locale, `docs/${slug}/`),
-      number: chapterNumber(slug),
-      group: slug.startsWith("audio-analysis/") ? "agent" : "manual",
+    .filter((entry) => entry.id !== "readme")
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((entry) => ({
+      id: entry.id,
+      title: navTitle(entry.id, entry.body),
+      href: link(`docs/${entry.id}/`),
+      number: chapterNumber(entry.id),
+      group: groupOf(entry.id),
     }));
 }

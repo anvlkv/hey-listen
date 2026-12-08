@@ -4,17 +4,9 @@
  * An annotation is the user's note, frozen to a time and to the chart's values. The
  * chapter selects one, edits one, and adds one at the playhead.
  */
-import { click, count, pressChord, waitFor } from "../../support/helpers.ts";
-import { SEL } from "../../support/selectors.ts";
-import { ensureAnnotationsRail } from "../../support/hero.ts";
-import { hoverTour, markGuide } from "../../support/guideCapture.ts";
+import { editNoteBurst, selectAnnotationBurst, writeNoteBurst } from "../../support/guideBursts.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
 import type { GuideChapter } from "../../support/guideCapture.ts";
-
-/** Any annotation card in the rail (the example project already has several). */
-const HEADING = '[data-testid^="annotation.heading."]';
-const BODY = '[data-testid^="annotation.bodyInput."]';
-const CANCEL = '[data-testid^="annotation.cancel."]';
 
 const CHAPTER: GuideChapter = {
   id: "006",
@@ -29,15 +21,7 @@ const CHAPTER: GuideChapter = {
       focus: "app",
       seconds: 5,
       frames: 7,
-      before: async () => {
-        await ensureAnnotationsRail();
-        await click(HEADING);
-        await browser.pause(400);
-      },
-      act: async (index) => {
-        await hoverTour([HEADING, SEL.timeline, SEL.annotationsRows])(index);
-        if (index === 1) markGuide("success", "the annotation is drawn everywhere");
-      },
+      ...selectAnnotationBurst("the annotation is drawn everywhere"),
     },
     {
       id: "02-edit",
@@ -46,18 +30,7 @@ const CHAPTER: GuideChapter = {
       focus: "app",
       seconds: 5,
       frames: 7,
-      before: async () => {
-        await click('[data-testid^="annotation.edit."]');
-        await waitFor(async () => (await count(BODY)) > 0, "the annotation editor did not open");
-      },
-      act: async (index) => {
-        await hoverTour([BODY, CANCEL])(index);
-        if (index === 1) markGuide("interaction", "edit the note");
-        if (index === 3) markGuide("success", "the values stay frozen with the note");
-      },
-      after: async () => {
-        await click(CANCEL);
-      },
+      ...editNoteBurst("the values stay frozen with the note"),
     },
     {
       id: "03-add",
@@ -67,18 +40,10 @@ const CHAPTER: GuideChapter = {
       shortcut: ["N", "E", "Cmd/Ctrl+Enter", "Cmd/Ctrl+Backspace"],
       seconds: 5,
       frames: 7,
-      before: async () => {
-        await pressChord("n");
-        await waitFor(async () => (await count(BODY)) > 0, "the annotation editor did not open");
-      },
-      act: async (index) => {
-        await hoverTour([BODY, CANCEL])(index);
-        if (index === 1) markGuide("interaction", "N adds a note at the playhead");
-        if (index === 3) markGuide("success", "writing moves neither the window nor the playhead");
-      },
-      after: async () => {
-        await click(CANCEL);
-      },
+      ...writeNoteBurst(
+        "N adds a note at the playhead",
+        "writing moves neither the window nor the playhead",
+      ),
     },
   ],
 };
