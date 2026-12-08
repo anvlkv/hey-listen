@@ -8,9 +8,9 @@
 //! block and names it with `system="<id>.system"` (M40). The block is parsed on its
 //! own scope, so its `input`/`output` anchors do not collide with the parent's.
 //!
-//! Parsing goes through `petgraph`'s `dot_parser` **AST** layer, where the
-//! `node:port` reference survives (the higher-level `canonical`/`PetGraph`
-//! conversion drops it). `GraphSpec` stays the compiled and stored form; node
+//! Parsing goes through the `dot-parser` crate's **AST** layer, where the
+//! `node:port` reference survives (a higher-level canonical/graph conversion drops it).
+//! `GraphSpec` stays the compiled and stored form; node
 //! positions are a GUI-only concern and never cross this boundary.
 //!
 //! Split into [`emit`] and [`parse`] to stay inside the source-size budget.

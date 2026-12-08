@@ -1164,20 +1164,6 @@ dependencies = [
  "either",
  "pest",
  "pest_derive",
- "proc-macro2",
- "quote",
-]
-
-[[package]]
-name = "dot-parser-macros"
-version = "0.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5f46b58a6249ec5f7102770351aeca8eef2a3093872bb8eec1eb9e0b432d260"
-dependencies = [
- "dot-parser",
- "litrs",
- "proc-macro2",
- "quote",
 ]
 
 [[package]]
@@ -2222,7 +2208,6 @@ dependencies = [
  "objc2",
  "objc2-foundation",
  "oxiaudio",
- "petgraph",
  "postcard",
  "serde",
  "serde_json",
@@ -2922,15 +2907,6 @@ name = "litemap"
 version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "47d9d19d1d6efa0109d2f65ff4c85cddd50bd572e5a00127ab10987290bcefae"
-
-[[package]]
-name = "litrs"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f5e54036fe321fd421e10d732f155734c4e4afd610dd556d9a82833ab3ee0bed"
-dependencies = [
- "proc-macro2",
-]
 
 [[package]]
 name = "lock_api"
@@ -3833,12 +3809,9 @@ version = "0.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8701b58ea97060d5e5b155d383a69952a60943f0e6dfe30b04c287beb0b27455"
 dependencies = [
- "dot-parser",
- "dot-parser-macros",
  "fixedbitset",
  "hashbrown 0.15.5",
  "indexmap 2.14.2",
- "serde",
 ]
 
 [[package]]

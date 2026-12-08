@@ -174,7 +174,8 @@ capture's **timetable** logs every interaction and success, and a per-chapter ag
 synth soundtrack (`npm run capture:manual-audio`) places spaced click/ding accents from it,
 with the ambient bed fading out as the film ends. All eleven chapters render at **1920×1080**
 to `video/output/manual/`, each with a `manual-<id>.txt` upload blurb (title, promise and
-site links); the cover sets the app icon large in the bottom-right corner. Each chapter page
+site links); the cover sets the app icon large in the bottom-right corner (the 512 px
+bundle icon, `src-tauri/icons/icon.png`, not the 32 px favicon). Each chapter page
 on the site embeds its film above the text (`landing/src/lib/videos.ts` is the
 chapter → Vimeo map; the in-app manual stays offline and embeds none).
 
