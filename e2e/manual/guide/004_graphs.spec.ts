@@ -10,7 +10,7 @@ import { GRAPH_FIXTURES, SUBSYSTEM_FIXTURES } from "../../support/fixtures.ts";
 import { count, openTool, waitFor } from "../../support/helpers.ts";
 import { filterSwitchOn, importGraph, toggleFilter } from "../../support/graph.ts";
 import { settleGraphLayout } from "../../support/manualGraph.ts";
-import { guideRects } from "../../support/guideCapture.ts";
+import { guideRects, hoverTour, markGuide } from "../../support/guideCapture.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
 import type { GuideChapter } from "../../support/guideCapture.ts";
 
@@ -25,7 +25,8 @@ const CHAPTER: GuideChapter = {
       caption:
         "A filter chain reads left to right: input, tone shaping, space, limiter. Drag from one labelled port to another; incompatible ports are refused.",
       focus: "graph.canvas",
-      seconds: 4.8,
+      seconds: 5,
+      frames: 8,
       before: async () => {
         await openTool("filter");
         await waitFor(
@@ -35,6 +36,10 @@ const CHAPTER: GuideChapter = {
         await importGraph(GRAPH_FIXTURES.filter);
         await settleGraphLayout();
       },
+      act: async (index) => {
+        await hoverTour([SEL.graphCanvas, SEL.graphExport, SEL.graphCanvas])(index);
+        if (index === 1) markGuide("success", "the chain reads left to right");
+      },
     },
     {
       id: "02-palette",
@@ -42,17 +47,30 @@ const CHAPTER: GuideChapter = {
         "The palette holds every node kind. Search it, then click to add, or drag onto a wire to splice the node in place.",
       focus: "graph.palette",
       extraRects: guideRects(),
-      seconds: 4.4,
+      seconds: 4.6,
+      frames: 8,
+      act: async (index) => {
+        await hoverTour([SEL.graphPaletteBtn, SEL.graphCanvas])(index);
+        if (index === 1) markGuide("success", "every node kind is in the palette");
+      },
     },
     {
       id: "03-subsystem",
       caption:
         "A graph can nest another graph. Open the thumbnail to edit the subsystem in its own tab; the parent updates as you do.",
       focus: "graph.canvas",
-      seconds: 4.6,
+      seconds: 4.8,
+      frames: 8,
       before: async () => {
         await importGraph(SUBSYSTEM_FIXTURES.filter);
         await settleGraphLayout();
+      },
+      act: async (index) => {
+        await hoverTour([SEL.graphSubsystemThumbnail, SEL.graphSubsystemOpen, SEL.graphCanvas])(
+          index,
+        );
+        if (index === 1) markGuide("interaction", "open the subsystem");
+        if (index === 4) markGuide("success", "the parent updates as you edit");
       },
     },
     {
@@ -61,11 +79,16 @@ const CHAPTER: GuideChapter = {
         "Switch Filter on to hear and measure the processed signal. Every analyzer, the preview and the waveform then read the graph's output.",
       focus: "toolbar.filter",
       extraRects: guideRects({ "toolbar.filter": SEL.toolbarFilter }),
-      seconds: 4.4,
-      cursor: { selector: SEL.toolbarFilter },
+      seconds: 4.6,
+      frames: 6,
       before: async () => {
         if (!(await filterSwitchOn())) await toggleFilter();
         await browser.pause(400);
+      },
+      act: async (index) => {
+        await hoverTour([SEL.toolbarFilter, SEL.graphCanvas])(index);
+        if (index === 0) markGuide("interaction", "switch Filter on");
+        if (index === 3) markGuide("success", "every surface reads the graph output");
       },
     },
   ],

@@ -24,6 +24,55 @@ import {
   type HeroShot,
 } from "./heroCapture.ts";
 
+export { hoverAndRecord };
+
+/** Hover an element at its centre with no settle, recording the pointer for the film. */
+export async function hoverGuide(selector: string): Promise<void> {
+  await hoverAndRecord(selector, 0.5, 0.5, 0);
+}
+
+/**
+ * A burst `act` that sweeps a list of selectors, one per frame and held on the last.
+ *
+ * Chapters that only need the pointer to move across the region a caption names use this;
+ * a step that must actually change state supplies its own `act`.
+ */
+export function hoverTour(selectors: string[]): (index: number) => Promise<void> {
+  return async (index: number) => {
+    await hoverGuide(selectors[Math.min(index, selectors.length - 1)]);
+  };
+}
+
+export type GuideEventKind = "step" | "interaction" | "success";
+
+/**
+ * One entry in a chapter's **timetable** — the capture's own log of what happened.
+ *
+ * The timing is written relative to the step it belongs to, so the merge can fold it
+ * into a stable, capture-independent fraction (`at`, 0–1 inside the step) that the film
+ * maps onto the step's edited length. Interactions become a click, successes a ding.
+ */
+export interface GuideEvent {
+  /** Seconds since the step began. */
+  atSec: number;
+  /** The step id the event belongs to. */
+  step: string;
+  kind: GuideEventKind;
+  label: string;
+}
+
+/** The wall-clock span one step's capture occupied. */
+export interface GuideStepSpan {
+  id: string;
+  startSec: number;
+  endSec: number;
+}
+
+export interface GuideTimetable {
+  events: GuideEvent[];
+  steps: GuideStepSpan[];
+}
+
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 /** `video/story-assets/manual` — the committed source of truth for the guide. */

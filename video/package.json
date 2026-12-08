@@ -32,7 +32,7 @@
     "stage:manual": "node scripts/merge-manual.mjs && node scripts/stage-manual.mjs",
     "predev": "npm run stage:manual",
     "prerender:manual": "npm run stage:manual",
-    "render:hero": "npm run stage:hero && remotion render src/index.ts HeroFilm ../landing/public/media/hero.mp4 && remotion render src/index.ts HeroFilm ../landing/public/media/hero.webm --codec vp9",
+    "render:hero": "npm run stage:hero && node scripts/render-hero.mjs",
     "render:manual": "node scripts/render-manual.mjs",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",

@@ -66,16 +66,7 @@ export const ChapterCard: React.FC<{
             textTransform: "uppercase",
           }}
         >
-          <span
-            style={{
-              width: 9,
-              height: 9,
-              borderRadius: 9,
-              backgroundColor: OVERLAY.accent,
-              boxShadow: `0 0 14px ${OVERLAY.accentSoft}`,
-            }}
-          />
-          Hey Listen · video guide
+          <span>Hey Listen · video guide</span>
         </div>
 
         <div style={{ display: "flex", alignItems: "baseline", gap: 26 }}>
@@ -113,6 +104,41 @@ export const ChapterCard: React.FC<{
         >
           {chapter.summary}
         </div>
+      </div>
+
+      <div
+        style={{
+          position: "absolute",
+          right: 84,
+          bottom: 56,
+          display: "flex",
+          alignItems: "flex-end",
+          gap: 20,
+        }}
+      >
+        <div
+          style={{
+            textAlign: "right",
+            fontFamily: MONO,
+            fontSize: 15,
+            letterSpacing: "0.16em",
+            textTransform: "uppercase",
+            color: OVERLAY.muted,
+            paddingBottom: 10,
+          }}
+        >
+          heylisten
+        </div>
+        <Img
+          src={staticFile("manual/logo.png")}
+          style={{
+            width: 208,
+            height: 208,
+            borderRadius: 46,
+            border: `1px solid ${OVERLAY.hair}`,
+            boxShadow: `0 0 60px ${OVERLAY.accentSoft}, 0 18px 46px rgba(0, 0, 0, 0.45)`,
+          }}
+        />
       </div>
 
       <div

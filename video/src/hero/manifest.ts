@@ -94,6 +94,30 @@ export const cursorPoint = (shot: Shot, progress: number) =>
   sharedCursorPoint(shot, progress, APP_W, APP_H);
 
 /**
+ * The rect named `key` nearest the burst's fractional frame. A subject can appear part-way
+ * through a burst (the roughness drill-down), so the search walks outwards from the current
+ * frame rather than reading frame 0 only.
+ */
+export const rectAt = (
+  shot: Shot,
+  progress: number,
+  key: string,
+): Rect | undefined => {
+  const count = shot.frames.length;
+  if (count === 0) return undefined;
+  const index = Math.min(count - 1, Math.max(0, Math.floor(progress)));
+  const exact = shot.frames[index]?.rects[key];
+  if (exact) return exact;
+  for (let distance = 1; distance < count; distance += 1) {
+    const before = shot.frames[index - distance]?.rects[key];
+    if (before) return before;
+    const after = shot.frames[index + distance]?.rects[key];
+    if (after) return after;
+  }
+  return undefined;
+};
+
+/**
  * Fractional frame index of a burst at `seconds` into the shot. The last frame
  * holds for the rest of the scene.
  */

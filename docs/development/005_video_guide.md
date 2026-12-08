@@ -7,8 +7,9 @@ manual's screenshots are.
 ## Shape
 
 ```
-e2e/manual/guide/001_shell.spec.ts … 011_errors.spec.ts   one spec per chapter
-e2e/support/guideCapture.ts                               steps, shots, chapter manifest
+e2e/manual/guide/001_shell.spec.ts … 011_errors.spec.ts   one spec per chapter (frames)
+e2e/manual/audio/manual_audio.spec.ts                       one data-driven spec: every chapter's soundtrack
+e2e/support/guideCapture.ts                               steps, bursts, timetable, chapter manifest
 e2e/support/guideSession.ts                               shell prep + runChapter
 manual-video.wdio.conf.ts                                 npm run capture:manual-video
 video/src/manual/                                         Remotion ManualChapter compositions
@@ -26,6 +27,10 @@ the state the shot needs; `after` puts it back.
 `video/story-assets/manual/chapters/<id>.json` (both gitignored). `merge-manual.mjs`
 sorts the chapters, strips capture-time bookkeeping and writes the committed
 `story-assets/manual/manifest.json`; the Remotion composition imports that file.
+
+Accents are **thinned, not sprayed**: `assignSpacedEvents` keeps the events a viewer can
+hear as separate, dropping any two that land within ~1.25 s (a success wins over a nearby
+click), so a minute of footage never machine-guns ticks.
 
 ## Film rules
 
@@ -45,6 +50,28 @@ sorts the chapters, strips capture-time bookkeeping and writes the committed
   or a second window, so the film draws them: `menu` renders the bar and open dropdown
   (`MacMenuBar`), and `chrome: "mac"` puts a captured dialog inside a rounded window
   with traffic lights (`MacWindow`).
+- **The cover carries the mark.** The title card is fully lit from frame 0 (no fade from
+  black) and sets the app icon large in the bottom-right corner.
+- **Every video ships its upload blurb.** `render:manual` writes `manual-<id>.txt` beside
+  the video: the title, the chapter's promise and the website links, ready for Vimeo or
+  YouTube.
+
+## Soundtrack
+
+One **agent per chapter** composes three fundsp synth graphs with the `audio-analysis`
+skill, checked in beside the shots:
+
+- `music.dot` — a stereo ambient bed for focus/learning (two `output` nodes, so the
+  render is genuinely stereo);
+- `click.dot` — a soft interaction tick;
+- `ding.dot` — a bell-like success.
+
+`npm run capture:manual-audio` parses each graph with `graph_from_dot`, renders it with
+`render_synth` and writes it with `export_audio` (32-bit float WAV). The bed is rendered
+longer than the chapter; the accents are placed from the timetable, and the film **fades
+the bed out over its last ~2.4 s** so it never stops on a hard cut. One data-driven spec
+(`e2e/manual/audio/manual_audio.spec.ts`) renders every chapter directory that carries a
+`music.dot`, so a new chapter is a folder drop rather than another near-duplicate spec.
 
 If a chapter has no capture, `ManualGuide` renders an empty state naming
 `npm run capture:manual-video`, so a fresh checkout never shows a broken frame.
@@ -55,9 +82,14 @@ If a chapter has no capture, `ManualGuide` renders an empty state naming
 npm run capture:manual-video   # WebdriverIO + the desktop app; writes per-chapter assets
 cd video && npm run merge:manual
 cd video && npm run dev        # preview HeroFilm, ManualGuide and every ManualChapter
-cd video && npm run render:manual   # one output/manual/manual-<id>.mp4 per chapter
+cd video && npm run render:manual   # one output/manual/manual-<id>.mp4 + .txt per chapter
 cd video && npm run render:manual -- --chapter=001   # just one chapter (`-- --webm` for VP9)
 ```
+
+`render:manual` runs `stage:manual` first (npm's `prerender:manual` hook), which merges the
+chapters and copies the PNGs, WAVs and `public/icon.png` into `public/manual/`. It renders
+at **1920×1080** (`--scale=1.2` over the 1600×900 composition) and writes the
+`manual-<id>.txt` upload blurb beside each video.
 
 ## Validation
 

@@ -1,10 +1,11 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import HelpLayout from "./HelpLayout.astro";
-import type { AppLocale } from "../i18n/locales";
-import { tl } from "../i18n/ui";
+import ChapterVideo from "../components/ChapterVideo.astro";
 import type { DocNavItem } from "../lib/docs";
-import { localeHref } from "../lib/i18n";
+import { chapterNumber } from "../lib/docs";
+import { link } from "../lib/site";
+import { chapterFilm } from "../lib/videos";
 
 interface Heading {
   depth: number;
@@ -56,8 +57,6 @@ const Layout = help ? HelpLayout : BaseLayout;
  * manual is the offline copy, so it must not reach for Vimeo.
  */
 const film = help ? undefined : chapterFilm(chapterNumber(current));
-/** The capstone chapter plays the one longer film, so it is labelled as a tutorial. */
-const filmLabel = film === tutorialFilm ? "Video tutorial" : undefined;
 ---
 
 <Layout
@@ -152,7 +151,7 @@ const filmLabel = film === tutorialFilm ? "Video tutorial" : undefined;
         <h1>{title}</h1>
       </header>
 
-      {film && <ChapterVideo film={film} title={title} label={filmLabel} />}
+      {film && <ChapterVideo film={film} title={title} />}
 
       <div class="prose">
         <slot />
