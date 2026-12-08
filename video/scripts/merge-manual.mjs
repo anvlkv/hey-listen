@@ -80,6 +80,7 @@ for (const file of files) {
   const chapter = await readJson(join(chaptersDir, file));
   chapters.push({
     id: chapter.id,
+    kind: chapter.kind ?? "chapter",
     title: chapter.title,
     summary: chapter.summary,
     audio: chapterAudio(chapter.id),

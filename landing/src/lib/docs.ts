@@ -7,9 +7,15 @@ export interface DocNavItem {
   title: string;
   href: string;
   number: string;
-  /** `manual` for the chapters, `agent` for the skill's reference pages. */
-  group: "manual" | "agent";
+  /** `manual` for the chapters, `tutorial` for a guided pass, `agent` for the skill. */
+  group: "manual" | "tutorial" | "agent";
 }
+
+/**
+ * The capstone pass (`012_tutorial.md`) walks the whole window in order, so the sidebar
+ * lists it under **Tutorials** instead of among the chapters that each own one region.
+ */
+export const TUTORIAL_ID = "012-tutorial";
 
 /** The manual has no frontmatter; its first H1 is the chapter title. */
 export function titleFromBody(body?: string): string {
@@ -27,6 +33,12 @@ function navTitle(id: string, body?: string): string {
   return chapterNumber(id) ? title.replace(/^\d{3}\s*—\s*/, "") : title;
 }
 
+/** Which sidebar section a page belongs to. */
+function groupOf(id: string): DocNavItem["group"] {
+  if (id.startsWith("audio-analysis/")) return "agent";
+  return id === TUTORIAL_ID ? "tutorial" : "manual";
+}
+
 export async function getDocNav(): Promise<DocNavItem[]> {
   const entries = await getCollection("docs");
   return entries
@@ -37,6 +49,6 @@ export async function getDocNav(): Promise<DocNavItem[]> {
       title: navTitle(entry.id, entry.body),
       href: link(`docs/${entry.id}/`),
       number: chapterNumber(entry.id),
-      group: entry.id.startsWith("audio-analysis/") ? "agent" : "manual",
+      group: groupOf(entry.id),
     }));
 }

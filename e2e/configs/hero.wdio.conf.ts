@@ -1,9 +1,9 @@
 /// <reference types="@wdio/tauri-service" />
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { chainedPrepare } from "../support/wdioHooks.ts";
+import { fromRoot } from "./root.ts";
 import { config as base } from "./wdio.conf.ts";
-import { chainedPrepare } from "./e2e/support/wdioHooks.ts";
 
 /**
  * WebdriverIO config for the **landing hero film capture** (M35.A) — not the E2E suite.
@@ -17,14 +17,12 @@ import { chainedPrepare } from "./e2e/support/wdioHooks.ts";
  * manual, GUI-only task.
  */
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-
 /** Where the captured hero frames and their manifest live (the Remotion story assets). */
-const HERO_DIR = path.join(here, "video", "story-assets", "hero");
+const HERO_DIR = fromRoot("video", "story-assets", "hero");
 
 export const config: typeof base = {
   ...base,
-  specs: ["./e2e/hero/capture.spec.ts"],
+  specs: [fromRoot("e2e", "hero", "capture.spec.ts")],
   // The scenario drives a full editor session (analyzers load, annotations, a theme
   // dissolve, a second window, the filter graph, MCP) and captures ~95 full-window PNGs,
   // so it runs far past the suite's 120 s analysis ceiling. Scope a longer timeout here

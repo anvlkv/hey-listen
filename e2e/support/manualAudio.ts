@@ -72,7 +72,7 @@ export async function renderGraphToAudio(
   });
 }
 
-/** The three graphs an agent composes per chapter, and how long each is rendered. */
+/** The three graphs a film composes, and how long each is rendered by default. */
 const CHAPTER_GRAPHS = [
   { name: "music", seconds: 90 },
   { name: "click", seconds: 0.2 },
@@ -80,23 +80,32 @@ const CHAPTER_GRAPHS = [
 ] as const;
 
 /**
- * Render one chapter's whole soundtrack from its committed `music`/`click`/`ding` DOT
- * graphs into WAVs beside them. The bed is rendered longer than any chapter so it never
+ * Render one film's whole soundtrack from its committed `music`/`click`/`ding` DOT
+ * graphs into WAVs beside them. The bed is rendered longer than the film so it never
  * restarts; the accents are short one-shots the film places from the timetable.
+ *
+ * `musicSeconds` covers the long tutorial, whose bed is twice a chapter's length.
  */
-export async function renderChapterSoundtrack(chapterDir: string): Promise<void> {
+export async function renderChapterSoundtrack(
+  chapterDir: string,
+  musicSeconds: number = CHAPTER_GRAPHS[0].seconds as number,
+): Promise<void> {
   for (const graph of CHAPTER_GRAPHS) {
     const dot = await readFile(path.join(chapterDir, `${graph.name}.dot`), "utf8");
-    await renderGraphToAudio(dot, graph.seconds, path.join(chapterDir, `${graph.name}.wav`));
+    const seconds = graph.name === "music" ? musicSeconds : graph.seconds;
+    await renderGraphToAudio(dot, seconds, path.join(chapterDir, `${graph.name}.wav`));
   }
 }
 
-/** Every chapter directory (`001`…) that carries an agent-composed `music.dot`. */
+/**
+ * Every film directory that carries a soundtrack (`music.dot`): the `001`…`011`
+ * chapters and the standalone `tutorial`. Order is the directory name's.
+ */
 export async function chaptersWithSoundtrack(root: string): Promise<string[]> {
   const entries = await readdir(root, { withFileTypes: true });
   const dirs: string[] = [];
   for (const entry of entries) {
-    if (!entry.isDirectory() || !/^\d{3}$/.test(entry.name)) continue;
+    if (!entry.isDirectory()) continue;
     const files = await readdir(path.join(root, entry.name));
     if (files.includes("music.dot")) dirs.push(path.join(root, entry.name));
   }

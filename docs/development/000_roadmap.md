@@ -179,6 +179,23 @@ bundle icon, `src-tauri/icons/icon.png`, not the 32 px favicon). Each chapter pa
 on the site embeds its film above the text (`landing/src/lib/videos.ts` is the
 chapter → Vimeo map; the in-app manual stays offline and embeds none).
 
+## M35.C — The end-to-end analysis tutorial ✅
+One longer film (four minutes) that puts the chapters in order: characterise a recording,
+frame the window, find a seamless loop, check the seam on level, brightness and pitch,
+annotate the evidence, listen, compare and export. Captured by
+`npm run capture:tutorial` (`e2e/manual/tutorial/`) with the same bursts, timetable and
+synth soundtrack as a chapter; the `AudioAnalysisTutorial` composition adds a cover (the
+512 px icon, lit from frame 0) and a closing recap. Analyzer choices and captions were
+reviewed against the engine: `loudnessMomentary` (uncalibrated `loudness` reads ~0),
+`spectralCentroid` for the brightness seam (the spectrum has no time axis), and honest
+words for `frameRms` (a ~31 s window caps the hop at milliseconds), `pitchPyin` on a
+polyphonic source, and `tempo`'s confidence. Renders at **1920×1080** to
+`video/output/manual/tutorial.mp4` with a `tutorial.txt` upload blurb, and is embedded above its written form on the capstone chapter
+`012 — Do one analysis, end to end` (`docs/manual/012_tutorial.md`; `landing/src/lib/videos.ts`
+→ `tutorialFilm`, mapped to chapter `012`). That page carries the film's chapter marks, the
+keys the pass uses, and one agent call per move, so the film and the text cannot drift;
+the manual's index page links to it rather than embedding the film twice.
+
 ## M36 — Informative, telling charts ✅
 Charts that are truthful, linked and legible.
 

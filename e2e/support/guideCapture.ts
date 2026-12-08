@@ -125,8 +125,10 @@ export interface GuideStep {
 }
 
 export interface GuideChapter {
-  /** The manual chapter number, e.g. `001`. */
+  /** The manual chapter number, e.g. `001` — or `tutorial` for the long film. */
   id: string;
+  /** A chapter of the manual (the default) or the one standalone tutorial film. */
+  kind?: "chapter" | "tutorial";
   title: string;
   /** The chapter's one-sentence promise, shown on its title card. */
   summary: string;
@@ -146,6 +148,7 @@ export interface GuideShot extends HeroShot {
 export interface GuideChapterManifest {
   version: 1;
   id: string;
+  kind: "chapter" | "tutorial";
   title: string;
   summary: string;
   shots: GuideShot[];
@@ -241,6 +244,7 @@ export async function captureChapter(
   const manifest: GuideChapterManifest = {
     version: 1,
     id: chapter.id,
+    kind: chapter.kind ?? "chapter",
     title: chapter.title,
     summary: chapter.summary,
     shots,

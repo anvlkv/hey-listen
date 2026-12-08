@@ -3,12 +3,12 @@ import { execFileSync } from "node:child_process";
 import { mkdir, readdir, rm } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath } from "node:url";
 import type { Options } from "@wdio/types";
-import { writeFixtures } from "./e2e/support/fixtures.ts";
-import { restoreWindowSize } from "./e2e/support/app.ts";
-import { clearWaitOverlay, installWaitOverlay } from "./e2e/support/waitOverlay.ts";
-import { E2E_LOG_DIR } from "./e2e/support/logs.ts";
+import { restoreWindowSize } from "../support/app.ts";
+import { writeFixtures } from "../support/fixtures.ts";
+import { E2E_LOG_DIR } from "../support/logs.ts";
+import { clearWaitOverlay, installWaitOverlay } from "../support/waitOverlay.ts";
+import { fromRoot } from "./root.ts";
 
 /**
  * WebdriverIO config for the Hey Listen E2E suite (M8).
@@ -18,9 +18,10 @@ import { E2E_LOG_DIR } from "./e2e/support/logs.ts";
  * — no external driver, and the only macOS route that needs no API key. See
  *
  * Build first: `npm run tauri build` (`appBinaryPath` → `src-tauri/target/release/`).
+ *
+ * Every config in this folder resolves its paths from `root.ts`, so the suite can be
+ * started from any directory.
  */
-
-const here = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * The embedded driver's fixed WebDriver port (`tauri-plugin-wdio-webdriver`).
@@ -70,7 +71,7 @@ async function resetStaleApps(): Promise<void> {
 }
 
 /** All run artifacts (JSON report, service logs, the app log) land here (gitignored). */
-const ARTIFACTS_DIR = "./e2e/artifacts";
+const ARTIFACTS_DIR = fromRoot("e2e", "artifacts");
 
 /** A failing test's screenshot name: suite + title, filesystem-safe and short. */
 function screenshotName(suite: string, title: string): string {
@@ -85,8 +86,7 @@ function screenshotName(suite: string, title: string): string {
 /** The release binary the suite drives. Override with `HEYLISTEN_BINARY`. */
 const appBinaryPath =
   process.env.HEYLISTEN_BINARY ??
-  path.join(
-    here,
+  fromRoot(
     "src-tauri",
     "target",
     "release",
@@ -97,7 +97,7 @@ export const config: Options.Testrunner & {
   capabilities: Record<string, unknown>[];
 } = {
   runner: "local",
-  specs: ["./e2e/specs/**/*.spec.ts"],
+  specs: [fromRoot("e2e", "specs", "**", "*.spec.ts")],
   // Where the service writes its logs and the JSON reporter writes the report.
   outputDir: ARTIFACTS_DIR,
   // One app instance at a time: the embedded WebDriver server binds a fixed port and
@@ -154,7 +154,7 @@ export const config: Options.Testrunner & {
     // `logHooks.ts` as a Mocha root hook plugin: every spec file starts with an empty app
     // log and fails when it ends with an error the spec did not declare. Root hooks are
     // the only shape that can fail a file — a WDIO `after` hook error is swallowed. See
-    require: ["./e2e/support/logHooks.ts"],
+    require: [fromRoot("e2e", "support", "logHooks.ts")],
     // Analysis can be slow on the longest fixture; a generous per-test ceiling.
     timeout: 120_000,
   },

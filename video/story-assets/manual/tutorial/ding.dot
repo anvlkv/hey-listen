@@ -1,0 +1,59 @@
+// Tutorial — pleasant success "ding". Four plucked partials (a soft bell
+// chord) into a short mono room, giving a ~1 s decaying tail.
+digraph {
+    node [shape=record];
+
+    p1 [kind="pluck", freq=880, decay=2.4, damping=0.45];
+    p2 [kind="pluck", freq=1320, decay=2.6, damping=0.55];
+    p3 [kind="pluck", freq=1760, decay=2.8, damping=0.65];
+    p4 [kind="pluck", freq=2640, decay=3.0, damping=0.7];
+
+    g1 [kind="gain", gain=1.0];
+    g2 [kind="gain", gain=0.55];
+    g3 [kind="gain", gain=0.32];
+    g4 [kind="gain", gain=0.2];
+
+    m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    m3 [kind="mix", label="<A> A | <B> B | <out> out"];
+
+    lp  [kind="lowpass", freq=5500, q=0.7];
+    dr  [kind="gain", gain=0.8];
+
+    sp  [kind="split", label="<in> in | <L> L | <R> R"];
+    rv  [kind="reverb_stereo", room=16, time=1.4, damping=0.6,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    jn  [kind="join", label="<L> L | <R> R | <out> out"];
+    wet [kind="gain", gain=0.7];
+
+    bus [kind="mix", label="<A> A | <B> B | <out> out"];
+    g   [kind="gain", gain=0.8];
+    dcb [kind="dcblock"];
+    lim [kind="limiter", attack=0.003, release=0.25];
+    out [kind="output", channel=0];
+
+    p1 -> g1;
+    p2 -> g2;
+    p3 -> g3;
+    p4 -> g4;
+    g1 -> m1:A;
+    g2 -> m1:B;
+    g3 -> m2:A;
+    g4 -> m2:B;
+    m1:out -> m3:A;
+    m2:out -> m3:B;
+    m3:out -> lp;
+    lp:out -> dr;
+    lp:out -> sp;
+    sp:L -> rv:L;
+    sp:R -> rv:R;
+    rv:L -> jn:L;
+    rv:R -> jn:R;
+    jn:out -> wet;
+    dr:out -> bus:A;
+    wet:out -> bus:B;
+    bus:out -> g;
+    g -> dcb;
+    dcb -> lim;
+    lim -> out;
+}

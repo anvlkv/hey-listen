@@ -7,6 +7,7 @@ app you can open today, one task per chapter.
 
 | You want to… | Read |
 | --- | --- |
+| See one whole analysis, start to finish | [012](012_tutorial.md) |
 | Find where something happens in a recording | [001](001_shell.md), then [003](003_timeline.md) |
 | Know what a moment sounds like by the numbers | [005](005_analyzers.md) |
 | Clean up or isolate part of the signal | [004](004_graphs.md) |
@@ -50,12 +51,18 @@ number depends on.
 | [009 — Keep, undo, and take the data out](009_projects.md) | The `.heyl` file, undo, JSON/CSV/PNG/audio export |
 | [010 — Change the look, update, read the log](010_appearance_and_log.md) | Themes, updates, the CLI install, the app log |
 | [011 — When something goes wrong](011_errors.md) | Where a failure appears, and how to get back |
+| [012 — Do one analysis, end to end](012_tutorial.md) | The chapters in order: one recording, one question, one pass |
+
+012 is a capstone, not a new region: it walks a single analysis from "what is this
+sound" to "here is the file", and links back to the chapter that owns each step.
 
 ## A project to follow along
 
 The same chapters are also available as a narrated video guide: each chapter is replayed
 against the running app, with captions, keyboard shortcuts and the real cursor. It is
-recorded from the app itself, so it cannot drift from the written page.
+recorded from the app itself, so it cannot drift from the written page. There is also one
+longer film, [Do one analysis, end to end](012_tutorial.md), which runs the chapters in
+order; it is written out as well, so you can follow it without sound.
 
 The examples come from one recording: a Grieg prelude with a 31-second loop framed as the
 analysis window, and the annotations that record why that loop was chosen. When you open

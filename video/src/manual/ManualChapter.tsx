@@ -1,6 +1,5 @@
 import type React from "react";
-import { manifest } from "./manifest";
-import { buildChapterScenes } from "./plan";
+import { buildChapterScenes, CHAPTERS } from "./plan";
 import { EmptyGuide, GuideScenes } from "./GuideScenes";
 import { ChapterMusic } from "./components/GuideAudio";
 
@@ -13,21 +12,15 @@ import { ChapterMusic } from "./components/GuideAudio";
 export const ManualChapter: React.FC<{ chapterId: string }> = ({
   chapterId,
 }) => {
-  const chapterIndex = manifest.chapters.findIndex(
-    (chapter) => chapter.id === chapterId,
-  );
-  const chapter = manifest.chapters[chapterIndex];
+  const chapterIndex = CHAPTERS.findIndex((chapter) => chapter.id === chapterId);
+  const chapter = CHAPTERS[chapterIndex];
   if (!chapter) return <EmptyGuide />;
 
   return (
     <>
       <ChapterMusic chapter={chapter} />
       <GuideScenes
-        scenes={buildChapterScenes(
-          chapter,
-          chapterIndex,
-          manifest.chapters.length,
-        )}
+        scenes={buildChapterScenes(chapter, chapterIndex, CHAPTERS.length)}
       />
     </>
   );

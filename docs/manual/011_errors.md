@@ -66,4 +66,4 @@ Exit codes:
 
 Without `--fail-fast`, one bad file does not hide the good results beside it.
 
-Back to [the manual index](README.md)
+Next: [Do one analysis, end to end](012_tutorial.md)

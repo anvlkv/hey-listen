@@ -1,7 +1,8 @@
 /// <reference types="@wdio/tauri-service" />
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { chainedPrepare } from "../support/wdioHooks.ts";
+import { fromRoot } from "./root.ts";
 import { config as base } from "./wdio.conf.ts";
 
 /**
@@ -15,19 +16,15 @@ import { config as base } from "./wdio.conf.ts";
  * never captures documentation PNGs: this is a manual, GUI-only task.
  */
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-
 /** Where the manual's element crops live. */
-const ASSETS_DIR = path.join(here, "docs", "manual", "assets");
+const ASSETS_DIR = fromRoot("docs", "manual", "assets");
 
 export const config: typeof base = {
   ...base,
-  specs: ["./e2e/manual/capture.spec.ts"],
-  async onPrepare(config, capabilities) {
-    const prepare = base.onPrepare;
-    for (const hook of Array.isArray(prepare) ? prepare : prepare ? [prepare] : []) {
-      await hook(config, capabilities);
-    }
-    await mkdir(ASSETS_DIR, { recursive: true });
-  },
+  specs: [fromRoot("e2e", "manual", "capture.spec.ts")],
+  // Keep the base behavior (kill stale apps, generate fixtures) intact, then create the
+  // screenshot directory.
+  onPrepare: chainedPrepare(base, async () => {
+    await mkdir(path.join(ASSETS_DIR), { recursive: true });
+  }),
 };

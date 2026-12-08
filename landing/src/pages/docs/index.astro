@@ -3,6 +3,7 @@ import { getEntry, render } from "astro:content";
 
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import { getDocNav, titleFromBody } from "../../lib/docs";
+import { link } from "../../lib/site";
 
 const nav = await getDocNav();
 const entry = await getEntry("docs", "readme");
@@ -24,4 +25,17 @@ const title = titleFromBody(entry.body);
   next={nav[0] ? { title: nav[0].title, href: nav[0].href } : undefined}
 >
   <Content />
+
+  <section>
+    <h2>Do one analysis, end to end</h2>
+    <p>
+      The chapters each teach one part of the window. One longer page puts them in order —
+      one recording, one question, one complete pass — so you can see how an analysis moves
+      from characterising a sound to keeping the evidence. It is also the written form of
+      the four-minute film of the same name.
+    </p>
+    <p>
+      <a href={link("docs/012-tutorial/")}>Do one analysis, end to end</a>
+    </p>
+  </section>
 </DocsLayout>

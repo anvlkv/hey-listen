@@ -1,4 +1,5 @@
 /// <reference types="@wdio/tauri-service" />
+import { fromRoot } from "./root.ts";
 import { config as base } from "./wdio.conf.ts";
 
 /**
@@ -13,6 +14,6 @@ import { config as base } from "./wdio.conf.ts";
  */
 export const config: typeof base = {
   ...base,
-  specs: ["./e2e/manual/audio/*.spec.ts"],
+  specs: [fromRoot("e2e", "manual", "audio", "*.spec.ts")],
   mochaOpts: { ...base.mochaOpts, timeout: 10 * 60_000 },
 };

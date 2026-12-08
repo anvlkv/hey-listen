@@ -337,7 +337,7 @@ not fit 31.2 s without crowding.
 ## 9. Capture contract (`npm run capture:hero`)
 
 WebdriverIO, the embedded Tauri driver and the **release** binary — same harness as
-`capture:landing` (`screenshots.wdio.conf.ts`). New files:
+`capture:landing` (`e2e/configs/screenshots.wdio.conf.ts`). New files:
 
 ```
 e2e/hero/capture.spec.ts        the scenario (not under e2e/specs/, so CI never runs it)
@@ -345,11 +345,12 @@ e2e/support/hero.ts             theme, window pin, hover/cursor, interaction dri
 e2e/support/heroCapture.ts      viewport-cropped frames, rects/rows/cursor, shot + manifest writer
 e2e/support/heroAnnotations.ts  the pins: chart menu → Add → markdown → Save
 e2e/support/capture.ts          hoverAt (uPlot `.u-over`, returns the pointer) and element crops
-hero.wdio.conf.ts               base config with specs = ["./e2e/hero/capture.spec.ts"]
+e2e/configs/hero.wdio.conf.ts   base config with specs = [fromRoot("e2e", "hero", "capture.spec.ts")]
 ```
 
-Wiring: `package.json` → `"capture:hero": "wdio run hero.wdio.conf.ts"`; knip entries for
-`e2e/hero/**/*.spec.ts` and `hero.wdio.conf.ts`; `e2e/tsconfig.json` includes the new config.
+Wiring: `package.json` → `"capture:hero": "wdio run e2e/configs/hero.wdio.conf.ts"`; knip
+entry for `e2e/hero/**/*.spec.ts`; `e2e/tsconfig.json` covers `e2e/**/*.ts`, so the config is
+typed like the specs.
 
 **Output** (`video/story-assets/hero/`, regenerable):
 

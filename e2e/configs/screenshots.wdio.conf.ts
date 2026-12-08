@@ -1,9 +1,9 @@
 /// <reference types="@wdio/tauri-service" />
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { chainedPrepare } from "../support/wdioHooks.ts";
+import { fromRoot } from "./root.ts";
 import { config as base } from "./wdio.conf.ts";
-import { chainedPrepare } from "./e2e/support/wdioHooks.ts";
 
 /**
  * WebdriverIO config for the **landing screenshot capture** (not the E2E suite).
@@ -17,14 +17,12 @@ import { chainedPrepare } from "./e2e/support/wdioHooks.ts";
  * never pick it up: capturing landing PNGs is a manual, GUI-only task.
  */
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-
 /** Where the landing's captured element crops live. */
-const IMAGES_DIR = path.join(here, "landing", "public", "images");
+const IMAGES_DIR = fromRoot("landing", "public", "images");
 
 export const config: typeof base = {
   ...base,
-  specs: ["./e2e/screenshots/capture.spec.ts"],
+  specs: [fromRoot("e2e", "screenshots", "capture.spec.ts")],
   // Keep the base behavior (kill stale apps, generate fixtures) intact, then ensure the
   // landing's image directories exist.
   onPrepare: chainedPrepare(base, async () => {

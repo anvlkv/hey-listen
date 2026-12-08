@@ -12,20 +12,23 @@ const DING_VOLUME = 0.62;
 const MUSIC_FADE_SECONDS = 2.4;
 
 /**
- * The chapter's agent-composed ambient bed, looped for the whole video and faded out as
- * the film ends.
+ * The film's agent-composed ambient bed, looped for the whole video and faded out as the
+ * film ends.
  *
- * The soundtrack is rendered from a fundsp synth graph (one graph per chapter) and staged
+ * The soundtrack is rendered from a fundsp synth graph (one graph per film) and staged
  * next to the shots; when the audio capture has not run, the film simply stays silent.
+ * The composition frame is film-local, which is exactly the bed's timeline here.
  */
-export const ChapterMusic: React.FC<{ chapter: GuideChapter }> = ({ chapter }) => {
+export const ChapterMusic: React.FC<{ chapter: GuideChapter; totalFrames?: number }> = ({
+  chapter,
+  totalFrames,
+}) => {
   const frame = useCurrentFrame();
   const music = chapter.audio?.music;
   if (!music) return null;
 
-  // A cosine fade over the closing seconds, so the bed never stops on a hard cut. The
-  // composition frame is chapter-local, which is exactly the bed's timeline here.
-  const total = chapterDurationInFrames(chapter);
+  // A cosine fade over the closing seconds, so the bed never stops on a hard cut.
+  const total = totalFrames ?? chapterDurationInFrames(chapter);
   const fadeFrames = Math.min(Math.round(MUSIC_FADE_SECONDS * FPS), Math.floor(total * 0.3));
   const fadeStart = total - fadeFrames;
   const level =

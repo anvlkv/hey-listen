@@ -54,7 +54,7 @@ const RAW_SCENES: SceneSpec[] = [
     shot: "01-timeline-zoom",
     kicker: "Sources",
     caption:
-      "One recording, one window. The Timeline holds the whole track; the loop plays the marked 31.2 s.",
+      "One recording, one window. The Timeline holds the whole track; the loop plays the part you framed.",
     shortcuts: ["Z", "0"],
     subject: "timeline.canvas",
     beats: [
@@ -84,7 +84,7 @@ const RAW_SCENES: SceneSpec[] = [
     shot: "02-centroid-dark",
     kicker: "Analysis",
     caption:
-      "The agent reads the spectral centroid and pins the loop — the quiet lulls are the seam.",
+      "The agent reads the spectral centroid and pins the loop where the music goes quiet — the quiet lulls are the seam.",
     shortcuts: ["N"],
     subject: "analyzer.spectralCentroid.canvas",
     beats: [{atSec: 0.8, kind: "interaction", label: "sweep the centroid"}],
@@ -108,7 +108,7 @@ const RAW_SCENES: SceneSpec[] = [
     shot: "03-centroid-light",
     kicker: "Themes",
     caption:
-      "The same chart in the light theme: the bright phrase crosses 1 kHz at 58.80 s.",
+      "The same chart in the light theme: the palette changes; the measurement does not.",
     shortcuts: ["E"],
     subject: "analyzer.spectralCentroid.canvas",
     beats: [{atSec: 1.5, kind: "success", label: "light theme"}],
@@ -136,7 +136,7 @@ const RAW_SCENES: SceneSpec[] = [
     shot: "04-centroid-dip-light",
     kicker: "Analysis",
     caption:
-      "Then the plunge at 62.85 s — the loop's darkest point, down to 165 Hz.",
+      "Then the plunge — the loop's darkest point, where the music drops to its lowest register.",
     shortcuts: ["N"],
     subject: "analyzer.spectralCentroid.canvas",
     beats: [{atSec: 1.3, kind: "interaction", label: "sweep the plunge"}],
@@ -157,7 +157,7 @@ const RAW_SCENES: SceneSpec[] = [
     toSec: 16.2,
     shot: "05-chromagram-light",
     kicker: "Analysis",
-    caption: "A chromagram checks the harmony across the seam: C 20 %, A 15 %.",
+    caption: "A chromagram checks the harmony across the seam, so the join never changes key.",
     subject: "analyzer.chromagram.canvas",
     beats: [{atSec: 0.9, kind: "interaction", label: "cross the chroma bands"}],
     scale: [
@@ -178,11 +178,11 @@ const RAW_SCENES: SceneSpec[] = [
     shot: "06-roughness-light",
     kicker: "Analysis",
     caption:
-      "Roughness peaks at 68.17 s; hover opens the 24-band × 24-rate drill-down.",
+      "Roughness peaks at the most restless moment; hover opens the band-by-rate drill-down.",
     subject: "drilldown.card",
     beats: [
       {atSec: 1.5, kind: "interaction", label: "hover the drill-down"},
-      {atSec: 1.9, kind: "success", label: "24 bands × 24 rates"},
+      {atSec: 1.9, kind: "success", label: "every band, every rate"},
     ],
     scale: [
       [0, 1.3],
@@ -332,19 +332,19 @@ export type LogLine = {
 /** SCENARIO.md §6.1, clamped so two lines never overlap. */
 const RAW_LOG: LogLine[] = [
   {fromSec: 0.7, toSec: 2.1, kind: "call", text: "open_audio_file → Grieg…Praeludium.ogg"},
-  {fromSec: 3.5, toSec: 4.9, kind: "call", text: "run_analysis spectralCentroid · 52.0–83.2"},
-  {fromSec: 5.9, toSec: 7.1, kind: "thought", text: "quiet runs below -28 dBFS mark the seam"},
-  {fromSec: 7.3, toSec: 8.7, kind: "call", text: "annotate 58.80 s · centroid 549 → 1015 Hz"},
-  {fromSec: 11.2, toSec: 12.6, kind: "call", text: "annotate 62.85 s · centroid 371 → 165 Hz"},
-  {fromSec: 13.9, toSec: 15.3, kind: "call", text: "chromagram · C 20 % · A 15 %"},
-  {fromSec: 14.8, toSec: 16, kind: "call", text: "annotate 83.20 s · chroma continuity 0.64"},
-  {fromSec: 16.6, toSec: 18, kind: "call", text: "roughness · 0.02–0.48 asper · max @ 68.17 s"},
-  {fromSec: 18.2, toSec: 19.4, kind: "thought", text: "24 bands × 24 rates · weighted at 70 Hz"},
-  {fromSec: 19.9, toSec: 21.3, kind: "call", text: "open_project_window · same OGG · 14.2–43.6"},
+  {fromSec: 3.5, toSec: 4.9, kind: "call", text: "run_analysis spectralCentroid"},
+  {fromSec: 5.9, toSec: 7.1, kind: "thought", text: "quiet runs mark the seam"},
+  {fromSec: 7.3, toSec: 8.7, kind: "call", text: "annotate the bright phrase · the centroid rises"},
+  {fromSec: 11.2, toSec: 12.6, kind: "call", text: "annotate the plunge · the centroid falls"},
+  {fromSec: 13.9, toSec: 15.3, kind: "call", text: "chromagram · harmony across the seam"},
+  {fromSec: 14.8, toSec: 16, kind: "call", text: "annotate the seam · chroma continuity"},
+  {fromSec: 16.6, toSec: 18, kind: "call", text: "roughness · find the most restless moment"},
+  {fromSec: 18.2, toSec: 19.4, kind: "thought", text: "drill-down · band × rate"},
+  {fromSec: 19.9, toSec: 21.3, kind: "call", text: "open_project_window · the rejected take"},
   {fromSec: 21.5, toSec: 22.9, kind: "call", text: "compare_analysis spectralCentroid · Δ mean"},
   {fromSec: 23.9, toSec: 25.3, kind: "call", text: "set_filter_graph tone-stack.dot · bypassed"},
   {fromSec: 26.5, toSec: 27.9, kind: "call", text: "export_all · wav + json + csv"},
-  {fromSec: 28.5, toSec: 29.9, kind: "call", text: "mcp → enabled · listening on 127.0.0.1:…"},
+  {fromSec: 28.5, toSec: 29.9, kind: "call", text: "mcp → enabled · listening"},
 ];
 
 export const LOG: LogLine[] = RAW_LOG.map((line, index) => {

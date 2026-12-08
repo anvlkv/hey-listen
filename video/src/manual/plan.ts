@@ -209,7 +209,10 @@ export function buildScenes(chapters: GuideChapter[]): GuideScene[] {
   return scenes;
 }
 
-export const SCENES = buildScenes(manifest.chapters);
+/** The numbered manual chapters (the tutorial is its own film, not a chapter). */
+export const CHAPTERS = manifest.chapters.filter((chapter) => chapter.kind === "chapter");
+
+export const SCENES = buildScenes(CHAPTERS);
 
 export const GUIDE_DURATION_IN_FRAMES = Math.max(
   FPS * 3,

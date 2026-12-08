@@ -1,10 +1,9 @@
 /**
- * The manual's chapter films, one Vimeo upload per chapter.
+ * The manual's films, keyed by chapter number (`001-shell` → `001`).
  *
- * Every chapter is rendered from the `video/` Remotion project
- * (`npm run render:manual`) — see `video/README.md`. The map is keyed by the
- * chapter number, which the docs content layer keeps at the head of every
- * chapter id (`001-shell` → `001`), so `DocsLayout` needs no per-page data.
+ * Every film is rendered from the `video/` Remotion project (`npm run render:manual`) —
+ * see `video/README.md`. The docs content layer keeps the number at the head of every
+ * chapter id, so `DocsLayout` needs no per-page data.
  */
 export interface ChapterFilm {
   /** The number in `vimeo.com/<id>`. */
@@ -12,6 +11,17 @@ export interface ChapterFilm {
   /** The rendered runtime in seconds, printed beside the player. */
   seconds: number;
 }
+
+/**
+ * The standalone tutorial: one longer film, not a chapter.
+ *
+ * It is named here once — the chapter map points at it, and the manual's index page
+ * embeds it directly.
+ */
+export const tutorialFilm: ChapterFilm = {
+  vimeoId: "1253615922",
+  seconds: 240,
+};
 
 export const chapterFilms: Readonly<Record<string, ChapterFilm>> = {
   "001": { vimeoId: "1253473060", seconds: 60 },
@@ -25,9 +35,13 @@ export const chapterFilms: Readonly<Record<string, ChapterFilm>> = {
   "009": { vimeoId: "1253473745", seconds: 32 },
   "010": { vimeoId: "1253473820", seconds: 32 },
   "011": { vimeoId: "1253473879", seconds: 24 },
+  // The capstone page (`012_tutorial.md`) plays the one longer film, not a chapter of its own.
+  "012": tutorialFilm,
 };
 
-/** The film for a chapter number (`"005"`), or `undefined` when there is none. */
+/**
+ * The film for a chapter number (`"005"`), or `undefined` when there is none.
+ */
 export function chapterFilm(chapterNumber: string): ChapterFilm | undefined {
   return chapterNumber ? chapterFilms[chapterNumber] : undefined;
 }

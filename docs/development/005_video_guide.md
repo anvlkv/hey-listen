@@ -13,8 +13,8 @@ e2e/manual/audio/manual_audio.spec.ts                       one data-driven spec
 e2e/support/guideCapture.ts                               steps, bursts, timetable, chapter manifest
 e2e/support/guideSession.ts                               shell prep + runChapter
 e2e/support/manualAudio.ts                                render_synth -> export_audio
-manual-video.wdio.conf.ts                                 npm run capture:manual-video
-manual-audio.wdio.conf.ts                                 npm run capture:manual-audio
+e2e/configs/manual-video.wdio.conf.ts                     npm run capture:manual-video
+e2e/configs/manual-audio.wdio.conf.ts                     npm run capture:manual-audio
 video/story-assets/manual/<id>/{music,click,ding}.dot      agent-composed synth graphs (committed)
 video/src/manual/                                         Remotion ManualChapter compositions
 video/scripts/merge-manual.mjs                            chapters -> one manifest (+ events, audio)

@@ -69,6 +69,8 @@ export type GuideShot = {
 
 export type GuideChapter = {
   id: string;
+  /** A manual chapter, or the one standalone tutorial film. */
+  kind: "chapter" | "tutorial";
   title: string;
   summary: string;
   /** The agent-composed soundtrack, when the audio capture has run. */

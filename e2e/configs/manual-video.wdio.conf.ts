@@ -1,9 +1,9 @@
 /// <reference types="@wdio/tauri-service" />
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { chainedPrepare } from "../support/wdioHooks.ts";
+import { fromRoot } from "./root.ts";
 import { config as base } from "./wdio.conf.ts";
-import { chainedPrepare } from "./e2e/support/wdioHooks.ts";
 
 /**
  * WebdriverIO config for the **manual video guide capture** (M35.B) — not the E2E suite.
@@ -18,14 +18,15 @@ import { chainedPrepare } from "./e2e/support/wdioHooks.ts";
  * and CI never capture guide frames: this is a manual, GUI-only task.
  */
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-
 /** Where the guide's chapter shots and manifests are written. */
-const GUIDE_DIR = path.join(here, "video", "story-assets", "manual");
+const GUIDE_DIR = fromRoot("video", "story-assets", "manual");
 
 export const config: typeof base = {
   ...base,
-  specs: ["./e2e/manual/guide/*.spec.ts"],
+  specs: [
+    fromRoot("e2e", "manual", "guide", "*.spec.ts"),
+    fromRoot("e2e", "manual", "tutorial", "*.spec.ts"),
+  ],
   // Eleven chapters, each opening the example project and capturing several full-window
   // stills and bursts — far past the suite's per-test ceiling.
   mochaOpts: { ...base.mochaOpts, timeout: 20 * 60_000 },

@@ -57,6 +57,29 @@ const descriptionFor = (chapter) =>
     `Hey Listen: ${SITE_URL}`,
   ].join("\n");
 
+/** The tutorial is a standalone film: its own composition, its own file name, its blurb. */
+const isTutorial = (chapter) => chapter.kind === "tutorial";
+const compositionFor = (chapter) =>
+  isTutorial(chapter) ? "AudioAnalysisTutorial" : `ManualChapter-${chapter.id}`;
+const fileBase = (chapter) => (isTutorial(chapter) ? "tutorial" : `manual-${chapter.id}`);
+
+/** The tutorial's blurb: a longer description for a lengthier film. */
+const tutorialDescription = (chapter) =>
+  [
+    chapter.title,
+    "",
+    chapter.summary,
+    "",
+    "A complete pass at audio analysis in Hey Listen: characterise a recording with the " +
+      "spectrum, spectrogram, loudness, pitch and tempo tools; frame the part that matters " +
+      "with the analysis window; find a seamless loop and check the seam on level, " +
+      "brightness and pitch; keep the evidence as annotations; then export the data or save " +
+      "the whole project.",
+    "",
+    `Written manual: ${MANUAL_URL}`,
+    `Hey Listen: ${SITE_URL}`,
+  ].join("\n");
+
 const chapterArg = process.argv
   .find((argument) => argument.startsWith("--chapter="))
   ?.split("=")[1];
@@ -69,9 +92,10 @@ if (chapters.length === 0) {
 }
 
 for (const chapter of chapters) {
-  const composition = `ManualChapter-${chapter.id}`;
+  const composition = compositionFor(chapter);
+  const base = fileBase(chapter);
   for (const [extension, extra] of formats) {
-    const output = join(media, `manual-${chapter.id}.${extension}`);
+    const output = join(media, `${base}.${extension}`);
     console.log(`[render-manual] ${composition} -> ${output}`);
     execFileSync(
       bin,
@@ -90,8 +114,12 @@ for (const chapter of chapters) {
       },
     );
   }
-  const descriptionPath = join(media, `manual-${chapter.id}.txt`);
-  await writeFile(descriptionPath, `${descriptionFor(chapter)}\n`, "utf8");
+  const descriptionPath = join(media, `${base}.txt`);
+  await writeFile(
+    descriptionPath,
+    `${isTutorial(chapter) ? tutorialDescription(chapter) : descriptionFor(chapter)}\n`,
+    "utf8",
+  );
   console.log(`[render-manual] description -> ${descriptionPath}`);
 }
 

@@ -17,12 +17,13 @@
   // --- Entry points ----------------------------------------------------------
   // Knip resolves the app through `index.html` → `src/index.tsx` (its Vite plugin
   // reads the script tag) and auto-detects the root configs (`vite.config.ts`,
-  // `vitest.config.ts`, `wdio.conf.ts`), the files package.json / CI run
-  // (`scripts/*.mjs`), and — through its vitest plugin — every `src/tests/**/*.test.ts`
-  // suite. What it could not infer is the E2E suite — `wdio` drives `e2e/**` and
-  // imports nothing from the app — so every spec, every `e2e/support` module and the
-  // screenshots config were reported as *unused files*. These are the real roots for
-  // that suite; the app, scripts and unit suites need no listing.
+  // `vitest.config.ts`), the files package.json / CI run (`scripts/*.mjs`), and —
+  // through its vitest plugin — every `src/tests/**/*.test.ts` suite. What it could not
+  // infer is the E2E suite — `wdio` drives `e2e/**` from configs named only in
+  // `package.json` and imports nothing from the app — so every spec, every
+  // `e2e/support` module and every capture config were reported as *unused files*.
+  // These are the real roots for that suite; the app, scripts and unit suites need no
+  // listing.
   "entry": [
     // Vite entries: the app (`index.html` → `src/index.tsx`) and the preview shell
     // (`preview.html` → `src/preview/fixtures.ts`) the Lighthouse harness builds.
@@ -35,7 +36,7 @@
     // E2E suite: each spec is a root; `e2e/support/**` is reached via imports.
     "e2e/specs/**/*.spec.ts",
     // The per-spec app-log contract: a Mocha root hook plugin named by **path** in
-    // `wdio.conf.ts` (`mochaOpts.require`), so no import reaches it.
+    // `e2e/configs/wdio.conf.ts` (`mochaOpts.require`), so no import reaches it.
     "e2e/support/logHooks.ts",
     "e2e/screenshots/**/*.spec.ts",
     // The landing hero film's frame capture (M35.A): GUI-only, outside `e2e/specs/`.
@@ -43,19 +44,22 @@
     // Manual screenshot capture for `docs/manual/` and the landing (both are GUI-only,
     // outside `e2e/specs/` so CI never picks them up).
     "e2e/manual/**/*.spec.ts",
-    "screenshots.wdio.conf.ts",
-    "manual.wdio.conf.ts",
-    "hero.wdio.conf.ts",
-    "manual-video.wdio.conf.ts",
-    "manual-audio.wdio.conf.ts",
+    // The WebdriverIO configs: `wdio` resolves them by **path** from `package.json`, so
+    // no import reaches them. `*.ts` also covers the shared `root.ts` they import.
+    "e2e/configs/*.ts",
   ],
 
   // The files knip may analyse: the app, the suite, the repo scripts and the root
-  // configs (`*.ts` covers `vite.config.ts`, `vitest.config.ts` + the two
-  // `*.wdio.conf.ts`).
+  // configs (`*.ts` covers `vite.config.ts` and `vitest.config.ts`).
   // `eslint.config.js` is picked up by knip's own ESLint-plugin detection, so its
   // deps stay "used" without listing it here.
   "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts", "scripts/**/*.{ts,mjs}", "*.ts"],
+
+  // The WebdriverIO plugin finds `wdio.conf.ts` at the repository root by default, but
+  // every config lives in `e2e/configs/`. The base one is the file that names the
+  // framework (`mocha`) and the reporters the other six inherit, so pointing the plugin at
+  // it keeps `@wdio/mocha-framework` and `@wdio/spec-reporter` accounted for.
+  "webdriver-io": { "config": ["e2e/configs/wdio.conf.ts"] },
 
   // --- Nested workspaces -----------------------------------------------------
   // `video/` (Remotion) and `landing/` (Astro) are separate npm workspaces with
