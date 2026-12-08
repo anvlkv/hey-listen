@@ -1,0 +1,176 @@
+// Chapter 006 — "Keep what you find". A reflective bed in D minor, 72 BPM.
+//
+// Three layers: (1) a held, lyrical motif played by a soft bell voice through a
+// `sequence` — quarter and half notes, so the pulse is countable but never busy;
+// (2) a warm detuned pad per side with slow, slightly different filter sweeps;
+// (3) a quiet D2 sine for weight. The two halves are genuinely decorrelated: the
+// pad is detuned differently per side and the bells reach the right channel via a
+// 13 ms delay. Gains are conservative and the limiter is the last thing before
+// the two `output` nodes, so peaks sit several dB under 0 dBFS.
+digraph {
+    node [shape=record];
+
+    // --- motif: lyric bell voice, 72 BPM, loop of 8 beats (6.6667 s) ---
+    motif [kind="sequence", loop=6.6667,
+           notes="0,1.6,74,0.6,1.667,0.8,69,0.48,2.5,1.15,65,0.5,3.75,0.8,67,0.44,4.583,1.25,69,0.5,5.833,0.83,65,0.42",
+           system="motif.system"];
+    decl_bells [kind="declick", time=0.3];
+    motif_dl   [kind="delay", time=0.013];
+    bell_l     [kind="gain", gain=0.26];
+    bell_r     [kind="gain", gain=0.2];
+
+    motif -> decl_bells;
+    decl_bells:out -> bell_l;
+    decl_bells:out -> motif_dl;
+    motif_dl:out -> bell_r;
+
+    // Bell voice: the note's frequency arrives on input 0, so the oscillator is
+    // a (cv) one. A second partial at twice the frequency gives the glassy edge.
+    subgraph "motif.system" {
+        in    [kind="input"];
+        h2_dc [kind="dc", value=2];
+        h2_sc [kind="multiply", label="<A> A | <B> B | <out> out"];
+        osc   [kind="sine_cv"];
+        h2    [kind="sine_cv"];
+        h2_g  [kind="gain", gain=0.2];
+        mix   [kind="mix", label="<A> A | <B> B | <out> out"];
+        tone  [kind="lowpass", freq=3400, q=0.7];
+        voice [kind="output"];
+        in -> osc;
+        in -> h2_sc:A;
+        h2_dc:out -> h2_sc:B;
+        h2_sc:out -> h2;
+        h2 -> h2_g;
+        osc -> mix:A;
+        h2_g:out -> mix:B;
+        mix:out -> tone;
+        tone -> voice;
+    }
+
+    // --- pad, left: detuned saws + organ + a quiet triangle ---
+    saw_l1 [kind="saw", freq=146.83];
+    saw_l2 [kind="saw", freq=147.45];
+    org_l  [kind="organ", freq=220];
+    tri_l  [kind="triangle", freq=174.61];
+    m_l1   [kind="mix", label="<A> A | <B> B | <out> out"];
+    m_l2   [kind="mix", label="<A> A | <B> B | <out> out"];
+    body_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl_l [kind="declick", time=0.4];
+    lp_l   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    cho_l  [kind="chorus", separation=0.02, variation=0.005, rate=0.08];
+    pad_l  [kind="gain", gain=0.08];
+
+    saw_l1 -> m_l1:A;
+    saw_l2 -> m_l1:B;
+    org_l  -> m_l2:A;
+    tri_l  -> m_l2:B;
+    m_l1:out -> body_l:A;
+    m_l2:out -> body_l:B;
+    body_l:out -> decl_l;
+    decl_l:out -> lp_l:audio;
+    lp_l:out -> cho_l;
+    cho_l:out -> pad_l;
+
+    // --- pad, right: a different detune, so the sides never phase-lock ---
+    saw_r1 [kind="saw", freq=146.4];
+    saw_r2 [kind="saw", freq=147.95];
+    org_r  [kind="organ", freq=219.5];
+    tri_r  [kind="triangle", freq=174.3];
+    m_r1   [kind="mix", label="<A> A | <B> B | <out> out"];
+    m_r2   [kind="mix", label="<A> A | <B> B | <out> out"];
+    body_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl_r [kind="declick", time=0.5];
+    lp_r   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    cho_r  [kind="chorus", separation=0.026, variation=0.007, rate=0.11];
+    pad_r  [kind="gain", gain=0.08];
+
+    saw_r1 -> m_r1:A;
+    saw_r2 -> m_r1:B;
+    org_r  -> m_r2:A;
+    tri_r  -> m_r2:B;
+    m_r1:out -> body_r:A;
+    m_r2:out -> body_r:B;
+    body_r:out -> decl_r;
+    decl_r:out -> lp_r:audio;
+    lp_r:out -> cho_r;
+    cho_r:out -> pad_r;
+
+    // --- slow filter movement: lfo -> mul(amount) -> add(base) -> cut ---
+    lfo_l     [kind="sine_lfo", freq=0.045, amp=0.7, offset=0];
+    lfo_l_amt [kind="dc", value=420];
+    lfo_l_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_l_dc  [kind="dc", value=1400];
+    cut_l     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_l_dc    [kind="dc", value=1.0];
+    lfo_l:out -> lfo_l_sc:A;
+    lfo_l_amt:out -> lfo_l_sc:B;
+    cut_l_dc:out -> cut_l:A;
+    lfo_l_sc:out -> cut_l:B;
+    cut_l:out -> lp_l:"cut";
+    q_l_dc:out -> lp_l:Q;
+
+    lfo_r     [kind="sine_lfo", freq=0.061, amp=0.62, offset=0];
+    lfo_r_amt [kind="dc", value=380];
+    lfo_r_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_r_dc  [kind="dc", value=1560];
+    cut_r     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_r_dc    [kind="dc", value=0.85];
+    lfo_r:out -> lfo_r_sc:A;
+    lfo_r_amt:out -> lfo_r_sc:B;
+    cut_r_dc:out -> cut_r:A;
+    lfo_r_sc:out -> cut_r:B;
+    cut_r:out -> lp_r:"cut";
+    q_r_dc:out -> lp_r:Q;
+
+    // --- sub: a quiet D2 for body ---
+    sub   [kind="sine", freq=73.42];
+    sub_g [kind="gain", gain=0.06];
+    sub -> sub_g;
+
+    // --- per-side bus: pad + sub, then the bells, DC block ---
+    mix_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    mix_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    pad_l:out -> mix_l:A;
+    sub_g:out -> mix_l:B;
+    pad_r:out -> mix_r:A;
+    sub_g:out -> mix_r:B;
+
+    bus_l [kind="add", label="<A> A | <B> B | <out> out"];
+    bus_r [kind="add", label="<A> A | <B> B | <out> out"];
+    mix_l:out -> bus_l:A;
+    bell_l:out -> bus_l:B;
+    mix_r:out -> bus_r:A;
+    bell_r:out -> bus_r:B;
+
+    dcb_l [kind="dcblock"];
+    dcb_r [kind="dcblock"];
+    bus_l:out -> dcb_l;
+    bus_r:out -> dcb_r;
+
+    // --- shared room, gently wet, then a safety limiter ---
+    rev [kind="reverb_stereo", room=22, time=4.2, damping=0.6,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    wet_l [kind="gain", gain=0.24];
+    wet_r [kind="gain", gain=0.24];
+    dcb_l:out -> rev:L;
+    dcb_r:out -> rev:R;
+    rev:L -> wet_l;
+    rev:R -> wet_r;
+
+    sum_l [kind="add", label="<A> A | <B> B | <out> out"];
+    sum_r [kind="add", label="<A> A | <B> B | <out> out"];
+    dcb_l:out -> sum_l:A;
+    wet_l:out -> sum_l:B;
+    dcb_r:out -> sum_r:A;
+    wet_r:out -> sum_r:B;
+
+    lim [kind="limiter_stereo", attack=0.012, release=0.3,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    sum_l:out -> lim:L;
+    sum_r:out -> lim:R;
+
+    out0 [kind="output", channel=0];
+    out1 [kind="output", channel=1];
+    lim:L -> out0;
+    lim:R -> out1;
+}

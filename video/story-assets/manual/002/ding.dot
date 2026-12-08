@@ -1,0 +1,43 @@
+// Chapter 002 — pleasant success bell, mono.
+//
+// Three Karplus–Strong plucks stacked as a bell chord (A5, E6, A6 — an open fifth with an
+// octave) all start at t=0 and decay naturally. With this `pluck`, a larger `decay` decays
+// *slower* (≈4 grows instead of decaying), so small values give the ~1 s tail; the upper
+// partials are quieter and shorter, so the fundamental rings on. Softened with a low-pass
+// and kept well below full scale.
+digraph {
+    node [shape=record];
+
+    p1 [kind="pluck", freq=880, decay=1.2, damping=0.30];
+    p2 [kind="pluck", freq=1318.5, decay=1.4, damping=0.45];
+    p3 [kind="pluck", freq=1760, decay=1.5, damping=0.55];
+
+    g1 [kind="gain", gain=0.55];
+    g2 [kind="gain", gain=0.22];
+    g3 [kind="gain", gain=0.10];
+
+    mix1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    mix2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl [kind="declick", time=0.003];
+    tone [kind="lowpass", freq=5200, q=0.6];
+    lvl  [kind="gain", gain=0.95];
+    dcb  [kind="dcblock"];
+    lim  [kind="limiter", attack=0.002, release=0.12];
+    out  [kind="output", channel=0];
+
+    p1 -> g1;
+    p2 -> g2;
+    p3 -> g3;
+
+    g1:out -> mix1:A;
+    g2:out -> mix1:B;
+    mix1:out -> mix2:A;
+    g3:out -> mix2:B;
+
+    mix2:out -> decl;
+    decl:out -> tone;
+    tone:out -> lvl;
+    lvl:out -> dcb;
+    dcb:out -> lim;
+    lim:out -> out;
+}

@@ -23,8 +23,9 @@ changed (`scripts/build-help.mjs --if-needed`).
 | Source | Where it appears |
 | --- | --- |
 | `docs/manual/*.md` | `/docs/` pages, sidebar and pager |
+| `landing/src/lib/videos.ts` | the chapter film above each `/docs/` page |
 | `docs/manual/assets/*.png` | copied to `public/manual-assets/` by `scripts/sync-assets.mjs` |
-| `video/` (Remotion) | the film embedded from YouTube; `npm run render:hero` is the source render |
+| `video/` (Remotion) | the film embedded from Vimeo; `npm run render:hero` is the source render |
 | running app captures | `public/images/analyzers/`, `sources/`, `export-popover.png` |
 | `docs/development/000_roadmap.md` | `/roadmap/` timeline |
 | `ACKNOWLEDGEMENTS.md` | `/acknowledgements/` |
@@ -39,20 +40,31 @@ release binary and WebDriver, like the manual captures).
 
 ## Hero film
 
-The landing embeds the film from YouTube (`lOKQdIMHQlI`) rather than shipping the
-file: a poster and a play button are rendered locally, and the player only loads
-when someone clicks, so no third-party request is made before then.
+The landing embeds the film from Vimeo (`1250801590`) rather than shipping the
+file: it autoplays muted on a loop (`HeroVideo.tsx`) and keeps its controls, so a
+visitor can unmute it at any point.
 
 The film itself is produced in the `video/` Remotion project — see
 `video/README.md` for the edit, the capture manifest and the per-file layout:
 
 ```sh
 cd video && npm run dev           # preview HeroFilm
-cd video && npm run render:hero   # render to landing/public/media/ (git-ignored)
+cd video && npm run render:hero   # render to video/output/hero/ (upload source)
 ```
 
 The music is Grieg's *Holberg Suite — Praeludium* (CC BY-SA 3.0), credited under the
 film.
+
+## Chapter films
+
+Every manual chapter has its own walkthrough film (`docs/manual/` → one video per
+chapter). `DocsLayout` puts it above the chapter text from the map in
+`src/lib/videos.ts` — chapter number → Vimeo id and runtime — so adding or
+replacing a chapter film is a one-line edit there, never a page edit. Nothing
+autoplays: the films carry a soundtrack, and the frame is the player's own poster.
+
+The in-app manual (`npm run help`) deliberately embeds none of them: it is the
+offline copy and must not reach for Vimeo.
 
 ## Notes
 

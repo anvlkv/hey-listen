@@ -8,7 +8,7 @@ import { SEL } from "../../support/selectors.ts";
 import { FIXTURES } from "../../support/fixtures.ts";
 import { openFileFixture } from "../../support/helpers.ts";
 import { expectLogErrors } from "../../support/logs.ts";
-import { guideRects } from "../../support/guideCapture.ts";
+import { guideRects, hoverTour, markGuide } from "../../support/guideCapture.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
 import type { GuideChapter } from "../../support/guideCapture.ts";
 
@@ -26,7 +26,12 @@ const CHAPTER: GuideChapter = {
       caption:
         "Before the failure: one source, its analysis window, and the tools that read it. The rule is one message per surface.",
       focus: "app",
-      seconds: 4.2,
+      seconds: 4.4,
+      frames: 7,
+      act: async (index) => {
+        await hoverTour([SEL.timeline, SEL.workbench, SEL.toolbar])(index);
+        if (index === 1) markGuide("success", "one source, one window, one rule");
+      },
     },
     {
       id: "02-error",
@@ -34,9 +39,14 @@ const CHAPTER: GuideChapter = {
         "A file that will not decode leaves an empty Timeline and a message in the Toolbar. Fix the cause and retry; undo if an edit went wrong.",
       focus: "toolbar.error",
       extraRects: guideRects({ "toolbar.error": SEL.toolbarError }),
-      seconds: 5,
+      seconds: 5.2,
+      frames: 8,
       before: async () => {
         await openFileFixture(FIXTURES.corrupt);
+      },
+      act: async (index) => {
+        await hoverTour([SEL.toolbarError, SEL.timelineEmpty])(index);
+        if (index === 1) markGuide("success", "the message appears where the failure happened");
       },
     },
   ],

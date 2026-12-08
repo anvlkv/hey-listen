@@ -1,0 +1,210 @@
+// Chapter 009 — "Keep, undo, and take the data out" (stereo bed).
+//
+// Resolving/export. The neighbouring chapters sit in D minor; this one lands on D MAJOR —
+// a plagal-ish G – A – D – D cadence that closes the run without leaving the key. A
+// sustained D-major pad holds the harmony (two detuned saws plus three organ partials per
+// side, slow independent filter sweeps, chorus, gentle tremolo), and a `sequence`
+// arpeggio at 72 BPM in eighth notes (2-bar loop, 6.667 s) gives the countable pulse.
+// Stereo is explicit and real: each side has its own detune set, sweep rate and tremolo
+// phase, and the two halves leave by separate `output` nodes (channels 0 and 1), so the
+// two channel peaks differ. Gains are conservative and the limiter is only a safety net.
+digraph {
+    node [shape=record];
+
+    // --- pulse: eighth-note arpeggio at 72 BPM, G – A – D – D (loop 6.667 s) ---
+    arp [kind="sequence", loop=6.6667,
+         notes="0,0.34,67,0.44,0.4167,0.34,71,0.48,0.8333,0.34,74,0.52,1.25,0.34,71,0.46,1.6667,0.34,69,0.46,2.0833,0.34,73,0.5,2.5,0.34,76,0.54,2.9167,0.34,73,0.48,3.3333,0.34,62,0.42,3.75,0.34,66,0.46,4.1667,0.34,69,0.5,4.5833,0.34,74,0.54,5,0.34,74,0.5,5.4167,0.34,69,0.46,5.8333,0.34,66,0.42,6.25,0.4,62,0.4",
+         system="arp.system"];
+
+    arp_decl [kind="declick", time=0.02];
+    arp_lp   [kind="lowpass", freq=2400, q=0.8];
+    arp_g    [kind="gain", gain=0.16];
+    arp -> arp_decl;
+    arp_decl -> arp_lp;
+    arp_lp -> arp_g;
+
+    subgraph "arp.system" {
+        in    [kind="input"];
+        osc_t [kind="triangle_cv"];
+        osc_s [kind="sine_cv"];
+        v_mix [kind="mix", label="<A> A | <B> B | <out> out"];
+        v_lp  [kind="lowpass", freq=2600, q=0.75];
+        voice [kind="output"];
+        in -> osc_t;
+        in -> osc_s;
+        osc_t:out -> v_mix:A;
+        osc_s:out -> v_mix:B;
+        v_mix:out -> v_lp;
+        v_lp -> voice;
+    }
+
+    // --- pad left: two detuned D3 saws + F#3 / A3 / D4 organ partials ---
+    pdl_s1 [kind="saw", freq=146.83];
+    pdl_s2 [kind="saw", freq=147.55];
+    pdl_o1 [kind="organ", freq=185.0];
+    pdl_o2 [kind="organ", freq=220.0];
+    pdl_o3 [kind="organ", freq=293.66];
+
+    pdl_m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pdl_m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pdl_m3 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pdl_m4 [kind="mix", label="<A> A | <B> B | <out> out"];
+
+    pdl_s1 -> pdl_m1:A;
+    pdl_s2 -> pdl_m1:B;
+    pdl_o1 -> pdl_m2:A;
+    pdl_o2 -> pdl_m2:B;
+    pdl_m1:out -> pdl_m3:A;
+    pdl_m2:out -> pdl_m3:B;
+    pdl_m3:out -> pdl_m4:A;
+    pdl_o3 -> pdl_m4:B;
+
+    pdl_decl [kind="declick", time=0.35];
+    pdl_lp   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    pdl_cho  [kind="chorus", separation=0.019, variation=0.0055, rate=0.075];
+    pdl_m4:out -> pdl_decl;
+    pdl_decl:out -> pdl_lp:audio;
+    pdl_lp:out -> pdl_cho;
+
+    // left sweep: 1500 ± 420 Hz
+    lfo_l     [kind="sine_lfo", freq=0.045, amp=0.75, offset=0];
+    lfo_l_amt [kind="dc", value=420];
+    lfo_l_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_l_dc  [kind="dc", value=1500];
+    cut_l     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_l_dc    [kind="dc", value=0.85];
+    lfo_l:out -> lfo_l_sc:A;
+    lfo_l_amt:out -> lfo_l_sc:B;
+    cut_l_dc:out -> cut_l:A;
+    lfo_l_sc:out -> cut_l:B;
+    cut_l:out -> pdl_lp:"cut";
+    q_l_dc:out -> pdl_lp:Q;
+
+    // left tremolo: 0.88 + 0.12 × lfo (1.2 Hz — the pulse, not the rhythm)
+    t_lfo_l  [kind="sine_lfo", freq=1.2, amp=1.0, offset=0];
+    t_amt_l  [kind="dc", value=0.12];
+    t_sc_l   [kind="multiply", label="<A> A | <B> B | <out> out"];
+    t_base_l [kind="dc", value=0.88];
+    t_sum_l  [kind="add", label="<A> A | <B> B | <out> out"];
+    t_vca_l  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    t_lfo_l:out -> t_sc_l:A;
+    t_amt_l:out -> t_sc_l:B;
+    t_base_l:out -> t_sum_l:A;
+    t_sc_l:out -> t_sum_l:B;
+    pdl_cho:out -> t_vca_l:A;
+    t_sum_l:out -> t_vca_l:B;
+
+    pad_g_l [kind="gain", gain=0.11];
+    t_vca_l:out -> pad_g_l;
+
+    // --- pad right: a different detune set, sweep and tremolo phase ---
+    pdr_s1 [kind="saw", freq=146.2];
+    pdr_s2 [kind="saw", freq=147.15];
+    pdr_o1 [kind="organ", freq=184.6];
+    pdr_o2 [kind="organ", freq=219.3];
+    pdr_o3 [kind="organ", freq=293.1];
+
+    pdr_m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pdr_m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pdr_m3 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pdr_m4 [kind="mix", label="<A> A | <B> B | <out> out"];
+
+    pdr_s1 -> pdr_m1:A;
+    pdr_s2 -> pdr_m1:B;
+    pdr_o1 -> pdr_m2:A;
+    pdr_o2 -> pdr_m2:B;
+    pdr_m1:out -> pdr_m3:A;
+    pdr_m2:out -> pdr_m3:B;
+    pdr_m3:out -> pdr_m4:A;
+    pdr_o3 -> pdr_m4:B;
+
+    pdr_decl [kind="declick", time=0.45];
+    pdr_lp   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    pdr_cho  [kind="chorus", separation=0.025, variation=0.0068, rate=0.1];
+    pdr_m4:out -> pdr_decl;
+    pdr_decl:out -> pdr_lp:audio;
+    pdr_lp:out -> pdr_cho;
+
+    // right sweep: 1620 ± 380 Hz, a different rate
+    lfo_r     [kind="sine_lfo", freq=0.058, amp=0.68, offset=0];
+    lfo_r_amt [kind="dc", value=380];
+    lfo_r_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_r_dc  [kind="dc", value=1620];
+    cut_r     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_r_dc    [kind="dc", value=0.95];
+    lfo_r:out -> lfo_r_sc:A;
+    lfo_r_amt:out -> lfo_r_sc:B;
+    cut_r_dc:out -> cut_r:A;
+    lfo_r_sc:out -> cut_r:B;
+    cut_r:out -> pdr_lp:"cut";
+    q_r_dc:out -> pdr_lp:Q;
+
+    // right tremolo: slightly shallower and 1.15 Hz, so the two sides drift apart
+    t_lfo_r  [kind="sine_lfo", freq=1.15, amp=1.0, offset=0];
+    t_amt_r  [kind="dc", value=0.1];
+    t_sc_r   [kind="multiply", label="<A> A | <B> B | <out> out"];
+    t_base_r [kind="dc", value=0.9];
+    t_sum_r  [kind="add", label="<A> A | <B> B | <out> out"];
+    t_vca_r  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    t_lfo_r:out -> t_sc_r:A;
+    t_amt_r:out -> t_sc_r:B;
+    t_base_r:out -> t_sum_r:A;
+    t_sc_r:out -> t_sum_r:B;
+    pdr_cho:out -> t_vca_r:A;
+    t_sum_r:out -> t_vca_r:B;
+
+    pad_g_r [kind="gain", gain=0.123];
+    t_vca_r:out -> pad_g_r;
+
+    // --- sub: a quiet D2 for weight, shared by both sides ---
+    sub   [kind="sine", freq=73.42];
+    sub_g [kind="gain", gain=0.05];
+    sub -> sub_g;
+
+    // --- bus: pad + sub per side, then the mono pulse into both ---
+    mix_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    mix_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    pad_g_l:out -> mix_l:A;
+    sub_g:out -> mix_l:B;
+    pad_g_r:out -> mix_r:A;
+    sub_g:out -> mix_r:B;
+
+    arp_mix_l [kind="add", label="<A> A | <B> B | <out> out"];
+    arp_mix_r [kind="add", label="<A> A | <B> B | <out> out"];
+    mix_l:out -> arp_mix_l:A;
+    arp_g:out -> arp_mix_l:B;
+    mix_r:out -> arp_mix_r:A;
+    arp_g:out -> arp_mix_r:B;
+
+    dcb_l [kind="dcblock"];
+    dcb_r [kind="dcblock"];
+    arp_mix_l:out -> dcb_l;
+    arp_mix_r:out -> dcb_r;
+
+    // --- wet reverb on the bus, dry + wet, limiter last ---
+    rev [kind="reverb_stereo", room=24, time=4.2, damping=0.55,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    wet_l [kind="gain", gain=0.38];
+    wet_r [kind="gain", gain=0.38];
+    dcb_l:out -> rev:L;
+    dcb_r:out -> rev:R;
+    rev:L -> wet_l;
+    rev:R -> wet_r;
+
+    sum_l [kind="add", label="<A> A | <B> B | <out> out"];
+    sum_r [kind="add", label="<A> A | <B> B | <out> out"];
+    dcb_l:out -> sum_l:A;
+    wet_l:out -> sum_l:B;
+    dcb_r:out -> sum_r:A;
+    wet_r:out -> sum_r:B;
+
+    lim [kind="limiter_stereo", attack=0.012, release=0.25,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    sum_l:out -> lim:L;
+    sum_r:out -> lim:R;
+
+    out0 [kind="output", channel=0];
+    out1 [kind="output", channel=1];
+    lim:L -> out0;
+    lim:R -> out1;
+}

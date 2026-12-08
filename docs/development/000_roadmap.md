@@ -157,21 +157,26 @@ window (`F1`): docs-only chrome, no browser, offline.
 ## M35.A — Remotion workflow film ✅
 The 31.2 s landing hero: a real Hey Listen session captured as stills and interaction
 bursts (`npm run capture:hero`) and cut to the Grieg loop by the Remotion `HeroFilm`
-composition.
+composition. A lower third explains each beat (section, one line, the chords that belong to
+it), a spotlight traces the recorded region it names, the pointer keeps a constant-size ring
+with click ripples from the scene's timetable, and every cut cross-dissolves. Renders at
+**1920×1080** to `video/output/hero/` (`npm run render:hero`), with an upload blurb beside it.
 
 ## M35.B — Video how-to guide ✅
 Every manual chapter replayed as its own narrated video: one capture spec per chapter
-(`npm run capture:manual-video`) writes its own shots, timetable and manifest, and the
+(`npm run capture:manual-video`) writes its own bursts, timetable and manifest, and the
 Remotion `ManualChapter-<id>` compositions render one video per chapter. Each step is a
 **burst of real interaction** (not a still), with an explanatory caption, its keyboard
 shortcuts and the real cursor; the film pushes into and spotlights the recorded region the
 caption names, cross-dissolves adjacent steps, and draws the macOS menu bar and window
 chrome for the system menus and extra windows a screen capture cannot contain. The
-capture's **timetable** logs every interaction and success; one agent per chapter composes
-a stereo ambient synth graph plus click/ding one-shots (`npm run capture:manual-audio`),
-and the film places those accents from the timetable. Infrastructure and chapter 001 are
-complete; the remaining chapters of `docs/manual/` follow the same pipeline (bursts +
-timetable + one soundtrack agent each).
+capture's **timetable** logs every interaction and success, and a per-chapter agent-composed
+synth soundtrack (`npm run capture:manual-audio`) places spaced click/ding accents from it,
+with the ambient bed fading out as the film ends. All eleven chapters render at **1920×1080**
+to `video/output/manual/`, each with a `manual-<id>.txt` upload blurb (title, promise and
+site links); the cover sets the app icon large in the bottom-right corner. Each chapter page
+on the site embeds its film above the text (`landing/src/lib/videos.ts` is the
+chapter → Vimeo map; the in-app manual stays offline and embeds none).
 
 ## M36 — Informative, telling charts ✅
 Charts that are truthful, linked and legible.

@@ -1,0 +1,169 @@
+// Chapter 002 — "Open, record, or synthesize a source".
+//
+// A warm A-minor bed with an explicit, gentle pulse: a two-note motif (E5 -> C5, the
+// minor third) played sparsely at 72 BPM, once every four beats, and a 1.2 Hz tremolo on
+// the pad so the bed breathes in tempo instead of droning. Two independently detuned pad
+// chains (plus a delayed motif on the right) keep the channels decorrelated; a soft 55 Hz
+// sine adds weight. Headroom is conservative and a final stereo limiter is the safety net,
+// so peaks stay well below 0 dBFS.
+digraph {
+    node [shape=record];
+
+    // ---------- motif: two notes every 8 beats (6.6667 s @ 72 BPM) ----------
+    motif [kind="sequence", loop=6.6667,
+         notes="0,1.4,76,0.58,3.3333,1.8,72,0.46",
+         system="motif.system"];
+    mot_lp [kind="lowpass", freq=2100, q=0.7];
+    mot_g  [kind="gain", gain=0.16];
+    mot_dl [kind="delay", time=0.013];
+    mot_r  [kind="gain", gain=0.13];
+
+    motif -> mot_lp;
+    mot_lp:out -> mot_g;
+    mot_g:out -> mot_dl;
+    mot_dl:out -> mot_r;
+
+    subgraph "motif.system" {
+        in    [kind="input"];
+        osc   [kind="triangle_cv"];
+        tone  [kind="lowpass", freq=1900, q=0.6];
+        env   [kind="gain", gain=0.8];
+        voice [kind="output"];
+        in -> osc;
+        osc -> tone;
+        tone -> env;
+        env -> voice;
+    }
+
+    // ---------- pad, left: soft saws + organ fifth ----------
+    ss_l1 [kind="soft_saw", freq=110.0];
+    ss_l2 [kind="soft_saw", freq=110.6];
+    org_l [kind="organ", freq=164.81];
+    pm_l  [kind="mix", label="<A> A | <B> B | <out> out"];
+    pb_l  [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl_l [kind="declick", time=0.35];
+    trem_l [kind="multiply", label="<A> A | <B> B | <out> out"];
+    lp_l  [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    cho_l [kind="chorus", separation=0.019, variation=0.005, rate=0.07];
+    pad_l [kind="gain", gain=0.16];
+
+    ss_l1 -> pm_l:A;
+    ss_l2 -> pm_l:B;
+    pm_l:out -> pb_l:A;
+    org_l -> pb_l:B;
+    pb_l:out -> decl_l;
+    decl_l:out -> trem_l:A;
+    trem_l:out -> lp_l:audio;
+    lp_l:out -> cho_l;
+    cho_l:out -> pad_l;
+
+    // ---------- pad, right: different detune, same warmth ----------
+    ss_r1 [kind="soft_saw", freq=109.4];
+    ss_r2 [kind="soft_saw", freq=111.0];
+    org_r [kind="organ", freq=165.2];
+    pm_r  [kind="mix", label="<A> A | <B> B | <out> out"];
+    pb_r  [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl_r [kind="declick", time=0.42];
+    trem_r [kind="multiply", label="<A> A | <B> B | <out> out"];
+    lp_r  [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    cho_r [kind="chorus", separation=0.024, variation=0.006, rate=0.11];
+    pad_r [kind="gain", gain=0.16];
+
+    ss_r1 -> pm_r:A;
+    ss_r2 -> pm_r:B;
+    pm_r:out -> pb_r:A;
+    org_r -> pb_r:B;
+    pb_r:out -> decl_r;
+    decl_r:out -> trem_r:A;
+    trem_r:out -> lp_r:audio;
+    lp_r:out -> cho_r;
+    cho_r:out -> pad_r;
+
+    // ---------- the pulse: 1.2 Hz tremolo on each side (slightly off-phase rates) ----------
+    pulse_l [kind="sine_lfo", freq=1.2, amp=0.20, offset=0.80];
+    pulse_r [kind="sine_lfo", freq=1.25, amp=0.17, offset=0.83];
+    pulse_l:out -> trem_l:B;
+    pulse_r:out -> trem_r:B;
+
+    // ---------- slow filter sweeps, one per side ----------
+    sw_l      [kind="sine_lfo", freq=0.033, amp=1.0, offset=0];
+    sw_l_amt  [kind="dc", value=400];
+    sw_l_sc   [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_l_dc  [kind="dc", value=1400];
+    cut_l     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_l_dc    [kind="dc", value=0.9];
+
+    sw_l:out -> sw_l_sc:B;
+    sw_l_amt:out -> sw_l_sc:A;
+    cut_l_dc:out -> cut_l:A;
+    sw_l_sc:out -> cut_l:B;
+    cut_l:out -> lp_l:"cut";
+    q_l_dc:out -> lp_l:Q;
+
+    sw_r      [kind="sine_lfo", freq=0.041, amp=1.0, offset=0];
+    sw_r_amt  [kind="dc", value=380];
+    sw_r_sc   [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_r_dc  [kind="dc", value=1500];
+    cut_r     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_r_dc    [kind="dc", value=0.85];
+
+    sw_r:out -> sw_r_sc:B;
+    sw_r_amt:out -> sw_r_sc:A;
+    cut_r_dc:out -> cut_r:A;
+    sw_r_sc:out -> cut_r:B;
+    cut_r:out -> lp_r:"cut";
+    q_r_dc:out -> lp_r:Q;
+
+    // ---------- sub: quiet sine at A1 for weight ----------
+    sub   [kind="sine", freq=55];
+    sub_g [kind="gain", gain=0.06];
+    sub -> sub_g;
+
+    // ---------- bus: pad + sub per side, motif (dry left, delayed right) ----------
+    mix_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    mix_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    pad_l:out -> mix_l:A;
+    sub_g:out -> mix_l:B;
+    pad_r:out -> mix_r:A;
+    sub_g:out -> mix_r:B;
+
+    bus_l [kind="add", label="<A> A | <B> B | <out> out"];
+    bus_r [kind="add", label="<A> A | <B> B | <out> out"];
+    mix_l:out -> bus_l:A;
+    mot_g:out -> bus_l:B;
+    mix_r:out -> bus_r:A;
+    mot_r:out -> bus_r:B;
+
+    dcb_l [kind="dcblock"];
+    dcb_r [kind="dcblock"];
+    bus_l:out -> dcb_l;
+    bus_r:out -> dcb_r;
+
+    // ---------- wet reverb, blended under the dry signal ----------
+    rev [kind="reverb_stereo", room=18, time=4.0, damping=0.6,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    wet_l [kind="gain", gain=0.30];
+    wet_r [kind="gain", gain=0.30];
+    dcb_l:out -> rev:L;
+    dcb_r:out -> rev:R;
+    rev:L -> wet_l;
+    rev:R -> wet_r;
+
+    sum_l [kind="add", label="<A> A | <B> B | <out> out"];
+    sum_r [kind="add", label="<A> A | <B> B | <out> out"];
+    dcb_l:out -> sum_l:A;
+    wet_l:out -> sum_l:B;
+    dcb_r:out -> sum_r:A;
+    wet_r:out -> sum_r:B;
+
+    // ---------- final safety net, then one output per channel ----------
+    lim [kind="limiter_stereo", attack=0.01, release=0.25,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    sum_l:out -> lim:L;
+    sum_r:out -> lim:R;
+
+    out0 [kind="output", channel=0];
+    out1 [kind="output", channel=1];
+    lim:L -> out0;
+    lim:R -> out1;
+}

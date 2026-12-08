@@ -27,6 +27,23 @@ import {
 
 export { hoverAndRecord };
 
+/** Hover an element at its centre with no settle, recording the pointer for the film. */
+export async function hoverGuide(selector: string): Promise<void> {
+  await hoverAndRecord(selector, 0.5, 0.5, 0);
+}
+
+/**
+ * A burst `act` that sweeps a list of selectors, one per frame and held on the last.
+ *
+ * Chapters that only need the pointer to move across the region a caption names use this;
+ * a step that must actually change state supplies its own `act`.
+ */
+export function hoverTour(selectors: string[]): (index: number) => Promise<void> {
+  return async (index: number) => {
+    await hoverGuide(selectors[Math.min(index, selectors.length - 1)]);
+  };
+}
+
 export type GuideEventKind = "step" | "interaction" | "success";
 
 /**

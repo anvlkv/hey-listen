@@ -13,7 +13,7 @@ import {
   waitFor,
   waitForAnalyzer,
 } from "../../support/helpers.ts";
-import { guideRects } from "../../support/guideCapture.ts";
+import { guideRects, hoverTour, markGuide } from "../../support/guideCapture.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
 import type { GuideChapter } from "../../support/guideCapture.ts";
 
@@ -34,7 +34,12 @@ const CHAPTER: GuideChapter = {
         selected: "Save",
       },
       shortcut: ["Cmd/Ctrl+S", "Shift+Cmd/Ctrl+S", "Cmd/Ctrl+Z"],
-      seconds: 4.6,
+      seconds: 4.8,
+      frames: 6,
+      act: async (index) => {
+        await hoverTour([SEL.projectName, SEL.toolbar])(index);
+        if (index === 1) markGuide("success", "the name and its dot show unsaved work");
+      },
     },
     {
       id: "02-data",
@@ -42,7 +47,8 @@ const CHAPTER: GuideChapter = {
         "Any analyzer exports its own evidence: JSON with the settings, CSV with a sidecar, the chart as PNG, or all open analyses at once.",
       focus: "popover.export",
       extraRects: guideRects(),
-      seconds: 4.8,
+      seconds: 5,
+      frames: 7,
       before: async () => {
         await openTool("spectrum");
         await waitForAnalyzer("spectrum");
@@ -52,6 +58,10 @@ const CHAPTER: GuideChapter = {
           "the analysis export menu did not open",
         );
       },
+      act: async (index) => {
+        await hoverTour(['[data-testid="analyzer.export.spectrum"]', ".pop-panel-export"])(index);
+        if (index === 1) markGuide("success", "the export carries its settings");
+      },
       after: dismissPopovers,
     },
     {
@@ -59,14 +69,20 @@ const CHAPTER: GuideChapter = {
       caption:
         "The Export rail writes the analysis window as audio: format, depth, channels, and whether the filter graph is applied.",
       focus: "export",
-      seconds: 4.6,
-      cursor: { selector: SEL.exportRun },
+      seconds: 4.8,
+      frames: 7,
       before: async () => {
         await click(activityTab("export"));
         await waitFor(
           async () => (await count(SEL.exportRegion)) > 0,
           "the Export rail did not open",
         );
+      },
+      act: async (index) => {
+        await hoverTour([SEL.exportFormat, SEL.exportDepth, SEL.exportChannels, SEL.exportRun])(
+          index,
+        );
+        if (index === 3) markGuide("success", "the window is written as audio");
       },
     },
   ],

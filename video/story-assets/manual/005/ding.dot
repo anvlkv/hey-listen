@@ -1,0 +1,64 @@
+// Chapter 005 — a pleasant "that reading is right" bell (~1 s, mono). Four plucked
+// partials on an A-major triad (A4 C#5 E6 with an A5 body) — a bright glass bell
+// rather than a horn — into a small mono room so the tail is audible but stays short.
+// The declaration is deliberately soft: low damping keeps the strike glassy, and the
+// lowpass takes the bite off the top partial.
+digraph {
+    node [shape=record];
+
+    p1 [kind="pluck", freq=440, decay=1.7, damping=0.4];
+    p2 [kind="pluck", freq=659.3, decay=2.0, damping=0.5];
+    p3 [kind="pluck", freq=880, decay=2.3, damping=0.58];
+    p4 [kind="pluck", freq=1108.7, decay=2.6, damping=0.66];
+
+    g1 [kind="gain", gain=0.9];
+    g2 [kind="gain", gain=0.6];
+    g3 [kind="gain", gain=0.4];
+    g4 [kind="gain", gain=0.25];
+
+    m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    m3 [kind="mix", label="<A> A | <B> B | <out> out"];
+
+    lp  [kind="lowpass", freq=6500, q=0.7];
+    dr  [kind="gain", gain=0.8];
+
+    sp  [kind="split", label="<in> in | <L> L | <R> R"];
+    rv  [kind="reverb_stereo", room=17, time=1.5, damping=0.58,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    jn  [kind="join", label="<L> L | <R> R | <out> out"];
+    wet [kind="gain", gain=0.55];
+
+    bus [kind="mix", label="<A> A | <B> B | <out> out"];
+    dcl [kind="declick", time=0.002];
+    g   [kind="gain", gain=0.75];
+    dcb [kind="dcblock"];
+    lim [kind="limiter", attack=0.003, release=0.25];
+    out [kind="output", channel=0];
+
+    p1 -> g1;
+    p2 -> g2;
+    p3 -> g3;
+    p4 -> g4;
+    g1 -> m1:A;
+    g2 -> m1:B;
+    g3 -> m2:A;
+    g4 -> m2:B;
+    m1:out -> m3:A;
+    m2:out -> m3:B;
+    m3:out -> lp;
+    lp:out -> dr;
+    dr:out -> sp;
+    sp:L -> rv:L;
+    sp:R -> rv:R;
+    rv:L -> jn:L;
+    rv:R -> jn:R;
+    jn:out -> wet;
+    dr:out -> bus:A;
+    wet:out -> bus:B;
+    bus:out -> dcl;
+    dcl:out -> g;
+    g -> dcb;
+    dcb -> lim;
+    lim -> out;
+}

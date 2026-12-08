@@ -1,0 +1,35 @@
+// Chapter 002 — soft UI tick (~30 ms), mono.
+//
+// A one-shot `sequence` row of 30 ms through a sine voice: the sequencer's own smooth
+// fade (a quarter of the note, capped at 10 ms) gives the tick its short, clickless shape,
+// and the low-pass keeps it soft rather than bright.
+digraph {
+    node [shape=record];
+
+    tick [kind="sequence", loop=0, notes="0,0.03,96,0.7", system="tick.system"];
+    tone [kind="lowpass", freq=5000, q=0.6];
+    decl [kind="declick", time=0.002];
+    lvl  [kind="gain", gain=0.55];
+    dcb  [kind="dcblock"];
+    lim  [kind="limiter", attack=0.001, release=0.05];
+    out  [kind="output", channel=0];
+
+    tick -> tone;
+    tone:out -> decl;
+    decl:out -> lvl;
+    lvl:out -> dcb;
+    dcb:out -> lim;
+    lim:out -> out;
+
+    subgraph "tick.system" {
+        in    [kind="input"];
+        osc   [kind="sine_cv"];
+        body  [kind="lowpass", freq=6000, q=0.6];
+        env   [kind="gain", gain=0.9];
+        voice [kind="output"];
+        in -> osc;
+        osc -> body;
+        body -> env;
+        env -> voice;
+    }
+}

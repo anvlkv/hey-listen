@@ -1,0 +1,22 @@
+// Chapter 008 — soft UI tick (mono, channel 0).
+//
+// A single impulse rings a narrow resonator for ~20–30 ms: a crisp but gentle click for
+// key presses and window/transport cues. Low gain, no reverb, so it never masks the bed.
+digraph {
+    node [shape=record];
+
+    imp  [kind="impulse"];
+    res  [kind="resonator", freq=2200, bandwidth=16];
+    decl [kind="declick", time=0.001];
+    g    [kind="gain", gain=2.5];
+    dcb  [kind="dcblock"];
+    lim  [kind="limiter"];
+    out  [kind="output", channel=0];
+
+    imp -> res;
+    res -> decl;
+    decl -> g;
+    g -> dcb;
+    dcb -> lim;
+    lim -> out;
+}

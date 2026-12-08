@@ -1,13 +1,21 @@
 /**
- * The film's edit: scene boundaries, camera moves and the agent log.
+ * The film's edit: scene boundaries, camera moves, the lower third and the timetable.
  *
  * Times are film seconds from story-assets/SCENARIO.md §6; frames are scene-local at
  * 30 fps. Camera `focus` is normalized app space (0-1), `scale` is the push-in amount.
  * Adjacent scenes repeat the outgoing value where the scenario asks for a continuous
- * dissolve (S2 -> S3, S10 -> S11).
+ * dissolve (S2 -> S3, S10 -> S11); every other cut cross-dissolves over `CUT_FRAMES`,
+ * so the montage moves like one continuous surface rather than a slideshow of states.
  */
 
 import {dissolveSource} from "./manifest";
+
+/** A logged interaction or a state the scene achieves, on the scene's own clock. */
+export type Beat = {
+  atSec: number;
+  kind: "interaction" | "success";
+  label: string;
+};
 
 export type SceneSpec = {
   id: string;
@@ -22,16 +30,37 @@ export type SceneSpec = {
   scale: [frame: number, value: number][];
   focus: [frame: number, x: number, y: number][];
   cursor?: boolean;
-  /** Scene-local frames that get a click ripple. */
-  clicks?: number[];
+  /** The landing section this beat belongs to — the lower third's kicker. */
+  kicker: string;
+  /** The one line the lower third explains. Omitted on the loop-closing beat, which is too
+   * short to read and must return to frame 0's captionless frame. */
+  caption?: string;
+  /** The manual's chords that belong to this beat. */
+  shortcuts?: string[];
+  /** The recorded rect this beat is about: the spotlight's subject. */
+  subject?: string;
+  /** The scene's timetable: a click ripple per interaction, a pulse per success. */
+  beats?: Beat[];
 };
 
-export const SCENES: SceneSpec[] = [
+/** Length of the cross-dissolve into a scene whose pair is not theme-only. */
+const CUT_FRAMES = 8;
+
+const RAW_SCENES: SceneSpec[] = [
   {
     id: "S1",
     fromSec: 0,
     toSec: 3,
     shot: "01-timeline-zoom",
+    kicker: "Sources",
+    caption:
+      "One recording, one window. The Timeline holds the whole track; the loop plays the marked 31.2 s.",
+    shortcuts: ["Z", "0"],
+    subject: "timeline.canvas",
+    beats: [
+      {atSec: 1.1, kind: "interaction", label: "zoom the Timeline"},
+      {atSec: 2.5, kind: "success", label: "the loop is in view"},
+    ],
     scale: [
       [0, 1],
       [6, 1.03],
@@ -53,6 +82,12 @@ export const SCENES: SceneSpec[] = [
     fromSec: 3,
     toSec: 6.8,
     shot: "02-centroid-dark",
+    kicker: "Analysis",
+    caption:
+      "The agent reads the spectral centroid and pins the loop — the quiet lulls are the seam.",
+    shortcuts: ["N"],
+    subject: "analyzer.spectralCentroid.canvas",
+    beats: [{atSec: 0.8, kind: "interaction", label: "sweep the centroid"}],
     scale: [
       [0, 1.18],
       [10, 1.12],
@@ -65,13 +100,18 @@ export const SCENES: SceneSpec[] = [
       [114, 0.43, 0.4],
     ],
     cursor: true,
-    clicks: [24],
   },
   {
     id: "S3",
     fromSec: 6.8,
     toSec: 10.85,
     shot: "03-centroid-light",
+    kicker: "Themes",
+    caption:
+      "The same chart in the light theme: the bright phrase crosses 1 kHz at 58.80 s.",
+    shortcuts: ["E"],
+    subject: "analyzer.spectralCentroid.canvas",
+    beats: [{atSec: 1.5, kind: "success", label: "light theme"}],
     burstOffsetSec: 0.4,
     outgoing: {
       shot: dissolveSource("03-centroid-light") ?? "02-centroid-dark",
@@ -94,6 +134,12 @@ export const SCENES: SceneSpec[] = [
     fromSec: 10.85,
     toSec: 13.6,
     shot: "04-centroid-dip-light",
+    kicker: "Analysis",
+    caption:
+      "Then the plunge at 62.85 s — the loop's darkest point, down to 165 Hz.",
+    shortcuts: ["N"],
+    subject: "analyzer.spectralCentroid.canvas",
+    beats: [{atSec: 1.3, kind: "interaction", label: "sweep the plunge"}],
     scale: [
       [0, 1.3],
       [12, 1.2],
@@ -104,13 +150,16 @@ export const SCENES: SceneSpec[] = [
       [82, 0.47, 0.46],
     ],
     cursor: true,
-    clicks: [40],
   },
   {
     id: "S5",
     fromSec: 13.6,
     toSec: 16.2,
     shot: "05-chromagram-light",
+    kicker: "Analysis",
+    caption: "A chromagram checks the harmony across the seam: C 20 %, A 15 %.",
+    subject: "analyzer.chromagram.canvas",
+    beats: [{atSec: 0.9, kind: "interaction", label: "cross the chroma bands"}],
     scale: [
       [0, 1.28],
       [12, 1.18],
@@ -127,6 +176,14 @@ export const SCENES: SceneSpec[] = [
     fromSec: 16.2,
     toSec: 19.6,
     shot: "06-roughness-light",
+    kicker: "Analysis",
+    caption:
+      "Roughness peaks at 68.17 s; hover opens the 24-band × 24-rate drill-down.",
+    subject: "drilldown.card",
+    beats: [
+      {atSec: 1.5, kind: "interaction", label: "hover the drill-down"},
+      {atSec: 1.9, kind: "success", label: "24 bands × 24 rates"},
+    ],
     scale: [
       [0, 1.3],
       [24, 1.16],
@@ -147,6 +204,10 @@ export const SCENES: SceneSpec[] = [
     fromSec: 19.6,
     toSec: 23.6,
     shot: "07-compare-hover",
+    kicker: "Compare",
+    caption:
+      "The loop against the rejected take: two projects, one analysis, one overlay.",
+    subject: "compare.canvas",
     scale: [
       [0, 1.12],
       [24, 1.14],
@@ -163,6 +224,12 @@ export const SCENES: SceneSpec[] = [
     fromSec: 23.6,
     toSec: 26.1,
     shot: "08-filter-light",
+    kicker: "Filter & synth",
+    caption:
+      "Shape it — the filter graph runs upstream of every analyzer, here bypassed.",
+    subject: "graph.canvas",
+    beats: [{atSec: 1.7, kind: "success", label: "graph imported"}],
+    cursor: true,
     scale: [
       [0, 1.14],
       [75, 1.4],
@@ -177,6 +244,11 @@ export const SCENES: SceneSpec[] = [
     fromSec: 26.1,
     toSec: 28,
     shot: "09-export-dark",
+    kicker: "Import & export",
+    caption: "Take the data out: the analysis window as audio, JSON and CSV.",
+    subject: "export.run",
+    beats: [{atSec: 1.1, kind: "interaction", label: "export the window"}],
+    cursor: true,
     outgoing: {
       shot: dissolveSource("09-export-dark") ?? "09-export-light",
       fadeFrames: 12,
@@ -196,6 +268,14 @@ export const SCENES: SceneSpec[] = [
     fromSec: 28,
     toSec: 30,
     shot: "10-mcp-on",
+    kicker: "Agents",
+    caption:
+      "Then let an agent drive it: MCP listens, and every tool is one call away.",
+    subject: "mcp",
+    beats: [
+      {atSec: 1.47, kind: "interaction", label: "enable MCP"},
+      {atSec: 1.9, kind: "success", label: "listening"},
+    ],
     scale: [
       [0, 1.1],
       [22, 1.13],
@@ -209,14 +289,14 @@ export const SCENES: SceneSpec[] = [
       [60, 0.577, 0.36],
     ],
     cursor: true,
-    clicks: [44],
   },
   {
     id: "S11",
     fromSec: 30,
     toSec: 31.2,
     shot: "11-return-dark",
-    outgoing: {shot: "10-mcp-on", fadeFrames: 15},
+    kicker: "Loop",
+    outgoing: {shot: "10-mcp-on", fadeFrames: 12},
     scale: [
       [0, 1.2],
       [14, 1.04],
@@ -230,6 +310,17 @@ export const SCENES: SceneSpec[] = [
     ],
   },
 ];
+
+/**
+ * Every non-opening scene cross-dissolves from the shot it follows, unless the capture
+ * declared a theme-only pair. The overlap is short enough to keep the cut on its beat but
+ * long enough that two different app states never pop.
+ */
+export const SCENES: SceneSpec[] = RAW_SCENES.map((scene, index) => {
+  if (index === 0 || scene.outgoing) return scene;
+  const previous = RAW_SCENES[index - 1];
+  return {...scene, outgoing: {shot: previous.shot, fadeFrames: CUT_FRAMES}};
+});
 
 export type LogLine = {
   fromSec: number;

@@ -6,7 +6,7 @@
  */
 import { SEL } from "../../support/selectors.ts";
 import { closeShortcutsWindow, openShortcutsWindow } from "../../support/shortcuts.ts";
-import { guideRects } from "../../support/guideCapture.ts";
+import { guideRects, hoverTour, markGuide } from "../../support/guideCapture.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
 import type { GuideChapter } from "../../support/guideCapture.ts";
 
@@ -26,7 +26,18 @@ const CHAPTER: GuideChapter = {
         "timeline.loop": SEL.timelineLoop,
         "timeline.follow": SEL.timelineFollow,
       }),
-      seconds: 5,
+      seconds: 5.2,
+      frames: 8,
+      act: async (index) => {
+        await hoverTour([
+          SEL.timelinePreview,
+          SEL.timelineStop,
+          SEL.timelineLoop,
+          SEL.timelineFollow,
+          SEL.timelineStart,
+        ])(index);
+        if (index === 3) markGuide("success", "the transport plays and loops the window");
+      },
     },
     {
       id: "02-bindings",
@@ -35,8 +46,13 @@ const CHAPTER: GuideChapter = {
       shortcut: ["?"],
       chrome: "mac",
       chromeTitle: "Keyboard Shortcuts",
-      seconds: 5,
+      seconds: 5.2,
+      frames: 8,
       before: openShortcutsWindow,
+      act: async (index) => {
+        await hoverTour([SEL.shortcutsDialog, '[data-testid^="shortcuts.row."]'])(index);
+        if (index === 1) markGuide("success", "every command lists its current chord");
+      },
       after: closeShortcutsWindow,
     },
   ],

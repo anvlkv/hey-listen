@@ -20,14 +20,9 @@ import {
   waitForAnalyzer,
 } from "../../support/helpers.ts";
 import { ensureAnnotationsRail } from "../../support/hero.ts";
-import { guideRects, hoverAndRecord, markGuide } from "../../support/guideCapture.ts";
+import { guideRects, hoverGuide, markGuide } from "../../support/guideCapture.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
 import type { GuideChapter } from "../../support/guideCapture.ts";
-
-/** Hover a selector on the current burst frame, recording the pointer for the film. */
-async function hover(selector: string): Promise<void> {
-  await hoverAndRecord(selector, 0.5, 0.5, 0);
-}
 
 const CHAPTER: GuideChapter = {
   id: "001",
@@ -52,7 +47,7 @@ const CHAPTER: GuideChapter = {
           SEL.annotationsRegion,
           SEL.timeline,
         ];
-        await hover(tour[Math.min(index, tour.length - 1)]);
+        await hoverGuide(tour[Math.min(index, tour.length - 1)]);
         if (index === 0) markGuide("success", "the window is ready");
       },
     },
@@ -70,7 +65,7 @@ const CHAPTER: GuideChapter = {
           SEL.toolbarView,
           SEL.toolbarAnnotations,
         ];
-        await hover(controls[Math.min(index, controls.length - 1)]);
+        await hoverGuide(controls[Math.min(index, controls.length - 1)]);
         if (index === 1) markGuide("success", "the Toolbar is the control strip");
       },
     },
@@ -91,11 +86,11 @@ const CHAPTER: GuideChapter = {
         const step = index - 1;
         // Frames 1…4 each switch to a different section; the rest rest on the last one.
         if (step < 0 || step >= sections.length) {
-          await hover(activityTab("rhythm"));
+          await hoverGuide(activityTab("rhythm"));
           return;
         }
         const section = sections[step];
-        await hover(activityTab(section));
+        await hoverGuide(activityTab(section));
         await click(activityTab(section));
         markGuide("interaction", `activity bar → ${section}`);
         await browser.pause(160);
@@ -119,14 +114,14 @@ const CHAPTER: GuideChapter = {
       },
       act: async (index) => {
         if (index === 1) {
-          await hover(sidebarTool("spectrogram"));
+          await hoverGuide(sidebarTool("spectrogram"));
           await click(sidebarTool("spectrogram"));
           markGuide("interaction", "open the spectrogram");
         } else if (index === 3) {
           await waitForAnalyzer("spectrogram");
           markGuide("success", "the spectrogram becomes a tab");
         } else if (index === 5) {
-          await hover(sidebarTool("spectrogram"));
+          await hoverGuide(sidebarTool("spectrogram"));
           await click(sidebarTool("spectrogram"));
           markGuide("interaction", "open it again");
         } else if (index === 7) {
@@ -146,7 +141,7 @@ const CHAPTER: GuideChapter = {
       },
       act: async (index) => {
         const heading = '[data-testid^="annotation.heading."]';
-        await hover(heading);
+        await hoverGuide(heading);
         if (index === 1) {
           await click(heading);
           markGuide("interaction", "select an annotation");
@@ -164,7 +159,7 @@ const CHAPTER: GuideChapter = {
       frames: 6,
       act: async (index) => {
         const target = index < 3 ? SEL.timelineWindowEdit : SEL.timeline;
-        await hover(target);
+        await hoverGuide(target);
         if (index === 3) markGuide("success", "the analysis window frames the question");
       },
     },
@@ -186,7 +181,7 @@ const CHAPTER: GuideChapter = {
         await browser.pause(220);
       },
       act: async (index) => {
-        await hover(SEL.paletteInput);
+        await hoverGuide(SEL.paletteInput);
         if (index === 1) markGuide("interaction", "Cmd/Ctrl+K opens the palette");
         if (index === 2) markGuide("success", "every command is one search away");
       },

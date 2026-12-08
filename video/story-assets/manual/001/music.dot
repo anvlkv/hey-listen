@@ -1,64 +1,77 @@
-// Chapter 001 — ambient drone bed (stereo, slow filter movement, no percussion)
-// Layer plan: two detuned saws + organ + sub sine per side, slow lowpass_cv sweep,
-// chorus + phaser for motion, dry/wet stereo FDN reverb, limiter last.
+// Chapter 001 — rhythmic focus bed (stereo).
+//
+// Two things at once: a slow, warm pad for the "learn one screen" calm, and a soft
+// pentatonic arpeggio (a `sequence` voice) that gives the chapter a gentle, countable
+// pulse — about 75 BPM in eighth notes — so the edit has rhythm without percussion.
+// The old bed measured 234 BPM / 59 % confidence, a spurious grid on a beatless drone;
+// this one is deliberately, audibly slower. Peaks stay well below 0 dBFS.
 digraph {
     node [shape=record];
 
-    // --- left stack ---
+    // --- rhythmic layer: a soft arpeggio, 8th notes at 75 BPM (loop 3.2 s) ---
+    arp [kind="sequence", loop=3.2,
+         notes="0,0.34,69,0.5,0.4,0.34,67,0.44,0.8,0.34,64,0.42,1.2,0.34,67,0.45,1.6,0.34,72,0.5,2.0,0.34,67,0.43,2.4,0.34,64,0.4,2.8,0.34,62,0.38",
+         system="arp.system"];
+    arp_gain [kind="gain", gain=0.26];
+    arp_lp   [kind="lowpass", freq=2600, q=0.8];
+    arp -> arp_lp;
+    arp_lp -> arp_gain;
+
+    subgraph "arp.system" {
+        in    [kind="input"];
+        osc   [kind="triangle_cv"];
+        tone  [kind="lowpass", freq=2200, q=0.7];
+        env   [kind="gain", gain=0.9];
+        voice [kind="output"];
+        in -> osc; osc -> tone; tone -> env; env -> voice;
+    }
+
+    // --- pad: two detuned saws + organ per side, slow filter movement ---
     saw_l1 [kind="saw", freq=110];
-    saw_l2 [kind="saw", freq=111];
+    saw_l2 [kind="saw", freq=110.4];
     org_l  [kind="organ", freq=220];
-    sub_l  [kind="sine", freq=55];
     m_l1   [kind="mix", label="<A> A | <B> B | <out> out"];
     m_l2   [kind="mix", label="<A> A | <B> B | <out> out"];
     body_l [kind="mix", label="<A> A | <B> B | <out> out"];
-    decl_l [kind="declick", time=0.25];
+    decl_l [kind="declick", time=0.4];
     lp_l   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
-    cho_l  [kind="chorus", separation=0.022, variation=0.006, rate=0.11];
-    pha_l  [kind="phaser", feedback=0.35, rate=0.06];
+    cho_l  [kind="chorus", separation=0.022, variation=0.006, rate=0.09];
 
     saw_l1 -> m_l1:A;
     saw_l2 -> m_l1:B;
     org_l  -> m_l2:A;
-    sub_l  -> m_l2:B;
     m_l1:out -> body_l:A;
     m_l2:out -> body_l:B;
     body_l:out -> decl_l;
     decl_l:out -> lp_l:audio;
     lp_l:out -> cho_l;
-    cho_l:out -> pha_l;
 
-    // --- right stack (different detune + rates for width) ---
-    saw_r1 [kind="saw", freq=109];
-    saw_r2 [kind="saw", freq=112];
+    saw_r1 [kind="saw", freq=109.6];
+    saw_r2 [kind="saw", freq=111];
     org_r  [kind="organ", freq=219];
-    sub_r  [kind="sine", freq=55];
     m_r1   [kind="mix", label="<A> A | <B> B | <out> out"];
     m_r2   [kind="mix", label="<A> A | <B> B | <out> out"];
     body_r [kind="mix", label="<A> A | <B> B | <out> out"];
-    decl_r [kind="declick", time=0.3];
+    decl_r [kind="declick", time=0.5];
     lp_r   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
-    cho_r  [kind="chorus", separation=0.026, variation=0.007, rate=0.14];
-    pha_r  [kind="phaser", feedback=0.4, rate=0.08];
+    cho_r  [kind="chorus", separation=0.026, variation=0.007, rate=0.12];
 
     saw_r1 -> m_r1:A;
     saw_r2 -> m_r1:B;
     org_r  -> m_r2:A;
-    sub_r  -> m_r2:B;
     m_r1:out -> body_r:A;
     m_r2:out -> body_r:B;
     body_r:out -> decl_r;
     decl_r:out -> lp_r:audio;
     lp_r:out -> cho_r;
-    cho_r:out -> pha_r;
 
     // --- slow filter sweeps (control) ---
-    lfo_l     [kind="sine_lfo", freq=0.045, amp=0.8, offset=0];
-    lfo_l_amt [kind="dc", value=650];
+    lfo_l     [kind="sine_lfo", freq=0.04, amp=0.8, offset=0];
+    lfo_l_amt [kind="dc", value=520];
     lfo_l_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
-    cut_l_dc  [kind="dc", value=1900];
+    cut_l_dc  [kind="dc", value=1500];
     cut_l     [kind="add", label="<A> A | <B> B | <out> out"];
-    q_l_dc    [kind="dc", value=1.1];
+    q_l_dc    [kind="dc", value=1.0];
     lfo_l:out -> lfo_l_sc:A;
     lfo_l_amt:out -> lfo_l_sc:B;
     cut_l_dc:out -> cut_l:A;
@@ -66,12 +79,12 @@ digraph {
     cut_l:out -> lp_l:"cut";
     q_l_dc:out -> lp_l:Q;
 
-    lfo_r     [kind="sine_lfo", freq=0.06, amp=0.7, offset=0];
-    lfo_r_amt [kind="dc", value=550];
+    lfo_r     [kind="sine_lfo", freq=0.053, amp=0.7, offset=0];
+    lfo_r_amt [kind="dc", value=460];
     lfo_r_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
-    cut_r_dc  [kind="dc", value=2000];
+    cut_r_dc  [kind="dc", value=1600];
     cut_r     [kind="add", label="<A> A | <B> B | <out> out"];
-    q_r_dc    [kind="dc", value=1.0];
+    q_r_dc    [kind="dc", value=0.9];
     lfo_r:out -> lfo_r_sc:A;
     lfo_r_amt:out -> lfo_r_sc:B;
     cut_r_dc:out -> cut_r:A;
@@ -79,20 +92,41 @@ digraph {
     cut_r:out -> lp_r:"cut";
     q_r_dc:out -> lp_r:Q;
 
-    // --- stereo bus: headroom, DC block per channel, wet reverb, limiter last ---
-    g_l   [kind="gain", gain=0.26];
+    // --- sub: a quiet sine at 55 Hz for weight ---
+    sub   [kind="sine", freq=55];
+    sub_g [kind="gain", gain=0.1];
+
+    // --- bus: pad + arp per side, DC block, wet reverb, limiter last ---
+    pad_l [kind="gain", gain=0.2];
+    pad_r [kind="gain", gain=0.2];
+    cho_l:out -> pad_l;
+    cho_r:out -> pad_r;
+    sub -> sub_g;
+
+    // The mono arp and sub join each side equally.
+    mix_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    mix_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    pad_l:out -> mix_l:A;
+    sub_g:out -> mix_l:B;
+    pad_r:out -> mix_r:A;
+    sub_g:out -> mix_r:B;
+
+    arp_mix_l [kind="add", label="<A> A | <B> B | <out> out"];
+    arp_mix_r [kind="add", label="<A> A | <B> B | <out> out"];
+    mix_l:out -> arp_mix_l:A;
+    arp_gain:out -> arp_mix_l:B;
+    mix_r:out -> arp_mix_r:A;
+    arp_gain:out -> arp_mix_r:B;
+
     dcb_l [kind="dcblock"];
-    g_r   [kind="gain", gain=0.26];
     dcb_r [kind="dcblock"];
-    pha_l:out -> g_l;
-    pha_r:out -> g_r;
-    g_l -> dcb_l;
-    g_r -> dcb_r;
+    arp_mix_l:out -> dcb_l;
+    arp_mix_r:out -> dcb_r;
 
     rev [kind="reverb_stereo", room=20, time=4.5, damping=0.55,
          label="<L> L | <R> R | <L> L | <R> R"];
-    wet_l [kind="gain", gain=0.55];
-    wet_r [kind="gain", gain=0.55];
+    wet_l [kind="gain", gain=0.5];
+    wet_r [kind="gain", gain=0.5];
     dcb_l:out -> rev:L;
     dcb_r:out -> rev:R;
     rev:L -> wet_l;

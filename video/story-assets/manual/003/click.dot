@@ -1,0 +1,34 @@
+// Chapter 003 — UI tick (~30 ms), mono.
+//
+// One very short gated note: the sequencer's smooth fade (25 % of the note, ≤ 10 ms)
+// shapes it, so no percussive edge survives. A triangle gives it a little body where
+// a sine would just beep; the high-pass keeps it from thumping the mix.
+digraph {
+    node [shape=record];
+
+    tick [kind="sequence", loop=0,
+          notes="0,0.03,96,0.85",
+          system="tick.system"];
+    tick_dec [kind="declick", time=0.002];
+    tick_lp  [kind="lowpass", freq=5200, q=0.7];
+    tick_hp  [kind="highpass", freq=900, q=0.7];
+    tick_g   [kind="gain", gain=0.45];
+    tick_dcb [kind="dcblock"];
+    tick_lim [kind="limiter", attack=0.002, release=0.05];
+    out0     [kind="output", channel=0];
+
+    tick -> tick_dec;
+    tick_dec -> tick_lp;
+    tick_lp -> tick_hp;
+    tick_hp -> tick_g;
+    tick_g -> tick_dcb;
+    tick_dcb -> tick_lim;
+    tick_lim -> out0;
+
+    subgraph "tick.system" {
+        in    [kind="input"];
+        body  [kind="triangle_cv"];
+        voice [kind="output"];
+        in -> body; body -> voice;
+    }
+}

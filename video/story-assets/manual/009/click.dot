@@ -1,0 +1,36 @@
+// Chapter 009 — soft UI tick (mono, channel 0).
+//
+// Save, undo, export: a short, dry confirmation rather than a click of wood. One impulse
+// rings two resonators a fifth-ish apart (1650 / 3300 Hz) so the tick has body instead of
+// a bare transient; a high-pass lifts the impulse's own thump out of the way and a gentle
+// low-pass keeps it from sounding brittle. Decays in about 25 ms and stays well under the
+// bed, so it reads as punctuation, not an event.
+digraph {
+    node [shape=record];
+
+    imp  [kind="impulse"];
+    r1   [kind="resonator", freq=1650, bandwidth=150];
+    r2   [kind="resonator", freq=3300, bandwidth=260];
+    m    [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl [kind="declick", time=0.0015];
+    hp   [kind="highpass", freq=420, q=0.7];
+    lp   [kind="lowpass", freq=6500, q=0.7];
+    g1   [kind="gain", gain=12];
+    g2   [kind="gain", gain=0.22];
+    dcb  [kind="dcblock"];
+    lim  [kind="limiter", attack=0.002, release=0.04];
+    out  [kind="output", channel=0];
+
+    imp -> r1;
+    imp -> r2;
+    r1:out -> m:A;
+    r2:out -> m:B;
+    m:out -> decl;
+    decl -> hp;
+    hp -> lp;
+    lp -> g1;
+    g1 -> g2;
+    g2 -> dcb;
+    dcb -> lim;
+    lim -> out;
+}

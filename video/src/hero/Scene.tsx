@@ -7,13 +7,15 @@ import {
   useVideoConfig,
 } from "remotion";
 import {Cursor} from "./components/Cursor";
+import {Caption} from "./components/Caption";
 import {DisplayMatrix} from "./components/DisplayMatrix";
 import {Glow} from "./components/Glow";
 import {LowerScrim} from "./components/LowerThird";
 import {Camera} from "./components/Camera";
 import {ShotLayer} from "./components/ShotLayer";
+import {Subject} from "./components/Subject";
 import {brightness, downbeatPulse, intensity} from "./analysis";
-import {APP_H, APP_W, burstProgress, FILM_H, FILM_W, getShot} from "./manifest";
+import {APP_H, APP_W, burstProgress, FILM_H, FILM_W, getShot, rectAt} from "./manifest";
 import type {SceneSpec} from "./plan";
 import {BACKDROP} from "./theme";
 
@@ -115,12 +117,27 @@ export const Scene: React.FC<{spec: SceneSpec; durationInFrames: number}> = ({
       })
     : 0;
 
-  const clicks = (spec.clicks ?? []).map((click) => ({
-    frame: click,
-    progress: shot
-      ? burstProgress(shot, Math.max(0, click - burstStart) / fps)
-      : 0,
-  }));
+  const clicks = (spec.beats ?? [])
+    .filter((beat) => beat.kind === "interaction")
+    .map((beat) => {
+      const clickFrame = Math.round(beat.atSec * fps);
+      return {
+        frame: clickFrame,
+        progress: shot
+          ? burstProgress(shot, Math.max(0, clickFrame - burstStart) / fps)
+          : 0,
+      };
+    });
+
+  // A success is the visual counterpart of a ding: the caption's kicker brightens for a beat.
+  const success = (spec.beats ?? []).some((beat) => {
+    if (beat.kind !== "success") return false;
+    const at = Math.round(beat.atSec * fps);
+    return frame >= at && frame <= at + 18;
+  });
+
+  const subjectRect =
+    shot && spec.subject ? rectAt(shot, primaryProgress, spec.subject) : undefined;
 
   const showCursor = Boolean(spec.cursor) && Boolean(shot?.frames.some((f) => f.cursor));
   const cursorOpacity = showCursor
@@ -155,12 +172,21 @@ export const Scene: React.FC<{spec: SceneSpec; durationInFrames: number}> = ({
             opacity={outgoingOpacity}
           />
         ) : null}
+        {subjectRect ? (
+          <Subject
+            rect={subjectRect}
+            scale={scale}
+            frame={frame}
+            durationInFrames={durationInFrames}
+          />
+        ) : null}
         {shot && showCursor ? (
           <Cursor
             shot={shot}
             progress={primaryProgress}
             frame={frame}
             opacity={cursorOpacity}
+            scale={scale}
             clicks={clicks}
           />
         ) : null}
@@ -169,6 +195,7 @@ export const Scene: React.FC<{spec: SceneSpec; durationInFrames: number}> = ({
       <Glow brightness={light} />
       <DisplayMatrix strength={matrix} />
       <LowerScrim />
+      <Caption spec={spec} durationInFrames={durationInFrames} success={success} />
     </AbsoluteFill>
   );
 };

@@ -1,0 +1,192 @@
+// Chapter 007 — comparison bed (stereo).
+//
+// A minor, 72 BPM, 8th-note grid (0.4167 s), 8-beat cycle (6.667 s). Two voices
+// answer each other over a calm pad: voice A asks in the first half of the cycle,
+// voice B answers in the second. They are tuned ±0.5 Hz apart (a few cents), so the
+// two lines never fuse — the point of the chapter is that two things can differ.
+// A sits slightly left, B slightly right, and each side has its own detuned saw
+// pair, so the channels are genuinely decorrelated. Layer gains are conservative
+// and a final limiter_stereo is only a safety net.
+digraph {
+    node [shape=record];
+
+    // --- the two alternating motifs, one per half of the 6.667 s cycle ---
+    seqA [kind="sequence", loop=6.667,
+          notes="0,0.4,57,0.55,0.417,0.4,60,0.5,0.833,0.4,64,0.48,1.25,0.417,62,0.45,1.667,0.8,60,0.42,2.5,0.4,57,0.36",
+          system="seqA.system"];
+    seqB [kind="sequence", loop=6.667,
+          notes="3.333,0.4,57,0.55,3.75,0.4,60,0.5,4.167,0.4,64,0.48,4.583,0.417,67,0.45,5.0,0.8,64,0.42,5.833,0.4,57,0.36",
+          system="seqB.system"];
+
+    // Voice A: plucked triangle, detuned sharp, warm and short.
+    subgraph "seqA.system" {
+        in    [kind="input"];
+        off   [kind="dc", value=0.5];
+        det   [kind="add", label="<A> A | <B> B | <out> out"];
+        osc   [kind="triangle_cv"];
+        tone  [kind="lowpass", freq=2100, q=0.7];
+        env   [kind="gain", gain=0.85];
+        voice [kind="output"];
+        in -> det:A; off:out -> det:B;
+        det:out -> osc; osc -> tone; tone -> env; env -> voice;
+    }
+
+    // Voice B: same shape, detuned flat and a touch darker — the answer.
+    subgraph "seqB.system" {
+        in    [kind="input"];
+        off   [kind="dc", value=-0.5];
+        det   [kind="add", label="<A> A | <B> B | <out> out"];
+        osc   [kind="triangle_cv"];
+        tone  [kind="lowpass", freq=1750, q=0.7];
+        env   [kind="gain", gain=0.8];
+        voice [kind="output"];
+        in -> det:A; off:out -> det:B;
+        det:out -> osc; osc -> tone; tone -> env; env -> voice;
+    }
+
+    // A leans left, B leans right; each is still present on both sides.
+    gA_l [kind="gain", gain=0.15];
+    gA_r [kind="gain", gain=0.06];
+    gB_l [kind="gain", gain=0.06];
+    gB_r [kind="gain", gain=0.15];
+    seqA -> gA_l;
+    seqA -> gA_r;
+    seqB -> gB_l;
+    seqB -> gB_r;
+
+    // --- left pad: two detuned saws + organ, slow sweep ---
+    saw_l1 [kind="saw", freq=110];
+    saw_l2 [kind="saw", freq=110.35];
+    org_l  [kind="organ", freq=220];
+    m_l1   [kind="mix", label="<A> A | <B> B | <out> out"];
+    m_l2   [kind="mix", label="<A> A | <B> B | <out> out"];
+    body_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl_l [kind="declick", time=0.5];
+    lp_l   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    cho_l  [kind="chorus", separation=0.021, variation=0.006, rate=0.07];
+
+    saw_l1 -> m_l1:A;
+    saw_l2 -> m_l1:B;
+    org_l  -> m_l2:A;
+    m_l1:out -> body_l:A;
+    m_l2:out -> body_l:B;
+    body_l:out -> decl_l;
+    decl_l:out -> lp_l:audio;
+    lp_l:out -> cho_l;
+
+    // --- right pad: a different detune set, so the two sides never match ---
+    saw_r1 [kind="saw", freq=109.7];
+    saw_r2 [kind="saw", freq=110.6];
+    org_r  [kind="organ", freq=219.6];
+    m_r1   [kind="mix", label="<A> A | <B> B | <out> out"];
+    m_r2   [kind="mix", label="<A> A | <B> B | <out> out"];
+    body_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl_r [kind="declick", time=0.55];
+    lp_r   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    cho_r  [kind="chorus", separation=0.027, variation=0.007, rate=0.11];
+
+    saw_r1 -> m_r1:A;
+    saw_r2 -> m_r1:B;
+    org_r  -> m_r2:A;
+    m_r1:out -> body_r:A;
+    m_r2:out -> body_r:B;
+    body_r:out -> decl_r;
+    decl_r:out -> lp_r:audio;
+    lp_r:out -> cho_r;
+
+    // --- slow cutoff sweeps, one rate per side ---
+    lfo_l     [kind="sine_lfo", freq=0.037, amp=0.8, offset=0];
+    lfo_l_amt [kind="dc", value=470];
+    lfo_l_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_l_dc  [kind="dc", value=1400];
+    cut_l     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_l_dc    [kind="dc", value=1.1];
+    lfo_l:out -> lfo_l_sc:A;
+    lfo_l_amt:out -> lfo_l_sc:B;
+    cut_l_dc:out -> cut_l:A;
+    lfo_l_sc:out -> cut_l:B;
+    cut_l:out -> lp_l:"cut";
+    q_l_dc:out -> lp_l:Q;
+
+    lfo_r     [kind="sine_lfo", freq=0.049, amp=0.7, offset=0];
+    lfo_r_amt [kind="dc", value=420];
+    lfo_r_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_r_dc  [kind="dc", value=1550];
+    cut_r     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_r_dc    [kind="dc", value=0.95];
+    lfo_r:out -> lfo_r_sc:A;
+    lfo_r_amt:out -> lfo_r_sc:B;
+    cut_r_dc:out -> cut_r:A;
+    lfo_r_sc:out -> cut_r:B;
+    cut_r:out -> lp_r:"cut";
+    q_r_dc:out -> lp_r:Q;
+
+    // --- sub: quiet 55 Hz for weight, shared by both sides ---
+    sub   [kind="sine", freq=55];
+    sub_g [kind="gain", gain=0.07];
+
+    // --- per-side bus: pad + A + B + sub ---
+    pad_l [kind="gain", gain=0.11];
+    pad_r [kind="gain", gain=0.11];
+    cho_l:out -> pad_l;
+    cho_r:out -> pad_r;
+    sub -> sub_g;
+
+    bus1_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    bus2_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    bus3_l [kind="add", label="<A> A | <B> B | <out> out"];
+    pad_l:out -> bus1_l:A;
+    gA_l:out  -> bus1_l:B;
+    bus1_l:out -> bus2_l:A;
+    gB_l:out   -> bus2_l:B;
+    bus2_l:out -> bus3_l:A;
+    sub_g:out  -> bus3_l:B;
+
+    bus1_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    bus2_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    bus3_r [kind="add", label="<A> A | <B> B | <out> out"];
+    pad_r:out -> bus1_r:A;
+    gA_r:out  -> bus1_r:B;
+    bus1_r:out -> bus2_r:A;
+    gB_r:out   -> bus2_r:B;
+    bus2_r:out -> bus3_r:A;
+    sub_g:out  -> bus3_r:B;
+
+    // --- DC block per channel, then a shared wet reverb ---
+    dcb_l [kind="dcblock"];
+    dcb_r [kind="dcblock"];
+    bus3_l:out -> dcb_l;
+    bus3_r:out -> dcb_r;
+
+    rev [kind="reverb_stereo", room=22, time=4.0, damping=0.6,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    wet_l [kind="gain", gain=0.34];
+    wet_r [kind="gain", gain=0.34];
+    dcb_l:out -> rev:L;
+    dcb_r:out -> rev:R;
+    rev:L -> wet_l;
+    rev:R -> wet_r;
+
+    sum_l [kind="add", label="<A> A | <B> B | <out> out"];
+    sum_r [kind="add", label="<A> A | <B> B | <out> out"];
+    dcb_l:out -> sum_l:A;
+    wet_l:out -> sum_l:B;
+    dcb_r:out -> sum_r:A;
+    wet_r:out -> sum_r:B;
+
+    // --- master trim keeps peaks well below -3 dBFS ---
+    mas_l [kind="gain", gain=0.75];
+    mas_r [kind="gain", gain=0.75];
+    sum_l:out -> mas_l;
+    sum_r:out -> mas_r;
+
+    lim [kind="limiter_stereo", attack=0.01, release=0.2,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    mas_l:out -> lim:L;
+    mas_r:out -> lim:R;
+
+    out0 [kind="output", channel=0];
+    out1 [kind="output", channel=1];
+    lim:L -> out0;
+    lim:R -> out1;
+}

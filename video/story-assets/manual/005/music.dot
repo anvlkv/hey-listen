@@ -1,0 +1,160 @@
+// Chapter 005 — "Measure what the window contains" bed (stereo).
+//
+// The chapter is about reading numbers off a window, so the bed is a measuring
+// instrument rather than a mood piece: a glassy 8th-note arpeggio on a `sequence`
+// (100 BPM, loop 2.4 s) gives a light, even pulse to count against, while a quiet
+// two-layer pad in A major (A2 + E3 left, detuned A2 + A3 right) keeps the room
+// calm. Bright but soft — triangle/sine voices under gentle lowpasses — and the two
+// halves differ in detune, filter movement and arp timing, so this is real stereo,
+// not a mono copy. The arp is a touch later on the right, like a second hand
+// arriving just behind the first. Peaks stay well below 0 dBFS.
+digraph {
+    node [shape=record];
+
+    // --- rhythmic layer: glassy arpeggio, 8th notes at 100 BPM (loop 2.4 s) ---
+    // A major upper register: A5 E5 C#5 E5 A5 C#6 B5 E5.
+    arp [kind="sequence", loop=2.4,
+         notes="0,0.26,81,0.55,0.3,0.26,76,0.42,0.6,0.26,73,0.4,0.9,0.26,76,0.38,1.2,0.26,81,0.52,1.5,0.26,85,0.46,1.8,0.26,83,0.4,2.1,0.26,76,0.36",
+         system="arp.system"];
+    arp_hp [kind="highpass", freq=200, q=0.7];
+    arp_lp [kind="lowpass", freq=3400, q=0.65];
+    arp_g  [kind="gain", gain=0.24];
+    arp -> arp_hp;
+    arp_hp -> arp_lp;
+    arp_lp -> arp_g;
+
+    // The voice: a triangle for glass and a sine for a clean fundamental, both
+    // pitched by the note's frequency on input 0.
+    subgraph "arp.system" {
+        in    [kind="input"];
+        tri   [kind="triangle_cv"];
+        sin   [kind="sine_cv"];
+        tone1 [kind="lowpass", freq=5600, q=0.6];
+        tone2 [kind="lowpass", freq=3200, q=0.5];
+        vmix  [kind="mix", label="<A> A | <B> B | <out> out"];
+        vgain [kind="gain", gain=0.6];
+        voice [kind="output"];
+        in -> tri; in -> sin;
+        tri -> tone1; sin -> tone2;
+        tone1 -> vmix:A;
+        tone2 -> vmix:B;
+        vmix:out -> vgain;
+        vgain -> voice;
+    }
+
+    // --- pad, left: A2 triangle + E3 sine, slow filter breathing ---
+    pad_la [kind="triangle", freq=110];
+    pad_lb [kind="sine", freq=164.8];
+    pm_l   [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl_l [kind="declick", time=0.5];
+    lp_l   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    cho_l  [kind="chorus", separation=0.019, variation=0.005, rate=0.07];
+    padg_l [kind="gain", gain=0.17];
+
+    pad_la -> pm_l:A;
+    pad_lb -> pm_l:B;
+    pm_l:out -> decl_l;
+    decl_l:out -> lp_l:audio;
+    lp_l:out -> cho_l;
+    cho_l:out -> padg_l;
+
+    // --- pad, right: detuned A2 triangle + A3 sine, a slower, wider breath ---
+    pad_ra [kind="triangle", freq=110.35];
+    pad_rb [kind="sine", freq=220.3];
+    pm_r   [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl_r [kind="declick", time=0.6];
+    lp_r   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    cho_r  [kind="chorus", separation=0.025, variation=0.006, rate=0.11];
+    padg_r [kind="gain", gain=0.17];
+
+    pad_ra -> pm_r:A;
+    pad_rb -> pm_r:B;
+    pm_r:out -> decl_r;
+    decl_r:out -> lp_r:audio;
+    lp_r:out -> cho_r;
+    cho_r:out -> padg_r;
+
+    // --- slow cutoff sweeps (control): sine_lfo scaled, then offset by a dc base ---
+    lfo_l     [kind="sine_lfo", freq=0.045, amp=0.7, offset=0];
+    lfo_l_amt [kind="dc", value=420];
+    lfo_l_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_l_dc  [kind="dc", value=1400];
+    cut_l     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_l_dc    [kind="dc", value=0.8];
+    lfo_l:out -> lfo_l_sc:A;
+    lfo_l_amt:out -> lfo_l_sc:B;
+    cut_l_dc:out -> cut_l:A;
+    lfo_l_sc:out -> cut_l:B;
+    cut_l:out -> lp_l:"cut";
+    q_l_dc:out -> lp_l:Q;
+
+    lfo_r     [kind="sine_lfo", freq=0.058, amp=0.6, offset=0];
+    lfo_r_amt [kind="dc", value=370];
+    lfo_r_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_r_dc  [kind="dc", value=1550];
+    cut_r     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_r_dc    [kind="dc", value=0.9];
+    lfo_r:out -> lfo_r_sc:A;
+    lfo_r_amt:out -> lfo_r_sc:B;
+    cut_r_dc:out -> cut_r:A;
+    lfo_r_sc:out -> cut_r:B;
+    cut_r:out -> lp_r:"cut";
+    q_r_dc:out -> lp_r:Q;
+
+    // --- a whisper of sub for weight, well under the pad ---
+    sub   [kind="sine", freq=55];
+    sub_g [kind="gain", gain=0.07];
+    sub -> sub_g;
+
+    // --- bus: pad + sub per side; the arp sits dry left, late right ---
+    mix_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    mix_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    padg_l:out -> mix_l:A;
+    sub_g:out  -> mix_l:B;
+    padg_r:out -> mix_r:A;
+    sub_g:out  -> mix_r:B;
+
+    arp_dly [kind="delay", time=0.15];
+    dly_g   [kind="gain", gain=0.65];
+    arp_g:out -> arp_dly;
+    arp_dly:out -> dly_g;
+
+    arp_mix_l [kind="add", label="<A> A | <B> B | <out> out"];
+    arp_mix_r [kind="add", label="<A> A | <B> B | <out> out"];
+    mix_l:out -> arp_mix_l:A;
+    arp_g:out -> arp_mix_l:B;
+    mix_r:out -> arp_mix_r:A;
+    dly_g:out -> arp_mix_r:B;
+
+    dcb_l [kind="dcblock"];
+    dcb_r [kind="dcblock"];
+    arp_mix_l:out -> dcb_l;
+    arp_mix_r:out -> dcb_r;
+
+    // --- a soft, wide room over the whole bed ---
+    rev [kind="reverb_stereo", room=22, time=3.2, damping=0.6,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    wet_l [kind="gain", gain=0.4];
+    wet_r [kind="gain", gain=0.4];
+    dcb_l:out -> rev:L;
+    dcb_r:out -> rev:R;
+    rev:L -> wet_l;
+    rev:R -> wet_r;
+
+    sum_l [kind="add", label="<A> A | <B> B | <out> out"];
+    sum_r [kind="add", label="<A> A | <B> B | <out> out"];
+    dcb_l:out -> sum_l:A;
+    wet_l:out -> sum_l:B;
+    dcb_r:out -> sum_r:A;
+    wet_r:out -> sum_r:B;
+
+    lim [kind="limiter_stereo", attack=0.01, release=0.2,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    sum_l:out -> lim:L;
+    sum_r:out -> lim:R;
+
+    out0 [kind="output", channel=0];
+    out1 [kind="output", channel=1];
+    lim:L -> out0;
+    lim:R -> out1;
+}

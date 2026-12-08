@@ -1,0 +1,28 @@
+// Chapter 007 — soft UI tick. A single impulse rings two short resonators, so it
+// reads as a click transient rather than a tone. Lowpassed and gain-staged to sit
+// under speech; decays in roughly 25 ms.
+digraph {
+    node [shape=record];
+
+    imp [kind="impulse"];
+    r1  [kind="resonator", freq=1250, bandwidth=60];
+    r2  [kind="resonator", freq=2500, bandwidth=110];
+    m   [kind="mix", label="<A> A | <B> B | <out> out"];
+    lp  [kind="lowpass", freq=5200, q=0.7];
+    g1  [kind="gain", gain=14];
+    g2  [kind="gain", gain=0.2];
+    dcb [kind="dcblock"];
+    lim [kind="limiter", attack=0.002, release=0.05];
+    out [kind="output", channel=0];
+
+    imp -> r1;
+    imp -> r2;
+    r1:out -> m:A;
+    r2:out -> m:B;
+    m:out -> lp;
+    lp:out -> g1;
+    g1:out -> g2;
+    g2:out -> dcb;
+    dcb:out -> lim;
+    lim:out -> out;
+}

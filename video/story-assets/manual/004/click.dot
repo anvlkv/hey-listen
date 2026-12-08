@@ -1,0 +1,29 @@
+// Chapter 004 — soft UI tick. An impulse rings two short resonators (a transient,
+// not a sustained tone), softened by a lowpass and DC-blocked. Decays in ~25 ms.
+digraph {
+    node [shape=record];
+
+    imp [kind="impulse"];
+    r1  [kind="resonator", freq=1800, bandwidth=140];
+    r2  [kind="resonator", freq=3200, bandwidth=220];
+    m   [kind="mix", label="<A> A | <B> B | <out> out"];
+    dc  [kind="declick", time=0.002];
+    lp  [kind="lowpass", freq=6500, q=0.7];
+    g1  [kind="gain", gain=16];
+    g2  [kind="gain", gain=0.30];
+    dcb [kind="dcblock"];
+    lim [kind="limiter", attack=0.002, release=0.05];
+    out [kind="output", channel=0];
+
+    imp -> r1;
+    imp -> r2;
+    r1:out -> m:A;
+    r2:out -> m:B;
+    m:out -> dc;
+    dc:out -> lp;
+    lp:out -> g1;
+    g1 -> g2;
+    g2 -> dcb;
+    dcb -> lim;
+    lim -> out;
+}

@@ -1,6 +1,7 @@
 # M35.A — Hero film scenario
 
-The short film at the top of the landing (`landing/public/media/hero.mp4`), rebuilt as a
+The short film at the top of the landing (embedded from Vimeo; rendered to
+`video/output/hero/hero.mp4`), rebuilt as a
 **31.2 s seamless loop** driven by a real analysis session instead of a slideshow.
 
 - **Timeline / view** — `Grieg_Holberg_Suite_1_Praeludium.ogg`, the full 154.86 s track
@@ -229,17 +230,35 @@ Notes:
 | S10 | 28.000 | 30.000 | 840–900 | `10-mcp-on` | dark | 0.8 s burst (3 f): off → on → listening; hold |
 | S11 | 30.000 | 31.200 | 900–936 | `11-return-dark` | dark | **New Project + OGG**, then a still at 1.00× — **identical framing to S1 frame 0** |
 
-Cuts are hard cuts except the two theme dissolves. **The bursts carry the motion**: each is
+Cuts **cross-dissolve**, never hard-cut and never dip to black: every scene except the opening
+holds the previous shot's last frame underneath and fades it out over 8 frames (12 for the
+two theme pairs, 15 into the loop-closing S11). **The bursts carry the motion**: each is
 retimed to its `seconds` and crossfaded frame-to-frame (12–18 source frames over 1.5–2.4 s),
 so the crosshair, the timeline view, the compare overlay and the MCP status actually move.
 Stills get a slow push (≤ 1.10×) or a pan. The pushes ease out on the musical event, never
 mid-phrase.
 
-Captions are optional and short (≤ 6 words), placed at **y ≈ 70 %**, left-aligned at the
-safe-area margin, in the film's UI font; they fade in/out over 8 frames so they never fight
-the chart. Drop them entirely if the hero copy below the film already says the line.
+A **lower third** (`Caption.tsx`) sits above the agent log, inside the safe area (y ≈ 70 %).
+It names the landing section the beat belongs to, gives the one explanation line, and shows
+the chords that belong to it (`Z` / `0` for the Timeline, `N` / `E` for annotations). It
+fades in after the cut and out before the next, so it never fights the dissolve. The
+loop-closing beat has none: 1.2 s is too short to read a line, and its last frame must
+match frame 0's captionless opening.
 
-### 6.1 Agent log (parallel track)
+Each scene also names a **subject** — a rect the capture recorded (`timeline.canvas`,
+`analyzer.spectralCentroid.canvas`, `drilldown.card`, `compare.canvas`, `export.run`, `mcp`).
+`Subject.tsx` dims the surroundings inside the camera and traces a pulsing outline around
+it, so the caption's noun is findable at a glance; a full-width band is not spotlit because
+the window already reads.
+
+### 6.2 The timetable
+
+Each scene carries `beats` — the interactions and successes on its own clock. An
+`interaction` draws a click ripple at the recorded pointer and patches a click into the
+reel; a `success` brightens the kicker dot for eighteen frames (the visual counterpart of a
+ding). Times are scene-local seconds, so retiming a scene moves its beats with it.
+
+### 6.3 Agent log (parallel track)
 
 A compact strip shows the agent **working alongside** the UI: the calls that produced the
 pins and, now and then, a thought. It is an overlay in Remotion (not a capture).
@@ -435,7 +454,7 @@ composition:
 
 ```sh
 cd video
-npx remotion render src/index.ts HeroFilm ../landing/public/media/hero.mp4
+npm run render:hero
 ```
 
 ---
@@ -452,11 +471,18 @@ npx remotion render src/index.ts HeroFilm ../landing/public/media/hero.mp4
   (crossfading adjacent frames) over the scene's opening seconds; a **still** fills the rest
   with a push/pan. Each scene's `zoomRect` comes from the clip's `rects`.
 - The two theme dissolves stack the *same-state* pair (02's last frame ↔ 03's first; the two
-  09 stills) and ramp opacity over 12 frames.
+  09 stills) and ramp opacity over 12 frames. Every other scene stacks the previous shot the
+  same way over 8 frames (`plan.ts` fills in any `outgoing` the capture did not declare), so
+  the montage cross-dissolves rather than hard-cuts.
+- `Caption.tsx` draws the lower third (kicker, explanation, shortcut chips) above
+  `AgentLog`; `Subject.tsx` spotlights the scene's recorded `subject` rect; `Cursor.tsx`
+  draws the recorded pointer with a constant-size ring and its timetable ripples. All stay
+  inside the safe area and out of the chart's data.
 - Register in `Root.tsx`: `id="HeroFilm"`, `durationInFrames={936}`, `fps={30}`,
   `width={1600}`, `height={900}`.
-- Optionally add a small `Caption` component and an `AgentLog` component (§6.1); keep both
-  inside the safe area and out of the chart's data.
+- `npm run render:hero` stages the assets, renders **1920×1080** (`--scale=1.2`) to
+  `video/output/hero/hero.mp4` and a VP9 `hero.webm`, and writes `hero.txt` (the upload
+  title, description and links) beside them; `--mp4-only` skips the VP9 copy.
 - `landing/README.md` (“Hero film”) points at `video/` and `npm run render:hero`; the
   ffmpeg recipe (`make-hero-video.mjs`) has been retired.
 
@@ -471,8 +497,8 @@ npx remotion render src/index.ts HeroFilm ../landing/public/media/hero.mp4
    `imageSize` is exactly `capture.imageWidth × capture.imageHeight`, and every chart frame
    carries a `cursor`; `11` and `01` are pixel-compatible framing; the rail is empty in both;
    the roughness card is present in at least one `06` frame.
-4. **Render** — `npx remotion render …` writes `hero.mp4`; `ffprobe` reports **31.2 s**,
-   1600×900, 30 fps, AAC audio; the first and last frames match.
+4. **Render** — `npm run render:hero` writes `hero.mp4`; `ffprobe` reports **31.2 s**,
+   1920×1080, 30 fps, AAC audio; the first and last frames match.
 5. **Page** — `npm run dev:landing`, confirm the loop has no visible seam at desktop width
    and no letterbox defects at phone width.
 6. **Gates** — `npm run test:e2e:typecheck` (the new spec/config), `npm run maid` once.

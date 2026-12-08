@@ -1,0 +1,180 @@
+// Chapter 004 — "Shape the sound" — stereo focus bed.
+//
+// The chapter's idea is sculpting: two graph editors change what you hear. So the bed is
+// built to sound *worked on*. A warm A-minor pad breathes under two very slow lowpass
+// sweeps (one per voice, different rates, so the two sides never sit still together), a
+// soft tremolo makes the low pad pulse, and a countable pentatonic `sequence` motif at
+// 66 BPM (eighth notes = 0.455 s, loop 3.64 s) gives the edit its pulse without drums.
+// Layers: sub (A1) · low pad (A1/A2) · high pad (E2/E3, more open) · arp (A3–C5).
+// Each layer is panned into a shared L/R bus, so the channels carry different content;
+// conservative gains and a final limiter keep peaks well below 0 dBFS.
+digraph {
+    node [shape=record];
+
+    // ---- layer 1: sub, a quiet sine for weight (mono, feeds both sides) ----
+    sub   [kind="sine", freq=55];
+    sub_g [kind="gain", gain=0.045];
+
+    // ---- layer 2: low pad — two detuned saws + a triangle, slow sweep + tremolo ----
+    pa_s1 [kind="saw", freq=55];
+    pa_s2 [kind="saw", freq=55.4];
+    pa_t  [kind="triangle", freq=110];
+    pa_m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pa_m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pa_dc [kind="declick", time=0.4];
+    pa_lp [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+
+    // tremolo: audio × (0.72 + 0.28·lfo)
+    pa_tlfo [kind="sine_lfo", freq=0.11, amp=1.0, offset=0];
+    pa_tamt [kind="dc", value=0.28];
+    pa_tsc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    pa_tbase[kind="dc", value=0.72];
+    pa_tsum [kind="add", label="<A> A | <B> B | <out> out"];
+    pa_trem [kind="multiply", label="<A> A | <B> B | <out> out"];
+
+    pa_g   [kind="gain", gain=0.08];
+    pa_pan [kind="pan", pan=-0.5, label="<in> in | <L> L | <R> R"];
+
+    pa_s1 -> pa_m1:A;
+    pa_s2 -> pa_m1:B;
+    pa_m1:out -> pa_m2:A;
+    pa_t -> pa_m2:B;
+    pa_m2:out -> pa_dc;
+    pa_dc:out -> pa_lp:audio;
+
+    pa_tlfo:out -> pa_tsc:A;
+    pa_tamt:out -> pa_tsc:B;
+    pa_tbase:out -> pa_tsum:A;
+    pa_tsc:out -> pa_tsum:B;
+    pa_lp:out -> pa_trem:A;
+    pa_tsum:out -> pa_trem:B;
+    pa_trem:out -> pa_g;
+    pa_g:out -> pa_pan:in;
+
+    // ---- layer 3: high pad — two soft saws, a faster/more open sweep ----
+    pb_s1 [kind="soft_saw", freq=82.41];
+    pb_s2 [kind="soft_saw", freq=82.9];
+    pb_m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pb_dc [kind="declick", time=0.5];
+    pb_lp [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    pb_g   [kind="gain", gain=0.08];
+    pb_pan [kind="pan", pan=0.5, label="<in> in | <L> L | <R> R"];
+
+    pb_s1 -> pb_m1:A;
+    pb_s2 -> pb_m1:B;
+    pb_m1:out -> pb_dc;
+    pb_dc:out -> pb_lp:audio;
+    pb_lp:out -> pb_g;
+    pb_g:out -> pb_pan:in;
+
+    // ---- layer 4: arp — the shaped rhythm, a pentatonic motif at 66 BPM ----
+    arp [kind="sequence", loop=3.64,
+         notes="0,0.40,57,0.55,0.455,0.40,60,0.50,0.91,0.40,64,0.52,1.365,0.40,67,0.50,1.82,0.40,69,0.55,2.275,0.40,67,0.48,2.73,0.40,64,0.50,3.185,0.40,60,0.46",
+         system="arp.system"];
+    arp_g   [kind="gain", gain=0.12];
+    arp_pan [kind="pan", pan=0.12, label="<in> in | <L> L | <R> R"];
+
+    arp -> arp_g;
+    arp_g:out -> arp_pan:in;
+
+    // Voice for the sequence: two (cv) oscillators from the note's frequency, shaped.
+    subgraph "arp.system" {
+        in    [kind="input"];
+        osc_t [kind="triangle_cv"];
+        osc_s [kind="sine_cv"];
+        v_mix [kind="mix", label="<A> A | <B> B | <out> out"];
+        v_lp  [kind="lowpass", freq=2400, q=0.8];
+        voice [kind="output"];
+        in -> osc_t; in -> osc_s;
+        osc_t:out -> v_mix:A;
+        osc_s:out -> v_mix:B;
+        v_mix:out -> v_lp;
+        v_lp:out -> voice;
+    }
+
+    // ---- slow filter sweeps (control): lfo → ×amount → +base → cut ----
+    ca_lfo [kind="sine_lfo", freq=0.043, amp=1.0, offset=0];
+    ca_amt [kind="dc", value=480];
+    ca_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    ca_base[kind="dc", value=1250];
+    ca_sum [kind="add", label="<A> A | <B> B | <out> out"];
+    ca_q   [kind="dc", value=0.9];
+    ca_lfo:out -> ca_sc:A;
+    ca_amt:out -> ca_sc:B;
+    ca_base:out -> ca_sum:A;
+    ca_sc:out -> ca_sum:B;
+    ca_sum:out -> pa_lp:"cut";
+    ca_q:out -> pa_lp:Q;
+
+    cb_lfo [kind="sine_lfo", freq=0.061, amp=0.9, offset=0];
+    cb_amt [kind="dc", value=560];
+    cb_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cb_base[kind="dc", value=1450];
+    cb_sum [kind="add", label="<A> A | <B> B | <out> out"];
+    cb_q   [kind="dc", value=0.8];
+    cb_lfo:out -> cb_sc:A;
+    cb_amt:out -> cb_sc:B;
+    cb_base:out -> cb_sum:A;
+    cb_sc:out -> cb_sum:B;
+    cb_sum:out -> pb_lp:"cut";
+    cb_q:out -> pb_lp:Q;
+
+    // ---- stereo bus: pan the layers together per side ----
+    bl1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    bl2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    bl3 [kind="mix", label="<A> A | <B> B | <out> out"];
+    br1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    br2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    br3 [kind="mix", label="<A> A | <B> B | <out> out"];
+
+    pa_pan:L -> bl1:A;
+    pb_pan:L -> bl1:B;
+    bl1:out -> bl2:A;
+    arp_pan:L -> bl2:B;
+    bl2:out -> bl3:A;
+    sub_g:out -> bl3:B;
+
+    pa_pan:R -> br1:A;
+    pb_pan:R -> br1:B;
+    br1:out -> br2:A;
+    arp_pan:R -> br2:B;
+    br2:out -> br3:A;
+    sub_g:out -> br3:B;
+
+    // ---- hygiene per channel: dc block, dry/wet reverb, sum, limiter last ----
+    dcb_l [kind="dcblock"];
+    dcb_r [kind="dcblock"];
+    bl3:out -> dcb_l;
+    br3:out -> dcb_r;
+
+    rev [kind="reverb_stereo", room=22, time=4.0, damping=0.6,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    dry_l [kind="gain", gain=0.85];
+    dry_r [kind="gain", gain=0.85];
+    wet_l [kind="gain", gain=0.30];
+    wet_r [kind="gain", gain=0.30];
+
+    dcb_l:out -> dry_l;
+    dcb_r:out -> dry_r;
+    dcb_l:out -> rev:L;
+    dcb_r:out -> rev:R;
+    rev:L -> wet_l;
+    rev:R -> wet_r;
+
+    sum_l [kind="add", label="<A> A | <B> B | <out> out"];
+    sum_r [kind="add", label="<A> A | <B> B | <out> out"];
+    dry_l:out -> sum_l:A;
+    wet_l:out -> sum_l:B;
+    dry_r:out -> sum_r:A;
+    wet_r:out -> sum_r:B;
+
+    lim [kind="limiter_stereo", attack=0.01, release=0.2,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    sum_l:out -> lim:L;
+    sum_r:out -> lim:R;
+
+    out0 [kind="output", channel=0];
+    out1 [kind="output", channel=1];
+    lim:L -> out0;
+    lim:R -> out1;
+}

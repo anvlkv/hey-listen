@@ -9,6 +9,9 @@
  * a WAV, which `merge-manual.mjs` then records on the chapter and `stage-manual.mjs` copies
  * under `public/manual/`.
  */
+import { readdir, readFile } from "node:fs/promises";
+import path from "node:path";
+
 import { invokeCore } from "./ipc.ts";
 
 /** Monotonic source tokens: `render_synth` ignores a token smaller than the last one. */
@@ -67,4 +70,35 @@ export async function renderGraphToAudio(
       filter: null,
     },
   });
+}
+
+/** The three graphs an agent composes per chapter, and how long each is rendered. */
+const CHAPTER_GRAPHS = [
+  { name: "music", seconds: 90 },
+  { name: "click", seconds: 0.2 },
+  { name: "ding", seconds: 1.5 },
+] as const;
+
+/**
+ * Render one chapter's whole soundtrack from its committed `music`/`click`/`ding` DOT
+ * graphs into WAVs beside them. The bed is rendered longer than any chapter so it never
+ * restarts; the accents are short one-shots the film places from the timetable.
+ */
+export async function renderChapterSoundtrack(chapterDir: string): Promise<void> {
+  for (const graph of CHAPTER_GRAPHS) {
+    const dot = await readFile(path.join(chapterDir, `${graph.name}.dot`), "utf8");
+    await renderGraphToAudio(dot, graph.seconds, path.join(chapterDir, `${graph.name}.wav`));
+  }
+}
+
+/** Every chapter directory (`001`…) that carries an agent-composed `music.dot`. */
+export async function chaptersWithSoundtrack(root: string): Promise<string[]> {
+  const entries = await readdir(root, { withFileTypes: true });
+  const dirs: string[] = [];
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !/^\d{3}$/.test(entry.name)) continue;
+    const files = await readdir(path.join(root, entry.name));
+    if (files.includes("music.dot")) dirs.push(path.join(root, entry.name));
+  }
+  return dirs.sort();
 }

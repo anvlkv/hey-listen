@@ -1,0 +1,189 @@
+// Chapter 011 — "When something goes wrong" — stereo ambient bed in A minor.
+//
+// Failure and recovery, reassuring rather than alarming. Three layers:
+//   1. pad   — detuned saws + organ on an A-minor chord, each side detuned and swept
+//              at its own rate, so the two channels are genuinely decorrelated;
+//   2. arp   — a soft triangle `sequence` motif at 60 BPM (eighth = 0.5 s, loop 4 s)
+//              that ends on the open fifth (E), i.e. deliberately unresolved;
+//   3. settle — a second, slower `sequence` (loop 16 s) that stays silent for three
+//              bars and then descends C-B-A to the A root, so each 16 s phrase ends
+//              resolved instead of hanging on the arp's open fifth.
+// A quiet 55 Hz sine adds weight. Peaks stay well below 0 dBFS: conservative layer
+// gains, a bus trim, and the limiter_stereo as a safety net only.
+
+digraph {
+    node [shape=record];
+
+    // --- layer 1: pad, left side (A2 saw pair + organ E3) ---
+    saw_l1 [kind="saw", freq=110];
+    saw_l2 [kind="saw", freq=110.4];
+    org_l  [kind="organ", freq=164.81];
+    m_l1   [kind="mix", label="<A> A | <B> B | <out> out"];
+    body_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl_l [kind="declick", time=0.5];
+    lp_l   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    pad_l  [kind="gain", gain=0.09];
+
+    saw_l1 -> m_l1:A;
+    saw_l2 -> m_l1:B;
+    org_l  -> body_l:B;
+    m_l1:out -> body_l:A;
+    body_l:out -> decl_l;
+    decl_l:out -> lp_l:audio;
+    lp_l:out -> pad_l;
+
+    // --- layer 1: pad, right side (slightly different detune and voicing) ---
+    saw_r1 [kind="saw", freq=109.6];
+    saw_r2 [kind="saw", freq=111.2];
+    org_r  [kind="organ", freq=164.4];
+    m_r1   [kind="mix", label="<A> A | <B> B | <out> out"];
+    body_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl_r [kind="declick", time=0.55];
+    lp_r   [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    pad_r  [kind="gain", gain=0.09];
+
+    saw_r1 -> m_r1:A;
+    saw_r2 -> m_r1:B;
+    org_r  -> body_r:B;
+    m_r1:out -> body_r:A;
+    body_r:out -> decl_r;
+    decl_r:out -> lp_r:audio;
+    lp_r:out -> pad_r;
+
+    // --- slow, independent filter sweeps (control; one per side) ---
+    lfo_l     [kind="sine_lfo", freq=0.05, amp=0.8, offset=0];
+    lfo_l_amt [kind="dc", value=520];
+    lfo_l_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_l_dc  [kind="dc", value=1450];
+    cut_l     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_l_dc    [kind="dc", value=0.9];
+
+    lfo_l:out -> lfo_l_sc:A;
+    lfo_l_amt:out -> lfo_l_sc:B;
+    cut_l_dc:out -> cut_l:A;
+    lfo_l_sc:out -> cut_l:B;
+    cut_l:out -> lp_l:"cut";
+    q_l_dc:out -> lp_l:Q;
+
+    lfo_r     [kind="sine_lfo", freq=0.037, amp=0.7, offset=0];
+    lfo_r_amt [kind="dc", value=470];
+    lfo_r_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_r_dc  [kind="dc", value=1600];
+    cut_r     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_r_dc    [kind="dc", value=0.85];
+
+    lfo_r:out -> lfo_r_sc:A;
+    lfo_r_amt:out -> lfo_r_sc:B;
+    cut_r_dc:out -> cut_r:A;
+    lfo_r_sc:out -> cut_r:B;
+    cut_r:out -> lp_r:"cut";
+    q_r_dc:out -> lp_r:Q;
+
+    // --- layer 2: the unresolved arp motif, 8th notes at 60 BPM (loop 4 s) ---
+    // A4 C5 E5 D5 C5 B4 A4 E5 — the phrase opens upward and stops on E, hanging.
+    arp [kind="sequence", loop=4.0,
+         notes="0,0.45,69,0.3,0.5,0.45,72,0.26,1.0,0.45,76,0.3,1.5,0.45,74,0.26,2.0,0.45,72,0.24,2.5,0.45,71,0.28,3.0,0.45,69,0.26,3.5,0.45,76,0.22",
+         system="arp.system"];
+    arp_decl [kind="declick", time=0.08];
+    arp_lp   [kind="lowpass", freq=2400, q=0.8];
+    arp_g    [kind="gain", gain=0.24];
+
+    arp -> arp_decl;
+    arp_decl -> arp_lp;
+    arp_lp -> arp_g;
+
+    subgraph "arp.system" {
+        in    [kind="input"];
+        osc   [kind="triangle_cv"];
+        tone  [kind="lowpass", freq=2200, q=0.7];
+        voice [kind="output"];
+        in -> osc; osc -> tone; tone -> voice;
+    }
+
+    // --- layer 3: the calm resolution, silent until bar 4 of a 16 s phrase ---
+    // C5 B4 A4 A3 — the leading note falls to the minor third and the root settles.
+    settle [kind="sequence", loop=16.0,
+            notes="12.0,0.9,72,0.22,13.0,0.9,71,0.22,14.0,0.9,69,0.24,15.0,1.0,57,0.26",
+            system="settle.system"];
+    set_decl [kind="declick", time=0.12];
+    set_lp   [kind="lowpass", freq=2000, q=0.7];
+    set_g    [kind="gain", gain=0.11];
+
+    settle -> set_decl;
+    set_decl -> set_lp;
+    set_lp -> set_g;
+
+    subgraph "settle.system" {
+        in    [kind="input"];
+        osc   [kind="sine_cv"];
+        tone  [kind="lowpass", freq=1800, q=0.6];
+        voice [kind="output"];
+        in -> osc; osc -> tone; tone -> voice;
+    }
+
+    // --- weight: a quiet A1 sine ---
+    sub   [kind="sine", freq=55];
+    sub_g [kind="gain", gain=0.05];
+    sub -> sub_g;
+
+    // --- per-side bus: pad + sub + arp + settle ---
+    mix_l  [kind="mix", label="<A> A | <B> B | <out> out"];
+    mix_r  [kind="mix", label="<A> A | <B> B | <out> out"];
+    arp_l  [kind="add", label="<A> A | <B> B | <out> out"];
+    arp_r  [kind="add", label="<A> A | <B> B | <out> out"];
+    full_l [kind="add", label="<A> A | <B> B | <out> out"];
+    full_r [kind="add", label="<A> A | <B> B | <out> out"];
+
+    pad_l:out -> mix_l:A;
+    sub_g:out -> mix_l:B;
+    pad_r:out -> mix_r:A;
+    sub_g:out -> mix_r:B;
+
+    mix_l:out -> arp_l:A;
+    arp_g:out -> arp_l:B;
+    mix_r:out -> arp_r:A;
+    arp_g:out -> arp_r:B;
+
+    arp_l:out -> full_l:A;
+    set_g:out -> full_l:B;
+    arp_r:out -> full_r:A;
+    set_g:out -> full_r:B;
+
+    // --- per-channel DC block, then a shared stereo reverb ---
+    dcb_l [kind="dcblock"];
+    dcb_r [kind="dcblock"];
+    full_l:out -> dcb_l;
+    full_r:out -> dcb_r;
+
+    rev   [kind="reverb_stereo", room=18, time=3.6, damping=0.6,
+           label="<L> L | <R> R | <L> L | <R> R"];
+    wet_l [kind="gain", gain=0.32];
+    wet_r [kind="gain", gain=0.32];
+    dcb_l:out -> rev:L;
+    dcb_r:out -> rev:R;
+    rev:L -> wet_l;
+    rev:R -> wet_r;
+
+    // --- dry + wet, bus trim for headroom, limiter last ---
+    sum_l  [kind="add", label="<A> A | <B> B | <out> out"];
+    sum_r  [kind="add", label="<A> A | <B> B | <out> out"];
+    trim_l [kind="gain", gain=1.5];
+    trim_r [kind="gain", gain=1.5];
+
+    dcb_l:out -> sum_l:A;
+    wet_l:out -> sum_l:B;
+    dcb_r:out -> sum_r:A;
+    wet_r:out -> sum_r:B;
+    sum_l:out -> trim_l;
+    sum_r:out -> trim_r;
+
+    lim [kind="limiter_stereo", attack=0.01, release=0.2,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    trim_l:out -> lim:L;
+    trim_r:out -> lim:R;
+
+    out0 [kind="output", channel=0];
+    out1 [kind="output", channel=1];
+    lim:L -> out0;
+    lim:R -> out1;
+}

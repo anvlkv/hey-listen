@@ -1,0 +1,38 @@
+// Chapter 005 — soft UI tick (~25 ms, mono). An impulse rings three narrow glass
+// resonators instead of starting an oscillator, so the tick is a short, brittle
+// transient with no pitch of its own; a highpass keeps it out of the pad's way and a
+// very short declick rounds the very front. Bright, dry, and quiet.
+digraph {
+    node [shape=record];
+
+    imp [kind="impulse"];
+    r1  [kind="resonator", freq=2650, bandwidth=13];
+    r2  [kind="resonator", freq=3960, bandwidth=20];
+    r3  [kind="resonator", freq=5320, bandwidth=34];
+
+    m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+
+    hp  [kind="highpass", freq=1200, q=0.7];
+    dcl [kind="declick", time=0.0008];
+    gA  [kind="gain", gain=12];
+    gB  [kind="gain", gain=0.1];
+    dcb [kind="dcblock"];
+    lim [kind="limiter", attack=0.002, release=0.05];
+    out [kind="output", channel=0];
+
+    imp -> r1;
+    imp -> r2;
+    imp -> r3;
+    r1:out -> m1:A;
+    r2:out -> m1:B;
+    r3:out -> m2:A;
+    m1:out -> m2:B;
+    m2:out -> hp;
+    hp:out -> dcl;
+    dcl:out -> gA;
+    gA -> gB;
+    gB -> dcb;
+    dcb -> lim;
+    lim -> out;
+}

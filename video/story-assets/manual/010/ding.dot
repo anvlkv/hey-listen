@@ -1,0 +1,56 @@
+// Chapter 010 — pleasant success bell, ~1.1 s. Three plucked partials a fifth apart
+// (D5, D6, A6) give a soft bell chord; a short mono room lets it bloom and fade.
+// Decay stays well under the pluck's self-oscillation point. Output: channel 0.
+digraph {
+    node [shape=record];
+
+    p1 [kind="pluck", freq=587.33, decay=1.8, damping=0.5];
+    p2 [kind="pluck", freq=1174.66, decay=2.2, damping=0.55];
+    p3 [kind="pluck", freq=1760.0, decay=2.6, damping=0.65];
+
+    g1 [kind="gain", gain=1.0];
+    g2 [kind="gain", gain=0.6];
+    g3 [kind="gain", gain=0.32];
+
+    m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+
+    lp   [kind="lowpass", freq=4800, q=0.7];
+    dr   [kind="gain", gain=0.75];
+
+    sp  [kind="split", label="<in> in | <L> L | <R> R"];
+    rv  [kind="reverb_stereo", room=16, time=1.2, damping=0.6,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    jn  [kind="join", label="<L> L | <R> R | <out> out"];
+    wet [kind="gain", gain=0.6];
+
+    lead [kind="declick", time=0.002];
+    bus  [kind="mix", label="<A> A | <B> B | <out> out"];
+    gout [kind="gain", gain=0.75];
+    dcb  [kind="dcblock"];
+    lim  [kind="limiter", attack=0.003, release=0.3];
+    out  [kind="output", channel=0];
+
+    p1 -> g1;
+    p2 -> g2;
+    p3 -> g3;
+    g1 -> m1:A;
+    g2 -> m1:B;
+    g3 -> m2:A;
+    m1:out -> m2:B;
+    m2:out -> lp;
+    lp:out -> lead;
+    lead:out -> dr;
+    lead:out -> sp;
+    sp:L -> rv:L;
+    sp:R -> rv:R;
+    rv:L -> jn:L;
+    rv:R -> jn:R;
+    jn:out -> wet;
+    dr:out -> bus:A;
+    wet:out -> bus:B;
+    bus:out -> gout;
+    gout -> dcb;
+    dcb -> lim;
+    lim -> out;
+}

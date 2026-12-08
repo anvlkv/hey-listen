@@ -1,0 +1,33 @@
+// Chapter 003 — success bell (~1.2 s), mono.
+//
+// Three plucked partials a major chord apart (A5, C#6, E6), each with its own decay
+// so the upper ones die first and the fundamental rings on — a bell, not a chord
+// stab. Pluck is single-shot at t=0, decay kept well under the self-oscillation
+// limit, and a low-pass + limiter keep the strike soft.
+digraph {
+    node [shape=record];
+
+    bell_a [kind="pluck", freq=880, decay=2.6, damping=0.35];
+    bell_b [kind="pluck", freq=1108.7, decay=2.2, damping=0.4];
+    bell_c [kind="pluck", freq=1318.5, decay=1.6, damping=0.45];
+
+    m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    tone [kind="lowpass", freq=3600, q=0.7];
+    dec  [kind="declick", time=0.004];
+    gain [kind="gain", gain=0.5];
+    dcb  [kind="dcblock"];
+    lim  [kind="limiter", attack=0.005, release=0.15];
+    out0 [kind="output", channel=0];
+
+    bell_a -> m1:A;
+    bell_b -> m1:B;
+    bell_c -> m2:A;
+    m1:out -> m2:B;
+    m2:out -> dec;
+    dec -> tone;
+    tone -> gain;
+    gain -> dcb;
+    dcb -> lim;
+    lim -> out0;
+}

@@ -1,0 +1,35 @@
+// Chapter 004 — pleasant success "ding": a soft, bell-like A-major arpeggio of plucked
+// partials (A5, E6, A6) that decays over ~1 s. Declick, gentle lowpass, DC block, limiter.
+digraph {
+    node [shape=record];
+
+    p1 [kind="pluck", freq=880, decay=1.3, damping=0.22];
+    p2 [kind="pluck", freq=1320, decay=1.7, damping=0.35];
+    p3 [kind="pluck", freq=1760, decay=2.1, damping=0.5];
+
+    g1 [kind="gain", gain=0.38];
+    g2 [kind="gain", gain=0.18];
+    g3 [kind="gain", gain=0.10];
+
+    m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+
+    dc  [kind="declick", time=0.004];
+    lp  [kind="lowpass", freq=9000, q=0.6];
+    dcb [kind="dcblock"];
+    lim [kind="limiter", attack=0.002, release=0.08];
+    out [kind="output", channel=0];
+
+    p1 -> g1;
+    p2 -> g2;
+    p3 -> g3;
+    g1:out -> m1:A;
+    g2:out -> m1:B;
+    m1:out -> m2:A;
+    g3:out -> m2:B;
+    m2:out -> dc;
+    dc:out -> lp;
+    lp:out -> dcb;
+    dcb:out -> lim;
+    lim:out -> out;
+}

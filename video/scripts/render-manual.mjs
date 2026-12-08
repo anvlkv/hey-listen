@@ -8,13 +8,23 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, readFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const manifestPath = join(root, "story-assets", "manual", "manifest.json");
 const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+
+/** Where the videos point a viewer who wants the written guide, and the app itself. */
+const SITE_URL = "https://anvlkv.github.io/hey-listen/";
+const MANUAL_URL = `${SITE_URL}docs/`;
+
+/**
+ * Output scale: the composition is authored at 1600×900; 1.2 renders a 1920×1080
+ * deliverable, and the `txt` beside each file carries its Vimeo/YouTube metadata.
+ */
+const OUTPUT_SCALE = "1.2";
 
 if (!manifest.chapters?.length) {
   console.error(
@@ -36,6 +46,17 @@ const bin = candidates.find((path) => existsSync(path)) ?? "remotion";
 const formats = [["mp4", []]];
 if (process.argv.includes("--webm")) formats.push(["webm", ["--codec", "vp9"]]);
 
+/** The upload blurb Vimeo and YouTube take: title, description and the site link. */
+const descriptionFor = (chapter) =>
+  [
+    `Hey Listen — ${chapter.id}: ${chapter.title}`,
+    "",
+    chapter.summary,
+    "",
+    `Written guide: ${MANUAL_URL}`,
+    `Hey Listen: ${SITE_URL}`,
+  ].join("\n");
+
 const chapterArg = process.argv
   .find((argument) => argument.startsWith("--chapter="))
   ?.split("=")[1];
@@ -54,13 +75,24 @@ for (const chapter of chapters) {
     console.log(`[render-manual] ${composition} -> ${output}`);
     execFileSync(
       bin,
-      ["render", "src/index.ts", composition, output, ...extra, "--overwrite"],
+      [
+        "render",
+        "src/index.ts",
+        composition,
+        output,
+        `--scale=${OUTPUT_SCALE}`,
+        ...extra,
+        "--overwrite",
+      ],
       {
         cwd: root,
         stdio: "inherit",
       },
     );
   }
+  const descriptionPath = join(media, `manual-${chapter.id}.txt`);
+  await writeFile(descriptionPath, `${descriptionFor(chapter)}\n`, "utf8");
+  console.log(`[render-manual] description -> ${descriptionPath}`);
 }
 
 console.log(

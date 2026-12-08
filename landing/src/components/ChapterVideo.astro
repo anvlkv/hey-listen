@@ -1,0 +1,45 @@
+---
+import { runtime, type ChapterFilm } from "../lib/videos";
+
+interface Props {
+  film: ChapterFilm;
+  /** The chapter's title, for the frame's accessible name. */
+  title: string;
+}
+
+const { film, title } = Astro.props;
+
+/**
+ * A chapter's walkthrough film, above its text.
+ *
+ * Nothing autoplays: the films carry a soundtrack, and a viewer arriving on a
+ * page should choose to start one. Vimeo's own poster is the thumbnail, so the
+ * frame is never an empty black box.
+ */
+const embed = `https://player.vimeo.com/video/${film.vimeoId}?${new URLSearchParams({
+  dnt: "1",
+  title: "0",
+  byline: "0",
+  portrait: "0",
+  color: "ff5aa8",
+}).toString()}`;
+---
+
+<figure class="chapter-film">
+  <div class="chapter-film__frame">
+    <iframe
+      src={embed}
+      title={`${title} — video walkthrough`}
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <figcaption class="chapter-film__caption">
+    <span class="chapter-film__label">Video walkthrough</span>
+    <span class="chapter-film__meta">
+      {runtime(film.seconds)} ·
+      <a href={`https://vimeo.com/${film.vimeoId}`} rel="noopener">Watch on Vimeo</a>
+    </span>
+  </figcaption>
+</figure>

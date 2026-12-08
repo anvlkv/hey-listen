@@ -1,0 +1,27 @@
+// Chapter 008 — success bell (mono, channel 0).
+//
+// Two Karplus–Strong plucks a fifth apart (A5 + E6) with light damping give a short,
+// bell-like ring (~1 s) for a completed action. Low gain, then low-passed so the top
+// partials soften rather than bite.
+digraph {
+    node [shape=record];
+
+    p1   [kind="pluck", freq=880.0, decay=2.3, damping=0.22];
+    p2   [kind="pluck", freq=1320.0, decay=2.1, damping=0.30];
+    m    [kind="mix", label="<A> A | <B> B | <out> out"];
+    decl [kind="declick", time=0.003];
+    lp   [kind="lowpass", freq=4200, q=0.6];
+    g    [kind="gain", gain=0.30];
+    dcb  [kind="dcblock"];
+    lim  [kind="limiter"];
+    out  [kind="output", channel=0];
+
+    p1 -> m:A;
+    p2 -> m:B;
+    m:out -> decl;
+    decl -> lp;
+    lp -> g;
+    g -> dcb;
+    dcb -> lim;
+    lim -> out;
+}

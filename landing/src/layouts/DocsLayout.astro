@@ -1,8 +1,11 @@
 ---
 import BaseLayout from "./BaseLayout.astro";
 import HelpLayout from "./HelpLayout.astro";
+import ChapterVideo from "../components/ChapterVideo.astro";
 import type { DocNavItem } from "../lib/docs";
+import { chapterNumber } from "../lib/docs";
 import { link } from "../lib/site";
+import { chapterFilm } from "../lib/videos";
 
 interface Heading {
   depth: number;
@@ -36,6 +39,12 @@ const agentPages = nav.filter((item) => item.group === "agent");
 /** The in-app build (`npm run help`) drops the landing's chrome: it is a reader window. */
 const help = import.meta.env.PUBLIC_HELP === "1";
 const Layout = help ? HelpLayout : BaseLayout;
+
+/**
+ * The chapter's walkthrough film. Only the published site embeds it: the in-app
+ * manual is the offline copy, so it must not reach for Vimeo.
+ */
+const film = help ? undefined : chapterFilm(chapterNumber(current));
 ---
 
 <Layout title={`${title} — Hey Listen manual`} description={description}>
@@ -121,6 +130,8 @@ const Layout = help ? HelpLayout : BaseLayout;
         <p class="eyebrow">Manual</p>
         <h1>{title}</h1>
       </header>
+
+      {film && <ChapterVideo film={film} title={title} />}
 
       <div class="prose">
         <slot />

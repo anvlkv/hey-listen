@@ -1,0 +1,161 @@
+// Chapter 003 — "Frame the question on the Timeline" — framing bed (stereo).
+//
+// Order and precision: a metronome you can count. A soft triangle pulse on the
+// quarter (90 BPM, loop 5.333 s) sets the grid; a sine arpeggio in eighths walks
+// A-minor pentatonic inside it. Under both, a wide two-sided pad whose low-pass
+// opens monotonically over a ~55 s ramp — the "slowly opening" frame, no wobble.
+// Key A minor, 90 BPM. Two independent pad sides (different detune, chorus, cutoff)
+// plus a stereo reverb keep the channels decorrelated. Peaks stay ≥ 3 dBFS low.
+digraph {
+    node [shape=record];
+
+    // --- rhythm: metronomic pulse, quarter notes at 90 BPM (loop 5.333 s) ---
+    pulse [kind="sequence", loop=5.333333,
+           notes="0,0.22,45,0.7,0.667,0.2,45,0.45,1.333,0.2,45,0.46,2,0.22,45,0.66,2.667,0.2,45,0.45,3.333,0.2,45,0.46,4,0.22,45,0.66,4.667,0.2,45,0.45",
+           system="pulse.system"];
+    pulse_g [kind="gain", gain=0.28];
+    pulse -> pulse_g;
+
+    subgraph "pulse.system" {
+        in   [kind="input"];
+        body [kind="triangle_cv"];
+        tone [kind="lowpass", freq=1200, q=0.7];
+        voice [kind="output"];
+        in -> body; body -> tone; tone -> voice;
+    }
+
+    // --- melody: eighth-note arpeggio, A minor pentatonic (same 5.333 s loop) ---
+    arp [kind="sequence", loop=5.333333,
+         notes="0,0.29,57,0.4,0.333,0.29,60,0.32,0.667,0.29,64,0.36,1,0.29,60,0.32,1.333,0.29,57,0.3,1.667,0.29,60,0.34,2,0.29,64,0.4,2.333,0.29,67,0.34,2.667,0.29,69,0.4,3,0.29,67,0.34,3.333,0.29,64,0.34,3.667,0.29,60,0.32,4,0.29,57,0.34,4.333,0.29,60,0.36,4.667,0.29,64,0.34,5,0.29,67,0.4",
+         system="arp.system"];
+    arp_lp [kind="lowpass", freq=2400, q=0.8];
+    arp_g  [kind="gain", gain=0.12];
+    arp -> arp_lp;
+    arp_lp -> arp_g;
+
+    subgraph "arp.system" {
+        in    [kind="input"];
+        osc   [kind="sine_cv"];
+        tone  [kind="lowpass", freq=1800, q=0.6];
+        voice [kind="output"];
+        in -> osc; osc -> tone; tone -> voice;
+    }
+
+    // --- pad, left: two detuned saws + organ, slow mono opening ramp ---
+    pl1 [kind="saw", freq=110];
+    pl2 [kind="saw", freq=110.35];
+    pl3 [kind="organ", freq=220];
+    plm1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    plm2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pld  [kind="declick", time=0.6];
+    plf  [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    plc  [kind="chorus", separation=0.02, variation=0.006, rate=0.08];
+    plg  [kind="gain", gain=0.13];
+
+    pl1 -> plm1:A; pl2 -> plm1:B; pl3 -> plm2:A;
+    plm1:out -> plm2:B;
+    plm2:out -> pld;
+    pld -> plf:audio;
+    plf:out -> plc;
+    plc -> plg;
+
+    // --- pad, right: a different detune/chorus/cutoff so the sides differ ---
+    pr1 [kind="saw", freq=109.7];
+    pr2 [kind="saw", freq=110.6];
+    pr3 [kind="organ", freq=219.4];
+    prm1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    prm2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    prd  [kind="declick", time=0.75];
+    prf  [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    prc  [kind="chorus", separation=0.024, variation=0.007, rate=0.11];
+    prg  [kind="gain", gain=0.13];
+
+    pr1 -> prm1:A; pr2 -> prm1:B; pr3 -> prm2:A;
+    prm1:out -> prm2:B;
+    prm2:out -> prd;
+    prd -> prf:audio;
+    prf:out -> prc;
+    prc -> prg;
+
+    // --- the frame opening: one 0→1 ramp, scaled to Hz per side ---
+    open_ramp [kind="ramp", freq=0.018];
+    open_amt  [kind="dc", value=750];
+    open_sc   [kind="multiply", label="<A> A | <B> B | <out> out"];
+    open_ramp:out -> open_sc:A;
+    open_amt:out -> open_sc:B;
+
+    cut_l_base [kind="dc", value=700];
+    cut_l      [kind="add", label="<A> A | <B> B | <out> out"];
+    q_l        [kind="dc", value=1.0];
+    cut_l_base:out -> cut_l:A;
+    open_sc:out -> cut_l:B;
+    cut_l:out -> plf:"cut";
+    q_l:out -> plf:Q;
+
+    cut_r_base [kind="dc", value=760];
+    cut_r      [kind="add", label="<A> A | <B> B | <out> out"];
+    q_r        [kind="dc", value=0.9];
+    cut_r_base:out -> cut_r:A;
+    open_sc:out -> cut_r:B;
+    cut_r:out -> prf:"cut";
+    q_r:out -> prf:Q;
+
+    // --- weight: a quiet A1 sine under the pad's A2 ---
+    sub   [kind="sine", freq=55];
+    sub_g [kind="gain", gain=0.06];
+    sub -> sub_g;
+
+    // --- bus: pad + sub per side, then the two mono rhythm layers ---
+    mix_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    mix_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    plg:out -> mix_l:A;
+    sub_g:out -> mix_l:B;
+    prg:out -> mix_r:A;
+    sub_g:out -> mix_r:B;
+
+    arp_l [kind="add", label="<A> A | <B> B | <out> out"];
+    arp_r [kind="add", label="<A> A | <B> B | <out> out"];
+    mix_l:out -> arp_l:A;
+    arp_g:out -> arp_l:B;
+    mix_r:out -> arp_r:A;
+    arp_g:out -> arp_r:B;
+
+    rhy_l [kind="add", label="<A> A | <B> B | <out> out"];
+    rhy_r [kind="add", label="<A> A | <B> B | <out> out"];
+    arp_l:out -> rhy_l:A;
+    pulse_g:out -> rhy_l:B;
+    arp_r:out -> rhy_r:A;
+    pulse_g:out -> rhy_r:B;
+
+    // --- hygiene: DC block per channel, wet reverb, limiter last ---
+    dcb_l [kind="dcblock"];
+    dcb_r [kind="dcblock"];
+    rhy_l:out -> dcb_l;
+    rhy_r:out -> dcb_r;
+
+    rev [kind="reverb_stereo", room=20, time=4.0, damping=0.5,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    wet_l [kind="gain", gain=0.35];
+    wet_r [kind="gain", gain=0.35];
+    dcb_l:out -> rev:L;
+    dcb_r:out -> rev:R;
+    rev:L -> wet_l;
+    rev:R -> wet_r;
+
+    sum_l [kind="add", label="<A> A | <B> B | <out> out"];
+    sum_r [kind="add", label="<A> A | <B> B | <out> out"];
+    dcb_l:out -> sum_l:A;
+    wet_l:out -> sum_l:B;
+    dcb_r:out -> sum_r:A;
+    wet_r:out -> sum_r:B;
+
+    lim [kind="limiter_stereo", attack=0.01, release=0.2,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    sum_l:out -> lim:L;
+    sum_r:out -> lim:R;
+
+    out0 [kind="output", channel=0];
+    out1 [kind="output", channel=1];
+    lim:L -> out0;
+    lim:R -> out1;
+}

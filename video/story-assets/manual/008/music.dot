@@ -1,0 +1,160 @@
+// Chapter 008 — "Listen, and drive by keyboard" (stereo bed).
+//
+// Listening/groove: a soft D-minor pad (an open D–A fifth coloured with F) sits under a
+// gentle walking-bass figure — four quarter notes at 80 BPM (loop 3.0 s) walking
+// D–F–A–C. The pad is genuinely stereo: each side is detuned differently and has its own
+// slow filter sweep, so the two channels are decorrelated (a peak difference between
+// them proves it). Conservative gains, a quiet sub, and a final limiter keep peaks well
+// below 0 dBFS.
+digraph {
+    node [shape=record];
+
+    // --- walking bass: D2 F2 A2 C3, quarter notes at 80 BPM (loop 3.0 s) ---
+    bass [kind="sequence", loop=3.0,
+          notes="0,0.7,38,0.8,0.75,0.7,41,0.75,1.5,0.7,45,0.8,2.25,0.7,48,0.78",
+          system="bass.system"];
+
+    subgraph "bass.system" {
+        in    [kind="input"];
+        osc   [kind="triangle_cv"];
+        tone  [kind="lowpass", freq=620, q=0.7];
+        voice [kind="output"];
+        in -> osc;
+        osc -> tone;
+        tone -> voice;
+    }
+
+    bass_decl [kind="declick", time=0.05];
+    bass_lp   [kind="lowpass", freq=420, q=0.8];
+    bass_g    [kind="gain", gain=0.16];
+    bass -> bass_decl;
+    bass_decl -> bass_lp;
+    bass_lp -> bass_g;
+
+    // --- pad left: detuned D3 saws + A3 triangle + F3 organ, slow sweep ---
+    pl_s1 [kind="saw", freq=146.83];
+    pl_s2 [kind="saw", freq=147.5];
+    pl_t  [kind="triangle", freq=220.0];
+    pl_o  [kind="organ", freq=174.61];
+    pl_m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pl_m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pl_m3 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pl_decl [kind="declick", time=0.3];
+    pl_lp [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    pl_cho [kind="chorus", separation=0.020, variation=0.006, rate=0.08];
+    pl_g  [kind="gain", gain=0.11];
+
+    pl_s1 -> pl_m1:A;
+    pl_s2 -> pl_m1:B;
+    pl_m1:out -> pl_m2:A;
+    pl_t -> pl_m2:B;
+    pl_m2:out -> pl_m3:A;
+    pl_o -> pl_m3:B;
+    pl_m3:out -> pl_decl;
+    pl_decl:out -> pl_lp:audio;
+    pl_lp:out -> pl_cho;
+    pl_cho:out -> pl_g;
+
+    // --- pad right: same chord, different detune + sweep phase ---
+    pr_s1 [kind="saw", freq=146.3];
+    pr_s2 [kind="saw", freq=147.9];
+    pr_t  [kind="triangle", freq=219.3];
+    pr_o  [kind="organ", freq=174.0];
+    pr_m1 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pr_m2 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pr_m3 [kind="mix", label="<A> A | <B> B | <out> out"];
+    pr_decl [kind="declick", time=0.4];
+    pr_lp [kind="lowpass_cv", label="<audio> audio | <cut> cut | <Q> Q | <out> out"];
+    pr_cho [kind="chorus", separation=0.026, variation=0.007, rate=0.11];
+    pr_g  [kind="gain", gain=0.11];
+
+    pr_s1 -> pr_m1:A;
+    pr_s2 -> pr_m1:B;
+    pr_m1:out -> pr_m2:A;
+    pr_t -> pr_m2:B;
+    pr_m2:out -> pr_m3:A;
+    pr_o -> pr_m3:B;
+    pr_m3:out -> pr_decl;
+    pr_decl:out -> pr_lp:audio;
+    pr_lp:out -> pr_cho;
+    pr_cho:out -> pr_g;
+
+    // --- slow filter sweeps (sine_lfo is ±amp, scale by dc then add a base) ---
+    lfo_pl     [kind="sine_lfo", freq=0.05, amp=0.7, offset=0];
+    lfo_pl_amt [kind="dc", value=380];
+    lfo_pl_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_pl_dc  [kind="dc", value=1500];
+    cut_pl     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_pl_dc    [kind="dc", value=0.9];
+    lfo_pl:out -> lfo_pl_sc:A;
+    lfo_pl_amt:out -> lfo_pl_sc:B;
+    cut_pl_dc:out -> cut_pl:A;
+    lfo_pl_sc:out -> cut_pl:B;
+    cut_pl:out -> pl_lp:"cut";
+    q_pl_dc:out -> pl_lp:Q;
+
+    lfo_pr     [kind="sine_lfo", freq=0.063, amp=0.65, offset=0];
+    lfo_pr_amt [kind="dc", value=350];
+    lfo_pr_sc  [kind="multiply", label="<A> A | <B> B | <out> out"];
+    cut_pr_dc  [kind="dc", value=1620];
+    cut_pr     [kind="add", label="<A> A | <B> B | <out> out"];
+    q_pr_dc    [kind="dc", value=0.85];
+    lfo_pr:out -> lfo_pr_sc:A;
+    lfo_pr_amt:out -> lfo_pr_sc:B;
+    cut_pr_dc:out -> cut_pr:A;
+    lfo_pr_sc:out -> cut_pr:B;
+    cut_pr:out -> pr_lp:"cut";
+    q_pr_dc:out -> pr_lp:Q;
+
+    // --- sub: a quiet D2 for weight, shared by both sides ---
+    sub   [kind="sine", freq=73.42];
+    sub_g [kind="gain", gain=0.05];
+    sub -> sub_g;
+
+    // --- bus: pad + bass per side, then the shared sub ---
+    mix_l [kind="mix", label="<A> A | <B> B | <out> out"];
+    mix_r [kind="mix", label="<A> A | <B> B | <out> out"];
+    pl_g:out -> mix_l:A;
+    bass_g:out -> mix_l:B;
+    pr_g:out -> mix_r:A;
+    bass_g:out -> mix_r:B;
+
+    bus_l [kind="add", label="<A> A | <B> B | <out> out"];
+    bus_r [kind="add", label="<A> A | <B> B | <out> out"];
+    mix_l:out -> bus_l:A;
+    sub_g:out -> bus_l:B;
+    mix_r:out -> bus_r:A;
+    sub_g:out -> bus_r:B;
+
+    dcb_l [kind="dcblock"];
+    dcb_r [kind="dcblock"];
+    bus_l:out -> dcb_l;
+    bus_r:out -> dcb_r;
+
+    // --- wet reverb on the bus, then dry + wet, limiter last ---
+    rev [kind="reverb_stereo", room=22, time=4.0, damping=0.6,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    wet_l [kind="gain", gain=0.35];
+    wet_r [kind="gain", gain=0.35];
+    dcb_l:out -> rev:L;
+    dcb_r:out -> rev:R;
+    rev:L -> wet_l;
+    rev:R -> wet_r;
+
+    sum_l [kind="add", label="<A> A | <B> B | <out> out"];
+    sum_r [kind="add", label="<A> A | <B> B | <out> out"];
+    dcb_l:out -> sum_l:A;
+    wet_l:out -> sum_l:B;
+    dcb_r:out -> sum_r:A;
+    wet_r:out -> sum_r:B;
+
+    lim [kind="limiter_stereo", attack=0.01, release=0.2,
+         label="<L> L | <R> R | <L> L | <R> R"];
+    sum_l:out -> lim:L;
+    sum_r:out -> lim:R;
+
+    out0 [kind="output", channel=0];
+    out1 [kind="output", channel=1];
+    lim:L -> out0;
+    lim:R -> out1;
+}
