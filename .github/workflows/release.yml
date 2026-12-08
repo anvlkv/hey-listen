@@ -95,7 +95,17 @@ jobs:
         with:
           tagName: ${{ github.event.inputs.tag || github.ref_name }}
           releaseName: "Hey Listen v__VERSION__"
-          releaseBody: "Download the bundle for your platform below."
+          # The macOS builds are neither signed nor notarised, so Gatekeeper blocks the
+          # first launch. This note has to travel with every release; the tagged release
+          # notes on GitHub are kept in step by hand (`gh release edit <tag>`).
+          releaseBody: |
+            Download the bundle for your platform below.
+
+            > **macOS: the app is unsigned and not notarised yet.** On first launch
+            > macOS blocks it ("Apple could not verify … is free of malware that may
+            > harm your Mac"). To open it anyway, allow it in System Settings →
+            > Privacy & Security, as described by Apple:
+            > https://support.apple.com/en-gb/guide/mac-help/mh40616/mac
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
