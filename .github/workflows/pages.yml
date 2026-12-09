@@ -25,9 +25,9 @@ jobs:
     name: Build landing/
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
@@ -35,7 +35,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
       # Astro reads the manual, roadmap and acknowledgements straight from the repo,
       # copies the manual screenshots into `landing/public/manual-assets/` and reads
@@ -43,7 +43,7 @@ jobs:
       - name: Build the landing
         run: npm run build:landing
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: landing/dist
 
@@ -57,4 +57,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
