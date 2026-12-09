@@ -32,6 +32,9 @@ Every analysis and comparison is written when it starts and finishes, with its e
 time and outcome, and repeats while it is still running — so a slow run is identifiable
 instead of silent.
 
+The log is one file, capped at about 2 MB: when it reaches that size it is started over
+rather than keeping dated archives, so it never grows without bound.
+
 ## Advanced — themes as files
 
 - **Import** a `.heyltheme` file to add one, **export** the current theme to share it,

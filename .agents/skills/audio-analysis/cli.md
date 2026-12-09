@@ -5,8 +5,8 @@ there is no tool to "call" it. It runs the engine over files with no window, pri
 JSON object per file/tool. Deterministic. Logs go to **stderr**, so **stdout is pure JSONL**.
 
 ```text
-hey-listen [OPTIONS] [FILE.heyl]
-hey-listen <COMMAND>
+hey-listen-cli <COMMAND>
+hey-listen-cli --mcp [--follow]
 
 Commands:
   analyzers [ID] [--json]   catalog, or one analyzer's options + summary keys
@@ -17,10 +17,15 @@ Commands:
   compare A.heyl B.heyl     diff one analyzer across two saved projects (--save writes it)
   project OUT.heyl          build a project from a source + setup + tabs, no window
 
-Options:
-  -m, --mcp      run the stdio MCP entry instead of the GUI
-      --headless (with --mcp) force the core-native headless MCP server
+MCP mode:
+  --mcp          run the headless stdio MCP server instead of a batch command
+  --follow       (with --mcp) trace each tools/call on stderr
 ```
+
+`--mcp` and `--follow` are scanned before the batch parser, so they do not appear in
+`--help`. In that mode stdout is the JSON-RPC stream and stderr stays free for the optional
+trace; the process never launches, bridges to, or reaches the GUI. See
+[`mcp.md`](mcp.md) for the tool surface.
 
 ## `analyze <FILE>...`
 

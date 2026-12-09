@@ -41,9 +41,10 @@ project — if a project is open in the app, use the MCP tools.
 
 | Need | Use |
 | --- | --- |
-| Drive the live window; tabs/UI follow | MCP **bridge** |
+| Drive the live window; tabs/UI follow | MCP **bridge**, *Follow agent actions* on |
+| Compute without touching the open project | MCP **bridge**, *Follow agent actions* off (detached) |
 | Lay analyzers out as a grid (not just tabs) | MCP **bridge** — `open_tool { position }`, app-only |
-| Analyze files, nothing open | MCP **headless** (auto-fallback) |
+| Analyze files with no app | MCP **headless** — `hey-listen-cli --mcp` |
 | Build a `.heyl` (source, setup, tabs, annotations) | MCP headless `save_project`, or CLI `project` |
 | Compare two projects | MCP `compare_analysis`, or CLI `compare` |
 | Bulk-analyze files (shell/CI) | **Batch CLI** (run in a terminal) |

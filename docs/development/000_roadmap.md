@@ -265,7 +265,7 @@ clap help and catalog hints.
 ### M45.E — `audio-analysis` skill ✅
 Correct the channel default and document the synth gotchas, stereo check and render cost.
 
-## M46 — CLI / GUI / MCP process separation (planned)
+## M46 — CLI / GUI / MCP process separation ✅
 Three processes, one role each: the GUI binary never runs a stdio entry (the latent launch
 bug), `hey-listen-cli --mcp` is the headless server (`--follow` adds a stderr trace),
 `heylisten-mcp` is a pure stdio ⇄ loopback bridge, and the GUI's popover gains a *Follow

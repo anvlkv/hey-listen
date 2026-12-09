@@ -198,13 +198,14 @@ const tree = `hey-listen/
       >
         <p>
           Turn on the MCP server and an agent can open sources, run analyses, preview,
-          annotate, compare, and export on the window you're watching. The same engine
-          runs headless in <code>hey-listen-cli</code>.
+          annotate, compare, and export. Leave <em>Follow agent actions</em> on and every
+          call lands on the window you're watching; turn it off for a detached session.
+          The same engine runs headless in <code>hey-listen-cli</code>.
         </p>
         <ul class="points">
-          <li>The window follows the agent's calls.</li>
+          <li>Follow the agent in the window, or let it run detached.</li>
+          <li>Two entries: the app bridge or a headless CLI server.</li>
           <li>Ask for a summary, a preview, or the full data.</li>
-          <li>A one-off run can skip touching your setup.</li>
         </ul>
         <p><a class="text-link" href={link("docs/")}>The manual's agent and command-line sections →</a></p>
 
@@ -224,8 +225,9 @@ const tree = `hey-listen/
             <pre><code>{mcpSnippet}</code></pre>
           </div>
           <p class="code-note">
-            Copy the exact snippet from the app's MCP control. The command path depends
-            on your install.
+            Copy the exact snippet from the app's MCP control — it switches between the
+            <code>heylisten-mcp</code> bridge and <code>hey-listen-cli --mcp</code>. The
+            command path depends on your install.
           </p>
         </div>
       </FeatureSection>

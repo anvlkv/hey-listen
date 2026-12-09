@@ -6,22 +6,31 @@ one.
 
 ## Entry points
 
-- **App binary with `--mcp`** — preferred on macOS/Linux. No window.
-- **`heylisten-mcp`** — console binary; required on Windows release and GUI-less hosts.
-  `--headless` (with `--mcp`) forces headless, skipping the app probe.
+Three processes, one job each — the GUI binary is **never** a stdio entry.
 
-Turn the server on in the Toolbar **MCP** popover; its **Copy** button gives the
-`mcpServers` JSON to paste into your client.
+- **`heylisten-mcp`** — a pure stdio ⇄ loopback **bridge** to the running app. Turn the
+  server on in the Toolbar **MCP** popover first; the bridge errors with *"enable MCP in
+  Hey Listen first"* when nothing is serving.
+- **`hey-listen-cli --mcp`** — a **headless** stdio server with no GUI. Add `--follow` for a
+  human-readable trace of each `tools/call` on **stderr** (stdout stays the JSON-RPC
+  stream). It never launches, bridges to, or follows the app.
 
-## Bridge vs headless
+The popover's **Client config** segment switches between the two snippets, and its **Copy**
+button writes the matching `mcpServers` JSON (with the absolute binary path) to the
+clipboard.
 
-- **App running + MCP on** → each `tools/call` runs through the same stores/commands the UI
-  uses; the UI follows (`open_tool` opens a tab — its optional `position` splits the
-  Workbench into a grid — `open_audio_file` replaces the timeline).
-- **No app** → falls back to a **core-native headless** server (no window), covering the
-  compute subset.
+## Follow or detached (the app)
 
-`get_state.server.mode` reports `bridge` or `headless`.
+- **Follow agent actions ON** (default) → each `tools/call` runs through the same
+  stores/commands the UI uses; the UI follows (`open_tool` opens a tab — its optional
+  `position` splits the Workbench into a grid — `open_audio_file` replaces the timeline).
+- **Follow OFF** → the session is **detached**: a per-connection headless engine that never
+  touches the loaded project or window. The compute and project-file tools work; app-only
+  tools (live preview, annotations, chart export, Workbench layout) answer *"requires the
+  app"*, and the window never reacts.
+
+`get_state.server.mode` reports `bridge` (the app, either follow setting) or `headless`
+(`hey-listen-cli --mcp`).
 
 ## Tool inventory
 
