@@ -11,18 +11,7 @@
   },
   "plugins": {
     "cli": {
-      "description": "Hey Listen — audio analysis workbench",
-      "args": [
-        {
-          "name": "mcp",
-          "short": "m",
-          "description": "Run the stdio MCP entry instead of the GUI: a running, MCP-enabled app serves the tools; with no app, run `--headless` for the core-native server"
-        },
-        {
-          "name": "headless",
-          "description": "Force the core-native headless MCP server (no window)"
-        }
-      ]
+      "description": "Hey Listen — audio analysis workbench"
     },
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEFCMTdCNTRBNUY2NkVERTMKUldUajdXWmZTclVYcTZWRTFmbDBEeHozbi94d0dzT3ExenhJd1VZNmR1RnpiVjJzWkFUb3pUL3Q",
@@ -55,7 +44,7 @@
     "targets": "all",
     "category": "Music",
     "shortDescription": "Audio analysis workbench: capture, filter, and analyze audio.",
-    "externalBin": ["binaries/hey-listen-cli"],
+    "externalBin": ["binaries/hey-listen-cli", "binaries/heylisten-mcp"],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

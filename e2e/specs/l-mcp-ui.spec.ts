@@ -66,8 +66,16 @@ describe("L. MCP control surface", () => {
     const snippet = await textOf(SEL.mcpSnippet);
     expect(snippet).toContain("mcpServers");
     expect(snippet).toContain("hey-listen");
-    expect(snippet).toContain("--mcp");
     expect(snippet).toContain("command");
+    // The default entry is the bridge (reaches the running app), not the headless CLI.
+    expect(snippet).toContain("heylisten-mcp");
+    expect(snippet).not.toContain("--mcp");
+
+    // The CLI entry is the headless server (`--mcp`).
+    await click(SEL.mcpEntryCli);
+    const cliSnippet = await textOf(SEL.mcpSnippet);
+    expect(cliSnippet).toContain("hey-listen-cli");
+    expect(cliSnippet).toContain("--mcp");
   });
 
   it("L2 — the toggle drives the server, and the status line follows", async () => {

@@ -1,8 +1,8 @@
-//! Integration test for the headless MCP server (`heylisten-mcp --headless`).
+//! Integration test for the headless MCP server (`hey-listen-cli --mcp`).
 //!
 //! Spawns the real binary, speaks newline-delimited MCP over its stdio, and drives
 //! the compute subset end to end: initialize → open an audio file → run an analyzer.
-//! This is the "no app, just the CLI" path described in.
+//! This is the "no app, just the CLI" path (the GUI-free console entry).
 
 use std::io::{BufRead, BufReader, Write};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
@@ -24,13 +24,13 @@ struct Client {
 
 impl Client {
     fn spawn() -> Self {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_heylisten-mcp"))
-            .arg("--headless")
+        let mut child = Command::new(env!("CARGO_BIN_EXE_hey-listen-cli"))
+            .arg("--mcp")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::null())
             .spawn()
-            .expect("spawn heylisten-mcp");
+            .expect("spawn hey-listen-cli");
         let stdin = child.stdin.take().unwrap();
         let stdout = BufReader::new(child.stdout.take().unwrap());
         Self {

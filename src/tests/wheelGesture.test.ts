@@ -1,12 +1,15 @@
-import { expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import {
+  WHEEL_FALLBACK_MS,
   WHEEL_LINE_PX,
   WHEEL_PAGE_PX,
   WHEEL_ZOOM_CLAMP_PX,
   WHEEL_ZOOM_RATE,
+  createWheelGesture,
   wheelIntent,
   wheelPixels,
   wheelZoomFactor,
+  type WheelGesture,
 } from "../lib/wheelGesture";
 
 /**
@@ -55,4 +58,64 @@ it("scales the zoom exponentially and clamps a runaway delta", () => {
   // Past the clamp, a bigger delta cannot zoom harder.
   expect(wheelZoomFactor(WHEEL_ZOOM_CLAMP_PX * 10)).toBe(wheelZoomFactor(WHEEL_ZOOM_CLAMP_PX));
   expect(wheelZoomFactor(-WHEEL_ZOOM_CLAMP_PX * 10)).toBe(wheelZoomFactor(-WHEEL_ZOOM_CLAMP_PX));
+});
+
+/** A minimal vertical `wheel` event for the stateful wrapper (plain object, no DOM). */
+function wheelEvent(deltaY: number): WheelEvent {
+  return {
+    deltaX: 0,
+    deltaY,
+    deltaMode: 0,
+    shiftKey: false,
+    ctrlKey: false,
+    metaKey: false,
+    clientX: 10,
+    clientY: 20,
+    preventDefault() {},
+  } as unknown as WheelEvent;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.useRealTimers();
+});
+
+it("lands a burst even when no frame ever comes (an occluded window)", () => {
+  // WebKit suspends requestAnimationFrame for an occluded window (the norm under E2E/CI),
+  // so the frame must not be the only flush: the timer lands the latest burst.
+  vi.useFakeTimers();
+  vi.stubGlobal("requestAnimationFrame", () => 1);
+  const applied: WheelGesture[] = [];
+  let now = 0;
+  vi.stubGlobal("performance", { now: () => now });
+  const gesture = createWheelGesture({ apply: (g) => applied.push(g) });
+
+  gesture.wheel(wheelEvent(-30));
+  expect(applied).toEqual([]);
+  now += WHEEL_FALLBACK_MS;
+  vi.advanceTimersByTime(WHEEL_FALLBACK_MS);
+  expect(applied).toHaveLength(1);
+  expect(applied[0]).toMatchObject({ kind: "zoom" });
+});
+
+it("flushes one frame's burst once, cancelling the fallback timer", () => {
+  vi.useFakeTimers();
+  const frames: FrameRequestCallback[] = [];
+  vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+    frames.push(cb);
+    return frames.length;
+  });
+  const applied: WheelGesture[] = [];
+  vi.stubGlobal("performance", { now: () => 0 });
+  const gesture = createWheelGesture({ apply: (g) => applied.push(g) });
+
+  gesture.wheel(wheelEvent(-10));
+  gesture.wheel(wheelEvent(-10));
+  // One frame per burst, not one per event.
+  expect(frames).toHaveLength(1);
+  frames.pop()!(0);
+  expect(applied).toHaveLength(1);
+  // The frame won; the fallback timer finds nothing left to land.
+  vi.advanceTimersByTime(WHEEL_FALLBACK_MS);
+  expect(applied).toHaveLength(1);
 });

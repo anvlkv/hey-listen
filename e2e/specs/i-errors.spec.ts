@@ -33,6 +33,7 @@ import {
   prepareSynthSource,
 } from "../support/helpers.ts";
 import { FIXTURES } from "../support/fixtures.ts";
+import { stubPreview } from "../support/transport.ts";
 import { appLogPath, expectLogErrors } from "../support/logs.ts";
 import { invokeCore } from "../support/ipc.ts";
 import { closeCurrentWindow, windowLabels } from "../support/windows.ts";
@@ -269,6 +270,9 @@ describe("I. Errors & warnings", () => {
 
     // The device-dependent region load fails (the real command does on a runner with
     // no audio output device; force it here so the case is deterministic everywhere).
+    // Keep the frontend clock client-side too: the app is shared across spec files, so a
+    // stale core cursor from an earlier real preview must not pin the playhead.
+    await mockReturn("preview_position", null);
     await mockReject("preview_region", "preview rejected (mock)");
     const preview = await $(SEL.timelinePreview);
     await preview.click();
@@ -286,7 +290,7 @@ describe("I. Errors & warnings", () => {
 
     // Retrying against a working device boundary clears the error and plays.
     await restoreMocks();
-    await mockReturn("preview_region", null);
+    await stubPreview();
     await preview.click();
     await waitFor(
       async () => (await count(SEL.toolbarPreviewError)) === 0,

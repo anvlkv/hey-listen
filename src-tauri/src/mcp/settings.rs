@@ -27,6 +27,13 @@ use super::{server, DEFAULT_PORT};
 
 const KEY_ENABLED: &str = "enabled";
 const KEY_PORT: &str = "port";
+const KEY_FOLLOW: &str = "follow";
+
+/// `follow` defaults **on**, so an existing store without the key keeps today's
+/// behaviour (the agent drives the focused window).
+fn default_follow() -> bool {
+    true
+}
 
 /// How long [`McpController::stop`] waits for the wake connection it uses to interrupt
 /// the accept loop's parked `accept()`.
@@ -42,6 +49,10 @@ pub struct McpConfig {
     /// The preferred loopback port (default [`DEFAULT_PORT`]); `0` means "any free
     /// port".
     pub port: u16,
+    /// Whether an agent session follows this window's live project. Default **on**;
+    /// off serves a detached [`super::dispatch::HeadlessSession`] instead.
+    #[serde(default = "default_follow")]
+    pub follow: bool,
 }
 
 impl Default for McpConfig {
@@ -49,6 +60,7 @@ impl Default for McpConfig {
         Self {
             enabled: false,
             port: DEFAULT_PORT,
+            follow: true,
         }
     }
 }
@@ -62,16 +74,20 @@ pub struct McpStatus {
     pub enabled: bool,
     /// The **configured** port.
     pub port: u16,
+    /// Whether an incoming session follows (and drives) this window; off = detached.
+    pub follow: bool,
     pub listening: bool,
     /// The port actually bound (may differ from `port` after a free-port fallback).
     pub bound_port: Option<u16>,
     pub error: Option<String>,
     /// A non-fatal note (e.g. "port 47100 is in use — using 47101").
     pub warning: Option<String>,
-    /// The app binary that hosts the server (point an MCP client at this + `--mcp`).
+    /// The GUI binary path (the process hosting this server).
     pub app_binary: Option<String>,
     /// The standalone `heylisten-mcp` bridge next to the app binary, when present.
     pub bridge_binary: Option<String>,
+    /// The `hey-listen-cli` console binary next to the app binary, when present.
+    pub cli_binary: Option<String>,
 }
 
 struct Running {
@@ -126,6 +142,7 @@ impl McpController {
         McpStatus {
             enabled: config.enabled,
             port: config.port,
+            follow: config.follow,
             listening,
             bound_port,
             error: lock(&self.error).clone(),
@@ -134,7 +151,14 @@ impl McpController {
                 .ok()
                 .map(|path| path.to_string_lossy().into_owned()),
             bridge_binary: server::bridge_binary(app),
+            cli_binary: server::cli_binary(app),
         }
+    }
+
+    /// Whether an incoming agent session follows this window's live project (`false`
+    /// serves a detached headless session instead).
+    pub fn follow(&self) -> bool {
+        lock(&self.config).follow
     }
 
     /// Persist a new config and apply it (stop, then start when enabled).
@@ -236,7 +260,15 @@ fn read_config<R: Runtime>(app: &AppHandle<R>) -> McpConfig {
         .and_then(|value| value.as_u64())
         .map(|port| port as u16)
         .unwrap_or(default.port);
-    McpConfig { enabled, port }
+    let follow = store
+        .get(KEY_FOLLOW)
+        .and_then(|value| value.as_bool())
+        .unwrap_or(default.follow);
+    McpConfig {
+        enabled,
+        port,
+        follow,
+    }
 }
 
 fn write_config<R: Runtime>(app: &AppHandle<R>, config: &McpConfig) {
@@ -245,6 +277,7 @@ fn write_config<R: Runtime>(app: &AppHandle<R>, config: &McpConfig) {
     };
     store.set(KEY_ENABLED, json!(config.enabled));
     store.set(KEY_PORT, json!(config.port));
+    store.set(KEY_FOLLOW, json!(config.follow));
     if let Err(err) = store.save() {
         log::warn!("could not persist the MCP settings: {err}");
     }

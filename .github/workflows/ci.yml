@@ -177,10 +177,11 @@ jobs:
       - name: Build frontend
         run: npm run build
 
-      # `bundle.externalBin` names `binaries/hey-listen-cli-<triple>`, and Tauri's build
-      # script resolves it on every `cargo` invocation — so the console binary has to be
-      # staged before clippy/tests (M33.B, ADR-29).
-      - name: Stage the CLI sidecar
+      # `bundle.externalBin` names `binaries/hey-listen-cli-<triple>` and
+      # `binaries/heylisten-mcp-<triple>`, and Tauri's build script resolves them on every
+      # `cargo` invocation — so both console binaries have to be staged before
+      # clippy/tests (M33.B/M46, ADR-29).
+      - name: Stage the console sidecars
         run: npm run sidecar
 
       - name: Rust format + clippy

@@ -15,6 +15,7 @@ import {
   mcpStatus,
   refreshMcpStatus,
   setMcpEnabled,
+  setMcpFollow,
   setMcpPort,
   type McpEntry,
 } from "../state/mcpSettings";
@@ -22,15 +23,16 @@ import {
 /**
  * The Toolbar **MCP** popover: the in-app control surface for the MCP server.
  *
- * Toggle it on/off (default off), pick the loopback port, watch a live status line,
- * and copy a ready-to-paste config snippet for an MCP client. The core owns the state
+ * Toggle it on/off (default off), pick the loopback port, decide whether an agent
+ * session follows this window or runs detached, watch a live status line, and copy a
+ * ready-to-paste config snippet for an MCP client. The core owns the state
  * (`src/state/mcpSettings.ts`); this is just a view.
  */
 export default function McpPopover() {
   // The port field is edited locally and committed on blur / Enter, so typing does
   // not rebind the server on every keystroke.
   const [portDraft, setPortDraft] = createSignal("");
-  const [entry, setEntry] = createSignal<McpEntry>("app");
+  const [entry, setEntry] = createSignal<McpEntry>("bridge");
   const [copied, setCopied] = createSignal(false);
   let copiedTimer: number | undefined;
   let portInput!: HTMLInputElement;
@@ -111,6 +113,23 @@ export default function McpPopover() {
         </div>
 
         <div class="params-field">
+          <span class="params-label">Follow agent actions</span>
+          <Tooltip label="Reflect agent actions in this window (off = a detached, headless session)">
+            <Switch
+              class="toolbar-switch"
+              checked={status()?.follow ?? true}
+              disabled={mcpBusy()}
+              onChange={(follow) => void setMcpFollow(follow)}
+            >
+              <Switch.Input class="toolbar-switch-input" data-testid="mcp.follow" />
+              <Switch.Control class="toolbar-switch-control">
+                <Switch.Thumb class="toolbar-switch-thumb" />
+              </Switch.Control>
+            </Switch>
+          </Tooltip>
+        </div>
+
+        <div class="params-field">
           <span class="params-label">Port</span>
           <input
             ref={(node) => (portInput = node)}
@@ -155,24 +174,24 @@ export default function McpPopover() {
         </Show>
 
         <div class="params-heading">Client config</div>
-        <Show when={status()?.bridgeBinary}>
-          <div class="mcp-entry">
-            <Button
-              class="toolbar-btn"
-              aria-pressed={entry() === "app"}
-              onClick={() => setEntry("app")}
-            >
-              App binary
-            </Button>
-            <Button
-              class="toolbar-btn"
-              aria-pressed={entry() === "bridge"}
-              onClick={() => setEntry("bridge")}
-            >
-              heylisten-mcp
-            </Button>
-          </div>
-        </Show>
+        <div class="mcp-entry">
+          <Button
+            class="toolbar-btn"
+            aria-pressed={entry() === "bridge"}
+            data-testid="mcp.entry.bridge"
+            onClick={() => setEntry("bridge")}
+          >
+            heylisten-mcp
+          </Button>
+          <Button
+            class="toolbar-btn"
+            aria-pressed={entry() === "cli"}
+            data-testid="mcp.entry.cli"
+            onClick={() => setEntry("cli")}
+          >
+            hey-listen-cli
+          </Button>
+        </div>
         <pre class="mcp-snippet" data-testid="mcp.snippet">
           {status() ? mcpSnippet(status()!, entry()) : ""}
         </pre>
@@ -186,8 +205,13 @@ export default function McpPopover() {
           {copied() ? "Copied" : "Copy"}
         </Button>
         <Hint>
-          Add this to your MCP client's settings: the app entry needs Hey Listen running,{" "}
-          <code>heylisten-mcp</code> works standalone.
+          {entry() === "bridge" ? (
+            <>Reaches the running app; agent actions follow the window (the Follow toggle above).</>
+          ) : (
+            <>
+              A headless, GUI-free server (add <code>--follow</code> for a console trace).
+            </>
+          )}
         </Hint>
       </div>
     </Popover>

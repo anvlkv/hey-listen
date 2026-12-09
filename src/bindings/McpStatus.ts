@@ -8,7 +8,11 @@ export type McpStatus = { enabled: boolean,
 /**
  * The **configured** port.
  */
-port: number, listening: boolean, 
+port: number, 
+/**
+ * Whether an incoming session follows (and drives) this window; off = detached.
+ */
+follow: boolean, listening: boolean, 
 /**
  * The port actually bound (may differ from `port` after a free-port fallback).
  */
@@ -18,10 +22,14 @@ boundPort: number | null, error: string | null,
  */
 warning: string | null, 
 /**
- * The app binary that hosts the server (point an MCP client at this + `--mcp`).
+ * The GUI binary path (the process hosting this server).
  */
 appBinary: string | null, 
 /**
  * The standalone `heylisten-mcp` bridge next to the app binary, when present.
  */
-bridgeBinary: string | null, };
+bridgeBinary: string | null, 
+/**
+ * The `hey-listen-cli` console binary next to the app binary, when present.
+ */
+cliBinary: string | null, };

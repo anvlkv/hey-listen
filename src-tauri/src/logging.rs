@@ -71,11 +71,7 @@ pub struct LogTail {
 /// the same file; the target in the line says which side wrote it), stderr, and the
 /// webview target that mirrors records into a dev webview console.
 ///
-/// The CLI entries (`--mcp` / `--headless`) do not use this plugin: they run before the
-/// Tauri app is built (see `src/main.rs`), so [`init_stderr`] gives them a stderr-only
-/// logger — a sandboxed or concurrent headless/CI run must not abort because the log
-/// directory is unwritable or another instance holds the file. The batch CLI is a
-/// separate console binary with no logging at all (ADR-29).
+/// The batch CLI is a separate console binary with no logging at all (ADR-29).
 pub fn targets() -> Vec<tauri_plugin_log::Target> {
     use tauri_plugin_log::{Target, TargetKind};
     let file = match dir_from_env() {
@@ -94,39 +90,6 @@ pub fn targets() -> Vec<tauri_plugin_log::Target> {
         file,
         Target::new(TargetKind::Webview),
     ]
-}
-
-/// Install a **stderr-only** logger for the CLI entries (`--mcp` / `--headless`).
-///
-/// They run without a Tauri app, so there is no `tauri-plugin-log`; and their **stdout**
-/// is the MCP protocol stream, so nothing may go there. Diagnostics therefore go to
-/// stderr, at [`level`] (`HEYLISTEN_LOG_LEVEL`). A second call in the same process is a
-/// no-op once the global logger is set.
-pub fn init_stderr() {
-    struct Stderr;
-
-    impl log::Log for Stderr {
-        fn enabled(&self, metadata: &log::Metadata<'_>) -> bool {
-            metadata.level() <= level()
-        }
-
-        fn log(&self, record: &log::Record<'_>) {
-            if self.enabled(record.metadata()) {
-                eprintln!(
-                    "[{}][{}] {}",
-                    record.level(),
-                    record.target(),
-                    record.args()
-                );
-            }
-        }
-
-        fn flush(&self) {}
-    }
-
-    if log::set_boxed_logger(Box::new(Stderr)).is_ok() {
-        log::set_max_level(level());
-    }
 }
 
 /// The level filter to apply (the plugin's global maximum).

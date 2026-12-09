@@ -16,8 +16,8 @@ import type { McpStatus } from "../bindings/McpStatus";
 /** The default port shown when nothing is configured (mirrors `mcp::DEFAULT_PORT`). */
 export const DEFAULT_MCP_PORT = 47100;
 
-/** Which entry point a config snippet points at. */
-export type McpEntry = "app" | "bridge";
+/** Which console entry a config snippet points at. */
+export type McpEntry = "bridge" | "cli";
 
 export const [mcpStatus, setMcpStatus] = createSignal<McpStatus | null>(null);
 /** True while a `set_mcp_config` round-trip is in flight (disables the controls). */
@@ -32,17 +32,41 @@ export async function refreshMcpStatus(): Promise<void> {
   }
 }
 
-/** Toggle the server on/off, keeping the configured port. */
+/** Toggle the server on/off, keeping the configured port and follow state. */
 export async function setMcpEnabled(enabled: boolean): Promise<void> {
-  await applyMcpConfig({ enabled, port: mcpStatus()?.port ?? DEFAULT_MCP_PORT });
+  await applyMcpConfig({
+    enabled,
+    port: mcpStatus()?.port ?? DEFAULT_MCP_PORT,
+    follow: mcpStatus()?.follow ?? true,
+  });
 }
 
-/** Set the port, keeping the enabled state. */
+/** Set the port, keeping the enabled state and follow state. */
 export async function setMcpPort(port: number): Promise<void> {
-  await applyMcpConfig({ enabled: mcpStatus()?.enabled ?? false, port });
+  await applyMcpConfig({
+    enabled: mcpStatus()?.enabled ?? false,
+    port,
+    follow: mcpStatus()?.follow ?? true,
+  });
 }
 
-async function applyMcpConfig(config: { enabled: boolean; port: number }): Promise<void> {
+/**
+ * Toggle whether an agent session follows this window. Off serves a detached headless
+ * session that never touches the loaded project; on forwards each call to the window.
+ */
+export async function setMcpFollow(follow: boolean): Promise<void> {
+  await applyMcpConfig({
+    enabled: mcpStatus()?.enabled ?? false,
+    port: mcpStatus()?.port ?? DEFAULT_MCP_PORT,
+    follow,
+  });
+}
+
+async function applyMcpConfig(config: {
+  enabled: boolean;
+  port: number;
+  follow: boolean;
+}): Promise<void> {
   setMcpBusy(true);
   try {
     setMcpStatus(await invoke<McpStatus>("set_mcp_config", { config }));
@@ -76,9 +100,9 @@ export function mcpEffectivePort(status: McpStatus): number {
   return status.boundPort ?? (status.port || DEFAULT_MCP_PORT);
 }
 
-/** A ready-to-paste MCP-client config snippet for one of the two entry points. */
+/** A ready-to-paste MCP-client config snippet for one of the two console entries. */
 export function mcpSnippet(status: McpStatus, entry: McpEntry): string {
-  const command = (entry === "bridge" ? status.bridgeBinary : status.appBinary) ?? "";
-  const args = entry === "bridge" ? [] : ["--mcp"];
+  const command = (entry === "cli" ? status.cliBinary : status.bridgeBinary) ?? "";
+  const args = entry === "cli" ? ["--mcp"] : [];
   return JSON.stringify({ mcpServers: { "hey-listen": { command, args } } }, null, 2);
 }

@@ -1,6 +1,6 @@
 //! The headless MCP dispatcher: the engine subset, with no window.
 //!
-//! `heylisten-mcp --headless` (or the auto-detected fallback) runs a **core-native**
+//! `hey-listen-cli --mcp` runs a **core-native**
 //! MCP server over stdio. It owns one [`WindowState`] — the source PCM, the filter,
 //! and the preview player — plus the analysis setup the GUI keeps in its frontend
 //! stores, and answers each tool by calling the **same engine functions** the GUI

@@ -27,6 +27,8 @@ use std::sync::Arc;
 use serde_json::{json, Value};
 use tauri::{AppHandle, Emitter, Manager, Runtime};
 
+use crate::mcp::dispatch::HeadlessSession;
+use crate::mcp::settings::McpController;
 use crate::state::WindowRegistry;
 
 use super::{Pending, ACK_TIMEOUT, REQUEST_EVENT, RESPONSE_TIMEOUT};
@@ -91,8 +93,17 @@ pub fn accept_loop<R: Runtime>(
 
 /// Serve one MCP session: validate the greeting, then handle newline-delimited messages.
 fn serve<R: Runtime>(app: AppHandle<R>, stream: TcpStream) -> std::io::Result<()> {
-    let mut dispatch = |tool: &str, arguments: Value| dispatch(&app, tool, arguments);
-    session::serve(&stream, &mut dispatch)
+    // Follow OFF (decision B): the session is **detached** from every project window —
+    // it drives a private headless copy and never touches the user's loaded project.
+    // Follow ON keeps the current behaviour: forward each call to the focused window.
+    if app.state::<McpController>().follow() {
+        let mut dispatch = |tool: &str, arguments: Value| dispatch(&app, tool, arguments);
+        session::serve(&stream, &mut dispatch)
+    } else {
+        let mut headless = HeadlessSession::default();
+        let mut dispatch = |tool: &str, arguments: Value| headless.dispatch(tool, arguments);
+        session::serve(&stream, &mut dispatch)
+    }
 }
 
 /// The message a call gets while the target window cannot answer it.
@@ -282,19 +293,36 @@ fn project_window(ui: &std::collections::HashMap<String, Value>) -> Value {
     }
 }
 
-// --- bridge binary ---------------------------------------------------------
+// --- console binaries -------------------------------------------------------
 
-/// The standalone `heylisten-mcp` bridge next to the app binary, when it exists (the
-/// binary is built alongside the app, not shipped inside the bundle).
-pub fn bridge_binary<R: Runtime>(_app: &AppHandle<R>) -> Option<String> {
+/// A bundled console binary beside the app binary, when it exists.
+///
+/// Dev builds put every workspace binary in `target/{debug,release}/`; a bundle puts
+/// the sidecar beside the app binary (macOS `Contents/MacOS`, the Linux `usr/bin`, the
+/// Windows install dir). The `heylisten-mcp` bridge and the `hey-listen-cli` batch/
+/// `--mcp` binary are both shipped as `bundle.externalBin` sidecars (M46).
+fn beside_binary(name: &str) -> Option<String> {
     let current = std::env::current_exe().ok()?;
-    let name = if cfg!(windows) {
-        "heylisten-mcp.exe"
-    } else {
-        "heylisten-mcp"
-    };
     let candidate = current.parent()?.join(name);
     candidate
         .exists()
         .then(|| candidate.to_string_lossy().into_owned())
+}
+
+/// The `heylisten-mcp` bridge next to the app binary, when it exists.
+pub fn bridge_binary<R: Runtime>(_app: &AppHandle<R>) -> Option<String> {
+    beside_binary(if cfg!(windows) {
+        "heylisten-mcp.exe"
+    } else {
+        "heylisten-mcp"
+    })
+}
+
+/// The `hey-listen-cli` console binary next to the app binary, when it exists.
+pub fn cli_binary<R: Runtime>(_app: &AppHandle<R>) -> Option<String> {
+    beside_binary(if cfg!(windows) {
+        "hey-listen-cli.exe"
+    } else {
+        "hey-listen-cli"
+    })
 }

@@ -10,33 +10,59 @@ import { click, count, waitForSelector } from "./dom.ts";
 export async function openSelect(trigger: string): Promise<void> {
   await waitForSelector(trigger, `the control "${trigger}" is missing`);
   await click(trigger);
-  try {
-    await browser.waitUntil(async () => (await count(".pop-item")) > 0, { timeout: 2_000 });
-    return;
-  } catch {
-    // Fall back to synthesized pointer events: Kobalte opens on pointerdown.
-    await browser.execute((sel: string) => {
-      const target = document.querySelector(sel);
-      if (!target) return;
-      for (const type of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"]) {
-        const event = type.startsWith("pointer")
-          ? new PointerEvent(type, {
-              bubbles: true,
-              cancelable: true,
-              button: 0,
-              buttons: 1,
-              pointerId: 1,
-              pointerType: "mouse",
-              isPrimary: true,
-            })
-          : new MouseEvent(type, { bubbles: true, cancelable: true, button: 0, buttons: 1 });
-        target.dispatchEvent(event);
-      }
-    }, trigger);
+  if (await popupOpened(2_000)) return;
+  // Kobalte opens its listbox on the *press*, not the click, and a programmatic
+  // `el.click()` sends only a click. Press and release, then stop the moment the popup
+  // appears: re-activating the trigger (a trailing `click`) can open then close it again,
+  // the M3 flake, where a nested Select also left its enclosing popover dismissed.
+  for (const type of ["pointerdown", "mousedown"]) {
+    await dispatchOn(trigger, type);
+    if (await popupOpened(800)) return;
+  }
+  for (const type of ["pointerup", "mouseup"]) {
+    await dispatchOn(trigger, type);
+    if (await popupOpened(800)) return;
   }
   await browser.waitUntil(async () => (await count(".pop-item")) > 0, {
     timeoutMsg: `the popup for "${trigger}" did not open`,
   });
+}
+
+/** Whether a listbox's `.pop-item`s are present, polling briefly (never throwing). */
+async function popupOpened(timeout: number): Promise<boolean> {
+  try {
+    await browser.waitUntil(async () => (await count(".pop-item")) > 0, {
+      timeout,
+      interval: 100,
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Dispatch one synthesized pointer/mouse event of `type` on a selector. */
+async function dispatchOn(selector: string, type: string): Promise<void> {
+  await browser.execute(
+    (sel: string, kind: string) => {
+      const target = document.querySelector(sel);
+      if (!target) return;
+      const event = kind.startsWith("pointer")
+        ? new PointerEvent(kind, {
+            bubbles: true,
+            cancelable: true,
+            button: 0,
+            buttons: 1,
+            pointerId: 1,
+            pointerType: "mouse",
+            isPrimary: true,
+          })
+        : new MouseEvent(kind, { bubbles: true, cancelable: true, button: 0, buttons: 1 });
+      target.dispatchEvent(event);
+    },
+    selector,
+    type,
+  );
 }
 
 /** Click a Kobalte popup option by its label (portal items carry `.pop-item`). */

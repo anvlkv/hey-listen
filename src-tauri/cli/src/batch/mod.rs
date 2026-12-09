@@ -2,15 +2,15 @@
 //! `migrate`.
 //!
 //! A **windowless front end over the shared headless session** ([`HeadlessSession`],
-//! the same engine facade `heylisten-mcp --headless` drives). It maps the parsed
+//! the same engine facade `hey-listen-cli --mcp` drives). It maps the parsed
 //! arguments onto a plain [`Request`], then runs it and prints one self-describing JSON
 //! object per `file`/`tool` (JSONL, `jq`-streamable). Because the work hangs off a
 //! `Request` and writes to an `impl Write` — never a `WebviewWindow` — `cargo test`
 //! exercises it with no Tauri app and no display.
 //!
 //! The interface is [`clap_args`]: the `hey-listen-cli` console binary parses with
-//! `clap` derive and maps onto a [`Request`] here (ADR-29). The app binary keeps only
-//! `--mcp` / `--headless`.
+//! `clap` derive and maps onto a [`Request`] here (ADR-29). The GUI binary keeps no
+//! MCP/CLI flags at all.
 //!
 //! There is no second DSP path: every step below is a `dispatch` call onto the headless
 //! session, which reaches the same `analysis::run_window` / `audio::decode` /

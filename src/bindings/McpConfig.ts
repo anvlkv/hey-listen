@@ -12,4 +12,9 @@ enabled: boolean,
  * The preferred loopback port (default [`DEFAULT_PORT`]); `0` means "any free
  * port".
  */
-port: number, };
+port: number, 
+/**
+ * Whether an agent session follows this window's live project. Default **on**;
+ * off serves a detached [`super::dispatch::HeadlessSession`] instead.
+ */
+follow: boolean, };

@@ -243,7 +243,7 @@ units in parallel; the DOT round-trip and the `synth` source header are fixed; a
 MCP/CLI help and the `audio-analysis` skill describe the fixed behaviour (design note
 `006_graph-guards-and-throughput.md`).
 
-### M45.A — Compile-time graph input guards (delivered)
+### M45.A — Compile-time graph input guards ✅
 Per-port `InputRule` on the node catalog; required control inputs error (`GraphError::UnconnectedInput`),
 safe ones default (`Q`/`gain` → `dc` inserted by the compiler); reachability warnings for dead
 branches and unwired outputs (surfaced headless via `get_graph.warnings`).
@@ -254,13 +254,20 @@ Delivered: dev-profile `fundsp` optimization (B.1); CLI `analyze --jobs N` over 
 Deferred: condition-once per window (B.2), `--windows`/multi-tool parallelism, shared STFT (B.4)
 — see the note's *Deferred* section for the blocker and the recipe.
 
-### M45.C — DOT round-trip and `synth` header bugs (delivered)
+### M45.C — DOT round-trip and `synth` header bugs ✅
 Quote port names in DOT edges; round-trip tests for non-zero ports (`cut`/`center`/`coef`); emit
 the rendered source summary when `synth` analyzes.
 
-### M45.D — MCP + CLI help text (delivered)
+### M45.D — MCP + CLI help text ✅
 State the downmix default, render cost, port quoting, and node gotchas in the schemas,
 clap help and catalog hints.
 
-### M45.E — `audio-analysis` skill (delivered)
+### M45.E — `audio-analysis` skill ✅
 Correct the channel default and document the synth gotchas, stereo check and render cost.
+
+## M46 — CLI / GUI / MCP process separation (planned)
+Three processes, one role each: the GUI binary never runs a stdio entry (the latent launch
+bug), `hey-listen-cli --mcp` is the headless server (`--follow` adds a stderr trace),
+`heylisten-mcp` is a pure stdio ⇄ loopback bridge, and the GUI's popover gains a *Follow
+agent actions* toggle (off = a detached headless session). Design note
+`007_cli-gui-mcp-separation.md`.

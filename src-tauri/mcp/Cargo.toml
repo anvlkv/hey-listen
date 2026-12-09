@@ -6,16 +6,10 @@ name = "heylisten-mcp"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Hey Listen MCP stdio entry — serve the analysis engine to an MCP client."
-# Every tool it serves lives in the app crate's lib; this package is only the console
-# entry, kept out of the app package's bin targets so the installers do not ship a client
-# binary the GUI never spawns.
+description = "Hey Listen MCP bridge — a pure stdio ⇄ loopback pump to the running app."
+# This package is only the console entry (the pure bridge), kept out of the app package's
+# bin targets so the installers do not ship a client binary the GUI never spawns.
 publish = false
 
 [dependencies]
 hey-listen.workspace = true
-
-[dev-dependencies]
-# The stdio integration test (`tests/headless_mcp.rs`) speaks JSON-RPC over the binary's
-# stdin/stdout; the shared WAV fixture is `include!`d from the app crate's `tests/support/`.
-serde_json.workspace = true

@@ -1,10 +1,13 @@
-//! The stdio ⇄ localhost bridge (`heylisten-mcp`, or `hey-listen --mcp`).
+//! The stdio ⇄ localhost bridge (`heylisten-mcp`).
 //!
 //! MCP clients launch a local server as a `command` + `args` and
 //! speak MCP over its stdio. The actual server lives in the running Hey Listen
 //! process (so agent calls drive the user's window), so this bridge is a dumb byte
 //! pump: it reads the advertised endpoint (see [`endpoint`]), connects, sends the
-//! protocol greeting, and forwards bytes both ways.
+//! protocol greeting, and forwards bytes both ways. It is a **pure** bridge: [`run`]
+//! attaches and pumps, and there is no fallback — when no app is serving the attach
+//! errors ("MCP is off in Hey Listen, or the app isn't running"); it never starts the
+//! GUI, never falls back to headless, and never auto-starts anything.
 //!
 //! ## Attaching, and where it ends
 //!
@@ -27,8 +30,6 @@ use std::net::{Shutdown, SocketAddr, TcpStream};
 use std::time::{Duration, Instant};
 
 use crate::mcp::HELLO;
-
-pub use endpoint::{app_state, wait_for_live, AppState};
 
 /// How long an attach keeps retrying: for the advertisement to exist, its port to accept,
 /// and a rejected handshake to be replaced by the restarted app's endpoint.
@@ -191,6 +192,12 @@ fn pump(
 /// why this is not reconnected).
 pub fn pump_stdio(stream: TcpStream) -> std::io::Result<()> {
     pump(stream, std::io::stdin(), std::io::stdout())
+}
+
+/// Connect to the running app and pump stdio ⇄ its socket until either side closes.
+pub fn run() -> std::io::Result<()> {
+    let stream = attach()?;
+    pump_stdio(stream)
 }
 
 /// Connect to the advertised port, retrying until `deadline` (the listener may be a

@@ -90,12 +90,14 @@ function reply(
       return {
         enabled: false,
         port: 47100,
+        follow: true,
         listening: false,
         boundPort: null,
         error: null,
         warning: null,
         appBinary: null,
         bridgeBinary: null,
+        cliBinary: null,
       };
     default:
       return null;

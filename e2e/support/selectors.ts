@@ -79,6 +79,9 @@ export const SEL = {
   mcpError: '[data-testid="mcp.error"]',
   mcpSnippet: '[data-testid="mcp.snippet"]',
   mcpCopy: '[data-testid="mcp.copy"]',
+  // The client-config snippet's two entries (bridge → app, CLI → headless).
+  mcpEntryBridge: '[data-testid="mcp.entry.bridge"]',
+  mcpEntryCli: '[data-testid="mcp.entry.cli"]',
 
   // Source panel.
   sourceOpenFile: '[data-testid="source.openFile"]',

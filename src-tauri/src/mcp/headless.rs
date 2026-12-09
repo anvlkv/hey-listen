@@ -2,8 +2,11 @@
 //!
 //! Reads newline-delimited JSON-RPC from stdin and writes responses to stdout — the
 //! framing MCP uses over stdio — dispatching each `tools/call` through
-//! [`HeadlessSession`]. Used when no running, MCP-enabled app is advertising itself
-//! (or when `--headless` forces it). See [`super::run`].
+//! [`HeadlessSession`]. The console entry is `hey-listen-cli --mcp`.
+//!
+//! `trace` (the `--follow` flag) prints one human-readable line per `tools/call` to
+//! **stderr**, leaving stdout strictly the JSON-RPC stream. It uses `eprintln!` rather
+//! than the `log` facade because the console binaries install no logger.
 
 use std::io::{BufRead, BufReader, Write};
 
@@ -12,8 +15,8 @@ use serde_json::Value;
 use super::dispatch::HeadlessSession;
 use super::protocol;
 
-/// Run the headless server until stdin closes.
-pub fn run() -> std::io::Result<()> {
+/// Run the headless server until stdin closes; `trace` adds a per-call stderr line.
+pub fn run(trace: bool) -> std::io::Result<()> {
     let mut session = HeadlessSession::default();
 
     let stdin = std::io::stdin();
@@ -31,7 +34,16 @@ pub fn run() -> std::io::Result<()> {
         if trimmed.is_empty() {
             continue;
         }
-        let mut dispatch = |tool: &str, arguments: Value| session.dispatch(tool, arguments);
+        let mut dispatch = |tool: &str, arguments: Value| {
+            let result = session.dispatch(tool, arguments);
+            if trace {
+                match &result {
+                    Ok(_) => eprintln!("[mcp] {tool}"),
+                    Err(message) => eprintln!("[mcp] {tool}: {message}"),
+                }
+            }
+            result
+        };
         if let Some(response) = protocol::handle_message(trimmed, &mut dispatch) {
             let mut bytes = serde_json::to_vec(&response)?;
             bytes.push(b'\n');

@@ -26,7 +26,6 @@ import {
   dragTimelineHandle,
   dragTimelineWindow,
   lastInvokeArgs,
-  mockReturn,
   newEmptyProject,
   openFixture,
   openTool,
@@ -40,6 +39,7 @@ import {
   waitForApp,
   wheelOver,
 } from "../support/helpers.ts";
+import { stubPreview } from "../support/transport.ts";
 
 const ROW = '[data-testid^="annotation.row."]';
 const SPEED_VALUE = '[data-testid="timeline.speed.value"]';
@@ -113,7 +113,10 @@ describe("Q. Preview transport", () => {
     await waitForApp();
     await closeAllTabs();
     // Keep the transport's client-side clock independent of the host's audio hardware.
-    await mockReturn("preview_region", null);
+    // The app is shared across spec files, so an earlier real preview can leave the core
+    // with a cursor; stub `preview_position` too or it would pin the playhead (see the
+    // helper).
+    await stubPreview();
     // File → New is an event: wait for it to land, so the first fixture opens fresh.
     await newEmptyProject();
   });

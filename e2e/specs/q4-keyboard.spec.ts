@@ -24,6 +24,7 @@ import {
   waitForApp,
 } from "../support/helpers.ts";
 import { windowLabels } from "../support/windows.ts";
+import { stubPreview } from "../support/transport.ts";
 
 const ROW = '[data-testid^="annotation.row."]';
 const NOTICE = '[data-testid="shortcuts.notice"]';
@@ -86,8 +87,10 @@ describe("Q4. Keyboard control (M24.B)", () => {
   before(async () => {
     await waitForApp();
     await closeAllTabs();
-    // The runners have no audio device: keep the transport's clock client-side.
-    await mockReturn("preview_region", null);
+    // The runners have no audio device: keep the transport's clock client-side. The app is
+    // shared across spec files, so stub `preview_position` too — a stale core cursor from an
+    // earlier real preview would otherwise pin the playhead (see `stubPreview`).
+    await stubPreview();
     await mockReturn("confirm", true);
     await newEmptyProject();
     await openFixture("sine440");
@@ -98,7 +101,7 @@ describe("Q4. Keyboard control (M24.B)", () => {
     await closeShortcuts().catch(() => {});
     await browser.tauri.switchWindow("main").catch(() => {});
     await restoreMocks();
-    await mockReturn("preview_region", null);
+    await stubPreview();
     await mockReturn("confirm", true);
   });
 

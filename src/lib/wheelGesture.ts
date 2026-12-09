@@ -12,9 +12,15 @@
  * - Deltas accumulate and apply at most once per animation frame, and the intent resets
  *   after [`WHEEL_QUIET_MS`] of quiet (or as soon as a modifier changes), so a momentum
  *   tail cannot change the gesture mid-burst.
+ * - A gesture still **lands when no frame comes**. WebKit suspends `requestAnimationFrame`
+ *   for an occluded window (the norm under E2E/CI), so a frame-only flush would strand the
+ *   gesture — a synthetic wheel dispatched by the E2E suite, or a real one on a covered
+ *   window, would never pan or zoom. A throttled timer lands the latest burst instead; while
+ *   the window paints the frame always wins and clears the timer (the insurance
+ *   `state/frameApply.ts` uses for the mirror reason).
  *
  * Dependency-free — the math is pure and unit-tested, and the stateful wrapper only uses
- * `requestAnimationFrame`.
+ * `requestAnimationFrame` with a `setTimeout` fallback.
  */
 
 /** The subset of a `WheelEvent` the gesture math reads. */
@@ -48,6 +54,12 @@ export const WHEEL_LINE_PX = 16;
 export const WHEEL_PAGE_PX = 400;
 /** The largest zoom delta (±) that counts, so one event can never run away. */
 export const WHEEL_ZOOM_CLAMP_PX = 120;
+/**
+ * How long a pending burst may wait for a paint before a timer lands it instead (ms).
+ * Insurance for an occluded window, where WebKit suspends `requestAnimationFrame`; still
+ * far longer than a real frame, so a visible window always flushes on the frame.
+ */
+export const WHEEL_FALLBACK_MS = 200;
 /**
  * The zoom curve's rate: `exp(deltaPx * rate)`. A 100 px pinch is ~1.22×; the sign
  * matches the old step (a scroll up, `deltaY < 0`, zooms **in**).
@@ -112,6 +124,7 @@ export function createWheelGesture(options: WheelGestureOptions): WheelGestureHa
   /** The modifiers the burst's intent was chosen with (`null` between bursts). */
   let mods: { shift: boolean; pinch: boolean } | null = null;
   let frame: number | null = null;
+  let fallback: ReturnType<typeof setTimeout> | null = null;
 
   const forget = () => {
     intent = null;
@@ -122,6 +135,10 @@ export function createWheelGesture(options: WheelGestureOptions): WheelGestureHa
 
   const flush = () => {
     frame = null;
+    if (fallback !== null) {
+      clearTimeout(fallback);
+      fallback = null;
+    }
     const active = intent;
     if (!active) return;
     if (active === "zoom") {
@@ -166,12 +183,17 @@ export function createWheelGesture(options: WheelGestureOptions): WheelGestureHa
     clientX = event.clientX;
     clientY = event.clientY;
 
-    if (frame === null) frame = requestAnimationFrame(flush);
+    if (frame === null) {
+      frame = requestAnimationFrame(flush);
+      fallback = setTimeout(flush, WHEEL_FALLBACK_MS);
+    }
   };
 
   const dispose = () => {
     if (frame !== null) cancelAnimationFrame(frame);
     frame = null;
+    if (fallback !== null) clearTimeout(fallback);
+    fallback = null;
     forget();
   };
 

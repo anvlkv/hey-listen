@@ -6,9 +6,10 @@ use hey_listen_lib::export::ExportFormat;
 // --- Config agreement ---------------------------------------------------
 
 /// ADR-29: the batch subcommands belong to `hey-listen-cli`, not the app binary. The
-/// app's `plugins.cli` keeps only the two flags it resolves in `setup`.
+/// app's `plugins.cli` keeps no custom flags at all — `--mcp` / `--headless` moved to
+/// the console binaries (M46).
 #[test]
-fn tauri_config_keeps_only_the_app_binary_flags() {
+fn tauri_config_keeps_no_mcp_or_batch_flags() {
     let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../tauri.conf.json");
     let config: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap();
@@ -17,13 +18,10 @@ fn tauri_config_keeps_only_the_app_binary_flags() {
         cli.get("subcommands").is_none(),
         "the batch subcommands moved to `hey-listen-cli` (ADR-29)"
     );
-    let flags: Vec<&str> = cli["args"]
-        .as_array()
-        .expect("plugins.cli.args")
-        .iter()
-        .map(|arg| arg["name"].as_str().expect("an arg name"))
-        .collect();
-    assert_eq!(flags, ["mcp", "headless"]);
+    assert!(
+        cli.get("args").is_none(),
+        "the app binary keeps no `--mcp` / `--headless` flags (M46)"
+    );
 }
 
 // --- Matches -> Request mapping --------------------------------------
