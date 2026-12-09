@@ -1,13 +1,13 @@
 //! Command-line handling for the **GUI** app binary (`tauri-plugin-cli`).
 //!
-//! The `--mcp` / `--headless` entries never reach this module: `main` (`src/main.rs`)
-//! routes them to `run_mcp` **before** the Tauri app is built, so the process stays a
-//! plain console program and never registers as the bundle's (accessory) application.
-//! (Registering it made macOS deliver a normal launch to that windowless process, so the
-//! real window could not be opened.) Only `--help` / `--version` are left for the plugin.
+//! The plugin serves `--help` / `--version` only. The flags themselves are declared in
+//! `tauri.conf.json` (`plugins.cli`) so that `--help` lists them.
 //!
-//! The flags themselves are declared in `tauri.conf.json` (`plugins.cli`) so that `--help`
-//! lists them. The batch subcommands are not here (ADR-29): `analyzers` / `analyze` /
+//! The GUI binary is never a stdio entry: `hey-listen` has no `--mcp` / `--headless`
+//! flags any more. The headless stdio MCP server lives in the `hey-listen-cli` console
+//! sidecar (`--mcp`), and `heylisten-mcp` is the pure stdio ⇄ loopback bridge.
+//!
+//! The batch subcommands are not here either (ADR-29): `analyzers` / `analyze` /
 //! `synth` / `annotations` / `compare` / `project` belong to the `hey-listen-cli` console
 //! binary, which owns both their interface and their implementation and needs no Tauri app.
 //!

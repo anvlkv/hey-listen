@@ -115,7 +115,24 @@ export default function McpPopover() {
         </div>
 
         <div class="params-field">
-          <span class="params-label">{t("mcp.port")}</span>
+          <span class="params-label">Follow agent actions</span>
+          <Tooltip label="Reflect agent actions in this window (off = a detached, headless session)">
+            <Switch
+              class="toolbar-switch"
+              checked={status()?.follow ?? true}
+              disabled={mcpBusy()}
+              onChange={(follow) => void setMcpFollow(follow)}
+            >
+              <Switch.Input class="toolbar-switch-input" data-testid="mcp.follow" />
+              <Switch.Control class="toolbar-switch-control">
+                <Switch.Thumb class="toolbar-switch-thumb" />
+              </Switch.Control>
+            </Switch>
+          </Tooltip>
+        </div>
+
+        <div class="params-field">
+          <span class="params-label">Port</span>
           <input
             ref={(node) => (portInput = node)}
             class="mcp-port"
@@ -158,25 +175,25 @@ export default function McpPopover() {
           </div>
         </Show>
 
-        <div class="params-heading">{t("mcp.clientConfig")}</div>
-        <Show when={status()?.bridgeBinary}>
-          <div class="mcp-entry">
-            <Button
-              class="toolbar-btn"
-              aria-pressed={entry() === "app"}
-              onClick={() => setEntry("app")}
-            >
-              {t("mcp.appBinary")}
-            </Button>
-            <Button
-              class="toolbar-btn"
-              aria-pressed={entry() === "bridge"}
-              onClick={() => setEntry("bridge")}
-            >
-              heylisten-mcp
-            </Button>
-          </div>
-        </Show>
+        <div class="params-heading">Client config</div>
+        <div class="mcp-entry">
+          <Button
+            class="toolbar-btn"
+            aria-pressed={entry() === "bridge"}
+            data-testid="mcp.entry.bridge"
+            onClick={() => setEntry("bridge")}
+          >
+            heylisten-mcp
+          </Button>
+          <Button
+            class="toolbar-btn"
+            aria-pressed={entry() === "cli"}
+            data-testid="mcp.entry.cli"
+            onClick={() => setEntry("cli")}
+          >
+            hey-listen-cli
+          </Button>
+        </div>
         <pre class="mcp-snippet" data-testid="mcp.snippet">
           {status() ? mcpSnippet(status()!, entry()) : ""}
         </pre>
@@ -189,7 +206,15 @@ export default function McpPopover() {
           <Icon name={copied() ? "check" : "copy"} />
           {copied() ? t("mcp.copied") : t("mcp.copy")}
         </Button>
-        <Hint>{t("mcp.hint")}</Hint>
+        <Hint>
+          {entry() === "bridge" ? (
+            <>Reaches the running app; agent actions follow the window (the Follow toggle above).</>
+          ) : (
+            <>
+              A headless, GUI-free server (add <code>--follow</code> for a console trace).
+            </>
+          )}
+        </Hint>
       </div>
     </Popover>
   );
