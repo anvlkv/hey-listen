@@ -17,7 +17,8 @@ import { fromRoot } from "./root.ts";
  * `@wdio/tauri-service` and the **embedded** driver (`tauri-plugin-wdio-webdriver`)
  * — no external driver, and the only macOS route that needs no API key. See
  *
- * Build first: `npm run tauri build` (`appBinaryPath` → `src-tauri/target/release/`).
+ * Build first: `npm run build:e2e` (`appBinaryPath` → `src-tauri/target/release/`; the
+ * embedded driver exists only in the `e2e`-feature build, not the shipped one).
  *
  * Every config in this folder resolves its paths from `root.ts`, so the suite can be
  * started from any directory.

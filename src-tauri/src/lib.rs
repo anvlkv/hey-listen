@@ -45,6 +45,27 @@ pub mod test_support;
 use tauri::{Manager, WebviewWindowBuilder};
 use tauri_plugin_prevent_default::Flags;
 
+/// Run the stdio MCP entry (`heylisten-mcp`, or `hey-listen --mcp`).
+///
+/// Auto-detects: a running, MCP-enabled app serves the tools (**bridge**, with UI
+/// following); with nothing running it **starts the GUI** and bridges to it, and only when
+/// no GUI can be started does the **core-native headless** server run. `headless`
+/// (`--headless`) forces the headless server. The standalone `heylisten-mcp` binary
+/// is a plain console program (no GUI), so this works on a headless host too.
+/// See [`mcp::run`].
+pub fn run_mcp(headless: bool) -> std::io::Result<()> {
+    mcp::run(headless)
+}
+
+/// Install the **stderr-only** logger for the CLI entries (`--mcp` / `--headless`).
+///
+/// Those entries run before the Tauri app is built (see `src/main.rs`), so they have no
+/// `tauri-plugin-log`; call this from `main` before [`run_mcp`]. The standalone
+/// `heylisten-mcp` helper does not call it, so its behavior is unchanged.
+pub fn init_cli_logging() {
+    logging::init_stderr();
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let prevent = tauri_plugin_prevent_default::Builder::new()
@@ -68,8 +89,9 @@ pub fn run() {
         .plugin(prevent)
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_window_state::Builder::default().build())
-        // The CLI plugin serves `--help` / `--version` only; its flags are declared in
-        // `tauri.conf.json` (`plugins.cli`).
+        // CLI flags are declared in `tauri.conf.json` (`plugins.cli`) so `--help` lists
+        // them; `--mcp` / `--headless` themselves are routed in `src/main.rs` before the
+        // app is built, so the plugin only handles `--help` / `--version` here.
         .plugin(tauri_plugin_cli::init())
         // MCP control persistence (`mcp-settings.json`) and the popover's Copy button.
         .plugin(tauri_plugin_store::Builder::default().build())
@@ -79,7 +101,8 @@ pub fn run() {
         .plugin(tauri_plugin_process::init());
 
     // Self-update (M33.C, ADR-30). Desktop only (`tauri-plugin-updater` is a desktop-only
-    // dependency).
+    // dependency). The `--mcp` / `--headless` entries never build this app (see
+    // `src/main.rs`), so they never register update commands or reach the network.
     #[cfg(desktop)]
     {
         builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
@@ -100,28 +123,10 @@ pub fn run() {
         .setup(move |app| {
             log::info!("hey-listen {} starting", env!("CARGO_PKG_VERSION"));
 
-            // Resolve the locale before anything user-facing is built, so the first menu
-            // is already in the user's language (M44). A CLI invocation is pinned to
-            // English: its output must never depend on a stored preference.
-            i18n::init(app.handle(), cli_invocation);
-
-            // Resolve the CLI entry before any window is built. `--mcp` runs the stdio
-            // MCP session; neither flag means the GUI. The batch subcommands live in
-            // the `hey-listen-cli` console binary (ADR-29).
-            let entry = cli::parse(app.handle());
-            match entry {
-                cli::Entry::Mcp { headless } => {
-                    // No dock icon for the CLI entry (macOS).
-                    #[cfg(target_os = "macos")]
-                    app.set_activation_policy(tauri::ActivationPolicy::Accessory);
-                    if let Err(err) = mcp::run(headless) {
-                        eprintln!("hey-listen --mcp: {err}");
-                        std::process::exit(1);
-                    }
-                    std::process::exit(0);
-                }
-                cli::Entry::Gui => {}
-            }
+            // `--mcp` / `--headless` never reach here: `src/main.rs` routes them to
+            // `run_mcp` *before* the Tauri app is built, so this process is always the
+            // GUI. Only `--help` / `--version` are left for the CLI plugin.
+            cli::handle_help_and_version(app.handle());
 
             // A panic must reach the log file: a release build aborts, so the default
             // report goes to stderr only. Chrome and analysis run on worker threads, so
