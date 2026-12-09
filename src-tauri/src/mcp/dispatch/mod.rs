@@ -22,6 +22,7 @@
 //! covers the table.
 
 mod args;
+mod audio_export;
 mod cache;
 mod channels;
 mod compare;
@@ -142,6 +143,7 @@ impl HeadlessSession {
             "compare_analysis" => self.compare_analysis(&args),
             "export_analysis" => self.export_analysis(&args),
             "export_all" => self.export_all(&args),
+            "export_audio" => self.export_audio(&args),
             "export_chart" => Err(
                 "`export_chart` needs the rendered canvas — start Hey Listen and point the \
                  bridge at it, or use `export_analysis` for the data"

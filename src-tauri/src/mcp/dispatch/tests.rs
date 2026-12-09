@@ -7,6 +7,7 @@ use crate::audio::analysis::WindowKind;
 use super::HeadlessSession;
 
 mod analysis;
+mod audio_export;
 mod cache;
 mod channels;
 mod compare;
@@ -230,6 +231,18 @@ fn sine_graph_value() -> Value {
         ],
         "edges": [ { "from": "osc", "from_port": 0, "to": "out", "to_port": 0 } ],
     })
+}
+
+/// A session holding one second of the 440 Hz sine as its source.
+fn synth_session() -> HeadlessSession {
+    let mut session = HeadlessSession::default();
+    session
+        .dispatch(
+            "render_synth",
+            json!({ "graph": sine_graph_value(), "seconds": 1.0 }),
+        )
+        .unwrap();
+    session
 }
 
 /// Assert that `maxPoints: 8` with `includeData: true` decimates a spectrum's `magDb`

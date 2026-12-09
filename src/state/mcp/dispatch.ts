@@ -95,7 +95,7 @@ import {
   type Args,
 } from "./args";
 import { getState, annotationSummary, sourceSummary } from "./inspect";
-import { exportFormat, exportFormats, exportTools } from "./export";
+import { exportAudio, exportFormat, exportFormats, exportTools } from "./export";
 import { compareAnalysis } from "./compare";
 
 /** Dispatch one tool by name. Throws (bubbled to the agent) on failure. */
@@ -165,6 +165,8 @@ export async function run(tool: string, args: Args, target?: string): Promise<un
       });
       return result ?? { cancelled: true };
     }
+    case "export_audio":
+      return exportAudio(args);
     case "set_analysis_window":
       return { window: setAnalysisWindow(num(args, "start"), num(args, "end")) };
     case "set_view":

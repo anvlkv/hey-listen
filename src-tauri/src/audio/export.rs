@@ -211,6 +211,13 @@ pub fn export_source(
     let layout =
         channel_layout(channels).ok_or(ExportError::UnsupportedChannels { count: channels })?;
 
+    // An agent names the path over MCP, so its folder need not exist yet (matching the
+    // data exports); the save dialog's path already does.
+    crate::export::ensure_parent(Path::new(&request.path)).map_err(|err| ExportError::Io {
+        path: request.path.clone(),
+        err,
+    })?;
+
     let peak = peak(&shaped);
     let clipping = request.depth.is_integer() && peak > 1.0;
     let buffer = AudioBuffer {

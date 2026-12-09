@@ -5,17 +5,6 @@ use serde_json::{json, Value};
 
 use super::*;
 
-fn synth_session() -> HeadlessSession {
-    let mut session = HeadlessSession::default();
-    session
-        .dispatch(
-            "render_synth",
-            json!({ "graph": sine_graph_value(), "seconds": 1.0 }),
-        )
-        .unwrap();
-    session
-}
-
 #[test]
 fn export_analysis_creates_a_missing_folder() {
     let mut session = synth_session();

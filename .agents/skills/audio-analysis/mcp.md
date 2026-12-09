@@ -47,6 +47,7 @@ clipboard.
 | Project window | `open_project_window` | app-only (opens/raises a window at a `.heyl`, returns its label) |
 | Compare | `compare_analysis`, `list_projects` | `compare_analysis` yes (project **path** headless, live label bridged, or `saved: true`) |
 | Export (data) | `export_analysis`, `export_all` | yes (`export_all` headless takes an explicit `tools` list) |
+| Export (audio) | `export_audio` | yes — writes the source through the filter graph to WAV / FLAC / AIFF (no GUI) |
 | Graphs | `get_graph`, `set_synth_graph` | `get_graph` yes (reads back as DOT); `set_synth_graph` app-only (editor layout) |
 | Preview/capture | `preview`, `stop_preview`, `set_output_gain`, `start_capture`, `stop_capture` | app-only |
 | Annotations | `list_annotations`, `get_annotation`, `create_annotation`, `update_annotation`, `delete_annotation`, `set_selected_annotation` | app-only (but `save_project` writes the `annotations` you pass headless) |
@@ -150,12 +151,22 @@ compare_analysis { tool, with: "<label>" }             # live A/B, UI follows
 save_project { path }                                  # saves the live tabs + comparison
 ```
 
-## Data + chart export
+## Data, chart + audio export
 
 - `export_analysis { tool, path?, format: json|csv }` — one analyzer as a JSON provenance
   envelope or wide-matrix CSV (+ `.meta.json` sidecar). Omit `path` to get the `text` back.
 - `export_all { dir, formats }` — every open tab (or, headless, an explicit `tools` list).
 - `export_chart { tool, path }` — one tab's chart as PNG (app-only).
+- `export_audio { path, start?, end?, format?, depth?, channels?, channel?, applyFilter?,
+  filter? }` — write the analysis window of the source to a **lossless audio file**
+  (WAV / FLAC / AIFF). Works **headless and bridged**; `path` is absolute and parent
+  folders are created. `start`/`end` default to the current window; `format` defaults
+  `wav`; `depth` defaults `f32` (FLAC/AIFF take `i16`/`i24`); `channels` is
+  `all`/`mono`/`single` (+ `channel` for `single`). **This is how you export denoised
+  audio:** build the filter graph, `set_filter_graph`, then call `export_audio` with
+  `applyFilter: true` (an explicit `filter` `GraphSpec` wins; otherwise the active graph
+  is used). The result reports `peak` and `clipping` — if it clipped, back off `gain` and
+  re-export.
 
 **Gotchas:** exports capture the current window (set it first); paths must be **absolute**;
 missing parent folders are created for you; exports are always full-res — thin via

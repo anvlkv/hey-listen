@@ -74,5 +74,33 @@ pub(super) fn tools() -> Vec<Value> {
                 "additionalProperties": false,
             }),
         ),
+        tool(
+            "export_audio",
+            "Export audio",
+            ToolClass::SAVE,
+            "Write the analysis window of the source to a lossless WAV / FLAC / AIFF file, \
+             optionally through the filter graph. Works **headless** (and through the bridge): \
+             it reads the session's source, so open a file or render a synth first. \
+             `start`/`end` default to the current window. With `applyFilter: true`, an \
+             explicit `filter` (a composed `GraphSpec`) wins; otherwise the session's active \
+             filter graph is used. Integer depths report `clipping` when samples exceed full \
+             scale; FLAC and AIFF write `i16` / `i24` only. Missing parent folders are created.",
+            json!({
+                "type": "object",
+                "properties": {
+                    "path": { "type": "string", "description": "Absolute destination file (parent folders are created)." },
+                    "start": { "type": "number", "description": "Window start in source seconds (defaults to the analysis window)." },
+                    "end": { "type": "number", "description": "Window end in source seconds (defaults to the analysis window)." },
+                    "format": { "type": "string", "enum": ["wav", "flac", "aiff"], "description": "Container (default `wav`)." },
+                    "depth": { "type": "string", "enum": ["f32", "i16", "i24", "i32"], "description": "Sample depth (default `f32`); FLAC / AIFF accept `i16` or `i24` only." },
+                    "channels": { "type": "string", "enum": ["all", "mono", "single"], "description": "Channel shaping (default `all`)." },
+                    "channel": { "type": "integer", "minimum": 0, "description": "0-based lane for `channels: single`; ignored otherwise." },
+                    "applyFilter": { "type": "boolean", "description": "Apply the filter graph (default false). Uses `filter` when given, else the installed filter graph." },
+                    "filter": { "type": "object", "description": "The composed filter `GraphSpec` to apply; defaults to the installed filter graph when `applyFilter` is true." },
+                },
+                "required": ["path"],
+                "additionalProperties": false,
+            }),
+        ),
     ]
 }
