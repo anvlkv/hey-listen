@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "identifier": "com.anvlkv.heylisten.e2e",
+  "app": {
+    "security": {
+      "capabilities": [
+        "default",
+        {
+          "identifier": "e2e",
+          "description": "E2E-only: the embedded WebDriver server and IPC mocking (compiled only with the `e2e` feature).",
+          "windows": ["main", "project-*", "popout-*", "annotation-*", "compare-*", "shortcuts"],
+          "permissions": ["wdio:default", "wdio-webdriver:default"]
+        }
+      ]
+    }
+  }
+}

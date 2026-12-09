@@ -30,12 +30,12 @@ void start();
 /** Render this window: a popout shows a single tool or annotation, a project window the app. */
 async function start(): Promise<void> {
   // E2E scaffolding (M8): the WebdriverIO Tauri plugin installs `window.wdioTauri`
-  // and the `invoke` interception the suite's IPC mocks ride on. It is E2E-only, so
-  // the app loads it only when the E2E service launched it (`TAURI_WEBDRIVER_PORT`)
-  // — a manual launch never installs it. Loaded dynamically (and before the first
-  // paint) so the Lighthouse preview — which has no Tauri core for the plugin to
-  // attach to — does not pay for its polling and console forwarding.
-  if (!window.__HEYLISTEN_PREVIEW__) {
+  // and the `invoke` interception the suite's IPC mocks ride on. It is compiled into
+  // **only** the E2E build (`__HEYLISTEN_E2E__`, set by `npm run build:e2e`), and even
+  // there loaded only when the E2E service launched the app (`TAURI_WEBDRIVER_PORT`) —
+  // so the shipped bundle contains no part of it. Loaded dynamically (and before the
+  // first paint) so the Lighthouse preview does not pay for its polling and forwarding.
+  if (__HEYLISTEN_E2E__ && !window.__HEYLISTEN_PREVIEW__) {
     const e2e = await invoke<boolean>("e2e_enabled").catch(() => false);
     if (e2e) {
       try {

@@ -335,7 +335,7 @@ export async function exportGraph(destination: string): Promise<string> {
 /** Run the CLI sidecar; a missing build is a clear failure, not a cryptic ENOENT. */
 export function runCli(args: string[]): string {
   if (!existsSync(CLI_BINARY)) {
-    throw new Error(`the CLI sidecar is missing at ${CLI_BINARY} — run \`npm run tauri build\``);
+    throw new Error(`the CLI sidecar is missing at ${CLI_BINARY} — run \`npm run build:e2e\``);
   }
   return execFileSync(CLI_BINARY, args, { encoding: "utf8", maxBuffer: 8 << 20 });
 }

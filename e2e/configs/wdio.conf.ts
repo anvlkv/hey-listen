@@ -17,7 +17,8 @@ import { fromRoot } from "./root.ts";
  * `@wdio/tauri-service` and the **embedded** driver (`tauri-plugin-wdio-webdriver`)
  * — no external driver, and the only macOS route that needs no API key. See
  *
- * Build first: `npm run tauri build` (`appBinaryPath` → `src-tauri/target/release/`).
+ * Build first: `npm run build:e2e` (`appBinaryPath` → `src-tauri/target/release/`; the
+ * embedded driver exists only in the `e2e`-feature build, not the shipped one).
  *
  * Every config in this folder resolves its paths from `root.ts`, so the suite can be
  * started from any directory.
@@ -44,17 +45,18 @@ function pids(cmd: string, args: string[]): number[] {
 }
 
 /**
- * Kill any Hey Listen instance left over from a previous run (a crashed session, a
- * manual launch, a stray bundle). The embedded driver binds a **fixed** port, so a
- * survivor would keep that port busy and WDIO would silently attach to the **old**
- * window instead of launching a fresh app — and the survivor's `mcp.json` would race
- * the new one. Waits for the port to be released before returning.
+ * Kill any **E2E** app left over from a previous run (a crashed session, a stale build).
+ * The embedded driver binds a **fixed** port, so a survivor would keep it busy and WDIO
+ * would silently attach to the **old** window instead of launching a fresh app — and the
+ * survivor's `mcp-settings.json` advertisement would race the new one. Only the E2E binary
+ * is targeted: the installed app has a different identifier and no WebDriver, so it is
+ * never touched. Waits for the port to be released before returning.
  */
 async function resetStaleApps(): Promise<void> {
   const stale = new Set<number>([
     ...pids("lsof", ["-ti", `tcp:${WEBDRIVER_PORT}`, "-sTCP:LISTEN"]),
+    // The E2E build's binary (the installed app lives under `…/Hey Listen.app/Contents/MacOS`).
     ...pids("pgrep", ["-f", "target/release/hey-listen"]),
-    ...pids("pgrep", ["-f", "MacOS/hey-listen"]),
   ]);
   for (const pid of stale) {
     if (pid === process.pid) continue;

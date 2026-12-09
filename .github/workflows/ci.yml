@@ -252,10 +252,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # `tauri build` runs the frontend build (beforeBuildCommand) and produces the
-      # release binary the suite drives. `--no-bundle` skips packaging (not needed).
-      - name: Build the app (release)
-        run: npm run tauri build -- --no-bundle
+      # Build the **E2E** binary: the embedded driver is compiled only with the `e2e`
+      # feature, and `tauri.e2e.conf.json` gives it a separate identifier plus the inline
+      # capability that enables the WebDriver plugins. The shipped build excludes all of it
+      # (`npm run tauri build`). `--no-bundle` skips packaging (not needed).
+      - name: Build the app (E2E)
+        run: npm run build:e2e
 
       # The runners are headless, so GTK/WebKitGTK has no display server to
       # connect to and the app aborts on startup (`panic = "abort"` in the release

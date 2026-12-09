@@ -1,6 +1,6 @@
 {
   "name": "hey-listen",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "Hey Listen — audio analysis workbench: capture, filter, and analyze audio from files, inputs, and synthesis.",
   "type": "module",
   "workspaces": [
@@ -24,7 +24,8 @@
     "check:landing": "npm run check -w landing",
     "test:e2e": "wdio run e2e/configs/wdio.conf.ts",
     "test:e2e:typecheck": "tsc -p e2e/tsconfig.json",
-    "test:e2e:build": "npm run tauri build && npm run test:e2e",
+    "build:e2e": "node scripts/buildE2e.mjs",
+    "test:e2e:build": "npm run build:e2e && npm run test:e2e",
     "capture:landing": "wdio run e2e/configs/screenshots.wdio.conf.ts",
     "capture:manual": "wdio run e2e/configs/manual.wdio.conf.ts",
     "capture:hero": "wdio run e2e/configs/hero.wdio.conf.ts",

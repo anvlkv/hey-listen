@@ -52,12 +52,18 @@ pub fn build_info() -> BuildInfo {
     }
 }
 
-/// Whether this process was launched by the E2E service (`TAURI_WEBDRIVER_PORT`
-/// set), i.e. the only case where the WebDriver plugins are registered and the
-/// frontend should load `@wdio/tauri-plugin`.
+/// Whether this process was launched by the E2E service.
+///
+/// `TAURI_WEBDRIVER_PORT` is set only in an **E2E build** (`--features e2e`) launched by the
+/// service; the shipped app has neither the WebDriver plugins nor that env var, so this is
+/// always `false` there. The frontend loads `@wdio/tauri-plugin` only when it is `true`.
 #[tauri::command]
 pub fn e2e_enabled() -> bool {
-    std::env::var(tauri_plugin_wdio_webdriver::PORT_ENV_VAR).is_ok()
+    #[cfg(feature = "e2e")]
+    let enabled = std::env::var(tauri_plugin_wdio_webdriver::PORT_ENV_VAR).is_ok();
+    #[cfg(not(feature = "e2e"))]
+    let enabled = false;
+    enabled
 }
 
 /// Open `url` in the system browser.

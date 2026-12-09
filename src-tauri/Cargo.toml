@@ -15,7 +15,7 @@ resolver = "2"
 # the bundle then takes this crate's `CARGO_PKG_VERSION`
 # process).
 [workspace.package]
-version = "0.9.1"
+version = "0.9.2"
 edition = "2021"
 license = "Unlicense"
 
@@ -58,6 +58,10 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 # every byte, so `test_support` is compiled on request as well as under `cfg(test)`.
 [features]
 test-support = []
+# E2E build only: the embedded WebDriver server (`tauri-plugin-wdio-webdriver`) and IPC
+# mocking (`tauri-plugin-wdio`). Never in a shipped build — `npm run build:e2e` passes this
+# feature together with `tauri.e2e.conf.json`, whose inline capability enables the plugins.
+e2e = ["dep:tauri-plugin-wdio", "dep:tauri-plugin-wdio-webdriver"]
 
 [dependencies]
 tauri = { version = "2", features = [] }
@@ -69,12 +73,12 @@ tauri-plugin-cli.workspace = true  # CLI flag definitions + parsing (--mcp / --h
 tauri-plugin-clipboard-manager = "2" # write the copyable MCP config to the clipboard
 tauri-plugin-prevent-default.workspace = true
 # E2E testing (M8). `tauri-plugin-wdio-webdriver` embeds the W3C WebDriver server
-# (the `embedded` provider); `tauri-plugin-wdio` supplies `browser.tauri.execute()`
-# and IPC mocking. They are registered only when the E2E service launches the app
-# (it sets `TAURI_WEBDRIVER_PORT`), so a normal run neither binds port 4445 nor logs
-# `[WDIO]` chatter — the release binary the E2E suite drives is the shipped one.
-tauri-plugin-wdio = "1"
-tauri-plugin-wdio-webdriver = "1"
+# (the `embedded` provider); `tauri-plugin-wdio` supplies `browser.tauri.execute()` and
+# IPC mocking. Both are **optional**, compiled only with the `e2e` feature, so the shipped
+# app contains neither the plugins nor the WebDriver port. `npm run build:e2e` turns them
+# on through `tauri.e2e.conf.json`; a normal `tauri build` leaves them out entirely.
+tauri-plugin-wdio = { version = "1", optional = true }
+tauri-plugin-wdio-webdriver = { version = "1", optional = true }
 base64 = "0.22"          # chart PNG bytes cross IPC base64-encoded (exports, M12)
 log = "0.4"
 serde = { version = "1", features = ["derive"] }

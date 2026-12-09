@@ -10,6 +10,13 @@ const host = process.env.TAURI_DEV_HOST;
  */
 const LIGHTHOUSE = process.env.HEYLISTEN_LIGHTHOUSE === "1";
 
+/**
+ * The **E2E** build (`npm run build:e2e` sets `HEYLISTEN_E2E=1`): includes the WebDriver
+ * frontend plugin. False everywhere else, so the `@wdio/tauri-plugin` import in
+ * `src/index.tsx` is dead code and never reaches the shipped `dist/`.
+ */
+const E2E = process.env.HEYLISTEN_E2E === "1";
+
 /** Vendor chunk split shared by both builds. */
 const rolldown = {
   // Silence the informational plugin-timing diagnostic ("[PLUGIN_TIMINGS]");
@@ -43,6 +50,10 @@ const CHUNK_WARNING_LIMIT = 800;
 // https://vite.dev/config/
 export default defineConfig(() => ({
   plugins: [solid()],
+
+  // The compile-time E2E flag consumed by `src/index.tsx`: with `false`, the
+  // `@wdio/tauri-plugin` import is tree-shaken out of the bundle entirely.
+  define: { __HEYLISTEN_E2E__: JSON.stringify(E2E) },
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //

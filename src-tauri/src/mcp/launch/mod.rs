@@ -28,9 +28,10 @@
 //!   found means headless ([`app`] resolves that).
 //!
 //! macOS starts a bundled app through LaunchServices (`open <bundle>`) so it gets its Dock
-//! entry and activation. A bundle that is *this* process (`--mcp`) is spawned directly
-//! instead, because `open` would just activate the running MCP-mode instance rather than
-//! start a window. Everywhere else the executable is spawned.
+//! entry and activation. The app binary in MCP mode spawns its own executable directly
+//! instead of opening its bundle: the stdio entry is a plain console process with no
+//! bundle identity (see `src/main.rs`), and a direct spawn always starts a fresh GUI.
+//! Everywhere else the executable is spawned.
 
 mod app;
 #[cfg(test)]

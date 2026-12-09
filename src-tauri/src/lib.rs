@@ -54,14 +54,17 @@ pub fn run_mcp(headless: bool) -> std::io::Result<()> {
     mcp::run(headless)
 }
 
+/// Install the **stderr-only** logger for the CLI entries (`--mcp` / `--headless`).
+///
+/// Those entries run before the Tauri app is built (see `src/main.rs`), so they have no
+/// `tauri-plugin-log`; call this from `main` before [`run_mcp`]. The standalone
+/// `heylisten-mcp` helper does not call it, so its behavior is unchanged.
+pub fn init_cli_logging() {
+    logging::init_stderr();
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    // A CLI invocation (`--mcp`, `--headless`) must not register the WebDriver server:
-    // it binds a fixed port and prints a preamble, which would contaminate the MCP
-    // entry's stdout and slow every headless call. Resolve it from argv before the
-    // builder is assembled (the plugin's own parse runs later, in `setup`).
-    let cli_invocation = cli::is_cli_invocation();
-
     let prevent = tauri_plugin_prevent_default::Builder::new()
         .with_flags(Flags::debug())
         .build();
@@ -72,17 +75,20 @@ pub fn run() {
         .plugin(
             tauri_plugin_log::Builder::new()
                 .level(logging::level())
-                .targets(logging::targets(cli_invocation))
-                .file_open_strategy(tauri_plugin_log::FileOpenStrategy::Rotate)
+                .targets(logging::targets())
+                // One capped file (`hey-listen.log`): append across sessions and, once it
+                // reaches the limit, start it over — no dated archives, no unbounded growth.
+                .file_open_strategy(tauri_plugin_log::FileOpenStrategy::Append)
                 .max_file_size(2_000_000)
-                .rotation_strategy(tauri_plugin_log::RotationStrategy::KeepSome(3))
+                .rotation_strategy(tauri_plugin_log::RotationStrategy::KeepOne)
                 .build(),
         )
         .plugin(prevent)
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_window_state::Builder::default().build())
-        // CLI flags are declared in `tauri.conf.json` (`plugins.cli`); the app reads
-        // the parsed matches in `setup` to route `--mcp` without opening a window.
+        // CLI flags are declared in `tauri.conf.json` (`plugins.cli`) so `--help` lists
+        // them; `--mcp` / `--headless` themselves are routed in `src/main.rs` before the
+        // app is built, so the plugin only handles `--help` / `--version` here.
         .plugin(tauri_plugin_cli::init())
         // MCP control persistence (`mcp-settings.json`) and the popover's Copy button.
         .plugin(tauri_plugin_store::Builder::default().build())
@@ -91,21 +97,20 @@ pub fn run() {
         // `process:allow-restart` in `capabilities/default.json`.
         .plugin(tauri_plugin_process::init());
 
-    // Self-update (M33.C, ADR-30). GUI only: a CLI invocation (`--mcp`) has no window and
-    // must not register update commands or reach the network. `tauri-plugin-updater` is a
-    // desktop-only dependency.
+    // Self-update (M33.C, ADR-30). Desktop only (`tauri-plugin-updater` is a desktop-only
+    // dependency). The `--mcp` / `--headless` entries never build this app (see
+    // `src/main.rs`), so they never register update commands or reach the network.
     #[cfg(desktop)]
-    if !cli_invocation {
+    {
         builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
     }
 
     // E2E testing (M8): the embedded WebDriver server + the execute/mocking plugin.
-    // Registered only when the E2E service launched the app — `@wdio/tauri-service`
-    // (embedded provider) sets `TAURI_WEBDRIVER_PORT` on the process it spawns. A
-    // normal launch must not bind port 4445 or log `[WDIO]` chatter. GUI only — a
-    // CLI process must stay a plain stdout/stderr program.
-    let e2e = std::env::var(tauri_plugin_wdio_webdriver::PORT_ENV_VAR).is_ok();
-    if !cli_invocation && e2e {
+    // Compiled **only** with the `e2e` feature (`npm run build:e2e`); the shipped app has
+    // neither the plugins nor the WebDriver port. Registered at runtime only when the
+    // service launched the app — it sets `TAURI_WEBDRIVER_PORT` on the process it spawns.
+    #[cfg(feature = "e2e")]
+    if std::env::var(tauri_plugin_wdio_webdriver::PORT_ENV_VAR).is_ok() {
         builder = builder
             .plugin(tauri_plugin_wdio::init())
             .plugin(tauri_plugin_wdio_webdriver::init());
@@ -115,23 +120,10 @@ pub fn run() {
         .setup(|app| {
             log::info!("hey-listen {} starting", env!("CARGO_PKG_VERSION"));
 
-            // Resolve the CLI entry before any window is built. `--mcp` runs the stdio
-            // MCP session; neither flag means the GUI. The batch subcommands live in
-            // the `hey-listen-cli` console binary (ADR-29).
-            let entry = cli::parse(app.handle());
-            match entry {
-                cli::Entry::Mcp { headless } => {
-                    // No dock icon for the CLI entry (macOS).
-                    #[cfg(target_os = "macos")]
-                    app.set_activation_policy(tauri::ActivationPolicy::Accessory);
-                    if let Err(err) = mcp::run(headless) {
-                        eprintln!("hey-listen --mcp: {err}");
-                        std::process::exit(1);
-                    }
-                    std::process::exit(0);
-                }
-                cli::Entry::Gui => {}
-            }
+            // `--mcp` / `--headless` never reach here: `src/main.rs` routes them to
+            // `run_mcp` *before* the Tauri app is built, so this process is always the
+            // GUI. Only `--help` / `--version` are left for the CLI plugin.
+            cli::handle_help_and_version(app.handle());
 
             // A panic must reach the log file: a release build aborts, so the default
             // report goes to stderr only. Chrome and analysis run on worker threads, so

@@ -36,11 +36,15 @@ export interface ToolResult {
   structuredContent?: Record<string, unknown>;
 }
 
-/** The app's `mcp-settings.json` store path (mirrors `advertise::store_path`). */
+/** The E2E app's `mcp-settings.json` store path (same layout as `advertise::store_path`,
+ * but under the E2E bundle identifier).
+ *
+ * The E2E build uses its own bundle identifier (`tauri.e2e.conf.json`), so the store lives
+ * under that app data dir — kept out of a developer's real `com.anvlkv.heylisten` state. */
 function storePath(): string {
   const override = process.env.HEYLISTEN_MCP_SETTINGS;
   if (override) return override;
-  const identifier = "com.anvlkv.heylisten";
+  const identifier = "com.anvlkv.heylisten.e2e";
   if (process.platform === "darwin") {
     return path.join(homedir(), "Library", "Application Support", identifier, "mcp-settings.json");
   }
