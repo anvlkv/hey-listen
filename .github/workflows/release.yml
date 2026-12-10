@@ -97,9 +97,14 @@ jobs:
           releaseName: "Hey Listen v__VERSION__"
           # The macOS builds are neither signed nor notarised, so Gatekeeper blocks the
           # first launch. This note has to travel with every release; the tagged release
-          # notes on GitHub are kept in step by hand (`gh release edit <tag>`).
+          # notes on GitHub are kept in step by hand (`gh release edit <tag>`). The install
+          # link points at the published manual's install chapter (docs/manual/000_install.md).
           releaseBody: |
             Download the bundle for your platform below.
+
+            **Installing:** [Install, and build from
+            source](https://anvlkv.github.io/hey-listen/docs/000-install/) — which bundle to
+            take, first launch, updates, and building from the source yourself.
 
             > **macOS: the app is unsigned and not notarised yet.** On first launch
             > macOS blocks it ("Apple could not verify … is free of malware that may
