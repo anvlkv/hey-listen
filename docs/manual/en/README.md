@@ -14,6 +14,7 @@ app you can open today, one task per chapter.
 
 | You want to… | Read |
 | --- | --- |
+| Install Hey Listen, or build it from source | [000](000_install.md) |
 | See one whole analysis, start to finish | [012](012_tutorial.md) |
 | Find where something happens in a recording | [001](001_shell.md), then [003](003_timeline.md) |
 | Know what a moment sounds like by the numbers | [005](005_analyzers.md) |
@@ -61,15 +62,16 @@ number depends on.
 | [010 — Change the look, update, read the log](010_appearance_and_log.md) | Themes, updates, the CLI install, the app log |
 | [011 — When something goes wrong](011_errors.md) | Where a failure appears, and how to get back |
 | [012 — Do one analysis, end to end](012_tutorial.md) | The chapters in order: one recording, one question, one pass |
+| [013 — Contribute ideas, issues, and code](013_contributing.md) | Issues, pull requests, and working with an agent |
 
 012 is a capstone, not a new region: it walks a single analysis from "what is this
 sound" to "here is the file", and links back to the chapter that owns each step.
 
 ## A project to follow along
 
-The same chapters are also available as a narrated video guide: each chapter is replayed
-against the running app, with captions, keyboard shortcuts and the real cursor. It is
-recorded from the app itself, so it cannot drift from the written page. There is also one
+The chapters that teach the window are also available as a narrated video guide: each is
+replayed against the running app, with captions, keyboard shortcuts and the real cursor. It
+is recorded from the app itself, so it cannot drift from the written page. There is also one
 longer film, [Do one analysis, end to end](012_tutorial.md), which runs the chapters in
 order; it is written out as well, so you can follow it without sound.
 
