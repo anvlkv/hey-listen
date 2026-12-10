@@ -15,6 +15,47 @@ Open a recording, capture live audio, or create a sound with a synthesizer. Expl
 > coding agents. AI-generated code and documentation should be reviewed before
 > relying on it.
 
+## Install
+
+### From GitHub releases
+
+Download the bundle for your platform from the
+[latest release](https://github.com/anvlkv/hey-listen/releases/latest):
+
+- **macOS** — `.dmg` (Apple Silicon and Intel). The app is not signed or notarised
+  yet, so macOS blocks the first launch. Allow it in **System Settings → Privacy &
+  Security**, then open it again. See
+  [Apple's instructions](https://support.apple.com/en-gb/guide/mac-help/mh40616/mac).
+- **Windows** — `.msi` installer.
+- **Linux** — `.deb` / `.AppImage`.
+
+Releases also publish the `latest.json` updater feed, so an installed copy can
+update itself from **Help → Check for Updates**.
+
+### Build from source
+
+Requirements:
+
+- Rust 1.90+
+- Node.js 22.19+
+- Linux only: the Tauri and audio backend development headers —
+  `libwebkit2gtk-4.1-dev libgtk-3-dev libglib2.0-dev libayatana-appindicator3-dev
+  librsvg2-dev patchelf pkg-config libasound2-dev libpipewire-0.3-dev
+  libspa-0.2-dev libclang-dev` (Ubuntu 24.04 or newer).
+
+```sh
+npm install
+npm run sidecar        # stage the CLI and MCP sidecars (once per checkout)
+npm run tauri dev      # run the app
+npm run tauri build    # produce a release bundle in src-tauri/target/release/bundle
+```
+
+`npm run sidecar` is required before any `cargo` command, because Tauri resolves
+`bundle.externalBin` on every build.
+
+The manual's first chapter, [Install, and build from source](docs/manual/000_install.md),
+walks through the same steps with the app's own terms.
+
 ## Explore sound
 
 **Bring your audio.** Open audio files, record from a microphone, capture system audio or an individual application's output, or generate sound using a synthesizer.
@@ -49,15 +90,6 @@ Hey Listen is built with **Rust, Tauri 2, SolidJS, and TypeScript**.
 
 The Rust core handles audio input, decoding, processing, analysis, projects, and the CLI/MCP interfaces. The SolidJS frontend provides the application interface, graph editors, and visualizations.
 
-### Run locally
-
-Requirements: Rust 1.90+ and Node.js 22.19+.
-
-```sh
-npm install
-npm run tauri dev
-```
-
 ### Useful commands
 
 ```sh
@@ -80,7 +112,24 @@ See the [development documentation](docs/development/000_roadmap.md) for the cur
 
 ## Contributing
 
-Bug reports, ideas, and feature proposals are welcome in [GitHub Issues](https://github.com/anvlkv/hey-listen/issues).
+Contributions are welcome in every form: bug reports, feature ideas, and code
+changes as pull requests.
+
+- **Report a problem or propose a feature** in
+  [GitHub Issues](https://github.com/anvlkv/hey-listen/issues).
+- **Send a code change** as a pull request. Small fixes can go straight to a PR;
+  open an issue first for anything larger or for a behaviour change.
+- **Work with an AI agent.** The repository is built to be edited by agents:
+  [`AGENTS.md`](AGENTS.md) holds the project rules and lists the skills to load for
+  each area, and [`.agents/skills/`](.agents/skills/) carries the in-repo skills
+  (`audio-analysis`, `i18n`, the `remotion-*` video skills). Point your agent at the
+  repository and it can follow the same workflow.
+- **Work manually.** The [contributing guide](CONTRIBUTING.md) covers setup,
+  conventions, and validation for both paths.
+
+Before opening a PR, run the narrowest check that covers your change — the guide
+maps each kind of change to one command — and make sure `npm run maid` is green
+once before handing off.
 
 ## Project status
 

@@ -7,6 +7,7 @@ app you can open today, one task per chapter.
 
 | You want to… | Read |
 | --- | --- |
+| Install Hey Listen, or build it from source | [000](000_install.md) |
 | See one whole analysis, start to finish | [012](012_tutorial.md) |
 | Find where something happens in a recording | [001](001_shell.md), then [003](003_timeline.md) |
 | Know what a moment sounds like by the numbers | [005](005_analyzers.md) |
@@ -17,6 +18,7 @@ app you can open today, one task per chapter.
 | Save the project, or take the data elsewhere | [009](009_projects.md) |
 | Bring in audio, or make it | [002](002_sources.md) |
 | Let an agent do the first pass | the *With an agent* layer in any chapter, then [the agent reference](audio-analysis/SKILL.md) |
+| Report a bug, propose a feature, or send a patch | [013](013_contributing.md) |
 
 ## How each chapter is layered
 
@@ -40,6 +42,7 @@ number depends on.
 
 | Chapter | Answers |
 | --- | --- |
+| [000 — Install, and build from source](000_install.md) | Where to get the app, and how to build it yourself |
 | [001 — Find your way around the window](001_shell.md) | Which region holds what, and how tabs behave |
 | [002 — Open, record, or synthesize a source](002_sources.md) | Where the audio comes from, and where it is stored |
 | [003 — Frame the question on the Timeline](003_timeline.md) | What the analysis window is; zoom, channels, snapping |
@@ -52,15 +55,16 @@ number depends on.
 | [010 — Change the look, update, read the log](010_appearance_and_log.md) | Themes, updates, the CLI install, the app log |
 | [011 — When something goes wrong](011_errors.md) | Where a failure appears, and how to get back |
 | [012 — Do one analysis, end to end](012_tutorial.md) | The chapters in order: one recording, one question, one pass |
+| [013 — Contribute ideas, issues, and code](013_contributing.md) | Issues, pull requests, and working with an agent |
 
 012 is a capstone, not a new region: it walks a single analysis from "what is this
 sound" to "here is the file", and links back to the chapter that owns each step.
 
 ## A project to follow along
 
-The same chapters are also available as a narrated video guide: each chapter is replayed
-against the running app, with captions, keyboard shortcuts and the real cursor. It is
-recorded from the app itself, so it cannot drift from the written page. There is also one
+The chapters that teach the window are also available as a narrated video guide: each is
+replayed against the running app, with captions, keyboard shortcuts and the real cursor. It
+is recorded from the app itself, so it cannot drift from the written page. There is also one
 longer film, [Do one analysis, end to end](012_tutorial.md), which runs the chapters in
 order; it is written out as well, so you can follow it without sound.
 
@@ -83,5 +87,5 @@ The reference for that surface sits with this manual, so the two never disagree:
 | [Analyzers](audio-analysis/analyzers.md) | What each tool is for, and where it is not the right one |
 | [Filter and synth graphs](audio-analysis/graphs.md) | Node catalog, DOT, subsystems, sound design |
 
-Each chapter above ends with the one or two calls that do its work, so the agent layer is
+Each chapter below ends with the one or two calls that do its work, so the agent layer is
 never far from the place you learned the task.
