@@ -30,6 +30,7 @@ jobs:
             code:
               - 'src/**'
               - 'src-tauri/**'
+              - 'tests/reference/**'
               - 'e2e/**'
               - 'scripts/**'
               - 'public/**'
@@ -203,6 +204,77 @@ jobs:
             git --no-pager diff -- ../src/bindings
             exit 1
           fi
+
+  reference:
+    name: Reference suite
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libgtk-3-dev \
+            libglib2.0-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            pkg-config \
+            libasound2-dev \
+            libpipewire-0.3-dev \
+            libspa-0.2-dev \
+            libclang-dev
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install uv
+        run: python -m pip install --upgrade uv
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      # Build the release CLI directly; masking `externalBin` avoids the sidecar
+      # chicken-and-egg (the console crates link the app lib, whose build script reads
+      # `bundle.externalBin`). The harness finds `src-tauri/target/release/hey-listen-cli`.
+      - name: Build the release CLI
+        run: |
+          TAURI_CONFIG='{"bundle":{"externalBin":[]}}' \
+            cargo build --release -p hey-listen-cli --manifest-path src-tauri/Cargo.toml
+
+      - name: Sync the reference environment
+        run: uv sync --frozen --directory tests/reference
+
+      - name: Golden data is in sync
+        run: |
+          uv run --directory tests/reference --frozen python -m generators.build
+          uv run --directory tests/reference --frozen python -m generators.golden
+          git --no-pager diff --exit-code -- tests/reference/golden tests/reference/manifest.json
+
+      - name: Run the reference suite
+        env:
+          HEY_LISTEN_CLI: ${{ github.workspace }}/src-tauri/target/release/hey-listen-cli
+        run: uv run --directory tests/reference --frozen pytest
 
   e2e:
     name: E2E (${{ matrix.os }})

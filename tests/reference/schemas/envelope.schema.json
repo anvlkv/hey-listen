@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hey-listen.local/schemas/envelope.schema.json",
+  "title": "hey-listen-cli analyze --full JSONL envelope",
+  "description": "The stable one-line envelope every analyzer prints: the effective window/params/options, the canonical summary and the tagged result. Per-analyzer result shapes are owned by the ts-rs bindings; this contract is the envelope.",
+  "type": "object",
+  "required": ["file", "window", "params", "options", "summary", "result"],
+  "properties": {
+    "file": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window": {
+      "type": "object",
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "number" },
+        "end": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "params": {
+      "type": "object",
+      "required": [
+        "fftSize",
+        "hop",
+        "randomizedOverlap",
+        "windowFn",
+        "channel",
+        "resampleTo",
+        "freqMinHz",
+        "freqMaxHz"
+      ],
+      "properties": {
+        "fftSize": { "type": "integer", "minimum": 64, "maximum": 32768 },
+        "hop": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "randomizedOverlap": { "type": "boolean" },
+        "windowFn": {
+          "type": "string",
+          "enum": ["hann", "hamming", "blackman", "rectangular"]
+        },
+        "channel": { "type": ["integer", "null"], "minimum": 0 },
+        "resampleTo": { "type": ["integer", "null"], "minimum": 8000 },
+        "freqMinHz": { "type": "number", "minimum": 0 },
+        "freqMaxHz": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": { "type": "number" }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["tool", "label", "text", "items"],
+      "properties": {
+        "tool": { "type": "string", "minLength": 1 },
+        "label": { "type": "string" },
+        "text": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["key", "label", "value", "unit"],
+            "properties": {
+              "key": { "type": "string", "minLength": 1 },
+              "label": { "type": "string" },
+              "value": { "type": "number" },
+              "unit": { "type": ["string", "null"] }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "required": ["tool"],
+      "properties": {
+        "tool": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

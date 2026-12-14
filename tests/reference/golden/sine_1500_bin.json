@@ -1,0 +1,168 @@
+{
+  "fixture": "sine_1500_bin",
+  "analyses": {
+    "spectrum": {
+      "tool": "spectrum",
+      "tier": "exact",
+      "checks": [
+        {
+          "path": "result.fftSize",
+          "value": 2048,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "fftSize",
+          "value": 2048,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "path": "result.freqs",
+          "length": 1025
+        },
+        {
+          "path": "result.magDb",
+          "length": 1025
+        },
+        {
+          "path": "result.peakHz",
+          "value": 1500.0,
+          "atol": 0.1
+        },
+        {
+          "path": "result.peakDb",
+          "value": -6.020622,
+          "atol": 0.05
+        },
+        {
+          "path": "result.magDb[64]",
+          "value": -6.020622,
+          "atol": 0.05
+        },
+        {
+          "path": "result.magDb[0]",
+          "value": -97.489438,
+          "atol": 0.05
+        },
+        {
+          "summaryKey": "peakHz",
+          "value": 1500.0,
+          "atol": 0.1
+        },
+        {
+          "summaryKey": "peakDb",
+          "value": -6.020622,
+          "atol": 0.05
+        }
+      ]
+    },
+    "spectrogram": {
+      "tool": "spectrogram",
+      "tier": "cross-check",
+      "checks": [
+        {
+          "path": "result.fftSize",
+          "value": 2048,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "path": "result.bins",
+          "value": 342,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "path": "result.duration",
+          "value": 1.0,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.minDb",
+          "value": -120.0,
+          "atol": 0.05
+        },
+        {
+          "path": "result.maxDb",
+          "value": -6.020622,
+          "atol": 0.05
+        },
+        {
+          "path": "result.freqs",
+          "length": 342
+        },
+        {
+          "path": "result.magDb",
+          "length": 30780
+        },
+        {
+          "summaryKey": "frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "bins",
+          "value": 342,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "duration",
+          "value": 1.0,
+          "atol": 1e-06
+        },
+        {
+          "summaryKey": "peakTime",
+          "value": 0.0,
+          "atol": 1e-06
+        },
+        {
+          "summaryKey": "peakHz",
+          "value": 1500.0,
+          "atol": 0.1
+        },
+        {
+          "summaryKey": "peakDb",
+          "value": -6.020622,
+          "atol": 0.05
+        },
+        {
+          "path": "result.magDb[21]",
+          "value": -6.020622,
+          "atol": 0.05
+        }
+      ]
+    }
+  }
+}

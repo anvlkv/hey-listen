@@ -27,7 +27,7 @@ const BASELINE_PATH = join(ROOT, "scripts", "maid-baseline", "fileSizes.json");
 const CEILING = 400;
 
 /** Only source files count; docs (`*.md`) are prose and may be long on purpose. */
-const EXTENSIONS = new Set([".ts", ".tsx", ".css", ".rs", ".mjs", ".js"]);
+const EXTENSIONS = new Set([".ts", ".tsx", ".css", ".rs", ".mjs", ".js", ".py"]);
 
 /** Pruned wholesale: build output, caches, vendored assets, generated trees. */
 const SKIP_DIRS = new Set([
@@ -49,6 +49,14 @@ const SKIP_DIRS = new Set([
   // The Remotion `video/` subproject is a separate npm project (its own
   // package.json, prettier and eslint config), out of scope for this budget.
   "video",
+  // Python environments/caches (the M47 reference suite): third-party sources, not ours.
+  ".venv",
+  "venv",
+  ".uv-cache",
+  "__pycache__",
+  ".pytest_cache",
+  ".mypy_cache",
+  ".ruff_cache",
 ]);
 
 /** Pruned by path: ts-rs writes these from the Rust types (`cargo test`). */

@@ -272,11 +272,15 @@ bug), `hey-listen-cli --mcp` is the headless server (`--follow` adds a stderr tr
 agent actions* toggle (off = a detached headless session). Design note
 `007_cli-gui-mcp-separation.md`.
 
-## M47 — Python reference suite (planned)
+## M47 — Python reference suite ✅
 A second, independent check on the engine's numbers: a Python suite generates deterministic
 signals, computes expected results with `numpy`/`scipy`/`librosa`/`pyloudnorm`, runs the real
 engine through `hey-listen-cli analyze --full`, and compares within tolerances. Every
 analyzer in `AnalyzerId` is tiered — analytic (assert exactly), cross-check (compare to a
 library), or sanity (assert the invariants a deliberately *unvalidated* custom model's
 `about()` text promises) — and the wire contract stays the existing JSONL envelope (no
-`schemars` layer; `ts-rs` already owns it). Design note `008_reference-suite.md`.
+`schemars` layer; `ts-rs` already owns it). Delivered under `tests/reference/` with a
+pinned `uv` environment, committed manifest/golden data, a CI job and the
+`reference`/`maid:reference` scripts. The suite surfaced finding F-1 (`loudnessIntegrated`
+applies the −0.691 LU offset twice), recorded in `tests/reference/FINDINGS.md` and kept
+xfailed rather than changing engine numerics. Design note `008_reference-suite.md`.

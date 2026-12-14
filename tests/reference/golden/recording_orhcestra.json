@@ -1,0 +1,114 @@
+{
+  "fixture": "recording_orhcestra",
+  "analyses": {
+    "levels": {
+      "tool": "levels",
+      "tier": "regression",
+      "checks": [
+        {
+          "summaryKey": "peakDb",
+          "value": -12.73,
+          "atol": 0.01273
+        },
+        {
+          "summaryKey": "rmsDb",
+          "value": -25.76,
+          "atol": 0.02576
+        },
+        {
+          "summaryKey": "duration",
+          "value": 2.0,
+          "atol": 0.002
+        }
+      ]
+    },
+    "spectralCentroid": {
+      "tool": "spectralCentroid",
+      "tier": "regression",
+      "checks": [
+        {
+          "summaryKey": "frames",
+          "value": 169.0,
+          "atol": 0.169
+        },
+        {
+          "summaryKey": "min",
+          "value": 173.7,
+          "atol": 0.1737
+        },
+        {
+          "summaryKey": "max",
+          "value": 765.4,
+          "atol": 0.7654
+        },
+        {
+          "summaryKey": "minTime",
+          "value": 77.83,
+          "atol": 0.07783
+        },
+        {
+          "summaryKey": "maxTime",
+          "value": 77.08,
+          "atol": 0.07708
+        }
+      ]
+    },
+    "pitchYin": {
+      "tool": "pitchYin",
+      "tier": "regression",
+      "checks": [
+        {
+          "summaryKey": "frames",
+          "value": 169.0,
+          "atol": 0.169
+        },
+        {
+          "summaryKey": "medianF0Hz",
+          "value": 65.57,
+          "atol": 0.06557
+        },
+        {
+          "summaryKey": "meanF0Hz",
+          "value": 98.77,
+          "atol": 0.09877
+        },
+        {
+          "summaryKey": "voicedFrames",
+          "value": 27.0,
+          "atol": 0.027
+        },
+        {
+          "summaryKey": "voicedFraction",
+          "value": 15.98,
+          "atol": 0.01598
+        },
+        {
+          "summaryKey": "f0Reliable",
+          "value": 1.0,
+          "atol": 0.001
+        },
+        {
+          "summaryKey": "effectiveMinF0Hz",
+          "value": 50.0,
+          "atol": 0.05
+        },
+        {
+          "summaryKey": "effectiveMaxF0Hz",
+          "value": 2000.0,
+          "atol": 2.0
+        }
+      ]
+    },
+    "loudnessIntegrated": {
+      "tool": "loudnessIntegrated",
+      "tier": "regression",
+      "checks": [
+        {
+          "summaryKey": "lufs",
+          "value": -27.26,
+          "atol": 0.02726
+        }
+      ]
+    }
+  }
+}

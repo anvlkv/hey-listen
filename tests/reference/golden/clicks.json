@@ -1,0 +1,158 @@
+{
+  "fixture": "clicks",
+  "analyses": {
+    "onsets": {
+      "tool": "onsets",
+      "tier": "cross-check",
+      "checks": [
+        {
+          "path": "result.onsetTimes",
+          "times": [
+            0.224,
+            0.469333,
+            0.725333
+          ],
+          "jitterHops": 1.0,
+          "atolSeconds": 0.02
+        },
+        {
+          "summaryKey": "onsetCount",
+          "value": 3,
+          "atol": 0.0
+        },
+        {
+          "path": "result.onsetStrength",
+          "length": 90
+        },
+        {
+          "summaryKey": "strongestOnset",
+          "value": 0.224,
+          "atol": 0.010667
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "path": "result.bpm",
+          "value": 0.0,
+          "atol": 0.0
+        },
+        {
+          "path": "result.confidence",
+          "value": 0.0,
+          "atol": 0.0
+        }
+      ]
+    },
+    "spectralFlux": {
+      "tool": "spectralFlux",
+      "tier": "cross-check",
+      "checks": [
+        {
+          "path": "result.values",
+          "values": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            11.72354,
+            51.04396,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.416605,
+            40.791116,
+            30.788726,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            17.372902,
+            49.658592,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "atol": 0.0001,
+          "rtol": 0.002
+        },
+        {
+          "summaryKey": "frames",
+          "value": 90,
+          "atol": 0.0
+        }
+      ]
+    }
+  }
+}

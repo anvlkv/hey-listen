@@ -34,6 +34,11 @@ public/fonts
 # Never format or hand-edit these — they are overwritten on every regeneration.
 src/bindings
 
+# Generated M47 reference data: scripts regenerate the manifest and golden JSON.
+tests/reference/golden
+tests/reference/manifest.json
+tests/reference/fixtures
+
 # Hand-authored prose. The planning docs under docs/ are deliberately line-wrapped
 # and tabular; prettier would churn them without improving anything.
 *.md

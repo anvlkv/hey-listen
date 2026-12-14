@@ -1,0 +1,53 @@
+{
+  "fixture": "bass_click_track_120",
+  "analyses": {
+    "downbeats": {
+      "tool": "downbeats",
+      "tier": "cross-check",
+      "checks": [
+        {
+          "summaryKey": "bpm",
+          "value": 188.0,
+          "atol": 2.0
+        },
+        {
+          "path": "result.bpm",
+          "value": 188.0,
+          "atol": 2.0
+        },
+        {
+          "summaryKey": "beatCount",
+          "value": 13,
+          "atol": 0.0
+        },
+        {
+          "path": "result.beatTimes",
+          "times": [
+            0.074667,
+            0.394667,
+            0.714667,
+            1.034667,
+            1.354667,
+            1.674667,
+            1.994667,
+            2.314667,
+            2.634667,
+            2.954667,
+            3.274667,
+            3.594667,
+            3.914667
+          ],
+          "jitterHops": 1.5
+        },
+        {
+          "path": "result.downbeatTimes",
+          "times": [
+            0.074667,
+            1.354667
+          ],
+          "jitterHops": 1.5
+        }
+      ]
+    }
+  }
+}

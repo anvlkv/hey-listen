@@ -108,6 +108,8 @@
     // sidecar for `bundle.externalBin` and reads the host triple from `rustc -vV`.
     // An OS-level prerequisite (already required by the crate), not an npm package.
     "rustc",
+    // The M47 reference suite's Python runner (tests/reference/pyproject.toml).
+    "uv",
   ],
 
   // --- Dead-code worklist (now emptied) ----------------------------------------

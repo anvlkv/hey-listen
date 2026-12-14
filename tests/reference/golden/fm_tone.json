@@ -1,0 +1,248 @@
+{
+  "fixture": "fm_tone",
+  "analyses": {
+    "pitchYin": {
+      "tool": "pitchYin",
+      "tier": "cross-check",
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "path": "result.voicedFrames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "path": "result.voicedFraction",
+          "value": 1.0,
+          "atol": 0.02
+        },
+        {
+          "path": "result.effectiveMinF0Hz",
+          "value": 50.0,
+          "atol": 0.001
+        },
+        {
+          "path": "result.effectiveMaxF0Hz",
+          "value": 2000.0,
+          "atol": 0.001
+        },
+        {
+          "summaryKey": "frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "voicedFrames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "voicedFraction",
+          "value": 100.0,
+          "atol": 2.0
+        },
+        {
+          "summaryKey": "f0Reliable",
+          "value": 1.0,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "effectiveMinF0Hz",
+          "value": 50.0,
+          "atol": 0.001
+        },
+        {
+          "summaryKey": "effectiveMaxF0Hz",
+          "value": 2000.0,
+          "atol": 0.001
+        },
+        {
+          "summaryKey": "medianF0Hz",
+          "value": 440.910778,
+          "atol": 2.0,
+          "rtol": 0.03
+        },
+        {
+          "summaryKey": "meanF0Hz",
+          "value": 440.899812,
+          "atol": 2.0,
+          "rtol": 0.03
+        },
+        {
+          "path": "result.values",
+          "values": [
+            454.042044,
+            457.841358,
+            458.500853,
+            457.132388,
+            452.708636,
+            446.916253,
+            439.733354,
+            432.827841,
+            427.026914,
+            423.590262,
+            422.929505,
+            424.934786,
+            429.496443,
+            436.574508,
+            443.685771,
+            449.972423,
+            455.242458,
+            458.413228,
+            458.696373,
+            455.442713,
+            450.859886,
+            444.376526,
+            436.987491,
+            430.389174,
+            425.420689,
+            422.994497,
+            423.345099,
+            426.19777,
+            432.214349,
+            438.748226,
+            446.373776,
+            452.741394,
+            456.931552,
+            458.395614,
+            457.900001,
+            453.933646,
+            448.59809,
+            441.503551,
+            434.371767,
+            428.198504,
+            424.176142,
+            422.763103,
+            424.052462,
+            428.042315,
+            434.86186,
+            441.654042,
+            448.350837,
+            454.325869,
+            458.128806,
+            458.828829,
+            456.409025,
+            452.346333,
+            446.078059,
+            438.633796,
+            431.812859,
+            426.339127,
+            423.278668,
+            422.870829,
+            425.118881,
+            430.531833,
+            437.0349,
+            444.727234,
+            451.144186,
+            455.834825,
+            458.216665,
+            458.494843,
+            455.012117,
+            450.1977,
+            443.254646,
+            435.954333,
+            429.414755,
+            424.84945,
+            422.739096,
+            423.326283,
+            426.726993,
+            433.176708,
+            439.657627,
+            446.793917,
+            453.324292,
+            457.565817,
+            458.729614,
+            457.233751,
+            453.666437,
+            447.719829,
+            440.318006,
+            433.289145,
+            427.348105,
+            423.684144,
+            422.565315,
+            424.188987
+          ],
+          "atol": 3.0,
+          "rtol": 0.01
+        }
+      ]
+    },
+    "pitchPyin": {
+      "tool": "pitchPyin",
+      "tier": "cross-check",
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "path": "result.voicedFrames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "path": "result.voicedFraction",
+          "value": 1.0,
+          "atol": 0.02
+        },
+        {
+          "path": "result.effectiveMinF0Hz",
+          "value": 51.913086,
+          "atol": 0.001
+        },
+        {
+          "path": "result.effectiveMaxF0Hz",
+          "value": 1975.533203,
+          "atol": 0.001
+        },
+        {
+          "summaryKey": "frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "voicedFrames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "voicedFraction",
+          "value": 100.0,
+          "atol": 2.0
+        },
+        {
+          "summaryKey": "f0Reliable",
+          "value": 1.0,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "effectiveMinF0Hz",
+          "value": 51.913086,
+          "atol": 0.001
+        },
+        {
+          "summaryKey": "effectiveMaxF0Hz",
+          "value": 1975.533203,
+          "atol": 0.001
+        },
+        {
+          "summaryKey": "medianF0Hz",
+          "value": 441.271529,
+          "atol": 2.0,
+          "rtol": 0.03
+        },
+        {
+          "summaryKey": "meanF0Hz",
+          "value": 440.895108,
+          "atol": 2.0,
+          "rtol": 0.03
+        }
+      ]
+    }
+  }
+}
