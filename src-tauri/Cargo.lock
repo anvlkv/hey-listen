@@ -2196,7 +2196,7 @@ checksum = "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70"
 
 [[package]]
 name = "hey-listen"
-version = "0.9.4"
+version = "0.9.5"
 dependencies = [
  "base64 0.22.1",
  "cpal",
@@ -2232,7 +2232,7 @@ dependencies = [
 
 [[package]]
 name = "hey-listen-cli"
-version = "0.9.4"
+version = "0.9.5"
 dependencies = [
  "clap",
  "hey-listen",
@@ -2243,7 +2243,7 @@ dependencies = [
 
 [[package]]
 name = "heylisten-mcp"
-version = "0.9.4"
+version = "0.9.5"
 dependencies = [
  "hey-listen",
 ]
@@ -3599,8 +3599,7 @@ dependencies = [
 [[package]]
 name = "oxiaudio"
 version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "86fa47d61681cf7924af45b7c6a72bc540f0c53108700fd70bb77f2c5c8d3fb8"
+source = "git+https://github.com/anvlkv/oxiaudio?rev=ca952a796a36d5f5eaedf571ffaabdf0733e50b0#ca952a796a36d5f5eaedf571ffaabdf0733e50b0"
 dependencies = [
  "oxiaudio-core",
  "oxiaudio-decode",
@@ -3612,8 +3611,7 @@ dependencies = [
 [[package]]
 name = "oxiaudio-core"
 version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c462ef47c2a41231fc711e99794c3f161365e9a98d64122ee6ba332911e25af5"
+source = "git+https://github.com/anvlkv/oxiaudio?rev=ca952a796a36d5f5eaedf571ffaabdf0733e50b0#ca952a796a36d5f5eaedf571ffaabdf0733e50b0"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -3622,8 +3620,7 @@ dependencies = [
 [[package]]
 name = "oxiaudio-decode"
 version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1ee21e8620ef3a72fb64b2a17efc53e386706e80dc2af88c3711738533b9408f"
+source = "git+https://github.com/anvlkv/oxiaudio?rev=ca952a796a36d5f5eaedf571ffaabdf0733e50b0#ca952a796a36d5f5eaedf571ffaabdf0733e50b0"
 dependencies = [
  "log",
  "oxiaudio-core",
@@ -3634,8 +3631,7 @@ dependencies = [
 [[package]]
 name = "oxiaudio-dsp"
 version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a6cbb21bc1c2dbb384bba093195708fe59776a93fa1c83556872a07156ff4d1"
+source = "git+https://github.com/anvlkv/oxiaudio?rev=ca952a796a36d5f5eaedf571ffaabdf0733e50b0#ca952a796a36d5f5eaedf571ffaabdf0733e50b0"
 dependencies = [
  "oxiaudio-core",
  "oxifft",
@@ -3645,8 +3641,7 @@ dependencies = [
 [[package]]
 name = "oxiaudio-encode"
 version = "0.2.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1cea95745971e7619bce47cd54adf204775fdda096a99467f9661f453a7bfe9"
+source = "git+https://github.com/anvlkv/oxiaudio?rev=ca952a796a36d5f5eaedf571ffaabdf0733e50b0#ca952a796a36d5f5eaedf571ffaabdf0733e50b0"
 dependencies = [
  "flacenc",
  "hound",

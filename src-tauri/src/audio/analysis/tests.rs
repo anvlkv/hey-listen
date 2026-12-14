@@ -305,6 +305,14 @@ fn loudness_tools_return_finite_values() {
     {
         AnalysisResult::LoudnessIntegrated(result) => {
             assert!(result.lufs.is_finite(), "lufs = {}", result.lufs);
+            // Full-scale-referenced 1 kHz sine at peak 0.5: K-weighting ~+0.691 dB
+            // cancels the BS.1770 offset, so LUFS ~= 10*log10(0.5^2 / 2) = -9.03.
+            // A double-applied offset would read ~-9.72 (finding F-1).
+            assert!(
+                (result.lufs - (-9.03)).abs() < 0.1,
+                "lufs = {} (expected ~-9.03 LUFS)",
+                result.lufs
+            );
         }
         other => panic!("unexpected result: {other:?}"),
     }

@@ -15,7 +15,7 @@ resolver = "2"
 # the bundle then takes this crate's `CARGO_PKG_VERSION`
 # process).
 [workspace.package]
-version = "0.9.4"
+version = "0.9.5"
 edition = "2021"
 license = "Unlicense"
 
@@ -122,6 +122,15 @@ tauri-plugin-prevent-default = { workspace = true, features = ["platform-windows
 
 [target.'cfg(any(target_os = "macos", windows, target_os = "linux"))'.dependencies]
 tauri-plugin-updater = "2.14.1"
+
+# Temporary: use our fork with the BS.1770 -0.691 offset fix (F-1) until an upstream
+# oxiaudio release carries it (https://github.com/cool-japan/oxiaudio/pull/2).
+[patch.crates-io]
+oxiaudio = { git = "https://github.com/anvlkv/oxiaudio", rev = "ca952a796a36d5f5eaedf571ffaabdf0733e50b0" }
+oxiaudio-core = { git = "https://github.com/anvlkv/oxiaudio", rev = "ca952a796a36d5f5eaedf571ffaabdf0733e50b0" }
+oxiaudio-decode = { git = "https://github.com/anvlkv/oxiaudio", rev = "ca952a796a36d5f5eaedf571ffaabdf0733e50b0" }
+oxiaudio-dsp = { git = "https://github.com/anvlkv/oxiaudio", rev = "ca952a796a36d5f5eaedf571ffaabdf0733e50b0" }
+oxiaudio-encode = { git = "https://github.com/anvlkv/oxiaudio", rev = "ca952a796a36d5f5eaedf571ffaabdf0733e50b0" }
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
 [profile.release]
