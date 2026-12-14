@@ -2,27 +2,12 @@ import { readPackageVersion, readRepoDir, readRepoFile } from "./repo";
 
 export type Tier = "exact" | "cross-check" | "sanity";
 
-export interface Tolerance {
-  /** Largest absolute tolerance stored on a value check (in the value's own unit). */
-  atol: number;
-  /** Largest relative tolerance stored on a value check. */
-  rtol: number;
-  /** Largest absolute tolerance stored on an event-time list, in seconds. */
-  seconds: number;
-  /** Largest hop jitter allowed on an event-time list. */
-  jitterHops: number;
-}
-
 export interface AnalyzerRow {
   /** The analyzer's wire id (camelCase, as the CLI and MCP spell it). */
   id: string;
   tier: Tier;
   /** What the golden values were independently checked against. */
   source: string;
-  /** Largest stored tolerances across the analyzer's golden checks. */
-  tolerance: Tolerance;
-  /** For invariant-only rows, one representative assertion from `test_sanity.py`. */
-  invariant: string | null;
   /** Generated fixtures that exercise the analyzer. */
   fixtures: number;
   /** Golden checks compared against the reference values. */
@@ -68,22 +53,10 @@ interface Manifest {
   references?: Record<string, string>;
 }
 
-interface GoldenCheck {
-  atol?: number;
-  rtol?: number;
-  atolSeconds?: number;
-  jitterHops?: number;
-  summaryKey?: string;
-  value?: unknown;
-  values?: unknown;
-  times?: unknown;
-  length?: number;
-}
-
 interface GoldenAnalysis {
   tool: string;
   tier: string;
-  checks: GoldenCheck[];
+  checks: unknown[];
 }
 
 interface Golden {
@@ -136,68 +109,6 @@ function readFindings(): Finding[] {
 const TIER_ORDER: Record<Tier, number> = { exact: 0, "cross-check": 1, sanity: 2 };
 
 /**
- * One representative invariant per sanity-tier analyzer, quoted from
- * `tests/reference/tests/test_sanity.py`. Every sanity analyzer must have an
- * entry (checked in `readAccuracy`), so a new custom model cannot ship without
- * an illustration of what its tests promise.
- */
-const INVARIANT_EXAMPLES: Record<string, string> = {
-  criticalBands:
-    "Band centres strictly increase on both the Bark and ERB scales; values are finite and minValue ≤ maxValue.",
-  fluctuationStrength:
-    "The calibrated vacil grid matches its declared frame and band counts; an AM tone yields at least one positive value.",
-  harmonicRatio:
-    "Every frame lies in [0, 1], one per frame; a steady 440 Hz sine has a median above 0.7.",
-  loudness:
-    "Calibrated: finite sone/phon, median sone > 0, and n5Sone / meanSone ≤ maxSone; uncalibrated: no SPL frames.",
-  masking:
-    "smrDb equals spectrumDb − globalMaskDb within 1e-3; tonal maskers are listed before residual bands.",
-  modulation:
-    "An AM 10 Hz tone gives an AM peak within ±2 Hz and depth 0.5 ± 0.15; a steady sine has an empty AM spectrum.",
-  noteMetrics:
-    "Notes and gaps match their counts; 0 ≤ start ≤ end, durations are positive, and rmsDbRelLoudest ≤ 0.",
-  roughness:
-    "The calibrated asper grid has its declared frame × bin shape and non-negative finite values.",
-  sharpness:
-    "A 1 kHz reference reads 0.8–1.2 acum; a 4 kHz tone is sharper than a 500 Hz tone.",
-  specificLoudness:
-    "Unit sone/Cam, values length frames × bins, band edges bins + 1, and a positive finite maximum.",
-  tonality:
-    "Values lie in [0, 1]; a sine median > 0.5, white noise < 0.5, and a 94 dB calibration offset cancels within 0.05.",
-};
-
-function emptyTolerance(): Tolerance {
-  return { atol: 0, rtol: 0, seconds: 0, jitterHops: 0 };
-}
-
-function growTolerance(target: Tolerance, check: GoldenCheck): void {
-  if ("times" in check) {
-    target.seconds = Math.max(target.seconds, Number(check.atolSeconds ?? 0));
-    target.jitterHops = Math.max(target.jitterHops, Number(check.jitterHops ?? 0));
-    return;
-  }
-  if ("value" in check || "values" in check) {
-    target.atol = Math.max(target.atol, Number(check.atol ?? 0));
-    target.rtol = Math.max(target.rtol, Number(check.rtol ?? 0));
-  }
-}
-
-function formatNumber(value: number): string {
-  if (value < 1e-3) return value.toExponential(0);
-  return Number(value.toPrecision(2)).toString();
-}
-
-/** Render the stored tolerances for the accuracy table (`exact` when all are zero). */
-export function formatTolerance(tolerance: Tolerance): string {
-  const parts: string[] = [];
-  if (tolerance.atol > 0) parts.push(`±${formatNumber(tolerance.atol)}`);
-  if (tolerance.rtol > 0) parts.push(`±${formatNumber(tolerance.rtol * 100)}%`);
-  if (tolerance.seconds > 0) parts.push(`±${formatNumber(tolerance.seconds)} s`);
-  if (tolerance.jitterHops > 0) parts.push(`±${formatNumber(tolerance.jitterHops)} hops`);
-  return parts.length > 0 ? parts.join(" · ") : "exact";
-}
-
-/**
  * Read the committed M47 reference suite and assemble the accuracy table.
  *
  * Everything is derived at build time from the suite's own files — `id.rs` for the
@@ -217,17 +128,6 @@ export function readAccuracy(): AccuracyReport {
     if (!known.has(id)) throw new Error(`accuracy: tiered id ${id} is not an AnalyzerId`);
     if (exact.has(id) && crossCheck.has(id)) throw new Error(`accuracy: ${id} is in two tiers`);
   }
-  const sanityIds = analyzerIds.filter((id) => !exact.has(id) && !crossCheck.has(id));
-  for (const id of sanityIds) {
-    if (!(id in INVARIANT_EXAMPLES)) {
-      throw new Error(`accuracy: sanity analyzer ${id} has no invariant example`);
-    }
-  }
-  for (const id of Object.keys(INVARIANT_EXAMPLES)) {
-    if (!sanityIds.includes(id)) {
-      throw new Error(`accuracy: invariant example ${id} is not a sanity analyzer`);
-    }
-  }
 
   const manifest = JSON.parse(readRepoFile("tests/reference/manifest.json")) as Manifest;
   const references = manifest.references ?? {};
@@ -245,7 +145,6 @@ export function readAccuracy(): AccuracyReport {
   }
 
   const checksByTool = new Map<string, number>();
-  const toleranceByTool = new Map<string, Tolerance>();
   for (const file of readRepoDir("tests/reference/golden")) {
     if (!file.endsWith(".json")) continue;
     const golden = JSON.parse(
@@ -254,9 +153,6 @@ export function readAccuracy(): AccuracyReport {
     for (const entry of Object.values(golden.analyses)) {
       if (entry.tier !== "exact" && entry.tier !== "cross-check") continue;
       checksByTool.set(entry.tool, (checksByTool.get(entry.tool) ?? 0) + entry.checks.length);
-      const tolerance = toleranceByTool.get(entry.tool) ?? emptyTolerance();
-      for (const check of entry.checks) growTolerance(tolerance, check);
-      toleranceByTool.set(entry.tool, tolerance);
     }
   }
 
@@ -276,8 +172,6 @@ export function readAccuracy(): AccuracyReport {
       id,
       tier,
       source: sanity ? "Invariants only (unvalidated model)" : (references[id] ?? "—"),
-      tolerance: sanity ? emptyTolerance() : (toleranceByTool.get(id) ?? emptyTolerance()),
-      invariant: sanity ? INVARIANT_EXAMPLES[id] : null,
       fixtures: sanity ? 0 : (fixturesByTool.get(id)?.size ?? 0),
       checks: sanity ? 0 : (checksByTool.get(id) ?? 0),
       findings: findingsByTool.get(id) ?? [],

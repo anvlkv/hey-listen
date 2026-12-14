@@ -24,10 +24,11 @@ const columns = [
   {
     title: t("footer.read"),
     links: [
-      { label: t("footer.manual"), href: localeHref(locale, "docs/") },
-      { label: t("nav.roadmap"), href: localeHref(locale, "roadmap/") },
-      { label: t("nav.acknowledgements"), href: localeHref(locale, "acknowledgements/") },
-      { label: t("nav.support"), href: localeHref(locale, "support/") },
+      { label: "Manual", href: link("docs/") },
+      { label: "Accuracy", href: link("accuracy/") },
+      { label: "Roadmap", href: link("roadmap/") },
+      { label: "Acknowledgements", href: link("acknowledgements/") },
+      { label: "Support", href: link("support/") },
     ],
   },
   {

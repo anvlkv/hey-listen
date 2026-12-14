@@ -23,18 +23,15 @@ interface NavItem {
 
 const home = localeHref(locale);
 const nav: NavItem[] = [
-  { label: t("nav.home"), href: `${home}#home`, match: home, spy: "home" },
-  { label: t("nav.features"), href: `${home}#features`, spy: "features" },
-  { label: t("nav.download"), href: `${home}#download`, spy: "download" },
-  { label: t("nav.docs"), href: localeHref(locale, "docs/"), match: localeHref(locale, "docs/") },
-  { label: t("nav.roadmap"), href: localeHref(locale, "roadmap/"), match: localeHref(locale, "roadmap/") },
-  {
-    label: t("nav.acknowledgements"),
-    href: localeHref(locale, "acknowledgements/"),
-    match: localeHref(locale, "acknowledgements/"),
-  },
-  { label: t("nav.support"), href: localeHref(locale, "support/"), match: localeHref(locale, "support/") },
-  { label: t("nav.github"), href: REPO, external: true },
+  { label: "Home", href: `${link("")}#home`, match: link(""), spy: "home" },
+  { label: "Features", href: `${link("")}#features`, spy: "features" },
+  { label: "Download", href: `${link("")}#download`, spy: "download" },
+  { label: "Docs", href: link("docs/"), match: link("docs/") },
+  { label: "Accuracy", href: link("accuracy/"), match: link("accuracy/") },
+  { label: "Roadmap", href: link("roadmap/"), match: link("roadmap/") },
+  { label: "Acknowledgements", href: link("acknowledgements/"), match: link("acknowledgements/") },
+  { label: "Support", href: link("support/"), match: link("support/") },
+  { label: "GitHub", href: REPO, external: true },
 ];
 
 const languageLinks = locales.map((id) => ({
