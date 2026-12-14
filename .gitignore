@@ -42,3 +42,4 @@ logs/
 .gh-cache/
 *.tmp
 *.log
+.env
