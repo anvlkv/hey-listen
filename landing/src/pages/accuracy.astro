@@ -1,10 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { readAccuracy, type Tier } from "../lib/accuracy";
+import { formatTolerance, readAccuracy, type Tier } from "../lib/accuracy";
 import { REPO } from "../lib/site";
 
 const report = readAccuracy();
 const { version, analyzers, findings, counts } = report;
+const invariantRows = analyzers.filter((row) => row.tier === "sanity");
 
 const TIER_LABEL: Record<Tier, string> = {
   exact: "Analytic",
@@ -54,6 +55,7 @@ function statusOf(row: (typeof analyzers)[number]): string {
             <th scope="col">Analyzer</th>
             <th scope="col">Tier</th>
             <th scope="col">Checked against</th>
+            <th scope="col">Tolerance</th>
             <th scope="col" class="accuracy-num">Fixtures</th>
             <th scope="col" class="accuracy-num">Checks</th>
             <th scope="col">Status</th>
@@ -72,6 +74,9 @@ function statusOf(row: (typeof analyzers)[number]): string {
                   </span>
                 </td>
                 <td>{row.source}</td>
+                <td class="accuracy-tol">
+                  {row.tier === "sanity" ? "—" : formatTolerance(row.tolerance)}
+                </td>
                 <td class="accuracy-num">{row.tier === "sanity" ? "—" : row.fixtures}</td>
                 <td class="accuracy-num">{row.tier === "sanity" ? "—" : row.checks}</td>
                 <td>{statusOf(row)}</td>
@@ -82,13 +87,76 @@ function statusOf(row: (typeof analyzers)[number]): string {
       </table>
     </div>
 
-    <p class="accuracy-note">
-      <strong>Analytic</strong> checks assert a closed-form definition exactly.
-      <strong>Cross-check</strong> rows compare the engine against the named independent
-      implementation. <strong>Invariants</strong> rows are deliberately unvalidated custom
-      models, so their tests assert only the ordering and bounds their documentation
-      promises — never an invented number.
-    </p>
+    <section class="accuracy-legend" aria-label="Legend">
+      <h2>Legend</h2>
+      <dl class="accuracy-legend__grid">
+        <div>
+          <dt><span class="accuracy-tier is-exact">Analytic</span></dt>
+          <dd>Asserted against a closed-form definition, with a small numeric epsilon.</dd>
+        </div>
+        <div>
+          <dt><span class="accuracy-tier is-cross-check">Cross-check</span></dt>
+          <dd>Compared against the named independent implementation or NumPy reference.</dd>
+        </div>
+        <div>
+          <dt><span class="accuracy-tier is-sanity">Invariants</span></dt>
+          <dd>
+            A deliberately unvalidated custom model: no reference number exists, so tests
+            assert only its documented ordering and bounds.
+          </dd>
+        </div>
+        <div>
+          <dt>Tolerance</dt>
+          <dd>
+            The largest stored tolerance across that analyzer's checks: <code>±x</code> is
+            absolute (in the value's own unit), <code>±x%</code> relative, <code>s</code> and
+            <code>hops</code> apply to event times. <code>exact</code> means zero tolerance.
+          </dd>
+        </div>
+        <div>
+          <dt>Fixtures · Checks</dt>
+          <dd>
+            Generated signals analysed by that tool; golden assertions compared against the
+            stored expected values.
+          </dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>
+            <strong>Matches reference</strong> passes as stored; <strong>Known discrepancy</strong>
+            is a confirmed mismatch kept as an expected failure; <strong>Invariants only</strong>
+            has no reference number.
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="accuracy-invariants" aria-label="Invariants illustrated">
+      <h2>Invariants, illustrated</h2>
+      <p class="accuracy-note">
+        Each invariant-only analyzer has one test in
+        <a
+          class="text-link"
+          href={`${REPO}/blob/main/tests/reference/tests/test_sanity.py`}
+          target="_blank"
+          rel="noopener"
+        >
+          test_sanity.py
+        </a>
+        that asserts what its documentation promises. One representative assertion per
+        analyzer:
+      </p>
+      <ul class="accuracy-invariants__grid">
+        {
+          invariantRows.map((row) => (
+            <li class="accuracy-invariant">
+              <code>{row.id}</code>
+              <p>{row.invariant}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
     {
       findings.length > 0 && (

@@ -57,7 +57,15 @@ function isActive(item: NavItem): boolean {
       <span class="brand-name">Hey Listen</span>
     </a>
 
-    <nav class="nav" aria-label={t("nav.primary")}>
+    {
+      onHome && (
+        <button type="button" class="hero-scroll">
+          Explore the workbench <span aria-hidden="true">↓</span>
+        </button>
+      )
+    }
+
+    <nav class="nav" aria-label="Primary">
       {
         nav.map((item) => (
           <a

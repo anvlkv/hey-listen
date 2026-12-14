@@ -1436,7 +1436,7 @@ h4 {
 
 .accuracy-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
   margin: 0 0 2rem;
   padding: 0;
@@ -1512,6 +1512,13 @@ h4 {
   white-space: nowrap;
 }
 
+.accuracy-tol {
+  color: var(--body);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .accuracy-tier {
   display: inline-block;
   padding: 0.1rem 0.5rem;
@@ -1540,6 +1547,93 @@ h4 {
   margin: 1.25rem 0 0;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.accuracy-legend {
+  margin-top: 1.75rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.accuracy-legend h2,
+.accuracy-invariants h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.accuracy-legend__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem 1.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.accuracy-legend__grid > div {
+  min-width: 0;
+}
+
+.accuracy-legend dt {
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.accuracy-legend dd {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.accuracy-legend code {
+  padding: 0.04rem 0.25rem;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.accuracy-invariants {
+  margin-top: 1.75rem;
+}
+
+.accuracy-invariants__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.accuracy-invariant {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.accuracy-invariant:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.accuracy-invariant code {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.accuracy-invariant p {
+  margin: 0.35rem 0 0;
+  color: var(--body);
+  font-size: 0.82rem;
+  line-height: 1.55;
 }
 
 .accuracy-findings {
