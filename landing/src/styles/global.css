@@ -1135,6 +1135,139 @@ h4 {
   padding-block: 2.5rem 3rem;
 }
 
+/* --- Accuracy ------------------------------------------------------------- */
+
+.accuracy-page {
+  padding-top: 2.5rem;
+}
+
+.accuracy-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+  margin: 0 0 2rem;
+  padding: 0;
+}
+
+.accuracy-summary > div {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.accuracy-summary dt {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.accuracy-summary dd {
+  margin: 0.35rem 0 0;
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 720;
+  font-variant-numeric: tabular-nums;
+}
+
+.accuracy-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.accuracy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.accuracy-table th,
+.accuracy-table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.accuracy-table thead th {
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.accuracy-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.accuracy-table code {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.86em;
+}
+
+.accuracy-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.accuracy-tier {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.accuracy-tier.is-exact {
+  background: rgba(110, 231, 183, 0.14);
+  color: var(--done);
+}
+
+.accuracy-tier.is-cross-check {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.accuracy-tier.is-sanity {
+  background: rgba(147, 164, 255, 0.14);
+  color: var(--planned);
+}
+
+.accuracy-note {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.accuracy-findings {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.accuracy-findings h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.accuracy-findings p {
+  margin: 0.4rem 0 0;
+  color: var(--body);
+  font-size: 0.88rem;
+}
+
 /* --- Roadmap -------------------------------------------------------------- */
 
 .roadmap-page {

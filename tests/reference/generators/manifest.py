@@ -17,7 +17,7 @@ from pathlib import Path
 import soundfile as sf
 
 from .fixtures import FIXTURES
-from .spec import DEFAULT_PARAMS, params
+from .spec import DEFAULT_PARAMS, REFERENCE_SOURCE, params
 
 REFERENCE_ROOT = Path(__file__).resolve().parents[1]
 
@@ -96,5 +96,6 @@ def manifest() -> dict:
             "tuple each one is analysed with."
         ),
         "sharedParams": deepcopy(DEFAULT_PARAMS),
+        "references": deepcopy(REFERENCE_SOURCE),
         "fixtures": fixtures,
     }

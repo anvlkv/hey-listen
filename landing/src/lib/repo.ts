@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 /**
@@ -33,6 +33,16 @@ export function readRepoFile(relativePath: string): string {
     return readFileSync(file, "utf8");
   } catch {
     throw new Error(`landing: could not read ${relativePath} (looked in ${file})`);
+  }
+}
+
+/** List the entries of a repository directory at build time. */
+export function readRepoDir(relativeDir: string): string[] {
+  const dir = path.join(repoRoot(), relativeDir);
+  try {
+    return readdirSync(dir);
+  } catch {
+    throw new Error(`landing: could not read directory ${relativeDir} (looked in ${dir})`);
   }
 }
 

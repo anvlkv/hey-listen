@@ -55,6 +55,8 @@ jobs:
               - 'docs/manual/**'
               - 'docs/development/000_roadmap.md'
               - 'ACKNOWLEDGEMENTS.md'
+              - 'tests/reference/**'
+              - 'src-tauri/src/audio/analyzers/id.rs'
               - 'package.json'
               - 'package-lock.json'
               - '.github/workflows/pages.yml'

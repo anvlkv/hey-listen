@@ -1,0 +1,128 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { readAccuracy, type Tier } from "../lib/accuracy";
+import { REPO } from "../lib/site";
+
+const report = readAccuracy();
+const { version, analyzers, findings, counts } = report;
+
+const TIER_LABEL: Record<Tier, string> = {
+  exact: "Analytic",
+  "cross-check": "Cross-check",
+  sanity: "Invariants",
+};
+
+function statusOf(row: (typeof analyzers)[number]): string {
+  if (row.findings.length > 0) return `Known discrepancy (${row.findings.join(", ")})`;
+  if (row.tier === "sanity") return "Invariants only";
+  return "Matches reference";
+}
+---
+
+<BaseLayout
+  title="Accuracy — Hey Listen"
+  description="What every Hey Listen analyzer's numbers are checked against, and how the current release is verified."
+>
+  <section class="page-hero container">
+    <p class="eyebrow">Accuracy</p>
+    <h1>What the numbers are checked against.</h1>
+    <p>
+      Every analyzer is exercised by an independent reference suite in the repository.
+      Deterministic signals are generated, expected values are computed with NumPy, SciPy,
+      librosa and pyloudnorm, and the real engine is run through the CLI and compared
+      within a stored tolerance. This table is generated from that suite for version
+      <strong>{version}</strong>.
+    </p>
+  </section>
+
+  <section class="container accuracy-page" aria-label="Reference coverage">
+    <dl class="accuracy-summary">
+      <div><dt>Analyzers</dt><dd>{counts.analyzers}</dd></div>
+      <div><dt>Checked against a reference</dt><dd>{counts.exact + counts.crossCheck}</dd></div>
+      <div><dt>Analytic</dt><dd>{counts.exact}</dd></div>
+      <div><dt>Cross-checked</dt><dd>{counts.crossCheck}</dd></div>
+      <div><dt>Invariant-only</dt><dd>{counts.sanity}</dd></div>
+      <div><dt>Golden checks</dt><dd>{counts.referenceChecks}</dd></div>
+      <div><dt>Generated fixtures</dt><dd>{counts.generatedFixtures}</dd></div>
+      <div><dt>Recordings</dt><dd>{counts.recordingFixtures}</dd></div>
+    </dl>
+
+    <div class="accuracy-table-wrap">
+      <table class="accuracy-table">
+        <thead>
+          <tr>
+            <th scope="col">Analyzer</th>
+            <th scope="col">Tier</th>
+            <th scope="col">Checked against</th>
+            <th scope="col" class="accuracy-num">Fixtures</th>
+            <th scope="col" class="accuracy-num">Checks</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            analyzers.map((row) => (
+              <tr>
+                <td>
+                  <code>{row.id}</code>
+                </td>
+                <td>
+                  <span class:list={["accuracy-tier", `is-${row.tier}`]}>
+                    {TIER_LABEL[row.tier]}
+                  </span>
+                </td>
+                <td>{row.source}</td>
+                <td class="accuracy-num">{row.tier === "sanity" ? "—" : row.fixtures}</td>
+                <td class="accuracy-num">{row.tier === "sanity" ? "—" : row.checks}</td>
+                <td>{statusOf(row)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <p class="accuracy-note">
+      <strong>Analytic</strong> checks assert a closed-form definition exactly.
+      <strong>Cross-check</strong> rows compare the engine against the named independent
+      implementation. <strong>Invariants</strong> rows are deliberately unvalidated custom
+      models, so their tests assert only the ordering and bounds their documentation
+      promises — never an invented number.
+    </p>
+
+    {
+      findings.length > 0 && (
+        <aside class="accuracy-findings" aria-label="Known discrepancies">
+          <h2>Known discrepancies</h2>
+          {findings.map((finding) => (
+            <p>
+              <strong>{finding.id}</strong> — {finding.title}
+            </p>
+          ))}
+          <p>
+            Recorded in{" "}
+            <a
+              class="text-link"
+              href={`${REPO}/blob/main/tests/reference/FINDINGS.md`}
+              target="_blank"
+              rel="noopener"
+            >
+              FINDINGS.md
+            </a>
+            ; the matching tests stay marked expected-failure rather than changing engine
+            numerics silently.
+          </p>
+        </aside>
+      )
+    }
+
+    <p class="accuracy-note">
+      {counts.recordingFixtures} hand-supplied recordings are also snapshotted as regression
+      fixtures over 2-second windows; they pin drift rather than compare against a reference.
+      Source data lives in{" "}
+      <a class="text-link" href={`${REPO}/tree/main/tests/reference`} target="_blank" rel="noopener">
+        tests/reference
+      </a>.
+    </p>
+  </section>
+</BaseLayout>

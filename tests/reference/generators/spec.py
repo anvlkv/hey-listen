@@ -47,3 +47,38 @@ HARMONIC_PARTIALS = [
 ]
 
 QUIET_AMPLITUDE = 10.0 ** (-34.0 / 20.0)
+
+# What each tiered analyzer's golden values were independently checked against (M47.B).
+# Exposed in the manifest so the landing can render "checked against" from the same
+# single source; `test_tiers.py` asserts this covers every exact/cross-check analyzer.
+REFERENCE_SOURCE = {
+    # Exact tier: analytic definitions over the samples.
+    "waveform": "Analytic definition (samples)",
+    "levels": "Analytic definition (samples)",
+    "spectrum": "Analytic definition (FFT bins)",
+    "zeroCrossingRate": "Analytic definition (sign changes)",
+    "spatial": "Analytic definition (mid/side, correlation)",
+    # Cross-check tier: independent implementations.
+    "frameRms": "NumPy (RMS per 10 ms frame)",
+    "spectralCentroid": "NumPy (magnitude-weighted centroid)",
+    "spectralFlux": "NumPy (half-wave spectral flux)",
+    "spectralRolloff": "NumPy (cumulative-energy rolloff)",
+    "spectralFlatness": "NumPy (geometric/arithmetic mean)",
+    "spectralBandwidth": "NumPy (power-weighted std dev)",
+    "spectralEntropy": "NumPy (Shannon entropy)",
+    "spectralCrest": "NumPy (peak-to-mean power)",
+    "spectrogram": "NumPy (STFT magnitude, dB)",
+    "melSpectrogram": "NumPy (Mel filterbank + log)",
+    "mfcc": "NumPy (DCT of log-Mel energies)",
+    "chromagram": "NumPy (pitch-class folding)",
+    "spectralContrast": "NumPy (band peak/valley contrast)",
+    "pitchYin": "librosa.yin",
+    "pitchPyin": "librosa.pyin",
+    "pitchAutocorr": "NumPy autocorrelation tracker",
+    "tempo": "librosa.beat.beat_track",
+    "onsets": "NumPy onset strength + peak picking",
+    "downbeats": "NumPy bar-energy heuristic",
+    "loudnessIntegrated": "pyloudnorm DeMan (ITU-R BS.1770-4)",
+    "loudnessMomentary": "SciPy K-weighted 400 ms blocks",
+    "loudnessRange": "SciPy K-weighted blocks + EBU R128 LRA",
+}

@@ -158,6 +158,15 @@ test asserts they do not move past a tolerance on a later engine change. The exa
 and which analyzers they pin, are supplied out-of-band and wired into the manifest when they
 arrive.
 
+## Landing accuracy page
+
+The published landing exposes this suite as an **Accuracy** page: a table built at
+`npm run build:landing` from `src-tauri/src/audio/analyzers/id.rs` (the live analyzer ids),
+`harness/tiers.py` (the tier sets), `manifest.json` (the fixtures and the `references`
+labels `generators/spec.py` emits, naming what each tiered analyzer is checked against)
+and `golden/*.json` (check counts), with `FINDINGS.md` for known discrepancies. Nothing is
+restated by hand, so the page tracks the committed suite and the release version.
+
 ## Validation
 
 - `pytest` over `tests/reference/` passes; a deliberately broken golden value fails loudly with the
