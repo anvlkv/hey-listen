@@ -40,6 +40,8 @@ export default tseslint.config(
       // and binary assets. Without this, `eslint .` walks it and fails to parse
       // the binaries under `src-tauri/target/**/out/`.
       "src-tauri/target/**",
+      // Python reference-suite virtualenv (installed packages ship JS assets).
+      "**/.venv/**",
       // `video/` is deliberately *not* listed: it is a workspace with its own
       // `video/eslint.config.mjs`, which ESLint 10 resolves for paths under that
       // directory, so its sources are linted by that project's rules, not these.

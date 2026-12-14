@@ -10,6 +10,8 @@ interface Props {
   description: string;
   image?: string;
   noindex?: boolean;
+  /** Landing home: the header overlays the hero film instead of sitting above it. */
+  home?: boolean;
 }
 
 const {
@@ -17,6 +19,7 @@ const {
   description,
   image = "manual-assets/001-shell.png",
   noindex = false,
+  home = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
@@ -47,7 +50,7 @@ const ogImage = absolute(image);
     <meta name="twitter:image" content={ogImage} />
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ "home-page": home }}>
     <a class="skip-link" href="#main">Skip to content</a>
     <SiteHeader />
     <main id="main">

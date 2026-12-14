@@ -24,6 +24,7 @@ const nav: NavItem[] = [
 ];
 
 const pathname = Astro.url.pathname;
+const onHome = pathname === link("") || pathname === `${link("")}index.html`;
 
 function isActive(item: NavItem): boolean {
   if (!item.match) return false;
@@ -38,6 +39,14 @@ function isActive(item: NavItem): boolean {
       <img class="brand-mark" src={link("images/icon.png")} alt="" width="32" height="32" />
       <span class="brand-name">Hey Listen</span>
     </a>
+
+    {
+      onHome && (
+        <button type="button" class="hero-scroll">
+          Explore the workbench <span aria-hidden="true">↓</span>
+        </button>
+      )
+    }
 
     <nav class="nav" aria-label="Primary">
       {
@@ -86,6 +95,47 @@ function isActive(item: NavItem): boolean {
   // The mobile menu is a native <details>; close it when a link is followed.
   for (const link of document.querySelectorAll(".nav-drawer a")) {
     link.addEventListener("click", () => link.closest("details")?.removeAttribute("open"));
+  }
+
+  // Scroll into the hero copy without changing the URL hash, so a reload does not
+  // jump past the film.
+  for (const button of document.querySelectorAll<HTMLButtonElement>(".hero-scroll")) {
+    button.addEventListener("click", () => {
+      const target = document.querySelector<HTMLElement>(".hero-copy");
+      if (!target) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  }
+
+  // On the home page the header starts over the hero film (brand top-left, nav at
+  // its bottom). Once the film has scrolled past, dock the header to the top as the
+  // usual sticky bar.
+  const siteHeader = document.querySelector<HTMLElement>(".site-header");
+  const heroFilm = document.querySelector<HTMLElement>(".hero-film__frame");
+  if (siteHeader && heroFilm && document.body.classList.contains("home-page")) {
+    const headerHeight =
+      Number.parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--header"),
+      ) || 64;
+    let dockFrame = 0;
+
+    const updateDock = () => {
+      dockFrame = 0;
+      // Dock when the film's bottom reaches the header line, a little before it
+      // leaves the viewport entirely.
+      const pastFilm = heroFilm.getBoundingClientRect().bottom <= headerHeight;
+      siteHeader.classList.toggle("is-docked", pastFilm);
+    };
+
+    const onDockScroll = () => {
+      if (dockFrame) return;
+      dockFrame = window.requestAnimationFrame(updateDock);
+    };
+
+    window.addEventListener("scroll", onDockScroll, { passive: true });
+    window.addEventListener("resize", onDockScroll);
+    updateDock();
   }
 
   // Scroll spy for the landing's three main sections. On a page without them (the

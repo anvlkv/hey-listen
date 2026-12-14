@@ -125,7 +125,7 @@ them where the pitch is a signal; the most common case is a `sequence` voice.
 > want** (up to the catalog's `table.maxRows`). In DOT the rows are one packed
 > attribute: `amp,phase` per row, comma-separated:
 >
-> ```dot
+> ```plaintext
 > osc [kind="wave_synth", freq=220, harmonics="1,0,0.35,0.25,0.6,0"];
 > ```
 >
@@ -222,7 +222,7 @@ DOT is the canonical text form. A node is a statement with `kind` + **keyed** pa
 with >1 input or output is a **record** whose `label` names each port, so an edge writes
 `src:out -> dst:cut`:
 
-```dot
+```plaintext
 digraph {
     node [shape=record];
     in  [kind="input"];
@@ -256,7 +256,7 @@ the user can rename in the editor; the name is editor state, like node positions
 **not** part of DOT or the `GraphSpec`. Refer to a subsystem in DOT by its node `id`.
 In DOT a subsystem node names its block and nests a real `subgraph`:
 
-```dot
+```plaintext
 digraph {
     fb [kind="feedback", system="fb.system"];
     subgraph "fb.system" {
@@ -276,7 +276,7 @@ followed by `start, dur, note, vel` rows (MIDI note number; velocity 0..1), as m
 you want. Its inner graph is the **voice**, and it receives the note's frequency on input
 0 — so it normally starts with a `(cv)` oscillator.
 
-```dot
+```plaintext
 digraph {
     node [shape=record];
     seq [kind="sequence", loop=0,
