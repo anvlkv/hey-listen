@@ -271,3 +271,12 @@ bug), `hey-listen-cli --mcp` is the headless server (`--follow` adds a stderr tr
 `heylisten-mcp` is a pure stdio ⇄ loopback bridge, and the GUI's popover gains a *Follow
 agent actions* toggle (off = a detached headless session). Design note
 `007_cli-gui-mcp-separation.md`.
+
+## M47 — Python reference suite (planned)
+A second, independent check on the engine's numbers: a Python suite generates deterministic
+signals, computes expected results with `numpy`/`scipy`/`librosa`/`pyloudnorm`, runs the real
+engine through `hey-listen-cli analyze --full`, and compares within tolerances. Every
+analyzer in `AnalyzerId` is tiered — analytic (assert exactly), cross-check (compare to a
+library), or sanity (assert the invariants a deliberately *unvalidated* custom model's
+`about()` text promises) — and the wire contract stays the existing JSONL envelope (no
+`schemars` layer; `ts-rs` already owns it). Design note `008_reference-suite.md`.
