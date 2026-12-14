@@ -1,7 +1,15 @@
 # Pre-push gate: the whole maid. Repo-scoped and slower than the pre-commit hook, so
 # it runs once per push rather than once per commit. CI runs the same command.
-npm run maid
+#
+# Only branch pushes need it: a tag points at a commit whose branch push already ran
+# the gate (and CI runs it on the tag anyway), so tag-only pushes skip the maid.
+refs=$(cat)
+if printf '%s\n' "$refs" | grep -q '^refs/heads/'; then
+  npm run maid || exit 1
+fi
 
 # core.hooksPath points at husky, so git-lfs's own hook never installs. Forward the
 # refs on stdin to it, or LFS objects stay local and clones check out pointers.
-git lfs pre-push "$@"
+if [ -n "$refs" ]; then
+  printf '%s\n' "$refs" | git lfs pre-push "$@"
+fi

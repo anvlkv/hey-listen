@@ -39,6 +39,12 @@ tests/reference/golden
 tests/reference/manifest.json
 tests/reference/fixtures
 
+# Local Python environment and caches for the M47 reference suite (uv). Not source.
+tests/reference/.venv
+tests/reference/.uv-cache
+tests/reference/.pytest_cache
+**/__pycache__
+
 # Hand-authored prose. The planning docs under docs/ are deliberately line-wrapped
 # and tabular; prettier would churn them without improving anything.
 *.md
