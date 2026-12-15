@@ -2,18 +2,13 @@
  * Source & fixtures (M8): reveal the Source panel, open a file (with the native
  * picker mocked), and wait for the swap to land on the Timeline.
  */
-import { normaliseLocale, type AppLocale } from "../../src/lib/locales.ts";
+import type { AppLocale } from "../../src/lib/locales.ts";
 import { SEL, activityTab } from "./selectors.ts";
 import { FIXTURES } from "./fixtures.ts";
 import { click, count, waitForSelector } from "./dom.ts";
 import { mockReturn } from "./ipc.ts";
-import { documentLocale, uiString } from "./locale.ts";
+import { activeLocale, uiString } from "./locale.ts";
 import { openSelect, pickOption } from "./popups.ts";
-
-/** The locale of the window being driven (the suite pins English; captures loop locales). */
-async function activeLocale(): Promise<AppLocale> {
-  return normaliseLocale(await documentLocale().catch(() => null));
-}
 
 /** The localized label of a source kind (`kinds.file` …), as the app renders it. */
 export function sourceKindOption(

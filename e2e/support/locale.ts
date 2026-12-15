@@ -14,7 +14,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { defaultLocale, type AppLocale } from "../../src/lib/locales.ts";
+import { defaultLocale, normaliseLocale, type AppLocale } from "../../src/lib/locales.ts";
 import { waitFor } from "./dom.ts";
 import { invokeCore } from "./ipc.ts";
 import { windowLabels } from "./windows.ts";
@@ -25,6 +25,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 /** The locale the document reports (`html[lang]`), or `null` before the first paint. */
 export async function documentLocale(): Promise<string | null> {
   return (await browser.execute(() => document.documentElement.lang || null)) as string | null;
+}
+
+/** The locale of the window being driven (the suite pins English; captures loop locales). */
+export async function activeLocale(): Promise<AppLocale> {
+  return normaliseLocale(await documentLocale().catch(() => null));
 }
 
 /** The document's text direction (`html[dir]`), or `null` before the first paint. */
@@ -128,6 +133,17 @@ export function uiString(
     const replacement = vars[name];
     return replacement === undefined ? match : String(replacement);
   });
+}
+
+/**
+ * A Workbench tab-menu label in the active locale (`projects:menu.*`): the menu is
+ * rendered in the app's language, so a capture that switches locales must look it up
+ * rather than match an English literal.
+ */
+export async function projectMenuLabel(
+  action: "compareWith" | "changeReference" | "popOut" | "closeTab",
+): Promise<string> {
+  return uiString(await activeLocale(), "projects", `menu.${action}`);
 }
 
 /**

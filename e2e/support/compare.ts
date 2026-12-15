@@ -20,12 +20,8 @@ import type { FIXTURES } from "./fixtures.ts";
 import { canvasHasInk } from "./analyzers.ts";
 import { dismissPopovers, openSelect, pickOption } from "./popups.ts";
 import { rightClick } from "./popouts.ts";
+import { projectMenuLabel } from "./locale.ts";
 import { windowLabels, openProjectWindow } from "./windows.ts";
-
-/** The dockview context-menu items the compare view adds. */
-export const COMPARE_ITEM = "Compare with…";
-export const CHANGE_REFERENCE_ITEM = "Change reference…";
-export const POPOUT_ITEM = "Pop out to window";
 
 /** Click the context-menu item labelled `label` in the open dockview tab menu. */
 async function clickTabMenuItem(label: string): Promise<void> {
@@ -197,7 +193,7 @@ export async function setFft(value: string): Promise<void> {
  */
 export async function compareFromTabMenu(toolId: string, targetLabel: string): Promise<void> {
   await rightClick(tab(toolId));
-  await clickTabMenuItem(COMPARE_ITEM);
+  await clickTabMenuItem(await projectMenuLabel("compareWith"));
   const dialog = await $('[data-testid="compare.picker"]');
   await dialog.waitForExist();
   await pickTarget(targetLabel);
@@ -239,7 +235,7 @@ async function watchedErrors(): Promise<string[]> {
 export async function changeReference(toolId: string, targetLabel: string): Promise<void> {
   await watchErrors();
   await rightClick(compareTab(toolId));
-  await clickTabMenuItem(CHANGE_REFERENCE_ITEM);
+  await clickTabMenuItem(await projectMenuLabel("changeReference"));
   const dialog = await $('[data-testid="compare.picker"]');
   try {
     await dialog.waitForExist();
@@ -258,7 +254,7 @@ export async function popOutCompareTab(toolId: string): Promise<string> {
   // Several compare tabs may be open for one tool; act on the newest (the one the caller
   // just opened) rather than the oldest, which may still be bound to a closed reference.
   await rightClick(compareTab(toolId), true);
-  await clickTabMenuItem(POPOUT_ITEM);
+  await clickTabMenuItem(await projectMenuLabel("popOut"));
   let label = "";
   try {
     await waitFor(async () => {

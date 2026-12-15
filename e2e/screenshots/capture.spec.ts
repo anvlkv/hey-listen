@@ -34,7 +34,7 @@ import {
   click,
   closeAllTabs,
   count,
-  emitEvent,
+  menuAction,
   mockReturn,
   openTool,
   textOf,
@@ -107,14 +107,134 @@ async function captureAnalyzer(id: string, name: string, dir: string): Promise<v
   await captureElement(analyzerPanel(id), image(dir, name), SHOT_WIDTH);
 }
 
-describe("Landing screenshots", () => {
-  after(async () => {
-    await closeWindowsMatching(/^(popout|compare|project)-\d+$/);
-    await browser.tauri.switchWindow("main").catch(() => {});
-    await setAppLocale(defaultLocale).catch(() => {});
-  });
+/** Capture every landing image for one locale. */
+async function captureLocale(locale: AppLocale): Promise<void> {
+  await browser.tauri.switchWindow("main");
+  await waitForShell();
+  await setAppLocale(locale);
+  const imagesDir = locale === defaultLocale ? IMAGES_DIR : path.join(IMAGES_DIR, locale);
+  const analyzerDir = path.join(imagesDir, "analyzers");
+  const sourceDir = path.join(imagesDir, "sources");
+  await mkdir(analyzerDir, { recursive: true });
+  await mkdir(sourceDir, { recursive: true });
+  await closeAllTabs();
+  // Start each locale from an empty project so no source from the previous pass lingers.
+  await newEmptyProject();
 
-  it("captures the analyzers, the export surfaces, and the source deck in every locale", async () => {
+  // The story project: source, window, annotations and tabs all come from the file.
+  // File → Open, not `app:open-project`: that event path remembers every path it
+  // handled for the session and would ignore this one on the second locale.
+  await mockReturn("pick_project_open_path", PROJECT);
+  await menuAction("open");
+  await waitForSourceLoaded(120_000);
+  await waitFor(
+    async () => (await textOf(SEL.projectName)).includes("analysis-example"),
+    "the story project never became the current one",
+  );
+  // The open annotations rail overlays the analyzer panel's right edge when the
+  // window is narrow; the landing images should be the panel alone.
+  if ((await count(SEL.annotationsRegion)) > 0) {
+    await click(SEL.toolbarAnnotations);
+    await waitFor(
+      async () => (await count(SEL.annotationsRegion)) === 0,
+      "the annotations rail did not close",
+    );
+  }
+  await closeAllTabs();
+
+  for (const analyzer of ANALYZERS) {
+    await captureAnalyzer(analyzer.id, analyzer.name, analyzerDir);
+  }
+
+  // The whole workbench, for the analysis section's main screenshot.
+  await closeAllTabs();
+  await openTool("spectrogram");
+  await waitForAnalyzer("spectrogram");
+  const spectrogramCanvas = `${analyzerPanel("spectrogram")} canvas`;
+  await browser.waitUntil(async () => canvasHasInk(spectrogramCanvas), {
+    timeout: 30_000,
+    timeoutMsg: "the spectrogram never drew anything",
+  });
+  await hoverAt(spectrogramCanvas);
+  await blurActive();
+  await captureElement(SEL.app, image(imagesDir, "analysis-workbench"), SHOT_WIDTH);
+
+  // The analysis-result Export popover, on a live analysis.
+  await closeAllTabs();
+  await openTool("spectrum");
+  await waitForAnalyzer("spectrum");
+  await click('[data-testid="analyzer.export.spectrum"]');
+  await waitFor(
+    async () => (await count(".pop-panel-export")) > 0,
+    "the analysis export popover did not open",
+  );
+  await blurActive();
+  await captureElement(".pop-panel-export", image(imagesDir, "export-popover"), 1200);
+  await dismissPopovers();
+
+  // The Export rail: the analysis window as an audio file.
+  await click('[data-testid="activity.tab.export"]');
+  await waitFor(async () => (await count(SEL.exportRegion)) > 0, "the Export rail did not open");
+  await captureElement(SEL.exportRegion, image(imagesDir, "export-rail"), 1200);
+  trimUniform(image(imagesDir, "export-rail"));
+
+  // The Sources deck: an **empty** project, so the rail shows the choices rather than
+  // the story project's already-loaded file.
+  await newEmptyProject();
+  await showSources();
+
+  await chooseSourceKind(locale, "file");
+  await waitFor(
+    async () => (await count(SEL.sourceOpenFile)) > 0,
+    "the empty file source did not render",
+  );
+
+  await openSelect('[data-testid="source.kind"]');
+  await waitFor(async () => (await count(".pop-content")) > 0, "the source list did not open");
+  await captureRegion([SEL.source, ".pop-content"], image(sourceDir, "kinds"), SHOT_WIDTH);
+  await closeSelect();
+
+  // Add audio: a file loaded as **linked**, so the panel offers all three storage
+  // cards (embedded is always available, and both link modes are unlocked).
+  await prepareFilePicker();
+  await mockReturn("pick_audio_file", FIXTURES.sine440);
+  await click(SEL.sourceOpenFile);
+  await waitFor(
+    async () => (await count(SEL.storageDialog)) > 0,
+    "the storage chooser did not open",
+  );
+  await click(SEL.storageDialogLinked);
+  await browser.pause(250);
+  await click(SEL.storageDialogOpen);
+  await waitForSourceLoaded();
+  const linked = uiString(locale, "projects", "storage.linked");
+  await waitFor(
+    async () => (await textOf(SEL.sourceStorageBadge)).includes(linked),
+    `the source badge never settled on ${linked}`,
+  );
+  await blurActive();
+  await captureElement(SEL.source, image(sourceDir, "add-audio"), SHOT_WIDTH);
+
+  // The live-input state. **Application** opens no capture session until an app is
+  // chosen, so the shot is the controls rather than a permission error.
+  await newEmptyProject();
+  await showSources();
+  await chooseSourceKind(locale, "process");
+  await waitFor(
+    async () => (await count(SEL.sourceRecord)) > 0,
+    "the application source did not render",
+  );
+  await blurActive();
+  await captureElement(SEL.source, image(sourceDir, "application"), SHOT_WIDTH);
+
+  await chooseSourceKind(locale, "synth");
+  await waitFor(async () => (await count(SEL.graphRender)) > 0, "the synth source did not render");
+  await blurActive();
+  await captureElement(SEL.source, image(sourceDir, "synth"), SHOT_WIDTH);
+}
+
+describe("Landing screenshots", () => {
+  before(async () => {
     await waitForApp();
     await browser.tauri.switchWindow("main");
     await mockReturn("confirm", true);
@@ -133,134 +253,19 @@ describe("Landing screenshots", () => {
     // default window leaves the panel a few pixels under the timeline.
     await browser.setWindowSize(1280, 860).catch(() => {});
     await browser.pause(300);
-
-    for (const locale of locales) {
-      await browser.tauri.switchWindow("main");
-      await waitForShell();
-      await setAppLocale(locale);
-      const imagesDir = locale === defaultLocale ? IMAGES_DIR : path.join(IMAGES_DIR, locale);
-      const analyzerDir = path.join(imagesDir, "analyzers");
-      const sourceDir = path.join(imagesDir, "sources");
-      await mkdir(analyzerDir, { recursive: true });
-      await mkdir(sourceDir, { recursive: true });
-      await closeAllTabs();
-      // Start each locale from an empty project so no source from the previous pass lingers.
-      await newEmptyProject();
-
-      // The story project: source, window, annotations and tabs all come from the file.
-      await emitEvent("app:open-project", [PROJECT]);
-      await waitForSourceLoaded(120_000);
-      await waitFor(
-        async () => (await textOf(SEL.projectName)).includes("analysis-example"),
-        "the story project never became the current one",
-      );
-      // The open annotations rail overlays the analyzer panel's right edge when the
-      // window is narrow; the landing images should be the panel alone.
-      if ((await count(SEL.annotationsRegion)) > 0) {
-        await click(SEL.toolbarAnnotations);
-        await waitFor(
-          async () => (await count(SEL.annotationsRegion)) === 0,
-          "the annotations rail did not close",
-        );
-      }
-      await closeAllTabs();
-
-      for (const analyzer of ANALYZERS) {
-        await captureAnalyzer(analyzer.id, analyzer.name, analyzerDir);
-      }
-
-      // The whole workbench, for the analysis section's main screenshot.
-      await closeAllTabs();
-      await openTool("spectrogram");
-      await waitForAnalyzer("spectrogram");
-      const spectrogramCanvas = `${analyzerPanel("spectrogram")} canvas`;
-      await browser.waitUntil(async () => canvasHasInk(spectrogramCanvas), {
-        timeout: 30_000,
-        timeoutMsg: "the spectrogram never drew anything",
-      });
-      await hoverAt(spectrogramCanvas);
-      await blurActive();
-      await captureElement(SEL.app, image(imagesDir, "analysis-workbench"), SHOT_WIDTH);
-
-      // The analysis-result Export popover, on a live analysis.
-      await closeAllTabs();
-      await openTool("spectrum");
-      await waitForAnalyzer("spectrum");
-      await click('[data-testid="analyzer.export.spectrum"]');
-      await waitFor(
-        async () => (await count(".pop-panel-export")) > 0,
-        "the analysis export popover did not open",
-      );
-      await blurActive();
-      await captureElement(".pop-panel-export", image(imagesDir, "export-popover"), 1200);
-      await dismissPopovers();
-
-      // The Export rail: the analysis window as an audio file.
-      await click('[data-testid="activity.tab.export"]');
-      await waitFor(
-        async () => (await count(SEL.exportRegion)) > 0,
-        "the Export rail did not open",
-      );
-      await captureElement(SEL.exportRegion, image(imagesDir, "export-rail"), 1200);
-      trimUniform(image(imagesDir, "export-rail"));
-
-      // The Sources deck: an **empty** project, so the rail shows the choices rather than
-      // the story project's already-loaded file.
-      await newEmptyProject();
-      await showSources();
-
-      await chooseSourceKind(locale, "file");
-      await waitFor(
-        async () => (await count(SEL.sourceOpenFile)) > 0,
-        "the empty file source did not render",
-      );
-
-      await openSelect('[data-testid="source.kind"]');
-      await waitFor(async () => (await count(".pop-content")) > 0, "the source list did not open");
-      await captureRegion([SEL.source, ".pop-content"], image(sourceDir, "kinds"), SHOT_WIDTH);
-      await closeSelect();
-
-      // Add audio: a file loaded as **linked**, so the panel offers all three storage
-      // cards (embedded is always available, and both link modes are unlocked).
-      await prepareFilePicker();
-      await mockReturn("pick_audio_file", FIXTURES.sine440);
-      await click(SEL.sourceOpenFile);
-      await waitFor(
-        async () => (await count(SEL.storageDialog)) > 0,
-        "the storage chooser did not open",
-      );
-      await click(SEL.storageDialogLinked);
-      await browser.pause(250);
-      await click(SEL.storageDialogOpen);
-      await waitForSourceLoaded();
-      const linked = uiString(locale, "projects", "storage.linked");
-      await waitFor(
-        async () => (await textOf(SEL.sourceStorageBadge)).includes(linked),
-        `the source badge never settled on ${linked}`,
-      );
-      await blurActive();
-      await captureElement(SEL.source, image(sourceDir, "add-audio"), SHOT_WIDTH);
-
-      // The live-input state. **Application** opens no capture session until an app is
-      // chosen, so the shot is the controls rather than a permission error.
-      await newEmptyProject();
-      await showSources();
-      await chooseSourceKind(locale, "process");
-      await waitFor(
-        async () => (await count(SEL.sourceRecord)) > 0,
-        "the application source did not render",
-      );
-      await blurActive();
-      await captureElement(SEL.source, image(sourceDir, "application"), SHOT_WIDTH);
-
-      await chooseSourceKind(locale, "synth");
-      await waitFor(
-        async () => (await count(SEL.graphRender)) > 0,
-        "the synth source did not render",
-      );
-      await blurActive();
-      await captureElement(SEL.source, image(sourceDir, "synth"), SHOT_WIDTH);
-    }
-    await setAppLocale(defaultLocale);
   });
+
+  after(async () => {
+    await closeWindowsMatching(/^(popout|compare|project)-\d+$/);
+    await browser.tauri.switchWindow("main").catch(() => {});
+    await setAppLocale(defaultLocale).catch(() => {});
+  });
+
+  // One test per locale: a locale takes a couple of minutes to capture, so it needs its
+  // own timeout and its own pass/fail line.
+  for (const locale of locales) {
+    it(`captures the analyzers, the export surfaces, and the source deck in ${locale}`, async () => {
+      await captureLocale(locale);
+    });
+  }
 });

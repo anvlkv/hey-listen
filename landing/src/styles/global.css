@@ -1067,6 +1067,10 @@ h4 {
   position: relative;
   width: 100%;
   isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
 }
 
 .image-deck__stage::before {
@@ -1150,13 +1154,26 @@ h4 {
   transform: translateX(-50%) translate(66px, 39px) rotate(4deg) scale(0.87);
 }
 
+/* Every caption shares one grid cell, so the deck keeps the height of the
+   tallest caption and the page never shifts as cards change. */
+.image-deck__captions {
+  display: grid;
+}
+
 .image-deck__caption {
+  grid-area: 1 / 1;
   display: grid;
   gap: 0.2rem;
   padding: 0.85rem 1rem;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.image-deck__caption--idle {
+  visibility: hidden;
+  opacity: 0;
 }
 
 .image-deck__caption strong {
@@ -1353,32 +1370,30 @@ h4 {
   color: var(--accent);
 }
 
+/* Every panel shares one grid cell, so the section is always as tall as the
+   tallest panel; switching tabs cross-fades instead of resizing the page. */
+.analysis__panels {
+  display: grid;
+}
+
 .analysis__panel {
+  grid-area: 1 / 1;
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 1.5rem;
   align-items: center;
   padding: 1.2rem;
-}
-
-.analysis__panel:not([hidden]) {
-  animation: analysis-in 0.35s cubic-bezier(0.2, 0.75, 0.2, 1);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s cubic-bezier(0.2, 0.75, 0.2, 1),
+    visibility 0.5s;
 }
 
 .analysis__panel[hidden] {
-  display: none;
-}
-
-@keyframes analysis-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
 }
 
 .analysis__copy h3 {
