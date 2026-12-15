@@ -1,8 +1,13 @@
 import i18next from "i18next";
 import { expect, it } from "vitest";
-import { isRtl, localeNames, locales, normaliseLocale } from "../lib/locales";
-import { catalogues, namespaces } from "../i18n/catalogues";
+import { isRtl, localeNames, locales, normaliseLocale, type AppLocale } from "../lib/locales";
+import { loadCatalogues, namespaces, type LocaleCatalogues } from "../i18n/catalogues";
 import ru from "../i18n/locales/ru/shell.json";
+
+/** Every locale's catalogues, loaded once through the same lazy loader the app uses. */
+const catalogues = Promise.all(
+  locales.map(async (locale) => [locale, await loadCatalogues(locale)] as const),
+).then((entries) => Object.fromEntries(entries) as Record<AppLocale, LocaleCatalogues>);
 
 /**
  * M44 foundation checks: the one locale list, the detection normaliser, catalogue parity
@@ -51,11 +56,12 @@ it("declares a name and a direction for every locale", () => {
 
 it.each(namespaces)(
   "keeps every %s key in every locale, with no extras and no empty strings",
-  (namespace) => {
-    const english = flatten(catalogues.en[namespace]);
+  async (namespace) => {
+    const loaded = await catalogues;
+    const english = flatten(loaded.en[namespace]);
     const englishBases = new Set(Object.keys(english).map(baseKey));
     for (const locale of locales) {
-      const flat = flatten(catalogues[locale][namespace]);
+      const flat = flatten(loaded[locale][namespace]);
       const bases = new Set(Object.keys(flat).map(baseKey));
       expect(bases, `${locale} ${namespace} keys`).toEqual(englishBases);
       for (const [key, value] of Object.entries(flat)) {

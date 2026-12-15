@@ -8,21 +8,44 @@
  * English is the source language and the fallback. A missing key renders the English
  * string, never a raw key, because `fallbackLng` is English and a key that exists in no
  * locale falls back to its own id only as a last resort (`returnEmptyString: false`).
+ *
+ * Catalogues load on demand: startup fetches English plus the initial locale, and a
+ * language switch fetches the new locale before `changeLanguage` runs. Only the selected
+ * language's chunks are parsed.
  */
 import i18next from "i18next";
 import { defaultLocale, isRtl, normaliseLocale, type AppLocale } from "../lib/locales";
-import { catalogues, namespaces } from "./catalogues";
+import { loadCatalogues, namespaces, type LocaleCatalogues } from "./catalogues";
 
-export const resources = catalogues;
+/** Whether i18next already holds every namespace for `locale`. */
+function isLoaded(locale: string): boolean {
+  return namespaces.every((namespace) => i18next.hasResourceBundle(locale, namespace));
+}
+
+/** Add a locale's catalogues to i18next unless every namespace is already present. */
+async function loadLocale(locale: AppLocale): Promise<void> {
+  if (isLoaded(locale)) return;
+  const catalogues = await loadCatalogues(locale);
+  for (const namespace of namespaces) {
+    i18next.addResourceBundle(locale, namespace, catalogues[namespace], true, true);
+  }
+}
 
 /** Initialise i18next once, before the first render. Safe to call repeatedly. */
-export function initI18n(initialLocale?: string | null): Promise<unknown> {
+export async function initI18n(initialLocale?: string | null): Promise<unknown> {
   if (i18next.isInitialized) {
-    return Promise.resolve(i18next);
+    return i18next;
   }
+  const locale = normaliseLocale(initialLocale);
+  const [english, active] = await Promise.all([
+    loadCatalogues(defaultLocale),
+    locale === defaultLocale ? null : loadCatalogues(locale),
+  ]);
+  const resources: Record<string, LocaleCatalogues> = { [defaultLocale]: english };
+  if (active) resources[locale] = active;
   return i18next.init({
     resources,
-    lng: normaliseLocale(initialLocale),
+    lng: locale,
     fallbackLng: defaultLocale,
     defaultNS: "shell",
     ns: [...namespaces],
@@ -36,6 +59,7 @@ export function initI18n(initialLocale?: string | null): Promise<unknown> {
  * core side (the native preference lives in Rust); this only moves the webview.
  */
 export async function changeLocale(locale: AppLocale): Promise<void> {
+  await loadLocale(locale);
   await i18next.changeLanguage(locale);
   applyDocumentLocale(locale);
 }
