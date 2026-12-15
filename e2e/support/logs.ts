@@ -48,11 +48,20 @@ type ExpectedError = string | RegExp;
  *
  * Both texts are platform-specific past the prefix, so only the stable part is matched; a
  * **mocked** or otherwise unexpected failure still fails the spec.
+ *
+ * - On Windows the embedded WebDriver plugin's async-script bridge posts each result via
+ *   `window.chrome.webview.postMessage`. WebView2 delivers that message to **every**
+ *   `WebMessageReceived` handler, including wry's Tauri IPC handler, which tries to decode
+ *   it as a Tauri invoke message (`error: null` collides with its `u32` callback id) and
+ *   evals `console.error("JSON error: …")` back into the webview. The plugin's own handler
+ *   still receives the result, so the app is unaffected; only the trailing column varies
+ *   with the result payload.
  */
 export const HARNESS_LOG_ERRORS: ExpectedError[] = [
   "start_capture failed: capture backend error",
   "preview_region failed",
   "preview failed",
+  ...(process.platform === "win32" ? ["JSON error: invalid type: null, expected u32"] : []),
 ];
 
 /** The plugin's record format: `[date][time][target][LEVEL] message`. */
