@@ -22,7 +22,13 @@ const tauriArgs = [
 
 const result = spawnSync("npm", ["run", "tauri", "--", ...tauriArgs], {
   stdio: "inherit",
-  env: { ...process.env, HEYLISTEN_E2E: "1" },
+  env: {
+    ...process.env,
+    HEYLISTEN_E2E: "1",
+    // The shipped release profile pins `codegen-units = 1` for a smaller, faster binary;
+    // E2E rebuilds are frequent, so parallelise the final crate's codegen instead.
+    CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16",
+  },
   // `npm` is `npm.cmd` on Windows, which needs a shell; the args above contain no spaces.
   shell: process.platform === "win32",
 });
