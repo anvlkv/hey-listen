@@ -1,5 +1,11 @@
 import { defaultLocale, normaliseLocale, type AppLocale } from "./locales";
+import de from "./ui/de.json";
 import en from "./ui/en.json";
+import es from "./ui/es.json";
+import fr from "./ui/fr.json";
+import ja from "./ui/ja.json";
+import ko from "./ui/ko.json";
+import ptBR from "./ui/pt-BR.json";
 import ru from "./ui/ru.json";
 import zhCN from "./ui/zh-CN.json";
 
@@ -15,8 +21,14 @@ export type UiKey = keyof typeof en;
 
 export const ui: Record<AppLocale, Record<UiKey, string>> = {
   en,
-  ru,
+  ja,
+  de,
   "zh-CN": zhCN,
+  es,
+  fr,
+  "pt-BR": ptBR,
+  ko,
+  ru,
 };
 
 /** Translate one UI key, substituting `{name}` placeholders. Never returns a raw key. */

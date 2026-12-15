@@ -45,6 +45,13 @@ export const FORMAT_LABELS: Record<AudioExportFormat, string> = {
 /** The channel modes, in display order (their labels are `projects.export.*` keys). */
 export const CHANNEL_MODES: readonly AudioExportChannels[] = ["all", "mono", "single"];
 
+/** The channel modes keyed by enum value, for validation and display-key lookup. */
+export const CHANNEL_MODE_LABELS: Record<AudioExportChannels, string> = {
+  all: "export.allChannels",
+  mono: "export.mono",
+  single: "export.single",
+};
+
 const STORAGE_KEY = "hey-listen:audio-export";
 
 interface ExportPrefs {

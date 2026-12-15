@@ -1,6 +1,6 @@
 ---
 name: i18n
-description: Build and maintain localisation for Hey Listen across the SolidJS frontend, the Tauri/Rust backend, the Astro landing + in-app manual, and the Markdown docs. Defines the supported locales (en, ru, zh-CN), the shared locale module, i18next setup, the saved → OS → webview → English detection chain, Fluent messages in Rust, Astro i18n routing and hreflang, translation front matter, and the pre-release checks. Use when adding a locale, wiring locale detection, translating UI strings or manual pages, or reviewing a translation change.
+description: Build and maintain localisation for Hey Listen across the SolidJS frontend, the Tauri/Rust backend, the Astro landing + in-app manual, and the Markdown docs. Defines the supported locales (en, ja, de, zh-CN, es, fr, pt-BR, ko, ru), the shared locale module, i18next setup, the saved → OS → webview → English detection chain, Fluent messages in Rust, Astro i18n routing and hreflang, translation front matter, and the pre-release checks. Use when adding a locale, wiring locale detection, translating UI strings or manual pages, or reviewing a translation change.
 ---
 
 # Localisation
@@ -12,8 +12,14 @@ One system, four surfaces: SolidJS frontend, Rust backend, Astro site, Markdown 
 | Locale | Language | Direction | URL prefix |
 | --- | --- | --- | --- |
 | `en` | English | LTR | `/en/` |
-| `ru` | Russian | LTR | `/ru/` |
+| `ja` | Japanese | LTR | `/ja/` |
+| `de` | German | LTR | `/de/` |
 | `zh-CN` | Simplified Chinese | LTR | `/zh-CN/` |
+| `es` | Spanish | LTR | `/es/` |
+| `fr` | French | LTR | `/fr/` |
+| `pt-BR` | Brazilian Portuguese | LTR | `/pt-BR/` |
+| `ko` | Korean | LTR | `/ko/` |
+| `ru` | Russian | LTR | `/ru/` |
 
 - Use these exact identifiers everywhere: code, URLs, front matter, Fluent, storage.
 - English is the source language and the fallback for every missing translation.
@@ -27,18 +33,19 @@ Lives at `src/lib/locales.ts`; the landing gets an identical copy at
 `landing/src/i18n/locales.ts`. Keep the copies byte-identical.
 
 ```ts
-export const locales = ['en', 'ru', 'zh-CN'] as const;
+export const locales = [
+  'en', 'ja', 'de', 'zh-CN', 'es', 'fr', 'pt-BR', 'ko', 'ru',
+] as const;
 export type AppLocale = (typeof locales)[number];
 export const defaultLocale: AppLocale = 'en';
 
-// Maps system tags (en-GB, ru-RU, zh-Hans-CN) onto a supported locale.
+// Maps system tags (en-GB, ru-RU, zh-Hans-CN, pt-PT) onto a supported locale.
 export function normaliseLocale(value: string | null | undefined): AppLocale {
   if (!value) return defaultLocale;
-  const normalised = value.toLowerCase();
-  if (normalised === 'zh-hans') return 'zh-CN';
-  const base = normalised.split('-')[0];
+  const base = value.trim().toLowerCase().split(/[-_]/)[0];
   if (base === 'zh') return 'zh-CN';
-  if (base === 'en' || base === 'ru') return base;
+  if (base === 'pt') return 'pt-BR';
+  if (['en', 'ja', 'de', 'es', 'fr', 'ko', 'ru'].includes(base)) return base as AppLocale;
   return defaultLocale;
 }
 
@@ -105,7 +112,7 @@ Install `i18next` and `solid-i18next`.
 
 ```text
 src/i18n/
-  locales/{en,ru,zh-CN}.json
+  locales/{en,ja,de,zh-CN,es,fr,pt-BR,ko,ru}.json
   index.ts
 ```
 
@@ -273,7 +280,7 @@ i18n: {
 ## Markdown
 
 - Mirror locale directories with **identical filenames and slugs**:
-  `en/`, `ru/`, `zh-CN/`.
+  one directory per supported locale (`en/`, `ja/`, `de/`, `zh-CN/`, `es/`, `fr/`, `pt-BR/`, `ko/`, `ru/`).
 - Translate `title`, `description`, headings, prose, lists, image alt text.
 - Never translate commands, code, API names, JSON keys, HTTP headers, status
   codes, or product names without an approved localised brand name.
@@ -286,10 +293,10 @@ i18n: {
 
 ## Quality checks
 
-- Every UI key exists in all three locales, with no extras.
-- Every Markdown slug exists in all three locale directories.
-- Every route resolves for all three locales; `html[lang]` matches.
-- Every Fluent message id exists in all three `.ftl` files.
+- Every UI key exists in every locale, with no extras.
+- Every Markdown slug exists in every locale directory.
+- Every route resolves for every locale; `html[lang]` matches.
+- Every Fluent message id exists in every `.ftl` file.
 - The saved locale survives restart and wins over OS detection.
 - Russian plurals are correct at `1`, `2`, `5`, `21`.
 - Chinese has no bad line breaks, broken font fallback or missing CJK/Latin

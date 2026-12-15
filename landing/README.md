@@ -22,7 +22,7 @@ changed (`scripts/build-help.mjs --if-needed`).
 
 | Source | Where it appears |
 | --- | --- |
-| `docs/manual/{en,ru,zh-CN}/*.md` | `/{locale}/docs/` pages, sidebar and pager |
+| `docs/manual/{locale}/*.md` | `/{locale}/docs/` pages, sidebar and pager |
 | `docs/manual/en/audio-analysis/` | `/{locale}/docs/audio-analysis/` under `en` (English-only agent reference) |
 | `landing/src/lib/videos.ts` | the chapter film above each `/docs/` page |
 | `docs/manual/assets/*.png` | copied to `public/manual-assets/` by `scripts/sync-assets.mjs` |
@@ -69,7 +69,8 @@ offline copy and must not reach for Vimeo.
 
 ## Notes
 
-- Every page lives under `/{locale}/` (`en`, `ru`, `zh-CN`); `/` redirects to `/en/`.
+- Every page lives under `/{locale}/` (all locales in `src/i18n/locales.ts`); `/` redirects to
+  `/en/`.
   `scripts/check-i18n.mjs` verifies the UI dictionaries, the manual trees and the
   `locales.ts` copy.
 - The deployment base is `/hey-listen`; internal links go through `src/lib/site.ts` and

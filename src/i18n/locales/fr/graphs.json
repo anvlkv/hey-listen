@@ -1,0 +1,113 @@
+{
+  "categories": {
+    "io": "Graphique",
+    "generator": "Générateurs",
+    "mixer": "Routage",
+    "math": "Mathématiques",
+    "processor": "Filtres",
+    "filtercv": "Filtres (commande)",
+    "dynamics": "Dynamique",
+    "modulation": "Modulation",
+    "reverb": "Réverbération",
+    "control": "Contrôle",
+    "subsystem": "Sous-systèmes"
+  },
+  "palette": {
+    "title": "Nœuds",
+    "expand": "Déplier la palette des nœuds",
+    "collapse": "Réduire la palette des nœuds",
+    "expandAria": "Nœuds — développer la palette",
+    "collapseAria": "Nœuds — réduire la palette",
+    "searchPlaceholder": "Rechercher des nœuds…",
+    "searchLabel": "Rechercher des nœuds",
+    "noMatches": "Aucun nœud correspondant",
+    "addHint": "{{label}} — {{hint}}. Cliquez pour ajouter, ou faites glisser sur le canevas.",
+    "add": "Ajouter {{label}}",
+    "insertIntoLink": "Insérer dans le lien"
+  },
+  "editor": {
+    "layout": "Mise en page",
+    "layoutHint": "Disposez le graphique de gauche à droite",
+    "resetNode": "Réinitialiser le nœud",
+    "dropOnCanvas": "Déposer sur la toile",
+    "synthNoInput": "Les synthétiseurs ne disposent pas de nœud d'entrée",
+    "oneInputPerGraph": "Une entrée par graphique"
+  },
+  "chrome": {
+    "clear": "Effacer le graphique",
+    "clearHint": "Supprimer tous les nœuds et toutes les arêtes de ce graphe",
+    "import": "Importer un graphique",
+    "importHint": "Importer un graphique DOT (.dot / .gv)",
+    "export": "Exporter le graphique",
+    "exportHint": "Exporter ce graphique au format DOT",
+    "silentFilter": "La sortie n'est pas connectée — le graphique reste muet",
+    "silentSynth": "La sortie n'est pas connectée — le rendu est silencieux",
+    "silentSubsystem": "La sortie n'est pas connectée — le sous-système ne produit aucun signal"
+  },
+  "filter": {
+    "title": "Graphique de filtrage",
+    "description": "Traiter le signal avant la prévisualisation et l'analyse",
+    "applied": "appliqué avant la prévisualisation et l'analyse",
+    "bypassed": "contourné",
+    "multiOutputHint": "Un graphe comportant plusieurs nœuds de sortie est exécuté et analysé, une sortie à la fois.",
+    "output": "Résultat",
+    "outputAria": "Sortie du filtre",
+    "applying": "postuler…"
+  },
+  "synth": {
+    "title": "Graphique de synthèse",
+    "description": "Créer un synthé Fundsp et l'importer dans la timeline"
+  },
+  "subsystem": {
+    "title": "Sous-système {{label}}",
+    "titleFallback": "Sous-système {{node}}",
+    "hint": "{{nodeCount}} · {{linkCount}} · imbriqué dans {{parent}}",
+    "parentFallback": "un graphique",
+    "previewAria": "Aperçu du sous-système",
+    "renameHint": "Double-cliquez pour renommer ce sous-système",
+    "openTitle": "Ouvrir ce sous-système dans un onglet distinct",
+    "linkCount_one": "Lien {{count}}",
+    "linkCount_many": "Liens {{count}}",
+    "linkCount_other": "Liens {{count}}",
+    "nodeCount_one": "Nœud {{count}}",
+    "nodeCount_many": "Nœuds {{count}}",
+    "nodeCount_other": "Nœuds {{count}}",
+    "open_one": "Nœud {{count}} · Ouvert",
+    "open_many": "Nœuds {{count}} · Ouvert",
+    "open_other": "Nœuds {{count}} · Ouvert"
+  },
+  "table": {
+    "title": "Tableau",
+    "titleNamed": "{{node}} {{table}}",
+    "hint": "{{rows}} · une ligne {{columns}} chacune",
+    "import": "Importer des lignes",
+    "importHint": "Charger les lignes d'un fichier texte (une ligne {{columns}} par ligne)",
+    "export": "Exporter les lignes",
+    "exportHint": "Enregistrez ces lignes dans un fichier texte (une ligne {{columns}} par ligne)",
+    "reset": "Réinitialiser le tableau",
+    "resetHint": "Réinitialiser la table pour qu'elle reprenne le nombre de lignes par défaut du catalogue",
+    "missing": "Le nœud de ce tableau a disparu.",
+    "previewAria": "Aperçu du tableau",
+    "figureAria": "Tableau et figure",
+    "captionNotes": "temps → hauteur ↑",
+    "captionWave": "un cycle, normalisé",
+    "rowAria": "Ligne {{row}} {{column}}",
+    "remove": "Supprimer la ligne {{row}}",
+    "add": "Ajouter une ligne",
+    "openTitle": "Modifier les lignes du tableau dans leur propre onglet",
+    "open_one": "Ligne {{count}} · Ouverte",
+    "open_many": "{{count}} lignes · Ouvrir",
+    "open_other": "{{count}} lignes · Ouvrir",
+    "rows_one": "Ligne {{count}}",
+    "rows_many": "{{count}} lignes",
+    "rows_other": "{{count}} lignes"
+  },
+  "snoop": {
+    "aria": "Forme d'onde interceptée"
+  },
+  "warnings": {
+    "self": "Un nœud ne peut pas se connecter à lui-même.",
+    "inputOccupied": "Cette entrée est déjà connectée : chaque entrée est associée à une seule source.",
+    "loop": "Cette connexion créerait une boucle."
+  }
+}

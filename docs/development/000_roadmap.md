@@ -179,8 +179,9 @@ Where the audio lives; saved references carry their own audio and re-grid (D-23)
 Sources move into the Sidebar; the analysis window exports as audio.
 
 ## M44 — Locale foundation ✅
-One locale list, OS detection, a quiet View → Language switch, and the shell in
-Russian and Chinese (design note `004_localisation.md`).
+One locale list, OS detection, a quiet View → Language switch, and nine locales —
+English, Japanese, German, Simplified Chinese, Spanish, French, Brazilian Portuguese,
+Korean and Russian (design note `004_localisation.md`).
 
 ### M44.A — Rust catalogue translation ✅
 Menu, analyzer, option and node labels through Fluent; agents stay English.
@@ -199,9 +200,11 @@ node parameter names from the Rust catalogue, the five remaining frontend namesp
 command/shortcut names.
 
 ### M44.D — Landing and manual ✅
-Three-language site and in-app manual, with matching slugs and hreflang. `docs/manual/`
-is now `{en,ru,zh-CN}/` with front matter; the agent reference stays English under `en/`;
-the help window follows the active locale.
+Nine-language site and in-app manual, with matching slugs and hreflang. `docs/manual/`
+is now `{en,ja,de,zh-CN,es,fr,pt-BR,ko,ru}/` with front matter; the agent reference stays
+English under `en/`; the help window follows the active locale. All translations were
+reworked with DeepL CLI against the controlled glossary in
+`docs/development/translation-glossary.tsv`.
 
 ## M45 — Graph guards, throughput, and agent-surface fixes (delivered, B partial)
 Compile-time graph input guards, analysis throughput, DOT round-trip and agent-surface fixes (design note `006_graph-guards-and-throughput.md`).

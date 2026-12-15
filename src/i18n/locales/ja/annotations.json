@@ -1,0 +1,46 @@
+{
+  "panel": {
+    "title": "注釈",
+    "previous": "前の注釈",
+    "next": "次の注釈",
+    "add": "分析ウィンドウに注釈を追加する",
+    "addAria": "注釈を追加する",
+    "collapse": "注釈パネルを折りたたむ",
+    "collapseAria": "注釈パネルを折りたたむ",
+    "empty": "まだ注釈はありません。分析ウィンドウで「+」をクリックして注釈を追加するか、タイムラインの注釈レーンで範囲をドラッグしてマークするか、チャートを右クリックして「ここに注釈を追加」を選択してください。"
+  },
+  "row": {
+    "select": "この注釈を選択してください",
+    "analyzeSpan": "この区間を分析する",
+    "analyzeMoment": "この瞬間を分析する",
+    "analyzeAria": "この注釈を分析する",
+    "openChart": "{{tool}}のチャートを開く",
+    "openChartAria": "チャートを開く",
+    "edit": "編集",
+    "editAria": "注釈を編集する",
+    "popout": "注釈を別のウィンドウで開く",
+    "popoutAria": "注釈を別のウィンドウで開く",
+    "delete": "削除",
+    "deleteAria": "注釈を削除する",
+    "annotation": "注釈",
+    "timeline": "Timeline",
+    "collapse": "注釈を折りたたむ",
+    "expand": "注釈を展開する"
+  },
+  "editor": {
+    "placeholder": "Markdownを書く — 最初の行がタイトルになります",
+    "discard": "編集を破棄する",
+    "discardTitle": "編集を破棄する（Esc）",
+    "save": "注釈を保存する",
+    "saveTitle": "注釈を保存する (⌘/Ctrl+Enter)"
+  },
+  "window": {
+    "done": "完了",
+    "close": "閉じる",
+    "deleted": "この注釈は削除されました。"
+  },
+  "hint": {
+    "move": "ドラッグして移動",
+    "resize": "エッジをドラッグしてサイズを変更してください"
+  }
+}

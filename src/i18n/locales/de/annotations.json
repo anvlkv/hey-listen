@@ -1,0 +1,46 @@
+{
+  "panel": {
+    "title": "Anmerkungen",
+    "previous": "Vorherige Anmerkung",
+    "next": "Nächste Anmerkung",
+    "add": "Eine Anmerkung im Analysefenster hinzufügen",
+    "addAria": "Anmerkung hinzufügen",
+    "collapse": "Das Anmerkungsfenster ausblenden",
+    "collapseAria": "Das Anmerkungsfenster ausblenden",
+    "empty": "Noch keine Anmerkungen. Fügen Sie eine Anmerkung mit dem Pluszeichen (+) im Analysefenster hinzu, ziehen Sie einen Bereich in der Anmerkungsspur der Zeitleiste, um einen Bereich zu markieren, oder klicken Sie mit der rechten Maustaste auf ein Diagramm und wählen Sie „Hier Anmerkung hinzufügen“."
+  },
+  "row": {
+    "select": "Diese Anmerkung auswählen",
+    "analyzeSpan": "Diesen Abschnitt analysieren",
+    "analyzeMoment": "Analysiere diesen Moment",
+    "analyzeAria": "Diese Anmerkung analysieren",
+    "openChart": "Öffne die Tabelle {{tool}}",
+    "openChartAria": "Öffne das Diagramm",
+    "edit": "Bearbeiten",
+    "editAria": "Anmerkung bearbeiten",
+    "popout": "Die Anmerkung in einem eigenen Fenster öffnen",
+    "popoutAria": "Die Anmerkung in einem eigenen Fenster öffnen",
+    "delete": "Löschen",
+    "deleteAria": "Die Anmerkung löschen",
+    "annotation": "Anmerkung",
+    "timeline": "Timeline",
+    "collapse": "Anmerkung ausblenden",
+    "expand": "Anmerkung erweitern"
+  },
+  "editor": {
+    "placeholder": "Markdown schreiben – die erste Zeile ist der Titel",
+    "discard": "Änderung verwerfen",
+    "discardTitle": "Bearbeitung verwerfen (Esc)",
+    "save": "Anmerkung speichern",
+    "saveTitle": "Anmerkung speichern (⌘/Strg+Enter)"
+  },
+  "window": {
+    "done": "Fertig",
+    "close": "Schließen",
+    "deleted": "Diese Anmerkung wurde gelöscht."
+  },
+  "hint": {
+    "move": "Zum Verschieben ziehen",
+    "resize": "Ziehe an einer Kante, um die Größe anzupassen"
+  }
+}

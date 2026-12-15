@@ -1,8 +1,10 @@
-# Localisation: English, Russian, Simplified Chinese (M44)
+# Localisation: nine locales (M44)
 
-> **Status: implemented (M44, M44.A–D).** English is the source language; `ru` and
-> `zh-CN` are shipped translations. Nothing here changes project content: a `.heyl`
-> file, an export, or an MCP/CLI response stays in its canonical English form.
+> **Status: implemented (M44, M44.A–D), expanded to nine locales.** English is the
+> source language; `ja`, `de`, `zh-CN`, `es`, `fr`, `pt-BR`, `ko` and `ru` are shipped
+> machine translations, reworked with DeepL CLI against the controlled glossary in
+> `translation-glossary.tsv`. Nothing here changes project content: a `.heyl` file, an
+> export, or an MCP/CLI response stays in its canonical English form.
 
 ## The goal
 
@@ -18,19 +20,21 @@ surface is deliberately English (see *Who owns which string*).
 ## Locale policy and the one list
 
 `src/lib/locales.ts` holds the only list, exactly as the `i18n` skill defines it:
-`['en', 'ru', 'zh-CN']`, `defaultLocale = 'en'`, `normaliseLocale()` and `isRtl()`.
+`['en', 'ja', 'de', 'zh-CN', 'es', 'fr', 'pt-BR', 'ko', 'ru']`,
+`defaultLocale = 'en'`, `normaliseLocale()` and `isRtl()`.
 Every consumer (i18next, the Rust catalog, the help window, the landing) derives from it.
 
 The landing needs the same values in its own package, so `landing/src/i18n/locales.ts`
 is a byte-identical copy; `npm run check:landing` gains a comparison that fails when the
 two files differ. The Rust side cannot import TypeScript, so `src-tauri/src/i18n.rs`
-declares `SUPPORTED: [&str; 3]` and a unit test reads `../src/lib/locales.ts` and asserts
+declares `SUPPORTED: [&str; 9]` and a unit test reads `../src/lib/locales.ts` and asserts
 the same ids — two surfaces that must agree get a test, not a comment.
 
 ## Where the switch lives
 
 **View → Language** (a radio `CheckMenuItem` group in the native menu), with the entries
-named in their own language — `English`, `Русский`, `简体中文` — which is the convention
+named in their own language — `English`, `日本語`, `Deutsch`, `简体中文`, `Español`,
+`Français`, `Português (Brasil)`, `한국어`, `Русский` — which is the convention
 for language pickers and avoids translating them. That is the only place the choice
 appears: no toolbar control, no onboarding prompt, no per-chart toggle. The menu rebuilds
 itself in the new language immediately after the click.
@@ -70,8 +74,7 @@ New dependencies: `i18next` and `solid-i18next`. Layout:
 src/i18n/
   index.ts               init + change + persist helpers
   locales/en/{shell,analyzers,graphs,compare,annotations,projects,errors}.json
-  locales/ru/…           same namespaces, same keys
-  locales/zh-CN/…
+  locales/{ja,de,zh-CN,es,fr,pt-BR,ko,ru}/…   same namespaces, same keys
 ```
 
 Namespaces follow the surface, not the component (`shell`, `analyzers`, `graphs`,
@@ -115,7 +118,7 @@ The split matters, because the same catalogue feeds agents and the GUI.
 | Surface | Owner |
 | --- | --- |
 | Frontend structure: buttons, panel titles, empty states, hints, form labels, TS-raised errors | i18next JSON |
-| Rust-declared display data: menu items, `Section` names, analyzer `title`/`description`, option `label`/`help`, graph node `label`, core notices raised into the UI | Fluent (`src-tauri/locales/{en,ru,zh-CN}/app.ftl`) |
+| Rust-declared display data: menu items, `Section` names, analyzer `title`/`description`, option `label`/`help`, graph node `label`, core notices raised into the UI | Fluent (`src-tauri/locales/{en,ja,de,zh-CN,es,fr,pt-BR,ko,ru}/app.ftl`) |
 | Analyzer results: `ResultSummary.text`, `SummaryItem.label`, result arrays | English, always |
 | MCP and CLI output, `about`, `keywords`, error details, logs, panic text | English, always |
 
@@ -153,20 +156,20 @@ table (the English source cannot drift).
 The Astro source is already the in-app manual. It gains i18n:
 
 - `landing/astro.config.mjs`: `i18n` with `defaultLocale: 'en'`,
-  `locales: ['en','ru','zh-CN']`, `routing.prefixDefaultLocale: true`, plus `hreflang`
+  `locales: [...locales]` (every supported locale), `routing.prefixDefaultLocale: true`, plus `hreflang`
   alternates and `x-default → /en/`.
-- `docs/manual/` becomes `docs/manual/{en,ru,zh-CN}/` with identical filenames and slugs.
+- `docs/manual/` becomes `docs/manual/{locale}/` with identical filenames and slugs.
   The agent reference stays English-only: the `audio-analysis` symlink lives under
-  `en/`, and `ru`/`zh-CN` pages link to it with a one-line "reference is in English"
+  `en/`, and translated pages link to it with a one-line "reference is in English"
   notice — translating the skill would fork the API reference from the code.
 - Front matter on every chapter: `slug`, `locale`, `sourceCommit`, `status`
-  (`source` for English, `machine-translated` for the first `ru`/`zh-CN` pass).
+  (`source` for English, `machine-translated` for every translated tree).
   `landing/src/lib/docs.ts` keys the collection by locale and builds the nav per locale;
   editing English prose marks translations stale until `sourceCommit` moves.
 - Help window: `open_help_window_for` opens `help/{locale}/docs/index.html`; the
   navigation guard already accepts the whole `/help/` tree. On `app:locale` the window
   swaps only the locale segment of the current path.
-- Screenshots: `npm run capture:manual` is English-locale; `ru`/`zh-CN` chapters reuse
+- Screenshots: `npm run capture:manual` is English-locale; translated chapters reuse
   the same images and their alt text is translated. Capturing translated UI shots is a
   later, optional pass.
 
@@ -189,7 +192,7 @@ The Astro source is already the in-app manual. It gains i18n:
 | **M44.A — Rust catalogue** | Fluent for menu, `Section`, analyzer `title`/`description`, option `label`/`help`, node `label`, core notices; GUI reads the active locale; MCP/CLI pinned to English; enum-coverage tests. |
 | **M44.B — Analysis surfaces** | Workbench tabs, every analyzer view and chart label, shared params, palette, readouts, drilldowns, empty and loading states. |
 | **M44.C — Everything else in the app** | Filter and synth editors (node and parameter labels from the Rust catalogue), DOT/table/snoop panels, compare (A/B/Δ, alignment, saved comparisons), annotations and the note editor, export rail, projects/undo, About/updates/CLI dialogs, shortcuts sheet, log and error surfaces. |
-| **M44.D — Site and manual** | Astro i18n routing, `ui.ts`, `{en,ru,zh-CN}` manual trees with front matter, agent-reference notice, hreflang, locale-aware help window, translations, landing checks. |
+| **M44.D — Site and manual** | Astro i18n routing, `ui.ts`, `{locale}` manual trees with front matter, agent-reference notice, hreflang, locale-aware help window, translations, landing checks. |
 
 Only M44 is load-bearing for the others; A must precede B (the analyzer UI displays
 Rust metadata), and D is independent of B/C.
@@ -221,7 +224,48 @@ Rust metadata), and D is independent of B/C.
   stands in for the File/Edit items. Restart persistence is proven through `initial_locale`
   rather than a relaunch.
 - **Landing**: `check:landing` verifies every `UiKey` exists per locale, every manual slug
-  exists in all three trees, and the two `locales.ts` copies are identical.
+  exists in every tree, and the two `locales.ts` copies are identical.
+
+## Translation workflow and policy
+
+Translations are generated with DeepL CLI (`@deepl/cli`) from English, in the order the
+product surfaces matter. The maintained pipeline lives in `scripts/i18n/` — see
+`scripts/i18n/README.md` for commands; both scripts support `--dry-run`, the controlled
+glossary, placeholder protection and per-tier execution.
+
+1. **Website** (landing UI dictionaries) and **application UI** (frontend `src/i18n`
+   namespaces + Rust Fluent catalogue) for every locale.
+2. **Technical documentation** (`docs/manual/{locale}/`) progressively, one locale tier at
+   a time, with the same pipeline.
+
+The language expansion ran in three tiers so a bounded character quota is spent on the
+highest-value surfaces first: **1** Japanese, German, Simplified Chinese; **2** Spanish,
+French, Brazilian Portuguese; **3** Korean, Russian. Within each tier the website and UI
+are translated before any manual chapter.
+
+Policy applied to the generated pass:
+
+| Layer | Policy |
+| --- | --- |
+| Website | Translate fully (UI copy, hero, accuracy, footer, docs chrome). |
+| Application UI | Translate fully (shell, analyzers, graphs, compare, annotations, projects, errors, menus, options, node labels). |
+| Technical documentation | Translate progressively; structure/code/links/URLs preserved verbatim. |
+| Analyzer names | Keep canonical English `analyzer-*-title`; translate descriptions and the rest. |
+| API, CLI, MCP | English identifiers and output; console binaries pin English at start-up. |
+| Measurement terminology | Controlled multilingual glossary (`translation-glossary.tsv`): Hz, kHz, dBFS, LUFS, RMS, FFT, STFT, MFCC, pYIN, YIN, BPM, LRA, ERB, Bark, Mel, sone, phon, … kept canonical. |
+
+Implementation notes from the DeepL pass:
+
+- i18next `{{placeholders}}` and landing `{placeholders}` are protected with sentinels
+  before sending and restored after; DeepL otherwise inflects or translates inside them.
+- Manual segments protect fenced/inline code, Markdown links/images and HTML tags; only
+  headings, paragraphs, list items and table cells are sent, deduplicated across files.
+- Russian needs `one/few/many/other` plural forms; those are curated per key because
+  DeepL only produces the `one`/`other` pair. Other locales use the CLDR categories
+  i18next selects.
+- A glossary entry for the acronym `DOT` also matched the ordinary word "dot"; the two
+  prose occurrences in the manual were corrected by hand and `DOT` is excluded from the
+  repository glossary source.
 
 ## Validation
 

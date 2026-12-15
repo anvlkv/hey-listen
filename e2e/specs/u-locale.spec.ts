@@ -117,7 +117,7 @@ describe("U. Localisation", () => {
   });
 
   it("U2 — a language switch retranslates the Solid shell", async () => {
-    for (const locale of ["ru", "zh-CN"] as const) {
+    for (const locale of locales.filter((id) => id !== defaultLocale)) {
       expect(await setAppLocale(locale)).toBe(locale);
       expect(await documentLocale()).toBe(locale);
       // Every supported locale is LTR today; the attribute comes from `isRtl`.
@@ -139,11 +139,11 @@ describe("U. Localisation", () => {
     await openTool("spectrum");
     await waitForAnalyzer("spectrum");
 
-    for (const locale of ["ru", "zh-CN"] as const) {
+    for (const locale of locales.filter((id) => id !== defaultLocale)) {
       await setAppLocale(locale);
       const title = fluent(locale, "analyzer-spectrum-title");
-      // A real translation, not the English source falling through.
-      expect(title).not.toBe(englishTitle);
+      // Analyzer names stay canonical English; descriptions and the rest translate.
+      expect(title).toBe(englishTitle);
       await waitForText(SIDEBAR_TOOL, title);
       await waitForText(SIDEBAR_SECTION, fluent(locale, "section-spectral"));
       // The open tab re-titles itself on `languageChanged` (`retitlePanels`).
@@ -192,7 +192,7 @@ describe("U. Localisation", () => {
     }
 
     const english = await manualPage("/help/en/docs/001-shell/index.html");
-    for (const locale of ["ru", "zh-CN"] as const) {
+    for (const locale of locales.filter((id) => id !== defaultLocale)) {
       const translated = await manualPage(`/help/${locale}/docs/001-shell/index.html`);
       expect(translated.title).not.toBe(english.title);
       expect(translated.h1).not.toBe(english.h1);

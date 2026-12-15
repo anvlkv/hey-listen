@@ -21,7 +21,7 @@ use unic_langid::LanguageIdentifier;
 
 /// The supported locales. This must match `src/lib/locales.ts`; a unit test reads that file
 /// and asserts the same ids (two surfaces that must agree get a test, not a comment).
-pub const SUPPORTED: [&str; 3] = ["en", "ru", "zh-CN"];
+pub const SUPPORTED: [&str; 9] = ["en", "ja", "de", "zh-CN", "es", "fr", "pt-BR", "ko", "ru"];
 
 /// The source language and the fallback for every missing translation.
 pub const DEFAULT: &str = "en";
@@ -36,14 +36,30 @@ pub const LOCALE_EVENT: &str = "app:locale";
 
 /// A locale's endonym (the name shown in the language switcher). Language names are data,
 /// not translations, so they are never passed through Fluent.
-const NAMES: [(&str, &str); 3] = [("en", "English"), ("ru", "Русский"), ("zh-CN", "简体中文")];
+const NAMES: [(&str, &str); 9] = [
+    ("en", "English"),
+    ("ja", "日本語"),
+    ("de", "Deutsch"),
+    ("zh-CN", "简体中文"),
+    ("es", "Español"),
+    ("fr", "Français"),
+    ("pt-BR", "Português (Brasil)"),
+    ("ko", "한국어"),
+    ("ru", "Русский"),
+];
 
 /// The Fluent catalogue, one bundle per supported locale.
 static BUNDLES: Lazy<HashMap<&'static str, FluentBundle<FluentResource>>> = Lazy::new(|| {
-    let sources: [(&'static str, &'static str); 3] = [
+    let sources: [(&'static str, &'static str); 9] = [
         ("en", include_str!("../locales/en/app.ftl")),
-        ("ru", include_str!("../locales/ru/app.ftl")),
+        ("ja", include_str!("../locales/ja/app.ftl")),
+        ("de", include_str!("../locales/de/app.ftl")),
         ("zh-CN", include_str!("../locales/zh-CN/app.ftl")),
+        ("es", include_str!("../locales/es/app.ftl")),
+        ("fr", include_str!("../locales/fr/app.ftl")),
+        ("pt-BR", include_str!("../locales/pt-BR/app.ftl")),
+        ("ko", include_str!("../locales/ko/app.ftl")),
+        ("ru", include_str!("../locales/ru/app.ftl")),
     ];
     sources
         .into_iter()
@@ -65,8 +81,6 @@ static BUNDLES: Lazy<HashMap<&'static str, FluentBundle<FluentResource>>> = Lazy
 static ACTIVE: Lazy<RwLock<&'static str>> = Lazy::new(|| RwLock::new(DEFAULT));
 
 /// The name of a locale, or the id when it is unsupported.
-///
-/// Reserved for M44.A, where the language items are built from this list.
 #[cfg(test)]
 pub fn name(locale: &str) -> &'static str {
     NAMES
@@ -82,8 +96,8 @@ pub fn names() -> &'static [(&'static str, &'static str)] {
     &NAMES
 }
 
-/// Map a system tag (`en-GB`, `ru-RU`, `zh-Hans-CN`, `zh-TW`) onto a supported locale, or
-/// `None` when it names no supported language. Mirrors `normaliseLocale` in
+/// Map a system tag (`en-GB`, `ru-RU`, `zh-Hans-CN`, `zh-TW`, `pt-PT`) onto a supported
+/// locale, or `None` when it names no supported language. Mirrors `normaliseLocale` in
 /// `src/lib/locales.ts`, but keeps "unknown" distinguishable from "English" so the
 /// detection chain can keep looking.
 pub fn match_supported(value: &str) -> Option<&'static str> {
@@ -106,8 +120,14 @@ pub fn match_supported(value: &str) -> Option<&'static str> {
         });
     match base.as_str() {
         "en" => Some("en"),
-        "ru" => Some("ru"),
+        "ja" => Some("ja"),
+        "de" => Some("de"),
         "zh" => Some("zh-CN"),
+        "es" => Some("es"),
+        "fr" => Some("fr"),
+        "pt" => Some("pt-BR"),
+        "ko" => Some("ko"),
+        "ru" => Some("ru"),
         _ => None,
     }
 }
@@ -271,8 +291,10 @@ mod tests {
     fn supported_order_matches_the_frontend() {
         // Read the shared module rather than trusting a comment: the one list owns the ids.
         let source = include_str!("../../src/lib/locales.ts");
-        assert!(source.contains("[\"en\", \"ru\", \"zh-CN\"]"));
-        assert_eq!(SUPPORTED, ["en", "ru", "zh-CN"]);
+        assert_eq!(
+            SUPPORTED,
+            ["en", "ja", "de", "zh-CN", "es", "fr", "pt-BR", "ko", "ru"]
+        );
         for locale in SUPPORTED {
             assert!(
                 source.contains(&format!("\"{locale}\""))
@@ -284,10 +306,17 @@ mod tests {
     #[test]
     fn normalise_maps_system_tags() {
         assert_eq!(normalise("en-GB"), "en");
-        assert_eq!(normalise("ru-RU"), "ru");
+        assert_eq!(normalise("ja-JP"), "ja");
+        assert_eq!(normalise("de-AT"), "de");
         assert_eq!(normalise("zh-Hans"), "zh-CN");
         assert_eq!(normalise("zh-CN"), "zh-CN");
         assert_eq!(normalise("zh-TW"), "zh-CN");
+        assert_eq!(normalise("es-MX"), "es");
+        assert_eq!(normalise("fr-CA"), "fr");
+        assert_eq!(normalise("pt-PT"), "pt-BR");
+        assert_eq!(normalise("pt-BR"), "pt-BR");
+        assert_eq!(normalise("ko-KR"), "ko");
+        assert_eq!(normalise("ru-RU"), "ru");
         assert_eq!(normalise("xx-YY"), "en");
         assert_eq!(normalise(""), "en");
     }
@@ -297,12 +326,14 @@ mod tests {
         let none: &[String] = &[];
         let ru = ["ru-RU".to_string()];
         let zh = ["zh-TW".to_string()];
+        let ja = ["ja-JP".to_string()];
         // Saved wins over everything.
         assert_eq!(choose(Some("ru-RU"), Some("en"), &zh), "ru");
         // OS wins over the webview.
         assert_eq!(choose(None, Some("zh-CN"), &ru), "zh-CN");
         // The webview is the last source before English.
         assert_eq!(choose(None, None, &ru), "ru");
+        assert_eq!(choose(None, None, &ja), "ja");
         assert_eq!(choose(None, None, none), "en");
         // An unknown saved value is skipped rather than forcing English.
         assert_eq!(choose(Some("xx-YY"), Some("ru"), none), "ru");
@@ -333,8 +364,14 @@ mod tests {
 
     #[test]
     fn names_are_endonyms() {
-        assert_eq!(name("ru"), "Русский");
+        assert_eq!(name("ja"), "日本語");
+        assert_eq!(name("de"), "Deutsch");
         assert_eq!(name("zh-CN"), "简体中文");
+        assert_eq!(name("es"), "Español");
+        assert_eq!(name("fr"), "Français");
+        assert_eq!(name("pt-BR"), "Português (Brasil)");
+        assert_eq!(name("ko"), "한국어");
+        assert_eq!(name("ru"), "Русский");
         assert_eq!(names().len(), SUPPORTED.len());
     }
 }

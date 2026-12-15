@@ -1,0 +1,113 @@
+{
+  "categories": {
+    "io": "Gráfico",
+    "generator": "Generadores",
+    "mixer": "Enrutamiento",
+    "math": "Matemáticas",
+    "processor": "Filtros",
+    "filtercv": "Filtros (control)",
+    "dynamics": "Dinámica",
+    "modulation": "Modulación",
+    "reverb": "Reverberación",
+    "control": "Control",
+    "subsystem": "Subsistemas"
+  },
+  "palette": {
+    "title": "Nodos",
+    "expand": "Expandir la paleta de nodos",
+    "collapse": "Ocultar la paleta de nodos",
+    "expandAria": "Nodos — ampliar paleta",
+    "collapseAria": "Nodos — contraer la paleta",
+    "searchPlaceholder": "Buscar nodos…",
+    "searchLabel": "Buscar nodos",
+    "noMatches": "No hay nodos coincidentes",
+    "addHint": "{{label}} — {{hint}}. Haz clic para añadirlo o arrástralo al lienzo.",
+    "add": "Añadir {{label}}",
+    "insertIntoLink": "Insertar en el enlace"
+  },
+  "editor": {
+    "layout": "Diseño",
+    "layoutHint": "Coloca el gráfico de izquierda a derecha",
+    "resetNode": "Restablecer nodo",
+    "dropOnCanvas": "Deja caer sobre el lienzo",
+    "synthNoInput": "Los sintetizadores no tienen ningún nodo de entrada",
+    "oneInputPerGraph": "Una entrada por gráfico"
+  },
+  "chrome": {
+    "clear": "Borrar gráfico",
+    "clearHint": "Elimina todos los nodos y enlaces de este grafo",
+    "import": "Importar gráfico",
+    "importHint": "Importar un gráfico DOT (.dot / .gv)",
+    "export": "Exportar gráfico",
+    "exportHint": "Exportar este gráfico como un archivo DOT",
+    "silentFilter": "La salida no está conectada; el gráfico no muestra nada.",
+    "silentSynth": "La salida no está conectada; el renderizado se realiza en silencio",
+    "silentSubsystem": "La salida no está conectada; el subsistema no emite ningún sonido"
+  },
+  "filter": {
+    "title": "Gráfico de filtros",
+    "description": "Ajusta la señal antes de la previsualización y el análisis",
+    "applied": "aplicado antes de la vista previa y el análisis",
+    "bypassed": "eludido",
+    "multiOutputHint": "Un gráfico con varios nodos de salida se ejecuta y se analiza salida por salida.",
+    "output": "Resultado",
+    "outputAria": "Salida del filtro",
+    "applying": "solicitando…"
+  },
+  "synth": {
+    "title": "Gráfico de sintetizador",
+    "description": "Crea un sintetizador de efectos de fondo y reprodúcelo en la línea de tiempo"
+  },
+  "subsystem": {
+    "title": "Subsistema {{label}}",
+    "titleFallback": "Subsistema {{node}}",
+    "hint": "{{nodeCount}} · {{linkCount}} · anidado en {{parent}}",
+    "parentFallback": "un gráfico",
+    "previewAria": "Vista previa del subsistema",
+    "renameHint": "Haz doble clic para cambiar el nombre de este subsistema",
+    "openTitle": "Abre este subsistema en una pestaña independiente",
+    "linkCount_one": "Enlace {{count}}",
+    "linkCount_many": "Enlaces {{count}}",
+    "linkCount_other": "Enlaces {{count}}",
+    "nodeCount_one": "Nodo {{count}}",
+    "nodeCount_many": "Nodos {{count}}",
+    "nodeCount_other": "Nodos {{count}}",
+    "open_one": "Nodo {{count}} · Abierto",
+    "open_many": "Nodos {{count}} · Abierto",
+    "open_other": "Nodos {{count}} · Abierto"
+  },
+  "table": {
+    "title": "Tabla",
+    "titleNamed": "{{node}} {{table}}",
+    "hint": "{{rows}} · una fila {{columns}} cada una",
+    "import": "Importar filas",
+    "importHint": "Cargar filas desde un archivo de texto (una línea {{columns}} por fila)",
+    "export": "Exportar filas",
+    "exportHint": "Guarda estas filas como un archivo de texto (una línea {{columns}} por fila)",
+    "reset": "Restablecer tabla",
+    "resetHint": "Restablecer la tabla a las filas predeterminadas del catálogo",
+    "missing": "El nodo de esta tabla ha desaparecido.",
+    "previewAria": "Vista previa de la tabla",
+    "figureAria": "Figura de la tabla",
+    "captionNotes": "tiempo → tono ↑",
+    "captionWave": "un ciclo, normalizado",
+    "rowAria": "Fila {{row}} {{column}}",
+    "remove": "Eliminar la fila {{row}}",
+    "add": "Añadir fila",
+    "openTitle": "Edita las filas de la tabla en su propia pestaña",
+    "open_one": "Fila {{count}} · Abierta",
+    "open_many": "{{count}} filas · Abierto",
+    "open_other": "{{count}} filas · Abierto",
+    "rows_one": "Fila {{count}}",
+    "rows_many": "{{count}} filas",
+    "rows_other": "{{count}} filas"
+  },
+  "snoop": {
+    "aria": "Forma de onda captada"
+  },
+  "warnings": {
+    "self": "Un nodo no puede conectarse consigo mismo.",
+    "inputOccupied": "Esa entrada ya tiene una conexión: cada entrada admite una fuente.",
+    "loop": "Esa conexión crearía un bucle."
+  }
+}

@@ -13,11 +13,7 @@ import i18next from "i18next";
 import { defaultLocale, isRtl, normaliseLocale, type AppLocale } from "../lib/locales";
 import { catalogues, namespaces } from "./catalogues";
 
-export const resources = {
-  en: catalogues.en,
-  ru: catalogues.ru,
-  "zh-CN": catalogues["zh-CN"],
-} as const;
+export const resources = catalogues;
 
 /** Initialise i18next once, before the first render. Safe to call repeatedly. */
 export function initI18n(initialLocale?: string | null): Promise<unknown> {

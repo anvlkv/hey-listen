@@ -1,60 +1,53 @@
 ---
 slug: 001-shell
 locale: zh-CN
-sourceCommit: c028c68
+sourceCommit: ce35021
 status: machine-translated
 ---
 
-# 001 — 熟悉窗口
+# 001 — 了解窗口的操作方法
 
-**In short.** 一段录音，一个屏幕。各区域位置固定，你学一次就能直接去需要的部分。只有
-Workbench 是分标签页的。
+**简而言之。** 一个录音，一个屏幕。区域位置固定不变，因此只需熟悉一次，之后就能直接跳转到所需的片段。只有“工作台”采用了标签页设计。
 
-![整个窗口，打开了所框定窗口的频谱图](../assets/001-shell.png)
+![整个窗口，其中显示了带边框窗口的声谱图](../assets/001-shell.png)
 
-## 逐区域阅读窗口
+## 按区域逐一读取窗口
 
-1. **Toolbar**（顶部）。项目名称及其上一/下一箭头、共享分析参数、预览输出（增益、电平、
-   设备）、Appearance、MCP，以及 Annotations 开关。
-2. **Activity bar**（最左）。每个分析器区域一个标签页——*Time domain*、*Spectral*、
-   *Pitch / melody*、*Rhythm / tempo*、*Loudness*、*Perception*——然后是 *Graphs*。
-   **Sources** 与 **Export** 固定在底部。
-3. **Sidebar**。所选活动的内容：可搜索的工具条目、图编辑器、音源控件或音频导出。
-4. **Workbench**（中央）。最大的区域。分析器和图编辑器只在这里以标签页打开。
-5. **Annotations**（右侧）。本项目携带的笔记。可从 Toolbar 折叠。
-6. **Timeline**（底部）。波形、分析窗口与走带。它从一开始就挂载，并在音源到来前显示占位。
+1. **工具栏**（顶部）。项目名称及其上一页/下一页箭头、共享分析参数、输出预览（增益、电平、设备）、外观、MCP 以及注释切换按钮。
+2. **操作栏**（最左侧）。每个分析器部分对应一个标签页——*时域*、*频谱*、*音高/旋律*、*节奏/速度*、*响度*、*感知*——然后是*图表*。 **来源**和**导出**固定在底部。
+3. **侧边栏**。所选操作的内容：可搜索的工具条目、图形编辑器、源代码控制或音频导出。
+4. **工作台**（中央）。这是最大的区域。分析器和图形编辑器仅在此处以标签页形式打开，且仅在此处显示。
+5. **注释**（右侧）。该项目包含的注释。可通过工具栏将其折叠。
+6. **时间轴**（底部）。波形、分析窗口和传输。它从一开始就保持挂载状态，并在源信号到达前显示占位符。
 
-选择已经显示的活动栏标签页会**折叠** Sidebar，把宽度让给 Workbench。Sources 和 Export 是
-Sidebar 视图，而不是独立区域：它们占据分析器列表的位置。
+选择当前已显示的活动栏选项卡会**折叠**侧边栏，并将侧边栏的宽度让给工作台。“源代码”和“导出”是侧边栏视图，而非独立区域：它们位于分析器列表原本应出现的位置。
 
-如果只记住一件事：Timeline 上的**分析窗口**决定每个打开的工具测量什么。
-[在 Timeline 上界定问题](003_timeline.md)讲的就是选择它。
+如果你只能记住一点：时间轴上的**分析窗口**决定了每个打开的工具所测量的内容。[在时间轴上设定问题](003_timeline.md)就是关于选择其中一个。
 
-## Advanced — 布局与按键
+## 高级 — 布局和按键
 
-- 拖动分隔条调整大小。每个区域都有最小值，因此 Timeline 不能被整个拖走。
-- 从标签条重新打开、重排、拆分、合并或弹出标签页。弹出的分析器仍是同一项目的同一视图。
-- Workbench 右上角的 **Tabs (n)** 列出所有标签页并可搜索，比寻找被截断的标题更方便。
-- 右键单击标签页可执行操作：*Compare with…*、*Pop out to window*、各类导出，以及
-  *Close tab*。
-- 活动标签页上的小圆点表示当前搜索在你没有查看的区域中有匹配。
+- 拖动分隔线可调整大小。每个区域都有一个最小尺寸，因此时间轴绝不会被完全拖出画面。
+- 重新打开、重新排序、拆分、合并标签页，或将标签页从标签栏中弹出。弹出的分析器仍显示同一项目的同一视图。
+- 工作台右上角的**“标签页 (n)”**会列出所有标签页并进行搜索，这比费力查找被截断的标题要方便得多。
+- 右键单击标签页可查看其操作选项：*与…比较*、*弹出为窗口*、导出选项以及*关闭标签页*。
+- 活动标签页上的一个小圆点表示当前搜索结果中，有部分匹配项位于您当前未查看的区域。
 
-| 按键 | 作用 |
+| 关键 | 是否 |
 | --- | --- |
-| `F6` / `Shift+F6` | 将焦点移到下一个 / 上一个区域 |
-| `Ctrl+Tab` / `Ctrl+Shift+Tab` | 下一个 / 上一个 Workbench 标签页 |
-| `Cmd/Ctrl+1` … `9` | 激活该 Workbench 标签页 |
-| `Cmd/Ctrl+K` | 命令面板：运行任意命令或打开任意工具 |
-| `?` | 键盘快捷键，包括原生菜单的固定按键 |
-| `Cmd/Ctrl+Shift+F` | 聚焦 Sidebar 的搜索框 |
+| `F6` / `Shift+F6` | 将焦点移至下一个/上一个区域 |
+| `Ctrl+Tab` / `Ctrl+Shift+Tab` | 下一页 / 上一页 Workbench 选项卡 |
+| `Cmd/Ctrl+1` … `9` | 激活“工作台”选项卡 |
+| `Cmd/Ctrl+K` | 命令面板：运行任何命令或打开任何工具 |
+| `?` | 键盘快捷键，包括原生菜单中的固定键 |
+| `Cmd/Ctrl+Shift+F` | 将焦点移至侧边栏的搜索框 |
 
-## With an agent
+## 通过经纪人
 
-agent 看到的是同一个项目，而不是副本。`get_state` 报告音源、分析窗口、共享参数、打开的
-工具以及项目的名称和路径，因此它可以在做任何更改前先定位。
+代理通过模型上下文协议（MCP）建立连接。在工具栏中打开 **MCP** 并将其切换为 **启用** 状态；弹出窗口将显示实时端点并输出 `mcpServers` JSON 数据。 将客户端指向 `heylisten-mcp`（连接到正在运行的应用程序的桥接点）或 `hey-listen-cli --mcp`（一个没有窗口的无头服务器）。 **“跟随代理操作”** 决定桥接会话是否驱动此窗口：开启时，UI 会跟踪每次调用；关闭时，会话以脱离模式运行，且不会触及已加载的项目。
 
-`open_tool` 打开或聚焦标签页。在桥接模式下它还能**拆分** Workbench，让多个结果并排而非
-堆叠：
+代理看到的是一样的项目，而不是该项目的副本。`get_state` 会报告源文件、分析窗口、共享参数、已打开的工具，以及项目的名称和路径，以便在进行任何更改之前先了解项目情况。
+
+`open_tool` 可打开或选中一个标签页。在桥接模式下，它还可以**拆分**工作台，从而将多个结果并排显示，而不是堆叠显示：
 
 ```text
 open_tool { tool: "spectrogram" }
@@ -62,19 +55,18 @@ open_tool { tool: "spectrum",   position: { direction: "right" } }
 open_tool { tool: "spectralCentroid", position: { referenceGroup: "spectrogram", direction: "below" } }
 ```
 
-`close_tool` 关闭一个；`list_projects` 与 `open_project_window` 可跨窗口工作。
+`close_tool` 关闭一个窗口；`list_projects` 和 `open_project_window` 可在多个窗口间切换。
 
-## From the command line
+## 在命令行中
 
-无头模式下没有窗口，也就没有布局可驱动。用 CLI 查找名称并脚本化文件操作：
+没有窗口，因此无需控制布局。请使用CLI查找名称，并通过脚本对文件进行操作：
 
 ```sh
-hey-listen-cli analyzers          # 每个分析器的 id、区域和一行说明
-hey-listen-cli nodes              # DOT 图可用的每种 filter/synth 节点类型
-hey-listen-cli project --help     # 构建 .heyl（包括它恢复哪些标签页）
+hey-listen-cli analyzers          # every analyzer id, section and one-line description
+hey-listen-cli nodes              # every filter/synth node kind a DOT graph may use
+hey-listen-cli project --help     # build a .heyl (including which tabs it reopens with)
 ```
 
-用 `--open-tool` 构建的项目会在应用打开文件时恢复这些标签页，这是脚本最接近设置 Workbench
-的方式。
+使用 `--open-tool` 构建的项目会在应用程序打开文件时恢复这些标签页，这已经是脚本能够实现的、最接近于配置 Workbench 的功能了。
 
-Next: [打开、录制或合成音源](002_sources.md)
+下一步：[打开、录制或合成音源](002_sources.md)

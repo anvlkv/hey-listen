@@ -16,7 +16,7 @@ It is the written form of the four-minute film above, and every screen in it was
 from the app. Follow it in the example project and the numbers in one picture will match
 the next.
 
-![The example's analysis window, measured by the spectrum](assets/005-spectrum.png)
+![The example's analysis window, measured by the spectrum](../assets/005-spectrum.png)
 
 ## The shape of a pass
 
@@ -49,7 +49,7 @@ downmix. A recording you cannot describe in one line is a recording you will mis
 The Timeline holds the whole recording; the shaded band is the **analysis window**, and it
 is the only part any tool is allowed to measure ([003](003_timeline.md)).
 
-![The Timeline, the window, and the channel rail](assets/003-timeline.png)
+![The Timeline, the window, and the channel rail](../assets/003-timeline.png)
 
 1. Drag across the waveform to select, the way you select text; drag an edge to adjust.
 2. Or type exact bounds: the pencil beside the readout opens **Start**, **End** and
@@ -84,7 +84,7 @@ tab.
 used and the frame count. If those are not what you expected, the chart is not answering
 your question yet.
 
-![The shared analysis parameters, which every open tool reads](assets/005-params.png)
+![The shared analysis parameters, which every open tool reads](../assets/005-params.png)
 
 **One grid.** Toolbar → sliders: **FFT size**, **Hop / overlap**, **Window**, **Analysis
 rate**, **Randomized overlap**, **Frequency range**, plus the model parameters. Editing one
@@ -101,7 +101,7 @@ The Timeline also answers in place: right-click the waveform for *Set window sta
 *Set window end here*, *Add an annotation here*, *Window: whole source*, *Zoom to window*,
 *Fit all*, and *Snap to grid and markers*.
 
-![The Timeline's right-click menu](assets/003-menu.png)
+![The Timeline's right-click menu](../assets/003-menu.png)
 
 **Snapping** is off by default. Turn it on when a handle should land on the ruler grid or a
 marker; leave it off when you want the exact frame you dragged to.
@@ -124,7 +124,7 @@ polyphonic source, a pitch track that reports nothing is a truthful answer, not 
 An **annotation** is your note attached to a moment or a span, with the values and settings
 that produced it frozen inside ([006](006_annotations.md)).
 
-![A selected annotation, drawn on the Timeline and every time-based chart](assets/006-annotations.png)
+![A selected annotation, drawn on the Timeline and every time-based chart](../assets/006-annotations.png)
 
 1. Press `N` to add one at the playhead, or use **+** in the rail, the Timeline toolbar, or
    a chart's right-click.
@@ -170,7 +170,7 @@ it says **Aligned** and the notice strip is quiet, the delta is a difference in 
 the grids differ, the filters differ, or the windows barely overlap, it is only an
 indicator.
 
-![A comparison, with its delta and its caveats](assets/007-compare.png)
+![A comparison, with its delta and its caveats](../assets/007-compare.png)
 
 **Export the evidence.** Each analyzer tab exports *JSON* (a self-describing envelope),
 *CSV* (a matrix plus a metadata sidecar), the chart as a *PNG*, or **Export all open

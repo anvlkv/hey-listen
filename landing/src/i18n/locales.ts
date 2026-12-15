@@ -6,7 +6,7 @@
  * `landing/src/i18n/locales.ts` is a byte-identical copy for the Astro build.
  */
 
-export const locales = ["en", "ru", "zh-CN"] as const;
+export const locales = ["en", "ja", "de", "zh-CN", "es", "fr", "pt-BR", "ko", "ru"] as const;
 
 export type AppLocale = (typeof locales)[number];
 
@@ -18,23 +18,39 @@ export const defaultLocale: AppLocale = "en";
  */
 export const localeNames: Record<AppLocale, string> = {
   en: "English",
-  ru: "Русский",
+  ja: "日本語",
+  de: "Deutsch",
   "zh-CN": "简体中文",
+  es: "Español",
+  fr: "Français",
+  "pt-BR": "Português (Brasil)",
+  ko: "한국어",
+  ru: "Русский",
 };
 
 /**
- * Map a system tag (`en-GB`, `ru-RU`, `zh-Hans-CN`, `zh-TW`) onto a supported locale.
- * Unknown tags fall back to English; every boundary (storage, OS, `navigator`, URL, IPC)
- * must pass through here so an unsupported value never reaches the UI.
+ * Map a system tag (`en-GB`, `ru-RU`, `zh-Hans-CN`, `zh-TW`, `pt-PT`) onto a supported
+ * locale. Unknown tags fall back to English; every boundary (storage, OS, `navigator`,
+ * URL, IPC) must pass through here so an unsupported value never reaches the UI.
  */
 export function normaliseLocale(value: string | null | undefined): AppLocale {
   if (!value) return defaultLocale;
   const normalised = value.trim().toLowerCase();
   if (!normalised) return defaultLocale;
-  if (normalised === "zh-hans") return "zh-CN";
   const base = normalised.split(/[-_]/)[0];
   if (base === "zh") return "zh-CN";
-  if (base === "en" || base === "ru") return base;
+  if (base === "pt") return "pt-BR";
+  if (
+    base === "en" ||
+    base === "ja" ||
+    base === "de" ||
+    base === "es" ||
+    base === "fr" ||
+    base === "ko" ||
+    base === "ru"
+  ) {
+    return base;
+  }
   return defaultLocale;
 }
 

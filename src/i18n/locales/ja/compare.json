@@ -1,0 +1,173 @@
+{
+  "tab": {
+    "emptyTitle": "別のプロジェクトと比較する",
+    "emptyHint": "比較を行うには、2つのプロジェクト、または保存済みの比較が必要です。別のウィンドウを開き（[ファイル] → [新しいウィンドウ]）、そこから選択してください。",
+    "choose": "プロジェクトを選んでください…",
+    "waiting": "参照プロジェクトを待機中…",
+    "retry": "再試行",
+    "comparing": "比較してみると…",
+    "comparingElapsed": "比較中… {{seconds}} s",
+    "title": "比較：{{tool}} — {{a}} ↔ {{b}}",
+    "aFallback": "A",
+    "bFallback": "B"
+  },
+  "header": {
+    "compare": "比較：{{tool}}",
+    "aligned": "整列",
+    "gridsDiffer": "グリッドはそれぞれ異なります",
+    "filtersDiffer": "フィルターにはさまざまな種類があります",
+    "referenceClosed": "参照は終了しました",
+    "savedReference": "保存された参照",
+    "referenceAria": "参考プロジェクト",
+    "savedOption": "保存済み：{{name}}",
+    "noSourceOption": "{{name}}（出典なし）",
+    "closedOption": "{{name}}（閉）",
+    "showReference": "参考文献を表示",
+    "openReference": "参照を開く",
+    "showReferenceTitle": "参照プロジェクトのウィンドウを最前面に表示する",
+    "openReferenceTitle": "参照プロジェクトを別のウィンドウで開く",
+    "fineTune": "Bの微調整",
+    "reset": "リセット",
+    "thisProject": "このプロジェクト",
+    "channelMix": "ミックス",
+    "channelLeft": "L",
+    "channelRight": "R",
+    "channelNumber": "ch {{number}}"
+  },
+  "picker": {
+    "title": "…と比較すると…",
+    "close": "閉じる",
+    "hint": "別の開いているプロジェクト、またはこのプロジェクトの保存済み比較の中から1つを選択してください。各側にはそれぞれ独自のソース、フィルター、分析ウィンドウ、およびパラメータが保持されます。比較内容は読み取り専用です。",
+    "saved": "保存済み：{{name}}",
+    "savedHint": "「{{name}}」がオープンになっています。上記を選択してライブ接続を再開してください（保存されたスナップショットはそのまま維持されます）。",
+    "noSourceTitle": "このプロジェクトにはまだ音声ソースがありません",
+    "filtered": "フィルタリング済み",
+    "empty": "現在開かれているプロジェクトは他にありません。また、このプロジェクトには保存済みの比較がありません。「ファイル」→「新しいウィンドウ」を選択してから、再度比較を行ってください。",
+    "noSource": "出典なし",
+    "noWindow": "ウィンドウ —"
+  },
+  "legend": {
+    "a": "A · {{name}}",
+    "b": "B · {{name}}",
+    "delta": "Δ (B − A)",
+    "thisProject": "このプロジェクト",
+    "reference": "参考文献"
+  },
+  "notices": {
+    "saved": "保存済み参照 — 最後に保存された比較からの参照です。再接続するには、アクティブなプロジェクトを選択してください。",
+    "closed": "参照プロジェクトは終了しました — 最終結果が表示されています。リアルタイムの更新は停止しています。",
+    "clipped": "ウィンドウは異なります。デルタは短い方のウィンドウに合わせて切り詰められ、もう一方のエンベロープはこの側のバケット時間ごとにサンプリングされます。",
+    "regridded": "比較対象として参照用オーディオが保存されていたため、このウィンドウのグリッドに基づいて再解析が行われました。",
+    "noFragment": "この保存済みリファレンスには音声が保存されていません（v8より前に保存されたもの）ため、別のグリッドに表示されています。",
+    "update": "参照プロジェクトは公開されているため、そこから比較内容を更新することができます。",
+    "updateAction": "オープンリファレンスからの最新情報",
+    "noMeeting": "ずれたウィンドウが重ならない場合は、微調整オフセットを調整してください",
+    "commonSpan": "共通スパン {{span}} 上のデルタ",
+    "mismatchAligned": "2つの結果はグリッドを共有しているため、B − A が計算されます。",
+    "mismatchLine": "{{key}}: {{a}} → {{b}}",
+    "dismissAll": "すべて閉じる",
+    "dismiss": {
+      "saved": "「参照が保存されました」という通知を閉じる",
+      "closed": "「参照が閉じられました」という通知を閉じる",
+      "error": "エラー通知を閉じる",
+      "span": "共通スパン通知を却下する",
+      "clipped": "クリッピング通知を閉じる",
+      "mismatch": "設定が異なるという通知を閉じる",
+      "regridded": "再グリッド化された通知を閉じる",
+      "no-fragment": "「オーディオが保存されていません」という通知を閉じる",
+      "update": "更新参照通知を閉じる"
+    },
+    "mismatch_other": "{{count}}の設定は異なります — 開いて内容を確認してください"
+  },
+  "readouts": {
+    "field": "フィールド",
+    "noComparable": "このウィンドウには比較対象となる値がありません。",
+    "noDelta": "デルタなし：{{reasons}}。",
+    "fields": {
+      "peak": "ピーク",
+      "rms": "RMS",
+      "peakDb": "ピーク（dB）",
+      "rmsDb": "RMS（dB）",
+      "lufs": "統合型",
+      "lra": "LRA"
+    }
+  },
+  "series": {
+    "deltaMean": "Δ 平均",
+    "maxAbs": "max |Δ|",
+    "pairs": "ペア",
+    "correlation": "r",
+    "correlationTitle": "対応するフレームにおけるAとBのピアソン相関係数",
+    "deltaLine": "Δ線",
+    "noResult": "このプロジェクトには、このウィンドウに関連する結果がありません。"
+  },
+  "spectrum": {
+    "bins": "ゴミ箱",
+    "curve": "カーブ",
+    "correlationTitle": "対応するビンにおけるAとBのピアソン相関係数",
+    "curveTitle": "グラフとΔ線グラフに示されている数量",
+    "noSpectrum": "このプロジェクトには、ウィンドウ用のスペクトルがありません。"
+  },
+  "waveform": {
+    "buckets": "バケツ",
+    "peakA": "ピークA",
+    "peakB": "ピークB",
+    "aPeak": "ピーク",
+    "bPeak": "Bピーク",
+    "legendNote": "各辺はそれぞれのウィンドウの始点に固定されており、δは基準点をずらす。",
+    "noWaveform": "このプロジェクトには、ウィンドウ用の波形がありません。"
+  },
+  "events": {
+    "legendNote": "上：A・下：B・実線＝両側・破線＝片側のみ",
+    "matched": "{{count}} に一致しました",
+    "onlyA": "{{count}} Aのみ",
+    "onlyB": "{{count}} Bのみ",
+    "meanDt": "mean |Δt| {{value}}",
+    "summary": "{{matched}} · {{onlyA}} · {{onlyB}}",
+    "kinds": {
+      "onsets": "オンセット",
+      "beats": "ビーツ",
+      "downbeats": "ダウンビート"
+    }
+  },
+  "matrix": {
+    "grid": "グリッド",
+    "legendNote": "AとBは1つの色範囲を共有しており、Δは0を中心としている",
+    "noDelta": "デルタなし。",
+    "noValues": "値がありません。",
+    "gridsDiffer": "グリッドはそれぞれ異なります。AとBは別々に描かれており、Δはありません。",
+    "noGrid": "このプロジェクトには、ウィンドウ用のグリッドがありません。",
+    "bMinusA": "B − A"
+  },
+  "modulation": {
+    "amMean": "Δ AM 平均",
+    "amMax": "Δ AM max",
+    "fmMean": "Δ FM 平均",
+    "fmMax": "Δ FM max",
+    "empty": "このウィンドウでは、フロア以上の変調はありません。ウィンドウの幅を広げるか、レベルやピッチが変化する素材を選択してください。",
+    "noSpectrum": "このプロジェクトには変調スペクトルがありません。",
+    "delta": "{{band}} Δ：平均 {{mean}} · 最大 |Δ| {{max}} · {{bins}} ビン"
+  },
+  "notes": {
+    "matched": "一致 {{count}}",
+    "onlyA": "A {{count}} のみ",
+    "onlyB": "Bのみ {{count}}",
+    "meanDt": "mean |Δt| {{value}}",
+    "legendNote": "A：上 · B：下 · 破線＝片側のみ",
+    "rowA": "Aのみ",
+    "rowB": "Bのみ",
+    "headers": {
+      "aStart": "はじめに",
+      "bStart": "Bスタート",
+      "dt": "Δt",
+      "aDuration": "期間",
+      "bDuration": "Bの持続時間",
+      "durationDelta": "Δ持続時間",
+      "aRms": "A RMS",
+      "bRms": "B RMS",
+      "rmsDelta": "Δ RMS"
+    },
+    "empty": "このウィンドウでは比較対象となる音符が検出されませんでした。ゲートを下げるか、ウィンドウの幅を広げてください。"
+  },
+  "referenceStrip": "参照 {{span}}"
+}

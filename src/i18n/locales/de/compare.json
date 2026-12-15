@@ -1,0 +1,174 @@
+{
+  "tab": {
+    "emptyTitle": "Mit einem anderen Projekt vergleichen",
+    "emptyHint": "Für einen Vergleich sind zwei Projekte erforderlich – oder ein gespeicherter Vergleich. Öffnen Sie ein weiteres Fenster (Datei → Neues Fenster) und wählen Sie es dann hier aus.",
+    "choose": "Wähle ein Projekt aus…",
+    "waiting": "Warten auf das Referenzprojekt…",
+    "retry": "Erneut versuchen",
+    "comparing": "Im Vergleich…",
+    "comparingElapsed": "Vergleich von… {{seconds}} s",
+    "title": "Vergleiche: {{tool}} — {{a}} ↔ {{b}}",
+    "aFallback": "A",
+    "bFallback": "B"
+  },
+  "header": {
+    "compare": "Vergleiche: {{tool}}",
+    "aligned": "Ausgerichtet",
+    "gridsDiffer": "Die Raster unterscheiden sich",
+    "filtersDiffer": "Filter unterscheiden sich",
+    "referenceClosed": "Referenz geschlossen",
+    "savedReference": "Gespeicherter Verweis",
+    "referenceAria": "Referenzprojekt",
+    "savedOption": "Gespeichert: {{name}}",
+    "noSourceOption": "{{name}} (keine Quelle)",
+    "closedOption": "{{name}} (geschlossen)",
+    "showReference": "Referenz anzeigen",
+    "openReference": "Offene Referenz",
+    "showReferenceTitle": "Das Fenster des Referenzprojekts in den Vordergrund holen",
+    "openReferenceTitle": "Das Referenzprojekt in einem eigenen Fenster öffnen",
+    "fineTune": "B feinabstimmen",
+    "reset": "Zurücksetzen",
+    "thisProject": "dieses Projekt",
+    "channelMix": "Mix",
+    "channelLeft": "L",
+    "channelRight": "R",
+    "channelNumber": "ch {{number}}"
+  },
+  "picker": {
+    "title": "Vergleichen Sie mit…",
+    "close": "Schließen",
+    "hint": "Wählen Sie ein anderes geöffnetes Projekt oder einen der gespeicherten Vergleiche dieses Projekts aus. Jede Seite behält ihre eigenen Quelldaten, Filter, Analysefenster und Parameter bei – der Vergleich ist schreibgeschützt.",
+    "saved": "Gespeichert: {{name}}",
+    "savedHint": "„{{name}}“ ist offen – wähle es oben aus, um die Live-Verbindung wiederherzustellen (der gespeicherte Snapshot bleibt unverändert).",
+    "noSourceTitle": "Dieses Projekt verfügt noch über keine Audioquelle.",
+    "filtered": "gefiltert",
+    "empty": "Es ist kein anderes Projekt geöffnet, und für dieses Projekt wurde kein Vergleich gespeichert. Wählen Sie „Datei“ → „Neues Fenster“ und führen Sie den Vergleich dann erneut durch.",
+    "noSource": "keine Quelle",
+    "noWindow": "Fenster —"
+  },
+  "legend": {
+    "a": "A · {{name}}",
+    "b": "B · {{name}}",
+    "delta": "Δ (B − A)",
+    "thisProject": "dieses Projekt",
+    "reference": "Verweis"
+  },
+  "notices": {
+    "saved": "Gespeicherte Referenz – die Referenz aus dem zuletzt gespeicherten Vergleich. Wählen Sie ein aktives Projekt aus, um die Verbindung wiederherzustellen.",
+    "closed": "Referenzprojekt abgeschlossen – es wird das letzte Ergebnis angezeigt. Live-Updates wurden eingestellt.",
+    "clipped": "Die Fenster unterscheiden sich – das Delta wird auf das kürzere Fenster zugeschnitten, und die andere Hüllkurve wird zu den „Bucket“-Zeiten dieser Seite abgetastet.",
+    "regridded": "Da das Referenz-Audiosignal zusammen mit dem Vergleich gespeichert wurde, wurde es auf dem Raster dieses Fensters erneut analysiert.",
+    "noFragment": "Diese gespeicherte Referenz enthält keine Audioaufnahme (sie wurde vor Version 8 gespeichert) und wird daher in einem eigenen Raster angezeigt.",
+    "update": "Das Referenzprojekt ist offen, sodass der Vergleich daraus aktualisiert werden kann.",
+    "updateAction": "Aktuelles aus der offenen Referenz",
+    "noMeeting": "Die verschobenen Fenster passen nicht zusammen – passen Sie den Feinabstimmungs-Versatz an",
+    "commonSpan": "Delta über die gemeinsame Spannweite {{span}}",
+    "mismatchAligned": "Da die beiden Ergebnisse dasselbe Raster verwenden, wird B − A berechnet.",
+    "mismatchLine": "{{key}}: {{a}} → {{b}}",
+    "dismissAll": "Alle schließen",
+    "dismiss": {
+      "saved": "Den Hinweis auf die gespeicherte Referenz schließen",
+      "closed": "Die Meldung „Referenz geschlossen“ schließen",
+      "error": "Fehlermeldung schließen",
+      "span": "Die Mitteilung zur gemeinsamen Spannweite zurückweisen",
+      "clipped": "Den Hinweis zum Ausschnitt schließen",
+      "mismatch": "Den Hinweis auf abweichende Einstellungen schließen",
+      "regridded": "Die Meldung zur Neuanordnung der Rasterzellen schließen",
+      "no-fragment": "Den Hinweis „Kein Audio gespeichert“ schließen",
+      "update": "Den Hinweis zur Aktualisierung der Referenz schließen"
+    },
+    "mismatch_one": "Die Einstellung „{{count}}“ weicht ab – zum Anzeigen bitte öffnen",
+    "mismatch_other": "Die {{count}}-Einstellungen variieren – zum Anzeigen bitte öffnen"
+  },
+  "readouts": {
+    "field": "Feld",
+    "noComparable": "In diesem Fenster sind keine vergleichbaren Werte vorhanden.",
+    "noDelta": "Kein Delta: {{reasons}}.",
+    "fields": {
+      "peak": "Spitzenwert",
+      "rms": "RMS",
+      "peakDb": "Spitzenwert (dB)",
+      "rmsDb": "RMS (dB)",
+      "lufs": "Integriert",
+      "lra": "LRA"
+    }
+  },
+  "series": {
+    "deltaMean": "Δ Mittelwert",
+    "maxAbs": "max |Δ|",
+    "pairs": "Paare",
+    "correlation": "r",
+    "correlationTitle": "Pearson-Korrelation zwischen A und B über die abgeglichenen Bilder hinweg",
+    "deltaLine": "Δ-Linie",
+    "noResult": "Dieses Projekt liefert kein Ergebnis für das Fenster."
+  },
+  "spectrum": {
+    "bins": "Behälter",
+    "curve": "Kurve",
+    "correlationTitle": "Pearson-Korrelation zwischen A und B über die abgeglichenen Klassen hinweg",
+    "curveTitle": "Die Menge, die im Diagramm dargestellt ist, und die Δ-Linie",
+    "noSpectrum": "Dieses Projekt enthält kein Spektrum für das Fenster."
+  },
+  "waveform": {
+    "buckets": "Eimer",
+    "peakA": "Gipfel A",
+    "peakB": "Gipfel B",
+    "aPeak": "Ein Höhepunkt",
+    "bPeak": "B-Peak",
+    "legendNote": "Jede Seite ist an ihrem eigenen Fensteranfang verankert; δ verschiebt die Referenz",
+    "noWaveform": "Dieses Projekt enthält keine Wellenform für das Fenster."
+  },
+  "events": {
+    "legendNote": "A oben · B unten · durchgestrichen = übereinstimmend · gestrichelt = nur auf einer Seite",
+    "matched": "{{count}} gefunden",
+    "onlyA": "{{count}} nur A",
+    "onlyB": "{{count}} nur B",
+    "meanDt": "Mittelwert |Δt| {{value}}",
+    "summary": "{{matched}} · {{onlyA}} · {{onlyB}}",
+    "kinds": {
+      "onsets": "Anfänge",
+      "beats": "Beats",
+      "downbeats": "Downbeats"
+    }
+  },
+  "matrix": {
+    "grid": "Raster",
+    "legendNote": "A und B haben denselben Farbbereich; Δ ist auf Null zentriert",
+    "noDelta": "Kein Delta.",
+    "noValues": "Keine Werte.",
+    "gridsDiffer": "Die Gitter unterscheiden sich – A und B sind separat gezeichnet; kein Δ.",
+    "noGrid": "Dieses Projekt enthält kein Raster für das Fenster.",
+    "bMinusA": "B − A"
+  },
+  "modulation": {
+    "amMean": "Δ AM-Mittelwert",
+    "amMax": "Δ AM max",
+    "fmMean": "Δ FM-Mittelwert",
+    "fmMax": "Δ FM max",
+    "empty": "In diesem Fenster gibt es keine Modulation oberhalb des Mindestwerts – vergrößern Sie es oder wählen Sie Material mit einem variierenden Pegel oder einer variierenden Tonhöhe.",
+    "noSpectrum": "Dieses Projekt weist kein Modulationsspektrum auf.",
+    "delta": "{{band}} Δ: Mittelwert {{mean}} · max |Δ| {{max}} · {{bins}} Bins"
+  },
+  "notes": {
+    "matched": "Gefunden: {{count}}",
+    "onlyA": "Nur A {{count}}",
+    "onlyB": "Nur B {{count}}",
+    "meanDt": "Mittelwert |Δt| {{value}}",
+    "legendNote": "A oben · B unten · gestrichelt = nur auf einer Seite",
+    "rowA": "Nur A",
+    "rowB": "Nur B",
+    "headers": {
+      "aStart": "Ein Anfang",
+      "bStart": "B-Start",
+      "dt": "Δt",
+      "aDuration": "Eine Dauer",
+      "bDuration": "B-Dauer",
+      "durationDelta": "ΔDauer",
+      "aRms": "A RMS",
+      "bRms": "B RMS",
+      "rmsDelta": "Δ RMS"
+    },
+    "empty": "In diesem Fenster wurden keine Noten zum Vergleichen erkannt – verringern Sie die Gate-Breite oder vergrößern Sie das Fenster."
+  },
+  "referenceStrip": "Ref. {{span}}"
+}

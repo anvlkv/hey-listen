@@ -1,0 +1,46 @@
+{
+  "panel": {
+    "title": "Annotations",
+    "previous": "Annotation précédente",
+    "next": "Annotation suivante",
+    "add": "Ajouter une annotation dans la fenêtre d'analyse",
+    "addAria": "Ajouter une annotation",
+    "collapse": "Réduire le panneau des annotations",
+    "collapseAria": "Réduire le panneau des annotations",
+    "empty": "Aucune annotation pour l'instant. Ajoutez-en une en cliquant sur le signe « + » dans la fenêtre d'analyse, faites glisser une sélection dans la piste d'annotation de la timeline pour marquer une plage, ou cliquez avec le bouton droit sur un graphique et sélectionnez « Ajouter une annotation ici »."
+  },
+  "row": {
+    "select": "Sélectionnez cette annotation",
+    "analyzeSpan": "Analyser cette période",
+    "analyzeMoment": "Analysez ce moment",
+    "analyzeAria": "Analyser cette annotation",
+    "openChart": "Ouvrez la carte {{tool}}",
+    "openChartAria": "Ouvrir le graphique",
+    "edit": "Modifier",
+    "editAria": "Modifier l'annotation",
+    "popout": "Ouvrir l'annotation dans une fenêtre distincte",
+    "popoutAria": "Ouvrir l'annotation dans une fenêtre distincte",
+    "delete": "Supprimer",
+    "deleteAria": "Supprimer l'annotation",
+    "annotation": "Annotation",
+    "timeline": "Timeline",
+    "collapse": "Masquer l'annotation",
+    "expand": "Développer l'annotation"
+  },
+  "editor": {
+    "placeholder": "Écrivez en Markdown — la première ligne correspond au titre",
+    "discard": "Annuler la modification",
+    "discardTitle": "Annuler la modification (Esc)",
+    "save": "Enregistrer l'annotation",
+    "saveTitle": "Enregistrer l'annotation (⌘/Ctrl+Entrée)"
+  },
+  "window": {
+    "done": "C'est fait",
+    "close": "Fermer",
+    "deleted": "Cette annotation a été supprimée."
+  },
+  "hint": {
+    "move": "glisser pour déplacer",
+    "resize": "Faites glisser un bord pour redimensionner"
+  }
+}

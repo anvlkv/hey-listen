@@ -4,8 +4,8 @@
  *
  * Three surfaces must agree, so this fails the build when they do not:
  *
- * - every `UiKey` exists in all three `src/i18n/ui/*.json` dictionaries, with no extras;
- * - every manual chapter slug exists in all three `docs/manual/{locale}/` trees, with the
+ * - every `UiKey` exists in every `src/i18n/ui/*.json` dictionary, with no extras;
+ * - every manual chapter slug exists in every `docs/manual/{locale}/` tree, with the
  *   same front-matter `slug` (the agent reference under `en/audio-analysis/` is
  *   English-only and is not compared);
  * - the two copies of `locales.ts` are byte-identical.
@@ -15,9 +15,11 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { locales } from "../src/i18n/locales.ts";
+
 const LANDING = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ROOT = path.resolve(LANDING, "..");
-const LOCALES = ["en", "ru", "zh-CN"];
+const LOCALES = [...locales];
 
 /** Dotted paths of every leaf in an object. */
 function leaves(value, prefix = "") {

@@ -1,101 +1,85 @@
 ---
 slug: 005-analyzers
 locale: zh-CN
-sourceCommit: c028c68
+sourceCommit: ce35021
 status: machine-translated
 ---
 
-# 005 — 测量窗口内容
+# 005 — 测量窗口中的内容
 
-**In short.** 分析器把分析窗口变成可读、可比较、可质疑的数字。它们都用相同的共享参数测量
-同一个窗口，因此两张图表从不会在“信号”是什么上产生分歧。
+**简而言之。**分析仪将分析窗口中的数据转化为可供阅读、比较和讨论的数值。它们都使用相同的共享参数来测量同一个窗口，因此两张图表在“信号”的定义上绝不会出现分歧。
 
-![示例 31.2 秒窗口的频谱](../assets/005-spectrum.png)
+![该示例中31.2 s窗口的频谱](../assets/005-spectrum.png)
 
-## 按问题选择工具
+## 根据问题选择工具
 
-从你想知道的东西出发，而不是从列表出发。每个工具都在 `list_analyzers` 和 Sidebar 中；
-这张表是问题与工具之间最短的路径。
+从你想了解的内容入手，而不是从列表开始。所有工具都位于 `list_analyzers` 和侧边栏中；这张表格是连接问题与工具的最短路径。
 
 | 问题 | 打开 |
 | --- | --- |
-| 在哪里变响或变轻？ | *Waveform*、*Levels*、*Frame RMS*（Time domain） |
-| 存在哪些频率？ | *Spectrum*、*Spectrogram*（Spectral） |
-| 能量如何分布？ | *Mel spectrogram*、*Chromagram*、*MFCC*（Spectral） |
-| 有多明亮或多暗淡？ | *Spectral centroid*、*rolloff*、*bandwidth*、*crest*（Spectral） |
-| 是有调还是噪声？ | *Spectral flatness*、*harmonic ratio*、*zero-crossing rate*、*tonality* |
-| 频谱在哪里变化？ | *Spectral flux*、*Spectral entropy* |
-| 音高是多少，何时？ | *Pitch (pYIN / YIN / autocorrelation)*、*Note segments*（Pitch / melody） |
-| 多快，击打在哪里？ | *Tempo*、*Onsets*、*Downbeats*（Rhythm / tempo） |
-| 绝对响度是多少？ | *Integrated LUFS*、*Loudness range*、*Loudness (momentary)* |
-| 听起来有多响？ | *Loudness (sone/phon)*、*Sharpness*、*Roughness*、*Fluctuation strength*、*Masking*（Perception） |
-| 电平或音高在晃动吗？ | *AM/FM modulation*（Spectral） |
+| 哪里声音大，哪里声音小？ | *波形*、*电平*、*帧RMS值*（时域） |
+| 有哪些频率？ | *频谱*、*频谱图*（频谱） |
+| 能量是如何分布的？ | *Mel频谱图*、*色谱图*、*MFCC*（频谱） |
+| 它有多亮或多暗？ | *频谱质心*、*滚降*、*带宽*、*峰值*（频谱） |
+| 这是音调问题还是噪音问题？ | *频谱平坦度*、*谐波比*、*零交叉率*、*音调性* |
+| 频谱在什么地方发生变化？ | *光谱通量*、*光谱熵* |
+| 什么球路，什么时候投？ | *音高（pYIN / YIN / 自相关）*、*音符片段*（音高 / 旋律） |
+| 速度有多快？击中位置在哪里？ | *速度*、*起音*、*强拍*（节奏/速度） |
+| 从绝对值来看，有多响？ | *综合LUFS值*、*响度范围*、*响度（瞬时）* |
+| 听起来有多响？ | *响度（sone/phon）*、*锐度*、*粗糙度*、*波动强度*、*掩蔽效应*（感知） |
+| 是水平还是音高在晃动？Simplified Chinese (Mainland) | *AM/FM调制*（频谱） |
 
-1. 在活动栏选择区域，或在 Sidebar 中按名称或关键词搜索——“brightness”会找到
-   *Spectral centroid*。
-2. 点击工具。它成为 Workbench 标签页；再次打开会聚焦该标签页，而不是创建第二个。
-3. 先读图表标题下的那一行：它给出峰值、实际使用的设置和帧数。如果这些设置不是你预期的，
-   图表回答的就不是你问的问题。
-4. 将鼠标悬停在图表上查看某点的值。右键单击可在该处设置窗口起点或终点，或添加标注。
+1. 在活动栏中选择相应部分，或在侧边栏中按名称或关键词搜索——搜索“亮度”即可找到*光谱质心*。
+2. 点击该工具。它会变成“工作台”选项卡；再次打开时，系统会将焦点置于该选项卡上，而不是创建第二个选项卡。
+3. 请先阅读图表标题下方的说明：其中列出了峰值、实际使用的设置以及帧数。如果这些设置与你预期的不符，那么该图表就无法回答你提出的问题。
+4. 将鼠标悬停在图表上可查看某一点的数值。右键单击该点，可将窗口的起始点或结束点设置在此处，或添加注释。
 
-## 阅读结果
+## 查看结果
 
-每个工具都有 **About** 弹出框：它测量什么、如何阅读，以及它的局限在哪里。在信任一个数字
-之前先读它，尤其是感知类工具。
+每项工具都配有**“关于”**弹出窗口：说明其测量内容、如何解读数据以及存在哪些局限性。在相信某个数值之前，请务必阅读相关说明，尤其是对于感知类工具。
 
-![About 弹出框：工具测量什么以及如何阅读](../assets/005-about.png)
+![“关于”弹出窗口：该工具的测量内容及解读方法](../assets/005-about.png)
 
-*读数*（积分响度、响度范围）是单个数字。*图表*（频谱、频谱图、音高轨迹、调制）是可以
-检查的坐标轴。*表格*，例如检测到的音符片段，把每一行与时间和电平配对。一些图表会为指针
-下的点添加下钻卡片。
+*读数*（综合响度、响度范围）是单一数值。 *图表*（频谱、频谱图、音高轨迹、调制）是您可以查看的轴。*表格*（例如检测到的音符片段）将每一行与一个时间点和一个电平值配对。某些图表会在指针所指的位置添加一个详细信息卡片。
 
-## Advanced — 两级设置
+## 高级 — 两个级别的设置
 
-**共享**（Toolbar → 滑块图标）：**FFT size**、**Hop / overlap**、**Window**、
-**Analysis rate**、**Randomized overlap**、**Frequency range**，以及模型参数——音高搜索
-频段和校准电平。编辑任一项都会重新运行每个打开的工具，因为它们描述同一个信号。
+**共享**（工具栏 → 滑块图标）：**FFT大小**、 **步长/重叠**、**窗函数**、**分析速率**、**随机重叠**、**频率范围**，以及模型参数——音高搜索带宽和校准电平。编辑其中一项会重新加载所有已打开的工具，因为它们描述的是同一个信号。
 
-![共享分析参数，每个打开的工具都会读取](../assets/005-params.png)
+![共享的分析参数，每个开放工具都会读取这些参数](../assets/005-params.png)
 
-**每个工具**（标签页上的 **Params** 按钮）：属于某一项测量的选项，例如以 dB 表示的门限
-或 YIN 阈值。它们从不影响另一个工具。
+**按工具**（选项卡上的**“参数”**按钮）：属于单个测量项目的选项，例如以dB为单位的门限或YIN阈值。这些选项绝不会影响其他工具。
 
-**运行期间。** 慢工具保留其标签页、显示进度，并且可以**取消**。被更新窗口替换的运行会被
-丢弃，而不是悄悄完成并画出错误答案。
+**在运行期间。** 慢速工具会保留其标签页，显示进度，并且可以被**取消**。如果运行过程被新打开的窗口取代，该运行将被丢弃，而不是默默结束并得出错误结果。
 
-**感知工具需要校准。** 当 `calibrationDbSpl` 为 0 时，响度、尖锐度、粗糙度、波动强度、
-调性和掩蔽都会报告接近零，因为绝对单位需要一个参考。把模型当作参考：它们依据参考信号
-校准，而不是你录音的真实声压。
+**感知工具需要校准。**响度、锐度、粗糙度、波动强度、音色和掩蔽度等指标的读数接近零，而`calibrationDbSpl`的值是0，因为绝对单位需要一个参考基准。 请将这些模型视为参考：它们是根据参考信号进行校准的，而非根据您录音的真实声压进行校准。
 
-## With an agent
+## 通过经纪人
 
-agent 获得同一目录和相同结果，分三个细节层级。从便宜的开始，只有在摘要不够时才升级：
+代理商将获得相同的目录和相同的结果，但详细程度分为三个级别。从最简要的开始，仅在摘要信息不足时才逐步深入：
 
 ```text
-list_analyzers { }                                   # id、区域、结果族
-get_analyzer   { id: "pitchYin" }                    # 选项、范围、摘要键
-run_analysis   { tool: "pitchYin", summaryOnly: true }        # 一行 + 带标签项
-run_analysis   { tool: "noteMetrics" }                        # 紧凑：统计 + 跨度
+list_analyzers { }                                   # ids, sections, result families
+get_analyzer   { id: "pitchYin" }                    # options, ranges, summary keys
+run_analysis   { tool: "pitchYin", summaryOnly: true }        # one line + labelled items
+run_analysis   { tool: "noteMetrics" }                        # compact: stats + spans
 run_analysis   { tool: "spectrum", includeData: true, maxPoints: 256 }
 ```
 
-- `display: false` 在不打开标签页的情况下计算；`transient: true` 表示调用的窗口、参数和
-  选项不改变项目。
-- `channels: [0, 1]` 对每个输出声道运行一次同一工具，这是在一次调用中比较多输出 filter
-  各频段的方法。
-- `noteMetrics.bounds` 即使在紧凑回复中也给出每个检测到的音符跨度，因此分段不需要完整数组。
+- `display: false` 无需打开新标签页即可进行计算；`transient: true` 表示该调用的窗口、参数和选项不会更改项目。
+- `channels: [0, 1]` 会针对每个输出通道运行一次相同的工具，这就是如何通过一次调用比较多输出滤波器的各频带。
+- `noteMetrics.bounds` 即使在紧凑响应中，也会提供每个检测到的音符跨度，因此分段操作无需完整的数组。
 
-## From the command line
+## 在命令行中
 
-一个分析器对一个窗口，或一个工具对多个窗口：
+一个分析器对应一个窗口，还是一个工具对应多个窗口：
 
 ```sh
 hey-listen-cli analyze song.heyl -t spectrum --summary
 hey-listen-cli analyze song.heyl -t noteMetrics --start 52 --end 83.2 --format csv --out notes/
-hey-listen-cli analyzers                      # id、区域、说明
+hey-listen-cli analyzers                      # ids, sections, descriptions
 ```
 
-信封与 MCP 返回的相同：有效窗口和设置、规范摘要以及结果。`--format json` 写出自描述形式；
-`--format csv` 写出宽矩阵及其来源侧车文件。
+该封装体与 MCP 返回的封装体相同：有效窗口和设置、规范摘要以及结果。`--format json` 写入自描述形式；`--format csv` 写入一个宽矩阵及其来源信息侧载。
 
-Next: [保留你的发现](006_annotations.md)
+下一页：[保留你找到的东西](006_annotations.md)

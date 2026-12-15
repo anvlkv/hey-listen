@@ -1,0 +1,659 @@
+{
+  "about": {
+    "waveform": "**Qué muestra.** La forma de la señal a lo largo del tiempo —su envolvente exterior— con los niveles de pico y RMS de la ventana en dBFS.\n\n**Para qué sirve.** Permite detectar de un vistazo recortes puntuales, silencios, saltos bruscos de nivel y transitorios. Representa gráficamente la señal *condicionada* (selección de canal, filtro y cualquier remuestreo aplicado), por lo que coincide con lo que se escucha en la reproducción y en las demás herramientas. Los valores de escala completa están marcados en los bordes del gráfico, y la lectura los cuenta.\n\n**Espectrograma vinculado.** Actívalo para superponer el espectrograma debajo de la forma de onda: el nivel, los transitorios y el contenido espectral comparten entonces un mismo eje temporal, de modo que cualquier cambio que observes en la envolvente puede atribuirse a la banda que lo ha provocado.",
+    "levels": "**Qué muestra.** Los niveles de pico y RMS de la señal acondicionada, tanto en amplitud lineal como en dBFS.\n\n**Para qué sirve.** Para comprobar rápidamente que hay señal de audio, que no se produce recorte y que se encuentra dentro de un rango razonable. Es la herramienta de forma de onda sin el trazo, por lo que sigue siendo rápida en ventanas largas.",
+    "frameRms": "**Qué muestra.** La envolvente de amplitud de la señal: el nivel RMS de tramas cortas consecutivas, en dBFS.\n\n**Para qué sirve.** Permite seguir la intensidad sonora a lo largo de una llamada o una frase sin el suavizado de 400 ms de la norma EBU R128, lo que resulta útil para notas cortas, respiraciones y cambios de nivel. A diferencia de *Intensidad sonora (momentánea)*, se trata de una medida de amplitud simple (sin ponderación K), por lo que coincide con el valor RMS de la forma de onda. Configura **Gate** para convertir los fotogramas muy por debajo del pico de la ventana en espacios en blanco (0 = desactivado).",
+    "spectrum": "**Qué muestra.** El espectro promediado en la ventana —el nivel en cada frecuencia—, de modo que los tonos constantes destacan como picos.\n\n**Para qué sirve.** Para encontrar las frecuencias principales de una señal, ver dónde se encuentra el ruido o comparar tomas. Selecciona arrastrando para ampliar y pasa el cursor por encima para ver la frecuencia y el nivel en el punto donde se encuentra el puntero.\n\n**Capas.** *Media* es el promedio; *Mín.* y *Máx.* muestran el fotograma más silencioso y el más fuerte en cada frecuencia. Se aplican el tamaño de FFT, el salto, la ventana, el canal y el rango de frecuencias compartidos.\n\n**Escala de frecuencia.** Elige entre Hz lineal o logarítmico, o el eje auditivo **Bark** / **frecuencia ERB**. Las marcas se leerán entonces en esa unidad, aunque el cursor seguirá indicando la frecuencia física, y las *guías de banda* pueden marcar octavas o bandas críticas.\n\n**Picos.** Los máximos locales más destacados se etiquetan en Hz (solo los más fuertes; una etiqueta por cada oscilación del bin de FFT no aportaría ninguna información).\n\n**Contorno de igual sonoridad.** Elige un nivel *phon* para superponer una curva de referencia del nivel que necesita un tono puro en cada frecuencia para sonar con la misma intensidad. La curva está en **dB SPL**, mientras que el espectro está en **dBFS**, por lo que se traza en su propio eje de la derecha y solo se alinea cuando el espectro está calibrado.",
+    "spectrogram": "**Qué muestra.** La frecuencia en la columna lateral, el tiempo en la fila transversal y el color indica el nivel (dBFS).\n\n**Para qué sirve.** Permite seguir cómo se desplaza la energía —transitorios, armónicos y ruido— y ver de un vistazo si un sonido es constante o variable. Se aplican los ajustes compartidos de FFT; el control específico de cada herramienta establece el rango dinámico mostrado.\n\n**Contornos.** Se pueden trazar *Centroid* y *Rolloff* en la parte superior para trazar el centro de masa del espectro y la frecuencia por debajo de la cual se encuentra la mayor parte de la energía. *Pitch* superpone una pista de F0 procedente de un análisis pYIN de la misma ventana (una ejecución independiente del motor, no derivada del mapa de calor), y *Harmonics* añade los múltiplos de su F0 mediana como líneas tenues.\n\n**Escala de frecuencia.** Elige entre Hz lineal o logarítmico, o el eje auditivo **Bark** / **ERB-rate**; las etiquetas de frecuencia se leen en esa unidad, mientras que el cursor sigue indicando Hz.\n\n**Contorno de igual sonoridad.** Elige un nivel *phon* para ver el nivel de referencia que necesita un tono puro a la frecuencia del cursor (dB SPL). El mapa de calor en sí está en dBFS, por lo que las dos escalas se muestran por separado.",
+    "melSpectrogram": "**Qué muestra.** Un mapa de calor de energía log-Mel en función del tiempo y la banda, en el que las bandas están espaciadas tal y como lo está la audición: más juntas en las frecuencias bajas.\n\n**Para qué sirve.** Se ajusta mejor a la percepción que un espectrograma sencillo y suele ser el punto de partida habitual para los modelos de voz y música. Elige aquí el número de bandas; se aplicarán el tamaño de FFT y el salto compartidos.",
+    "mfcc": "**Qué muestra.** Unos pocos coeficientes por momento que resumen la forma del espectro; a grandes rasgos, su *tímbre*.\n\n**Para qué sirve.** Condensa todo un espectro en unos pocos números, lo que facilita la comparación de sonidos y es una característica habitual en los modelos de voz y música. Los primeros coeficientes recogen la mayor parte de la forma; se añaden más para obtener detalles más precisos.",
+    "chromagram": "**Qué muestra.** Doce filas, una por cada clase de tono (de Do a Si), con todas las octavas de una nota agrupadas en la misma fila.\n\n**Para qué sirve.** Para leer acordes, tonalidades y armonías sin tener que lidiar con los armónicos. La música tonal presenta filas claras; la percusión y el ruido se distribuyen por todas ellas.",
+    "spectralCentroid": "**Qué muestra.** Dónde se sitúa, de media, la energía del espectro —su *centro de masa*— como una única frecuencia a lo largo del tiempo.\n\n**Para qué sirve.** Un indicador rápido del brillo y el timbre: aumenta con los platillos, las fricativas y las mezclas brillantes, y disminuye con los graves y el material oscuro. Útil para comparar el tono de dos tomas. Ajusta **Gate** para excluir de la medición los silencios iniciales y el ruido de fondo (0 = desactivado).",
+    "spectralFlux": "**Qué muestra.** Cómo cambia el espectro de un momento a otro; los picos indican los ataques.\n\n**Para qué sirve.** Revela las notas y los golpes de batería, y es la señal en la que se basan las herramientas de inicio y tempo. Es una buena forma de percibir el ritmo en el propio sonido, en lugar de en la cuadrícula rítmica.",
+    "spectralRolloff": "**Qué indica.** La frecuencia por debajo de la cual se encuentra una proporción determinada de la energía —el 85 % por defecto—.\n\n**Para qué sirve.** Otra medida del brillo: baja y constante para material con mucho bajo o tonal, alta para ruido y mezclas brillantes. Aumenta la proporción para llegar más lejos en la cola de las altas frecuencias.",
+    "spectralFlatness": "**Qué indica.** Una puntuación del 0 al 1: cuanto más se acerque a 0, más nítido es el tono; cuanto más se acerque a 1, más ruido hay.\n\n**Para qué sirve.** Distingue los fragmentos con tono nítido de los que contienen ruido; resulta útil para detectar silbidos, respiraciones, platillos y pasajes con tono.",
+    "spectralContrast": "**Qué indica.** Para cada banda de octava, la distancia a la que se sitúa el pico más intenso por encima del umbral de ruido de la banda, en dB.\n\n**Para qué sirve.** Los valores altos indican armónicos intensos; los valores bajos, una banda amplia y ruidosa. Ayuda a distinguir la música del habla y del ruido.",
+    "spectralBandwidth": "**Qué indica.** La amplitud del espectro en torno a su centro de masa, en Hz.\n\n**Para qué sirve.** Estrecho para un solo tono, amplio para el ruido y las mezclas densas: un indicador sencillo de la complejidad o la riqueza de un sonido.",
+    "spectralEntropy": "**Qué indica.** Una puntuación de desorden: baja cuando la energía se concentra en unas pocas frecuencias, alta cuando se distribuye entre muchas.\n\n**Para qué sirve.** Distingue los tonos limpios y los acordes del ruido y el material saturado. Interprétala junto con el parámetro *flatness*.",
+    "spectralCrest": "**Qué indica.** En qué medida la frecuencia más intensa se desvía de la media, en cada instante.\n\n**Para qué sirve.** Un valor alto indica espectros tonales nítidos, mientras que un valor cercano a 1 indica ruido plano; resulta útil para detectar eventos tonales en un fondo ruidoso.",
+    "harmonicRatio": "**Qué indica.** La **autocorrelación normalizada máxima** en el rango de búsqueda de f0, de 0 a 1: la intensidad con la que se repite la señal en su retardo de mejor coincidencia.\n\n**Qué no es.** *No* es el HNR en dB. El ruido de banda ancha puede seguir obteniendo puntuaciones altas (algunos retrasos se correlacionan), y la fluctuación o la desafinación por ciclo apenas lo alteran. Utiliza la *planicidad espectral* para medir el ruido, y considera el indicador *HNR* por nota como la misma puntuación de correlación en lugar de una relación en dB.\n\n**Por qué utilizarlo.** Cerca de 1 para notas sostenidas y vocales; cerca de 0 para silbidos y habla sin voz. Establece el rango fundamental esperado a continuación y utiliza **Gate** para excluir los fotogramas de fondo.",
+    "zeroCrossingRate": "**Qué indica.** La frecuencia con la que la señal cambia de signo, expresada como una tasa entre 0 y 1.\n\n**Para qué sirve.** Es un indicador clásico para distinguir el contenido ruidoso o de alta frecuencia del de tonos graves, así como para diferenciar el habla sonora de la sorda. También ayuda a separar el material percusivo del tonal.",
+    "modulation": "**Qué muestra.** Dos espectros sobre el mismo eje de **velocidad de modulación**: el espectro de la envolvente de *amplitud* (AM — trémolo, respiración, un pulso) y el espectro residual de la pista de *tono* en cents (FM — vibrato, un trino). Una sola frecuencia no basta: la respiración lenta y un trino rápido pueden coexistir, y ambos picos aparecen aquí.\n\n**Para qué sirve.** Para distinguir un aleteo rápido de amplitud de un trino rápido de tono, leer sus frecuencias y profundidades, y comparar la intensidad con la que está presente cada uno. Las lecturas indican la frecuencia máxima de cada lado, la profundidad de la AM y el rango de pico a valle, así como la amplitud de la secuencia de FM y su profundidad en céntimos.\n\n**Cómo funciona.** El espectro de AM procede de la envolvente RMS del fotograma (amplitud lineal, sin tendencia, con ventana de Hann y FFT rellenada con ceros). El espectro de FM procede de la **secuencia vocal más larga**: YIN con rango limitado, convertida a céntimos en torno a su mediana, y luego se aplica el mismo proceso de eliminación de tendencia y FFT. La frecuencia de análisis se limita a aproximadamente el 45 % de la frecuencia de análisis más lenta, de modo que se informa del rango efectivo en lugar de que se produzca un aliasing silencioso; la mitad correspondiente a la FM queda en blanco cuando ninguna secuencia es lo suficientemente larga. La mitad de FM también necesita una secuencia de cents *no escalonada*: una secuencia que solo alcance unos pocos niveles cuantificados muestra `fmReliable: 0` y ninguna frecuencia de FM, en lugar de inventar un vibrato. Una secuencia constante es fiable y simplemente no muestra ninguna frecuencia.\n\n**Por nota.** Activa **Por nota** para aplicar la misma medición a cada segmento de nota detectado y mostrar su propia frecuencia de AM, profundidad y frecuencia de FM junto al resultado de la ventana.",
+    "pitchPyin": "**Qué muestra.** La frecuencia fundamental (el tono percibido) a lo largo del tiempo; los momentos sin voz se dejan en blanco.\n\n**Para qué sirve.** Es la más fiable de las tres herramientas de tono y una buena opción por defecto para melodías monofónicas o el habla. El suavizado la mantiene más estable y menos propensa a los saltos de octava que el YIN simple.\n\n**Rango.** Configura el rango de f0 a continuación como en los demás rastreadores de tono; la búsqueda no se limita a 2 kHz (el rango predeterminado de 50–2000 Hz es solo un punto de partida).\n\n**Fiabilidad.** La mediana de solo un puñado de fotogramas vocalizados no constituye un tono: por debajo de **8 fotogramas vocalizados**, el valor `f0Reliable` del resultado es falso y el resumen omite la mediana. Consulta `voicedFrames` / `voicedFraction` antes de dar por fiable un seguimiento.\n\n**Confianza.** El trazado se representa con la **confianza por fotograma** del detector en un segundo eje fijo de 0 a 1; la línea discontinua en 0,5 sirve de guía de lectura, no es el umbral de decisión del detector. pYIN también muestra sus **distribuciones de candidatos**: el mapa de calor situado debajo del gráfico muestra la probabilidad de cada candidato de intervalo de semitono por fotograma, y los fotogramas con un candidato comparable a una octava de distancia aparecen marcados con un círculo en la pista de f0.",
+    "pitchYin": "**Qué muestra.** Una estimación de la altura tonal en cada instante, sin suavizado entre fotogramas.\n\n**Para qué sirve.** Es más rápido que pYIN y suele ofrecer resultados similares en material limpio, pero puede dar saltos de una octava. Ajusta el rango de f0 y el umbral que aparecen a continuación para equilibrar la sensibilidad con la estabilidad; este detector no está limitado a 2 kHz.\n\n**Fiabilidad.** Por debajo de **8 fotogramas vocalizados**, `f0Reliable` es falso y el resumen omite la mediana; comprueba primero `voicedFrames` / `voicedFraction`.",
+    "pitchAutocorr": "**Qué muestra.** La altura tonal obtenida al comparar la señal con una copia retrasada de sí misma.\n\n**Para qué sirve.** Es una opción económica y fiable con sonidos muy periódicos, pero sensible al rango que se especifique. Establece ese rango más abajo y utiliza pYIN en material ruidoso o variable.\n\n**Fiabilidad.** Por debajo de **8 fotogramas vocalizados**, `f0Reliable` es falso y el resumen omite la mediana; comprueba primero `voicedFrames` / `voicedFraction`.",
+    "noteMetrics": "**Qué muestra.** Los **segmentos de nota** del audio: cada uno pasa por una puerta de amplitud con su inicio, fin, duración, el silencio anterior y posterior, su nivel RMS y de pico, y una breve envolvente normalizada. Las fichas resumen el recuento de notas y pausas, así como las duraciones medianas; la tabla enumera todas las notas.\n\n**Para qué sirve.** Para contar llamadas o sílabas, medir la duración de los silencios y comparar los niveles entre notas sin tener que leer la envolvente a simple vista. La puerta de amplitud es `max(umbral mínimo de la puerta, pico de la ventana − puerta)` con histéresis, por lo que el ruido de fondo suave no divide una nota. Configura **Espacio entre sílabas** para agrupar también las notas en `sílabas` a través de espacios cortos; la amplitud pertenece a la sílaba, no a una nota individual. Combínalo con **Envolvente de amplitud** (`frameRms`) para ver lo que detecta la puerta; *Intensidad sonora (momentánea)* es un bloque R128 de 400 ms que difumina los sonidos cortos.\n\n**Indicadores de calidad de voz (por nota).** *Jitter* es la dispersión de la pista YIN f0 de la nota, con tendencia lineal eliminada, en cents; *shimmer* es la dispersión de su RMS por fotograma en dB; *HNR* es la periodicidad media de la autocorrelación entre 0 y 1 (`harmonic_ratio`), no el HNR en dB. Son **indicadores**, no medidas clínicas, y permanecen en blanco cuando una nota es demasiado corta o demasiado sorda para poder medirla.\n\n**No son anotaciones.** Se trata de **notas de audio detectadas**, no de las anotaciones creadas por el usuario del proyecto (las anotaciones en Markdown de la barra lateral derecha).",
+    "tempo": "**Qué muestra.** Una estimación del tempo en BPM, un índice de confianza y la cuadrícula rítmica que ha detectado.\n\n**Para qué sirve.** Proporciona una cuadrícula inicial para editar o revisar una interpretación. Funciona mejor con material rítmico y percusivo; la música con pocos elementos rítmicos o interpretada de forma libre puede interpretarse como a la mitad o al doble del tempo.",
+    "onsets": "**Qué muestra.** Picos en la envolvente del flujo espectral: momentos en los que el espectro cambió bruscamente. El detector **no está sincronizado**, por lo que el ruido puede generar eventos (aproximadamente nueve por segundo en una grabación de campo sin ruido).\n\n**Para qué sirve.** Una rápida comprobación cruzada para detectar ataques y transitorios. Para segmentos de sonido con puerta de activación que incluyan inicio, fin y duración, utiliza **segmentos de nota** (`noteMetrics`), y para la propia envolvente de precisión, utiliza **envolvente de amplitud** (`frameRms`).",
+    "downbeats": "**Qué muestra.** Los tiempos de los golpes, y los golpes que probablemente marcan el inicio de un compás se indican como «downbeats».\n\n**Para qué sirve.** Proporciona una cuadrícula de compases para música rítmica, lo que te permite alinear bucles, fragmentos o notas. Funciona mejor con un bombo bien definido; configura el número de golpes por compás más abajo.",
+    "loudnessIntegrated": "**Qué indica.** Un valor de volumen para la ventana, en LUFS, medido según la norma EBU R128 / ITU-R BS.1770, incluyendo el *gating* que omite los momentos de casi silencio.\n\n**Para qué sirve.** Las plataformas de streaming normalizan el volumen según este valor (a menudo −14 LUFS), por lo que te indica cómo se percibirá el volumen de tu material en comparación con el resto.",
+    "loudnessMomentary": "**Qué muestra.** La intensidad sonora a medida que varía a lo largo de la ventana, con −14 LUFS marcado como **referencia para streaming** (no es un objetivo universal). La longitud del bloque de análisis activo aparece indicada junto al gráfico.\n\n**Para qué sirve.** Cambios puntuales de nivel, caídas y dinámica. Por defecto, utiliza bloques cortos de 400 ms (EBU R128); elige una ventana personalizada para obtener bloques fijos y sin solapamiento.",
+    "loudnessRange": "**Qué muestra.** La diferencia entre los pasajes más silenciosos y los más fuertes de la ventana, en LU.\n\n**Para qué sirve.** Un rango alto indica una amplia dinámica; un rango bajo, un material comprimido y uniforme. Resulta útil para ajustar el carácter de una mezcla o revisar una masterización.",
+    "criticalBands": "**Qué muestra.** Un mapa de calor de tiempo × banda que integra el espectro en bandas críticas —los anchos de banda que el oído es capaz de distinguir—. Cada fila corresponde a una banda, y el eje Y indica su frecuencia central en Hz.\n\n**Para qué sirve.** Agrupa la energía tal y como lo hace el oído, lo que hace que la distribución de la energía a lo largo del espectro sea más fácil de interpretar que un espectrograma denso. Elige la escala *Bark* (la convención de Zwicker/MPEG) o la escala *ERB* (utilizada por los modelos de intensidad sonora de Moore-Glasberg). Se aplican el tamaño de FFT, el salto, la ventana, el canal y el rango de frecuencias compartidos.",
+    "loudness": "**Lo que muestra.** El volumen percibido de cada fotograma de análisis: `N` en sones y `LN` en phons, según el modelo estacionario de Moore-Glasberg (la familia ISO 532-2) en el eje de la tasa ERB. El resumen recoge el valor N5 (el volumen que se superó el 5 % del tiempo —un percentil de la cola superior—), la media y el máximo.\n\n**No es EBU R128.** Las herramientas *LUFS integrado*, *Intensidad sonora (momentánea)* y *Rango de intensidad sonora* miden el nivel del programa en LUFS/LU. Esta herramienta estima el volumen que *parece* tener el sonido, lo cual es un modelo diferente y no es numéricamente intercambiable.\n\n**La calibración es importante.** Con la *Calibración* en 0, la entrada está **sin calibrar** y los sones son relativos. Ajústala al dB SPL de una onda sinusoidal a escala completa para obtener valores absolutos en sones y phons. Se trata de una aproximación publicada, no de una declaración de conformidad con la norma ISO.",
+    "specificLoudness": "**Qué muestra.** Un mapa de calor de tiempo × banda ERB de la intensidad sonora específica `N'(z)`: cuánta intensidad sonora aporta cada banda. El eje vertical representa la tasa ERB (en Cam); cada fila está etiquetada con la frecuencia central de su banda en Hz, y la barra de colores indica la intensidad en sone/Cam (una densidad lineal, representada en una escala de colores logarítmica).\n\n**Para qué sirve.** Muestra *de qué parte* del espectro procede el volumen percibido: un sonido brillante y de alta frecuencia ve cómo su volumen específico se eleva en las filas superiores, mientras que un rugido grave se sitúa en la parte inferior. Es la distribución que la herramienta *Intensidad sonora (sone/phon)* integra para obtener un total, por lo que ambas comparten el mismo modelo y la misma calibración.\n\n**No es EBU R128.** Las herramientas LUFS miden el nivel del programa; se trata del modelo perceptivo de Moore-Glasberg. Con la *Calibración* en 0, los valores son relativos (sin calibrar).",
+    "sharpness": "**Qué muestra.** Nitidez percibida por fotograma de análisis, en «acum», calculada a partir de la distribución de intensidad sonora específica: la distribución está ponderada hacia su parte de altas frecuencias, por lo que un sonido más brillante obtiene una puntuación más alta que uno apagado y de bajas frecuencias con la misma intensidad sonora. Un tono de referencia de 1 kHz da un valor de aproximadamente 1 «acum». El panel situado debajo del gráfico desglosa cada fotograma en contribuciones por banda.\n\n**Para qué sirve.** La nitidez distingue un golpe sordo de un sonido agudo, metálico o sibilante, algo que una medida física de brillo, como el centroide espectral, solo aproxima.\n\n**La calibración es importante.** Con *Calibración* en 0, la entrada está **sin calibrar** y los valores son relativos. Ajústala al dB SPL de una onda sinusoidal a escala completa para obtener una lectura absoluta de acum, compartiendo la calibración del modelo de volumen. Se trata de una aproximación documentada de la magnitud percibida, no de una declaración de conformidad con ninguna norma.",
+    "roughness": "**Qué muestra.** Rugosidad percibida por fotograma de análisis, en «asper»: la cualidad áspera y zumbante de la energía que pulsa rápidamente. El sonido se divide en bandas críticas, la envolvente de cada banda se filtra cerca de **70 Hz** y el resultado se pondera entre bandas y frecuencias. Un tono de 1 kHz a 60 dB SPL, modulado en amplitud al 100 % a 70 Hz, da un valor de aproximadamente 1 en asper; una portadora constante da un valor de aproximadamente 0. Los paneles situados debajo del gráfico muestran la contribución por banda y, para el fotograma del cursor, la cuadrícula de banda × frecuencia.\n\n**Para qué sirve.** Separa un sonido áspero, zumbante o rugoso —una «r» vibrante, una distorsión, un gruñido— de uno suave con el mismo espectro. Las pulsaciones lentas pertenecen a *Intensidad de fluctuación*, no a esta sección.\n\n**La calibración es importante.** Con *Calibración* en 0, la entrada está **sin calibrar** y los valores son relativos; ajústala al dB SPL de una onda sinusoidal a escala completa para obtener una lectura absoluta de asper y para que los sonidos más bajos obtengan una puntuación menor. Se trata de una aproximación documentada mediante un modelo de envolvente de banda de la magnitud percibida, no de una declaración de conformidad con ninguna norma.",
+    "fluctuationStrength": "**Qué muestra.** Intensidad percibida de la fluctuación por fotograma de análisis, en vacil: el pulso lento o la oscilación de un sonido. Se trata del mismo modelo de envolvente de banda que *Roughness*, pero con el filtro de modulación ajustado a **4 Hz**. Un tono de 1 kHz a 60 dB SPL, modulado en amplitud al 100 % a 4 Hz, da un valor de aproximadamente 1 vacil; una portadora constante da un valor de aproximadamente 0. Los paneles situados debajo del gráfico muestran la contribución por banda y, para el fotograma del cursor, la cuadrícula de banda × frecuencia.\n\n**Para qué sirve.** Mide el trémolo, el rugido de la maquinaria y los helicópteros lejanos: fluctuaciones demasiado lentas para sonar ásperas, pero lo suficientemente rápidas como para pulsar. El batido rápido corresponde a *Roughness*.\n\n**La calibración es importante.** Con *Calibración* en 0, la entrada está **sin calibrar** y los valores son relativos; ajústala al dB SPL de una onda sinusoidal a escala completa para obtener una lectura absoluta de vacil y para que los sonidos más bajos obtengan una puntuación menor. Se trata de una aproximación documentada, basada en un modelo de envolvente de banda, de la magnitud percibida, no de una declaración de conformidad con ningún estándar.",
+    "masking": "**Lo que muestra.** El espectro promediado de la ventana con su **umbral en silencio** `Tq(f)` y el **umbral de enmascaramiento global** `Tg(i)` superpuestos, en un panel de nivel. `Tg` combina `Tq` con la contribución de cada enmascarador tonal y no tonal, distribuida a lo largo de la distancia de Bark. Debajo, un panel **SMR** independiente representa `SMR(i) = L(i) − Tg(i)` con una regla de umbral de `0 dB` y su propio eje y; los intervalos enmascarados (`SMR < 0`) también se representan como bandas entre el espectro y `Tg`.\n\n**¿Para qué sirve?** Permite determinar qué componentes son probablemente inaudibles bajo sus vecinos: un parcial silencioso junto a uno fuerte, o energía por debajo del umbral en un entorno silencioso.\n\n**Modelo y calibración.** Se trata del modelo de enmascaramiento de códecs al estilo MPEG, no de un predictor universal de la detección humana. `Tq` siempre se expresa en dB SPL: con *Calibración* en 0, el espectro está **sin calibrar** (dBFS) y las dos escalas se mezclan por diseño, por lo que hay que ajustarlo al dB SPL de una onda sinusoidal a escala completa para obtener una lectura absoluta.",
+    "tonality": "**Qué muestra.** Por fotograma de análisis, la proporción de la potencia del espectro que se encuentra en los intervalos **tonales**: `H = E_tonal / E_total` (0–1). Los intervalos tonales son los máximos locales que la herramienta *Enmascaramiento* también trata como enmascaradores, por lo que ambos comparten una misma regla de detección. Un tono puro da un valor cercano a 1; el ruido de banda ancha, cercano a 0.\n\n**Un indicador documentado, no un estándar.** No existe un único número universal de «tonalidad»: el valor depende totalmente de cómo se detecte una línea tonal. Se trata de una relación de energía por banda sencilla y repetible, no de una métrica perceptiva estandarizada ni numéricamente intercambiable con una. Úsala para comparar una ventana con otra con la misma configuración.\n\n**La calibración** solo desplaza cada nivel en la misma cantidad, por lo que no modifica la relación; una ejecución sin calibrar sigue etiquetándose como tal para mantener la coherencia con las demás herramientas de percepción.",
+    "spatial": "**Lo que muestra.** La **correlación normalizada entre canales** `ρ_LR` por fotograma de análisis, más el valor RMS **central** `(L + R) / 2` y el **lateral** `(L − R) / 2` de la ventana, en dBFS. Una correlación cercana a 1 significa que los canales transportan la misma señal (una imagen centrada, similar a la mono); cercana a 0 significa que no están relacionados (estéreo amplio y decorrelacionado); los valores negativos significan que se mueven en sentido opuesto.\n\n**Solo estéreo.** Esta herramienta lee los **canales izquierdo y derecho antes** del selector de canal compartido, por lo que el parámetro *Canal* no se aplica y una fuente mono no devuelve ningún resultado. El filtro sigue aplicándose a cada canal de forma independiente.\n\n**Indicadores acústicos, no un modelo de amplitud.** La energía «mid/side» y la correlación entre canales describen la estructura estéreo. La amplitud percibida también depende de la configuración de reproducción y de la sala de escucha, por lo que no se debe interpretar ρ como una puntuación de amplitud."
+  },
+  "params": {
+    "waveform": {
+      "dbScale": {
+        "label": "Escala de dB",
+        "help": "Representa gráficamente la envolvente en dBFS (0 dBFS en la parte superior) en lugar de la amplitud lineal."
+      },
+      "linkedPair": {
+        "label": "Espectrograma vinculado",
+        "help": "Superpón el espectrograma debajo de la forma de onda, de modo que compartan un mismo eje temporal: el diagnóstico principal vinculado."
+      }
+    },
+    "spectrum": {
+      "showMean": {
+        "label": "Capa media"
+      },
+      "showMin": {
+        "label": "Capa mínima"
+      },
+      "showMax": {
+        "label": "Nivel máximo"
+      },
+      "frequencyScale": {
+        "label": "Escala de frecuencia",
+        "help": "Eje lineal o logarítmico en Hz, o el eje auditivo «Bark / ERB-rate». Las marcas se leen en la unidad elegida; el cursor sigue indicando Hz.",
+        "options": {
+          "0": "Hz lineal",
+          "1": "Logaritmo en Hz",
+          "2": "Bark",
+          "3": "Tasa ERB"
+        }
+      },
+      "bandGuides": {
+        "label": "Guías de bandas",
+        "help": "Marca los límites de las bandas de octava o de las bandas críticas auditivas en el espectro.",
+        "options": {
+          "0": "Apagado",
+          "1": "Bandas de octava",
+          "2": "Cintas para el tronco",
+          "3": "Bandas ERB"
+        }
+      },
+      "phonLevel": {
+        "label": "Igualdad de volumen",
+        "help": "Superponer una referencia de contorno de igual sonoridad a este nivel phon, en dB SPL. Desactivado por defecto; solo es comparable cuando el espectro está calibrado.",
+        "options": {
+          "0": "Apagado"
+        }
+      }
+    },
+    "spectrogram": {
+      "frequencyScale": {
+        "label": "Escala de frecuencia",
+        "help": "Hz lineal o logarítmico, o el eje auditivo «Bark / ERB-rate». Las etiquetas de frecuencia se leen en la unidad elegida; el cursor sigue indicando Hz.",
+        "options": {
+          "0": "Hz lineal",
+          "1": "Logaritmo en Hz",
+          "2": "Bark",
+          "3": "Tasa ERB"
+        }
+      },
+      "showCentroid": {
+        "label": "Centroide",
+        "help": "Superpón el centroide espectral (el centro de masa del espectro) como una curva de contorno en el mapa de calor."
+      },
+      "showRolloff": {
+        "label": "Rolloff",
+        "help": "Superpón la frecuencia de corte espectral (el 85 % de la energía se encuentra por debajo de ella) como una curva de nivel en el mapa de calor."
+      },
+      "showPitch": {
+        "label": "Pista de tono",
+        "help": "Genera la pista F0 a partir de un análisis pYIN de la misma ventana que el contorno discontinuo del mapa de calor. Desactivado por defecto: ejecuta el detector de tono además del espectrograma."
+      },
+      "showHarmonics": {
+        "label": "Armónicos",
+        "help": "Marca los múltiplos de la F0 mediana con unas líneas horizontales tenues."
+      },
+      "phonLevel": {
+        "label": "Igualdad de volumen",
+        "help": "Muestra el nivel de referencia de la curva de igual sonoridad en la frecuencia del cursor, en dB SPL. Desactivado por defecto.",
+        "options": {
+          "0": "Apagado"
+        }
+      }
+    },
+    "modulation": {
+      "detrend": {
+        "options": {
+          "0": "Solo media",
+          "1": "Lineal"
+        }
+      }
+    },
+    "criticalBands": {
+      "scale": {
+        "options": {
+          "0": "Bark",
+          "1": "ERB"
+        }
+      }
+    },
+    "loudnessMomentary": {
+      "windowMs": {
+        "options": {
+          "0": "EBU R128 (400 ms)"
+        }
+      }
+    }
+  },
+  "palette": {
+    "title": "Paleta de comandos",
+    "hint": "Comandos de búsqueda, herramientas y pestañas abiertas. Al pulsar «Intro» se ejecuta la fila resaltada.",
+    "placeholder": "Escribe un comando o una herramienta…",
+    "commands": "Comandos",
+    "tools": "Herramientas",
+    "openTabs": "Pestañas abiertas",
+    "empty": "No hay comandos ni herramientas que coincidan.",
+    "graph": "Gráfico"
+  },
+  "tab": {
+    "computing": "calculando…",
+    "cancel": "Cancelar",
+    "cancelTitle": "Detén esta ejecución y conserva el último resultado",
+    "progress": "{{title}} avance",
+    "toolParams": "Parámetros de la herramienta",
+    "toolParamsOnly": "solo esta herramienta",
+    "sharedInToolbar": "Los parámetros compartidos se encuentran en la barra de herramientas.",
+    "about": "Acerca de {{title}}",
+    "openTool": "Abre {{title}} para ver los datos subyacentes de los que se ha obtenido esta pista (misma ventana y mismo cursor)",
+    "busyComputing": "Informática",
+    "busyRecomputing": "Recalcular"
+  },
+  "shared": {
+    "heading": "Parámetros compartidos",
+    "synced": "sincronizado entre herramientas",
+    "fftSize": "Tamaño de la FFT",
+    "fftHelp": {
+      "512": "Ventana más corta: la más rápida y con la mejor resolución temporal (ideal para transitorios), pero con intervalos de frecuencia amplios: las anotaciones graves y los parciales cercanos se confunden entre sí.",
+      "1024": "Intervalos de frecuencia más finos que 512 sin perder capacidad de respuesta; ideal para voz y material percusivo.",
+      "2048": "Ajuste predeterminado equilibrado: un buen término medio entre el detalle en la frecuencia y la resolución temporal.",
+      "4096": "Mayor detalle en las frecuencias; la ventana más larga suaviza los transitorios rápidos. Ideal para tonos sostenidos.",
+      "8192": "La mejor resolución de frecuencia; una ventana más larga difumina los transitorios. Ideal para contenidos de baja frecuencia o armónicos estables."
+    },
+    "hop": "Salto / solapamiento",
+    "window": "Ventana",
+    "windowLabel": "Función de ventana",
+    "analysisRate": "Tasa de análisis",
+    "analysisRateLabel": "Frecuencia de muestreo del análisis",
+    "randomized": "Superposición aleatoria",
+    "randomizedHelp": "Calcular la media de una STFT con un desplazamiento de medio salto (rompe la cuadrícula de fotogramas)",
+    "frequencyRange": "Rango de frecuencias",
+    "frequencyRangeHelp": "Las herramientas espectrales de límite de banda se limitan a este rango de Hz (un valor máximo de 0 Hz significa hasta Nyquist). Las herramientas de tono utilizan sus propios valores de f0 mínimo y f0 máximo en los parámetros de la herramienta.",
+    "minFreq": "Frecuencia mínima (Hz)",
+    "maxFreq": "Frecuencia máxima (Hz)",
+    "nyquist": "Nyquist",
+    "hint": "0 Hz máx. = Nyquist. El límite de banda se aplica a las herramientas espectrales.",
+    "hopOptions": {
+      "p25": {
+        "label": "Superposición del 75 % (salto de ¼)",
+        "help": "El mayor nivel de detalle temporal y los espectrogramas más fluidos, con una potencia de cálculo aproximadamente cuatro veces mayor. Una buena opción por defecto."
+      },
+      "p50": {
+        "label": "Superposición del 50 % (salto de ½)",
+        "help": "Resolución temporal y potencia de cálculo equilibradas: la configuración predeterminada habitual de STFT."
+      },
+      "p75": {
+        "label": "Solapamiento del 25 % (salto de ¾)",
+        "help": "Resolución temporal más económica y menos precisa: menos fotogramas por segundo."
+      },
+      "p100": {
+        "label": "Sin solapamiento (salto 1)",
+        "help": "El que menos fotogramas tiene y es el más barato; utilízalo cuando solo importen los resultados promediados o a largo plazo."
+      }
+    },
+    "windowFns": {
+      "hann": {
+        "label": "Hann",
+        "help": "Lóbulo principal de ~4 bin con lóbulos laterales bajos (~−31 dB). Es la configuración predeterminada para uso general, especialmente con un solapamiento del 50-75 %."
+      },
+      "hamming": {
+        "label": "Hamming",
+        "help": "Ancho del lóbulo principal similar al de Hann, pero con lóbulos laterales más bajos (~−43 dB); adecuado cuando los tonos adyacentes difieren en nivel."
+      },
+      "blackman": {
+        "label": "Blackman",
+        "help": "Lóbulo principal más amplio (~6 bins) con lóbulos laterales muy bajos (~−57 dB); utilízalo cuando los tonos fuertes puedan enmascarar componentes débiles cercanos."
+      },
+      "rectangular": {
+        "label": "Rectangular",
+        "help": "Sin atenuación: lóbulo principal más estrecho (mejor resolución de frecuencia), pero mayor fuga (~−13 dB). Se utiliza para transitorios o tramas de período completo."
+      }
+    },
+    "rates": {
+      "source": {
+        "label": "Tasa de origen",
+        "help": "Analiza a la velocidad propia de la fuente: sin remuestreo ni costes adicionales."
+      },
+      "r22050": {
+        "label": "22 050 Hz",
+        "help": "Reducir la frecuencia a la mitad: análisis más rápido con un límite de Nyquist de 11 025 Hz, adecuado para el habla y el trabajo en banda de voz."
+      },
+      "r44100": {
+        "label": "44 100 Hz",
+        "help": "Remuestrear a la frecuencia de CD: útil para comparar fuentes grabadas a diferentes frecuencias."
+      },
+      "r48000": {
+        "label": "48 000 Hz",
+        "help": "Recalibrar a 48 kHz: útil para comparar fuentes grabadas a diferentes frecuencias de muestreo."
+      }
+    }
+  },
+  "model": {
+    "heading": "Parámetros del modelo",
+    "applies": "se aplica a todas las herramientas compatibles",
+    "minF0": "Min f0",
+    "maxF0": "f0 máximo",
+    "calibration": "Calibración",
+    "f0Hint": "Banda de búsqueda f0 para herramientas de afinación.",
+    "calibrationHint": "0 dB SPL = sin calibrar; las unidades absolutas requieren un valor."
+  },
+  "readout": {
+    "peak": "Pico",
+    "rms": "RMS",
+    "peakLin": "Peak (lin)",
+    "rmsLin": "RMS (lin)",
+    "duration": "Duración",
+    "integrated": "Integrado",
+    "loudnessRange": "Rango de volumen",
+    "frames": "Marcos",
+    "hop": "Lúpulo",
+    "rate": "Tarifa",
+    "frame": "Marco",
+    "min": "Mín.",
+    "max": "Max",
+    "time": "Hora",
+    "freq": "Freq",
+    "level": "Nivel",
+    "grid": "Cuadrícula",
+    "scale": "Escala",
+    "model": "Modelo",
+    "calibration": "Calibración",
+    "value": "Valor",
+    "contour": "Contorno",
+    "refAtCursor": "Referencia en el cursor",
+    "fft": "FFT",
+    "voiced": "Con voz",
+    "f0Range": "rango f0",
+    "confidence": "Confianza",
+    "ambiguous": "Ambiguo",
+    "clipped": "Recortado",
+    "tempo": "Tempo",
+    "onset": "Inicios",
+    "beats": "Beats",
+    "downbeats": "Tiempos fuertes",
+    "notes": "Notas",
+    "gaps": "Lagunas",
+    "totalGap": "Diferencia total",
+    "longestGap": "El intervalo más largo",
+    "medianNote": "Nota mediana",
+    "medianGap": "Diferencia mediana",
+    "gate": "Puerta",
+    "smr": "SMR",
+    "masked": "Enmascarado",
+    "maskers": "Usuarios de mascarilla",
+    "maskersValue": "{{count}} ({{tonal}} tonal)",
+    "amTopRate": "Tasa máxima de AM",
+    "amDepth": "Profundidad AM",
+    "amPeakTrough": "Pico-valor mínimo de la mañana",
+    "fmTopRate": "Tasa máxima de FM",
+    "fmPeakPeak": "Pico a pico de FM",
+    "fmStd": "FM σ",
+    "fmRun": "Carrera de FM",
+    "range": "Gama",
+    "n5": "N5",
+    "n50": "N50",
+    "n95": "N95",
+    "mean": "Media",
+    "n5Level": "Nivel N5",
+    "spl": "SPL",
+    "frameCount": "Marcos {{count}}",
+    "bucketCount": "Cubos {{count}}",
+    "binCount": "Contenedores {{count}}",
+    "binCount_one": "{{count}} contenedor",
+    "binCount_many": "Contenedores {{count}}",
+    "binCount_other": "Contenedores {{count}}",
+    "bucketCount_one": "Cubo {{count}}",
+    "bucketCount_many": "Cubos {{count}}",
+    "bucketCount_other": "Cubos {{count}}",
+    "frameCount_one": "Marco {{count}}",
+    "frameCount_many": "Marcos {{count}}",
+    "frameCount_other": "Marcos {{count}}"
+  },
+  "empty": {
+    "noAudioTitle": "No hay audio que analizar",
+    "noAudioHint": "Abre un archivo, graba o reproduce un sintetizador desde «Fuentes»: el análisis aparecerá aquí.",
+    "noAudioHintOverlay": "Abre un archivo, graba o reproduce un sintetizador desde «Fuentes».",
+    "noValues": "No hay valores en esta ventana: amplía la ventana de análisis o cambia el tamaño de la FFT.",
+    "emptyWindow": "Ventana vacía: ampliar la ventana de análisis.",
+    "emptyWindowFft": "Ventana vacía: amplía la ventana de análisis o reduce el tamaño de la FFT.",
+    "noSpectrogram": "No hay datos de espectrograma: amplía la ventana de análisis o reduce el tamaño de la FFT.",
+    "noOnsets": "No se ha detectado actividad inicial en este intervalo; prueba con un intervalo más largo o con un tamaño de FFT menor.",
+    "noLoudness": "No hay valores de volumen en esta ventana: amplía la ventana de análisis o cambia el tamaño de la FFT.",
+    "noModulation": "No hay modulación por encima del umbral en esta ventana: amplía la ventana de análisis, reduce la «frecuencia mínima» o elige un material cuyo nivel o tono varíen.",
+    "noNotes": "No se han detectado notas en esta ventana: reduce el valor de «Gate», haz que el umbral de «Gate» sea más negativo o utiliza una ventana más larga.",
+    "pitchNoVoiced": "No hay tramas vocalizadas: la señal puede carecer de tono o ser polifónica, o bien su fundamental puede encontrarse fuera de {{range}}.",
+    "pitchAdvicePyin": "pYIN solo busca en esa ventana fija; utiliza YIN o la autocorrelación por encima de los 2 kHz.",
+    "pitchAdviceOther": "Ajusta los valores de f0 mínimo y f0 máximo en los parámetros de la herramienta para ampliarla.",
+    "detectorRange": "el alcance del detector"
+  },
+  "legend": {
+    "f0": "f0",
+    "voicingProbability": "probabilidad de pronunciación",
+    "periodicity": "periodicidad",
+    "confidenceScale": "confianza (0–1)",
+    "confidenceGuide": "Guía de confianza {{value}}",
+    "confidenceThreshold": "confianza {{value}} (guía)",
+    "octaveAmbiguous": "tramo con ambigüedad de octava",
+    "perFrameConfidence": "confianza por fotograma",
+    "perFrameConfidenceRings": "confianza por fotograma · los anillos marcan los fotogramas con ambigüedad de octava",
+    "oneSamplePerFrameCentre": "una muestra por centro de fotograma",
+    "blockSamples": "muestras en bloque",
+    "stepsAtEachSample": "pasos en cada muestra",
+    "conditionedSignal": "señal acondicionada",
+    "peakDb": "pico (dBFS)",
+    "zeroDbfs": "0 dBFS",
+    "envelope": "envolvente mínimo-máximo",
+    "positivePeak": "pico positivo",
+    "negativePeak": "pico negativo",
+    "rms": "RMS",
+    "centroid": "centroide",
+    "rolloff": "rolloff",
+    "pitchTrack": "f0 (pYIN)",
+    "harmonicsMedian": "armónicos (f0 mediana)",
+    "meanLayer": "significar",
+    "minLayer": "min",
+    "maxLayer": "máx.",
+    "onsetStrength": "intensidad inicial",
+    "tempoSalience": "saliencia del tempo (autocorrelación)",
+    "chosenTempo": "tempo elegido",
+    "downbeatsHeavier": "los primeros tiempos se marcan con más énfasis",
+    "rate": "tasa",
+    "notEnoughVoiced": "no hay ninguna secuencia vocalizada lo suficientemente larga",
+    "peaks_one": "Pico {{count}}",
+    "peaks_many": "Picos de {{count}}",
+    "peaks_other": "Picos de {{count}}"
+  },
+  "view": {
+    "frameRms": {
+      "yLabel": "nivel (dBFS)"
+    },
+    "melSpectrogram": {
+      "yLabel": "Mel Band",
+      "valueLabel": "energía log-mel",
+      "axisModel": "Mel",
+      "band": "Mel {{band}}"
+    },
+    "mfcc": {
+      "yLabel": "coeficiente",
+      "valueLabel": "coeficiente cepstral",
+      "axisModel": "MFCC"
+    },
+    "chromagram": {
+      "yLabel": "clase de tono",
+      "valueLabel": "croma",
+      "axisModel": "croma"
+    },
+    "spectralCentroid": {
+      "yLabel": "centroide (Hz)"
+    },
+    "spectralFlux": {
+      "yLabel": "flujo"
+    },
+    "spectralRolloff": {
+      "yLabel": "atenuación (Hz)"
+    },
+    "spectralFlatness": {
+      "yLabel": "planicidad",
+      "boundedMeaning": "0 = tonal · 1 = similar al ruido"
+    },
+    "spectralContrast": {
+      "yLabel": "banda de octava",
+      "valueLabel": "contraste",
+      "axisModel": "bandas de octava"
+    },
+    "spectralBandwidth": {
+      "yLabel": "ancho de banda (Hz)"
+    },
+    "spectralEntropy": {
+      "yLabel": "entropía (bits)"
+    },
+    "spectralCrest": {
+      "yLabel": "factor de cresta"
+    },
+    "harmonicRatio": {
+      "yLabel": "relación armónica",
+      "boundedMeaning": "autocorrelación normalizada · 0 = aperiódica, 1 = perfectamente periódica"
+    },
+    "zeroCrossingRate": {
+      "yLabel": "frecuencia de paso por cero",
+      "boundedMeaning": "0 = no hay cambios de signo · 1 = un cambio de signo por muestra"
+    },
+    "pitchPyin": {
+      "yLabel": "f0 (Hz)"
+    },
+    "pitchYin": {
+      "yLabel": "f0 (Hz)"
+    },
+    "pitchAutocorr": {
+      "yLabel": "f0 (Hz)"
+    },
+    "loudnessMomentary": {
+      "yLabel": "nivel sonoro (LUFS)",
+      "reference": "-14 LUFS (referencia para streaming)",
+      "contextLabel": "Ventana",
+      "contextTitle": "La duración del bloque de volumen con el que se midió esta pista (0 = bloques de 400 ms según la norma EBU R128)."
+    },
+    "criticalBands": {
+      "yLabel": "banda (Hz)",
+      "valueLabel": "nivel de banda",
+      "axisModel": "bandas críticas"
+    },
+    "loudness": {
+      "yLabel": "intensidad sonora (sone)"
+    },
+    "specificLoudness": {
+      "yLabel": "Tasa ERB (Cam)",
+      "valueLabel": "intensidad sonora específica",
+      "axisModel": "Tasa ERB"
+    },
+    "sharpness": {
+      "yLabel": "nitidez (acum)"
+    },
+    "roughness": {
+      "yLabel": "rugosidad (asper)"
+    },
+    "fluctuationStrength": {
+      "yLabel": "fluctuación (vacil)"
+    },
+    "tonality": {
+      "yLabel": "tonalidad",
+      "boundedMeaning": "porcentaje de la potencia del espectro en intervalos tonales (0–1)"
+    },
+    "spatial": {
+      "yLabel": "correlación",
+      "boundedMeaning": "correlación normalizada entre canales · −1: en contrafase; 0: sin relación; 1: idénticos"
+    }
+  },
+  "menu": {
+    "zoomOut": "Alejar la imagen",
+    "zoomIn": "Acercar la imagen",
+    "fit": "Ajustar a toda la ventana",
+    "reframeAria": "Configurar la ventana de análisis",
+    "reframeTitle": "Establecer la ventana en {{time}} s",
+    "setStart": "Establecer el inicio de la ventana aquí",
+    "setEnd": "Establecer aquí el final de la ventana",
+    "addAnnotation": "Añade aquí una anotación"
+  },
+  "compare": {
+    "label": "Comparar",
+    "title": "Abrir una nueva comparación",
+    "heading": "Compara {{tool}} con…",
+    "openOtherProject": "Abre otra ventana de proyecto para comparar.",
+    "noSource": "Este proyecto aún no tiene fuente de audio.",
+    "savedPrefix": "Guardado: {{name}}",
+    "filtered": " · filtrado",
+    "eachSideKeeps": "Cada lado conserva su propia configuración; la comparación es de solo lectura."
+  },
+  "export": {
+    "label": "Exportar",
+    "title": "Exportar este análisis",
+    "dataJson": "Datos → JSON…",
+    "dataCsv": "Datos → CSV…",
+    "chartPng": "Gráfico → PNG…",
+    "copyCsv": "Copiar CSV",
+    "chartTitleReady": "Guarda el gráfico generado como un archivo PNG",
+    "chartTitleMissing": "Abre el gráfico para dibujarlo antes de exportar una imagen",
+    "sidecar": "Escribir metadatos del archivo CSV «sidecar»",
+    "exporting": "Exportando…",
+    "hint": "JSON conserva la información de procedencia; CSV muestra una fila por fotograma. Ambos utilizan la ventana y la configuración actuales.",
+    "saved": "Guardado {{name}}",
+    "csvCopied": "El archivo CSV se ha copiado en el portapapeles"
+  },
+  "heatmap": {
+    "levelDbfs": "nivel dBFS",
+    "normalized": "{{label}} · normalizado",
+    "uncalibrated": "sin calibrar"
+  },
+  "spectrogram": {
+    "dynamicRange": "Rango dinámico",
+    "dynamicRangeLabel": "Rango dinámico mostrado"
+  },
+  "signal": {
+    "clippedTitle": "Intervalos cuyo valor máximo alcanza el límite de escala (máx. ≥ 1 o mín. ≤ −1).",
+    "freqTitle": "La frecuencia situada debajo del cursor en la mitad del espectrograma."
+  },
+  "matrix": {
+    "scaleTitle": "El ámbito de la escala de colores: exactamente lo que abarcan los píxeles y la barra de colores",
+    "modelTitle": "El modelo de banda-eje / valor que recogen los informes de resultados",
+    "calibrationTitle": "dB SPL de una onda sinusoidal a escala completa; la opción «sin calibrar» deja los valores en términos relativos"
+  },
+  "masking": {
+    "spectrum": "espectro",
+    "thresholdQuiet": "umbral en silencio (Tq)",
+    "thresholdGlobal": "umbral de enmascaramiento (Tg)",
+    "smrRight": "SMR (eje derecho)",
+    "maskedNegative": "enmascarado (SMR < 0)",
+    "tonalMasker": "enmascarador tonal",
+    "residualMasker": "máscara residual",
+    "calibrated": "{{value}} dB SPL calibrado",
+    "uncalibrated": "sin calibrar — espectro en dBFS, Tq en dB SPL",
+    "maskersNote": "{{count}} enmascaradores"
+  },
+  "loudness": {
+    "phonTrack": "nivel de volumen",
+    "phonAxis": "nivel de intensidad sonora (phon)",
+    "relativeUncalibrated": "relativo / sin calibrar"
+  },
+  "modulation": {
+    "legendAm": "AM (modulación de amplitud)",
+    "legendFm": "FM (modulación de tono, cents)",
+    "legendAmPeak": "Tarifa máxima en hora punta de la mañana",
+    "legendFmPeak": "Frecuencia máxima de FM",
+    "legendBand": "banda sensible al modelo",
+    "legendNote": "AM = envolvente RMS del fotograma · FM = residuo de tono (cents) · dB relativo",
+    "regionFluctuation": "fluctuación (~4 Hz)",
+    "regionRoughness": "rugosidad (~70 Hz)",
+    "rateAxis": "frecuencia de modulación (Hz)",
+    "levelAxis": "nivel relativo (dB)",
+    "empty": "No hay modulación por encima del umbral en esta ventana: amplía la ventana de análisis, reduce la «frecuencia mínima» o elige un material cuyo nivel o tono varíen.",
+    "fmBlankNoRun": "FM está en blanco: ninguna secuencia vocalizada es lo suficientemente larga como para medirla. El espectro de AM sigue mostrándose; amplía la ventana o reduce el valor de «Secuencia vocalizada mínima».",
+    "fmBlankSteady": "FM está en blanco: la secuencia vocalizada analizada apenas varía de tono (menos de 2 ¢ de dispersión), por lo que no se indica ninguna frecuencia.",
+    "notesIndex": "#",
+    "notesStart": "Inicio",
+    "notesEnd": "Fin",
+    "notesAmRate": "Tarifa AM",
+    "notesAmDepth": "Profundidad AM",
+    "notesFmRate": "Tasa de FM",
+    "notesFmPeak": "Pico a pico de FM"
+  },
+  "notes": {
+    "gateTitle": "La puerta que se utilizó realmente",
+    "start": "Inicio",
+    "end": "Fin",
+    "duration": "Duración",
+    "gapBefore": "Diferencia anterior",
+    "gapAfter": "Espacio después de",
+    "deltaRms": "Δ RMS",
+    "deltaPeak": "Pico Δ",
+    "voicedTip": "Porcentaje de los marcos de tono propios de la nota con un tono detectado",
+    "f0Tip": "Mediana fundamental en los fotogramas vocalizados de la nota",
+    "jitterTip": "Proxy de fluctuación: dispersión de la curva f0 sin tendencia en céntimos — no se trata de la fluctuación clínica",
+    "shimmerTip": "Proxy de shimmer: dispersión del RMS del marco de la nota en dB — no se trata de shimmer clínico",
+    "hnrTip": "Proxy del HNR: periodicidad media de autocorrelación de 0–1 — no es el HNR en dB",
+    "tipNote": "Nota",
+    "tipSpan": "Envergadura",
+    "tipDuration": "Duración",
+    "tipGaps": "Lagunas",
+    "tipGapsValue": "{{before}} antes · {{after}} después",
+    "tipRmsPeak": "RMS / pico",
+    "tipDeltaLoudest": "Δ más alto",
+    "tipVoicedF0": "Sonoro / f0",
+    "tipJitterShimmer": "Temblor / centelleo",
+    "tipHnr": "Apoderado de HNR",
+    "tipGap": "Brecha",
+    "tipWhere": "Dónde",
+    "tipBetween": "entre notas",
+    "tipSilence": "{{kind}} silencio",
+    "tipMedianF0": "f0 mediana",
+    "reference": " · referencia",
+    "legendEnvelope": "sobre",
+    "legendRms": "RMS",
+    "legendPeak": "pico",
+    "legendVoiced": "con voz",
+    "legendGap": "brecha",
+    "legendMedianF0": "f0 mediana (carril de tono)",
+    "gateLegend": "puerta {{value}} dBFS",
+    "level": "Nivel",
+    "levelAxis": "nivel (dBFS)",
+    "timeAxis": "tiempo(s)",
+    "pitchAxis": "f0 (Hz)",
+    "medianF0": "f0 mediana"
+  },
+  "rhythm": {
+    "onsets": "aparición",
+    "beats": "golpe",
+    "downbeats": "pesimista",
+    "onsetStrengthAxis": "intensidad inicial",
+    "bpmAxis": "BPM",
+    "salienceAxis": "relevancia",
+    "salience": "Relevancia",
+    "tempoTip": "Tempo estimado",
+    "confidenceTip": "Confianza en la estimación del tempo",
+    "tempoAxis": "tiempo(s)",
+    "noOnsets": "No se ha detectado actividad inicial en este intervalo; prueba con un intervalo más largo o con un tamaño de FFT menor."
+  },
+  "axis": {
+    "time": "tiempo(s)",
+    "frequency": "frecuencia (Hz)",
+    "bark": "Velocidad de crecimiento de la corteza (z)",
+    "erb": "Tasa ERB",
+    "reference": "referencia (dB SPL)",
+    "amplitude": "amplitud",
+    "levelDbfs": "nivel (dBFS)",
+    "levelDb": "nivel (dB)",
+    "levelDbspl": "nivel (dB SPL)",
+    "relativeLevel": "nivel relativo (dB)",
+    "onsetStrength": "intensidad inicial",
+    "bpm": "BPM",
+    "salience": "relevancia"
+  },
+  "drilldown": {
+    "bandRate": "banda × frecuencia",
+    "weight": "peso {{value}}",
+    "rateTitle": "Ancho de banda de un fotograma × profundidades de la tasa de modulación — 0 significa constante",
+    "rowBand": "banda (Hz)",
+    "rowSemitone": "semitono (Hz)",
+    "cellCandidate": "probabilidad del candidato"
+  }
+}

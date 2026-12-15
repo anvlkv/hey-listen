@@ -206,9 +206,7 @@ export default function McpPopover() {
           <Icon name={copied() ? "check" : "copy"} />
           {copied() ? t("mcp.copied") : t("mcp.copy")}
         </Button>
-        <Hint>
-          {entry() === "bridge" ? t("mcp.hintBridge") : t("mcp.hintHeadless")}
-        </Hint>
+        <Hint>{entry() === "bridge" ? t("mcp.hintBridge") : t("mcp.hintHeadless")}</Hint>
       </div>
     </Popover>
   );

@@ -1,0 +1,459 @@
+{
+  "project": {
+    "untitled": "제목 없는 프로젝트"
+  },
+  "tabs": {
+    "system": "하위 시스템 · {{label}}",
+    "systemFallback": "하위 시스템",
+    "table": "{{label}} · {{rows}}",
+    "tableFallback": "표",
+    "rowCount_other": "{{count}} 행"
+  },
+  "menu": {
+    "changeReference": "참조 변경…",
+    "compareWith": "…와 비교해 보세요.",
+    "popOut": "창으로 이동",
+    "closeTab": "탭 닫기",
+    "exportJson": "데이터 내보내기 (JSON)…",
+    "exportCsv": "데이터 내보내기 (CSV)…",
+    "exportPng": "차트 내보내기 (PNG)…",
+    "exportAll": "열려 있는 모든 분석 결과 내보내기…"
+  },
+  "source": {
+    "add": "오디오 추가",
+    "replace": "소스 교체",
+    "heroHint": "파일을 열거나, 마이크/시스템/애플리케이션에서 소리를 녹음하거나, 신디사이저를 만들면 — 그것이 바로 타임라인이 됩니다.",
+    "openFile": "오디오 파일 열기",
+    "openFileAria": "오디오 파일 열기",
+    "openSynth": "신스 그래프 열기…",
+    "watching": "보고 있다",
+    "storageBadge": "{{label}} · 시청 중",
+    "length": "길이",
+    "lengthHint": "렌더링된 길이 (초 단위, 위/아래로 드래그하여 변경)",
+    "liveHint": "그래프가 변경됨에 따라 신스 소스를 그 자리에서 덮어쓰면, 분석도 그에 따라 진행됩니다.",
+    "live": "라이브",
+    "liveRendering": "렌더링",
+    "liveOn": "~에",
+    "liveOff": "꺼짐",
+    "liveCap": "라이브 기능은 {{seconds}} 초로 제한됩니다. 더 오래 시청하려면 ‘렌더’를 한 번 사용하세요.",
+    "render": "렌더링",
+    "rendering": "렌더링 중…",
+    "synthName": "Synth",
+    "fallbackName": "출처",
+    "detailProject": "프로젝트 오디오",
+    "detailFile": "파일",
+    "detailSynth": "fundsp 합성",
+    "detailLive": "실시간 캡처"
+  },
+  "kinds": {
+    "file": "오디오 파일",
+    "mic": "마이크",
+    "system": "시스템 오디오",
+    "process": "신청",
+    "mix": "마이크 + 시스템",
+    "synth": "신스 (그래프)"
+  },
+  "live": {
+    "device": "장치",
+    "systemDefault": "시스템 기본값",
+    "application": "신청",
+    "chooseApp": "응용 프로그램을 선택하세요…",
+    "refreshApps": "앱 목록 새로 고침",
+    "refreshAppsAria": "애플리케이션 새로 고침",
+    "micDefault": "마이크: 기본값",
+    "systemDefaultDevice": "시스템: 기본값",
+    "micDevice": "마이크 장치",
+    "systemDevice": "시스템 장치",
+    "inputGain": "입력 이득",
+    "gain": "이득",
+    "level": "레벨",
+    "levelLive": "입력 레벨 — 라이브",
+    "levelPlain": "입력 레벨",
+    "startIn": "시작하기",
+    "startHint": "녹음이 시작되기 전의 지연 시간(초 단위, 위/아래로 드래그하여 변경)",
+    "stopAfter": "\"after\" 뒤에서 멈추세요",
+    "stopHint": "이 시간(초)이 지나면 자동으로 중지됩니다(0 = 중지될 때까지). 위/아래로 드래그하여 변경하세요.",
+    "cancel": "취소 ({{seconds}})",
+    "record": "기록",
+    "resume": "이력서",
+    "pause": "일시 정지",
+    "resumeAria": "녹화 재개",
+    "pauseAria": "녹화 일시 중지",
+    "stop": "중지",
+    "stopAria": "녹화 중지"
+  },
+  "storage": {
+    "aria": "이 프로젝트에서 오디오를 저장하는 방식",
+    "embedded": "임베디드",
+    "embeddedHint": "샘플은 프로젝트 파일 내에 저장됩니다.",
+    "linked": "링크됨",
+    "linkedHint": "이 프로젝트는 오디오 파일을 가리키고 있습니다. 두 파일을 함께 보관하세요.",
+    "liveLink": "실시간 링크",
+    "liveLinkHint": "파일을 지정하고, 파일이 변경될 때마다 해당 파일을 다시 불러옵니다.",
+    "linkBlocked": "링크를 연결하려면 소스 코드를 수정하세요.",
+    "dialogTitle": "이 오디오 저장하기",
+    "dialogSubtitle": "프로젝트가 샘플을 관리하는 방식을 선택하세요",
+    "dialogOpen": "열기",
+    "cancel": "취소",
+    "close": "닫기"
+  },
+  "brokenLink": {
+    "title": "링크된 오디오 파일이 없습니다.",
+    "saving": "이 프로젝트 저장하기",
+    "opened": "이 프로젝트는 음향이 없는 상태로 공개되었습니다.",
+    "blurbSave": "이 프로젝트가 연결된 파일을 읽을 수 없습니다. 파일을 다시 찾거나, 메모리에 이미 있는 오디오를 저장하십시오.",
+    "blurbOpen": "이 프로젝트가 연결된 파일을 읽을 수 없어 타임라인이 비어 있습니다. 해당 파일을 찾아 오디오를 복원하십시오.",
+    "locate": "파일 찾기…",
+    "locateHint": "오디오 파일을 다시 선택하세요. 프로젝트가 해당 파일과 연결되어 있습니다.",
+    "embed": "이 오디오 삽입하기",
+    "embedHint": "메모리에 이미 저장된 샘플을 프로젝트 파일에 저장합니다.",
+    "cancelHintSave": "프로젝트를 저장하지 않은 상태로 두세요.",
+    "cancelHintOpen": "빈 타임라인을 그대로 두세요."
+  },
+  "export": {
+    "heading": "오디오 내보내기",
+    "hero": "프로젝트 소스의 분석 창을 파일로 저장합니다.",
+    "range": "범위",
+    "format": "서식",
+    "formatAria": "내보내기 형식",
+    "depth": "깊이",
+    "depthAria": "내보내기 깊이",
+    "channels": "채널",
+    "channelsAria": "수출 채널",
+    "channel": "채널",
+    "channelAria": "수출 채널",
+    "allChannels": "모든 채널",
+    "mono": "다운믹스 (모노)",
+    "single": "단일 채널",
+    "applyFilter": "필터 그래프 적용하기",
+    "applyFilterHint": "내보낸 오디오에 필터 그래프를 적용합니다(앱의 필터 전환 설정과 무관하게).",
+    "composeFilterHint": "필터링된 오디오를 내보내기 위해 필터 그래프를 구성하세요",
+    "run": "오디오 내보내기…",
+    "exporting": "내보내기 중…",
+    "peak": "피크 {{value}}",
+    "clipped": "잘린",
+    "openFirst": "먼저 ‘소스’에서 소스를 열거나 기록하십시오.",
+    "outputChannels_other": "그래프의 {{count}} 출력 채널"
+  },
+  "about": {
+    "blurb": "파일, 실시간 입력, 합성 등 다양한 소스의 오디오를 캡처, 필터링 및 분석합니다. Tauri, SolidJS 및 Rust DSP를 기반으로 구축되었습니다.",
+    "build": "빌드",
+    "app": "앱",
+    "projectFormat": "프로젝트 형식",
+    "commit": "커밋",
+    "buildLabel": "빌드",
+    "updates": "최신 정보",
+    "unavailable": "사용 불가",
+    "acknowledgements": "Tauri, SolidJS 및 Rust를 기반으로 제작되었으며, ACKNOWLEDGEMENTS.md에 명시된 모든 오픈소스 유지보수자분들께 감사를 드립니다.",
+    "viewAcknowledgements": "감사의 말 보기",
+    "fontAwesomeLicense": "Font Awesome 라이선스:",
+    "foot": "저장소에 전체 감사의 글이 수록되어 있습니다.",
+    "close": "닫기",
+    "tagline": "오디오 분석 워크벤치",
+    "dirty": "{{commit}} (더러움)"
+  },
+  "updates": {
+    "checking": "업데이트 확인 중…",
+    "upToDate": "이봐, Listen {{version}}가 최신 버전으로 업데이트되었어.",
+    "available": "버전 {{version}}이 출시되었습니다(현재 사용 중인 버전은 {{current}}입니다).",
+    "downloadingPercent": "다운로드 중… {{percent}}%",
+    "downloadingSize": "다운로드 중… {{size}}",
+    "ready": "업데이트가 설치되었습니다. 기능을 사용하려면 Hey Listen을 다시 시작하세요.",
+    "idle": "업데이트는 사용자가 요청할 때만 설치됩니다.",
+    "install": "다운로드 및 설치",
+    "restart": "지금 다시 시작하기",
+    "check": "업데이트 확인…"
+  },
+  "cli": {
+    "title": "명령줄 도구",
+    "subtitle": "스크립트 및 CI를 위해 {{name}}을 설치하세요",
+    "blurb": "이 앱에 포함된 명령줄 도구를 사용자의 bin 폴더에 복사합니다. 이 도구는 앱과 연동되어 있으므로, Hey Listen을 업데이트하면 이 도구도 함께 업데이트됩니다.",
+    "status": "상태",
+    "reading": "설치 상태 확인 중…",
+    "installedAt": "설치 장소:",
+    "notInstalled": "설치되지 않았습니다. 다음 위치에 설치됩니다:",
+    "appVersion": "앱 버전 {{version}}",
+    "recorded": "{{version}}에서 설치됨",
+    "noRecorded": "녹음된 버전이 없음",
+    "stale": "설치된 버전이 이 앱과 일치하지 않습니다. 번들로 제공되는 {{version}}을 설치하려면 업데이트하십시오.",
+    "onPath": "설치 폴더는 PATH에 포함되어 있습니다. 터미널에서 {{name}}을 실행하세요.",
+    "notOnPath": "설치 폴더가 PATH에 포함되어 있지 않습니다. PATH에 추가하거나, {{name}}을 전체 경로를 지정하여 실행하십시오.",
+    "install": "설치",
+    "update": "업데이트",
+    "repair": "수리",
+    "installing": "설치 중…",
+    "removing": "제거 중…",
+    "uninstall": "제거",
+    "installed": "{{path}}에 설치되었습니다.",
+    "removed": "명령줄 도구가 제거되었습니다.",
+    "nothing": "아무것도 설치되지 않았습니다.",
+    "close": "닫기"
+  },
+  "shortcuts": {
+    "title": "키보드 단축키",
+    "hint": "‘편집’을 선택하여 새로운 코드를 기록하세요. ‘Esc’ 키를 누르면 취소되고, ‘Backspace’ 키를 누르면 할당이 해제됩니다.",
+    "resetAll": "모두 초기화",
+    "searchPlaceholder": "검색 단축키…",
+    "native": "기본 메뉴",
+    "nativeScope": "시스템 메뉴에서 수정됨",
+    "default": "기본값",
+    "current": "현재",
+    "modified": "수정됨",
+    "edit": "편집",
+    "pressKeys": "키를 누르세요…",
+    "scopes": {
+      "global": "전 세계",
+      "timeline": "타임라인",
+      "workbench": "작업대",
+      "graph": "그래프",
+      "annotations": "주석",
+      "dialog": "대화창"
+    },
+    "nativeLabels": {
+      "newProject": "새로운 프로젝트",
+      "openProject": "프로젝트 열기…",
+      "save": "저장",
+      "saveAs": "다른 이름으로 저장…",
+      "newWindow": "새 창",
+      "manual": "‘Hey Listen’ 사용 설명서",
+      "quit": "종료"
+    },
+    "notice": {
+      "modifiers": "수정키만으로는 단축키가 되지 않습니다. 키도 함께 눌러야 합니다.",
+      "unbound": "Unbound {{title}}.",
+      "reserved": "{{key}}는 탐색용으로 예약되어 있습니다.",
+      "cannotUse": "해당 키는 단축키로 사용할 수 없습니다.",
+      "usedBy": "“{{title}}”가 이미 사용하고 있습니다.",
+      "bound": "{{title}}를 {{binding}}에 바인딩했습니다.",
+      "resetAll": "모든 바로가기가 기본값으로 재설정되었습니다."
+    }
+  },
+  "log": {
+    "filter": "필터…",
+    "filterAria": "Filter",
+    "level": "레벨",
+    "follow": "팔로우하기",
+    "followTitle": "가장 최근 기록으로 스크롤하세요",
+    "copy": "복사",
+    "copied": "복사됨",
+    "openFolder": "로그 폴더 열기",
+    "openFolderTitle": "파일 관리자에서 로그 파일을 표시하세요",
+    "truncated": "파일 끝 부분입니다.",
+    "empty": "아직 로그 라인이 없습니다.",
+    "levels": {
+      "trace": "추적",
+      "debug": "디버그",
+      "info": "정보",
+      "warn": "경고",
+      "error": "오류"
+    }
+  },
+  "confirm": {
+    "discardTitle": "변경 사항을 취소하시겠습니까?",
+    "discardMessage": "저장되지 않은 변경 사항이 있습니다. 변경 사항을 취소하시겠습니까?",
+    "replaceTitle": "소스를 교체하시겠습니까?",
+    "replaceMessage": "소스 디스크를 교체하면 기존 오디오가 삭제됩니다."
+  },
+  "notices": {
+    "firstProject": "이 폴더에 있는 첫 번째 프로젝트입니다.",
+    "lastProject": "이것이 이 폴더에 있는 마지막 프로젝트입니다."
+  },
+  "commands": {
+    "categories": {
+      "Transport": "교통",
+      "Timeline": "Timeline",
+      "Navigate": "탐색",
+      "Annotations": "주석",
+      "Graph": "그래프",
+      "App": "앱"
+    },
+    "undo": {
+      "title": "취소"
+    },
+    "redo": {
+      "title": "다시 실행"
+    },
+    "transport_playPause": {
+      "title": "재생 / 일시 정지"
+    },
+    "transport_stop": {
+      "title": "중지"
+    },
+    "transport_loop": {
+      "title": "루프"
+    },
+    "transport_seekBack": {
+      "title": "뒤로 가기"
+    },
+    "transport_seekForward": {
+      "title": "앞으로 나아가다"
+    },
+    "transport_seekBack10x": {
+      "title": "10배로 되돌아가기"
+    },
+    "transport_seekForward10x": {
+      "title": "10배 빨리 감기"
+    },
+    "transport_seekFrameBack": {
+      "title": "한 프레임 뒤로 가기"
+    },
+    "transport_seekFrameForward": {
+      "title": "한 프레임 앞으로 이동"
+    },
+    "transport_returnToStart": {
+      "title": "시작으로 돌아가기"
+    },
+    "transport_jumpToEnd": {
+      "title": "끝으로 이동"
+    },
+    "transport_windowPrevious": {
+      "title": "이전 분석 창"
+    },
+    "transport_windowNext": {
+      "title": "다음 분석 창"
+    },
+    "transport_setWindowStartHere": {
+      "title": "재생 위치에서 창 시작 위치 설정"
+    },
+    "transport_setWindowEndHere": {
+      "title": "재생 위치에 창 끝을 설정"
+    },
+    "transport_followPlayhead": {
+      "title": "재생 헤더 추적 켜기/끄기"
+    },
+    "timeline_zoomToWindow": {
+      "title": "창 크기로 확대"
+    },
+    "timeline_fitAll": {
+      "title": "모두 적용"
+    },
+    "timeline_zoomIn": {
+      "title": "확대하기"
+    },
+    "timeline_zoomOut": {
+      "title": "축소하기"
+    },
+    "annotations_addAtPlayhead": {
+      "title": "재생 위치에 주석 추가"
+    },
+    "annotations_togglePanel": {
+      "title": "주석 패널 표시/숨기기"
+    },
+    "annotations_analyzeSelected": {
+      "title": "선택한 주석 분석하기"
+    },
+    "annotations_editSelected": {
+      "title": "선택한 주석 편집"
+    },
+    "annotations_deleteSelected": {
+      "title": "선택한 주석 삭제"
+    },
+    "navigate_commandPalette": {
+      "title": "명령 팔레트"
+    },
+    "navigate_keyboardShortcuts": {
+      "title": "키보드 단축키"
+    },
+    "navigate_nextRegion": {
+      "title": "다음 주석 선택"
+    },
+    "navigate_previousRegion": {
+      "title": "이전 주석 선택"
+    },
+    "navigate_focusAnalyzerSearch": {
+      "title": "포커스 분석기 검색"
+    },
+    "navigate_nextWorkbenchTab": {
+      "title": "다음 ‘워크벤치’ 탭"
+    },
+    "navigate_previousWorkbenchTab": {
+      "title": "이전 ‘워크벤치’ 탭"
+    },
+    "navigate_activateWorkbenchTab1": {
+      "title": "워크벤치 탭 1 활성화"
+    },
+    "navigate_activateWorkbenchTab2": {
+      "title": "워크벤치 탭 2 활성화"
+    },
+    "navigate_activateWorkbenchTab3": {
+      "title": "워크벤치 탭 3 활성화"
+    },
+    "navigate_activateWorkbenchTab4": {
+      "title": "워크벤치 탭 4 활성화"
+    },
+    "navigate_activateWorkbenchTab5": {
+      "title": "워크벤치 탭 5 활성화"
+    },
+    "navigate_activateWorkbenchTab6": {
+      "title": "워크벤치 탭 6 활성화"
+    },
+    "navigate_activateWorkbenchTab7": {
+      "title": "워크벤치 탭 7 활성화"
+    },
+    "navigate_activateWorkbenchTab8": {
+      "title": "워크벤치 탭 8 활성화"
+    },
+    "navigate_activateWorkbenchTab9": {
+      "title": "워크벤치 탭 9 활성화"
+    },
+    "graph_renderSynth": {
+      "title": "렌더 신스"
+    }
+  },
+  "mcp": {
+    "label": "MCP",
+    "title": "모델 컨텍스트 프로토콜 서버 (AI 에이전트가 앱을 제어하도록 함)",
+    "server": "MCP 서버",
+    "enabled": "활성화됨",
+    "enabledHint": "'Hey Listen'을 루프백 포트에서 MCP 도구로 제공",
+    "port": "항구",
+    "listening": "{{endpoint}}에서 수신 중",
+    "notListening": "듣지 않음",
+    "off": "꺼짐",
+    "clientConfig": "클라이언트 구성",
+    "appBinary": "앱 바이너리",
+    "copy": "복사",
+    "copied": "복사됨",
+    "hint": "MCP 클라이언트 설정에 다음 내용을 추가하세요. 앱 항목은 ‘Hey Listen’이 실행 중이어야 하며, ‘heylisten-mcp’는 단독으로 작동합니다.",
+    "follow": "에이전트의 동작 추적",
+    "followHint": "이 창에 에이전트의 동작을 반영합니다(off = 분리된 헤드리스 세션).",
+    "hintBridge": "실행 중인 앱에 도달하면, 에이전트의 동작이 해당 창을 따라갑니다(위의 ‘따르기’ 토글).",
+    "hintHeadless": "헤드리스이며 GUI가 없는 서버입니다(콘솔 추적을 보려면 --follow 옵션을 추가하세요)."
+  },
+  "appearance": {
+    "label": "외관",
+    "title": "UI 크기 조정 및 테마",
+    "uiScale": "UI 크기 조정",
+    "textSize": "글자 크기",
+    "decrease": "UI 글꼴 크기 줄이기",
+    "increase": "UI 글꼴 크기 늘리기",
+    "theme": "주제",
+    "mode": "모드",
+    "modeName": "{{mode}} 모드",
+    "modes": {
+      "auto": "자동차",
+      "dark": "어둠",
+      "light": "빛"
+    },
+    "darkTheme": "다크 테마",
+    "lightTheme": "밝은 테마",
+    "darkSlotAria": "어두운 슬롯 테마",
+    "lightSlotAria": "밝은 색감의 슬롯 테마",
+    "themes": "주제",
+    "importHint": ".heyltheme 파일 가져오기",
+    "importAria": "테마 가져오기",
+    "exportHint": "현재 테마 내보내기",
+    "exportAria": "테마 내보내기",
+    "deleteBuiltin": "내장 테마는 삭제할 수 없습니다.",
+    "deleteHint": "현재 테마 삭제하기",
+    "deleteAria": "테마 삭제",
+    "revealHint": "themes 폴더 표시하기",
+    "revealAria": "테마 폴더 표시",
+    "imported": "“{{name}}”를 가져왔습니다.",
+    "exported": "“{{name}}”을 내보냈습니다.",
+    "deleted": "테마가 삭제되었습니다.",
+    "importFailed": "가져오기에 실패했습니다: {{message}}",
+    "exportFailed": "내보내기에 실패했습니다: {{message}}",
+    "deleteFailed": "삭제 실패: {{message}}"
+  }
+}

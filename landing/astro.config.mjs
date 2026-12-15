@@ -10,7 +10,7 @@ import { rehypeDocs } from "./src/lib/rehype-docs.mjs";
 
 const REPO = "https://github.com/anvlkv/hey-listen";
 
-// The English tree is the source; the `ru` and `zh-CN` trees use identical filenames.
+// The English tree is the source; every translated tree uses identical filenames.
 const manualDir = fileURLToPath(new URL("../docs/manual/en", import.meta.url));
 const chapters = readdirSync(manualDir)
   .filter((file) => file.endsWith(".md") && file !== "README.md")

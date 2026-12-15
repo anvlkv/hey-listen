@@ -1,8 +1,10 @@
 # Hey Listen — Rust-side display text (M44).
 #
-# English is the source language. Every id here exists in `ru` and `zh-CN`:
-# `cargo test` fails on a missing or extra message. Analyzer results, MCP/CLI
-# output and exports stay English; only the display catalogue is translated.
+# English is the source language. Every id here exists in every locale in
+# `src-tauri/src/i18n.rs` (`SUPPORTED`): `cargo test` fails on a missing or extra
+# message. Analyzer results, MCP/CLI output and exports stay English; only the
+# display catalogue is translated. Analyzer titles stay canonical English; their
+# descriptions and the rest of the display text are localised.
 
 # --- Native menu -----------------------------------------------------------
 menu-file = File

@@ -25,11 +25,18 @@ function baseKey(key: string): string {
 
 it("normalises system tags to a supported locale", () => {
   expect(normaliseLocale("en-GB")).toBe("en");
+  expect(normaliseLocale("ja-JP")).toBe("ja");
+  expect(normaliseLocale("de-AT")).toBe("de");
   expect(normaliseLocale("ru-RU")).toBe("ru");
   expect(normaliseLocale("zh-Hans")).toBe("zh-CN");
   expect(normaliseLocale("zh-Hans-CN")).toBe("zh-CN");
   expect(normaliseLocale("zh-TW")).toBe("zh-CN");
   expect(normaliseLocale("zh")).toBe("zh-CN");
+  expect(normaliseLocale("es-MX")).toBe("es");
+  expect(normaliseLocale("fr-CA")).toBe("fr");
+  expect(normaliseLocale("pt-PT")).toBe("pt-BR");
+  expect(normaliseLocale("pt-BR")).toBe("pt-BR");
+  expect(normaliseLocale("ko-KR")).toBe("ko");
   expect(normaliseLocale("xx-YY")).toBe("en");
   expect(normaliseLocale("")).toBe("en");
   expect(normaliseLocale(null)).toBe("en");

@@ -1,0 +1,175 @@
+{
+  "tab": {
+    "emptyTitle": "Comparer avec un autre projet",
+    "emptyHint": "Pour effectuer une comparaison, il faut disposer de deux projets — ou d'une comparaison enregistrée. Ouvrez une autre fenêtre (Fichier → Nouvelle fenêtre), puis sélectionnez-la ici.",
+    "choose": "Choisissez un projet…",
+    "waiting": "En attente du projet de référence…",
+    "retry": "Réessayer",
+    "comparing": "Comparaison…",
+    "comparingElapsed": "Comparaison… {{seconds}} s",
+    "title": "Comparer : {{tool}} — {{a}} ↔ {{b}}",
+    "aFallback": "A",
+    "bFallback": "B"
+  },
+  "header": {
+    "compare": "Comparer : {{tool}}",
+    "aligned": "Aligné",
+    "gridsDiffer": "Les grilles diffèrent",
+    "filtersDiffer": "Les filtres varient",
+    "referenceClosed": "Référence clôturée",
+    "savedReference": "Référence enregistrée",
+    "referenceAria": "Projet de référence",
+    "savedOption": "Enregistré : {{name}}",
+    "noSourceOption": "{{name}} (sans source)",
+    "closedOption": "{{name}} (fermé)",
+    "showReference": "Afficher la référence",
+    "openReference": "Référence ouverte",
+    "showReferenceTitle": "Mettre la fenêtre du projet de référence au premier plan",
+    "openReferenceTitle": "Ouvrir le projet de référence dans une fenêtre distincte",
+    "fineTune": "Réglage fin B",
+    "reset": "Réinitialiser",
+    "thisProject": "ce projet",
+    "channelMix": "mélange",
+    "channelLeft": "L",
+    "channelRight": "R",
+    "channelNumber": "ch {{number}}"
+  },
+  "picker": {
+    "title": "Comparer avec…",
+    "close": "Fermer",
+    "hint": "Choisissez un autre projet ouvert ou l'une des comparaisons enregistrées de ce projet. Chaque côté conserve sa propre source, son propre filtre, sa propre fenêtre d'analyse et ses propres paramètres ; la comparaison est en lecture seule.",
+    "saved": "Enregistré : {{name}}",
+    "savedHint": "« {{name}} » est ouvert — cliquez dessus ci-dessus pour vous reconnecter en direct (l'instantané enregistré reste inchangé).",
+    "noSourceTitle": "Ce projet ne dispose pas encore de source audio",
+    "filtered": "filtré",
+    "empty": "Aucun autre projet n'est ouvert et ce projet ne comporte aucune comparaison enregistrée. Utilisez Fichier → Nouvelle fenêtre, puis effectuez à nouveau la comparaison.",
+    "noSource": "pas de source",
+    "noWindow": "fenêtre —"
+  },
+  "legend": {
+    "a": "A · {{name}}",
+    "b": "B · {{name}}",
+    "delta": "Δ (B − A)",
+    "thisProject": "ce projet",
+    "reference": "référence"
+  },
+  "notices": {
+    "saved": "Référence enregistrée — la référence issue de la dernière comparaison enregistrée. Choisissez un projet actif pour vous reconnecter.",
+    "closed": "Projet de référence clôturé — affichage du dernier résultat. Les mises à jour en temps réel sont interrompues.",
+    "clipped": "Les fenêtres diffèrent : le delta est tronqué à la fenêtre la plus courte, et l'autre enveloppe est échantillonnée aux instants de « bucket » de cette fenêtre.",
+    "regridded": "Le fichier audio de référence étant enregistré avec la comparaison, il a été réanalysé sur la grille de cette fenêtre.",
+    "noFragment": "Cette référence enregistrée ne contient pas de fichier audio (elle a été enregistrée avant la version 8) ; elle s'affiche donc sur sa propre grille.",
+    "update": "Le projet de référence est accessible, ce qui permet d'actualiser la comparaison à partir de celui-ci.",
+    "updateAction": "Le point sur la référence ouverte",
+    "noMeeting": "Les fenêtres décalées ne se superposent pas — réglez le décalage de réglage fin",
+    "commonSpan": "Delta sur la portée commune {{span}}",
+    "mismatchAligned": "Les deux résultats partageant la même grille, on calcule donc B − A.",
+    "mismatchLine": "{{key}} : {{a}} → {{b}}",
+    "dismissAll": "Tout fermer",
+    "dismiss": {
+      "saved": "Ignorer la notification de référence enregistrée",
+      "closed": "Ignorer l'avis de fermeture de la référence",
+      "error": "Ignorer le message d'erreur",
+      "span": "Rejeter l'avis relatif à la portée commune",
+      "clipped": "Ignorer l'avis de coupure",
+      "mismatch": "Ignorer l'avertissement concernant les paramètres différents",
+      "regridded": "Fermer l'avis réorganisé",
+      "no-fragment": "Ignorer l'avertissement « Aucun fichier audio enregistré »",
+      "update": "Ignorer l'avis de mise à jour de référence"
+    },
+    "mismatch_one": "Le paramètre {{count}} est différent — ouvrez pour le voir",
+    "mismatch_many": "Les paramètres {{count}} varient — cliquez pour les afficher",
+    "mismatch_other": "Les paramètres {{count}} varient — cliquez pour les afficher"
+  },
+  "readouts": {
+    "field": "Champ",
+    "noComparable": "Aucune valeur comparable dans cette fenêtre.",
+    "noDelta": "Pas de delta : {{reasons}}.",
+    "fields": {
+      "peak": "Pic",
+      "rms": "RMS",
+      "peakDb": "Crête (dB)",
+      "rmsDb": "RMS (dB)",
+      "lufs": "Intégré",
+      "lra": "LRA"
+    }
+  },
+  "series": {
+    "deltaMean": "Δ moyenne",
+    "maxAbs": "max |Δ|",
+    "pairs": "Paires",
+    "correlation": "r",
+    "correlationTitle": "Corrélation de Pearson entre A et B sur les images appariées",
+    "deltaLine": "Ligne Δ",
+    "noResult": "Ce projet n'a pas de résultat pour la fenêtre."
+  },
+  "spectrum": {
+    "bins": "Poubelles",
+    "curve": "Courbe",
+    "correlationTitle": "Corrélation de Pearson entre A et B sur les tranches appariées",
+    "curveTitle": "La quantité représentée par le graphique et la courbe Δ",
+    "noSpectrum": "Ce projet ne prévoit pas de spectre pour la fenêtre."
+  },
+  "waveform": {
+    "buckets": "Seaux",
+    "peakA": "Sommet A",
+    "peakB": "Sommet B",
+    "aPeak": "Un sommet",
+    "bPeak": "Pic B",
+    "legendNote": "Chaque côté est ancré à son propre point de départ de fenêtre ; δ décale la référence",
+    "noWaveform": "Ce projet ne comporte aucune forme d'onde pour la fenêtre."
+  },
+  "events": {
+    "legendNote": "A en haut · B en bas · trait continu = aligné · trait pointillé = d'un seul côté",
+    "matched": "{{count}} correspond",
+    "onlyA": "{{count}} uniquement A",
+    "onlyB": "{{count}} uniquement B",
+    "meanDt": "moyenne |Δt| {{value}}",
+    "summary": "{{matched}} · {{onlyA}} · {{onlyB}}",
+    "kinds": {
+      "onsets": "Débuts",
+      "beats": "Beats",
+      "downbeats": "Downbeats"
+    }
+  },
+  "matrix": {
+    "grid": "Grille",
+    "legendNote": "A et B partagent une même gamme de couleurs ; Δ est centré sur zéro",
+    "noDelta": "Pas de delta.",
+    "noValues": "Aucune valeur.",
+    "gridsDiffer": "Les grilles diffèrent : A et B sont dessinées séparément ; il n'y a pas de Δ.",
+    "noGrid": "Ce projet ne comporte pas de quadrillage pour la fenêtre.",
+    "bMinusA": "B − A"
+  },
+  "modulation": {
+    "amMean": "Δ Moyenne AM",
+    "amMax": "Δ AM max",
+    "fmMean": "Δ moyenne FM",
+    "fmMax": "Δ FM max",
+    "empty": "Aucune modulation au-dessus du seuil dans cette fenêtre — élargissez-la ou choisissez un matériau dont le niveau ou la hauteur varie.",
+    "noSpectrum": "Ce projet ne présente pas de spectre de modulation.",
+    "delta": "{{band}} Δ : moyenne {{mean}} · max |Δ| {{max}} · {{bins}} classes"
+  },
+  "notes": {
+    "matched": "Correspondance trouvée {{count}}",
+    "onlyA": "Uniquement A {{count}}",
+    "onlyB": "Uniquement B {{count}}",
+    "meanDt": "moyenne |Δt| {{value}}",
+    "legendNote": "A au-dessus · B en dessous · pointillés = d'un seul côté",
+    "rowA": "A uniquement",
+    "rowB": "B uniquement",
+    "headers": {
+      "aStart": "Un début",
+      "bStart": "Début B",
+      "dt": "Δt",
+      "aDuration": "Une durée",
+      "bDuration": "Durée B",
+      "durationDelta": "Δdurée",
+      "aRms": "A RMS",
+      "bRms": "B RMS",
+      "rmsDelta": "Δ RMS"
+    },
+    "empty": "Aucune note à comparer n'a été détectée dans cette fenêtre — réduisez la porte ou élargissez la fenêtre."
+  },
+  "referenceStrip": "réf. {{span}}"
+}

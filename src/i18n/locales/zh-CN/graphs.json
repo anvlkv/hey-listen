@@ -1,12 +1,12 @@
 {
   "categories": {
-    "io": "图",
-    "generator": "生成器",
+    "io": "图表",
+    "generator": "发电机",
     "mixer": "路由",
     "math": "数学",
-    "processor": "滤波器",
-    "filtercv": "滤波器（控制）",
-    "dynamics": "动态",
+    "processor": "筛选条件",
+    "filtercv": "过滤器（控制）",
+    "dynamics": "动力学",
     "modulation": "调制",
     "reverb": "混响",
     "control": "控制",
@@ -15,89 +15,89 @@
   "palette": {
     "title": "节点",
     "expand": "展开节点面板",
-    "collapse": "收起节点面板",
-    "expandAria": "节点 — 展开面板",
-    "collapseAria": "节点 — 收起面板",
-    "searchPlaceholder": "搜索节点…",
+    "collapse": "折叠节点面板",
+    "expandAria": "节点 — 展开调色板",
+    "collapseAria": "节点 — 折叠面板",
+    "searchPlaceholder": "搜索节点……",
     "searchLabel": "搜索节点",
     "noMatches": "没有匹配的节点",
-    "addHint": "{{label}} — {{hint}}。点击添加，或拖到画布上。",
+    "addHint": "{{label}} — {{hint}}。点击添加，或拖拽至画布上。",
     "add": "添加 {{label}}",
-    "insertIntoLink": "插入到连线"
+    "insertIntoLink": "插入到链接中"
   },
   "editor": {
-    "layout": "布局",
-    "layoutHint": "将图从左到右排列",
+    "layout": "版式",
+    "layoutHint": "将图表从左到右排列",
     "resetNode": "重置节点",
-    "dropOnCanvas": "放在画布上",
-    "synthNoInput": "合成器没有 Input 节点",
-    "oneInputPerGraph": "每个图只能有一个 Input"
+    "dropOnCanvas": "在画布上滴落",
+    "synthNoInput": "合成器没有“输入”节点",
+    "oneInputPerGraph": "每个图一个输入"
   },
   "chrome": {
-    "clear": "清空图",
-    "clearHint": "移除该图中的所有节点和连线",
-    "import": "导入图",
-    "importHint": "导入 DOT 图（.dot / .gv）",
-    "export": "导出图",
+    "clear": "清除图表",
+    "clearHint": "从该图中移除所有顶点和边",
+    "import": "导入图表",
+    "importHint": "导入 DOT 图形（.dot / .gv）",
+    "export": "导出图表",
     "exportHint": "将此图导出为 DOT 文件",
-    "silentFilter": "输出未连接 — 图没有声音",
-    "silentSynth": "输出未连接 — 渲染没有声音",
-    "silentSubsystem": "输出未连接 — 子系统没有声音"
+    "silentFilter": "输出未连接——图表无响应",
+    "silentSynth": "输出未连接——渲染时无声音",
+    "silentSubsystem": "输出未连接——子系统无响应"
   },
   "filter": {
-    "title": "滤波图",
-    "description": "在试听和分析前塑造信号",
-    "applied": "在试听和分析前应用",
-    "bypassed": "已旁路",
-    "multiOutputHint": "有多个 Output 节点的图会逐个输出播放和分析",
+    "title": "过滤图",
+    "description": "在预览和分析之前对信号进行处理",
+    "applied": "在预览和分析之前应用",
+    "bypassed": "被绕过",
+    "multiOutputHint": "包含多个输出节点的图会逐个输出进行播放和分析",
     "output": "输出",
-    "outputAria": "滤波输出",
-    "applying": "正在应用…"
+    "outputAria": "过滤输出",
+    "applying": "正在申请……"
   },
   "synth": {
-    "title": "合成图",
-    "description": "构建 fundsp 合成器并渲染到时间轴"
+    "title": "合成器图形",
+    "description": "构建一个fundsp合成器，并将其渲染到时间轴上"
   },
   "subsystem": {
     "title": "{{label}} 子系统",
     "titleFallback": "子系统 {{node}}",
-    "hint": "{{nodeCount}} · {{linkCount}} · 嵌套于 {{parent}}",
-    "nodeCount_other": "{{count}} 个节点",
-    "linkCount_other": "{{count}} 条连线",
-    "parentFallback": "图",
+    "hint": "{{nodeCount}} · {{linkCount}} · 嵌套在 {{parent}} 中",
+    "parentFallback": "一张图表",
     "previewAria": "子系统预览",
-    "renameHint": "双击重命名此子系统",
-    "openTitle": "在独立标签页中打开此子系统",
-    "open_other": "{{count}} 个节点 · 打开"
+    "renameHint": "双击以重命名此子系统",
+    "openTitle": "在单独的标签页中打开此子系统",
+    "linkCount_other": "{{count}} 链接",
+    "nodeCount_other": "{{count}} 节点",
+    "open_other": "{{count}} 节点 · 已打开"
   },
   "table": {
     "title": "表格",
     "titleNamed": "{{node}} {{table}}",
-    "rows_other": "{{count}} 行",
-    "hint": "{{rows}} · 每行 {{columns}}",
+    "hint": "{{rows}} · 各一行 {{columns}}",
     "import": "导入行",
-    "importHint": "从文本文件加载行（每行一个 {{columns}}）",
+    "importHint": "从文本文件中读取行（每行包含一个 {{columns}} 行）",
     "export": "导出行",
-    "exportHint": "将这些行保存为文本文件（每行一个 {{columns}}）",
+    "exportHint": "将这些行保存为文本文件（每行一个 {{columns}} 行）",
     "reset": "重置表格",
-    "resetHint": "将表格重置为目录的默认行",
-    "missing": "此表格的节点已不存在。",
+    "resetHint": "将表重置为目录的默认行数",
+    "missing": "该表的节点已不存在。",
     "previewAria": "表格预览",
-    "figureAria": "表格图示",
+    "figureAria": "表格图",
     "captionNotes": "时间 → 音高 ↑",
-    "captionWave": "一个周期，已归一化",
-    "rowAria": "第 {{row}} 行 {{column}}",
-    "remove": "删除第 {{row}} 行",
+    "captionWave": "一个周期，归一化",
+    "rowAria": "行 {{row}} {{column}}",
+    "remove": "删除行 {{row}}",
     "add": "添加行",
-    "openTitle": "在独立标签页中编辑表格行",
-    "open_other": "{{count}} 行 · 打开"
+    "openTitle": "在单独的选项卡中编辑表格行",
+    "open_other": "{{count}} 行 · 已打开",
+    "rows_other": "{{count}} 行"
   },
   "snoop": {
-    "aria": "探测波形"
+    "aria": "截获的波形"
   },
   "warnings": {
-    "self": "节点不能连接到自身。",
-    "inputOccupied": "该输入已有连接 — 每个输入只接受一个源。",
-    "loop": "该连接会形成循环。"
+    "self": "一个节点不能连接到它自己。",
+    "inputOccupied": "该输入已经建立连接——每个输入对应一个源。",
+    "loop": "这种连接会形成一个循环。"
   }
 }

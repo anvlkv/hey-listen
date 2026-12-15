@@ -1,97 +1,83 @@
 ---
 slug: 009-projects
 locale: zh-CN
-sourceCommit: c028c68
+sourceCommit: ce35021
 status: machine-translated
 ---
 
-# 009 — 保存、撤销并导出数据
+# 009 — 保留、撤销和导出数据
 
-**In short.** 一个项目是一个窗口、一个音源、一个工作区，而 `.heyl` 文件保留这一切。撤销
-在编辑中后退；导出以仍然说明来源的形式把证据取走。
+**简而言之。** 一个项目包含一个窗口、一个源文件和一个工作区，而一个 `.heyl` 文件将这一切都保存下来。撤销操作可以回溯编辑步骤；导出操作会将这些信息以一种仍能追溯来源的形式导出。
 
-![Toolbar：项目名称及其未保存标记](../assets/009-project.png)
+![工具栏：项目名称及其“未保存”标记](../assets/009-project.png)
 
 ## 保存并后退
 
-1. **Save**（`Cmd/Ctrl+S`）写出项目；**Save As…**（`Shift+Cmd/Ctrl+S`）写出一份副本。有
-   未保存工作时，Toolbar 中的名称带有圆点。
-2. **Open Project…**（`Cmd/Ctrl+O`）、**Open Recent**，或从操作系统打开文件。**New
-   Project**（`Cmd/Ctrl+N`）从空白开始；**New Window**（`Shift+Cmd/Ctrl+N`）启动第二个独立
-   项目。
-3. 项目名称旁的箭头跳到同一文件夹中的上一个/下一个项目（`Alt+Cmd/Ctrl+←/→`）。
-4. **Undo**（`Cmd/Ctrl+Z`）和 **Redo**（`Shift+Cmd/Ctrl+Z`）在项目编辑中前进后退。在文本
-   字段内，则应用该字段自己的撤销。
+1. **保存** (`Cmd/Ctrl+S`) 保存项目；**另存为…** (`Shift+Cmd/Ctrl+S`) 保存一份副本。只要还有未保存的内容，工具栏中的名称后就会显示一个小圆点。
+2. **打开项目…** (`Cmd/Ctrl+O`)、**打开最近使用的文件**，或从操作系统中打开文件。 **新建项目** (`Cmd/Ctrl+N`) 将创建一个空白项目；**新建窗口** (`Shift+Cmd/Ctrl+N`) 将启动第二个独立的项目。
+3. 项目名称旁边的箭头可跳转至同一文件夹中的上一个/下一个项目（`Alt+Cmd/Ctrl+←/→`）。
+4. **撤销** (`Cmd/Ctrl+Z`) 和 **重做** (`Shift+Cmd/Ctrl+Z`) 可逐个步骤浏览项目的编辑记录。在文本字段内，则应用该字段自身的撤销功能。
 
-`.heyl` 文件携带音源（及其存储模式）、filter 和 synth 图、共享参数与每个工具的选项、分析
-窗口、你的标注、Workbench 标签页，以及任何已保存的比较——包括这些比较所需的参考音频。
+一个 `.heyl` 文件包含源文件（及其存储模式）、滤波器和合成器图、共享参数和各工具的选项、分析窗口、您的注释、Workbench 选项卡，以及任何已保存的比较——包括这些比较所需的参考音频。
 
-## 导出数据
+## 提取数据
 
-**单项分析。** 任何分析器标签页上的 **Export** 弹出框，以及其标签页菜单中的相同操作：
+**一项分析。** 任何分析器选项卡上的 **导出** 弹出窗口，以及其选项卡菜单中的相同操作：
 
 ![每个标签页的导出菜单](../assets/009-export-menu.png)
 
-- **Data → JSON…** ——自描述信封：运行了什么、在哪个窗口、用哪些设置。
-- **Data → CSV…** ——宽矩阵，附带元数据侧车文件（由复选框控制）。
-- **Chart → PNG…** ——图表完全按绘制的样子，包含其主题与缩放。
-- **Copy CSV** ——把同一矩阵复制到剪贴板。
-- **Export all open analyses…** ——每个打开的工具一个文件，写入一个文件夹。
+- **数据 → JSON…** —— 一个自描述封装：运行了什么、在哪个窗口、使用了哪些设置。
+- **数据 → CSV…** —— 一个宽矩阵，附带元数据副表（通过复选框进行控制）。
+- **图表 → PNG…** — 完全按照绘制时的样式生成的图表，包含其主题和缩放比例。
+- **复制 CSV** — 将同一矩阵复制到剪贴板。
+- **导出所有已打开的分析…** ——每个已打开的工具生成一个文件，并保存到一个文件夹中。
 
-**窗口的音频。** **Export** 活动标签页把分析窗口写为文件。
+**分析窗口的音频。** **“导出”** 活动选项卡将分析窗口保存为文件。
 
-![音频导出栏](../assets/009-export.png)
+![音频导出轨道](../assets/009-export.png)
 
-选择 **Format**（WAV、FLAC、AIFF）、**Depth**（该格式支持的每个深度）和 **Channels**
-（全部、单声道下混或某个声道——应用 filter 时则为图的输出）。**Apply the filter graph**
-通过你的 filter 处理导出，独立于 Timeline 的 filter 开关。导出从不改变音源、开关或窗口，
-并记住你上次的格式和深度。
+选择**格式**（WAV、FLAC、AIFF）、**位深度**（该格式支持的所有位深度）和**声道**（全部、单声道下混音或单声道——应用滤波器后，即图形的输出）。 **应用滤波器图**会通过您的滤波器对导出内容进行处理，这与时间轴上的滤波器开关无关。导出操作不会更改源文件、开关或窗口，并且会记住您上次使用的格式和位深度。
 
-数据导出在没有窗口时也能工作；图表图像和音频需要应用。
+即使没有窗口，数据导出功能也能正常工作；但图表图像和音频需要通过应用程序才能显示。
 
-## Advanced — 版本、链接与两个窗口
+## 高级 — 版本、链接和双窗口
 
-- **较旧的文件**正常打开并在打开时升级；Toolbar 显示 `upgraded from vN`，直到你保存，
-  保存会写入当前版本。
-- **缺失的链接**会以空 Timeline 和重新定位文件的对话框打开项目；保存无法解析的链接时会
-  提议把内存中仍有的音频嵌入。
-- **两个项目同时**完全独立：各自的音源、窗口、标签页和弹出窗口。弹出的工具属于把它弹出的
-  项目。
-- **替换音源**开始新的撤销历史，因为旧编辑属于已不存在的音频。
-- 关闭有未保存工作的项目会先询问。
+- **旧文件**可以正常打开，并在打开时自动升级；工具栏上会显示 `upgraded from vN`，直到您保存文件，此时会写入当前版本。
+- **缺失的链接**会以一个空的时间轴和一个用于重新定位文件的对话框开启该项目；保存无法解析的链接时，系统会提示将仍保存在内存中的音频嵌入项目。
+- **同时运行的两个项目**是完全独立的：它们各自拥有独立的源文件、窗口、标签页和弹出窗口。一个弹出的工具属于将其弹出的项目。
+- **替换源文件**会启动一个新的撤销历史记录，因为旧的编辑内容对应的是已经不存在的音频。
+- 关闭包含未保存工作的项目时，系统会先进行确认。
 
-| 按键 | 作用 |
+| 关键 | 是否 |
 | --- | --- |
-| `Cmd/Ctrl+S` / `Shift+Cmd/Ctrl+S` | Save / Save As |
-| `Cmd/Ctrl+O` / `Cmd/Ctrl+N` | Open Project / New Project |
-| `Shift+Cmd/Ctrl+N` | New Window |
-| `Alt+Cmd/Ctrl+←` / `→` | 文件夹中的上一个 / 下一个项目 |
-| `Cmd/Ctrl+Z` / `Shift+Cmd/Ctrl+Z` | 撤销 / 重做 |
+| `Cmd/Ctrl+S` / `Shift+Cmd/Ctrl+S` | “保存”/“另存为” |
+| `Cmd/Ctrl+O` / `Cmd/Ctrl+N` | 打开项目 / 新建项目 |
+| `Shift+Cmd/Ctrl+N` | 新窗口 |
+| `Alt+Cmd/Ctrl+←` / `→` | 文件夹中的上一个/下一个项目 |
+| `Cmd/Ctrl+Z` / `Shift+Cmd/Ctrl+Z` | 撤销/重做 |
 
-## With an agent
+## 通过经纪人
 
 ```text
 save_project   { path, storage: "embedded" | "linked", openTools: ["spectrum"], annotations: [] }
 open_project   { path }
 new_project    { }
 export_analysis { tool: "spectrum", format: "csv", path }
-export_all      { dir, tools: ["spectrum", "pitchYin"] }    # 无头模式接受列表
-export_chart    { tool: "spectrum", path }                  # 仅应用：需要画布
+export_all      { dir, tools: ["spectrum", "pitchYin"] }    # headless takes the list
+export_chart    { tool: "spectrum", path }                  # app only: needs the canvas
 ```
 
-交互式 **Save** 保留打开的标签页和已保存的比较。无头模式的 `save_project` 写出你传入的
-内容：音源及其存储、设置、标注和要恢复的标签页——没有窗口就没有可写的布局。
+交互式 **保存** 会保留已打开的标签页和已保存的比较结果。无头 `save_project` 会写入你传递的内容：源文件及其存储位置、配置、注释以及待恢复的标签页——没有窗口时，无需写入任何布局。
 
-## From the command line
+## 在命令行中
 
 ```sh
 hey-listen-cli project out.heyl --source song.wav --storage embedded \
   --start 52 --end 83.2 --open-tool spectrum --annotations notes.json
 hey-listen-cli analyze song.heyl -t spectrum --out analysis/ --format json
-hey-listen-cli migrate old.heyl              # 就地升级一个文件（保留 .bak）
+hey-listen-cli migrate old.heyl              # upgrade one file in place (keeps a .bak)
 ```
 
-CLI 写出应用读取的同一容器，`migrate` 就地升级文件（增量、原子，除非 `--no-backup` 否则
-带备份）。因此批处理可以构建项目、分析它们，并交给一个人打开。
+CLI 写入的正是应用程序读取的那个容器，而 `migrate` 会就地升级文件（增量、原子式，并会进行备份，除非 `--no-backup`）。因此，一个批处理程序可以构建项目、分析它们，然后将它们交给用户打开。
 
-Next: [更改外观、更新、查看日志](010_appearance_and_log.md)
+下一步：[更改外观、更新、查看日志](010_appearance_and_log.md)

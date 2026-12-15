@@ -1,0 +1,113 @@
+{
+  "categories": {
+    "io": "Gráfico",
+    "generator": "Geradores",
+    "mixer": "Roteamento",
+    "math": "Matemática",
+    "processor": "Filtros",
+    "filtercv": "Filtros (controle)",
+    "dynamics": "Dinâmica",
+    "modulation": "Modulação",
+    "reverb": "Reverb",
+    "control": "Controle",
+    "subsystem": "Subsistemas"
+  },
+  "palette": {
+    "title": "Nós",
+    "expand": "Expandir a paleta de nós",
+    "collapse": "Minimizar a paleta de nós",
+    "expandAria": "Nós — expandir paleta",
+    "collapseAria": "Nós — recolher paleta",
+    "searchPlaceholder": "Pesquisar nós…",
+    "searchLabel": "Pesquisar nós",
+    "noMatches": "Não há nós correspondentes",
+    "addHint": "{{label}} — {{hint}}. Clique para adicionar ou arraste para a tela.",
+    "add": "Adicionar {{label}}",
+    "insertIntoLink": "Inserir no link"
+  },
+  "editor": {
+    "layout": "Layout",
+    "layoutHint": "Organize o gráfico da esquerda para a direita",
+    "resetNode": "Reiniciar nó",
+    "dropOnCanvas": "Solte na tela",
+    "synthNoInput": "Os sintetizadores não possuem um nó de entrada",
+    "oneInputPerGraph": "Uma entrada por gráfico"
+  },
+  "chrome": {
+    "clear": "Limpar gráfico",
+    "clearHint": "Remova todos os nós e arcos deste grafo",
+    "import": "Importar gráfico",
+    "importHint": "Importar um gráfico DOT (.dot / .gv)",
+    "export": "Exportar gráfico",
+    "exportHint": "Exportar este gráfico como um arquivo DOT",
+    "silentFilter": "A saída não está conectada — o gráfico não exibe nada",
+    "silentSynth": "A saída não está conectada — a renderização ocorre em silêncio",
+    "silentSubsystem": "A saída não está conectada — o subsistema não emite nenhum som"
+  },
+  "filter": {
+    "title": "Gráfico de filtragem",
+    "description": "Processe o sinal antes da visualização e da análise",
+    "applied": "aplicado antes da visualização e análise",
+    "bypassed": "contornado",
+    "multiOutputHint": "Um gráfico com vários nós de saída é executado e analisado, uma saída por vez",
+    "output": "Saída",
+    "outputAria": "Saída do filtro",
+    "applying": "inscrevendo-se…"
+  },
+  "synth": {
+    "title": "Gráfico de sintetizador",
+    "description": "Crie um sintetizador de fundsp e renderize-o na linha do tempo"
+  },
+  "subsystem": {
+    "title": "Subsistema {{label}}",
+    "titleFallback": "Subsistema {{node}}",
+    "hint": "{{nodeCount}} · {{linkCount}} · aninhado em {{parent}}",
+    "parentFallback": "um gráfico",
+    "previewAria": "Visualização do subsistema",
+    "renameHint": "Clique duas vezes para renomear este subsistema",
+    "openTitle": "Abrir este subsistema em uma aba separada",
+    "linkCount_one": "{{count}} link",
+    "linkCount_many": "Links {{count}}",
+    "linkCount_other": "Links {{count}}",
+    "nodeCount_one": "Nó {{count}}",
+    "nodeCount_many": "Nós {{count}}",
+    "nodeCount_other": "Nós {{count}}",
+    "open_one": "Nó {{count}} · Aberto",
+    "open_many": "Nós {{count}} · Abertos",
+    "open_other": "Nós {{count}} · Abertos"
+  },
+  "table": {
+    "title": "Tabela",
+    "titleNamed": "{{node}} {{table}}",
+    "hint": "{{rows}} · uma linha {{columns}} cada",
+    "import": "Importar linhas",
+    "importHint": "Carregar linhas de um arquivo de texto (uma linha {{columns}} por linha)",
+    "export": "Exportar linhas",
+    "exportHint": "Salve essas linhas como um arquivo de texto (uma linha {{columns}} por linha)",
+    "reset": "Redefinir tabela",
+    "resetHint": "Redefinir a tabela para as linhas padrão do catálogo",
+    "missing": "O nó desta tabela não existe mais.",
+    "previewAria": "Pré-visualização da tabela",
+    "figureAria": "Figura da tabela",
+    "captionNotes": "tempo → altura do som ↑",
+    "captionWave": "um ciclo, normalizado",
+    "rowAria": "Linha {{row}} {{column}}",
+    "remove": "Remover linha {{row}}",
+    "add": "Adicionar linha",
+    "openTitle": "Editar as linhas da tabela em uma aba separada",
+    "open_one": "Linha {{count}} · Aberta",
+    "open_many": "{{count}} linhas · Abrir",
+    "open_other": "{{count}} linhas · Abrir",
+    "rows_one": "linha {{count}}",
+    "rows_many": "{{count}} linhas",
+    "rows_other": "{{count}} linhas"
+  },
+  "snoop": {
+    "aria": "Forma de onda captada"
+  },
+  "warnings": {
+    "self": "Um nó não pode se conectar a si mesmo.",
+    "inputOccupied": "Essa entrada já possui uma conexão — cada entrada recebe uma fonte.",
+    "loop": "Essa conexão criaria um loop."
+  }
+}

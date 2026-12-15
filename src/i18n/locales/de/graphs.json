@@ -1,0 +1,108 @@
+{
+  "categories": {
+    "io": "Grafik",
+    "generator": "Generatoren",
+    "mixer": "Routing",
+    "math": "Mathematik",
+    "processor": "Filter",
+    "filtercv": "Filter (Steuerung)",
+    "dynamics": "Dynamik",
+    "modulation": "Modulation",
+    "reverb": "Hall",
+    "control": "Steuerung",
+    "subsystem": "Teilsysteme"
+  },
+  "palette": {
+    "title": "Knoten",
+    "expand": "Knotenpalette erweitern",
+    "collapse": "Knotenpalette ausblenden",
+    "expandAria": "Knoten – Palette erweitern",
+    "collapseAria": "Knoten – Palette ausblenden",
+    "searchPlaceholder": "Knoten suchen…",
+    "searchLabel": "Knoten suchen",
+    "noMatches": "Keine passenden Knoten",
+    "addHint": "{{label}} — {{hint}}. Zum Hinzufügen anklicken oder auf die Arbeitsfläche ziehen.",
+    "add": "{{label}} hinzufügen",
+    "insertIntoLink": "In den Link einfügen"
+  },
+  "editor": {
+    "layout": "Layout",
+    "layoutHint": "Ordnen Sie das Diagramm von links nach rechts an",
+    "resetNode": "Knoten zurücksetzen",
+    "dropOnCanvas": "Auf die Leinwand tropfen lassen",
+    "synthNoInput": "Synths haben keinen Eingangs-Knoten",
+    "oneInputPerGraph": "Ein Eingang pro Diagramm"
+  },
+  "chrome": {
+    "clear": "Diagramm löschen",
+    "clearHint": "Entferne alle Knoten und Kanten aus diesem Graphen",
+    "import": "Diagramm importieren",
+    "importHint": "DOT-Diagramm importieren (.dot / .gv)",
+    "export": "Diagramm exportieren",
+    "exportHint": "Diese Grafik als DOT-Datei exportieren",
+    "silentFilter": "Der Ausgang ist nicht angeschlossen – das Diagramm zeigt keine Werte an",
+    "silentSynth": "Der Ausgang ist nicht angeschlossen – beim Rendern ist kein Ton zu hören",
+    "silentSubsystem": "Der Ausgang ist nicht angeschlossen – das Subsystem gibt keinen Ton von sich"
+  },
+  "filter": {
+    "title": "Filtergraph",
+    "description": "Das Signal vor der Vorschau und Analyse aufbereiten",
+    "applied": "vor der Vorschau und Analyse angewendet",
+    "bypassed": "umgangen",
+    "multiOutputHint": "Ein Diagramm mit mehreren Ausgangsknoten wird abgelegt und dabei jeweils ein Ausgang nach dem anderen analysiert.",
+    "output": "Ausgabe",
+    "outputAria": "Filterausgabe",
+    "applying": "Anwendung…"
+  },
+  "synth": {
+    "title": "Synth-Diagramm",
+    "description": "Erstellen Sie einen Fundsp-Synth und rendern Sie ihn in die Zeitleiste."
+  },
+  "subsystem": {
+    "title": "{{label}}-Subsystem",
+    "titleFallback": "Subsystem {{node}}",
+    "hint": "{{nodeCount}} · {{linkCount}} · verschachtelt in {{parent}}",
+    "parentFallback": "ein Diagramm",
+    "previewAria": "Vorschau auf das Subsystem",
+    "renameHint": "Doppelklicken Sie hier, um dieses Teilsystem umzubenennen",
+    "openTitle": "Dieses Subsystem in einem eigenen Tab öffnen",
+    "linkCount_one": "{{count}}-Link",
+    "linkCount_other": "{{count}}-Links",
+    "nodeCount_one": "{{count}}-Knoten",
+    "nodeCount_other": "{{count}}-Knoten",
+    "open_one": "{{count}} Knoten · Offen",
+    "open_other": "{{count}} Knoten · Offen"
+  },
+  "table": {
+    "title": "Tabelle",
+    "titleNamed": "{{node}} {{table}}",
+    "hint": "{{rows}} · jeweils eine {{columns}}-Reihe",
+    "import": "Zeilen importieren",
+    "importHint": "Zeilen aus einer Textdatei laden (eine {{columns}}-Zeile pro Zeile)",
+    "export": "Zeilen exportieren",
+    "exportHint": "Speichern Sie diese Zeilen als Textdatei (eine {{columns}}-Zeile pro Zeile)",
+    "reset": "Tabelle zurücksetzen",
+    "resetHint": "Die Tabelle auf die Standardanzahl an Zeilen des Katalogs zurücksetzen",
+    "missing": "Der Knoten dieser Tabelle ist nicht mehr vorhanden.",
+    "previewAria": "Tabellenvorschau",
+    "figureAria": "Tabellenabbildung",
+    "captionNotes": "Zeit → Tonhöhe ↑",
+    "captionWave": "ein Zyklus, normiert",
+    "rowAria": "Zeile {{row}} {{column}}",
+    "remove": "Zeile {{row}} entfernen",
+    "add": "Zeile hinzufügen",
+    "openTitle": "Die Tabellenzeilen in einem eigenen Reiter bearbeiten",
+    "open_one": "{{count}} Zeile · Offen",
+    "open_other": "{{count}} Zeilen · Offen",
+    "rows_one": "{{count}}-Zeile",
+    "rows_other": "{{count}} Zeilen"
+  },
+  "snoop": {
+    "aria": "Abgefangene Wellenform"
+  },
+  "warnings": {
+    "self": "Ein Knoten kann keine Verbindung zu sich selbst herstellen.",
+    "inputOccupied": "Dieser Eingang ist bereits angeschlossen – jeder Eingang ist mit einer Quelle verbunden.",
+    "loop": "Diese Verbindung würde eine Schleife bilden."
+  }
+}

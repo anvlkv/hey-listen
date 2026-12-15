@@ -1,0 +1,46 @@
+{
+  "panel": {
+    "title": "주석",
+    "previous": "이전 주석",
+    "next": "다음 주석",
+    "add": "분석 창에 주석을 추가합니다",
+    "addAria": "주석 추가",
+    "collapse": "주석 패널 접기",
+    "collapseAria": "주석 패널 접기",
+    "empty": "아직 주석이 없습니다. 분석 창에서 ‘+’ 버튼을 클릭하여 주석을 추가하거나, 타임라인의 주석 레인에서 범위를 드래그하여 표시하거나, 차트를 마우스 오른쪽 버튼으로 클릭한 후 “여기에 주석 추가”를 선택하세요."
+  },
+  "row": {
+    "select": "이 주석을 선택하세요",
+    "analyzeSpan": "이 구간을 분석하세요",
+    "analyzeMoment": "이 순간을 분석해 보자",
+    "analyzeAria": "이 주석을 분석하세요",
+    "openChart": "{{tool}} 차트를 엽니다.",
+    "openChartAria": "차트를 열어보세요",
+    "edit": "편집",
+    "editAria": "주석 편집하기",
+    "popout": "주석을 별도의 창에서 열기",
+    "popoutAria": "주석을 별도의 창에서 열기",
+    "delete": "삭제",
+    "deleteAria": "주석 삭제하기",
+    "annotation": "주석",
+    "timeline": "Timeline",
+    "collapse": "주석 접기",
+    "expand": "주석 펼치기"
+  },
+  "editor": {
+    "placeholder": "마크다운 작성 — 첫 번째 줄은 제목입니다",
+    "discard": "편집 내용 취소",
+    "discardTitle": "편집 취소 (Esc)",
+    "save": "주석 저장하기",
+    "saveTitle": "주석을 저장합니다 (⌘/Ctrl+Enter)"
+  },
+  "window": {
+    "done": "완료",
+    "close": "닫기",
+    "deleted": "이 주석이 삭제되었습니다."
+  },
+  "hint": {
+    "move": "끌어서 이동",
+    "resize": "가장자리를 드래그하여 크기를 조정하세요"
+  }
+}

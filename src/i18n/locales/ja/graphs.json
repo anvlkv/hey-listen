@@ -1,0 +1,103 @@
+{
+  "categories": {
+    "io": "グラフ",
+    "generator": "発電機",
+    "mixer": "ルーティング",
+    "math": "数学",
+    "processor": "フィルター",
+    "filtercv": "フィルター（制御）",
+    "dynamics": "ダイナミクス",
+    "modulation": "変調",
+    "reverb": "リバーブ",
+    "control": "制御",
+    "subsystem": "サブシステム"
+  },
+  "palette": {
+    "title": "ノード",
+    "expand": "ノードパレットを展開する",
+    "collapse": "ノードパレットを折りたたむ",
+    "expandAria": "ノード — パレットを展開",
+    "collapseAria": "ノード — パレットを折りたたむ",
+    "searchPlaceholder": "ノードを検索…",
+    "searchLabel": "ノードを検索",
+    "noMatches": "一致するノードはありません",
+    "addHint": "{{label}} — {{hint}}。クリックして追加するか、キャンバス上にドラッグしてください。",
+    "add": "{{label}} を追加",
+    "insertIntoLink": "リンクに挿入"
+  },
+  "editor": {
+    "layout": "レイアウト",
+    "layoutHint": "グラフを左から右に並べる",
+    "resetNode": "ノードをリセット",
+    "dropOnCanvas": "キャンバスに落とす",
+    "synthNoInput": "シンセには入力ノードがありません",
+    "oneInputPerGraph": "グラフごとに1つの入力"
+  },
+  "chrome": {
+    "clear": "グラフを消去",
+    "clearHint": "このグラフからすべてのノードとリンクを削除する",
+    "import": "グラフをインポート",
+    "importHint": "DOTグラフ（.dot / .gv）をインポートする",
+    "export": "グラフをエクスポート",
+    "exportHint": "このグラフをDOTファイルとしてエクスポートする",
+    "silentFilter": "出力が接続されていません — グラフに反応がありません",
+    "silentSynth": "出力が接続されていません — レンダリング時に音が出ません",
+    "silentSubsystem": "出力が接続されていません — サブシステムは動作していません"
+  },
+  "filter": {
+    "title": "フィルタグラフ",
+    "description": "プレビューや分析の前に信号を整形する",
+    "applied": "プレビューおよび分析の前に適用",
+    "bypassed": "迂回された",
+    "multiOutputHint": "複数の出力ノードを持つグラフは、出力を1つずつ順に処理し、分析されます。",
+    "output": "出力",
+    "outputAria": "出力のフィルタリング",
+    "applying": "適用中…"
+  },
+  "synth": {
+    "title": "シンセグラフ",
+    "description": "fundspシンセを作成し、タイムラインにレンダリングする"
+  },
+  "subsystem": {
+    "title": "{{label}} サブシステム",
+    "titleFallback": "サブシステム {{node}}",
+    "hint": "{{nodeCount}} · {{linkCount}} · {{parent}} にネストされている",
+    "parentFallback": "グラフ",
+    "previewAria": "サブシステムのプレビュー",
+    "renameHint": "このサブシステムの名前の変更を行うには、ダブルクリックしてください",
+    "openTitle": "このサブシステムを別のタブで開く",
+    "linkCount_other": "{{count}} リンク",
+    "nodeCount_other": "{{count}} ノード",
+    "open_other": "{{count}} ノード · オープン"
+  },
+  "table": {
+    "title": "表",
+    "titleNamed": "{{node}} {{table}}",
+    "hint": "{{rows}} ・ 各{{columns}}行1つずつ",
+    "import": "行をインポートする",
+    "importHint": "テキストファイルから行を読み込む（1行につき1つの{{columns}}行）",
+    "export": "行をエクスポートする",
+    "exportHint": "これらの行をテキストファイルとして保存してください（1行につき1つの{{columns}}行）。",
+    "reset": "テーブルをリセットする",
+    "resetHint": "テーブルをカタログのデフォルトの行数にリセットする",
+    "missing": "このテーブルのノードがなくなっています。",
+    "previewAria": "表のプレビュー",
+    "figureAria": "表・図",
+    "captionNotes": "時間 → ピッチ ↑",
+    "captionWave": "1サイクル、正規化済み",
+    "rowAria": "行 {{row}} {{column}}",
+    "remove": "行 {{row}} を削除",
+    "add": "行を追加",
+    "openTitle": "テーブルの行を、それぞれ別のタブで編集する",
+    "open_other": "{{count}} 行 · 開く",
+    "rows_other": "{{count}} 行"
+  },
+  "snoop": {
+    "aria": "スヌープされた波形"
+  },
+  "warnings": {
+    "self": "ノードは自分自身に接続することはできません。",
+    "inputOccupied": "その入力にはすでに関連付けがあります。各入力は1つのソースを受け取ります。",
+    "loop": "その接続によってループが生じてしまうでしょう。"
+  }
+}

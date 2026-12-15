@@ -1,17 +1,17 @@
 {
   "project": {
-    "saveFirst": "在切换到文件夹中的其他项目之前，请先保存此项目。"
+    "saveFirst": "在转到该文件夹中的另一个项目之前，请先保存此项目。"
   },
   "export": {
-    "noSource": "请先打开音频源。",
+    "noSource": "请先打开一个音频源。",
     "emptyWindow": "分析窗口为空。"
   },
   "capture": {
-    "chooseApplication": "请选择要采集的应用程序。"
+    "chooseApplication": "选择要截屏的应用程序。"
   },
   "compare": {
-    "needProjects": "对比需要两个项目（或一个已保存的对比）。打开另一个窗口（文件 → 新窗口），然后再次对比。",
-    "noSource": "“{{name}}”尚无音频源。",
-    "focusAnalyzer": "请聚焦一个分析器标签页，然后对比。"
+    "needProjects": "进行比较需要两个项目（或一个已保存的比较）。请打开另一个窗口（“文件”→“新建窗口”），然后再次进行比较。",
+    "noSource": "“{{name}}”目前尚无音频来源。",
+    "focusAnalyzer": "选中一个分析器选项卡，然后进行比较。"
   }
 }

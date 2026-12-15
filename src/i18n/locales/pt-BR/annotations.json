@@ -1,0 +1,46 @@
+{
+  "panel": {
+    "title": "Anotações",
+    "previous": "Anotação anterior",
+    "next": "Próxima anotação",
+    "add": "Adicionar uma anotação na janela de análise",
+    "addAria": "Adicionar anotação",
+    "collapse": "Minimizar o painel de anotações",
+    "collapseAria": "Minimizar o painel de anotações",
+    "empty": "Ainda não há anotações. Adicione uma clicando no sinal de mais (+) na janela de análise, arraste um intervalo na faixa de anotações da Linha do Tempo para marcar um trecho ou clique com o botão direito do mouse em um gráfico e selecione “Adicionar anotação aqui”."
+  },
+  "row": {
+    "select": "Selecione esta anotação",
+    "analyzeSpan": "Analise este intervalo",
+    "analyzeMoment": "Analise este momento",
+    "analyzeAria": "Analise esta anotação",
+    "openChart": "Abra o gráfico {{tool}}",
+    "openChartAria": "Abra o gráfico",
+    "edit": "Editar",
+    "editAria": "Editar a anotação",
+    "popout": "Abrir a anotação em uma janela separada",
+    "popoutAria": "Abrir a anotação em uma janela separada",
+    "delete": "Excluir",
+    "deleteAria": "Excluir a anotação",
+    "annotation": "Anotação",
+    "timeline": "Timeline",
+    "collapse": "Ocultar a anotação",
+    "expand": "Expandir a anotação"
+  },
+  "editor": {
+    "placeholder": "Escreva em Markdown — a primeira linha é o título",
+    "discard": "Descartar a edição",
+    "discardTitle": "Descartar a edição (Esc)",
+    "save": "Salvar a anotação",
+    "saveTitle": "Salve a anotação (⌘/Ctrl+Enter)"
+  },
+  "window": {
+    "done": "Concluído",
+    "close": "Fechar",
+    "deleted": "Essa anotação foi excluída."
+  },
+  "hint": {
+    "move": "arraste para mover",
+    "resize": "arraste uma borda para redimensionar"
+  }
+}

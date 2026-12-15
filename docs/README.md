@@ -14,12 +14,12 @@ Chapter-by-chapter and task-oriented: every chapter is layered summary → the t
 options and keys → agent → CLI, and illustrated with element screenshots from the same
 example project. Start at [`manual/en/README.md`](manual/en/README.md).
 
-The manual ships in three locales with identical filenames and slugs:
-[`en/`](manual/en/), [`ru/`](manual/ru/), [`zh-CN/`](manual/zh-CN/). English is the
-source; `ru` and `zh-CN` are machine translations (`status: machine-translated`). The
-agent reference (`audio-analysis/`, a symlink to the packaged skill) is English-only and
-lives under `en/`, so the translated chapters link to it with a one-line notice.
-Screenshots stay shared at `manual/assets/`.
+The manual ships in every supported locale with identical filenames and slugs:
+`en`, `ja`, `de`, `zh-CN`, `es`, `fr`, `pt-BR`, `ko`, `ru` (see `src/lib/locales.ts`).
+English is the source; every other tree is a machine translation produced with DeepL
+(`status: machine-translated`). The agent reference (`audio-analysis/`, a symlink to the
+packaged skill) is English-only and lives under `en/`, so translated chapters link to it
+with a one-line notice. Screenshots stay shared at `manual/assets/`.
 
 ## [`development/`](development/) — building Hey Listen
 

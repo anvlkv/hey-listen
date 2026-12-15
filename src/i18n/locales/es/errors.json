@@ -1,0 +1,17 @@
+{
+  "project": {
+    "saveFirst": "Guarda este proyecto antes de pasar a otro proyecto de la carpeta."
+  },
+  "export": {
+    "noSource": "Abre primero una fuente de audio.",
+    "emptyWindow": "La ventana de análisis está vacía."
+  },
+  "capture": {
+    "chooseApplication": "Elige una aplicación para capturar."
+  },
+  "compare": {
+    "needProjects": "Para realizar una comparación se necesitan dos proyectos (o una comparación guardada). Abre otra ventana (Archivo → Ventana nueva) y, a continuación, vuelve a comparar.",
+    "noSource": "«{{name}}» aún no tiene fuente de audio.",
+    "focusAnalyzer": "Selecciona una pestaña del analizador y, a continuación, compara."
+  }
+}

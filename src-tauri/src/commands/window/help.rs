@@ -199,7 +199,7 @@ mod tests {
     fn only_a_manual_path_with_a_locale_is_retargeted() {
         assert_eq!(swap_locale_segment("/index.html", "ru"), None);
         assert_eq!(swap_locale_segment("/help/docs/index.html", "ru"), None);
-        assert_eq!(swap_locale_segment("/help/fr/docs/index.html", "ru"), None);
+        assert_eq!(swap_locale_segment("/help/xx/docs/index.html", "ru"), None);
         assert_eq!(swap_locale_segment("/other/en/docs/", "ru"), None);
     }
 }
