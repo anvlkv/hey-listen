@@ -34,6 +34,7 @@ import {
 import {
   changeReference,
   compareFromTabMenu,
+  compareSnapshotSavedMs,
   compareTab,
   compareToolFromMain,
   compareView,
@@ -42,6 +43,7 @@ import {
   setFft,
   waitForBadge,
   waitForCompareChart,
+  waitForCompareRerun,
 } from "../support/compare.ts";
 import { expectLogErrors } from "../support/logs.ts";
 import {
@@ -199,17 +201,15 @@ describe("R2. Comparison", () => {
     const reference = await secondProject();
     await browser.tauri.switchWindow("main");
     await waitForShell();
+    const settled = await compareSnapshotSavedMs("spectrum");
     await changeReference("spectrum", reference);
     await waitFor(
       async () => (await count('[data-testid="compare.saved"]')) === 0,
       "the saved-reference badge stayed after reconnecting",
     );
-    // The old result stays on screen until the live comparison finishes, so wait for the
-    // reconnected reference to appear in the view before saving the clean point below.
-    await waitFor(
-      async () => (await textOf(compareView("spectrum"))).includes(reference),
-      "the compare view did not reconnect to the live reference",
-    );
+    // The old result stays on screen until the live comparison finishes, so wait for a
+    // settled run before saving the clean point below.
+    await waitForCompareRerun("spectrum", settled);
     await waitForBadge("Aligned");
 
     // Save so the live binding (and its snapshot) becomes the clean point; the dirty flag

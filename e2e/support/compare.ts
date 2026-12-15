@@ -7,7 +7,15 @@
  * runs against the current window.
  */
 import { SEL, tab } from "./selectors.ts";
-import { count, mockReturn, openFixture, openTool, waitFor, waitForShell } from "./helpers.ts";
+import {
+  count,
+  invokeCore,
+  mockReturn,
+  openFixture,
+  openTool,
+  waitFor,
+  waitForShell,
+} from "./helpers.ts";
 import type { FIXTURES } from "./fixtures.ts";
 import { canvasHasInk } from "./analyzers.ts";
 import { dismissPopovers, openSelect, pickOption } from "./popups.ts";
@@ -117,6 +125,24 @@ async function describeCompare(tool: string): Promise<string> {
     const box = `${Math.round(rect.width)}x${Math.round(rect.height)}`;
     return `view=${box} canvases=[${canvases.join(", ")}] text="${text}"`;
   }, compareView(tool))) as string;
+}
+
+/** The saved snapshot's capture time (`savedMs`) for `tool`; a live re-run re-captures it. */
+export async function compareSnapshotSavedMs(tool: string): Promise<number> {
+  const saved = await invokeCore<{ tool: string; savedMs: number }[]>("compare_saved", {});
+  return saved.find((entry) => entry.tool === tool)?.savedMs ?? 0;
+}
+
+/**
+ * Wait until `tool`'s snapshot was re-captured after `before`: a live comparison
+ * stores its snapshot when the run finishes, so this is the view's settled signal
+ * (the header keeps showing the previous result until then).
+ */
+export async function waitForCompareRerun(tool: string, before: number): Promise<void> {
+  await waitFor(
+    async () => (await compareSnapshotSavedMs(tool)) > before,
+    `the ${tool} comparison did not settle a new run`,
+  );
 }
 
 /** Wait until a compare view has a live comparison and its chart has drawn ink. */
