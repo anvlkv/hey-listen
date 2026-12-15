@@ -1,14 +1,18 @@
 import type React from "react";
-import { interpolate, useCurrentFrame } from "remotion";
-import { cursorPoint, type GuideShot } from "../manifest";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { burstProgress, cursorPoint, type GuideShot } from "../manifest";
 import { OVERLAY } from "../../hero/theme";
+
+const RIPPLE_FRAMES = 20;
 
 /**
  * The pointer the capture actually moved, drawn over the app.
  *
- * The guide uses a presentation ring rather than the hero's arrow: at a step's push-in
- * the ring stays legible on charts and toolbars, and it makes the hovered value (the
- * thing the caption is talking about) easy to find.
+ * The guide uses a presentation ring rather than the hero's arrow: at a step's push-in the
+ * ring stays legible on charts and toolbars, and it makes the hovered value (the thing the
+ * caption is talking about) easy to find. Interaction frames logged by the capture also
+ * emit a click ripple at the point the pointer was resting, so the click is visible as well
+ * as audible.
  */
 export const GuideCursor: React.FC<{
   shot: GuideShot;
@@ -16,8 +20,11 @@ export const GuideCursor: React.FC<{
   appHeight: number;
   /** The camera scale, so the ring keeps a constant size on screen. */
   scale: number;
-}> = ({ shot, progress, appHeight, scale }) => {
+  /** Step-local interaction frames that get a ripple. */
+  clicks?: number[];
+}> = ({ shot, progress, appHeight, scale, clicks = [] }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const point = cursorPoint(shot, progress, appHeight);
   if (!point) return null;
 
@@ -28,6 +35,33 @@ export const GuideCursor: React.FC<{
 
   return (
     <div style={{ position: "absolute", left: point.x, top: point.y }}>
+      {clicks.map((click) => {
+        const age = frame - click;
+        if (age < 0 || age > RIPPLE_FRAMES) return null;
+        const origin = cursorPoint(
+          shot,
+          burstProgress(shot, click / fps),
+          appHeight,
+        );
+        if (!origin) return null;
+        const t = age / RIPPLE_FRAMES;
+        const radius = (9 + t * 34) * unit;
+        return (
+          <div
+            key={click}
+            style={{
+              position: "absolute",
+              left: origin.x - point.x - radius,
+              top: origin.y - point.y - radius,
+              width: radius * 2,
+              height: radius * 2,
+              borderRadius: radius,
+              border: `${2 * unit}px solid ${OVERLAY.ripple}`,
+              opacity: interpolate(t, [0, 0.15, 1], [0, 0.8, 0]),
+            }}
+          />
+        );
+      })}
       <div
         style={{
           position: "absolute",

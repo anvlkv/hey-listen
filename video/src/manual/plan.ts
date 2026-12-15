@@ -8,7 +8,7 @@ import { FPS, manifest, type GuideChapter, type GuideShot } from "./manifest";
  * timed to music: the guide is read at reading speed, chapter by chapter.
  */
 
-const CARD_SECONDS = 3.6;
+const CARD_SECONDS = 4.6;
 const MIN_STEP_SECONDS = 2.6;
 const MAX_STEP_SECONDS = 12;
 
@@ -50,6 +50,8 @@ export type GuideScene =
       stepTotal: number;
       from: number;
       durationInFrames: number;
+      /** Clicks and dings the capture logged for this step, on its edited timeline. */
+      events: GuideStepEvent[];
     };
 
 /** Map a chapter's `at` fractions onto one step's edited length. */
@@ -149,7 +151,8 @@ export function buildChapterScenes(
     from,
     durationInFrames: cardFrames,
   });
-  from += cardFrames;
+  // The first step starts before the card ends, so the two cross-dissolve.
+  from = cardFrames - STEP_OVERLAP;
 
   const stepTotal = chapter.shots.length;
   for (let stepIndex = 0; stepIndex < stepTotal; stepIndex++) {
@@ -168,18 +171,23 @@ export function buildChapterScenes(
       durationInFrames,
       events: [],
     });
-    from += durationInFrames;
+    from += durationInFrames - STEP_OVERLAP;
   }
   assignSpacedEvents(chapter, scenes);
   return scenes;
 }
 
-/** Length of one chapter's video, in frames. */
-export function chapterDurationInFrames(chapter: GuideChapter): number {
-  return buildChapterScenes(chapter, 0, 1).reduce(
-    (total, scene) => total + scene.durationInFrames,
+/** The end of a scene list, in frames (overlapping starts mean durations do not add up). */
+export function scenesEndInFrames(scenes: GuideScene[]): number {
+  return scenes.reduce(
+    (end, scene) => Math.max(end, scene.from + scene.durationInFrames),
     0,
   );
+}
+
+/** Length of one chapter's video, in frames. */
+export function chapterDurationInFrames(chapter: GuideChapter): number {
+  return scenesEndInFrames(buildChapterScenes(chapter, 0, 1));
 }
 
 /** Flatten every chapter into an absolute-frame timeline (the combined preview). */
@@ -196,7 +204,7 @@ export function buildScenes(chapters: GuideChapter[]): GuideScene[] {
       scene.from += offset;
       scenes.push(scene);
     }
-    offset += local.reduce((total, scene) => total + scene.durationInFrames, 0);
+    offset += scenesEndInFrames(local);
   }
   return scenes;
 }
@@ -208,5 +216,5 @@ export const SCENES = buildScenes(CHAPTERS);
 
 export const GUIDE_DURATION_IN_FRAMES = Math.max(
   FPS * 3,
-  SCENES.reduce((total, scene) => total + scene.durationInFrames, 0),
+  scenesEndInFrames(SCENES),
 );

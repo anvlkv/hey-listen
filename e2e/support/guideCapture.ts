@@ -20,6 +20,7 @@ import {
   captureHeroBurst,
   captureHeroShot,
   clearRecordedCursor,
+  hoverAndRecord,
   type CursorTarget,
   type HeroShot,
 } from "./heroCapture.ts";
@@ -151,6 +152,31 @@ export interface GuideChapterManifest {
   title: string;
   summary: string;
   shots: GuideShot[];
+  /** Every interaction and success the capture drove, plus each step's span. */
+  timetable: GuideTimetable;
+}
+
+// --- the timetable collector -------------------------------------------------
+
+/** When the chapter's capture clock started (ms), or 0 before a chapter runs. */
+let clockStart = 0;
+let currentStep = "";
+let events: GuideEvent[] = [];
+let spans: GuideStepSpan[] = [];
+
+const nowSec = (): number => (Date.now() - clockStart) / 1000;
+
+/**
+ * Record an interaction or a success on the chapter's timetable.
+ *
+ * Specs call this inside `before`/`act`/`after` when something meaningful happens
+ * (a click, a tab opening, an annotation being selected). The film turns every
+ * `interaction` into a click sound and every `success` into a ding, timed to the step.
+ * No-op outside a chapter capture.
+ */
+export function markGuide(kind: GuideEventKind, label: string): void {
+  if (clockStart === 0) return;
+  events.push({ atSec: nowSec(), step: currentStep, kind, label });
 }
 
 /**
@@ -168,8 +194,18 @@ export async function captureChapter(
   await mkdir(path.join(chapterDir, "shots"), { recursive: true });
   await mkdir(path.join(dir, "chapters"), { recursive: true });
 
+  // Start a fresh timetable: one chapter per capture, but a worker can run several.
+  clockStart = Date.now();
+  currentStep = "";
+  events = [];
+  spans = [];
+
   const shots: GuideShot[] = [];
   for (const step of chapter.steps) {
+    currentStep = step.id;
+    const span: GuideStepSpan = { id: step.id, startSec: nowSec(), endSec: 0 };
+    spans.push(span);
+    markGuide("step", step.id);
     await step.before?.();
     // A step with no hover must not inherit the previous step's pointer.
     clearRecordedCursor();
@@ -201,6 +237,7 @@ export async function captureChapter(
       ...(step.chromeTitle ? { chromeTitle: step.chromeTitle } : {}),
       ...(step.menu ? { menu: step.menu } : {}),
     });
+    span.endSec = nowSec();
     await step.after?.();
   }
 
@@ -211,6 +248,7 @@ export async function captureChapter(
     title: chapter.title,
     summary: chapter.summary,
     shots,
+    timetable: { events, steps: spans },
   };
   await writeFile(
     path.join(dir, "chapters", `${chapter.id}.json`),

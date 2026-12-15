@@ -20,3 +20,7 @@ story-assets/hero/
 public/manual/
 story-assets/manual/*/shots/
 story-assets/manual/chapters/
+
+# The chapter soundtracks are regenerable by `npm run capture:manual-audio`; the synth
+# graphs (`.dot`) that define them are committed beside them.
+story-assets/manual/*/*.wav

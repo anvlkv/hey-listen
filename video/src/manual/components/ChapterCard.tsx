@@ -1,5 +1,5 @@
 import type React from "react";
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import type { GuideChapter } from "../manifest";
 import { MONO, OVERLAY, SANS } from "../../hero/theme";
 
@@ -15,10 +15,12 @@ export const ChapterCard: React.FC<{
 }> = ({ chapter, chapterIndex, chapterTotal, durationInFrames }) => {
   const frame = useCurrentFrame();
 
+  // The cover is the video's first frame: it is fully lit from frame 0 (no fade from
+  // black), and only fades out into the first step at the very end.
   const opacity = interpolate(
     frame,
-    [0, 10, durationInFrames - 10, durationInFrames],
-    [0, 1, 1, 0],
+    [durationInFrames - 10, durationInFrames],
+    [1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
   const rise = interpolate(frame, [0, 14], [18, 0], {
@@ -58,7 +60,7 @@ export const ChapterCard: React.FC<{
           style={{
             display: "flex",
             alignItems: "center",
-            gap: 12,
+            gap: 16,
             fontFamily: MONO,
             fontSize: 15,
             letterSpacing: "0.22em",

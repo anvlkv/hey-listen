@@ -1,6 +1,7 @@
 import type React from "react";
 import { buildChapterScenes, CHAPTERS } from "./plan";
 import { EmptyGuide, GuideScenes } from "./GuideScenes";
+import { ChapterMusic } from "./components/GuideAudio";
 
 /**
  * One chapter of the manual as its own video.

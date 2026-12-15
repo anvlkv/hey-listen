@@ -3,12 +3,18 @@
  *
  * The chapter that teaches the fixed regions: toolbar, activity bar, sidebar,
  * Workbench, annotations rail, Timeline — then the keyboard paths between them.
+ *
+ * Every step is a short **burst** of real interaction (like the hero film) rather than a
+ * still, so the pointer moves, panels respond and tabs open across the shot. Each
+ * meaningful click is logged with `markGuide` (a click sound, a ripple) and each state the
+ * step achieves is logged as a **success** (a ding), which the film's timetable turns into
+ * the chapter's soundtrack.
  */
-import { SEL } from "../../support/selectors.ts";
+import { activityTab, SEL, sidebarTool } from "../../support/selectors.ts";
 import {
   click,
+  closeAllTabs,
   count,
-  openTool,
   pressChord,
   waitFor,
   waitForAnalyzer,
@@ -46,7 +52,7 @@ const CHAPTER: GuideChapter = {
       },
     },
     {
-      id: "02-activity",
+      id: "02-toolbar",
       caption:
         "The Toolbar carries the project's name, the shared analysis parameters, the preview output, and the two switches you reach most: Annotations and Appearance.",
       focus: "toolbar",
@@ -92,11 +98,12 @@ const CHAPTER: GuideChapter = {
       },
     },
     {
-      id: "03-workbench",
+      id: "04-workbench",
       caption:
         "Open a tool and it becomes a Workbench tab. Open it again and the existing tab is focused instead of duplicated.",
       focus: "workbench",
-      seconds: 4.2,
+      seconds: 5.6,
+      frames: 9,
       before: async () => {
         await closeAllTabs();
         await click(activityTab("spectral"));
@@ -123,11 +130,12 @@ const CHAPTER: GuideChapter = {
       },
     },
     {
-      id: "04-annotations",
+      id: "05-annotations",
       caption:
         "Your notes live in the rail on the right. Select one and it is highlighted here, on the Timeline, and on every chart.",
       focus: "annotations",
-      seconds: 4.2,
+      seconds: 5.4,
+      frames: 6,
       before: async () => {
         await ensureAnnotationsRail();
       },
@@ -143,7 +151,7 @@ const CHAPTER: GuideChapter = {
       },
     },
     {
-      id: "05-timeline",
+      id: "06-timeline",
       caption:
         "The Timeline holds the whole recording. Its analysis window decides what every open tool measures.",
       focus: "timeline",
@@ -156,14 +164,14 @@ const CHAPTER: GuideChapter = {
       },
     },
     {
-      id: "06-keyboard",
+      id: "07-keyboard",
       caption:
         "Work without the mouse: F6 cycles regions, Ctrl+Tab cycles tabs, and the command palette runs anything.",
       focus: "palette.dialog",
       shortcut: ["F6", "Ctrl+Tab", "Cmd/Ctrl+K", "?"],
-      cursor: { selector: SEL.paletteInput },
       extraRects: guideRects({ "palette.dialog": SEL.paletteDialog }),
-      seconds: 4.6,
+      seconds: 5.4,
+      frames: 6,
       before: async () => {
         await pressChord("Mod+K");
         await waitFor(
@@ -187,6 +195,11 @@ const CHAPTER: GuideChapter = {
 
 describe("Manual guide — 001 the shell", () => {
   it("captures chapter 001", async () => {
-    await runChapter(CHAPTER, { setup: openExampleProject });
+    await runChapter(CHAPTER, {
+      setup: async () => {
+        await openExampleProject();
+        await ensureAnnotationsRail();
+      },
+    });
   });
 });
