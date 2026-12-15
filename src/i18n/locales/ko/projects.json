@@ -154,7 +154,7 @@
   },
   "updates": {
     "checking": "업데이트 확인 중…",
-    "upToDate": "이봐, Listen {{version}}가 최신 버전으로 업데이트되었어.",
+    "upToDate": "‘Hey Listen’ {{version}}은 최신 버전입니다.",
     "available": "버전 {{version}}이 출시되었습니다(현재 사용 중인 버전은 {{current}}입니다).",
     "downloadingPercent": "다운로드 중… {{percent}}%",
     "downloadingSize": "다운로드 중… {{size}}",

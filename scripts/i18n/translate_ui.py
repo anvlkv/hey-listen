@@ -135,6 +135,8 @@ INVARIANT = {
 }
 
 PLACEHOLDER = re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_]*\}")
+# The product name must never be translated as ordinary speech ("Hey, listen").
+BRAND = re.compile(r"\bHey Listen\b")
 
 
 def leaves(value, prefix=""):
@@ -174,7 +176,8 @@ def protect(text: str):
         tokens.append(match.group(0))
         return f"⟦PH{len(tokens) - 1}⟧"
 
-    return PLACEHOLDER.sub(sub, text), tokens
+    protected = PLACEHOLDER.sub(sub, text)
+    return BRAND.sub(sub, protected), tokens
 
 
 def restore(text: str, tokens: list[str]) -> str:

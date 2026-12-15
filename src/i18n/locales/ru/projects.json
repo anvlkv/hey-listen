@@ -160,7 +160,7 @@
   },
   "updates": {
     "checking": "Проверка наличия обновлений…",
-    "upToDate": "Эй, слушай, {{version}} обновлен.",
+    "upToDate": "«Hey Listen» {{version}} обновлён.",
     "available": "Доступна версия {{version}} (у вас установлена версия {{current}}).",
     "downloadingPercent": "Загрузка… {{percent}}%",
     "downloadingSize": "Загрузка… {{size}}",
@@ -221,7 +221,7 @@
       "save": "Сохранить",
       "saveAs": "«Сохранить как…»",
       "newWindow": "Новое окно",
-      "manual": "Руководство «Эй, послушай»",
+      "manual": "Руководство «Hey Listen»",
       "quit": "Выйти"
     },
     "notice": {

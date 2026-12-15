@@ -27,7 +27,7 @@ menu-compare = 与……相比……
 menu-about = 关于《Hey Listen》
 menu-check-updates = 检查更新……
 menu-install-cli = 安装命令行工具……
-menu-manual = 《嘿，听我说》手册
+menu-manual = 《Hey Listen》手册
 menu-shortcuts = 键盘快捷键……
 menu-show-log = 显示日志……
 menu-open-log-folder = 打开日志文件夹
@@ -387,7 +387,7 @@ node-oversample-label = 过采样
 node-resample-label = 重新采样
 
 # --- Windows ----------------------------------------------------------------
-help-window-title = 《嘿，听我说》手册
+help-window-title = 《Hey Listen》手册
 
 # --- Node parameters --------------------------------------------------------
 # A shared label per parameter key; the kind-qualified overrides below win where the

@@ -38,6 +38,7 @@ INVARIANT = {
 }
 SENTINEL = re.compile(r"⟦(\d+)⟧")
 LOOSE_SENTINEL = re.compile(r"⟦[^⟦⟧]*?(\d+)[^⟦⟧]*?⟧")
+BRAND = re.compile(r"\bHey Listen\b")
 
 
 def source_commit() -> str:
@@ -79,6 +80,8 @@ def stash_tokens(text: str):
         lambda m: stash(m.group(0)),
         text,
     )
+    # The product name must never be translated as ordinary speech ("Hey, listen").
+    text = BRAND.sub(lambda m: stash(m.group(0)), text)
     return text, tokens
 
 

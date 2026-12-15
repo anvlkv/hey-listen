@@ -154,7 +154,7 @@
   },
   "updates": {
     "checking": "更新の確認中…",
-    "upToDate": "ねえ、聞いて。{{version}}は最新の状態だよ。",
+    "upToDate": "「Hey Listen」{{version}} は最新の状態です。",
     "available": "バージョン {{version}} が利用可能です（現在お使いのバージョンは {{current}} です）。",
     "downloadingPercent": "ダウンロード中… {{percent}}%",
     "downloadingSize": "ダウンロード中… {{size}}",

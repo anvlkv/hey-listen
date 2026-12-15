@@ -27,7 +27,7 @@ menu-compare = Compare com…
 menu-about = Sobre o Hey Listen
 menu-check-updates = Verificar se há atualizações…
 menu-install-cli = Instalar a ferramenta de linha de comando…
-menu-manual = Manual “Ei, Escute”
+menu-manual = Manual do Hey Listen
 menu-shortcuts = Atalhos de teclado…
 menu-show-log = Mostrar registro…
 menu-open-log-folder = Abrir pasta de logs
@@ -387,7 +387,7 @@ node-oversample-label = Sobreaamostragem
 node-resample-label = Reamostrar
 
 # --- Windows ----------------------------------------------------------------
-help-window-title = Manual “Ei, Escute”
+help-window-title = Manual do Hey Listen
 
 # --- Node parameters --------------------------------------------------------
 # A shared label per parameter key; the kind-qualified overrides below win where the

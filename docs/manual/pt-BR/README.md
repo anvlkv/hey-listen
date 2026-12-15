@@ -5,7 +5,7 @@ sourceCommit: ce35021
 status: machine-translated
 ---
 
-# Ei, ouça — manual do usuário
+# Hey Listen — manual do usuário
 
 O “Hey Listen” mede um som e registra o que você aprende ao lado dele. Este manual acompanha o aplicativo que você pode abrir hoje, com uma tarefa por capítulo.
 

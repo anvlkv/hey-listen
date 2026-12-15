@@ -158,7 +158,7 @@
   },
   "updates": {
     "checking": "Verificando se há atualizações…",
-    "upToDate": "Ei, o “Listen {{version}}” está atualizado.",
+    "upToDate": "O Hey Listen {{version}} está atualizado.",
     "available": "A versão {{version}} está disponível (você tem a {{current}}).",
     "downloadingPercent": "Baixando… {{percent}}%",
     "downloadingSize": "Baixando… {{size}}",
@@ -219,7 +219,7 @@
       "save": "Salvar",
       "saveAs": "Salvar como…",
       "newWindow": "Nova janela",
-      "manual": "Manual “Ei, Escute”",
+      "manual": "Manual do Hey Listen",
       "quit": "Sair"
     },
     "notice": {

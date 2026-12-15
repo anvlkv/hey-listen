@@ -158,7 +158,7 @@
   },
   "updates": {
     "checking": "Recherche de mises à jour…",
-    "upToDate": "Salut, « Listen {{version}} » est à jour.",
+    "upToDate": "« Hey Listen » {{version}} est à jour.",
     "available": "La version {{version}} est disponible (vous disposez de la version {{current}}).",
     "downloadingPercent": "Téléchargement en cours… {{percent}}%",
     "downloadingSize": "Téléchargement en cours… {{size}}",

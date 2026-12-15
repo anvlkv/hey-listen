@@ -156,7 +156,7 @@
   },
   "updates": {
     "checking": "Nach Updates suchen…",
-    "upToDate": "Hey, hör mal, {{version}} ist auf dem neuesten Stand.",
+    "upToDate": "Hey Listen {{version}} ist auf dem neuesten Stand.",
     "available": "Die Version {{version}} ist verfügbar (Sie haben {{current}}).",
     "downloadingPercent": "Wird heruntergeladen… {{percent}}%",
     "downloadingSize": "Wird heruntergeladen… {{size}}",
@@ -217,7 +217,7 @@
       "save": "Speichern",
       "saveAs": "Speichern unter…",
       "newWindow": "Neues Fenster",
-      "manual": "Hey, hör mal, Anleitung",
+      "manual": "Hey Listen Anleitung",
       "quit": "Beenden"
     },
     "notice": {

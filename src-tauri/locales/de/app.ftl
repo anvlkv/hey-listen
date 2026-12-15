@@ -27,7 +27,7 @@ menu-compare = Vergleichen Sie mit…
 menu-about = Über „Hey Listen“
 menu-check-updates = Nach Updates suchen…
 menu-install-cli = Befehlszeilentool installieren…
-menu-manual = Hey, hör mal, Anleitung
+menu-manual = Hey Listen Anleitung
 menu-shortcuts = Tastaturkürzel…
 menu-show-log = Protokoll anzeigen…
 menu-open-log-folder = Protokollordner öffnen
@@ -387,7 +387,7 @@ node-oversample-label = Überabtastung
 node-resample-label = Neu abtasten
 
 # --- Windows ----------------------------------------------------------------
-help-window-title = Hey, hör mal, Anleitung
+help-window-title = Hey Listen Anleitung
 
 # --- Node parameters --------------------------------------------------------
 # A shared label per parameter key; the kind-qualified overrides below win where the

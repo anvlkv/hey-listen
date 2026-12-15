@@ -154,7 +154,7 @@
   },
   "updates": {
     "checking": "正在检查更新……",
-    "upToDate": "嘿，听着，{{version}} 已经更新了。",
+    "upToDate": "《Hey Listen》{{version}} 已是最新版本。",
     "available": "版本 {{version}} 已发布（您当前使用的是 {{current}}）。",
     "downloadingPercent": "正在下载…… {{percent}}%",
     "downloadingSize": "正在下载…… {{size}}",
@@ -215,7 +215,7 @@
       "save": "保存",
       "saveAs": "另存为…",
       "newWindow": "新窗口",
-      "manual": "《嘿，听我说》手册",
+      "manual": "《Hey Listen》手册",
       "quit": "退出"
     },
     "notice": {

@@ -204,6 +204,12 @@ describe("R2. Comparison", () => {
       async () => (await count('[data-testid="compare.saved"]')) === 0,
       "the saved-reference badge stayed after reconnecting",
     );
+    // The old result stays on screen until the live comparison finishes, so wait for the
+    // reconnected reference to appear in the view before saving the clean point below.
+    await waitFor(
+      async () => (await textOf(compareView("spectrum"))).includes(reference),
+      "the compare view did not reconnect to the live reference",
+    );
     await waitForBadge("Aligned");
 
     // Save so the live binding (and its snapshot) becomes the clean point; the dirty flag

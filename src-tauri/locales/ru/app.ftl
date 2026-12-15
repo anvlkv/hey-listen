@@ -27,7 +27,7 @@ menu-compare = Сравните с…
 menu-about = О «Hey Listen»
 menu-check-updates = Проверить наличие обновлений…
 menu-install-cli = Установить инструмент командной строки…
-menu-manual = Руководство «Эй, послушай»
+menu-manual = Руководство «Hey Listen»
 menu-shortcuts = Горячие клавиши…
 menu-show-log = Показать журнал…
 menu-open-log-folder = Открыть папку с журналами
@@ -387,7 +387,7 @@ node-oversample-label = Передискретизация
 node-resample-label = Пересчет
 
 # --- Windows ----------------------------------------------------------------
-help-window-title = Руководство «Эй, послушай»
+help-window-title = Руководство «Hey Listen»
 
 # --- Node parameters --------------------------------------------------------
 # A shared label per parameter key; the kind-qualified overrides below win where the
