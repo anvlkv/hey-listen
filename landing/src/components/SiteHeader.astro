@@ -1,5 +1,6 @@
 ---
 import GithubIcon from "./GithubIcon.astro";
+import LanguageLinks from "./LanguageLinks.astro";
 import { localeNames, locales, type AppLocale } from "../i18n/locales";
 import { tl } from "../i18n/ui";
 import { localeHref, switchLocaleHref } from "../lib/i18n";
@@ -95,21 +96,19 @@ function isActive(item: NavItem): boolean {
       }
     </nav>
 
-    <nav class="lang-switch" aria-label={t("nav.language")}>
-      {
-        languageLinks.map((item) => (
-          <a
-            href={item.href}
-            hreflang={item.id}
-            lang={item.id}
-            class:list={{ "is-current": item.id === locale }}
-            aria-current={item.id === locale ? "page" : undefined}
-          >
-            {item.name}
-          </a>
-        ))
-      }
+    <nav class="lang-switch lang-switch--hero" aria-label={t("nav.language")}>
+      <LanguageLinks locale={locale} links={languageLinks} />
     </nav>
+
+    <details class="lang-menu">
+      <summary aria-label={t("nav.language")}>
+        <span>{localeNames[locale]}</span>
+        <span class="lang-menu__chevron" aria-hidden="true">▾</span>
+      </summary>
+      <nav class="lang-menu__panel" aria-label={t("nav.language")}>
+        <LanguageLinks locale={locale} links={languageLinks} />
+      </nav>
+    </details>
 
     <details class="nav-drawer">
       <summary aria-label={t("nav.openMenu")}>
@@ -132,19 +131,7 @@ function isActive(item: NavItem): boolean {
           ))
         }
         <div class="lang-switch lang-switch--drawer" aria-label={t("nav.language")}>
-          {
-            languageLinks.map((item) => (
-              <a
-                href={item.href}
-                hreflang={item.id}
-                lang={item.id}
-                class:list={{ "is-current": item.id === locale }}
-                aria-current={item.id === locale ? "page" : undefined}
-              >
-                {item.name}
-              </a>
-            ))
-          }
+          <LanguageLinks locale={locale} links={languageLinks} />
         </div>
       </nav>
     </details>

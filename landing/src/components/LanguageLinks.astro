@@ -1,0 +1,24 @@
+---
+import type { AppLocale } from "../i18n/locales";
+
+interface Props {
+  locale: AppLocale;
+  links: { id: AppLocale; name: string; href: string }[];
+}
+
+const { locale, links } = Astro.props;
+---
+
+{
+  links.map((item) => (
+    <a
+      href={item.href}
+      hreflang={item.id}
+      lang={item.id}
+      class:list={{ "is-current": item.id === locale }}
+      aria-current={item.id === locale ? "page" : undefined}
+    >
+      {item.name}
+    </a>
+  ))
+}
