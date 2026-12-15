@@ -229,3 +229,24 @@ GUI, headless MCP server and stdio bridge as separate processes, with a *Follow 
 
 ## M47 — Python reference suite ✅
 A Python suite cross-checking engine numbers, with per-analyzer tiers and finding F-1 xfailed.
+
+## M48 — Analysis graphs (planned)
+Compose analyzers, code, and charts into one typed, saveable graph (design note `009_analysis-graphs.md`).
+
+### M48.A — Edge type lattice (planned)
+`Family` + axis/domain metadata; the port-type vocabulary.
+
+### M48.B — Analyzer-as-node (planned)
+One node kind per `AnalyzerId`, derived — not restated — with `family_of` as its output type.
+
+### M48.C — Rhai code node (planned)
+A sandboxed transform with instance-declared ports; the code editor, the `rhai` skill, and the *Install skills* action.
+
+### M48.D — Visualizer sink nodes (planned)
+`AnalyzerView.kind` as sinks; map data to axes; render in a tab.
+
+### M48.E — Persistence + surface (planned)
+DOT/`GraphSpec` round-trip, MCP/CLI, tabs, edge visuals — and an all-graphs save→close→load test.
+
+### M48.F — Docs and tutorial (planned)
+A manual chapter and an end-to-end tutorial (with film), per the M35.B/C pattern.
