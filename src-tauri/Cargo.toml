@@ -52,7 +52,10 @@ default-run = "hey-listen"
 # to make the lib name unique and wouldn't conflict with the bin name.
 # This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
 name = "hey_listen_lib"
-crate-type = ["staticlib", "cdylib", "rlib"]
+# Desktop-only: `staticlib`/`cdylib` are for Tauri mobile targets. On
+# `windows-gnu` the cdylib auto-exports every symbol, which exceeds the PE
+# limit of 65535 exports and fails the link.
+crate-type = ["rlib"]
 
 # The batch CLI's tests (`src-tauri/cli/src/batch/tests/`) use the writer that refuses
 # every byte, so `test_support` is compiled on request as well as under `cfg(test)`.
