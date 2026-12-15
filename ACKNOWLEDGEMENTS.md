@@ -5,8 +5,10 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 ## Thank you 🙏
 
 - **[dtolnay](https://github.com/dtolnay)** for their contributions to: `clap`, `json`, `log`, `postcard`, `serde`, `thiserror`
+- **[Manishearth](https://github.com/Manishearth)** for their contributions to: `fluent-rs`, `postcard`, `serde`, `unic-locale`
 - **[GuillaumeGomez](https://github.com/GuillaumeGomez)** for their contributions to: `clap`, `log`, `rust-base64`
 - **[atouchet](https://github.com/atouchet)** for their contributions to: `log`, `rust-base64`, `serde`
+- **[claude](https://github.com/claude)** for their contributions to: `dockview`, `json`, `solid`
 - **[erickt](https://github.com/erickt)** for their contributions to: `clap`, `json`, `serde`
 - **[frewsxcv](https://github.com/frewsxcv)** for their contributions to: `clap`, `json`, `log`
 - **[homu](https://github.com/homu)** for their contributions to: `clap`, `json`, `serde`
@@ -15,62 +17,74 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[madsmtm](https://github.com/madsmtm)** for their contributions to: `cpal`, `plugins-workspace`, `tauri`
 - **[nox](https://github.com/nox)** for their contributions to: `json`, `rust-base64`, `serde`
 - **[nyurik](https://github.com/nyurik)** for their contributions to: `clap`, `log`, `thiserror`
+- **[spokodev](https://github.com/spokodev)** for their contributions to: `i18next`, `marked`, `tauri`
 - **[3lpsy](https://github.com/3lpsy)** for their contributions to: `plugins-workspace`, `tauri`
 - **[Beanow](https://github.com/Beanow)** for their contributions to: `plugins-workspace`, `tauri`
 - **[Brendonovich](https://github.com/Brendonovich)** for their contributions to: `kobalte`, `tauri`
 - **[Byron](https://github.com/Byron)** for their contributions to: `clap`, `serde`
 - **[FabianLars](https://github.com/FabianLars)** for their contributions to: `plugins-workspace`, `tauri`
-- **[Huliiiiii](https://github.com/Huliiiiii)** for their contributions to: `kobalte`, `solid`
-- **[JohnHeitmann](https://github.com/JohnHeitmann)** for their contributions to: `petgraph`, `serde`
+- **[JohnHeitmann](https://github.com/JohnHeitmann)** for their contributions to: `fluent-rs`, `serde`
 - **[JohnTitor](https://github.com/JohnTitor)** for their contributions to: `clap`, `log`
 - **[JonasKruckenberg](https://github.com/JonasKruckenberg)** for their contributions to: `plugins-workspace`, `tauri`
+- **[Kestrer](https://github.com/Kestrer)** for their contributions to: `once_cell`, `solid`
 - **[LadyBluenotes](https://github.com/LadyBluenotes)** for their contributions to: `kobalte`, `solid`
 - **[Legend-Master](https://github.com/Legend-Master)** for their contributions to: `plugins-workspace`, `tauri`
-- **[Manishearth](https://github.com/Manishearth)** for their contributions to: `postcard`, `serde`
-- **[Marwes](https://github.com/Marwes)** for their contributions to: `petgraph`, `serde`
+- **[NgoQuocViet2001](https://github.com/NgoQuocViet2001)** for their contributions to: `marked`, `solid`
+- **[O1sumitkumar](https://github.com/O1sumitkumar)** for their contributions to: `marked`, `solid`
 - **[Ralith](https://github.com/Ralith)** for their contributions to: `cpal`, `fundsp`
 - **[Thomasdezeeuw](https://github.com/Thomasdezeeuw)** for their contributions to: `log`, `serde`
+- **[Tunglies](https://github.com/Tunglies)** for their contributions to: `plugins-workspace`, `tauri`
+- **[a1phyr](https://github.com/a1phyr)** for their contributions to: `Symphonia`, `once_cell`
 - **[ahqsoftwares](https://github.com/ahqsoftwares)** for their contributions to: `plugins-workspace`, `tauri`
 - **[alexcrichton](https://github.com/alexcrichton)** for their contributions to: `log`, `serde`
 - **[amrbashir](https://github.com/amrbashir)** for their contributions to: `plugins-workspace`, `tauri`
-- **[barafael](https://github.com/barafael)** for their contributions to: `petgraph`, `postcard`
+- **[aslanmuradov](https://github.com/aslanmuradov)** for their contributions to: `marked`, `solid`
+- **[b84330808](https://github.com/b84330808)** for their contributions to: `marked`, `tauri`
 - **[benmccann](https://github.com/benmccann)** for their contributions to: `marked`, `uPlot`
 - **[betamos](https://github.com/betamos)** for their contributions to: `plugins-workspace`, `tauri`
+- **[casey](https://github.com/casey)** for their contributions to: `clap`, `fundsp`
 - **[cijiugechu](https://github.com/cijiugechu)** for their contributions to: `plugins-workspace`, `tauri`
-- **[cuviper](https://github.com/cuviper)** for their contributions to: `json`, `petgraph`
 - **[danieleades](https://github.com/danieleades)** for their contributions to: `clap`, `rust-base64`
+- **[davedbase](https://github.com/davedbase)** for their contributions to: `kobalte`, `solid`
+- **[dennev](https://github.com/dennev)** for their contributions to: `kobalte`, `solid`
+- **[devagrawal09](https://github.com/devagrawal09)** for their contributions to: `kobalte`, `solid`
 - **[dklassic](https://github.com/dklassic)** for their contributions to: `plugins-workspace`, `tauri`
 - **[durka](https://github.com/durka)** for their contributions to: `clap`, `strum`
+- **[farisbasha](https://github.com/farisbasha)** for their contributions to: `marked`, `solid`
 - **[gibson042](https://github.com/gibson042)** for their contributions to: `DOMPurify`, `marked`
-- **[hellow554](https://github.com/hellow554)** for their contributions to: `log`, `petgraph`
 - **[huonw](https://github.com/huonw)** for their contributions to: `clap`, `log`
 - **[i-c-b](https://github.com/i-c-b)** for their contributions to: `plugins-workspace`, `tauri`
-- **[igor-raits](https://github.com/igor-raits)** for their contributions to: `clap`, `petgraph`
+- **[igor-raits](https://github.com/igor-raits)** for their contributions to: `clap`, `once_cell`
+- **[itisrmk](https://github.com/itisrmk)** for their contributions to: `marked`, `solid`
 - **[jbolda](https://github.com/jbolda)** for their contributions to: `plugins-workspace`, `tauri`
 - **[jesnor](https://github.com/jesnor)** for their contributions to: `Symphonia`, `cpal`
+- **[justjavac](https://github.com/justjavac)** for their contributions to: `clap`, `tauri`
 - **[jwilm](https://github.com/jwilm)** for their contributions to: `json`, `serde`
 - **[kandrelczyk](https://github.com/kandrelczyk)** for their contributions to: `plugins-workspace`, `tauri`
 - **[kornelski](https://github.com/kornelski)** for their contributions to: `clap`, `tauri`
+- **[kpreid](https://github.com/kpreid)** for their contributions to: `clap`, `rust-base64`
 - **[ldm0](https://github.com/ldm0)** for their contributions to: `clap`, `postcard`
+- **[lprnmns](https://github.com/lprnmns)** for their contributions to: `i18next`, `marked`
 - **[lu-zero](https://github.com/lu-zero)** for their contributions to: `clap`, `cpal`
 - **[lucasfernog](https://github.com/lucasfernog)** for their contributions to: `plugins-workspace`, `tauri`
 - **[lucasfernog-crabnebula](https://github.com/lucasfernog-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
-- **[martinfrances107](https://github.com/martinfrances107)** for their contributions to: `petgraph`, `tauri`
-- **[mitchmindtree](https://github.com/mitchmindtree)** for their contributions to: `cpal`, `petgraph`
 - **[naman-crabnebula](https://github.com/naman-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
 - **[oli-obk](https://github.com/oli-obk)** for their contributions to: `json`, `serde`
 - **[olivierlemasle](https://github.com/olivierlemasle)** for their contributions to: `plugins-workspace`, `tauri`
+- **[onehumandev](https://github.com/onehumandev)** for their contributions to: `plugins-workspace`, `tauri`
 - **[osiewicz](https://github.com/osiewicz)** for their contributions to: `json`, `serde`
 - **[pewsheen](https://github.com/pewsheen)** for their contributions to: `plugins-workspace`, `tauri`
-- **[regexident](https://github.com/regexident)** for their contributions to: `petgraph`, `tauri`
+- **[renovate-bot](https://github.com/renovate-bot)** for their contributions to: `color2k`, `plugins-workspace`
 - **[rex4539](https://github.com/rex4539)** for their contributions to: `cpal`, `tauri`
 - **[riccardoperra](https://github.com/riccardoperra)** for their contributions to: `kobalte`, `solid`
 - **[richard-uk1](https://github.com/richard-uk1)** for their contributions to: `cpal`, `serde`
+- **[saethlin](https://github.com/saethlin)** for their contributions to: `once_cell`, `serde`
 - **[sfackler](https://github.com/sfackler)** for their contributions to: `log`, `serde`
 - **[shepmaster](https://github.com/shepmaster)** for their contributions to: `clap`, `serde`
 - **[simonhyll](https://github.com/simonhyll)** for their contributions to: `plugins-workspace`, `tauri`
 - **[styfle](https://github.com/styfle)** for their contributions to: `DOMPurify`, `marked`
 - **[sugar700](https://github.com/sugar700)** for their contributions to: `postcard`, `serde`
+- **[taiki-e](https://github.com/taiki-e)** for their contributions to: `once_cell`, `serde`
 - **[tbu-](https://github.com/tbu-)** for their contributions to: `clap`, `serde`
 - **[thedanchez](https://github.com/thedanchez)** for their contributions to: `solid-flow`, `solid-uplot`
 - **[therealprof](https://github.com/therealprof)** for their contributions to: `clap`, `postcard`
@@ -80,23 +94,33 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[tmccombs](https://github.com/tmccombs)** for their contributions to: `clap`, `log`
 - **[tweidinger](https://github.com/tweidinger)** for their contributions to: `plugins-workspace`, `tauri`
 - **[untitaker](https://github.com/untitaker)** for their contributions to: `clap`, `rust-base64`
+- **[vasfvitor](https://github.com/vasfvitor)** for their contributions to: `plugins-workspace`, `tauri`
 - **[vdang-crabnebula](https://github.com/vdang-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
+- **[velocitysystems](https://github.com/velocitysystems)** for their contributions to: `plugins-workspace`, `tauri`
 - **[vorot93](https://github.com/vorot93)** for their contributions to: `clap`, `serde`
+- **[xu-cheng](https://github.com/xu-cheng)** for their contributions to: `once_cell`, `postcard`
+- **[zbraniecki](https://github.com/zbraniecki)** for their contributions to: `fluent-rs`, `unic-locale`
+- **[00200200](https://github.com/00200200)** for their contributions to: `json`
 - **[0323pin](https://github.com/0323pin)** for their contributions to: `cpal`
 - **[0nkery](https://github.com/0nkery)** for their contributions to: `serde`
 - **[0x241F31](https://github.com/0x241F31)** for their contributions to: `solid`
 - **[0xAdk](https://github.com/0xAdk)** for their contributions to: `clap`
 - **[0xSobky](https://github.com/0xSobky)** for their contributions to: `DOMPurify`
 - **[0xedward](https://github.com/0xedward)** for their contributions to: `DOMPurify`
+- **[2wheeh](https://github.com/2wheeh)** for their contributions to: `solid`
 - **[39zde](https://github.com/39zde)** for their contributions to: `tauri`
 - **[46bit](https://github.com/46bit)** for their contributions to: `serde`
 - **[8LWXpg](https://github.com/8LWXpg)** for their contributions to: `clap`
+- **[963s](https://github.com/963s)** for their contributions to: `plugins-workspace`
+- **[9renpoto](https://github.com/9renpoto)** for their contributions to: `dagre`
 - **[A-kirami](https://github.com/A-kirami)** for their contributions to: `tauri`
-- **[ABorgna](https://github.com/ABorgna)** for their contributions to: `petgraph`
 - **[Aaron1011](https://github.com/Aaron1011)** for their contributions to: `clap`
 - **[AbdelrahmanHafez](https://github.com/AbdelrahmanHafez)** for their contributions to: `marked`
+- **[AlaricSenat](https://github.com/AlaricSenat)** for their contributions to: `Symphonia`
+- **[AldaronLau](https://github.com/AldaronLau)** for their contributions to: `log`
 - **[AlephAlpha](https://github.com/AlephAlpha)** for their contributions to: `rust-base64`
 - **[AlexTMjugador](https://github.com/AlexTMjugador)** for their contributions to: `tauri`
+- **[Alind1007](https://github.com/Alind1007)** for their contributions to: `marked`
 - **[Alpha1337k](https://github.com/Alpha1337k)** for their contributions to: `clap`
 - **[AlyoshaVasilieva](https://github.com/AlyoshaVasilieva)** for their contributions to: `clap`
 - **[Amanieu](https://github.com/Amanieu)** for their contributions to: `log`
@@ -105,35 +129,47 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[AndyGauge](https://github.com/AndyGauge)** for their contributions to: `log`
 - **[AngelicosPhosphoros](https://github.com/AngelicosPhosphoros)** for their contributions to: `log`
 - **[Arian8j2](https://github.com/Arian8j2)** for their contributions to: `strum`
+- **[ArnaudRinquin](https://github.com/ArnaudRinquin)** for their contributions to: `i18next`
+- **[Arnavion](https://github.com/Arnavion)** for their contributions to: `once_cell`
+- **[Arniedude5342](https://github.com/Arniedude5342)** for their contributions to: `marked`
 - **[ArtemGr](https://github.com/ArtemGr)** for their contributions to: `cpal`
 - **[Arzte](https://github.com/Arzte)** for their contributions to: `json`
+- **[Aschenbath](https://github.com/Aschenbath)** for their contributions to: `dagre`
+- **[AshKyd](https://github.com/AshKyd)** for their contributions to: `i18next`
+- **[Asimmirzac](https://github.com/Asimmirzac)** for their contributions to: `i18next`
+- **[AtheistP3ace](https://github.com/AtheistP3ace)** for their contributions to: `i18next`
 - **[AustinJ235](https://github.com/AustinJ235)** for their contributions to: `cpal`
 - **[Baptistemontan](https://github.com/Baptistemontan)** for their contributions to: `serde`
+- **[Batarian711](https://github.com/Batarian711)** for their contributions to: `once_cell`
 - **[Be-ing](https://github.com/Be-ing)** for their contributions to: `Symphonia`
+- **[Benjas333](https://github.com/Benjas333)** for their contributions to: `clap`
 - **[BenoitRanque](https://github.com/BenoitRanque)** for their contributions to: `tauri`
 - **[BillGoldenWater](https://github.com/BillGoldenWater)** for their contributions to: `tauri`
 - **[Binero](https://github.com/Binero)** for their contributions to: `serde`
 - **[BlackHoleFox](https://github.com/BlackHoleFox)** for their contributions to: `Symphonia`
 - **[Br1ght0ne](https://github.com/Br1ght0ne)** for their contributions to: `clap`
 - **[BrandonXLF](https://github.com/BrandonXLF)** for their contributions to: `clap`
-- **[BryanCruz](https://github.com/BryanCruz)** for their contributions to: `petgraph`
-- **[BurntPizza](https://github.com/BurntPizza)** for their contributions to: `petgraph`
 - **[BurntSushi](https://github.com/BurntSushi)** for their contributions to: `serde`
 - **[CBJamo](https://github.com/CBJamo)** for their contributions to: `postcard`
 - **[Calder-Ty](https://github.com/Calder-Ty)** for their contributions to: `clap`
 - **[Calsign](https://github.com/Calsign)** for their contributions to: `postcard`
 - **[CastilloDel](https://github.com/CastilloDel)** for their contributions to: `clap`
 - **[CertainLach](https://github.com/CertainLach)** for their contributions to: `clap`
+- **[CharoenwitKunna](https://github.com/CharoenwitKunna)** for their contributions to: `thiserror`
+- **[ChaseKnowlden](https://github.com/ChaseKnowlden)** for their contributions to: `tauri`
 - **[ChocolateLoverRaj](https://github.com/ChocolateLoverRaj)** for their contributions to: `postcard`
 - **[ChrisWren](https://github.com/ChrisWren)** for their contributions to: `marked`
+- **[CoderStefan](https://github.com/CoderStefan)** for their contributions to: `i18next`
 - **[ConradIrwin](https://github.com/ConradIrwin)** for their contributions to: `DOMPurify`
 - **[CrabNejonas](https://github.com/CrabNejonas)** for their contributions to: `tauri`
 - **[CreepySkeleton](https://github.com/CreepySkeleton)** for their contributions to: `clap`
 - **[CryZe](https://github.com/CryZe)** for their contributions to: `rust-base64`
-- **[DDAN-17](https://github.com/DDAN-17)** for their contributions to: `log`
 - **[DIvkov575](https://github.com/DIvkov575)** for their contributions to: `log`
 - **[Daedaluz](https://github.com/Daedaluz)** for their contributions to: `tauri`
+- **[DanielEScherzer](https://github.com/DanielEScherzer)** for their contributions to: `log`
 - **[DavidKorczynski](https://github.com/DavidKorczynski)** for their contributions to: `json`
+- **[DeTeam](https://github.com/DeTeam)** for their contributions to: `tauri`
+- **[Decodetalkers](https://github.com/Decodetalkers)** for their contributions to: `cpal`
 - **[Deedasmi](https://github.com/Deedasmi)** for their contributions to: `clap`
 - **[Dicklessgreat](https://github.com/Dicklessgreat)** for their contributions to: `cpal`
 - **[Diggsey](https://github.com/Diggsey)** for their contributions to: `json`
@@ -146,9 +182,12 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[EdJoPaTo](https://github.com/EdJoPaTo)** for their contributions to: `clap`
 - **[EduardF1](https://github.com/EduardF1)** for their contributions to: `kobalte`
 - **[Eijebong](https://github.com/Eijebong)** for their contributions to: `clap`
+- **[Elindorath](https://github.com/Elindorath)** for their contributions to: `i18next`
 - **[EmiPhil](https://github.com/EmiPhil)** for their contributions to: `uPlot`
 - **[Emilgardis](https://github.com/Emilgardis)** for their contributions to: `fundsp`
-- **[EriKWDev](https://github.com/EriKWDev)** for their contributions to: `log`
+- **[Enselic](https://github.com/Enselic)** for their contributions to: `once_cell`
+- **[ErikWDev](https://github.com/ErikWDev)** for their contributions to: `log`
+- **[ErwanLegrand](https://github.com/ErwanLegrand)** for their contributions to: `cpal`
 - **[Exelord](https://github.com/Exelord)** for their contributions to: `solid`
 - **[Feder1co5oave](https://github.com/Feder1co5oave)** for their contributions to: `marked`
 - **[FelixMcFelix](https://github.com/FelixMcFelix)** for their contributions to: `Symphonia`
@@ -157,6 +196,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[Freax13](https://github.com/Freax13)** for their contributions to: `json`
 - **[FrodoLuo](https://github.com/FrodoLuo)** for their contributions to: `uPlot`
 - **[GREsau](https://github.com/GREsau)** for their contributions to: `json`
+- **[GabbeV](https://github.com/GabbeV)** for their contributions to: `solid`
 - **[Gankra](https://github.com/Gankra)** for their contributions to: `serde`
 - **[Gavin-Gong](https://github.com/Gavin-Gong)** for their contributions to: `solid`
 - **[Geal](https://github.com/Geal)** for their contributions to: `cpal`
@@ -165,6 +205,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[GilShoshan94](https://github.com/GilShoshan94)** for their contributions to: `clap`
 - **[GlennMatthys](https://github.com/GlennMatthys)** for their contributions to: `uPlot`
 - **[GnomedDev](https://github.com/GnomedDev)** for their contributions to: `Symphonia`
+- **[Gotos](https://github.com/Gotos)** for their contributions to: `i18next`
 - **[GrantGryczan](https://github.com/GrantGryczan)** for their contributions to: `DOMPurify`
 - **[GreedyC](https://github.com/GreedyC)** for their contributions to: `marked`
 - **[GyrosOfWar](https://github.com/GyrosOfWar)** for their contributions to: `json`
@@ -173,84 +214,108 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[HalfVoxel](https://github.com/HalfVoxel)** for their contributions to: `ts-rs`
 - **[Heliozoa](https://github.com/Heliozoa)** for their contributions to: `ts-rs`
 - **[Herohtar](https://github.com/Herohtar)** for their contributions to: `Symphonia`
+- **[HigherOrderLogic](https://github.com/HigherOrderLogic)** for their contributions to: `log`
+- **[Hiten-dev-ai](https://github.com/Hiten-dev-ai)** for their contributions to: `marked`
+- **[Huliiiiii](https://github.com/Huliiiiii)** for their contributions to: `solid`
+- **[Hushlor](https://github.com/Hushlor)** for their contributions to: `tauri`
 - **[HybridEidolon](https://github.com/HybridEidolon)** for their contributions to: `cpal`
+- **[Imberflur](https://github.com/Imberflur)** for their contributions to: `once_cell`
 - **[ImgBotApp](https://github.com/ImgBotApp)** for their contributions to: `dockview`
 - **[IsaacMarovitz](https://github.com/IsaacMarovitz)** for their contributions to: `fundsp`
 - **[JafarAkhondali](https://github.com/JafarAkhondali)** for their contributions to: `dockview`
 - **[Jake-Shadle](https://github.com/Jake-Shadle)** for their contributions to: `cpal`
+- **[JanTrotnow](https://github.com/JanTrotnow)** for their contributions to: `i18next`
 - **[JasonLG1979](https://github.com/JasonLG1979)** for their contributions to: `Symphonia`
-- **[Jhuni0123](https://github.com/Jhuni0123)** for their contributions to: `petgraph`
+- **[JasperDeSutter](https://github.com/JasperDeSutter)** for their contributions to: `fluent-rs`
+- **[Jetttyy777](https://github.com/Jetttyy777)** for their contributions to: `cpal`
 - **[JimChenWYU](https://github.com/JimChenWYU)** for their contributions to: `strum`
 - **[Jocs](https://github.com/Jocs)** for their contributions to: `marked`
+- **[JohanesPeterV](https://github.com/JohanesPeterV)** for their contributions to: `marked`
+- **[JohannesGezachew](https://github.com/JohannesGezachew)** for their contributions to: `solid`
 - **[JonathanBrouwer](https://github.com/JonathanBrouwer)** for their contributions to: `json`
 - **[Joris-van-der-Wel](https://github.com/Joris-van-der-Wel)** for their contributions to: `DOMPurify`
 - **[JoshuaBatty](https://github.com/JoshuaBatty)** for their contributions to: `cpal`
+- **[JounQin](https://github.com/JounQin)** for their contributions to: `i18next`
 - **[Jutanium](https://github.com/Jutanium)** for their contributions to: `solid`
+- **[KDONG1224](https://github.com/KDONG1224)** for their contributions to: `dockview`
 - **[Kerollmops](https://github.com/Kerollmops)** for their contributions to: `clap`
-- **[Kestrer](https://github.com/Kestrer)** for their contributions to: `solid`
-- **[Kha](https://github.com/Kha)** for their contributions to: `petgraph`
 - **[Kjubikstronk](https://github.com/Kjubikstronk)** for their contributions to: `marked`
 - **[Klaster1](https://github.com/Klaster1)** for their contributions to: `uPlot`
 - **[Kleinmarb](https://github.com/Kleinmarb)** for their contributions to: `log`
+- **[Kobzol](https://github.com/Kobzol)** for their contributions to: `log`
 - **[KodrAus](https://github.com/KodrAus)** for their contributions to: `log`
+- **[Kokoro2336](https://github.com/Kokoro2336)** for their contributions to: `tauri`
 - **[KostyaTretyak](https://github.com/KostyaTretyak)** for their contributions to: `marked`
 - **[Kroisse](https://github.com/Kroisse)** for their contributions to: `json`
 - **[Krout0n](https://github.com/Krout0n)** for their contributions to: `json`
 - **[KushalMeghani1644](https://github.com/KushalMeghani1644)** for their contributions to: `tauri`
 - **[KyDenZ](https://github.com/KyDenZ)** for their contributions to: `dockview`
 - **[Laegel](https://github.com/Laegel)** for their contributions to: `tauri`
+- **[LastExceed](https://github.com/LastExceed)** for their contributions to: `cpal`
 - **[LeSuisse](https://github.com/LeSuisse)** for their contributions to: `DOMPurify`
+- **[LeonardDrs](https://github.com/LeonardDrs)** for their contributions to: `i18next`
 - **[LiQuidProQuo](https://github.com/LiQuidProQuo)** for their contributions to: `solid`
+- **[Lorkydey](https://github.com/Lorkydey)** for their contributions to: `plugins-workspace`
 - **[Lucretiel](https://github.com/Lucretiel)** for their contributions to: `json`
 - **[Lukazoid](https://github.com/Lukazoid)** for their contributions to: `log`
 - **[Luni-4](https://github.com/Luni-4)** for their contributions to: `cpal`
 - **[Lymia](https://github.com/Lymia)** for their contributions to: `serde`
 - **[MaddyGuthridge](https://github.com/MaddyGuthridge)** for their contributions to: `marked`
 - **[Malvoz](https://github.com/Malvoz)** for their contributions to: `DOMPurify`
+- **[Marco-Farruggio](https://github.com/Marco-Farruggio)** for their contributions to: `cpal`
 - **[MarcoPolo](https://github.com/MarcoPolo)** for their contributions to: `solid`
 - **[MarkMcCaskey](https://github.com/MarkMcCaskey)** for their contributions to: `log`
 - **[Martii](https://github.com/Martii)** for their contributions to: `marked`
+- **[Marve10s](https://github.com/Marve10s)** for their contributions to: `solid`
+- **[Marwes](https://github.com/Marwes)** for their contributions to: `serde`
 - **[MathiasKoch](https://github.com/MathiasKoch)** for their contributions to: `serde`
-- **[Mehrbod2002](https://github.com/Mehrbod2002)** for their contributions to: `tauri`
+- **[MathieuTricoire](https://github.com/MathieuTricoire)** for their contributions to: `fluent-rs`
+- **[MatsSchrader](https://github.com/MatsSchrader)** for their contributions to: `dagre`
 - **[MendyBerger](https://github.com/MendyBerger)** for their contributions to: `strum`
 - **[MichaelHills](https://github.com/MichaelHills)** for their contributions to: `cpal`
 - **[Mingun](https://github.com/Mingun)** for their contributions to: `serde`
 - **[Mithgol](https://github.com/Mithgol)** for their contributions to: `marked`
 - **[ModProg](https://github.com/ModProg)** for their contributions to: `clap`
+- **[N-006](https://github.com/N-006)** for their contributions to: `clap`
 - **[NaNgets](https://github.com/NaNgets)** for their contributions to: `dockview`
-- **[Nandann018-ux](https://github.com/Nandann018-ux)** for their contributions to: `marked`
 - **[NateScarlet](https://github.com/NateScarlet)** for their contributions to: `DOMPurify`
+- **[Nathan-Fenner](https://github.com/Nathan-Fenner)** for their contributions to: `dagre`
 - **[Nemo157](https://github.com/Nemo157)** for their contributions to: `clap`
-- **[NgoQuocViet2001](https://github.com/NgoQuocViet2001)** for their contributions to: `marked`
 - **[NickHackman](https://github.com/NickHackman)** for their contributions to: `clap`
 - **[Niedzwiedzw](https://github.com/Niedzwiedzw)** for their contributions to: `ts-rs`
 - **[Norbiros](https://github.com/Norbiros)** for their contributions to: `tauri`
 - **[Nukesor](https://github.com/Nukesor)** for their contributions to: `clap`
 - **[NyxCode](https://github.com/NyxCode)** for their contributions to: `ts-rs`
-- **[OccupyMars2025](https://github.com/OccupyMars2025)** for their contributions to: `log`
 - **[Osspial](https://github.com/Osspial)** for their contributions to: `serde`
+- **[PeterDaveHello](https://github.com/PeterDaveHello)** for their contributions to: `i18next`
 - **[Peternator7](https://github.com/Peternator7)** for their contributions to: `strum`
+- **[Pharex38](https://github.com/Pharex38)** for their contributions to: `i18next`
 - **[Pierstoval](https://github.com/Pierstoval)** for their contributions to: `tauri`
 - **[PokeJofeJr4th](https://github.com/PokeJofeJr4th)** for their contributions to: `strum`
 - **[Pomierski](https://github.com/Pomierski)** for their contributions to: `DOMPurify`
 - **[Pratyush](https://github.com/Pratyush)** for their contributions to: `serde`
 - **[ProtectedMode](https://github.com/ProtectedMode)** for their contributions to: `serde`
 - **[Puxhkar](https://github.com/Puxhkar)** for their contributions to: `marked`
-- **[RaoulLuque](https://github.com/RaoulLuque)** for their contributions to: `petgraph`
+- **[RalfJung](https://github.com/RalfJung)** for their contributions to: `once_cell`
 - **[Raphiiko](https://github.com/Raphiiko)** for their contributions to: `tauri`
 - **[RayJason](https://github.com/RayJason)** for their contributions to: `dockview`
 - **[RealDrPuc](https://github.com/RealDrPuc)** for their contributions to: `tauri`
-- **[Reverier-Xu](https://github.com/Reverier-Xu)** for their contributions to: `clap`
 - **[Risto-Stevcev](https://github.com/Risto-Stevcev)** for their contributions to: `tauri`
 - **[Rodrigodd](https://github.com/Rodrigodd)** for their contributions to: `cpal`
 - **[Roguelazer](https://github.com/Roguelazer)** for their contributions to: `serde`
+- **[RohitPaul0007](https://github.com/RohitPaul0007)** for their contributions to: `dagre`
 - **[RomanHotsiy](https://github.com/RomanHotsiy)** for their contributions to: `marked`
 - **[Roms1383](https://github.com/Roms1383)** for their contributions to: `ts-rs`
 - **[Rotzbua](https://github.com/Rotzbua)** for their contributions to: `DOMPurify`
+- **[RubenPari](https://github.com/RubenPari)** for their contributions to: `tauri`
 - **[Rufflewind](https://github.com/Rufflewind)** for their contributions to: `json`
+- **[RustyYato](https://github.com/RustyYato)** for their contributions to: `once_cell`
+- **[STARMEXXX](https://github.com/STARMEXXX)** for their contributions to: `clap`
 - **[SUPERCILEX](https://github.com/SUPERCILEX)** for their contributions to: `clap`
 - **[SabrinaJewson](https://github.com/SabrinaJewson)** for their contributions to: `clap`
 - **[SamiPerttu](https://github.com/SamiPerttu)** for their contributions to: `fundsp`
+- **[SamuelIVX](https://github.com/SamuelIVX)** for their contributions to: `solid`
+- **[Santhosh-x23](https://github.com/Santhosh-x23)** for their contributions to: `marked`
 - **[Scrum](https://github.com/Scrum)** for their contributions to: `marked`
 - **[Serdnad](https://github.com/Serdnad)** for their contributions to: `fundsp`
 - **[SergioBenitez](https://github.com/SergioBenitez)** for their contributions to: `clap`
@@ -261,29 +326,39 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[Shubhdeep12](https://github.com/Shubhdeep12)** for their contributions to: `kobalte`
 - **[Simon-Laux](https://github.com/Simon-Laux)** for their contributions to: `tauri`
 - **[SimonSapin](https://github.com/SimonSapin)** for their contributions to: `serde`
+- **[Sin-tel](https://github.com/Sin-tel)** for their contributions to: `cpal`
+- **[SkeletonGamer](https://github.com/SkeletonGamer)** for their contributions to: `cpal`
 - **[Sky-walkerX](https://github.com/Sky-walkerX)** for their contributions to: `tauri`
+- **[Smona](https://github.com/Smona)** for their contributions to: `fundsp`
 - **[SnirBroshi](https://github.com/SnirBroshi)** for their contributions to: `dockview`
-- **[Spartan2909](https://github.com/Spartan2909)** for their contributions to: `postcard`
 - **[SpencerWhitehead7](https://github.com/SpencerWhitehead7)** for their contributions to: `marked`
 - **[SpikeHD](https://github.com/SpikeHD)** for their contributions to: `tauri`
 - **[SplittyDev](https://github.com/SplittyDev)** for their contributions to: `ts-rs`
 - **[SpriteOvO](https://github.com/SpriteOvO)** for their contributions to: `log`
 - **[Stebalien](https://github.com/Stebalien)** for their contributions to: `rust-base64`
+- **[Stiven-Gjekaj](https://github.com/Stiven-Gjekaj)** for their contributions to: `tauri`
+- **[Strajk](https://github.com/Strajk)** for their contributions to: `i18next`
+- **[SudeepGowda55](https://github.com/SudeepGowda55)** for their contributions to: `i18next`
 - **[SuperFluffy](https://github.com/SuperFluffy)** for their contributions to: `clap`
+- **[SyedAbuTalib](https://github.com/SyedAbuTalib)** for their contributions to: `Symphonia`
 - **[Syndelis](https://github.com/Syndelis)** for their contributions to: `strum`
 - **[TannerRogalsky](https://github.com/TannerRogalsky)** for their contributions to: `serde`
 - **[TeXitoi](https://github.com/TeXitoi)** for their contributions to: `clap`
 - **[TedDriggs](https://github.com/TedDriggs)** for their contributions to: `serde`
 - **[TethysSvensson](https://github.com/TethysSvensson)** for their contributions to: `log`
+- **[ThomasBraun1979](https://github.com/ThomasBraun1979)** for their contributions to: `tauri`
 - **[Trott](https://github.com/Trott)** for their contributions to: `marked`
-- **[Tunglies](https://github.com/Tunglies)** for their contributions to: `tauri`
+- **[TrySound](https://github.com/TrySound)** for their contributions to: `i18next`
 - **[TyPR124](https://github.com/TyPR124)** for their contributions to: `clap`
 - **[UserAB1236872](https://github.com/UserAB1236872)** for their contributions to: `serde`
 - **[UziTech](https://github.com/UziTech)** for their contributions to: `marked`
+- **[VIKTORVAV99](https://github.com/VIKTORVAV99)** for their contributions to: `i18next`
 - **[VeerShah41](https://github.com/VeerShah41)** for their contributions to: `marked`
 - **[Veykril](https://github.com/Veykril)** for their contributions to: `postcard`
 - **[Vinatorul](https://github.com/Vinatorul)** for their contributions to: `clap`
 - **[VincentJousse](https://github.com/VincentJousse)** for their contributions to: `cpal`
+- **[VincentLanglet](https://github.com/VincentLanglet)** for their contributions to: `i18next`
+- **[VityaSchel](https://github.com/VityaSchel)** for their contributions to: `tauri`
 - **[VoidStarKat](https://github.com/VoidStarKat)** for their contributions to: `clap`
 - **[WSH032](https://github.com/WSH032)** for their contributions to: `tauri`
 - **[WaDelma](https://github.com/WaDelma)** for their contributions to: `log`
@@ -293,38 +368,60 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[WilsonGramer](https://github.com/WilsonGramer)** for their contributions to: `ts-rs`
 - **[WizardMeow](https://github.com/WizardMeow)** for their contributions to: `marked`
 - **[WofWca](https://github.com/WofWca)** for their contributions to: `tauri`
-- **[XVilka](https://github.com/XVilka)** for their contributions to: `petgraph`
+- **[WonderLawrence](https://github.com/WonderLawrence)** for their contributions to: `json`
 - **[Xaeroxe](https://github.com/Xaeroxe)** for their contributions to: `serde`
 - **[Xanewok](https://github.com/Xanewok)** for their contributions to: `json`
+- **[Xiretza](https://github.com/Xiretza)** for their contributions to: `fluent-rs`
+- **[ZuBB](https://github.com/ZuBB)** for their contributions to: `i18next`
 - **[a-kenji](https://github.com/a-kenji)** for their contributions to: `clap`
-- **[a1phyr](https://github.com/a1phyr)** for their contributions to: `Symphonia`
+- **[aaronrosenthal](https://github.com/aaronrosenthal)** for their contributions to: `i18next`
+- **[aashish-thapa](https://github.com/aashish-thapa)** for their contributions to: `clap`
+- **[abepark01](https://github.com/abepark01)** for their contributions to: `i18next`
+- **[abhi06032005](https://github.com/abhi06032005)** for their contributions to: `marked`
 - **[abique](https://github.com/abique)** for their contributions to: `cpal`
-- **[abreis](https://github.com/abreis)** for their contributions to: `petgraph`
 - **[acieslewicz](https://github.com/acieslewicz)** for their contributions to: `Symphonia`
+- **[acx0](https://github.com/acx0)** for their contributions to: `tauri`
 - **[adamcrume](https://github.com/adamcrume)** for their contributions to: `serde`
+- **[adrai](https://github.com/adrai)** for their contributions to: `i18next`
+- **[adriantombu](https://github.com/adriantombu)** for their contributions to: `fluent-rs`
 - **[adrieljss](https://github.com/adrieljss)** for their contributions to: `plugins-workspace`
 - **[aduh95](https://github.com/aduh95)** for their contributions to: `marked`
+- **[aemino](https://github.com/aemino)** for their contributions to: `i18next`
 - **[aergonaut](https://github.com/aergonaut)** for their contributions to: `log`
+- **[afonsojramos](https://github.com/afonsojramos)** for their contributions to: `solid`
 - **[ahkohd](https://github.com/ahkohd)** for their contributions to: `plugins-workspace`
 - **[ahl](https://github.com/ahl)** for their contributions to: `serde`
+- **[ahrjarrett](https://github.com/ahrjarrett)** for their contributions to: `i18next`
 - **[ajeetdsouza](https://github.com/ajeetdsouza)** for their contributions to: `clap`
 - **[aladram](https://github.com/aladram)** for their contributions to: `marked`
+- **[alerque](https://github.com/alerque)** for their contributions to: `fluent-rs`
+- **[alessandrorodi](https://github.com/alessandrorodi)** for their contributions to: `tauri`
+- **[alexmchardy](https://github.com/alexmchardy)** for their contributions to: `i18next`
 - **[alexmoon](https://github.com/alexmoon)** for their contributions to: `cpal`
+- **[alexrudall](https://github.com/alexrudall)** for their contributions to: `i18next`
+- **[aliassar](https://github.com/aliassar)** for their contributions to: `kobalte`
 - **[alicemaz](https://github.com/alicemaz)** for their contributions to: `rust-base64`
+- **[alirussell](https://github.com/alirussell)** for their contributions to: `dagre`
 - **[alistair23](https://github.com/alistair23)** for their contributions to: `log`
-- **[althonos](https://github.com/althonos)** for their contributions to: `petgraph`
+- **[amanjhacodes55](https://github.com/amanjhacodes55)** for their contributions to: `marked`
 - **[ameknite](https://github.com/ameknite)** for their contributions to: `cpal`
 - **[aminya](https://github.com/aminya)** for their contributions to: `solid`
+- **[amirHdev](https://github.com/amirHdev)** for their contributions to: `tauri`
 - **[amirmamaghani](https://github.com/amirmamaghani)** for their contributions to: `dockview`
 - **[amoutonbrady](https://github.com/amoutonbrady)** for their contributions to: `solid`
 - **[anatawa12](https://github.com/anatawa12)** for their contributions to: `tauri`
+- **[anderslemke](https://github.com/anderslemke)** for their contributions to: `i18next`
 - **[andrewmiller1](https://github.com/andrewmiller1)** for their contributions to: `clap`
+- **[andrewstellman](https://github.com/andrewstellman)** for their contributions to: `marked`
 - **[andrisak](https://github.com/andrisak)** for their contributions to: `json`
+- **[anlonely](https://github.com/anlonely)** for their contributions to: `marked`
 - **[antrik](https://github.com/antrik)** for their contributions to: `serde`
 - **[anzal1](https://github.com/anzal1)** for their contributions to: `DOMPurify`
 - **[aprotim](https://github.com/aprotim)** for their contributions to: `marked`
+- **[arba-octo](https://github.com/arba-octo)** for their contributions to: `i18next`
 - **[arcnmx](https://github.com/arcnmx)** for their contributions to: `json`
 - **[arendjr](https://github.com/arendjr)** for their contributions to: `ts-rs`
+- **[arod19](https://github.com/arod19)** for their contributions to: `marked`
 - **[arthmis](https://github.com/arthmis)** for their contributions to: `clap`
 - **[asamuzaK](https://github.com/asamuzaK)** for their contributions to: `DOMPurify`
 - **[aschey](https://github.com/aschey)** for their contributions to: `Symphonia`
@@ -332,16 +429,20 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[asomethings](https://github.com/asomethings)** for their contributions to: `plugins-workspace`
 - **[astraw](https://github.com/astraw)** for their contributions to: `thiserror`
 - **[atilafassina](https://github.com/atilafassina)** for their contributions to: `solid`
-- **[atk](https://github.com/atk)** for their contributions to: `petgraph`
 - **[aumetra](https://github.com/aumetra)** for their contributions to: `ts-rs`
-- **[avandesa](https://github.com/avandesa)** for their contributions to: `clap`
+- **[aurelj](https://github.com/aurelj)** for their contributions to: `tauri`
+- **[ayjayt](https://github.com/ayjayt)** for their contributions to: `dagre`
 - **[azmy60](https://github.com/azmy60)** for their contributions to: `marked`
 - **[azriel91](https://github.com/azriel91)** for their contributions to: `strum`
 - **[babysnakes](https://github.com/babysnakes)** for their contributions to: `clap`
 - **[bacongobbler](https://github.com/bacongobbler)** for their contributions to: `clap`
+- **[bajoca05](https://github.com/bajoca05)** for their contributions to: `plugins-workspace`
+- **[barafael](https://github.com/barafael)** for their contributions to: `postcard`
 - **[barrywoolgar](https://github.com/barrywoolgar)** for their contributions to: `marked`
+- **[baujonte](https://github.com/baujonte)** for their contributions to: `uPlot`
 - **[baylesj](https://github.com/baylesj)** for their contributions to: `Symphonia`
 - **[bbarker](https://github.com/bbarker)** for their contributions to: `cpal`
+- **[bclarke123](https://github.com/bclarke123)** for their contributions to: `tauri`
 - **[bdura](https://github.com/bdura)** for their contributions to: `rust-base64`
 - **[bebecue](https://github.com/bebecue)** for their contributions to: `serde`
 - **[ben-bosmans](https://github.com/ben-bosmans)** for their contributions to: `dockview`
@@ -359,34 +460,38 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[birkskyum](https://github.com/birkskyum)** for their contributions to: `solid`
 - **[biryukovmaxim](https://github.com/biryukovmaxim)** for their contributions to: `strum`
 - **[bkaestner](https://github.com/bkaestner)** for their contributions to: `clap`
+- **[bl4ck4t](https://github.com/bl4ck4t)** for their contributions to: `clap`
 - **[blackbeam](https://github.com/blackbeam)** for their contributions to: `ts-rs`
 - **[bluenote10](https://github.com/bluenote10)** for their contributions to: `solid`
-- **[bluss](https://github.com/bluss)** for their contributions to: `petgraph`
 - **[blyxxyz](https://github.com/blyxxyz)** for their contributions to: `clap`
 - **[bobozaur](https://github.com/bobozaur)** for their contributions to: `strum`
+- **[bonnefoa](https://github.com/bonnefoa)** for their contributions to: `clap`
 - **[borglin](https://github.com/borglin)** for their contributions to: `dockview`
 - **[borman](https://github.com/borman)** for their contributions to: `serde`
 - **[bouk](https://github.com/bouk)** for their contributions to: `json`
+- **[bovirus](https://github.com/bovirus)** for their contributions to: `tauri`
 - **[brenelz](https://github.com/brenelz)** for their contributions to: `solid`
+- **[brett-js](https://github.com/brett-js)** for their contributions to: `i18next`
 - **[brian14708](https://github.com/brian14708)** for their contributions to: `tauri`
+- **[briansmith](https://github.com/briansmith)** for their contributions to: `once_cell`
+- **[brody2consult](https://github.com/brody2consult)** for their contributions to: `once_cell`
 - **[brson](https://github.com/brson)** for their contributions to: `log`
 - **[budziq](https://github.com/budziq)** for their contributions to: `log`
 - **[bugadani](https://github.com/bugadani)** for their contributions to: `postcard`
 - **[buzinas](https://github.com/buzinas)** for their contributions to: `DOMPurify`
-- **[bwalter](https://github.com/bwalter)** for their contributions to: `petgraph`
+- **[bycorekci](https://github.com/bycorekci)** for their contributions to: `kobalte`
 - **[bzwheeler](https://github.com/bzwheeler)** for their contributions to: `marked`
 - **[c410-f3r](https://github.com/c410-f3r)** for their contributions to: `serde`
 - **[caesar](https://github.com/caesar)** for their contributions to: `tauri`
 - **[cakebaker](https://github.com/cakebaker)** for their contributions to: `clap`
 - **[calculuschild](https://github.com/calculuschild)** for their contributions to: `marked`
 - **[carols10cents](https://github.com/carols10cents)** for their contributions to: `log`
-- **[carrutstick](https://github.com/carrutstick)** for their contributions to: `petgraph`
-- **[casey](https://github.com/casey)** for their contributions to: `clap`
 - **[catalinsh](https://github.com/catalinsh)** for their contributions to: `tauri`
 - **[caymaynard](https://github.com/caymaynard)** for their contributions to: `kobalte`
 - **[cecton](https://github.com/cecton)** for their contributions to: `clap`
 - **[cenviity](https://github.com/cenviity)** for their contributions to: `clap`
 - **[cfloume](https://github.com/cfloume)** for their contributions to: `marked`
+- **[chacestew](https://github.com/chacestew)** for their contributions to: `i18next`
 - **[chanced](https://github.com/chanced)** for their contributions to: `json`
 - **[chazzox](https://github.com/chazzox)** for their contributions to: `solid`
 - **[cherryblossom000](https://github.com/cherryblossom000)** for their contributions to: `clap`
@@ -394,93 +499,107 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[chippers](https://github.com/chippers)** for their contributions to: `tauri`
 - **[chjj](https://github.com/chjj)** for their contributions to: `marked`
 - **[chris-morgan](https://github.com/chris-morgan)** for their contributions to: `DOMPurify`
-- **[christian-bromann](https://github.com/christian-bromann)** for their contributions to: `desktop-mobile`
-- **[christolliday](https://github.com/christolliday)** for their contributions to: `petgraph`
 - **[christopherehlen](https://github.com/christopherehlen)** for their contributions to: `DOMPurify`
 - **[chrox](https://github.com/chrox)** for their contributions to: `tauri`
 - **[cirosantilli](https://github.com/cirosantilli)** for their contributions to: `marked`
-- **[claude](https://github.com/claude)** for their contributions to: `dockview`
+- **[ckanz](https://github.com/ckanz)** for their contributions to: `dagre`
 - **[clearlysid](https://github.com/clearlysid)** for their contributions to: `tauri`
+- **[clechasseur](https://github.com/clechasseur)** for their contributions to: `strum`
 - **[clubby789](https://github.com/clubby789)** for their contributions to: `clap`
 - **[cnpryer](https://github.com/cnpryer)** for their contributions to: `clap`
+- **[codeAnqiang-ma](https://github.com/codeAnqiang-ma)** for their contributions to: `clap`
+- **[colinmarc](https://github.com/colinmarc)** for their contributions to: `cpal`
 - **[colinwahl](https://github.com/colinwahl)** for their contributions to: `clap`
+- **[complexspaces](https://github.com/complexspaces)** for their contributions to: `sys-locale`
 - **[conradludgate](https://github.com/conradludgate)** for their contributions to: `json`
-- **[contradictioned](https://github.com/contradictioned)** for their contributions to: `petgraph`
 - **[cool-japan](https://github.com/cool-japan)** for their contributions to: `oxiaudio`
 - **[corneliusroemer](https://github.com/corneliusroemer)** for their contributions to: `clap`
 - **[cowang4](https://github.com/cowang4)** for their contributions to: `log`
 - **[crapStone](https://github.com/crapStone)** for their contributions to: `tauri`
 - **[crazymerlyn](https://github.com/crazymerlyn)** for their contributions to: `clap`
 - **[creativcoder](https://github.com/creativcoder)** for their contributions to: `clap`
-- **[crgl](https://github.com/crgl)** for their contributions to: `petgraph`
 - **[crubier](https://github.com/crubier)** for their contributions to: `dockview`
 - **[cstyles](https://github.com/cstyles)** for their contributions to: `clap`
 - **[cure53](https://github.com/cure53)** for their contributions to: `DOMPurify`
+- **[cuviper](https://github.com/cuviper)** for their contributions to: `json`
 - **[cyanxiao](https://github.com/cyanxiao)** for their contributions to: `marked`
 - **[cymruu](https://github.com/cymruu)** for their contributions to: `tauri`
 - **[cynecx](https://github.com/cynecx)** for their contributions to: `solid`
 - **[daboross](https://github.com/daboross)** for their contributions to: `serde`
-- **[daehiff](https://github.com/daehiff)** for their contributions to: `petgraph`
-- **[daniel-levin](https://github.com/daniel-levin)** for their contributions to: `petgraph`
+- **[danielSanchezQ](https://github.com/danielSanchezQ)** for their contributions to: `once_cell`
+- **[danielhenrymantilla](https://github.com/danielhenrymantilla)** for their contributions to: `once_cell`
 - **[darakshan](https://github.com/darakshan)** for their contributions to: `cpal`
 - **[dathinaios](https://github.com/dathinaios)** for their contributions to: `fundsp`
-- **[davedbase](https://github.com/davedbase)** for their contributions to: `solid`
 - **[david-tsai-skydio](https://github.com/david-tsai-skydio)** for their contributions to: `dockview`
 - **[davidMcneil](https://github.com/davidMcneil)** for their contributions to: `clap`
 - **[davisjam](https://github.com/davisjam)** for their contributions to: `marked`
 - **[davvid](https://github.com/davvid)** for their contributions to: `clap`
 - **[dawnlarsson](https://github.com/dawnlarsson)** for their contributions to: `tauri`
 - **[dbrgn](https://github.com/dbrgn)** for their contributions to: `log`
+- **[de-robat](https://github.com/de-robat)** for their contributions to: `i18next`
+- **[deadstrobe5](https://github.com/deadstrobe5)** for their contributions to: `marked`
 - **[debris](https://github.com/debris)** for their contributions to: `serde`
 - **[dedobbin](https://github.com/dedobbin)** for their contributions to: `Symphonia`
 - **[deftsp](https://github.com/deftsp)** for their contributions to: `tauri`
 - **[deid84](https://github.com/deid84)** for their contributions to: `tauri`
 - **[dejang](https://github.com/dejang)** for their contributions to: `DOMPurify`
 - **[dekellum](https://github.com/dekellum)** for their contributions to: `log`
-- **[dennev](https://github.com/dennev)** for their contributions to: `solid`
+- **[derdossi](https://github.com/derdossi)** for their contributions to: `marked`
 - **[dereckson](https://github.com/dereckson)** for their contributions to: `log`
 - **[derekmahar](https://github.com/derekmahar)** for their contributions to: `clap`
 - **[derhaskell](https://github.com/derhaskell)** for their contributions to: `serde`
 - **[dev-rb](https://github.com/dev-rb)** for their contributions to: `kobalte`
 - **[devinrhode2](https://github.com/devinrhode2)** for their contributions to: `DOMPurify`
+- **[devjgm](https://github.com/devjgm)** for their contributions to: `clap`
+- **[dex157](https://github.com/dex157)** for their contributions to: `solid`
 - **[dflemstr](https://github.com/dflemstr)** for their contributions to: `json`
 - **[dheijl](https://github.com/dheijl)** for their contributions to: `cpal`
 - **[diit](https://github.com/diit)** for their contributions to: `tauri`
 - **[diondokter](https://github.com/diondokter)** for their contributions to: `log`
 - **[discosultan](https://github.com/discosultan)** for their contributions to: `clap`
+- **[dishmaker](https://github.com/dishmaker)** for their contributions to: `serde`
 - **[diwic](https://github.com/diwic)** for their contributions to: `cpal`
+- **[dminor](https://github.com/dminor)** for their contributions to: `fluent-rs`
 - **[dnkolegov](https://github.com/dnkolegov)** for their contributions to: `DOMPurify`
 - **[domiSchenk](https://github.com/domiSchenk)** for their contributions to: `tauri`
+- **[dominictarr](https://github.com/dominictarr)** for their contributions to: `dagre`
+- **[dpehrson](https://github.com/dpehrson)** for their contributions to: `i18next`
 - **[dr-bonez](https://github.com/dr-bonez)** for their contributions to: `ts-rs`
+- **[drakeo338](https://github.com/drakeo338)** for their contributions to: `solid`
 - **[dreid](https://github.com/dreid)** for their contributions to: `serde`
 - **[druide](https://github.com/druide)** for their contributions to: `json`
 - **[ducaale](https://github.com/ducaale)** for their contributions to: `clap`
 - **[duyhai94](https://github.com/duyhai94)** for their contributions to: `DOMPurify`
-- **[dvdsk](https://github.com/dvdsk)** for their contributions to: `cpal`
+- **[dwbodine](https://github.com/dwbodine)** for their contributions to: `i18next`
 - **[dylni](https://github.com/dylni)** for their contributions to: `clap`
+- **[eatgrass](https://github.com/eatgrass)** for their contributions to: `dagre`
 - **[eatradish](https://github.com/eatradish)** for their contributions to: `clap`
 - **[eddique](https://github.com/eddique)** for their contributions to: `clap`
 - **[edemaine](https://github.com/edemaine)** for their contributions to: `solid`
 - **[edg2s](https://github.com/edg2s)** for their contributions to: `DOMPurify`
 - **[edgex004](https://github.com/edgex004)** for their contributions to: `tauri`
+- **[edwloef](https://github.com/edwloef)** for their contributions to: `cpal`
+- **[eemeli](https://github.com/eemeli)** for their contributions to: `unic-locale`
+- **[efolio](https://github.com/efolio)** for their contributions to: `i18next`
 - **[elliottslaughter](https://github.com/elliottslaughter)** for their contributions to: `serde`
 - **[elrion018](https://github.com/elrion018)** for their contributions to: `DOMPurify`
 - **[eltociear](https://github.com/eltociear)** for their contributions to: `tauri`
 - **[ely-uf](https://github.com/ely-uf)** for their contributions to: `cpal`
 - **[emberian](https://github.com/emberian)** for their contributions to: `serde`
-- **[emersonford](https://github.com/emersonford)** for their contributions to: `clap`
+- **[emresandikci](https://github.com/emresandikci)** for their contributions to: `i18next`
 - **[endragor](https://github.com/endragor)** for their contributions to: `cpal`
 - **[enfipy](https://github.com/enfipy)** for their contributions to: `cpal`
 - **[epage](https://github.com/epage)** for their contributions to: `clap`
+- **[ericgumba](https://github.com/ericgumba)** for their contributions to: `clap`
 - **[ericmcbride](https://github.com/ericmcbride)** for their contributions to: `strum`
 - **[escritorio-gustavo](https://github.com/escritorio-gustavo)** for their contributions to: `ts-rs`
 - **[est31](https://github.com/est31)** for their contributions to: `cpal`
 - **[euphbriggs](https://github.com/euphbriggs)** for their contributions to: `tauri`
 - **[eupn](https://github.com/eupn)** for their contributions to: `serde`
+- **[everton-dgn](https://github.com/everton-dgn)** for their contributions to: `solid`
 - **[evgenyponomarev](https://github.com/evgenyponomarev)** for their contributions to: `marked`
 - **[fabien-ml](https://github.com/fabien-ml)** for their contributions to: `kobalte`
 - **[facklambda](https://github.com/facklambda)** for their contributions to: `tauri`
-- **[fan-tom](https://github.com/fan-tom)** for their contributions to: `petgraph`
 - **[fedeci](https://github.com/fedeci)** for their contributions to: `clap`
 - **[felipesere](https://github.com/felipesere)** for their contributions to: `clap`
 - **[ferreira-tb](https://github.com/ferreira-tb)** for their contributions to: `tauri-plugin-prevent-default`
@@ -488,87 +607,112 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[fictitious](https://github.com/fictitious)** for their contributions to: `solid`
 - **[filedescriptor](https://github.com/filedescriptor)** for their contributions to: `DOMPurify`
 - **[fishface60](https://github.com/fishface60)** for their contributions to: `clap`
-- **[fitzgen](https://github.com/fitzgen)** for their contributions to: `petgraph`
 - **[fitztrev](https://github.com/fitztrev)** for their contributions to: `plugins-workspace`
+- **[fkalsasx](https://github.com/fkalsasx)** for their contributions to: `marked`
+- **[flodolo](https://github.com/flodolo)** for their contributions to: `fluent-rs`
+- **[fluffysquirrels](https://github.com/fluffysquirrels)** for their contributions to: `clap`
 - **[fluxin](https://github.com/fluxin)** for their contributions to: `uPlot`
 - **[fmoor](https://github.com/fmoor)** for their contributions to: `json`
+- **[followdarko](https://github.com/followdarko)** for their contributions to: `plugins-workspace`
 - **[fornwall](https://github.com/fornwall)** for their contributions to: `cpal`
 - **[franktopel](https://github.com/franktopel)** for their contributions to: `DOMPurify`
 - **[freesig](https://github.com/freesig)** for their contributions to: `cpal`
 - **[frenzzy](https://github.com/frenzzy)** for their contributions to: `solid`
-- **[futreall](https://github.com/futreall)** for their contributions to: `clap`
+- **[friedman-max](https://github.com/friedman-max)** for their contributions to: `marked`
 - **[gabcoh](https://github.com/gabcoh)** for their contributions to: `tauri`
 - **[gardc](https://github.com/gardc)** for their contributions to: `tauri`
 - **[gbbosak](https://github.com/gbbosak)** for their contributions to: `log`
 - **[generalelectrix](https://github.com/generalelectrix)** for their contributions to: `cpal`
 - **[gentoid](https://github.com/gentoid)** for their contributions to: `cpal`
-- **[geosarr](https://github.com/geosarr)** for their contributions to: `petgraph`
 - **[ggriffiniii](https://github.com/ggriffiniii)** for their contributions to: `rust-base64`
+- **[ghengeveld](https://github.com/ghengeveld)** for their contributions to: `i18next`
 - **[ghiscoding](https://github.com/ghiscoding)** for their contributions to: `DOMPurify`
 - **[giaBaoJS](https://github.com/giaBaoJS)** for their contributions to: `marked`
 - **[gibfahn](https://github.com/gibfahn)** for their contributions to: `clap`
 - **[gilescope](https://github.com/gilescope)** for their contributions to: `rust-base64`
 - **[gjf2a](https://github.com/gjf2a)** for their contributions to: `fundsp`
+- **[glandium](https://github.com/glandium)** for their contributions to: `once_cell`
 - **[glowing-chemist](https://github.com/glowing-chemist)** for their contributions to: `clap`
 - **[goenning](https://github.com/goenning)** for their contributions to: `tauri`
 - **[golddranks](https://github.com/golddranks)** for their contributions to: `log`
 - **[golem131](https://github.com/golem131)** for their contributions to: `clap`
-- **[goosewobbler](https://github.com/goosewobbler)** for their contributions to: `desktop-mobile`
 - **[gpfeifer](https://github.com/gpfeifer)** for their contributions to: `clap`
 - **[grant0417](https://github.com/grant0417)** for their contributions to: `clap`
+- **[greenkeeperio-bot](https://github.com/greenkeeperio-bot)** for their contributions to: `i18next`
+- **[gregtatum](https://github.com/gregtatum)** for their contributions to: `fluent-rs`
 - **[gui1117](https://github.com/gui1117)** for their contributions to: `cpal`
+- **[gulbrand](https://github.com/gulbrand)** for their contributions to: `cpal`
 - **[gustavo-shigueo](https://github.com/gustavo-shigueo)** for their contributions to: `ts-rs`
+- **[gybrish](https://github.com/gybrish)** for their contributions to: `fluent-rs`
+- **[h55n](https://github.com/h55n)** for their contributions to: `plugins-workspace`
 - **[hackvertor](https://github.com/hackvertor)** for their contributions to: `DOMPurify`
 - **[hail2u](https://github.com/hail2u)** for their contributions to: `marked`
-- **[hamirmahal](https://github.com/hamirmahal)** for their contributions to: `tauri`
+- **[hakarrr](https://github.com/hakarrr)** for their contributions to: `marked`
 - **[hannobraun](https://github.com/hannobraun)** for their contributions to: `postcard`
-- **[hargut](https://github.com/hargut)** for their contributions to: `clap`
 - **[hartwork](https://github.com/hartwork)** for their contributions to: `clap`
 - **[harudagondi](https://github.com/harudagondi)** for their contributions to: `fundsp`
+- **[hashcatHitman](https://github.com/hashcatHitman)** for their contributions to: `log`
 - **[hcpl](https://github.com/hcpl)** for their contributions to: `serde`
+- **[heaths](https://github.com/heaths)** for their contributions to: `clap`
 - **[heftig](https://github.com/heftig)** for their contributions to: `serde`
+- **[hellow554](https://github.com/hellow554)** for their contributions to: `log`
+- **[henrikvolmer](https://github.com/henrikvolmer)** for their contributions to: `i18next`
 - **[hgrecco](https://github.com/hgrecco)** for their contributions to: `clap`
 - **[hhk-png](https://github.com/hhk-png)** for their contributions to: `DOMPurify`
+- **[hirehamir](https://github.com/hirehamir)** for their contributions to: `tauri`
 - **[hitenkoku](https://github.com/hitenkoku)** for their contributions to: `clap`
+- **[hjmallon](https://github.com/hjmallon)** for their contributions to: `unic-locale`
+- **[hmcelik](https://github.com/hmcelik)** for their contributions to: `dagre`
 - **[hong4rc](https://github.com/hong4rc)** for their contributions to: `marked`
 - **[hoodie](https://github.com/hoodie)** for their contributions to: `clap`
+- **[hsource](https://github.com/hsource)** for their contributions to: `i18next`
 - **[hubenchang0515](https://github.com/hubenchang0515)** for their contributions to: `marked`
 - **[hughsw](https://github.com/hughsw)** for their contributions to: `marked`
 - **[hugoduncan](https://github.com/hugoduncan)** for their contributions to: `serde`
+- **[hugojosefson](https://github.com/hugojosefson)** for their contributions to: `i18next`
 - **[huntc](https://github.com/huntc)** for their contributions to: `postcard`
+- **[huntharo](https://github.com/huntharo)** for their contributions to: `i18next`
+- **[huseeiin](https://github.com/huseeiin)** for their contributions to: `solid`
 - **[hyperNURb](https://github.com/hyperNURb)** for their contributions to: `dockview`
 - **[ia0](https://github.com/ia0)** for their contributions to: `postcard`
 - **[ianstormtaylor](https://github.com/ianstormtaylor)** for their contributions to: `marked`
+- **[iepathos](https://github.com/iepathos)** for their contributions to: `clap`
+- **[igneousflock](https://github.com/igneousflock)** for their contributions to: `clap`
 - **[ilyagr](https://github.com/ilyagr)** for their contributions to: `clap`
 - **[imp](https://github.com/imp)** for their contributions to: `json`
-- **[indietyp](https://github.com/indietyp)** for their contributions to: `petgraph`
-- **[insideoutclub](https://github.com/insideoutclub)** for their contributions to: `petgraph`
 - **[intgr](https://github.com/intgr)** for their contributions to: `clap`
 - **[is2ei](https://github.com/is2ei)** for their contributions to: `DOMPurify`
 - **[isaacs](https://github.com/isaacs)** for their contributions to: `marked`
 - **[ishitatsuyuki](https://github.com/ishitatsuyuki)** for their contributions to: `cpal`
+- **[j-a-m-l](https://github.com/j-a-m-l)** for their contributions to: `dagre`
 - **[jLynx](https://github.com/jLynx)** for their contributions to: `plugins-workspace`
+- **[jack-cooper](https://github.com/jack-cooper)** for their contributions to: `once_cell`
 - **[jacobmischka](https://github.com/jacobmischka)** for their contributions to: `clap`
+- **[jairovsky](https://github.com/jairovsky)** for their contributions to: `i18next`
 - **[james7132](https://github.com/james7132)** for their contributions to: `cpal`
 - **[jamesmunns](https://github.com/jamesmunns)** for their contributions to: `postcard`
+- **[jamuhl](https://github.com/jamuhl)** for their contributions to: `i18next`
 - **[jamwaffles](https://github.com/jamwaffles)** for their contributions to: `postcard`
 - **[jan-auer](https://github.com/jan-auer)** for their contributions to: `serde`
 - **[jansol](https://github.com/jansol)** for their contributions to: `cpal`
 - **[japaric](https://github.com/japaric)** for their contributions to: `json`
+- **[jaredrainsha](https://github.com/jaredrainsha)** for their contributions to: `marked`
 - **[jasonkarns](https://github.com/jasonkarns)** for their contributions to: `marked`
+- **[jay-tau](https://github.com/jay-tau)** for their contributions to: `tauri`
 - **[jbeich](https://github.com/jbeich)** for their contributions to: `cpal`
 - **[jbousquie](https://github.com/jbousquie)** for their contributions to: `plugins-workspace`
 - **[jehiggs](https://github.com/jehiggs)** for their contributions to: `log`
 - **[jer3m01](https://github.com/jer3m01)** for their contributions to: `kobalte`
 - **[jeremystucki](https://github.com/jeremystucki)** for their contributions to: `clap`
 - **[jerm-dro](https://github.com/jerm-dro)** for their contributions to: `ts-rs`
+- **[jessehouchins](https://github.com/jessehouchins)** for their contributions to: `i18next`
 - **[jetli](https://github.com/jetli)** for their contributions to: `tauri`
+- **[jgreitemann](https://github.com/jgreitemann)** for their contributions to: `clap`
 - **[jhutchins](https://github.com/jhutchins)** for their contributions to: `tauri`
 - **[jimmycuadra](https://github.com/jimmycuadra)** for their contributions to: `clap`
 - **[jimmywarting](https://github.com/jimmywarting)** for their contributions to: `marked`
-- **[jkeljo](https://github.com/jkeljo)** for their contributions to: `petgraph`
 - **[jmannanc](https://github.com/jmannanc)** for their contributions to: `tauri`
-- **[jmcomets](https://github.com/jmcomets)** for their contributions to: `petgraph`
+- **[johncarmack1984](https://github.com/johncarmack1984)** for their contributions to: `tauri`
 - **[jojobyte](https://github.com/jojobyte)** for their contributions to: `plugins-workspace`
 - **[jonas-schievink](https://github.com/jonas-schievink)** for their contributions to: `log`
 - **[jonasbb](https://github.com/jonasbb)** for their contributions to: `serde`
@@ -581,49 +725,57 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[joshtriplett](https://github.com/joshtriplett)** for their contributions to: `clap`
 - **[jpgrayson](https://github.com/jpgrayson)** for their contributions to: `clap`
 - **[jporwal05](https://github.com/jporwal05)** for their contributions to: `clap`
+- **[jqnatividad](https://github.com/jqnatividad)** for their contributions to: `once_cell`
 - **[jrandolf-old](https://github.com/jrandolf-old)** for their contributions to: `marked`
 - **[jrobsonchase](https://github.com/jrobsonchase)** for their contributions to: `serde`
-- **[jrraymond](https://github.com/jrraymond)** for their contributions to: `petgraph`
+- **[jtbandes](https://github.com/jtbandes)** for their contributions to: `i18next`
 - **[jturner314-nrl](https://github.com/jturner314-nrl)** for their contributions to: `clap`
 - **[juanrgm](https://github.com/juanrgm)** for their contributions to: `solid`
+- **[juliancoffee](https://github.com/juliancoffee)** for their contributions to: `fluent-rs`
 - **[julien-c](https://github.com/julien-c)** for their contributions to: `marked`
-- **[justjavac](https://github.com/justjavac)** for their contributions to: `clap`
+- **[junaidkhan80121](https://github.com/junaidkhan80121)** for their contributions to: `solid`
+- **[justanotheranonymoususer](https://github.com/justanotheranonymoususer)** for their contributions to: `plugins-workspace`
 - **[jwestfall69](https://github.com/jwestfall69)** for their contributions to: `cpal`
 - **[jwillbold](https://github.com/jwillbold)** for their contributions to: `serde`
 - **[jyn514](https://github.com/jyn514)** for their contributions to: `log`
 - **[kada49](https://github.com/kada49)** for their contributions to: `kobalte`
+- **[kanatapple](https://github.com/kanatapple)** for their contributions to: `tauri`
 - **[kapouer](https://github.com/kapouer)** for their contributions to: `marked`
+- **[kasper9n](https://github.com/kasper9n)** for their contributions to: `tauri`
 - **[katywings](https://github.com/katywings)** for their contributions to: `solid`
 - **[kawogi](https://github.com/kawogi)** for their contributions to: `cpal`
 - **[kbknapp](https://github.com/kbknapp)** for their contributions to: `clap`
 - **[kennytm](https://github.com/kennytm)** for their contributions to: `clap`
 - **[keraf](https://github.com/keraf)** for their contributions to: `tauri`
-- **[kettlebell](https://github.com/kettlebell)** for their contributions to: `petgraph`
+- **[kettle11](https://github.com/kettle11)** for their contributions to: `cpal`
 - **[kevin-deyoungster](https://github.com/kevin-deyoungster)** for their contributions to: `DOMPurify`
+- **[kevin9327](https://github.com/kevin9327)** for their contributions to: `marked`
 - **[kevinmatthes](https://github.com/kevinmatthes)** for their contributions to: `clap`
-- **[khuey](https://github.com/khuey)** for their contributions to: `petgraph`
+- **[khuey](https://github.com/khuey)** for their contributions to: `once_cell`
 - **[kieraneglin](https://github.com/kieraneglin)** for their contributions to: `clap`
+- **[kihyun1998](https://github.com/kihyun1998)** for their contributions to: `tauri`
 - **[kilavvy](https://github.com/kilavvy)** for their contributions to: `postcard`
 - **[kingsword09](https://github.com/kingsword09)** for their contributions to: `tauri`
 - **[kitlith](https://github.com/kitlith)** for their contributions to: `clap`
 - **[kitsonk](https://github.com/kitsonk)** for their contributions to: `marked`
 - **[kittuov](https://github.com/kittuov)** for their contributions to: `tauri`
+- **[kjeremy](https://github.com/kjeremy)** for their contributions to: `once_cell`
 - **[klensy](https://github.com/klensy)** for their contributions to: `clap`
 - **[knightpp](https://github.com/knightpp)** for their contributions to: `clap`
 - **[koczkatamas](https://github.com/koczkatamas)** for their contributions to: `marked`
 - **[kolloch](https://github.com/kolloch)** for their contributions to: `clap`
 - **[koto](https://github.com/koto)** for their contributions to: `DOMPurify`
 - **[koushiro](https://github.com/koushiro)** for their contributions to: `json`
-- **[kper](https://github.com/kper)** for their contributions to: `petgraph`
-- **[kpreid](https://github.com/kpreid)** for their contributions to: `rust-base64`
+- **[kpqi5858](https://github.com/kpqi5858)** for their contributions to: `cpal`
 - **[kraai](https://github.com/kraai)** for their contributions to: `clap`
 - **[kris-ava](https://github.com/kris-ava)** for their contributions to: `plugins-workspace`
 - **[krobelus](https://github.com/krobelus)** for their contributions to: `clap`
 - **[krscott](https://github.com/krscott)** for their contributions to: `tauri`
+- **[kunzaatko](https://github.com/kunzaatko)** for their contributions to: `clap`
 - **[kurkle](https://github.com/kurkle)** for their contributions to: `uPlot`
-- **[kurtbuilds](https://github.com/kurtbuilds)** for their contributions to: `clap`
 - **[kuviman](https://github.com/kuviman)** for their contributions to: `clap`
 - **[kvnvelasco](https://github.com/kvnvelasco)** for their contributions to: `json`
+- **[kxrn-gupta](https://github.com/kxrn-gupta)** for their contributions to: `plugins-workspace`
 - **[kyselberg](https://github.com/kyselberg)** for their contributions to: `DOMPurify`
 - **[lachlansneff](https://github.com/lachlansneff)** for their contributions to: `postcard`
 - **[lachlansneff-parallel](https://github.com/lachlansneff-parallel)** for their contributions to: `postcard`
@@ -631,18 +783,18 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[lanesawyer](https://github.com/lanesawyer)** for their contributions to: `clap`
 - **[laptou](https://github.com/laptou)** for their contributions to: `ts-rs`
 - **[lars-berger](https://github.com/lars-berger)** for their contributions to: `tauri`
+- **[lazerg](https://github.com/lazerg)** for their contributions to: `tauri`
 - **[ldstein](https://github.com/ldstein)** for their contributions to: `uPlot`
 - **[learykara](https://github.com/learykara)** for their contributions to: `marked`
 - **[leeoniya](https://github.com/leeoniya)** for their contributions to: `uPlot`
 - **[lemarier](https://github.com/lemarier)** for their contributions to: `tauri`
 - **[leopardracer](https://github.com/leopardracer)** for their contributions to: `postcard`
 - **[lepture](https://github.com/lepture)** for their contributions to: `marked`
-- **[lillanes](https://github.com/lillanes)** for their contributions to: `petgraph`
+- **[lfhwnqe](https://github.com/lfhwnqe)** for their contributions to: `marked`
 - **[linclelinkpart5](https://github.com/linclelinkpart5)** for their contributions to: `strum`
+- **[liskin](https://github.com/liskin)** for their contributions to: `clap`
 - **[little-arhat](https://github.com/little-arhat)** for their contributions to: `json`
-- **[little-dude](https://github.com/little-dude)** for their contributions to: `clap`
-- **[llogiq](https://github.com/llogiq)** for their contributions to: `petgraph`
-- **[lmondada](https://github.com/lmondada)** for their contributions to: `petgraph`
+- **[lkwr](https://github.com/lkwr)** for their contributions to: `solid-i18next`
 - **[lnicola](https://github.com/lnicola)** for their contributions to: `json`
 - **[lo48576](https://github.com/lo48576)** for their contributions to: `strum`
 - **[lobobeebe](https://github.com/lobobeebe)** for their contributions to: `dockview`
@@ -650,29 +802,41 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[loloicci](https://github.com/loloicci)** for their contributions to: `clap`
 - **[lorenzolewis](https://github.com/lorenzolewis)** for their contributions to: `tauri`
 - **[luantaraschi](https://github.com/luantaraschi)** for their contributions to: `marked`
-- **[lucab](https://github.com/lucab)** for their contributions to: `clap`
 - **[lucacasonato](https://github.com/lucacasonato)** for their contributions to: `json`
 - **[luoffei](https://github.com/luoffei)** for their contributions to: `tauri`
+- **[lutzroeder](https://github.com/lutzroeder)** for their contributions to: `dagre`
+- **[luxiaoyu070](https://github.com/luxiaoyu070)** for their contributions to: `marked`
 - **[lxsmnsyc](https://github.com/lxsmnsyc)** for their contributions to: `solid`
 - **[m-ou-se](https://github.com/m-ou-se)** for their contributions to: `log`
+- **[madaxen86](https://github.com/madaxen86)** for their contributions to: `kobalte`
 - **[madcodelife](https://github.com/madcodelife)** for their contributions to: `dockview`
+- **[maheshbansod](https://github.com/maheshbansod)** for their contributions to: `clap`
+- **[makoru-hikage](https://github.com/makoru-hikage)** for their contributions to: `kobalte`
+- **[malawadd](https://github.com/malawadd)** for their contributions to: `marked`
 - **[malbarbo](https://github.com/malbarbo)** for their contributions to: `clap`
-- **[manuelmauro](https://github.com/manuelmauro)** for their contributions to: `petgraph`
+- **[manuthambi](https://github.com/manuthambi)** for their contributions to: `once_cell`
 - **[marbemac](https://github.com/marbemac)** for their contributions to: `kobalte`
 - **[marc2332](https://github.com/marc2332)** for their contributions to: `tauri`
+- **[marcalexiei](https://github.com/marcalexiei)** for their contributions to: `i18next`
+- **[marcbachmann](https://github.com/marcbachmann)** for their contributions to: `i18next`
 - **[marcgallego](https://github.com/marcgallego)** for their contributions to: `uPlot`
-- **[marcospb19](https://github.com/marcospb19)** for their contributions to: `petgraph`
-- **[mariotaku](https://github.com/mariotaku)** for their contributions to: `tauri`
 - **[marjakm](https://github.com/marjakm)** for their contributions to: `ts-rs`
+- **[markdon](https://github.com/markdon)** for their contributions to: `i18next`
+- **[marrionesa](https://github.com/marrionesa)** for their contributions to: `tauri`
 - **[marshallpierce](https://github.com/marshallpierce)** for their contributions to: `rust-base64`
 - **[mart-mihkel](https://github.com/mart-mihkel)** for their contributions to: `clap`
+- **[martinfrances107](https://github.com/martinfrances107)** for their contributions to: `tauri`
 - **[martinvonz](https://github.com/martinvonz)** for their contributions to: `clap`
 - **[masatokinugawa](https://github.com/masatokinugawa)** for their contributions to: `DOMPurify`
+- **[masnormen](https://github.com/masnormen)** for their contributions to: `i18next`
 - **[mathiasbynens](https://github.com/mathiasbynens)** for their contributions to: `DOMPurify`
 - **[mathisobadia](https://github.com/mathisobadia)** for their contributions to: `kobalte`
+- **[mathjazz](https://github.com/mathjazz)** for their contributions to: `fluent-rs`
 - **[mathstuf](https://github.com/mathstuf)** for their contributions to: `thiserror`
 - **[mathuo](https://github.com/mathuo)** for their contributions to: `dockview`
+- **[matklad](https://github.com/matklad)** for their contributions to: `once_cell`
 - **[matt-](https://github.com/matt-)** for their contributions to: `marked`
+- **[matteo-zeggiotti-ok](https://github.com/matteo-zeggiotti-ok)** for their contributions to: `log`
 - **[matthiasbeyer](https://github.com/matthiasbeyer)** for their contributions to: `clap`
 - **[matthiaskrgr](https://github.com/matthiaskrgr)** for their contributions to: `clap`
 - **[mattiloh](https://github.com/mattiloh)** for their contributions to: `plugins-workspace`
@@ -681,6 +845,8 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[maurer](https://github.com/maurer)** for their contributions to: `log`
 - **[max-heller](https://github.com/max-heller)** for their contributions to: `postcard`
 - **[maxded](https://github.com/maxded)** for their contributions to: `cpal`
+- **[mayur-dhavan](https://github.com/mayur-dhavan)** for their contributions to: `marked`
+- **[mayuriphad](https://github.com/mayuriphad)** for their contributions to: `dockview`
 - **[mbhall88](https://github.com/mbhall88)** for their contributions to: `clap`
 - **[mbodmer](https://github.com/mbodmer)** for their contributions to: `cpal`
 - **[mbrubeck](https://github.com/mbrubeck)** for their contributions to: `log`
@@ -691,23 +857,35 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[meowtec](https://github.com/meowtec)** for their contributions to: `tauri`
 - **[mernen](https://github.com/mernen)** for their contributions to: `clap`
 - **[messense](https://github.com/messense)** for their contributions to: `clap`
+- **[messerm](https://github.com/messerm)** for their contributions to: `i18next`
+- **[metaturso](https://github.com/metaturso)** for their contributions to: `dagre`
 - **[mgeisler](https://github.com/mgeisler)** for their contributions to: `clap`
+- **[mhaltner](https://github.com/mhaltner)** for their contributions to: `i18next`
+- **[mihar-22](https://github.com/mihar-22)** for their contributions to: `solid`
 - **[mikoto2000](https://github.com/mikoto2000)** for their contributions to: `plugins-workspace`
+- **[milomg](https://github.com/milomg)** for their contributions to: `solid`
+- **[mimecuvalo](https://github.com/mimecuvalo)** for their contributions to: `i18next`
 - **[mina86](https://github.com/mina86)** for their contributions to: `thiserror`
 - **[minecrafter](https://github.com/minecrafter)** for their contributions to: `marked`
 - **[minrk](https://github.com/minrk)** for their contributions to: `marked`
 - **[mitchhentges](https://github.com/mitchhentges)** for their contributions to: `cpal`
+- **[mitchmindtree](https://github.com/mitchmindtree)** for their contributions to: `cpal`
 - **[mitsuhiko](https://github.com/mitsuhiko)** for their contributions to: `serde`
 - **[mizuki0629](https://github.com/mizuki0629)** for their contributions to: `cpal`
+- **[mjbcopland](https://github.com/mjbcopland)** for their contributions to: `i18next`
 - **[mkantor](https://github.com/mkantor)** for their contributions to: `clap`
+- **[mkroening](https://github.com/mkroening)** for their contributions to: `once_cell`
+- **[mlitvaj](https://github.com/mlitvaj)** for their contributions to: `i18next`
 - **[mmalecki](https://github.com/mmalecki)** for their contributions to: `ts-rs`
+- **[mmstick](https://github.com/mmstick)** for their contributions to: `once_cell`
 - **[mockersf](https://github.com/mockersf)** for their contributions to: `cpal`
 - **[moefinley](https://github.com/moefinley)** for their contributions to: `DOMPurify`
+- **[mogelbrod](https://github.com/mogelbrod)** for their contributions to: `i18next`
+- **[montyc1999](https://github.com/montyc1999)** for their contributions to: `tauri`
 - **[morajabi](https://github.com/morajabi)** for their contributions to: `plugins-workspace`
 - **[morrme](https://github.com/morrme)** for their contributions to: `log`
 - **[mosheduminer](https://github.com/mosheduminer)** for their contributions to: `solid`
 - **[mozfreddyb](https://github.com/mozfreddyb)** for their contributions to: `DOMPurify`
-- **[mpdn](https://github.com/mpdn)** for their contributions to: `petgraph`
 - **[mpearson](https://github.com/mpearson)** for their contributions to: `dockview`
 - **[mrijkeboer](https://github.com/mrijkeboer)** for their contributions to: `rust-base64`
 - **[mscheele7](https://github.com/mscheele7)** for their contributions to: `DOMPurify`
@@ -715,16 +893,21 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[mslxl](https://github.com/mslxl)** for their contributions to: `dockview`
 - **[mstomar698](https://github.com/mstomar698)** for their contributions to: `marked`
 - **[mtn](https://github.com/mtn)** for their contributions to: `json`
-- **[mtreinish](https://github.com/mtreinish)** for their contributions to: `petgraph`
+- **[muramasa8191](https://github.com/muramasa8191)** for their contributions to: `once_cell`
 - **[musicinmybrain](https://github.com/musicinmybrain)** for their contributions to: `postcard`
 - **[musoke](https://github.com/musoke)** for their contributions to: `clap`
 - **[mustevenplay](https://github.com/mustevenplay)** for their contributions to: `solid`
+- **[mvdberge](https://github.com/mvdberge)** for their contributions to: `kobalte`
 - **[mvdnes](https://github.com/mvdnes)** for their contributions to: `cpal`
+- **[mwaldstein](https://github.com/mwaldstein)** for their contributions to: `dagre`
 - **[nabijaczleweli](https://github.com/nabijaczleweli)** for their contributions to: `clap`
-- **[nandolawson](https://github.com/nandolawson)** for their contributions to: `rust-base64`
+- **[nagosu](https://github.com/nagosu)** for their contributions to: `i18next`
+- **[namoscato](https://github.com/namoscato)** for their contributions to: `i18next`
 - **[nateozem](https://github.com/nateozem)** for their contributions to: `clap`
 - **[naveensrinivasan](https://github.com/naveensrinivasan)** for their contributions to: `clap`
+- **[nburoojy](https://github.com/nburoojy)** for their contributions to: `i18next`
 - **[nchashch](https://github.com/nchashch)** for their contributions to: `cpal`
+- **[nciric](https://github.com/nciric)** for their contributions to: `unic-locale`
 - **[ndmitchell](https://github.com/ndmitchell)** for their contributions to: `json`
 - **[nebkor](https://github.com/nebkor)** for their contributions to: `log`
 - **[neilj](https://github.com/neilj)** for their contributions to: `DOMPurify`
@@ -733,20 +916,24 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[neodon](https://github.com/neodon)** for their contributions to: `solid`
 - **[neriyaco](https://github.com/neriyaco)** for their contributions to: `tauri`
 - **[newAM](https://github.com/newAM)** for their contributions to: `clap`
-- **[ngaumont](https://github.com/ngaumont)** for their contributions to: `petgraph`
 - **[nibon7](https://github.com/nibon7)** for their contributions to: `clap`
 - **[niccholaspage](https://github.com/niccholaspage)** for their contributions to: `solid`
 - **[nickelc](https://github.com/nickelc)** for their contributions to: `clap`
+- **[nickshiro](https://github.com/nickshiro)** for their contributions to: `solid`
 - **[niklasad1](https://github.com/niklasad1)** for their contributions to: `serde`
 - **[ninevra](https://github.com/ninevra)** for their contributions to: `thiserror`
+- **[nitsky](https://github.com/nitsky)** for their contributions to: `clap`
 - **[nivkner](https://github.com/nivkner)** for their contributions to: `log`
+- **[nk-batman21](https://github.com/nk-batman21)** for their contributions to: `i18next`
 - **[nklayman](https://github.com/nklayman)** for their contributions to: `tauri`
 - **[nksaraf](https://github.com/nksaraf)** for their contributions to: `solid`
 - **[nnethercote](https://github.com/nnethercote)** for their contributions to: `clap`
+- **[nordzilla](https://github.com/nordzilla)** for their contributions to: `fluent-rs`
 - **[noritada](https://github.com/noritada)** for their contributions to: `clap`
 - **[not-matthias](https://github.com/not-matthias)** for their contributions to: `tauri`
 - **[not-my-profile](https://github.com/not-my-profile)** for their contributions to: `clap`
 - **[nothingismagick](https://github.com/nothingismagick)** for their contributions to: `tauri`
+- **[ogoffart](https://github.com/ogoffart)** for their contributions to: `once_cell`
 - **[olegdovger](https://github.com/olegdovger)** for their contributions to: `tauri`
 - **[olegshilov](https://github.com/olegshilov)** for their contributions to: `tauri`
 - **[omar25h](https://github.com/omar25h)** for their contributions to: `clap`
@@ -754,17 +941,21 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[omjadas](https://github.com/omjadas)** for their contributions to: `clap`
 - **[oparoz](https://github.com/oparoz)** for their contributions to: `DOMPurify`
 - **[opilar](https://github.com/opilar)** for their contributions to: `log`
+- **[optiklab](https://github.com/optiklab)** for their contributions to: `rust-base64`
 - **[orenelbaum](https://github.com/orenelbaum)** for their contributions to: `solid`
 - **[orhun](https://github.com/orhun)** for their contributions to: `clap`
 - **[oscartbeaumont](https://github.com/oscartbeaumont)** for their contributions to: `tauri`
+- **[ossdev07](https://github.com/ossdev07)** for their contributions to: `i18next`
 - **[otamam818](https://github.com/otamam818)** for their contributions to: `plugins-workspace`
 - **[otonashixav](https://github.com/otonashixav)** for their contributions to: `solid`
 - **[ottaviohartman](https://github.com/ottaviohartman)** for their contributions to: `log`
 - **[overdrivenpotato](https://github.com/overdrivenpotato)** for their contributions to: `json`
 - **[owjs3901](https://github.com/owjs3901)** for their contributions to: `tauri`
-- **[oxarbitrage](https://github.com/oxarbitrage)** for their contributions to: `petgraph`
+- **[oyobbeb](https://github.com/oyobbeb)** for their contributions to: `tauri`
 - **[paolobarbolini](https://github.com/paolobarbolini)** for their contributions to: `strum`
 - **[papandreou](https://github.com/papandreou)** for their contributions to: `marked`
+- **[pasabanov](https://github.com/pasabanov)** for their contributions to: `sys-locale`
+- **[pascalandr](https://github.com/pascalandr)** for their contributions to: `tauri`
 - **[pashokitsme](https://github.com/pashokitsme)** for their contributions to: `plugins-workspace`
 - **[patrick-gu](https://github.com/patrick-gu)** for their contributions to: `clap`
 - **[patrickelectric](https://github.com/patrickelectric)** for their contributions to: `ts-rs`
@@ -772,44 +963,61 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[paulroub](https://github.com/paulroub)** for their contributions to: `marked`
 - **[pcwalton](https://github.com/pcwalton)** for their contributions to: `serde`
 - **[pdeljanov](https://github.com/pdeljanov)** for their contributions to: `Symphonia`
+- **[peakoshi](https://github.com/peakoshi)** for their contributions to: `marked`
+- **[pedrodurek](https://github.com/pedrodurek)** for their contributions to: `i18next`
 - **[peernohell](https://github.com/peernohell)** for their contributions to: `DOMPurify`
+- **[perrin4869](https://github.com/perrin4869)** for their contributions to: `i18next`
 - **[peter-formlogic](https://github.com/peter-formlogic)** for their contributions to: `ts-rs`
 - **[peter-glotfelty](https://github.com/peter-glotfelty)** for their contributions to: `strum`
 - **[peter-lyons-kehl](https://github.com/peter-lyons-kehl)** for their contributions to: `clap`
+- **[phatstraws](https://github.com/phatstraws)** for their contributions to: `marked`
 - **[phoneticsushi](https://github.com/phoneticsushi)** for their contributions to: `ts-rs`
 - **[phungleson](https://github.com/phungleson)** for their contributions to: `solid`
 - **[pickfire](https://github.com/pickfire)** for their contributions to: `clap`
 - **[piegamesde](https://github.com/piegamesde)** for their contributions to: `log`
+- **[pitdicker](https://github.com/pitdicker)** for their contributions to: `once_cell`
+- **[pjf-dev](https://github.com/pjf-dev)** for their contributions to: `plugins-workspace`
 - **[pkgw](https://github.com/pkgw)** for their contributions to: `clap`
 - **[pksunkara](https://github.com/pksunkara)** for their contributions to: `clap`
 - **[plaflamme](https://github.com/plaflamme)** for their contributions to: `clap`
 - **[plietar](https://github.com/plietar)** for their contributions to: `cpal`
 - **[pmarks](https://github.com/pmarks)** for their contributions to: `clap`
+- **[polw1](https://github.com/polw1)** for their contributions to: `tauri`
 - **[porglezomp](https://github.com/porglezomp)** for their contributions to: `clap`
+- **[pravi](https://github.com/pravi)** for their contributions to: `i18next`
 - **[pretzelhammer](https://github.com/pretzelhammer)** for their contributions to: `clap`
-- **[probablykasper](https://github.com/probablykasper)** for their contributions to: `tauri`
 - **[psych0d0g](https://github.com/psych0d0g)** for their contributions to: `cpal`
 - **[ptosi](https://github.com/ptosi)** for their contributions to: `log`
 - **[purplesyringa](https://github.com/purplesyringa)** for their contributions to: `json`
 - **[puschie286](https://github.com/puschie286)** for their contributions to: `dockview`
-- **[pzmarzly](https://github.com/pzmarzly)** for their contributions to: `clap`
+- **[puzi12138](https://github.com/puzi12138)** for their contributions to: `marked`
 - **[qarmin](https://github.com/qarmin)** for their contributions to: `Symphonia`
+- **[qraynaud](https://github.com/qraynaud)** for their contributions to: `i18next`
 - **[quietlychris](https://github.com/quietlychris)** for their contributions to: `postcard`
+- **[quininer](https://github.com/quininer)** for their contributions to: `once_cell`
+- **[r-near](https://github.com/r-near)** for their contributions to: `clap`
+- **[raccoonback](https://github.com/raccoonback)** for their contributions to: `i18next`
+- **[ragib-mrb](https://github.com/ragib-mrb)** for their contributions to: `marked`
 - **[rajivshah3](https://github.com/rajivshah3)** for their contributions to: `tauri`
+- **[rally25rs](https://github.com/rally25rs)** for their contributions to: `i18next`
 - **[rami3l](https://github.com/rami3l)** for their contributions to: `clap`
 - **[rap2hpoutre](https://github.com/rap2hpoutre)** for their contributions to: `log`
+- **[rawsun007](https://github.com/rawsun007)** for their contributions to: `tauri`
 - **[rdlabo](https://github.com/rdlabo)** for their contributions to: `tauri`
 - **[redreye](https://github.com/redreye)** for their contributions to: `kobalte`
 - **[reduckted](https://github.com/reduckted)** for their contributions to: `DOMPurify`
+- **[regexident](https://github.com/regexident)** for their contributions to: `tauri`
+- **[reitermarkus](https://github.com/reitermarkus)** for their contributions to: `once_cell`
 - **[renato-zannon](https://github.com/renato-zannon)** for their contributions to: `serde`
-- **[renovate-bot](https://github.com/renovate-bot)** for their contributions to: `plugins-workspace`
 - **[repi](https://github.com/repi)** for their contributions to: `clap`
+- **[ress](https://github.com/ress)** for their contributions to: `dagre`
 - **[retep998](https://github.com/retep998)** for their contributions to: `cpal`
 - **[rfdonnelly](https://github.com/rfdonnelly)** for their contributions to: `clap`
 - **[rfwatson](https://github.com/rfwatson)** for their contributions to: `cpal`
 - **[rharriso](https://github.com/rharriso)** for their contributions to: `clap`
-- **[rhizoome](https://github.com/rhizoome)** for their contributions to: `fundsp`
 - **[rhysd](https://github.com/rhysd)** for their contributions to: `clap`
+- **[ricokahler](https://github.com/ricokahler)** for their contributions to: `color2k`
+- **[ripecosta](https://github.com/ripecosta)** for their contributions to: `i18next`
 - **[rivy](https://github.com/rivy)** for their contributions to: `clap`
 - **[rkrasiuk](https://github.com/rkrasiuk)** for their contributions to: `clap`
 - **[robinst](https://github.com/robinst)** for their contributions to: `rust-base64`
@@ -817,24 +1025,33 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[rocallahan](https://github.com/rocallahan)** for their contributions to: `serde`
 - **[rockerBOO](https://github.com/rockerBOO)** for their contributions to: `tauri`
 - **[roderickvd](https://github.com/roderickvd)** for their contributions to: `cpal`
+- **[ronami](https://github.com/ronami)** for their contributions to: `i18next`
+- **[rosskevin](https://github.com/rosskevin)** for their contributions to: `i18next`
 - **[rosslannen](https://github.com/rosslannen)** for their contributions to: `postcard`
+- **[rplanel](https://github.com/rplanel)** for their contributions to: `dagre`
 - **[rstoenescu](https://github.com/rstoenescu)** for their contributions to: `tauri`
 - **[rtaycher](https://github.com/rtaycher)** for their contributions to: `clap`
 - **[rumkin](https://github.com/rumkin)** for their contributions to: `marked`
+- **[rustedgrail](https://github.com/rustedgrail)** for their contributions to: `dagre`
 - **[ruuda](https://github.com/ruuda)** for their contributions to: `cpal`
 - **[rvadhavk](https://github.com/rvadhavk)** for their contributions to: `solid`
 - **[rvolgers](https://github.com/rvolgers)** for their contributions to: `rust-base64`
+- **[rvullriede](https://github.com/rvullriede)** for their contributions to: `DOMPurify`
 - **[ryansolid](https://github.com/ryansolid)** for their contributions to: `solid`
 - **[rych-hysh](https://github.com/rych-hysh)** for their contributions to: `tauri`
 - **[s-panferov](https://github.com/s-panferov)** for their contributions to: `json`
-- **[saethlin](https://github.com/saethlin)** for their contributions to: `serde`
 - **[safarir](https://github.com/safarir)** for their contributions to: `serde`
+- **[saiarcot895](https://github.com/saiarcot895)** for their contributions to: `clap`
 - **[samarJ19](https://github.com/samarJ19)** for their contributions to: `marked`
+- **[samipuro](https://github.com/samipuro)** for their contributions to: `marked`
 - **[sanket143](https://github.com/sanket143)** for their contributions to: `tauri`
+- **[sarankumar1325](https://github.com/sarankumar1325)** for their contributions to: `solid`
 - **[sarathfrancis90](https://github.com/sarathfrancis90)** for their contributions to: `marked`
 - **[sashashura](https://github.com/sashashura)** for their contributions to: `clap`
+- **[saudademjj](https://github.com/saudademjj)** for their contributions to: `marked`
 - **[savish](https://github.com/savish)** for their contributions to: `clap`
 - **[scampi](https://github.com/scampi)** for their contributions to: `clap`
+- **[sdkfjuecsec](https://github.com/sdkfjuecsec)** for their contributions to: `log`
 - **[sdoering01](https://github.com/sdoering01)** for their contributions to: `tauri`
 - **[sebastiantoh](https://github.com/sebastiantoh)** for their contributions to: `clap`
 - **[securitum-mb](https://github.com/securitum-mb)** for their contributions to: `DOMPurify`
@@ -842,6 +1059,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[selfcontained](https://github.com/selfcontained)** for their contributions to: `marked`
 - **[semantic-release-bot](https://github.com/semantic-release-bot)** for their contributions to: `marked`
 - **[seneca](https://github.com/seneca)** for their contributions to: `solid`
+- **[senekor](https://github.com/senekor)** for their contributions to: `clap`
 - **[sergejp](https://github.com/sergejp)** for their contributions to: `clap`
 - **[severen](https://github.com/severen)** for their contributions to: `clap`
 - **[sftse](https://github.com/sftse)** for their contributions to: `tauri`
@@ -851,73 +1069,90 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[shengxinjing](https://github.com/shengxinjing)** for their contributions to: `solid`
 - **[shinglyu](https://github.com/shinglyu)** for their contributions to: `serde`
 - **[shockham](https://github.com/shockham)** for their contributions to: `cpal`
+- **[siku2](https://github.com/siku2)** for their contributions to: `unic-locale`
 - **[silverlyra](https://github.com/silverlyra)** for their contributions to: `rust-base64`
 - **[silverwind](https://github.com/silverwind)** for their contributions to: `uPlot`
 - **[simbas](https://github.com/simbas)** for their contributions to: `kobalte`
 - **[simlay](https://github.com/simlay)** for their contributions to: `cpal`
 - **[situ2001](https://github.com/situ2001)** for their contributions to: `tauri`
 - **[siyou](https://github.com/siyou)** for their contributions to: `tauri`
+- **[sjackson0109](https://github.com/sjackson0109)** for their contributions to: `dagre`
+- **[sjh9714](https://github.com/sjh9714)** for their contributions to: `clap`
 - **[skalinichev](https://github.com/skalinichev)** for their contributions to: `uPlot`
-- **[skius](https://github.com/skius)** for their contributions to: `petgraph`
+- **[sklinov](https://github.com/sklinov)** for their contributions to: `dagre`
+- **[slaymed](https://github.com/slaymed)** for their contributions to: `marked`
 - **[smoelius](https://github.com/smoelius)** for their contributions to: `strum`
 - **[smoqadam](https://github.com/smoqadam)** for their contributions to: `clap`
+- **[solleks](https://github.com/solleks)** for their contributions to: `dagre`
 - **[sommd](https://github.com/sommd)** for their contributions to: `postcard`
 - **[sosweetham](https://github.com/sosweetham)** for their contributions to: `plugins-workspace`
 - **[spacekookie](https://github.com/spacekookie)** for their contributions to: `postcard`
 - **[sphinxc0re](https://github.com/sphinxc0re)** for their contributions to: `clap`
 - **[spinda](https://github.com/spinda)** for their contributions to: `serde`
-- **[spokodev](https://github.com/spokodev)** for their contributions to: `marked`
+- **[spookyvision](https://github.com/spookyvision)** for their contributions to: `cpal`
 - **[srijs](https://github.com/srijs)** for their contributions to: `json`
 - **[sru](https://github.com/sru)** for their contributions to: `clap`
 - **[sscobici](https://github.com/sscobici)** for their contributions to: `Symphonia`
 - **[ssi02014](https://github.com/ssi02014)** for their contributions to: `DOMPurify`
-- **[starovoid](https://github.com/starovoid)** for their contributions to: `petgraph`
+- **[stasm](https://github.com/stasm)** for their contributions to: `fluent-rs`
 - **[stegaBOB](https://github.com/stegaBOB)** for their contributions to: `ts-rs`
+- **[steipete](https://github.com/steipete)** for their contributions to: `solid`
+- **[stephenldecker](https://github.com/stephenldecker)** for their contributions to: `i18next`
 - **[steve8708](https://github.com/steve8708)** for their contributions to: `solid`
 - **[steveklabnik](https://github.com/steveklabnik)** for their contributions to: `log`
 - **[stevemoser](https://github.com/stevemoser)** for their contributions to: `marked`
 - **[stevenengler](https://github.com/stevenengler)** for their contributions to: `clap`
+- **[strassl](https://github.com/strassl)** for their contributions to: `i18next`
 - **[strugee](https://github.com/strugee)** for their contributions to: `DOMPurify`
 - **[sudotac](https://github.com/sudotac)** for their contributions to: `clap`
 - **[sunfishcode](https://github.com/sunfishcode)** for their contributions to: `log`
-- **[sunshowers](https://github.com/sunshowers)** for their contributions to: `petgraph`
 - **[svdb99](https://github.com/svdb99)** for their contributions to: `DOMPurify`
 - **[swlynch99](https://github.com/swlynch99)** for their contributions to: `json`
 - **[swsnr](https://github.com/swsnr)** for their contributions to: `log`
+- **[sylvestre](https://github.com/sylvestre)** for their contributions to: `clap`
 - **[tage64](https://github.com/tage64)** for their contributions to: `serde`
-- **[taiki-e](https://github.com/taiki-e)** for their contributions to: `serde`
 - **[takeramagan](https://github.com/takeramagan)** for their contributions to: `solid`
+- **[taks](https://github.com/taks)** for their contributions to: `once_cell`
 - **[talklittle](https://github.com/talklittle)** for their contributions to: `clap`
+- **[tannerlinsley](https://github.com/tannerlinsley)** for their contributions to: `solid`
 - **[tdeekens](https://github.com/tdeekens)** for their contributions to: `DOMPurify`
 - **[techbech](https://github.com/techbech)** for their contributions to: `dockview`
+- **[tenderdeve](https://github.com/tenderdeve)** for their contributions to: `tauri`
 - **[tensor-programming](https://github.com/tensor-programming)** for their contributions to: `tauri`
 - **[tertsdiepraam](https://github.com/tertsdiepraam)** for their contributions to: `clap`
 - **[tesuji](https://github.com/tesuji)** for their contributions to: `clap`
-- **[teuron](https://github.com/teuron)** for their contributions to: `petgraph`
+- **[tgmaurer](https://github.com/tgmaurer)** for their contributions to: `kobalte`
 - **[thadguidry](https://github.com/thadguidry)** for their contributions to: `tauri`
 - **[thakkarkeyur](https://github.com/thakkarkeyur)** for their contributions to: `dockview`
+- **[tharvik](https://github.com/tharvik)** for their contributions to: `fundsp`
 - **[thealtofwar](https://github.com/thealtofwar)** for their contributions to: `postcard`
 - **[theduke](https://github.com/theduke)** for their contributions to: `ts-rs`
 - **[thep0y](https://github.com/thep0y)** for their contributions to: `tauri`
 - **[thomas-zahner](https://github.com/thomas-zahner)** for their contributions to: `clap`
+- **[thomaseizinger](https://github.com/thomaseizinger)** for their contributions to: `tauri`
 - **[thomasfermi](https://github.com/thomasfermi)** for their contributions to: `clap`
 - **[timephy](https://github.com/timephy)** for their contributions to: `ts-rs`
+- **[timkpaine](https://github.com/timkpaine)** for their contributions to: `dagre`
 - **[tiny-ben-tran](https://github.com/tiny-ben-tran)** for their contributions to: `DOMPurify`
 - **[tisonkun](https://github.com/tisonkun)** for their contributions to: `log`
 - **[titoBouzout](https://github.com/titoBouzout)** for their contributions to: `solid`
 - **[tjamaan](https://github.com/tjamaan)** for their contributions to: `rust-base64`
 - **[tjardoo](https://github.com/tjardoo)** for their contributions to: `log`
+- **[tkow](https://github.com/tkow)** for their contributions to: `i18next`
 - **[tlau88](https://github.com/tlau88)** for their contributions to: `DOMPurify`
 - **[tobysmith568](https://github.com/tobysmith568)** for their contributions to: `dockview`
 - **[tomByrer](https://github.com/tomByrer)** for their contributions to: `solid`
+- **[tomaionescu](https://github.com/tomaionescu)** for their contributions to: `marked`
 - **[tomaka](https://github.com/tomaka)** for their contributions to: `cpal`
 - **[tomara-x](https://github.com/tomara-x)** for their contributions to: `fundsp`
 - **[tomjw64](https://github.com/tomjw64)** for their contributions to: `clap`
+- **[tonycoder-hub](https://github.com/tonycoder-hub)** for their contributions to: `marked`
 - **[tormol](https://github.com/tormol)** for their contributions to: `clap`
 - **[tosmolka](https://github.com/tosmolka)** for their contributions to: `DOMPurify`
 - **[tr3ysmith](https://github.com/tr3ysmith)** for their contributions to: `tauri`
 - **[tranzystorekk](https://github.com/tranzystorekk)** for their contributions to: `clap`
 - **[tristan-f-r](https://github.com/tristan-f-r)** for their contributions to: `marked`
+- **[truffle-dev](https://github.com/truffle-dev)** for their contributions to: `clap`
 - **[trusktr](https://github.com/trusktr)** for their contributions to: `solid`
 - **[tshepang](https://github.com/tshepang)** for their contributions to: `clap`
 - **[tsubome](https://github.com/tsubome)** for their contributions to: `flexaudio`
@@ -925,18 +1160,19 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[tubome](https://github.com/tubome)** for their contributions to: `flexaudio`
 - **[twlite](https://github.com/twlite)** for their contributions to: `plugins-workspace`
 - **[txk2048](https://github.com/txk2048)** for their contributions to: `clap`
+- **[tylerlong](https://github.com/tylerlong)** for their contributions to: `dagre`
 - **[tymmesyde](https://github.com/tymmesyde)** for their contributions to: `ts-rs`
-- **[typed-sigterm](https://github.com/typed-sigterm)** for their contributions to: `tauri`
+- **[tyranron](https://github.com/tyranron)** for their contributions to: `once_cell`
 - **[tytrdev](https://github.com/tytrdev)** for their contributions to: `tauri`
 - **[udoprog](https://github.com/udoprog)** for their contributions to: `Symphonia`
-- **[ultrasaurus](https://github.com/ultrasaurus)** for their contributions to: `petgraph`
 - **[unbeauvoyage](https://github.com/unbeauvoyage)** for their contributions to: `plugins-workspace`
 - **[unknovvn](https://github.com/unknovvn)** for their contributions to: `tauri`
-- **[vasfvitor](https://github.com/vasfvitor)** for their contributions to: `tauri`
+- **[v-sayapin](https://github.com/v-sayapin)** for their contributions to: `solid`
 - **[veeceey](https://github.com/veeceey)** for their contributions to: `solid`
 - **[vegai](https://github.com/vegai)** for their contributions to: `json`
-- **[velocitysystems](https://github.com/velocitysystems)** for their contributions to: `tauri`
+- **[vijairamcharan](https://github.com/vijairamcharan)** for their contributions to: `i18next`
 - **[vincascm](https://github.com/vincascm)** for their contributions to: `serde`
+- **[vincentkoc](https://github.com/vincentkoc)** for their contributions to: `plugins-workspace`
 - **[vlabo](https://github.com/vlabo)** for their contributions to: `tauri`
 - **[vmlaguna](https://github.com/vmlaguna)** for their contributions to: `marked`
 - **[vonPB](https://github.com/vonPB)** for their contributions to: `tauri`
@@ -944,7 +1180,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[wahidrizka](https://github.com/wahidrizka)** for their contributions to: `marked`
 - **[washanhanzi](https://github.com/washanhanzi)** for their contributions to: `tauri`
 - **[waterWang](https://github.com/waterWang)** for their contributions to: `dockview`
-- **[waywardmonkeys](https://github.com/waywardmonkeys)** for their contributions to: `petgraph`
+- **[waywardmonkeys](https://github.com/waywardmonkeys)** for their contributions to: `fluent-rs`
 - **[wdv4758h](https://github.com/wdv4758h)** for their contributions to: `clap`
 - **[webbertakken](https://github.com/webbertakken)** for their contributions to: `tauri`
 - **[webstech](https://github.com/webstech)** for their contributions to: `marked`
@@ -952,8 +1188,9 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[whycanty](https://github.com/whycanty)** for their contributions to: `ts-rs`
 - **[williamyaoh](https://github.com/williamyaoh)** for their contributions to: `clap`
 - **[willmurphyscode](https://github.com/willmurphyscode)** for their contributions to: `clap`
+- **[wissaaamm](https://github.com/wissaaamm)** for their contributions to: `marked`
 - **[wjq990112](https://github.com/wjq990112)** for their contributions to: `solid`
-- **[woubuc](https://github.com/woubuc)** for their contributions to: `tauri`
+- **[woodruffw](https://github.com/woodruffw)** for their contributions to: `log`
 - **[wravery](https://github.com/wravery)** for their contributions to: `tauri`
 - **[wtetzner](https://github.com/wtetzner)** for their contributions to: `log`
 - **[wusyong](https://github.com/wusyong)** for their contributions to: `tauri`
@@ -963,27 +1200,32 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[xMAC94x](https://github.com/xMAC94x)** for their contributions to: `cpal`
 - **[xbinaryx](https://github.com/xbinaryx)** for their contributions to: `kobalte`
 - **[xepozz](https://github.com/xepozz)** for their contributions to: `marked`
+- **[xia-chao](https://github.com/xia-chao)** for their contributions to: `solid`
 - **[xiehuanyi](https://github.com/xiehuanyi)** for their contributions to: `marked`
-- **[xu-cheng](https://github.com/xu-cheng)** for their contributions to: `postcard`
 - **[xuchaoqian](https://github.com/xuchaoqian)** for their contributions to: `tauri`
 - **[yamadapc](https://github.com/yamadapc)** for their contributions to: `cpal`
+- **[yash27-lab](https://github.com/yash27-lab)** for their contributions to: `clap`
 - **[ydaniv](https://github.com/ydaniv)** for their contributions to: `DOMPurify`
+- **[yingyanzhitong](https://github.com/yingyanzhitong)** for their contributions to: `tauri`
 - **[yinonburgansky](https://github.com/yinonburgansky)** for their contributions to: `kobalte`
 - **[yjh0502](https://github.com/yjh0502)** for their contributions to: `json`
 - **[yoshuawuyts](https://github.com/yoshuawuyts)** for their contributions to: `log`
+- **[yumemi-thomas](https://github.com/yumemi-thomas)** for their contributions to: `solid`
 - **[yungkneez](https://github.com/yungkneez)** for their contributions to: `postcard`
 - **[yutotnh](https://github.com/yutotnh)** for their contributions to: `tauri`
+- **[yxshee](https://github.com/yxshee)** for their contributions to: `marked`
 - **[yydcnjjw](https://github.com/yydcnjjw)** for their contributions to: `tauri`
 - **[zakpatterson](https://github.com/zakpatterson)** for their contributions to: `tauri`
 - **[zancas](https://github.com/zancas)** for their contributions to: `clap`
 - **[zanieb](https://github.com/zanieb)** for their contributions to: `clap`
 - **[zaxer2](https://github.com/zaxer2)** for their contributions to: `dockview`
+- **[zenkyomu](https://github.com/zenkyomu)** for their contributions to: `dagre`
 - **[ziadkh0](https://github.com/ziadkh0)** for their contributions to: `marked`
 - **[zippy](https://github.com/zippy)** for their contributions to: `flexaudio`
 - **[zippy-dice](https://github.com/zippy-dice)** for their contributions to: `clap`
 - **[zsparal](https://github.com/zsparal)** for their contributions to: `solid`
 
-And 1652 other cool humans for their contributions, who haven't made it to this list yet.
+And 1949 other cool humans for their contributions, who haven't made it to this list yet.
 
 ---
 
