@@ -19,7 +19,9 @@ The manual ships in every supported locale with identical filenames and slugs:
 English is the source; every other tree is a machine translation produced with DeepL
 (`status: machine-translated`). The agent reference (`audio-analysis/`, a symlink to the
 packaged skill) is English-only and lives under `en/`, so translated chapters link to it
-with a one-line notice. Screenshots stay shared at `manual/assets/`.
+with a one-line notice. English screenshots live at `manual/assets/`; each locale can
+capture its own set into `manual/assets/{locale}/`, and the published manual serves that
+set when present (falling back to English).
 
 ## [`development/`](development/) — building Hey Listen
 

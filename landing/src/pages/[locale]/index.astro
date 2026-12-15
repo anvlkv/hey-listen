@@ -10,6 +10,7 @@ import { tl } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { analysisTabs, exportCards, sourceCards } from "../../lib/feature-content";
 import { localeHref } from "../../lib/i18n";
+import { manualAssetPath, screenshotPath } from "../../lib/images";
 import { readPackageVersion } from "../../lib/repo";
 import { link, REPO } from "../../lib/site";
 
@@ -174,7 +175,7 @@ const tree = `hey-listen/
 
         <figure slot="media" class="shot-frame">
           <img
-            src={link("images/analysis-workbench.png")}
+            src={link(screenshotPath(locale, "analysis-workbench.png"))}
             alt={t("features.analysis.imgAlt")}
             loading="lazy"
             decoding="async"
@@ -206,7 +207,7 @@ const tree = `hey-listen/
 
         <figure slot="media" class="shot-frame">
           <img
-            src={link("manual-assets/004-filter.png")}
+            src={link(manualAssetPath(locale, "004-filter.png"))}
             alt={t("features.graphs.imgAlt")}
             loading="lazy"
             decoding="async"

@@ -4,8 +4,11 @@
  *
  * The manual is the source of truth and lives at `docs/manual/`; the landing is a
  * separate Astro project, so its Markdown-relative `assets/…` paths need one fixed
- * URL prefix (`/manual-assets/`). Copying at build time keeps a single copy of the
- * images in the repository. `public/manual-assets/` is git-ignored.
+ * URL prefix (`/manual-assets/`). English screenshots sit at `docs/manual/assets/*.png`
+ * and a locale's capture in `docs/manual/assets/{locale}/`; both are copied (keeping the
+ * subdirectory) so the rehype transform can serve the localized set. Copying at build
+ * time keeps a single copy of the images in the repository. `public/manual-assets/` is
+ * git-ignored.
  *
  * The analyzer panels, the whole-workbench shot, the export surfaces and the source
  * rails are **captured** from the running app into `public/images/` by
@@ -24,10 +27,23 @@ await rm(DEST, { recursive: true, force: true });
 await mkdir(DEST, { recursive: true });
 
 const manualAssets = path.join(ROOT, "docs", "manual", "assets");
-const files = await readdir(manualAssets);
-for (const file of files) {
-  if (!file.endsWith(".png")) continue;
-  await copyFile(path.join(manualAssets, file), path.join(DEST, file));
+
+/** Copy every PNG under `from` to the same relative path under `to`; returns the count. */
+async function copyPngs(from, to) {
+  let copied = 0;
+  for (const entry of await readdir(from, { withFileTypes: true })) {
+    const source = path.join(from, entry.name);
+    const target = path.join(to, entry.name);
+    if (entry.isDirectory()) {
+      copied += await copyPngs(source, target);
+    } else if (entry.isFile() && entry.name.endsWith(".png")) {
+      await mkdir(to, { recursive: true });
+      await copyFile(source, target);
+      copied += 1;
+    }
+  }
+  return copied;
 }
 
-console.log(`landing: copied ${files.length} manual screenshots`);
+const count = await copyPngs(manualAssets, DEST);
+console.log(`landing: copied ${count} manual screenshots`);

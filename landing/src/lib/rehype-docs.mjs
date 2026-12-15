@@ -9,9 +9,16 @@
  * The agent reference is English-only, so a translated chapter's `../en/audio-analysis/…`
  * link lands in the English tree whatever locale the page is published under.
  *
+ * Screenshots keep their `../assets/…` link in the Markdown (GitHub shows the English
+ * image); the site prefers `manual-assets/{locale}/…` when that capture exists and falls
+ * back to the shared English asset otherwise.
+ *
  * The transform also removes the first H1 so the docs layout can render the title
  * consistently with the landing.
  */
+
+import { existsSync } from "node:fs";
+import path from "node:path";
 
 const CHAPTER_LINK = /^([0-9]{3}_[\w-]+|README)\.md(#.*)?$/i;
 const DEV_LINK = /^\.\.\/development\/(.*)$/;
@@ -76,9 +83,13 @@ function rewriteHref(href, options) {
   return href;
 }
 
-function rewriteSrc(src, base) {
+function rewriteSrc(src, base, locale, assetsDir) {
   const assets = /^(?:\.\.\/|\.\/|\/)?assets\/(.+)$/.exec(src);
-  return assets ? `${base}/manual-assets/${assets[1]}` : src;
+  if (!assets) return src;
+  const file = assets[1];
+  const localized =
+    locale !== "en" && assetsDir && existsSync(path.join(assetsDir, locale, file));
+  return `${base}/manual-assets/${localized ? `${locale}/` : ""}${file}`;
 }
 
 export function rehypeDocs(options = {}) {
@@ -88,6 +99,7 @@ export function rehypeDocs(options = {}) {
     chapters: options.chapters ?? [],
     locales: options.locales ?? ["en", "ru", "zh-CN"],
     locale: options.locale ?? "en",
+    assetsDir: options.assetsDir ?? "",
   };
 
   /** The locale of the Markdown file being rendered, from `docs/manual/<locale>/…`. */
@@ -120,7 +132,14 @@ export function rehypeDocs(options = {}) {
 
         if (node.type === "element" && node.tagName === "img") {
           const src = node.properties?.src;
-          if (typeof src === "string") node.properties.src = rewriteSrc(src, settings.base);
+          if (typeof src === "string") {
+            node.properties.src = rewriteSrc(
+              src,
+              settings.base,
+              locale,
+              settings.assetsDir,
+            );
+          }
         }
 
         walk(node);

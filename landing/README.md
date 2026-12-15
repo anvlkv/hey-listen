@@ -25,9 +25,11 @@ changed (`scripts/build-help.mjs --if-needed`).
 | `docs/manual/{locale}/*.md` | `/{locale}/docs/` pages, sidebar and pager |
 | `docs/manual/en/audio-analysis/` | `/{locale}/docs/audio-analysis/` under `en` (English-only agent reference) |
 | `landing/src/lib/videos.ts` | the chapter film above each `/docs/` page |
-| `docs/manual/assets/*.png` | copied to `public/manual-assets/` by `scripts/sync-assets.mjs` |
+| `docs/manual/assets/*.png` | English screenshots, copied to `public/manual-assets/` by `scripts/sync-assets.mjs` |
+| `docs/manual/assets/{locale}/*.png` | localized manual captures, copied under `public/manual-assets/{locale}/` |
+| `docs/manual/assets/{locale}/004-filter.png` | the graphs feature image on the landing (English fallback when uncaptured) |
 | `video/` (Remotion) | the film embedded from Vimeo; `npm run render:hero` is the source render |
-| running app captures | `public/images/analyzers/`, `sources/`, `export-popover.png` |
+| running app captures | `public/images/analyzers/`, `sources/`, `export-popover.png` (English) and `public/images/{locale}/…` |
 | `docs/development/000_roadmap.md` | `/{locale}/roadmap/` timeline |
 | `ACKNOWLEDGEMENTS.md` | `/{locale}/acknowledgements/` |
 | `package.json` | the download version |
@@ -37,7 +39,10 @@ runs before `dev` and `build`, so a fresh checkout needs no extra step.
 
 The analyzer, source and export images under `public/images/` are element crops
 from the running app. Regenerate them with `npm run capture:landing` (needs the
-release binary and WebDriver, like the manual captures).
+release binary and WebDriver, like the manual captures). Both capture commands loop
+over every locale in `src/i18n/locales.ts`; English stays at the existing root paths
+and each other locale writes its own subdirectory. Until a locale has been captured,
+the site serves the English image.
 
 ## Hero film
 

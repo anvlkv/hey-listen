@@ -6,6 +6,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import { isRtl, type AppLocale } from "../i18n/locales";
 import { tl } from "../i18n/ui";
 import { alternates } from "../lib/i18n";
+import { manualAssetPath } from "../lib/images";
 import { absolute, link } from "../lib/site";
 
 interface Props {
@@ -18,17 +19,10 @@ interface Props {
   locale: AppLocale;
 }
 
-const {
-  title,
-  description,
-  image = "manual-assets/001-shell.png",
-  noindex = false,
-  home = false,
-  locale,
-} = Astro.props;
+const { title, description, image, noindex = false, home = false, locale } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
-const ogImage = absolute(image);
+const ogImage = absolute(image ?? manualAssetPath(locale, "001-shell.png"));
 const site = Astro.site ?? Astro.url;
 const alts = alternates(Astro.url.pathname);
 ---

@@ -100,8 +100,18 @@ export async function ensureDefaultLocale(): Promise<void> {
   await setAppLocale(defaultLocale);
 }
 
-/** A frontend catalogue string: `src/i18n/locales/{locale}/{namespace}.json`, dot-keyed. */
-export function uiString(locale: AppLocale, namespace: string, key: string): string {
+/**
+ * A frontend catalogue string: `src/i18n/locales/{locale}/{namespace}.json`, dot-keyed.
+ *
+ * `vars` substitutes `{{name}}` placeholders the way i18next does, so an expectation can
+ * spell out a message the app renders with values (`appearance.modeName`).
+ */
+export function uiString(
+  locale: AppLocale,
+  namespace: string,
+  key: string,
+  vars?: Record<string, string | number>,
+): string {
   const file = path.join(ROOT, "src", "i18n", "locales", locale, `${namespace}.json`);
   const catalogue = JSON.parse(readFileSync(file, "utf8")) as Record<string, unknown>;
   const value = key
@@ -113,7 +123,11 @@ export function uiString(locale: AppLocale, namespace: string, key: string): str
   if (typeof value !== "string") {
     throw new Error(`the ${locale} catalogue has no string ${namespace}:${key}`);
   }
-  return value;
+  if (!vars) return value;
+  return value.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (match, name: string) => {
+    const replacement = vars[name];
+    return replacement === undefined ? match : String(replacement);
+  });
 }
 
 /**

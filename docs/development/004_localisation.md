@@ -169,9 +169,12 @@ The Astro source is already the in-app manual. It gains i18n:
 - Help window: `open_help_window_for` opens `help/{locale}/docs/index.html`; the
   navigation guard already accepts the whole `/help/` tree. On `app:locale` the window
   swaps only the locale segment of the current path.
-- Screenshots: `npm run capture:manual` is English-locale; translated chapters reuse
-  the same images and their alt text is translated. Capturing translated UI shots is a
-  later, optional pass.
+- Screenshots: `npm run capture:manual` and `npm run capture:landing` loop every
+  supported locale. English writes the existing root paths (`docs/manual/assets/*.png`,
+  `landing/public/images/**`); other locales write `docs/manual/assets/{locale}/` and
+  `landing/public/images/{locale}/`. The manual rehype transform and landing image
+  helpers prefer the localized capture and fall back to English when it is absent, so a
+  progressive pass never leaves a broken image.
 
 ## The landing
 

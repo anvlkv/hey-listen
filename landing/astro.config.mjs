@@ -12,6 +12,7 @@ const REPO = "https://github.com/anvlkv/hey-listen";
 
 // The English tree is the source; every translated tree uses identical filenames.
 const manualDir = fileURLToPath(new URL("../docs/manual/en", import.meta.url));
+const manualAssetsDir = fileURLToPath(new URL("../docs/manual/assets", import.meta.url));
 const chapters = readdirSync(manualDir)
   .filter((file) => file.endsWith(".md") && file !== "README.md")
   .map((file) => file.replace(/\.md$/, ""));
@@ -53,7 +54,7 @@ export default defineConfig({
     // Astro 7 defaults to Sätteri. The manual needs the unified pipeline so relative
     // chapter links and screenshot paths can be rewritten for the deployed site.
     processor: unified({
-      rehypePlugins: [[rehypeDocs, { base, repo: REPO, chapters, locales }]],
+      rehypePlugins: [[rehypeDocs, { base, repo: REPO, chapters, locales, assetsDir: manualAssetsDir }]],
     }),
     shikiConfig: { theme: "github-dark" },
   },

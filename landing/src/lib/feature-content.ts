@@ -2,6 +2,7 @@ import type { AnalysisTab } from "../components/AnalysisTabs";
 import type { DeckCard } from "../components/ImageDeck";
 import type { AppLocale } from "../i18n/locales";
 import { tl, type UiKey } from "../i18n/ui";
+import { screenshotPath } from "./images";
 import { SECTION_ICON_SVG } from "./section-icons";
 import { link } from "./site";
 
@@ -19,12 +20,12 @@ const text = (locale: AppLocale, key: string) => tl(locale, key as UiKey);
 type TabId = "time" | "spectral" | "pitch" | "rhythm" | "loudness" | "perception";
 
 const TAB_IMAGES: Record<TabId, string> = {
-  time: "images/analyzers/time.png",
-  spectral: "images/analyzers/spectral.png",
-  pitch: "images/analyzers/pitch.png",
-  rhythm: "images/analyzers/rhythm.png",
-  loudness: "images/analyzers/loudness.png",
-  perception: "images/analyzers/perception.png",
+  time: "analyzers/time.png",
+  spectral: "analyzers/spectral.png",
+  pitch: "analyzers/pitch.png",
+  rhythm: "analyzers/rhythm.png",
+  loudness: "analyzers/loudness.png",
+  perception: "analyzers/perception.png",
 };
 
 export function analysisTabs(locale: AppLocale): AnalysisTab[] {
@@ -37,7 +38,7 @@ export function analysisTabs(locale: AppLocale): AnalysisTab[] {
     caveat: ["spectral", "perception"].includes(id)
       ? text(locale, `tabs.${id}.caveat`)
       : undefined,
-    image: link(TAB_IMAGES[id]),
+    image: link(screenshotPath(locale, TAB_IMAGES[id])),
     alt: text(locale, `tabs.${id}.alt`),
   }));
 }
@@ -45,10 +46,10 @@ export function analysisTabs(locale: AppLocale): AnalysisTab[] {
 type CardId = "addAudio" | "kinds" | "application" | "synth";
 
 const SOURCE_CARDS: Record<CardId, string> = {
-  addAudio: "images/sources/add-audio.png",
-  kinds: "images/sources/kinds.png",
-  application: "images/sources/application.png",
-  synth: "images/sources/synth.png",
+  addAudio: "sources/add-audio.png",
+  kinds: "sources/kinds.png",
+  application: "sources/application.png",
+  synth: "sources/synth.png",
 };
 
 function cards(
@@ -60,7 +61,7 @@ function cards(
     id,
     label: text(locale, `${group}.${id}.label`),
     caption: text(locale, `${group}.${id}.caption`),
-    image: link(image),
+    image: link(screenshotPath(locale, image)),
     alt: text(locale, `${group}.${id}.alt`),
   }));
 }
@@ -72,8 +73,8 @@ export function sourceCards(locale: AppLocale): DeckCard[] {
 /** The two export surfaces: the window's audio and the analysis result. */
 export function exportCards(locale: AppLocale): DeckCard[] {
   return cards(locale, "exports", {
-    audio: "images/export-rail.png",
-    data: "images/export-popover.png",
+    audio: "export-rail.png",
+    data: "export-popover.png",
   }).map((card) => ({
     ...card,
     background: card.id === "audio" ? "#241338" : "#1f0e33",
