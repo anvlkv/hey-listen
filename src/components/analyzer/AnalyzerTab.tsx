@@ -136,7 +136,7 @@ export default function AnalyzerTab(props: {
               icon="sliders"
               testid={`analyzer.params.${props.id}`}
             >
-              {props.params}
+              {params}
               <Hint>{t("tab.sharedInToolbar")}</Hint>
             </Popover>
           </Show>
