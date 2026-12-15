@@ -183,7 +183,7 @@ entry `run_analysis` uses — and a two-analyzer graph composes. A DOT round-tri
 
 ## M48.C — Rhai code node
 
-### C.1 — Embed Rhai
+### C.1 — Embed [Rhai](https://github.com/rhaiscript/rhai/raw/refs/heads/main/.github/skills/rhai-embedding/SKILL.md)
 
 Add `rhai` (Apache/MIT) as a dependency, sandboxed and immutable-by-default, with bounded
 loops/operations, the `grain` bytecode VM, and terminate-on-runaway hooks. Register the
