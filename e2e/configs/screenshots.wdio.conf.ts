@@ -23,6 +23,9 @@ const IMAGES_DIR = fromRoot("landing", "public", "images");
 export const config: typeof base = {
   ...base,
   specs: [fromRoot("e2e", "screenshots", "capture.spec.ts")],
+  // Capturing one locale takes a couple of minutes; the base 120 s ceiling is for an
+  // analysis test, not a full screenshot pass.
+  mochaOpts: { ...base.mochaOpts, timeout: 300_000 },
   // Keep the base behavior (kill stale apps, generate fixtures) intact, then ensure the
   // landing's image directories exist.
   onPrepare: chainedPrepare(base, async () => {

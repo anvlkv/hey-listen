@@ -67,26 +67,28 @@ export default function AnalysisTabs(props: Props) {
         </For>
       </div>
 
-      <For each={props.tabs}>
-        {(tab, index) => (
-          <section
-            class="analysis__panel"
-            role="tabpanel"
-            id={`analysis-panel-${tab.id}`}
-            aria-labelledby={`analysis-tab-${tab.id}`}
-            hidden={active() !== index()}
-          >
-            <div class="analysis__copy">
-              <h3>{tab.title}</h3>
-              <p>{tab.blurb}</p>
-              {tab.caveat && <p class="analysis__caveat">{tab.caveat}</p>}
-            </div>
-            <figure class="analysis__figure">
-              <img src={tab.image} alt={tab.alt} loading="lazy" decoding="async" />
-            </figure>
-          </section>
-        )}
-      </For>
+      <div class="analysis__panels">
+        <For each={props.tabs}>
+          {(tab, index) => (
+            <section
+              class="analysis__panel"
+              role="tabpanel"
+              id={`analysis-panel-${tab.id}`}
+              aria-labelledby={`analysis-tab-${tab.id}`}
+              hidden={active() !== index()}
+            >
+              <div class="analysis__copy">
+                <h3>{tab.title}</h3>
+                <p>{tab.blurb}</p>
+                {tab.caveat && <p class="analysis__caveat">{tab.caveat}</p>}
+              </div>
+              <figure class="analysis__figure">
+                <img src={tab.image} alt={tab.alt} loading="lazy" decoding="async" />
+              </figure>
+            </section>
+          )}
+        </For>
+      </div>
     </div>
   );
 }

@@ -8,10 +8,8 @@
  */
 import { tab } from "./selectors.ts";
 import { waitFor } from "./dom.ts";
+import { projectMenuLabel } from "./locale.ts";
 import { windowLabels } from "./windows.ts";
-
-/** The dockview context-menu item that moves a tab into its own window. */
-const POPOUT_ITEM = "Pop out to window";
 
 /** Right-click an element (the WebView won't synthesise `contextmenu` from a click). */
 export async function rightClick(selector: string, last = false): Promise<void> {
@@ -59,18 +57,19 @@ export async function popOutTab(toolId: string): Promise<string> {
   const before = new Set(await windowLabels());
   await rightClick(tab(toolId));
 
+  const itemLabel = await projectMenuLabel("popOut");
   const menu = await $(".dv-context-menu");
   await menu.waitForExist();
   const items = await menu.$$(".dv-context-menu-item");
   let popped = false;
   for (const item of items) {
-    if ((await item.getText()).trim() === POPOUT_ITEM) {
+    if ((await item.getText()).trim() === itemLabel) {
       await item.click();
       popped = true;
       break;
     }
   }
-  if (!popped) throw new Error(`the tab context menu had no "${POPOUT_ITEM}" for "${toolId}"`);
+  if (!popped) throw new Error(`the tab context menu had no "${itemLabel}" for "${toolId}"`);
 
   let label = "";
   await waitFor(async () => {

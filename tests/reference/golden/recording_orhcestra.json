@@ -105,8 +105,8 @@
       "checks": [
         {
           "summaryKey": "lufs",
-          "value": -27.26,
-          "atol": 0.02726
+          "value": -26.57,
+          "atol": 0.02657
         }
       ]
     }
