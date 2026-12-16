@@ -264,6 +264,9 @@ mod tests;
 mod tests_compare;
 
 #[cfg(test)]
+mod tests_graphs;
+
+#[cfg(test)]
 mod tests_storage;
 
 #[cfg(test)]

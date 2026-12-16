@@ -7,6 +7,7 @@ use crate::audio::analysis::WindowKind;
 use super::HeadlessSession;
 
 mod analysis;
+mod analysis_graph;
 mod audio_export;
 mod cache;
 mod channels;

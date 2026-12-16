@@ -10,6 +10,7 @@ import {
   stopMonitor,
 } from "../capture";
 import { resetGraph, setFilterEnabled } from "../graph";
+import { resetAnalysisGraph } from "../analysisGraph";
 import { resetAnnotations } from "../annotations";
 import { closeSource } from "../source";
 import { closeAllTools, refreshPoppedViews } from "../workbench";
@@ -42,6 +43,7 @@ export async function newProject(): Promise<void> {
   closeAllTools();
   resetGraph("filter");
   resetGraph("synth");
+  resetAnalysisGraph();
   resetAnalysisParams();
   resetToolOptions();
   setFilterEnabled(true);

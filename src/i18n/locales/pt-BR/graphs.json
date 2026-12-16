@@ -58,6 +58,15 @@
     "title": "Gráfico de sintetizador",
     "description": "Crie um sintetizador de fundsp e renderize-o na linha do tempo"
   },
+  "analysis": {
+    "title": "Analysis graph",
+    "description": "Compose analyzers, Rhai code, and visualizers",
+    "invalidConnection": "That connection is not valid for these ports.",
+    "typeMismatch": "Family mismatch: expected {{expected}}, got {{actual}}",
+    "run": "Run",
+    "runHint": "Run this analysis graph and open a tab for each visualizer",
+    "running": "Running…"
+  },
   "subsystem": {
     "title": "Subsistema {{label}}",
     "titleFallback": "Subsistema {{node}}",

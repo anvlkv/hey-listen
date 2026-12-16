@@ -1,13 +1,14 @@
 import "@dschz/solid-flow/styles";
-import { createEffect, createMemo, createSignal, onCleanup, Show, type JSX } from "solid-js";
+import { createEffect, createMemo, createSignal, type JSX } from "solid-js";
 import { Background, Controls, MiniMap, SolidFlow, type NodeTypes } from "@dschz/solid-flow";
 import { surplusAnchors, withDeletable } from "../lib/graph/deletable";
-import { nodeKind, type GraphScope, type NodeKindDef } from "../lib/graph";
+import { nodeKind, paletteFor, type GraphScope, type NodeKindDef } from "../lib/graph";
 import { nodeLabel } from "../state/nodeLabels";
 import { useNsT } from "../lib/i18nT";
-import { layoutGraph } from "../lib/graphLayout";
+import { GRAPH_FIT_OPTIONS } from "../lib/graphFit";
 import { bezierPoints } from "../lib/graphEdges";
 import {
+  addNode,
   clearGraphWarning,
   graphFor,
   resetNode,
@@ -26,12 +27,23 @@ import Tooltip from "./Tooltip";
 import { connectionProblem, onConnected } from "./graphEditor/connections";
 import DragPreview, { type DragPreviewState } from "./graphEditor/DragPreview";
 import GraphPalette from "./graphEditor/GraphPalette";
+import AnalysisGraphEditor from "./graphEditor/AnalysisGraphEditor";
 import { FlowBridge, type FlowApi } from "./graphEditor/flowBridge";
+import NodeContextMenu from "./graphEditor/NodeContextMenu";
+import {
+  autoLayoutFlow,
+  insideCanvas,
+  menuDismiss,
+  nodeMenuFor,
+  onCanvasPreview,
+  outsidePreview,
+  paletteDragHandlers,
+  paletteDropPoint,
+  useDragCursor,
+} from "./graphEditor/flowShared";
 import {
   canAddKind,
   canSplice,
-  DROP_NODE_HEIGHT,
-  DROP_NODE_WIDTH,
   dropTarget,
   edgeNear,
   handleCentre,
@@ -48,11 +60,31 @@ const nodeTypes = { graph: GraphNode } satisfies NodeTypes;
 const flowStyle = () => themeFlow() as JSX.CSSProperties;
 
 /**
- * The shared fundsp graph editor (`solid-flow`), used by both the filter and synth
- * tabs. The graph's node/edge stores live in `state/graph.ts`, so switching or
- * closing the tab does not lose the graph.
+ * The graph editor dispatch (M48.E): the analysis graph keeps keyed, mixed-type params
+ * and typed edges, so it renders [`AnalysisGraphEditor`](./graphEditor/AnalysisGraphEditor.tsx);
+ * the audio filter/synth/subsystem graphs keep the fundsp editor below untouched.
  */
 export default function GraphEditor(props: { graph: GraphScope; children?: JSX.Element }) {
+  // Each tab mounts one GraphEditor with a fixed scope, so the shape choice is once.
+  if (props.graph === "analysis") {
+    return <AnalysisGraphEditor>{props.children}</AnalysisGraphEditor>;
+  }
+  return (
+    <FundspGraphEditor graph={props.graph as Exclude<GraphScope, "analysis">}>
+      {props.children}
+    </FundspGraphEditor>
+  );
+}
+
+/**
+ * The shared fundsp graph editor (`solid-flow`), used by the filter, synth and subsystem
+ * tabs. The graph's node/edge stores live in `state/graph.ts`, so switching or closing
+ * the tab does not lose the graph.
+ */
+function FundspGraphEditor(props: {
+  graph: Exclude<GraphScope, "analysis">;
+  children?: JSX.Element;
+}) {
   const t = useNsT("graphs");
   // The flow instance, captured via `FlowBridge` on mount (user gestures only fire
   // after that), so nothing reactive is lost by keeping it in a plain variable.
@@ -106,98 +138,52 @@ export default function GraphEditor(props: { graph: GraphScope; children?: JSX.E
     if (!state || !rect || !api) return null;
     const ghost = { x: state.x, y: state.y };
     const label = nodeLabel(state.def.kind);
-    const inside =
-      state.x >= rect.left &&
-      state.x <= rect.right &&
-      state.y >= rect.top &&
-      state.y <= rect.bottom;
-    if (!inside) {
-      return {
-        label,
-        ghost,
-        valid: false,
-        hint: t("editor.dropOnCanvas"),
-        position: null,
-        splice: false,
-        splicePath: null,
-      };
+    if (!insideCanvas(state, rect)) {
+      return outsidePreview(label, ghost, t("editor.dropOnCanvas"));
     }
     const point = api.screenToFlowPosition({ x: state.x, y: state.y });
     const target = dropTarget(props.graph, handle(), api, state.def, point);
     if (!target) {
       // `dropTarget` refuses only an unavailable kind: a second `input`, or an `input`
       // in a synth graph.
-      return {
+      return outsidePreview(
         label,
         ghost,
-        valid: false,
-        hint:
-          state.def.kind === "input" && props.graph === "synth"
-            ? t("editor.synthNoInput")
-            : t("editor.oneInputPerGraph"),
-        position: null,
-        splice: false,
-        splicePath: null,
-      };
+        state.def.kind === "input" && props.graph === "synth"
+          ? t("editor.synthNoInput")
+          : t("editor.oneInputPerGraph"),
+      );
     }
-    const screen = api.flowToScreenPosition(target.position);
-    return {
+    return onCanvasPreview(
       label,
       ghost,
-      valid: true,
-      hint: null,
-      position: { x: screen.x - rect.left, y: screen.y - rect.top },
-      splice: target.edge != null,
-      splicePath: target.edge ? connectorPath(target.edge, rect, api) : null,
-    };
+      api,
+      rect,
+      target.position,
+      target.edge ? { path: connectorPath(target.edge, rect, api) } : null,
+    );
   });
 
-  // Mirror the drop's validity on the pointer, so an invalid drop reads as not-allowed.
-  createEffect(() => {
-    if (typeof document === "undefined") return;
-    const state = dragging() ? preview() : null;
-    document.body.style.cursor = state ? (state.valid ? "grabbing" : "not-allowed") : "";
-  });
-  onCleanup(() => {
-    if (typeof document !== "undefined") document.body.style.cursor = "";
-  });
+  useDragCursor(dragging, preview);
 
   /** The selection, but only while its node still exists and is inspectable. */
   const canAdd = (def: NodeKindDef) => canAddKind(props.graph, def);
 
   /** Add a palette node dropped at a screen point, splicing it in if near a connector. */
   function onDropPaletteNode(def: NodeKindDef, clientX: number, clientY: number) {
-    const rect = canvasEl?.getBoundingClientRect();
-    if (!flow || !rect) return;
-    const overCanvas =
-      clientX >= rect.left &&
-      clientX <= rect.right &&
-      clientY >= rect.top &&
-      clientY <= rect.bottom;
-    if (!overCanvas || !canAdd(def)) return;
+    const point = paletteDropPoint(canvasEl, flow, clientX, clientY);
+    if (!point || !flow || !canAdd(def)) return;
     clearGraphWarning();
-    placeNode(props.graph, flow, def, flow.screenToFlowPosition({ x: clientX, y: clientY }));
+    placeNode(props.graph, flow, def, point);
   }
 
   /** Lay the graph out left-to-right with dagre, then fit the canvas to it. */
   function autoLayout() {
     const api = flow;
     if (!api) return;
-    const nodes = handle().nodes;
-    const positions = layoutGraph(
-      nodes.map((node) => {
-        const measured = api.getInternalNode(node.id)?.measured;
-        return {
-          id: node.id,
-          width: measured?.width ?? DROP_NODE_WIDTH,
-          height: measured?.height ?? DROP_NODE_HEIGHT,
-        };
-      }),
-      handle().edges.map((edge) => ({ source: edge.source, target: edge.target })),
+    autoLayoutFlow(api, handle().nodes, handle().edges, (positions) =>
+      setNodesPositions(props.graph, positions),
     );
-    setNodesPositions(props.graph, positions);
-    // Let the store settle before fitting: `fitView` measures the new bounds.
-    requestAnimationFrame(() => void api.fitView({ padding: 0.12, duration: 200 }));
   }
 
   return (
@@ -225,6 +211,7 @@ export default function GraphEditor(props: { graph: GraphScope; children?: JSX.E
             colorMode={resolvedTheme()}
             style={flowStyle()}
             fitView
+            fitViewOptions={GRAPH_FIT_OPTIONS}
             minZoom={0.3}
             maxZoom={1.5}
             // Left-drag on empty canvas draws a selection box (nodes *and* connectors);
@@ -256,17 +243,10 @@ export default function GraphEditor(props: { graph: GraphScope; children?: JSX.E
               )
             }
             onNodeContextMenu={({ node, event }) => {
-              const def = nodeKind(node.data.kind);
-              // Anchors have no parameters; nothing to reset.
-              if (!def || def.params.length === 0) return;
-              event.preventDefault();
-              const rect = canvasEl?.getBoundingClientRect();
-              if (!rect) return;
-              setMenu({ id: node.id, x: event.clientX - rect.left, y: event.clientY - rect.top });
+              const open = nodeMenuFor(canvasEl, node.id, event, nodeKind, node.data.kind);
+              if (open) setMenu(open);
             }}
-            onPaneClick={() => setMenu(null)}
-            onNodeClick={() => setMenu(null)}
-            onEdgeClick={() => setMenu(null)}
+            {...menuDismiss(() => setMenu(null))}
             onDelete={({ nodes, edges }) => {
               // Mirror deletions (idempotent — the library may already have done it).
               // Undeletable nodes (`deletable: false`) are the `input` and a graph's last
@@ -294,7 +274,7 @@ export default function GraphEditor(props: { graph: GraphScope; children?: JSX.E
               setNodesPosition(props.graph, targetNode.id, { ...targetNode.position });
               // Dropping an existing node onto a connector splices it in (splitting the
               // edge), matching the palette drag-and-drop behaviour.
-              const def = nodeKind(targetNode.data.kind);
+              const def = nodeKind(targetNode.data.kind as string);
               if (!def) return;
               const measured = flow?.getInternalNode(targetNode.id)?.measured;
               const centre = {
@@ -309,46 +289,38 @@ export default function GraphEditor(props: { graph: GraphScope; children?: JSX.E
           >
             <FlowBridge ready={(api) => (flow = api)} />
             <GraphPalette
-              graph={props.graph}
+              groups={() =>
+                paletteFor(props.graph).map((group) => ({
+                  category: group.category,
+                  title: t(`categories.${group.category}`),
+                  kinds: group.kinds,
+                }))
+              }
+              labelOf={(def) => nodeLabel(def.kind)}
+              hintOf={(def) => def.hint}
+              kindOf={(def) => def.kind}
               canAdd={canAdd}
+              onAdd={(def) => addNode(props.graph, def)}
               onDrop={onDropPaletteNode}
-              onDragMove={(def, x, y) => setDrag({ def, x, y })}
-              onDraggingChange={(kind) => {
-                // The canvas box cannot move during a pointer drag, so measure it once
-                // here instead of on every pointer move (and keep the preview's memo to
-                // one signal write per move).
-                if (kind != null) setCanvasRect(canvasEl?.getBoundingClientRect() ?? null);
-                setDragging(kind);
-                if (kind == null) setDrag(null);
-              }}
+              {...paletteDragHandlers<NodeKindDef>(
+                () => canvasEl,
+                setCanvasRect,
+                setDragging,
+                setDrag,
+              )}
             />
             <DragPreview state={preview()} />
             <Background variant="dots" />
             <Controls position="top-right" />
             <MiniMap />
           </SolidFlow>
-          <Show when={menu()}>
-            {(current) => (
-              <div
-                class="graph-node-menu"
-                role="menu"
-                style={{ left: `${current().x}px`, top: `${current().y}px` }}
-              >
-                <button
-                  type="button"
-                  role="menuitem"
-                  class="graph-node-menu-item"
-                  data-testid="graph.node.reset"
-                  onClick={() => {
-                    resetNode(props.graph, current().id);
-                    setMenu(null);
-                  }}
-                >
-                  {t("editor.resetNode")}
-                </button>
-              </div>
-            )}
-          </Show>
+          <NodeContextMenu
+            menu={menu()}
+            testId="graph.node.reset"
+            label={t("editor.resetNode")}
+            onReset={(id) => resetNode(props.graph, id)}
+            onClose={() => setMenu(null)}
+          />
         </div>
       </div>
     </div>

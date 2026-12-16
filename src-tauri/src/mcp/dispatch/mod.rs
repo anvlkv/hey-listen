@@ -21,6 +21,7 @@
 //! headless project-file tools, [`cache`] the reused analyzer results, and [`tests`]
 //! covers the table.
 
+mod analysis_graph;
 mod args;
 mod audio_export;
 mod cache;
@@ -39,8 +40,9 @@ use std::collections::HashMap;
 use serde_json::{json, Value};
 
 use crate::audio::analysis::{SharedParams, ToolOptions};
+use crate::audio::analysis_graph::AnalysisGraphSpec;
 use crate::audio::analyzers::{self, AnalyzerId};
-use crate::audio::graph::{self, GraphSpec};
+use crate::audio::graph::GraphSpec;
 use crate::project::{SourceKind, SourceStorage, StoredResult};
 use crate::state::WindowState;
 
@@ -59,6 +61,9 @@ pub struct HeadlessSession {
     view: (f64, f64),
     /// The last synth graph rendered (so a second `render_synth` can reuse it).
     synth: Option<GraphSpec>,
+    /// The installed analysis graph (M48.E). Saved as `LAYOUT.graphs.analysis` and read
+    /// back by `get_graph { graph: "analysis" }` / `run_analysis_graph`.
+    analysis: Option<AnalysisGraphSpec>,
     /// The file the current source was decoded from (for a project `SOURCE` section).
     source_path: Option<String>,
     /// What kind of source the session holds (for exports / a project `SOURCE` section).
@@ -88,6 +93,7 @@ impl Default for HeadlessSession {
             window: (0.0, 0.0),
             view: (0.0, 0.0),
             synth: None,
+            analysis: None,
             source_path: None,
             source_kind: SourceKind::File,
             source_storage: SourceStorage::Embedded,
@@ -125,14 +131,10 @@ impl HeadlessSession {
             }
             "render_synth" => self.render_synth(&args),
             "get_graph" => self.get_graph(&args),
-            "list_nodes" => Ok(graph::list_json()),
-            "get_node" => {
-                let kind = args
-                    .get("kind")
-                    .and_then(Value::as_str)
-                    .ok_or("`kind` is required")?;
-                graph::detail_json(kind).ok_or_else(|| format!("unknown node kind: {kind}"))
-            }
+            "list_nodes" => self.list_nodes(&args),
+            "get_node" => self.get_node(&args),
+            "set_analysis_graph" => self.set_analysis_graph(&args),
+            "run_analysis_graph" => self.run_analysis_graph(&args),
             "save_project" => self.save_project(&args),
             "open_project" => self.open_project(&args),
             "new_project" => self.new_project(),

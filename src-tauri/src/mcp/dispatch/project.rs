@@ -18,6 +18,7 @@ use std::path::Path;
 use serde_json::{json, Map, Value};
 
 use crate::audio::analysis::{canonical_option_key, ToolOptions};
+use crate::audio::analysis_graph::AnalysisGraphSpec;
 use crate::audio::analyzers::ToolId;
 use crate::project::{
     read_project, write_project_atomic, AnalysisSetup, AnalysisWindow, Annotation, SaveProject,
@@ -119,8 +120,13 @@ impl HeadlessSession {
                 created_ms: None,
                 source,
                 setup,
-                // No Workbench in headless mode; leave the layout empty.
-                layout: json!({ "dockview": Value::Null, "graphs": {}, "popouts": [] }),
+                // No Workbench in headless mode; only the installed analysis graph is
+                // persisted (`LAYOUT.graphs.analysis`, M48.E.2).
+                layout: json!({
+                    "dockview": Value::Null,
+                    "graphs": self.layout_graphs(),
+                    "popouts": [],
+                }),
                 results: self.results.clone(),
                 annotations,
                 compare: self.state.saved_comparisons(),
@@ -158,6 +164,15 @@ impl HeadlessSession {
         });
         self.state.audio.set_source(pcm);
         self.state.audio.set_filter(None);
+        // The saved analysis graph lives in `LAYOUT.graphs.analysis` (M48.E.2).
+        self.analysis = loaded
+            .layout
+            .get("graphs")
+            .and_then(|graphs| graphs.get("analysis"))
+            .filter(|value| !value.is_null())
+            .map(|value| serde_json::from_value::<AnalysisGraphSpec>(value.clone()))
+            .transpose()
+            .map_err(|err| format!("invalid LAYOUT.graphs.analysis: {err}"))?;
         // The loaded project's saved comparisons (M25.C) become the session's snapshots;
         // headless has no compare view, but a later save keeps them.
         self.state.replace_saved_comparisons(loaded.compare.clone());
@@ -219,6 +234,7 @@ impl HeadlessSession {
         self.window = (0.0, 0.0);
         self.view = (0.0, 0.0);
         self.synth = None;
+        self.analysis = None;
         self.source_path = None;
         self.source_kind = SourceKind::File;
         self.source_storage = SourceStorage::Embedded;
@@ -228,6 +244,14 @@ impl HeadlessSession {
         self.open_tools.clear();
         self.name.clear();
         Ok(self.get_state())
+    }
+
+    /// The `LAYOUT.graphs` map: the installed analysis graph when there is one.
+    fn layout_graphs(&self) -> Value {
+        match &self.analysis {
+            Some(spec) => json!({ "analysis": spec }),
+            None => json!({}),
+        }
     }
 
     /// The `SETUP` section for the current session.

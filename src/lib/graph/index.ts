@@ -19,5 +19,5 @@ export {
   paletteFor,
   portLabel,
 } from "./palette";
-export { fromSpec, handlePort, toSpec } from "./spec";
+export { fromSpec, handlePort, reachesVia, toSpec } from "./spec";
 export { graphThumbnail } from "./thumbnail";

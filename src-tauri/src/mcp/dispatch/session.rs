@@ -128,7 +128,10 @@ impl HeadlessSession {
             .and_then(Value::as_str)
             .ok_or("`graph` is required")?
             .parse::<ToolId>()
-            .map_err(|_| "`graph` must be `filter` or `synth`".to_string())?;
+            .map_err(|_| "`graph` must be `filter`, `synth` or `analysis`".to_string())?;
+        if graph == ToolId::Analysis {
+            return self.get_analysis_graph();
+        }
         let spec = match graph {
             ToolId::Filter => self
                 .state

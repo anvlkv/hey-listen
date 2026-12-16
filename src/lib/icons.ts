@@ -117,10 +117,11 @@ export const VIEW_ICONS: Record<AnalyzerView["kind"], IconName> = {
   masking: "chart-line",
 };
 
-/** The icon for the two graph editors (a Sidebar row). */
-export const GRAPH_ICONS: Record<"filter" | "synth", IconName> = {
+/** The icon for the graph editors (a Sidebar row). */
+export const GRAPH_ICONS: Record<"filter" | "synth" | "analysis", IconName> = {
   filter: "filter",
   synth: "wand-magic-sparkles",
+  analysis: "diagram-project",
 };
 
 /**

@@ -239,20 +239,8 @@ impl UiWindow {
         let fallback = compare::source_shape(state)
             .map(|shape| shape.duration)
             .unwrap_or(0.0);
-        let timeline = ui.get("timeline");
-        let start = timeline
-            .and_then(|value| value.get("windowStart"))
-            .and_then(Value::as_f64)
-            .unwrap_or(0.0);
-        let end = timeline
-            .and_then(|value| value.get("windowEnd"))
-            .and_then(Value::as_f64)
-            .filter(|end| *end > start)
-            .unwrap_or(fallback);
-        Self {
-            start: start.max(0.0),
-            end: end.max(start),
-        }
+        let (start, end) = crate::audio::analysis::setup::ui_window(ui, fallback);
+        Self { start, end }
     }
 
     fn span(&self) -> Span {

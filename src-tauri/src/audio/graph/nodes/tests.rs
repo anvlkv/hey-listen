@@ -186,19 +186,5 @@ fn anchor_kinds_keep_their_expected_shape() {
 /// `src/bindings/nodeCatalog.json` (ts-rs cannot export values, only types).
 #[test]
 fn export_node_catalog() {
-    let mut dir = std::path::PathBuf::from(
-        std::env::var("TS_RS_EXPORT_DIR").unwrap_or_else(|_| "src/bindings".to_string()),
-    );
-    if dir.is_relative() {
-        // `.cargo/config.toml` sets this relative to the repo root; ts-rs and cargo
-        // tests may run from `src-tauri/`.
-        dir = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .parent()
-            .expect("repo root")
-            .join(dir);
-    }
-    std::fs::create_dir_all(&dir).expect("bindings dir");
-    let path = dir.join("nodeCatalog.json");
-    let text = serde_json::to_string_pretty(all()).expect("catalog json");
-    std::fs::write(&path, format!("{text}\n")).expect("write node catalog");
+    crate::audio::test_support::write_binding("nodeCatalog.json", &all());
 }

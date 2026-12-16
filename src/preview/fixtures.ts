@@ -154,7 +154,7 @@ async function show(fixture: string) {
     await openCompare(fixture === "compare" ? "levels" : "frameRms");
     return;
   }
-  if (fixture === "filter" || fixture === "synth") {
+  if (fixture === "filter" || fixture === "synth" || fixture === "analysis") {
     await whenDockReady();
     await openTool(fixture);
     return;

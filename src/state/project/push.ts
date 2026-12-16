@@ -7,6 +7,7 @@ import { applySharedParams, sharedParams } from "../analysis";
 import { loadToolOptions, toolOptions } from "../analyzer";
 import { annotations, replaceAnnotations } from "../annotations";
 import { filterEnabled, graphLayout, loadGraph, setFilterEnabled } from "../graph";
+import { analysisGraphLayout, loadAnalysisGraph } from "../analysisGraph";
 import { resetSystems } from "../workbench";
 import { source, sourceRevision } from "../source";
 import { sourceStorage } from "../sourceStorage";
@@ -107,6 +108,7 @@ function applyRestore(snapshot: ProjectSnapshot) {
   resetSystems("synth");
   loadGraph("filter", layout?.graphs?.filter);
   loadGraph("synth", layout?.graphs?.synth);
+  loadAnalysisGraph(layout?.graphs?.analysis);
   setFilterEnabled(snapshot.setup.filterEnabled);
   applySharedParams(snapshot.setup.shared);
   loadToolOptions(snapshot.setup.toolOptions);
@@ -156,7 +158,7 @@ function trackProjectState() {
   projectDisplayName();
   sharedParams();
   JSON.stringify(toolOptions);
-  JSON.stringify([graphLayout("filter"), graphLayout("synth")]);
+  JSON.stringify([graphLayout("filter"), graphLayout("synth"), analysisGraphLayout()]);
   filterEnabled();
   annotations();
   windowStart();

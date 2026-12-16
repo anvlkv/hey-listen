@@ -19,6 +19,7 @@
 /// cloned into each enum. Two leading slots tune it: the extra derives (a **catalog**
 /// id derives `serde`; a **wire** id hand-writes it so `postcard` stores the string —
 /// see `wire_id!` in [`id`]) and any attribute that must accompany them.
+#[macro_export]
 macro_rules! id_enum {
     (
         [$($extra_derive:path),*]
@@ -107,6 +108,24 @@ pub fn title(id: AnalyzerId) -> Option<&'static str> {
         .iter()
         .find(|analyzer| analyzer.id == id)
         .map(|analyzer| analyzer.title)
+}
+
+pub use options::OptionInfo;
+
+/// The per-tool engine-option metadata declared for `id` (the one source of truth
+/// the analysis node catalog reuses).
+pub fn options_for(id: AnalyzerId) -> &'static [OptionInfo] {
+    options::options_for(id)
+}
+
+/// The unit an option key is measured in (derived from its canonical key).
+pub fn option_unit(key: &str) -> Option<&'static str> {
+    options::option_unit(key)
+}
+
+/// The UI step for an option key, matched to its scale.
+pub fn option_step(key: &str) -> f64 {
+    options::option_step(key)
 }
 
 /// A tool's compact option map: canonical camelCase keys to their defaults.

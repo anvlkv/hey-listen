@@ -1,0 +1,150 @@
+/* Analysis graph editor (M48.E): nodes, keyed params, Rhai fields and edge legend. */
+.analysis-palettes-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+  height: 100%;
+}
+
+.analysis-palettes-row .graph-palette {
+  min-height: 0;
+}
+
+.analysis-node {
+  min-width: 170px;
+  max-width: 280px;
+}
+
+.analysis-node .graph-port {
+  white-space: nowrap;
+}
+
+.analysis-params {
+  margin-top: 6px;
+}
+
+.analysis-params-summary {
+  font-size: 0.625rem;
+  color: var(--fg-muted);
+  cursor: pointer;
+}
+
+.analysis-params-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 180px;
+  margin-top: 4px;
+  padding-right: 2px;
+  overflow: auto;
+}
+
+.analysis-param {
+  gap: 4px;
+}
+
+.analysis-param .graph-param-label {
+  max-width: 84px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.analysis-param select.graph-param-input {
+  width: 82px;
+}
+
+.analysis-checkbox {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--accent);
+}
+
+.analysis-rhai {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.analysis-rhai-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.analysis-rhai-editor {
+  height: 150px;
+  min-height: 80px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+}
+
+.analysis-rhai-outputs {
+  width: 100%;
+  min-width: 160px;
+  height: auto;
+  font-family: ui-monospace, monospace;
+  resize: vertical;
+}
+
+.analysis-edge-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
+  font-size: 0.625rem;
+  color: var(--fg-muted);
+  background: var(--overlay-94);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.analysis-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.analysis-legend-label {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.analysis-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.analysis-legend-swatch {
+  width: 10px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.analysis-legend-line {
+  flex: none;
+}
+
+/* Rhai code editor host (M48.C.3) — CodeMirror fills the panel. */
+.rhai-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rhai-editor .cm-editor {
+  flex: 1;
+  min-height: 0;
+}
+
+.rhai-editor .cm-scroller {
+  min-height: 0;
+}

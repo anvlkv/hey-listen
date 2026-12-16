@@ -128,7 +128,7 @@ export default function CommandPalette() {
   // Sections keep their fixed order (Commands, Tools, Open tabs) and are ranked
   // independently; `start` is the row's index in the flattened highlight order.
   const localize = (id: ToolId): ToolText => {
-    if (id === "filter" || id === "synth") {
+    if (id === "filter" || id === "synth" || id === "analysis") {
       const tool = TOOLS.find((entry) => entry.id === id)!;
       return { title: tool.title, description: tool.description, category: t("palette.graph") };
     }

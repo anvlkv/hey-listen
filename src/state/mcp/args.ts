@@ -87,7 +87,7 @@ export function analyzerId(args: Args) {
 const TOOL_IDS = TOOLS.map((tool) => tool.id);
 
 export function toolId(id: string): ToolId {
-  if (id !== "filter" && id !== "synth" && !isAnalyzerId(id)) {
+  if (id !== "filter" && id !== "synth" && id !== "analysis" && !isAnalyzerId(id)) {
     throw new Error(`unknown tool: ${id}${didYouMean(id, TOOL_IDS)}`);
   }
   return id as ToolId;
@@ -107,10 +107,10 @@ export function rangeArg(value: unknown): AnalysisWindow | null {
   return { startSecs: num(object, "startSecs"), endSecs: num(object, "endSecs") };
 }
 
-export function graphKind(args: Args): "filter" | "synth" {
+export function graphKind(args: Args): "filter" | "synth" | "analysis" {
   const graph = str(args, "graph");
-  if (graph !== "filter" && graph !== "synth") {
-    throw new Error(`\`graph\` must be "filter" or "synth"`);
+  if (graph !== "filter" && graph !== "synth" && graph !== "analysis") {
+    throw new Error(`\`graph\` must be "filter", "synth" or "analysis"`);
   }
   return graph;
 }

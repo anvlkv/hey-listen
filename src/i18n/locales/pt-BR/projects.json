@@ -422,7 +422,10 @@
     "follow": "Acompanhar as ações do agente",
     "followHint": "Exibir as ações do agente nesta janela (desativado = uma sessão isolada, sem interface gráfica)",
     "hintBridge": "Acessa o aplicativo em execução; as ações do agente acompanham a janela (o botão “Seguir” acima).",
-    "hintHeadless": "Um servidor sem interface gráfica (adicione --follow para obter um rastreamento no console)."
+    "hintHeadless": "Um servidor sem interface gráfica (adicione --follow para obter um rastreamento no console).",
+    "installSkills": "Install skills",
+    "skillsInstalled": "Copied {{skills}} skills to {{destination}}.",
+    "skillsFailed": "Could not copy the skills: {{message}}"
   },
   "appearance": {
     "label": "Aparência",

@@ -1,8 +1,8 @@
 {
   "context_servers": {
-    "hey-listen": {
-      "command": "/Applications/Hey Listen.app/Contents/MacOS/hey-listen",
-      "args": ["--mcp"]
+    "hey-listen-dev": {
+      "command": "/Volumes/Development/hey-listen/src-tauri/target/debug/heylisten-mcp",
+      "args": []
     }
   },
   // Zed's bundled ESLint server (vscode-eslint) otherwise reports "File ignored

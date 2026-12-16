@@ -37,7 +37,7 @@ pub struct GraphNode {
 }
 
 /// One directed connection between two nodes' ports.
-#[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub struct GraphEdge {

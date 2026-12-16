@@ -1,0 +1,90 @@
+import type { AnalysisNodeDef } from "../../bindings/AnalysisNodeDef";
+import type { JsonValue } from "../../bindings/serde_json/JsonValue";
+import { isAnalyzerId } from "../../state/analyzer/lookup";
+import { ANALYZER_SECTIONS } from "../../state/analyzer/defs";
+import { ANALYSIS_NODE_KINDS } from "./catalog";
+import { RHAI_SNIPPETS, rhaiSnippetParams } from "./snippets";
+import { visualizerKindOf } from "./visualizerFields";
+
+/**
+ * The analysis editor's three palettes (M48.E): **analyzers** (grouped by Sidebar
+ * `Section`), **code** (the `rhai` kind plus its built-in snippet presets), and
+ * **visualizers** (every `viz:*` sink). The node list is derived from the generated
+ * catalog, never restated here.
+ */
+
+export interface AnalysisPaletteEntry {
+  /** Stable palette id (the node kind, or `rhai:<snippet>` for a snippet preset). */
+  id: string;
+  /** The node kind created on click or drop. */
+  kind: string;
+  label: string;
+  hint: string;
+  /** Initial params for the created node; absent uses the kind's catalog defaults. */
+  params?: Record<string, JsonValue>;
+}
+
+export interface AnalysisPaletteGroup {
+  category: string;
+  title: string;
+  kinds: AnalysisPaletteEntry[];
+}
+
+export interface AnalysisPalette {
+  id: "analyzers" | "code" | "visualizers";
+  title: string;
+  groups: AnalysisPaletteGroup[];
+}
+
+const RHAI_KIND = "rhai";
+
+function entryOf(def: AnalysisNodeDef): AnalysisPaletteEntry {
+  return { id: def.kind, kind: def.kind, label: def.label, hint: def.hint };
+}
+
+function codeEntries(): AnalysisPaletteEntry[] {
+  const entries: AnalysisPaletteEntry[] = [];
+  const rhai = ANALYSIS_NODE_KINDS.find((def) => def.kind === RHAI_KIND);
+  if (rhai) entries.push(entryOf(rhai));
+  for (const snippet of RHAI_SNIPPETS) {
+    entries.push({
+      id: `${RHAI_KIND}:${snippet.id}`,
+      kind: RHAI_KIND,
+      label: snippet.label,
+      hint: snippet.hint,
+      params: rhaiSnippetParams(snippet),
+    });
+  }
+  return entries;
+}
+
+/** The analyzer nodes grouped by Sidebar section, in sidebar order. */
+function analyzerGroups(): AnalysisPaletteGroup[] {
+  const analyzers = ANALYSIS_NODE_KINDS.filter((def) => isAnalyzerId(def.kind));
+  return ANALYZER_SECTIONS.map((section) => ({
+    category: section.id,
+    title: section.title,
+    kinds: analyzers.filter((def) => def.category === section.id).map(entryOf),
+  })).filter((group) => group.kinds.length > 0);
+}
+
+/** The visualizer sink nodes (flat — they have no section). */
+function visualizerGroups(): AnalysisPaletteGroup[] {
+  const visualizers = ANALYSIS_NODE_KINDS.filter((def) => visualizerKindOf(def.kind) !== null).map(
+    entryOf,
+  );
+  return [{ category: "charts", title: "Charts", kinds: visualizers }];
+}
+
+/** The three palettes, left to right: analyzers, code, visualizers. */
+export function analysisPalettes(): AnalysisPalette[] {
+  return [
+    { id: "analyzers", title: "Analyzers", groups: analyzerGroups() },
+    {
+      id: "code",
+      title: "Code",
+      groups: [{ category: "code", title: "Code", kinds: codeEntries() }],
+    },
+    { id: "visualizers", title: "Visualizers", groups: visualizerGroups() },
+  ];
+}

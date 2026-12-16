@@ -156,7 +156,7 @@ fn validate_label(node: &str, def: &NodeDef, raw: &str) -> Result<(), GraphError
     }
 }
 
-fn flatten<'a>(stmt: &'a NodeStmt<(&'a str, &'a str)>) -> Vec<(&'a str, &'a str)> {
+pub(crate) fn flatten<'a>(stmt: &'a NodeStmt<(&'a str, &'a str)>) -> Vec<(&'a str, &'a str)> {
     stmt.attr
         .as_ref()
         .map(|list| {
@@ -169,7 +169,7 @@ fn flatten<'a>(stmt: &'a NodeStmt<(&'a str, &'a str)>) -> Vec<(&'a str, &'a str)
 }
 
 /// Expand one edge statement (including `a -> b -> c` chains) into pairs.
-pub(super) fn edge_chain(
+pub(crate) fn edge_chain(
     stmt: &EdgeStmt<(&str, &str)>,
 ) -> Result<Vec<(NodeID, NodeID)>, GraphError> {
     let from = match &stmt.from {

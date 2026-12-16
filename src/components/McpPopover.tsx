@@ -5,10 +5,12 @@ import Hint from "./Hint";
 import Icon from "./Icon";
 import Popover from "./Popover";
 import Tooltip from "./Tooltip";
+import { errorMessage } from "../lib/ipc";
 import { useNsT } from "../lib/i18nT";
 import {
   DEFAULT_MCP_PORT,
   copyText,
+  installSkills,
   mcpBusy,
   mcpEffectivePort,
   mcpEndpoint,
@@ -36,6 +38,11 @@ export default function McpPopover() {
   const [portDraft, setPortDraft] = createSignal("");
   const [entry, setEntry] = createSignal<McpEntry>("bridge");
   const [copied, setCopied] = createSignal(false);
+  const [skillsBusy, setSkillsBusy] = createSignal(false);
+  const [skillsDone, setSkillsDone] = createSignal<{ skills: number; destination: string } | null>(
+    null,
+  );
+  const [skillsError, setSkillsError] = createSignal<string | null>(null);
   let copiedTimer: number | undefined;
   let portInput!: HTMLInputElement;
 
@@ -83,6 +90,21 @@ export default function McpPopover() {
       copiedTimer = window.setTimeout(() => setCopied(false), 1400);
     } catch (err) {
       console.error("could not copy the MCP config", err);
+    }
+  }
+
+  async function install() {
+    setSkillsBusy(true);
+    setSkillsError(null);
+    setSkillsDone(null);
+    try {
+      const result = await installSkills();
+      if (!result) return; // picker cancelled
+      setSkillsDone({ skills: result.skills, destination: result.destination });
+    } catch (err) {
+      setSkillsError(errorMessage(err));
+    } finally {
+      setSkillsBusy(false);
     }
   }
 
@@ -206,6 +228,30 @@ export default function McpPopover() {
           <Icon name={copied() ? "check" : "copy"} />
           {copied() ? t("mcp.copied") : t("mcp.copy")}
         </Button>
+        <Button
+          class="toolbar-btn icon-label"
+          disabled={skillsBusy()}
+          onClick={() => void install()}
+          data-testid="mcp.installSkills"
+        >
+          <Icon name="folder-open" />
+          {t("mcp.installSkills")}
+        </Button>
+        <Show when={skillsError()}>
+          <div class="mcp-error" data-testid="mcp.skills.error">
+            {t("mcp.skillsFailed", { message: skillsError()! })}
+          </div>
+        </Show>
+        <Show when={skillsDone()}>
+          {(done) => (
+            <div class="mcp-note" data-testid="mcp.skills.done">
+              {t("mcp.skillsInstalled", {
+                skills: done().skills,
+                destination: done().destination,
+              })}
+            </div>
+          )}
+        </Show>
         <Hint>{entry() === "bridge" ? t("mcp.hintBridge") : t("mcp.hintHeadless")}</Hint>
       </div>
     </Popover>

@@ -24,19 +24,8 @@ import {
   stopCapture,
   type SourceChoice,
 } from "../capture";
-import {
-  filterEnabled,
-  filterError,
-  flushFilterGraph,
-  graphLayout,
-  loadGraph,
-  loadSpec,
-  setFilterEnabled,
-  type GraphLayout,
-} from "../graph";
-import { resetSystems } from "../workbench";
-import { NODE_KINDS, toSpec } from "../../lib/graph";
-import { graphSpecArg } from "./graphArgs";
+import { loadSpec } from "../graph";
+import * as graphs from "./graphs";
 import {
   createAnnotation,
   deleteAnnotation,
@@ -80,8 +69,6 @@ import {
   applyPid,
   analyzerId,
   asArgs,
-  bool,
-  graphKind,
   num,
   optionalBool,
   optionalNum,
@@ -97,6 +84,7 @@ import {
 import { getState, annotationSummary, sourceSummary } from "./inspect";
 import { exportAudio, exportFormat, exportFormats, exportTools } from "./export";
 import { compareAnalysis } from "./compare";
+import { graphSpecArg } from "./graphArgs";
 
 /** Dispatch one tool by name. Throws (bubbled to the agent) on failure. */
 export async function run(tool: string, args: Args, target?: string): Promise<unknown> {
@@ -194,28 +182,19 @@ export async function run(tool: string, args: Args, target?: string): Promise<un
 
     // --- graphs -------------------------------------------------------------
     case "list_nodes":
-      return NODE_KINDS;
+      return graphs.listNodes(args);
     case "get_node":
-      return invoke<Record<string, unknown>>("graph_node_detail", { kind: str(args, "kind") });
-    case "get_graph": {
-      const graph = graphKind(args);
-      const layout = deepClone(graphLayout(graph));
-      const dot = await invoke<string>("graph_dot", { spec: toSpec(layout.nodes, layout.edges) });
-      return { graph, layout, dot };
-    }
-    case "set_filter_graph": {
-      const spec = await graphSpecArg(args);
-      resetSystems("filter");
-      if (spec?.nodes.length) loadSpec("filter", spec);
-      else if ("graph" in args) loadGraph("filter", undefined);
-      if ("enabled" in args) setFilterEnabled(bool(args, "enabled"));
-      await flushFilterGraph();
-      return { enabled: filterEnabled(), error: filterError() };
-    }
+      return graphs.getNode(args);
+    case "get_graph":
+      return graphs.getGraph(args);
+    case "set_filter_graph":
+      return graphs.setFilterGraph(args);
     case "set_synth_graph":
-      resetSystems("synth");
-      loadGraph("synth", asArgs(args.graph) as Partial<GraphLayout>);
-      return { layout: deepClone(graphLayout("synth")) };
+      return graphs.setSynthGraph(args);
+    case "set_analysis_graph":
+      return graphs.setAnalysisGraph(args);
+    case "run_analysis_graph":
+      return graphs.runAnalysisGraph(args);
     // --- playback -----------------------------------------------------------
     case "preview": {
       const startArg = optionalNum(args, "start");

@@ -31,6 +31,10 @@ strum = { version = "0.28", features = ["derive"] }
 tauri-plugin-cli = "2"
 # `platform-windows` is turned on by the windows target table below.
 tauri-plugin-prevent-default = "6"
+# The analysis-graph transform tier (M48.C): a sandboxed, immutable-by-default script
+# engine. `grain` is the bytecode VM; `sync` makes the engine `Send + Sync` so one
+# configured engine can live in a `OnceLock`.
+rhai = { version = "1", features = ["grain", "sync"] }
 
 [package]
 name = "hey-listen"
@@ -96,6 +100,7 @@ strum.workspace = true
 flexaudio = "0.8"                                    # capture: mic / system / process / mix
 symphonia = { version = "0.6", features = ["all"] }  # decode audio files (demux + decode)
 fundsp = "0.23"                                      # audio nets: filtering and synthesis
+rhai.workspace = true                                # analysis-graph Rhai transform nodes (M48.C)
 # DOT text for the filter/synth graphs (ADR-36, M39). `dot-parser` is the parse/emit
 # boundary: its AST keeps the `node:port` reference that a higher-level graph conversion
 # would drop.

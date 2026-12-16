@@ -62,17 +62,22 @@ pub(super) fn tools() -> Vec<Value> {
             "get_graph",
             "Get graph",
             ToolClass::OBSERVE,
-            "Read a graph editor (`filter` or `synth`) back as **DOT** — the canonical text \
-             form — plus, in the app, the editor layout. `GraphSpec → DOT → GraphSpec` is \
-             identity — edge port names are quoted (`lp:\"cut\"`) — so edit the text and send \
-             it back with `set_filter_graph` / `render_synth`. The response's `warnings` array \
-             flags an output with no input and a node that never reaches an output.",
+            "Read a graph editor (`filter`, `synth` or `analysis`) back as **DOT** — the \
+             canonical text form — plus, in the app, the editor layout. `GraphSpec → DOT → \
+             GraphSpec` is identity — edge port names are quoted (`lp:\"cut\"`) — so edit the \
+             text and send it back with `set_filter_graph` / `render_synth` / \
+             `set_analysis_graph`. The response's `warnings` array flags an output with no \
+             input and a node that never reaches an output (analysis graphs report `[]`).",
             json!({
                 "type": "object",
                 "properties": {
                     "graph": {
                         "type": "string",
-                        "enum": [ToolId::Filter.as_ref(), ToolId::Synth.as_ref()],
+                        "enum": [
+                            ToolId::Filter.as_ref(),
+                            ToolId::Synth.as_ref(),
+                            ToolId::Analysis.as_ref(),
+                        ],
                     },
                 },
                 "required": ["graph"],
@@ -83,15 +88,23 @@ pub(super) fn tools() -> Vec<Value> {
             "list_nodes",
             "List nodes",
             ToolClass::OBSERVE,
-            "List the filter/synth node catalog: kind, label, category, port names, param \
-             specs (key/default/min/max/step/unit) and hint. One Rust table feeds this, the \
-             DOT parser and the editor palette, so a port or key you see here is the one DOT \
-             accepts. An edge port whose name begins with a compass letter (`cut`, `center`, \
-             `coef`) **must be quoted**: `a -> lp:\"cut\"` — unquoted, the parser reads the \
-             leading letter as a compass point.",
+            "List a node catalog: kind, label, category, port names, param specs \
+             (key/default/min/max/step/unit) and hint. Omit `graph` for the filter/synth \
+             catalog; pass `graph: \"analysis\"` for the analysis-graph catalog (analyzers, \
+             the `rhai` code node, and `viz:*` visualizer sinks). One Rust table feeds each \
+             catalog, the DOT parser and the editor palette, so a port or key you see here is \
+             the one DOT accepts. An audio edge port whose name begins with a compass letter \
+             (`cut`, `center`, `coef`) **must be quoted**: `a -> lp:\"cut\"` — unquoted, the \
+             parser reads the leading letter as a compass point.",
             json!({
                 "type": "object",
-                "properties": {},
+                "properties": {
+                    "graph": {
+                        "type": "string",
+                        "enum": [ToolId::Analysis.as_ref()],
+                        "description": "Omit for the filter/synth catalog; `analysis` lists the analysis-graph node kinds.",
+                    },
+                },
                 "additionalProperties": false,
             }),
         ),
@@ -103,11 +116,17 @@ pub(super) fn tools() -> Vec<Value> {
              the record label naming each port and every parameter at its default. The \
              skeleton is the **node only** (no edges), so any edge you author must quote a port \
              whose name begins with a compass letter (`cut`, `center`, `coef`): \
-             `a -> lp:\"cut\"`.",
+             `a -> lp:\"cut\"`. Pass `graph: \"analysis\"` to look up an analysis-graph kind \
+             (an analyzer id, `rhai`, or a `viz:*` sink).",
             json!({
                 "type": "object",
                 "properties": {
                     "kind": { "type": "string", "description": "A node kind from list_nodes." },
+                    "graph": {
+                        "type": "string",
+                        "enum": [ToolId::Analysis.as_ref()],
+                        "description": "Omit for the filter/synth catalog; `analysis` looks up the analysis-graph catalog.",
+                    },
                 },
                 "required": ["kind"],
                 "additionalProperties": false,
@@ -128,6 +147,53 @@ pub(super) fn tools() -> Vec<Value> {
                     "graph": { "type": ["string", "object", "null"], "description": "DOT text (canonical), a legacy JSON GraphSpec, or null/empty to clear." },
                     "graphFile": { "type": "string", "description": "Path to a .dot / .gv (or legacy .json) graph file." },
                     "enabled": { "type": "boolean", "description": "Whether the filter is applied to preview/analysis." },
+                },
+                "additionalProperties": false,
+            }),
+        ),
+        tool(
+            "set_analysis_graph",
+            "Set analysis graph",
+            ToolClass::SETTINGS,
+            "Install (or clear) the analysis graph. Send `graph` as a **DOT string** (the \
+             canonical form; `get_graph { graph: \"analysis\" }` reads it back) or a legacy \
+             JSON `AnalysisGraphSpec`, or `graphFile` for a `.dot` / `.gv` / `.json` path. \
+             The graph is validated at install (kinds, params, edges, ports, edge types) so an \
+             invalid graph is rejected. `graph: null` or an empty graph clears it. It saves as \
+             `LAYOUT.graphs.analysis` and runs headless with `run_analysis_graph`.",
+            json!({
+                "type": "object",
+                "properties": {
+                    "graph": { "type": ["string", "object", "null"], "description": "DOT text (canonical), a legacy JSON AnalysisGraphSpec, or null to clear." },
+                    "graphFile": { "type": "string", "description": "Path to a .dot / .gv (or legacy .json) analysis graph file." },
+                },
+                "additionalProperties": false,
+            }),
+        ),
+        tool(
+            "run_analysis_graph",
+            "Run analysis graph",
+            ToolClass::COMPUTE,
+            "Compute an analysis graph over the current source + analysis window (no \
+             visualizer required). Send `graph` (DOT or legacy JSON `AnalysisGraphSpec`) or \
+             `graphFile` for a one-shot override, or omit both to run the installed graph. \
+             Returns `{ graph: \"analysis\", window, params, nodes, rhai, visualizers }`: \
+             `nodes` maps each analyzer node id to `{ kind, edgeType, summary, result? }`, \
+             `rhai` maps each Rhai node id to `{ ports: [{ name, edgeType, value }] }`, and \
+             `visualizers` maps each sink id to `{ kind, edgeType, value }`. The response is \
+             **compact by default** (`summaryOnly` / `includeData` / `maxPoints` / `axis` \
+             bound it like `run_analysis`; a visualizer `value` is only included with \
+             `includeData`). Node defaults inherit the project's window, shared params and \
+             per-tool options.",
+            json!({
+                "type": "object",
+                "properties": {
+                    "graph": { "type": ["string", "object"], "description": "Optional one-shot DOT or legacy JSON AnalysisGraphSpec; omit to run the installed graph." },
+                    "graphFile": { "type": "string", "description": "Optional path to a .dot / .gv (or legacy .json) analysis graph file." },
+                    "summaryOnly": { "type": "boolean", "description": "Return only each node's summary, without `result` or visualizer values (default false)." },
+                    "includeData": { "type": "boolean", "description": "Return raw arrays and visualizer values (default false; the compact result is the default)." },
+                    "maxPoints": { "type": "integer", "description": "With includeData, thin series/matrix arrays to at most this many points." },
+                    "axis": { "type": "string", "enum": ["array", "compact"], "description": "With includeData, spell a uniform time axis as `{ start, hop, length, end }` instead of an array (default array)." },
                 },
                 "additionalProperties": false,
             }),

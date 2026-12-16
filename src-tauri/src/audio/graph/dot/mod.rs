@@ -27,18 +27,23 @@ mod emit;
 mod parse;
 
 pub use emit::emit;
+pub(crate) use emit::needs_quoting;
 pub(super) use emit::node_statement;
-use parse::{edge_chain, parse_node, resolve_endpoint, unquote};
+pub(crate) use parse::{edge_chain, flatten};
+use parse::{parse_node, resolve_endpoint, unquote};
+
+/// Parse a DOT string as a directed-graph AST, rejecting undirected graphs.
+pub(crate) fn parse_digraph<'a>(source: &'a str) -> Result<DotAst<(&'a str, &'a str)>, String> {
+    let ast = DotAst::<(&'a str, &'a str)>::try_from(source).map_err(|err| err.to_string())?;
+    if !ast.is_digraph {
+        return Err("expected a directed graph (`digraph { … }`)".to_string());
+    }
+    Ok(ast)
+}
 
 /// Parse a DOT string into a graph spec.
 pub fn parse(source: &str) -> Result<GraphSpec, GraphError> {
-    let ast = DotAst::<(&str, &str)>::try_from(source)
-        .map_err(|err| GraphError::DotSyntax(err.to_string()))?;
-    if !ast.is_digraph {
-        return Err(GraphError::DotSyntax(
-            "expected a directed graph (`digraph { … }`)".to_string(),
-        ));
-    }
+    let ast = parse_digraph(source).map_err(GraphError::DotSyntax)?;
     parse_statements(&ast.stmts.stmts)
 }
 
@@ -128,16 +133,26 @@ pub fn parse_file(path: &str) -> Result<GraphSpec, GraphError> {
 /// Parse either a DOT string or, when `input` names an existing file, its contents
 /// (DOT or a legacy JSON `GraphSpec`). This is the CLI / MCP boundary.
 pub fn parse_input(input: &str) -> Result<GraphSpec, GraphError> {
+    parse_input_with(input, parse_text, GraphError::DotSyntax)
+}
+
+/// The shared input-or-file wrapper behind [`parse_input`] (reused by the analysis
+/// graph's DOT boundary, which has its own spec and error types).
+pub(crate) fn parse_input_with<T, E>(
+    input: &str,
+    parse_text: fn(&str) -> Result<T, E>,
+    error: impl Fn(String) -> E,
+) -> Result<T, E> {
     let path = Path::new(input);
     if path.is_file() {
         let text = std::fs::read_to_string(path)
-            .map_err(|err| GraphError::DotSyntax(format!("cannot read {input}: {err}")))?;
+            .map_err(|err| error(format!("cannot read {input}: {err}")))?;
         return parse_text(&text);
     }
     if looks_like_dot(input) {
-        return parse(input);
+        return parse_text(input);
     }
-    Err(GraphError::DotSyntax(format!(
+    Err(error(format!(
         "{input} is neither a graph file nor a DOT string"
     )))
 }

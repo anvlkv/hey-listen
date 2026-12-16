@@ -22,6 +22,7 @@ mod progress;
 pub mod psychoacoustics;
 mod pyin;
 mod results;
+pub(crate) mod setup;
 mod shape;
 mod summary;
 mod support;

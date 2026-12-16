@@ -26,15 +26,14 @@ export type ToolDef = {
 };
 
 /** A graph editor's localised copy (the only non-analyzer tools). */
-function graphDef(id: "filter" | "synth"): ToolDef {
-  const ns = id === "filter" ? "filter" : "synth";
+function graphDef(id: "filter" | "synth" | "analysis"): ToolDef {
   return {
     id,
     get title() {
-      return translate("graphs", `${ns}.title`);
+      return translate("graphs", `${id}.title`);
     },
     get description() {
-      return translate("graphs", `${ns}.description`);
+      return translate("graphs", `${id}.description`);
     },
   };
 }
@@ -42,6 +41,7 @@ function graphDef(id: "filter" | "synth"): ToolDef {
 export const TOOLS: ToolDef[] = [
   graphDef("filter"),
   graphDef("synth"),
+  graphDef("analysis"),
   ...ANALYZERS.map((analyzer): ToolDef => {
     const id = analyzer.id;
     return {

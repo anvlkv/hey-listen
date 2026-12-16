@@ -14,14 +14,13 @@ import { nextInputChannel, nextOutputChannel } from "../lib/graph/anchorChannel"
 import { DROP_NODE_HEIGHT, DROP_NODE_WIDTH } from "../lib/graphDrop";
 import { layoutGraph } from "../lib/graphLayout";
 import { isAnchorKind } from "./graphKinds";
+import { analysisGraphHandle, type AnalysisGraphHandle } from "./analysisHandle";
 
 /**
  * The graph handle registry: the editor stores for every **scope** — the filter and
  * synth graphs, and each subsystem's nested graph. Kept apart from `state/graph.ts`
- * so the subsystem machinery can register a handle without a module cycle.
- *
- * The stores are module-scope, so a graph survives its Workbench tab being closed and
- * reopened (dockview unmounts hidden panel content).
+ * so the subsystem machinery can register a handle without a module cycle. Stores are
+ * module-scope, so a graph survives its tab closing and reopening.
  */
 
 export type GraphNodeData = {
@@ -50,7 +49,10 @@ export interface GraphHandle {
 const HANDLES = new Map<string, GraphHandle>();
 
 /** The editor handle for a scope. A scope must be registered before use. */
-export function graphFor(scope: GraphScope): GraphHandle {
+export function graphFor(scope: "analysis"): AnalysisGraphHandle;
+export function graphFor(scope: GraphScope): GraphHandle;
+export function graphFor(scope: GraphScope): GraphHandle | AnalysisGraphHandle {
+  if (scope === "analysis") return analysisGraphHandle();
   const handle = HANDLES.get(scope);
   if (!handle) throw new Error(`no graph for scope ${scope}`);
   return handle;

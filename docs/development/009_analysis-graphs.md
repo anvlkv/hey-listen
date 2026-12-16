@@ -161,8 +161,9 @@ optional `start`/`end` (default the current window), the shared params and per-t
 (from `analyzer::list()` / the existing `get_analyzer` metadata), and the result shaping
 (`summaryOnly`/`includeData`/`maxPoints`/`axis`) — which is what bounds the data a
 downstream Rhai node sees. Its one output port is typed `family_of(id)`; the few analyzers
-that emit distinct sub-results (`noteMetrics` → events + notes + bounds) get one output port
-per sub-result. `display`/`transient` do not exist on a node.
+that emit distinct sub-results (`noteMetrics` → `notes` + `gaps` + `syllables`, one port per
+`NoteMetricsResult` field) get one output port per sub-result. `display`/`transient` do not
+exist on a node.
 
 ### B.3 — Discovery surface
 

@@ -14,6 +14,7 @@ import {
   type SubsystemScope,
 } from "./subsystems";
 import { parseTableScope, tableScope, type TableScope } from "./tables";
+import { parseVisualizerPanelId, visualizerPanelId } from "../lib/analysisGraph/visualizerTab";
 import { graphFor, hasGraph } from "./graphHandles";
 import { nodeLabel } from "./nodeLabels";
 import { languageRevision, translate } from "../lib/i18nT";
@@ -65,7 +66,13 @@ export const [openCompareIds, setOpenCompareIds] = createSignal<string[]>([]);
 /** The focused Workbench tool id, or `null` when nothing (or a compare/subsystem/table view) is focused. */
 export function focusedTool(): ToolId | null {
   const id = dockApi()?.activePanel?.id;
-  return id && !isCompareId(id) && !isSystemPanel(id) && !isTablePanel(id) ? (id as ToolId) : null;
+  return id &&
+    !isCompareId(id) &&
+    !isSystemPanel(id) &&
+    !isTablePanel(id) &&
+    !parseVisualizerPanelId(id)
+    ? (id as ToolId)
+    : null;
 }
 
 /** The focused **analyzer** tab, or `null` (a graph tab, or nothing focused). */
@@ -178,11 +185,12 @@ export function workbenchGroups() {
     id: group.id,
     tools: group.panels
       .map((panel) => panel.id)
-      .filter((id) => !isCompareId(id) && !isSystemPanel(id)),
+      .filter((id) => !isCompareId(id) && !isSystemPanel(id) && !parseVisualizerPanelId(id)),
     activeTool:
       group.activePanel &&
       !isCompareId(group.activePanel.id) &&
-      !isSystemPanel(group.activePanel.id)
+      !isSystemPanel(group.activePanel.id) &&
+      !parseVisualizerPanelId(group.activePanel.id)
         ? group.activePanel.id
         : null,
   }));
@@ -198,7 +206,11 @@ export function syncOpenTools(api: DockviewApi) {
   setOpenTools(
     api.panels
       .filter(
-        (panel) => !isCompareId(panel.id) && !isSystemPanel(panel.id) && !isTablePanel(panel.id),
+        (panel) =>
+          !isCompareId(panel.id) &&
+          !isSystemPanel(panel.id) &&
+          !isTablePanel(panel.id) &&
+          !parseVisualizerPanelId(panel.id),
       )
       .map((panel) => panel.id as ToolId),
   );
@@ -256,7 +268,7 @@ export function retitlePanels(): void {
     const id = panel.id;
     if (isSystemPanel(id)) panel.api.setTitle(systemTitle(id as SubsystemScope));
     else if (isTablePanel(id)) panel.api.setTitle(tableTitle(id as TableScope));
-    else if (isAnalyzerId(id) || id === "filter" || id === "synth") {
+    else if (isAnalyzerId(id) || id === "filter" || id === "synth" || id === "analysis") {
       panel.api.setTitle(toolById(id as ToolId).title);
     }
   }
@@ -285,6 +297,19 @@ export function openTable(scope: TableScope): void {
     return;
   }
   addToMainGrid(api, scope, tableTitle(scope));
+}
+
+/** Open (or focus) a visualizer sink's result tab, keyed by its sink node id. */
+export function openVisualizerTab(nodeId: string, title: string): void {
+  const api = dockApi();
+  if (!api) return;
+  const id = visualizerPanelId(nodeId);
+  const existing = api.getPanel(id);
+  if (existing) {
+    existing.api.setActive();
+    return;
+  }
+  addToMainGrid(api, id, title);
 }
 
 /** A table tab's title: the node kind and its row count (`Sequence · 6 rows`). */
@@ -330,7 +355,10 @@ export function resetSystems(parent: GraphScope): void {
  * comparison were open (M25, ADR-24). This is the one place that enforces it.
  */
 export function layoutJson(): SerializedDockview | null {
-  return sanitizeLayout(dockApi()?.toJSON() ?? null, isCompareId);
+  return sanitizeLayout(
+    dockApi()?.toJSON() ?? null,
+    (id) => isCompareId(id) || parseVisualizerPanelId(id) != null,
+  );
 }
 
 /** Restore the Workbench layout from a saved project (`null` clears it). */

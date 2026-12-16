@@ -45,6 +45,7 @@
     "category": "Music",
     "shortDescription": "Audio analysis workbench: capture, filter, and analyze audio.",
     "externalBin": ["binaries/hey-listen-cli", "binaries/heylisten-mcp"],
+    "resources": ["../.agents/skills/audio-analysis/*.md", "../.agents/skills/rhai/*.md"],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

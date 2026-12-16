@@ -422,7 +422,10 @@
     "follow": "Seguir las acciones del agente",
     "followHint": "Mostrar las acciones del agente en esta ventana (desactivado = sesión independiente sin interfaz gráfica)",
     "hintBridge": "Accede a la aplicación en ejecución; las acciones del agente siguen a la ventana (el botón de activación «Seguir» situado arriba).",
-    "hintHeadless": "Un servidor sin interfaz gráfica de usuario (añade --follow para obtener un registro en consola)."
+    "hintHeadless": "Un servidor sin interfaz gráfica de usuario (añade --follow para obtener un registro en consola).",
+    "installSkills": "Install skills",
+    "skillsInstalled": "Copied {{skills}} skills to {{destination}}.",
+    "skillsFailed": "Could not copy the skills: {{message}}"
   },
   "appearance": {
     "label": "Aspecto",

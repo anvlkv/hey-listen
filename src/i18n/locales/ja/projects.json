@@ -418,7 +418,10 @@
     "follow": "エージェントのアクションを追跡する",
     "followHint": "このウィンドウにエージェントの操作を反映する（オフ = 分離されたヘッドレスセッション）",
     "hintBridge": "実行中のアプリに到達します。エージェントのアクションはウィンドウに追従します（上部の「追従」トグル）。",
-    "hintHeadless": "ヘッドレスでGUIのないサーバー（コンソールトレースを表示するには --follow を追加してください）。"
+    "hintHeadless": "ヘッドレスでGUIのないサーバー（コンソールトレースを表示するには --follow を追加してください）。",
+    "installSkills": "Install skills",
+    "skillsInstalled": "Copied {{skills}} skills to {{destination}}.",
+    "skillsFailed": "Could not copy the skills: {{message}}"
   },
   "appearance": {
     "label": "外観",

@@ -5,6 +5,7 @@
 //! the engine modules. See for the planned inventory.
 
 pub mod analysis;
+pub mod analysis_graph;
 pub mod app;
 pub mod audio_export;
 pub mod capture;
@@ -20,6 +21,7 @@ pub mod log;
 pub mod mcp;
 pub mod playback;
 pub mod project;
+pub mod skills;
 pub mod source;
 pub mod stream;
 pub mod themes;

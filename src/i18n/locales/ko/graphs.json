@@ -58,6 +58,15 @@
     "title": "신스 그래프",
     "description": "fundsp 신디사이저를 만들고 타임라인에 렌더링하세요"
   },
+  "analysis": {
+    "title": "Analysis graph",
+    "description": "Compose analyzers, Rhai code, and visualizers",
+    "invalidConnection": "That connection is not valid for these ports.",
+    "typeMismatch": "Family mismatch: expected {{expected}}, got {{actual}}",
+    "run": "Run",
+    "runHint": "Run this analysis graph and open a tab for each visualizer",
+    "running": "Running…"
+  },
   "subsystem": {
     "title": "{{label}} 하위 시스템",
     "titleFallback": "하위 시스템 {{node}}",

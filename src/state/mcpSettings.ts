@@ -2,6 +2,7 @@ import { invoke } from "../lib/ipc";
 import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { createSignal } from "solid-js";
 import type { McpStatus } from "../bindings/McpStatus";
+import type { CopiedSkills } from "../bindings/CopiedSkills";
 
 /**
  * MCP control surface (M9 follow-up).
@@ -80,6 +81,18 @@ async function applyMcpConfig(config: {
 /** Write text to the system clipboard (via the plugin, not WKWebView's flaky API). */
 export async function copyText(text: string): Promise<void> {
   await writeText(text);
+}
+
+/**
+ * Pick a destination folder (native dialog) and copy the bundled agent skills into it.
+ * Resolves to `null` when the picker is cancelled, and rejects when the copy fails.
+ */
+export async function installSkills(): Promise<CopiedSkills | null> {
+  const destination = await invoke<string | null>("pick_directory", {
+    title: "Install agent skills",
+  });
+  if (!destination) return null;
+  return invoke<CopiedSkills>("copy_skills", { destination });
 }
 
 /** The endpoint shown in the status line, or `null` when not listening. */

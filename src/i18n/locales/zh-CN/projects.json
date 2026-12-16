@@ -418,7 +418,10 @@
     "follow": "跟踪代理操作",
     "followHint": "在此窗口中显示代理的操作（关闭 = 脱离主进程的无界面会话）",
     "hintBridge": "到达正在运行的应用程序；代理操作将跟随该窗口（即上方的“跟随”开关）。",
-    "hintHeadless": "一个无头、无图形界面的服务器（添加 --follow 参数可获取控制台跟踪信息）。"
+    "hintHeadless": "一个无头、无图形界面的服务器（添加 --follow 参数可获取控制台跟踪信息）。",
+    "installSkills": "Install skills",
+    "skillsInstalled": "Copied {{skills}} skills to {{destination}}.",
+    "skillsFailed": "Could not copy the skills: {{message}}"
   },
   "appearance": {
     "label": "外观",

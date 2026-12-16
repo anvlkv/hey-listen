@@ -422,7 +422,10 @@
     "follow": "Suivre les actions des agents",
     "followHint": "Afficher les actions de l'agent dans cette fenêtre (désactivé = session détachée, sans interface graphique)",
     "hintBridge": "Accède à l'application en cours d'exécution ; les actions de l'agent suivent la fenêtre (bouton « Suivre » ci-dessus).",
-    "hintHeadless": "Un serveur sans interface graphique et sans affichage (ajoutez l'option --follow pour obtenir une trace en mode console)."
+    "hintHeadless": "Un serveur sans interface graphique et sans affichage (ajoutez l'option --follow pour obtenir une trace en mode console).",
+    "installSkills": "Install skills",
+    "skillsInstalled": "Copied {{skills}} skills to {{destination}}.",
+    "skillsFailed": "Could not copy the skills: {{message}}"
   },
   "appearance": {
     "label": "Aspect",

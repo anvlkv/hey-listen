@@ -3,6 +3,7 @@ import type { AnalysisWindow } from "../../bindings/AnalysisWindow";
 import type { CompareOpen } from "../../bindings/CompareOpen";
 import type { GraphSpec } from "../../bindings/GraphSpec";
 import type { SourceDescriptor } from "../../bindings/SourceDescriptor";
+import type { AnalysisGraphLayout } from "../../lib/analysisGraph";
 import type { GraphLayout } from "../graph";
 
 /**
@@ -23,7 +24,7 @@ export type AnalysisSetupDto = AnalysisSetup;
 /** `LAYOUT` section: the dockview snapshot plus both graph editors' state. */
 export interface LayoutDto {
   dockview: unknown | null;
-  graphs: { filter?: GraphLayout; synth?: GraphLayout };
+  graphs: { filter?: GraphLayout; synth?: GraphLayout; analysis?: AnalysisGraphLayout };
   /** Tools popped out into their own windows (recreated on load). */
   popouts?: string[];
   /**

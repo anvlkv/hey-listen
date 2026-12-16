@@ -420,7 +420,10 @@
     "follow": "Follow agent actions",
     "followHint": "Reflect agent actions in this window (off = a detached, headless session)",
     "hintBridge": "Reaches the running app; agent actions follow the window (the Follow toggle above).",
-    "hintHeadless": "A headless, GUI-free server (add --follow for a console trace)."
+    "hintHeadless": "A headless, GUI-free server (add --follow for a console trace).",
+    "installSkills": "Install skills",
+    "skillsInstalled": "Copied {{skills}} skills to {{destination}}.",
+    "skillsFailed": "Could not copy the skills: {{message}}"
   },
   "appearance": {
     "label": "Appearance",

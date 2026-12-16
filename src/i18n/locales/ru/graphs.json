@@ -58,6 +58,15 @@
     "title": "График синтезатора",
     "description": "Создайте синтезатор «fundsp» и импортируйте его на временную шкалу"
   },
+  "analysis": {
+    "title": "Analysis graph",
+    "description": "Compose analyzers, Rhai code, and visualizers",
+    "invalidConnection": "That connection is not valid for these ports.",
+    "typeMismatch": "Family mismatch: expected {{expected}}, got {{actual}}",
+    "run": "Run",
+    "runHint": "Run this analysis graph and open a tab for each visualizer",
+    "running": "Running…"
+  },
   "subsystem": {
     "title": "{{label}} подсистема",
     "titleFallback": "Подсистема {{node}}",

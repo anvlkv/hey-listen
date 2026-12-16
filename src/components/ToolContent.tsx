@@ -6,8 +6,10 @@ import SpectrumTab from "./analyzer/SpectrumTab";
 import WaveformTab from "./analyzer/WaveformTab";
 import CompareTab from "./compare/CompareTab";
 import TableTab from "./graphEditor/TableTab";
+import VisualizerTab from "./analyzer/VisualizerTab";
 import type { AnalyzerId } from "../state/analyzer";
 import { parseComparePanel } from "../state/compare/id";
+import { parseVisualizerPanelId } from "../lib/analysisGraph/visualizerTab";
 import { parseSystemScope, type SubsystemScope } from "../state/subsystems";
 import { parseTableScope, type TableScope } from "../state/tables";
 import {
@@ -27,6 +29,7 @@ import type { ToolId } from "../state/workbench";
  */
 const FilterGraphTab = lazy(() => import("./FilterGraphTab"));
 const SynthGraphTab = lazy(() => import("./SynthGraphTab"));
+const AnalysisGraphTab = lazy(() => import("./AnalysisGraphTab"));
 const SubsystemTab = lazy(() => import("./graphEditor/SubsystemTab"));
 
 /** Analyzers that keep a bespoke chart; the rest use the generic [`AnalyzerView`]. */
@@ -69,6 +72,9 @@ export default function ToolContent(props: { id: ToolId | string }) {
         <Match when={parseTableScope(props.id)}>
           <TableTab scope={props.id as TableScope} />
         </Match>
+        <Match when={parseVisualizerPanelId(props.id)}>
+          <VisualizerTab panelId={props.id} />
+        </Match>
         <Match when={compare()}>
           {(ref) => (
             <CompareTab
@@ -89,6 +95,9 @@ export default function ToolContent(props: { id: ToolId | string }) {
         </Match>
         <Match when={props.id === "synth"}>
           <SynthGraphTab />
+        </Match>
+        <Match when={props.id === "analysis"}>
+          <AnalysisGraphTab />
         </Match>
         <Match when={SPECIAL_ANALYZER_VIEWS[props.id as AnalyzerId]}>
           {(Special) => <Dynamic component={Special()} />}

@@ -14,6 +14,26 @@ export function handlePort(handle: string | null | undefined): number {
   return Number.isInteger(port) && port >= 0 ? port : 0;
 }
 
+/** Whether `to` is reachable from `from` following `edges` (the cycle check). */
+export function reachesVia(
+  edges: readonly { source: string; target: string }[],
+  from: string,
+  to: string,
+): boolean {
+  const stack = [from];
+  const seen = new Set<string>();
+  while (stack.length) {
+    const node = stack.pop() as string;
+    if (node === to) return true;
+    if (seen.has(node)) continue;
+    seen.add(node);
+    for (const edge of edges) {
+      if (edge.source === node) stack.push(edge.target);
+    }
+  }
+  return false;
+}
+
 /** Convert editor nodes/edges into the IPC graph spec (positional params). */
 export function toSpec(
   nodes: readonly SpecInputNode[],

@@ -418,7 +418,10 @@
     "follow": "에이전트의 동작 추적",
     "followHint": "이 창에 에이전트의 동작을 반영합니다(off = 분리된 헤드리스 세션).",
     "hintBridge": "실행 중인 앱에 도달하면, 에이전트의 동작이 해당 창을 따라갑니다(위의 ‘따르기’ 토글).",
-    "hintHeadless": "헤드리스이며 GUI가 없는 서버입니다(콘솔 추적을 보려면 --follow 옵션을 추가하세요)."
+    "hintHeadless": "헤드리스이며 GUI가 없는 서버입니다(콘솔 추적을 보려면 --follow 옵션을 추가하세요).",
+    "installSkills": "Install skills",
+    "skillsInstalled": "Copied {{skills}} skills to {{destination}}.",
+    "skillsFailed": "Could not copy the skills: {{message}}"
   },
   "appearance": {
     "label": "외관",

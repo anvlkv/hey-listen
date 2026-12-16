@@ -18,6 +18,7 @@
 @import "./styles/graph.css";
 @import "./styles/graphSystem.css";
 @import "./styles/graphDrag.css";
+@import "./styles/analysisGraph.css";
 @import "./styles/workbench.css";
 @import "./styles/analyzer.css";
 @import "./styles/heatmapPanels.css";

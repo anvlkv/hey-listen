@@ -23,7 +23,7 @@ function focusWithin(selector: string): boolean {
 export function resolveScope(): CommandScope {
   if (focusWithin(ANNOTATIONS_REGION)) return "annotations";
   const tool = focusedTool();
-  if (tool === "filter" || tool === "synth") return "graph";
+  if (tool === "filter" || tool === "synth" || tool === "analysis") return "graph";
   if (focusWithin(TIMELINE_CANVAS)) return "timeline";
   if (focusWithin(WORKBENCH_REGION)) return "workbench";
   return "global";

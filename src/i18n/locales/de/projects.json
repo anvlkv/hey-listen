@@ -420,7 +420,10 @@
     "follow": "Agentenaktionen verfolgen",
     "followHint": "Agent-Aktionen in diesem Fenster anzeigen (aus = eine losgelöste, headless-Sitzung)",
     "hintBridge": "Erreicht die laufende App; die Aktionen des Agenten folgen dem Fenster (der Schalter „Folgen“ oben).",
-    "hintHeadless": "Ein kopfloser Server ohne grafische Benutzeroberfläche (füge „--follow“ hinzu, um eine Konsolenausgabe zu erhalten)."
+    "hintHeadless": "Ein kopfloser Server ohne grafische Benutzeroberfläche (füge „--follow“ hinzu, um eine Konsolenausgabe zu erhalten).",
+    "installSkills": "Install skills",
+    "skillsInstalled": "Copied {{skills}} skills to {{destination}}.",
+    "skillsFailed": "Could not copy the skills: {{message}}"
   },
   "appearance": {
     "label": "Aussehen",

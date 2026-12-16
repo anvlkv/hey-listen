@@ -19,6 +19,7 @@ import {
   type SourceChoice,
 } from "../capture";
 import { loadGraph, setFilterEnabled } from "../graph";
+import { loadAnalysisGraph } from "../analysisGraph";
 import { resetSystems } from "../workbench";
 import { restoreSavedComparisons } from "../compare/views";
 import { replaceAnnotations } from "../annotations";
@@ -139,6 +140,7 @@ async function applyProject(loaded: LoadedProjectDto, samples: Float32Array) {
   resetSystems("synth");
   loadGraph("filter", layout?.graphs?.filter);
   loadGraph("synth", layout?.graphs?.synth);
+  loadAnalysisGraph(layout?.graphs?.analysis);
 
   // 2. Analysis setup.
   applySharedParams(snapshot.setup.shared);

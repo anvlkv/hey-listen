@@ -48,6 +48,7 @@ mod validate;
 
 pub use channels::{input_channels, output_channels};
 pub use compile::*;
+pub(crate) use dot::{edge_chain, flatten, needs_quoting, parse_digraph, parse_input_with};
 pub use dot::{emit, looks_like_dot, parse, parse_file, parse_input, parse_text};
 pub use extras::parse_table_text;
 pub use nodes::{

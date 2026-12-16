@@ -1,8 +1,8 @@
 //! The typed ids for analyzers and Workbench tabs (M15.B, ADR-28).
 //!
 //! `AnalyzerId` is the single source of truth for every analysis tool id. The
-//! `workbench_ids!` list below defines it **and** `ToolId` (the same ids plus the two
-//! graph editors, `filter` / `synth`), so the two enums cannot drift: the conversion
+//! `workbench_ids!` list below defines it **and** `ToolId` (the same ids plus the three
+//! graph editors, `filter` / `synth` / `analysis`), so the two enums cannot drift: the conversion
 //! and the tab-id subset are generated from one variant list.
 //!
 //! `serde` is implemented by hand (rather than derived) so an enum value encodes as
@@ -62,6 +62,8 @@ macro_rules! workbench_ids {
                 Filter,
                 /// The synth graph editor tab.
                 Synth,
+                /// The analysis graph editor tab.
+                Analysis,
                 $($variant),*
             }
         }
@@ -78,7 +80,7 @@ macro_rules! workbench_ids {
             /// The analyzer this tab shows, or `None` for a graph editor.
             pub fn analyzer(self) -> Option<AnalyzerId> {
                 match self {
-                    ToolId::Filter | ToolId::Synth => None,
+                    ToolId::Filter | ToolId::Synth | ToolId::Analysis => None,
                     $(ToolId::$variant => Some(AnalyzerId::$variant)),*
                 }
             }
@@ -168,6 +170,7 @@ mod tests {
         }
         assert_eq!(ToolId::Filter.analyzer(), None);
         assert_eq!(ToolId::Synth.analyzer(), None);
-        assert_eq!(ToolId::VARIANTS.len(), AnalyzerId::VARIANTS.len() + 2);
+        assert_eq!(ToolId::Analysis.analyzer(), None);
+        assert_eq!(ToolId::VARIANTS.len(), AnalyzerId::VARIANTS.len() + 3);
     }
 }

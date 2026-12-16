@@ -14,6 +14,8 @@ import {
   setFilterEnabled,
   type GraphLayout,
 } from "./graph";
+import { analysisGraphLayout, loadAnalysisGraph } from "./analysisGraph";
+import type { AnalysisGraphLayout } from "../lib/analysisGraph";
 import { resetSystems } from "./workbench";
 import {
   selectedAnnotationId,
@@ -62,6 +64,7 @@ interface ProjectState {
 interface GraphsState {
   filter?: GraphLayout;
   synth?: GraphLayout;
+  analysis?: AnalysisGraphLayout;
   enabled?: boolean;
 }
 
@@ -77,13 +80,18 @@ const REMOTE_VIEW = "__remote__";
  * serialized layout first keeps a filter edit from touching the synth graph (and vice
  * versa) and makes an echo a true no-op.
  */
-function layoutKey(layout: GraphLayout | undefined): string {
+function layoutKey(layout: unknown): string {
   return JSON.stringify(layout ?? null);
 }
 
 /** Whether applying `layout` would change `scope`'s graph. */
 function graphChanged(scope: "filter" | "synth", layout: GraphLayout | undefined): boolean {
   return layoutKey(layout) !== layoutKey(graphLayout(scope));
+}
+
+/** Whether applying `layout` would change the analysis graph. */
+function analysisChanged(layout: AnalysisGraphLayout | undefined): boolean {
+  return layoutKey(layout) !== layoutKey(analysisGraphLayout());
 }
 
 /** The `graphs` value this window last pushed or applied (see the effect in `initUiState`). */
@@ -94,6 +102,7 @@ function graphsKey(layout: GraphsState): string {
   return JSON.stringify({
     filter: layout.filter ?? null,
     synth: layout.synth ?? null,
+    analysis: layout.analysis ?? null,
     enabled: layout.enabled ?? true,
   });
 }
@@ -145,11 +154,13 @@ registerUiState("graphs", (value) => {
     resetSystems("synth");
     loadGraph("synth", layout.synth);
   }
+  if (analysisChanged(layout.analysis)) loadAnalysisGraph(layout.analysis);
   setFilterEnabled(layout.enabled ?? true);
   // Remember what we just applied, so the push effect below does not echo it back.
   lastGraphsKey = graphsKey({
     filter: graphLayout("filter"),
     synth: graphLayout("synth"),
+    analysis: analysisGraphLayout(),
     enabled: filterEnabled(),
   });
   markGraphsReady();
@@ -212,6 +223,7 @@ export async function initUiState(): Promise<void> {
       const payload = {
         filter: graphLayout("filter"),
         synth: graphLayout("synth"),
+        analysis: analysisGraphLayout(),
         enabled: filterEnabled(),
       };
       const key = graphsKey(payload);

@@ -1,21 +1,10 @@
-import { handlePort, type GraphScope } from "../../lib/graph";
+import { handlePort, reachesVia, type GraphScope } from "../../lib/graph";
 import { translate } from "../../lib/i18nT";
 import { clearGraphWarning, graphFor } from "../../state/graph";
 
 /** Whether `to` is reachable from `from` following existing edges. */
 export function reaches(graph: GraphScope, from: string, to: string): boolean {
-  const stack = [from];
-  const seen = new Set<string>();
-  while (stack.length) {
-    const node = stack.pop() as string;
-    if (node === to) return true;
-    if (seen.has(node)) continue;
-    seen.add(node);
-    for (const edge of graphFor(graph).edges) {
-      if (edge.source === node) stack.push(edge.target);
-    }
-  }
-  return false;
+  return reachesVia(graphFor(graph).edges, from, to);
 }
 
 /**

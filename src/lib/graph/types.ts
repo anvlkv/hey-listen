@@ -3,8 +3,8 @@ import type { NodeCategory } from "../../bindings/NodeCategory";
 import type { NodeDef } from "../../bindings/NodeDef";
 import type { NodeParam } from "../../bindings/NodeParam";
 
-/** The two built-in graph editors (each its own Workbench tab). */
-export type GraphKind = "filter" | "synth";
+/** The built-in graph editors (each its own Workbench tab). */
+export type GraphKind = "filter" | "synth" | "analysis";
 
 /**
  * A graph scope: one of the built-in editors, or a **subsystem** (`system:<parent>/<node>`).

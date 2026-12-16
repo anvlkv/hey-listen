@@ -57,6 +57,7 @@ export const PREVIEW_SURFACES: PreviewSurface[] = [
   ...analyzerSurfaces(),
   { id: "filter", title: "Filter graph editor", kind: "graph" },
   { id: "synth", title: "Synth graph editor", kind: "graph" },
+  { id: "analysis", title: "Analysis graph editor", kind: "graph" },
   { id: "compare", title: "Comparison (readouts)", kind: "compare" },
   { id: "compareSeries", title: "Comparison (series)", kind: "compare" },
   { id: "popout", title: "Popout analyzer window", kind: "window" },

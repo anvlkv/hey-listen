@@ -38,9 +38,9 @@ type SidebarTool = ToolDef & { hint: JSX.Element; icon: IconName };
 /** How much copy a row's hover hint keeps, in plain characters. */
 const HINT_CHARS = 280;
 
-/** The two graph editors as Sidebar cards (the activity bar's `graph` tab). */
+/** The graph editors as Sidebar cards (the activity bar's `graph` tab). */
 const graphTools = (): SidebarTool[] =>
-  (["filter", "synth"] as const).map((id) => {
+  (["filter", "synth", "analysis"] as const).map((id) => {
     const tool = toolById(id);
     return { ...tool, hint: tool.description, icon: GRAPH_ICONS[id] };
   });

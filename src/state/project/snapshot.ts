@@ -9,6 +9,7 @@ import { choice, deviceId, gain, mixMicDeviceId, mixSystemDeviceId, targetPid } 
 import { parseComparePanel } from "../compare/id";
 import type { CompareViewDto } from "../compare/types";
 import { filterActive, filterEnabled, graphLayout, FILTER_GRAPH, SYNTH_GRAPH } from "../graph";
+import { analysisGraphLayout } from "../analysisGraph";
 import { source } from "../source";
 import { sourceStorage } from "../sourceStorage";
 import { viewEnd, viewStart, windowEnd, windowStart } from "../timeline";
@@ -86,7 +87,11 @@ export async function currentLayout(): Promise<LayoutDto> {
   const popouts = await invoke<string[]>("popout_tools").catch(() => []);
   return {
     dockview: layoutJson(),
-    graphs: { filter: graphLayout("filter"), synth: graphLayout("synth") },
+    graphs: {
+      filter: graphLayout("filter"),
+      synth: graphLayout("synth"),
+      analysis: analysisGraphLayout(),
+    },
     popouts,
     // The **compiled** filter, so the CLI's `compare` conditions each side exactly like
     // the app (M25). `null` when no filter is applied. Older files lack the key and

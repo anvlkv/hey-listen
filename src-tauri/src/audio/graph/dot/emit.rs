@@ -161,7 +161,7 @@ fn endpoint(node: &str, def: Option<&NodeDef>, side: PortSide, port: usize) -> S
 
 /// Whether a port name must be quoted on emit: the DOT parser treats a leading compass
 /// letter (`n`, `e`, `s`, `w`, `c`) as a compass point.
-fn needs_quoting(name: &str) -> bool {
+pub(crate) fn needs_quoting(name: &str) -> bool {
     matches!(
         name.as_bytes().first(),
         Some(b'n' | b'e' | b's' | b'w' | b'c')
