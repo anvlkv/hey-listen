@@ -344,25 +344,211 @@ is a projection of M48.A — draw it after the lattice is stable.
 `cargo test` (regenerates `src/bindings/`; commit the result); `npm run typecheck`; the
 matching `maid:*` gate for the changed surface.
 
-## M48.F — Docs and tutorial
+## M48.F — Docs and tutorial (merged into M48.N)
 
-### F.1 — Manual chapter
+The original docs/tutorial scope is folded into **M48.N**, the single final gated item.
+Nothing here is worked until the user approves.
 
-`docs/manual/en/014_analysis-graphs.md`: the three node kinds, the edge type, authoring a
-graph in DOT, and reading a visualizer tab. The *Install skills* action and the `rhai` skill
-go here too (how to make an agent author Rhai).
+## M48.G — Raw samples analyzer
 
-### F.2 — Tutorial + film
+Expose the raw PCM sample buffer as a graph input, so a Rhai node (or the `waveform`
+visualizer) can compute on actual samples rather than an enveloped series. The existing
+`AnalyzerId::Waveform` is "time-domain shape with peak/RMS levels" — not raw.
 
-A plausible use case, e.g. *find every call in a recording, then chart pitch against
-loudness*: `noteMetrics` → Rhai (keep the loudest N) → a scatter visualizer. Woven into
-`012_tutorial.md` (or a new chapter) with the existing step/shot structure, plus a Remotion
-composition in `video/` captured by a `capture:tutorial`-style e2e config (M35.B/C).
+- **`src-tauri/src/audio/analyzers/id.rs`** — add `RawSamples` to `workbench_ids!` (strum /
+  serde / `ts_rs` derive and round-trip come for free).
+- **`src-tauri/src/audio/analyzers/family.rs`** — `family_of`:
 
-### F.3 — Localisation
+  ```rust
+  AnalyzerId::RawSamples => Family::Series,   // raw PCM is a sample-rate series
+  ```
 
-The chapter and tutorial follow the nine-locale manual (M44); the agent-facing `rhai` skill
-stays English.
+- **`src-tauri/src/audio/analyzers/catalog/mod.rs`** — a `BASE` entry (`title: "Raw samples"`,
+  `section: Section::Time`).
+- **`src-tauri/src/audio/analysis/…`** — a dispatch arm that reads `state.audio.source`
+  (`SourceData { samples: Vec<f32>, sample_rate: u32, channels: u16 }`), slices `[start, end]`
+  (in samples), and returns an `AnalysisResult` shaped as a `Series`. This is the one new
+  engine path; every other analyzer flows through `analysis::run_window_with`.
+
+Because `nodes.rs` derives the node table from `AnalyzerId`/`family_of`, the palette entry,
+output port (`out`, typed `Series`/`Time`) and `list_nodes`/`get_node` all appear with no
+catalog hand-editing.
+
+**Open decision:** reuse `Family::Series` + `Axis::Time` (recommended; `viz:waveform` renders
+it, `maxPoints` decimates it) vs. a dedicated `Family::Samples`. Recommend `Series`/`Time`
+first; `Samples` is a clean follow-up if the edge type must read "raw PCM".
+
+### Validation
+
+`cargo check`; a filtered test asserting `family_of(RawSamples)`/`analyzer_axis(RawSamples)`
+and that `run_analysis_graph` emits the sample values. `cargo test` regenerates
+`src/bindings/`.
+
+## M48.H — Results palette: rename + collapse
+
+- **Rename** `visualizers` → `results` in `src/lib/analysisGraph/palette.ts`:
+
+  ```ts
+  export interface AnalysisPalette {
+    id: "analyzers" | "code" | "results";   // was "visualizers"
+    …
+  }
+  // analysisPalettes() last entry:
+  { id: "results", title: "Results", groups: visualizerGroups() }
+  ```
+
+- **Collapse height** — today `.analysis-palettes-row` is `height: 100%; align-items: stretch`,
+  so all three bare palettes stretch to the tallest even when collapsed. In
+  `src/styles/analysisGraph.css`:
+
+  ```css
+  .analysis-palettes-row {
+    align-items: flex-start;   /* was stretch — collapsed palettes shrink to their label */
+  }
+  ```
+
+  `GraphPalette` already hides its body via `<Show when={!collapsed()}>`; this one rule is the
+  fix.
+
+### Validation
+
+`npm run typecheck` (the `id` union literal changes); UI-only — `npm run dev` →
+`preview.html`.
+
+## M48.I — Results sidebar entries
+
+Chart (`viz:*`) nodes become named, persistent sidebar entries under a divider — exactly like
+`sidebar.subsystems` — instead of auto-opening tabs on every run. Run does **not** open
+charts; the user (or an agent) opens one explicitly.
+
+1. **Naming + persistence** — a `label` param on the sink node (round-trips through `.heyl`
+   for free; nodes are already keyed params). Extend `visualizer_params()` in
+   `src-tauri/src/audio/analysis_graph/params.rs` (currently `xField`/`yField`/`colorField`)
+   with a `label` string param. Survives save→close→load, already pinned by the M48.E.3
+   all-graphs test pattern.
+2. **Derived list** — new `src/state/analysisResults.ts` mirroring `state/subsystems.ts`:
+
+   ```ts
+   export function analysisResults(): AnalysisResultRef[] {
+     return ANALYSIS_GRAPH.nodes
+       .filter((n) => visualizerKindOf(n.data.kind) !== null)
+       .map((n) => ({ nodeId: n.id, kind: n.data.kind, label: /* name or kind label */ }));
+   }
+   ```
+
+3. **Sidebar** — `src/components/Sidebar.tsx`, beside the existing `sidebar.subsystems` block:
+   a `sidebar.results` divider, each row calling `openVisualizerTab(nodeId, label)`.
+4. **Node "open chart" button** — in `src/components/graphEditor/AnalysisGraphNode.tsx` for a
+   `viz:*` kind (`nodrag nopan`), via `openVisualizerTab` + `visualizerPanelId` from
+   `lib/analysisGraph/visualizerTab.ts`.
+5. **Run does not auto-open** — `src/state/analysisViz.ts`: split `showVisualizerResults` (store
+   results) from the auto-open loop; `runAnalysisGraphAndShow` keeps storing but drops the
+   `openVisualizerTab` loop.
+6. **Toolbar spacing** — `src/components/AnalysisGraphTab.tsx`: separate *Layout/Delete* from
+   *Run* (a `.graph-toolbar-spacer` or margin utility).
+
+### Validation
+
+`npm run typecheck`; E2E in M48.M.
+
+## M48.J — Export node
+
+A `results` node that writes its input to a file (JSON and/or CSV) rather than rendering.
+
+**Recommendation:** a new node kind `"export"` (sibling to `"rhai"`), *not* a `VisualizerKind`
+variant — `VisualizerKind` is the chart-renderer set (`compareViewFamily`); export is a file
+sink.
+
+- **`compile.rs`** — `compile_kind` gains an `"export"` arm → `NodeKind::Export` (one untyped
+  input, zero outputs; validate exactly one incoming edge like `validate_sinks`).
+- **`run.rs`** — the `Export` arm writes `input_json(...)` to disk: params `path` (resolved
+  relative to the project dir, like the `scriptFile`/linked-source rule) and `format`
+  (`json`/`csv`, reusing the M12 `export_analysis` writers where possible).
+- **`palette.ts`** — the `results` palette gains an `export` entry; needs a catalog entry so
+  `analysisNodeKind`/`list_nodes` see it.
+- DOT round-trip: `"export"` is just another kind string — no `dotCodec`/`dotParse` special
+  casing beyond its param set (`path`, `format`).
+
+### Validation
+
+`cargo check`; a filtered test that an `export` node writes a file and reports success;
+`npm run typecheck`.
+
+## M48.K — Rhai editor tab + console
+
+Remove the inline editor and promote Rhai to a first-class editing surface.
+
+- **`src/components/graphEditor/RhaiNodeFields.tsx`** — drop the embedded `RhaiEditor` and raw
+  JSON fields. Instead: port management (buttons/dropdowns adding/removing `params.inputs` via
+  `updateAnalysisParam`/`removeAnalysisParam`), the declared `outputs` summary, and an **Edit**
+  button that opens the code tab, plus a `scriptFile` field.
+- **Dedicated code tab** — a new `RhaiCodeTab.tsx` addressed per-node (`rhai:<nodeId>`,
+  mirroring `visualizerPanelId`/`parseVisualizerPanelId`), hosting `RhaiEditor` full-height plus
+  a console pane below.
+- **Refs relative to project** — `src-tauri/src/audio/analysis_graph/rhai.rs` `read_script_file`
+  resolves `scriptFile` relative to the project dir (the M42 linked-source rule,
+  `project/mod.rs::resolve_link`); the frontend stores/renders paths relative to the project.
+- **print/debug capture** — `rhai.rs` `build_engine()` replaces the no-op
+  `on_print`/`on_debug` with a bounded capture buffer (an `Arc<Mutex<Vec<String>>>` cleared
+  before each `eval_dynamic`, read after). Extend `RhaiNodeOutput` with `console: Vec<String>`
+  so the `run_analysis_graph` envelope carries it to the app and headless MCP alike.
+  Frontend: `analysisViz.ts` stores it per node id; `RhaiCodeTab.tsx` renders it below the
+  editor; `AnalysisGraphNode.tsx` shows a condensed last-line on the node.
+
+### Validation
+
+`cargo test` (regenerates bindings for the envelope change); `npm run typecheck`; a test that
+`print` output is captured and returned.
+
+## M48.L — Rhai engine & editor polish
+
+- **Theme (item 7)** — retune the token→`ChartTheme` mapping in `src/lib/rhaiEditor.ts`
+  `rhaiEditorTheme` (`.tok-*` classes) for tasteful contrast; the editor already reconfigures on
+  `activeThemeId()`, so light/dark follow once it lives in its own tab.
+- **First-class integration + docs link (item 8)** — enable the `rhai` `sync` feature (the
+  engine is shared/immutable and analysis runs off-thread; confirm `Send + Sync`), and add an
+  *About/Help* affordance in the code tab linking to `https://rhai.rs/book/`.
+- **Bundle `rhai-sci` + `rhai-rand` (item 9)** — add both packages and register their functions
+  in `build_engine()`; keep the sandbox bounds (`MAX_OPERATIONS`, no `import`/`eval`).
+- **Snippets (item 10)** — `src/lib/analysisGraph/snippets.ts`: put a plain empty code node
+  **first** as the default (`RHAI_DEFAULT_SNIPPET`), then group the rest by category ("Math",
+  "Reshape", "Notes/events", "Random", "Scientific"). `palette.ts` `codeEntries()` currently
+  flat — group it like `analyzerGroups()`.
+
+### Validation
+
+`cargo check` (new deps + features); `npm run typecheck`; `npm run maid` (new deps → knip /
+dup / size gates).
+
+## M48.M — E2E + polish
+
+WebdriverIO specs (run `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts`), one per changed
+surface: raw-samples node (G); three-palette collapse (H); results sidebar + node open-chart +
+run-does-not-auto-open (I); export writes a file (J); Rhai code tab, port add/remove,
+print/debug console (K); theme switch recolors the editor (L).
+
+Add test ids (`sidebar.analysisResult`, `analysis.node.openChart`, `rhai.console`, …) in the
+same change as the UI, per the "rename its test id in the same change" rule. Reuse
+`e2e/support/session.ts` and `e2e/support/selectors.ts`.
+
+### Validation
+
+The targeted E2E specs; one full `npm run maid` before hand-off.
+
+## M48.N — Docs + tutorial (gated on approval)
+
+The merged docs/tutorial item — **do not start until the user approves.** English-only
+initially (item 12); localisation deferred.
+
+- **Manual chapter** `docs/manual/en/014_analysis-graphs.md`: the three node kinds, the edge
+  type, authoring a graph in DOT, the Rhai node + `rhai` skill, the *Install skills* action,
+  the results sidebar, and the export node.
+- **Tutorial case** woven into `012_tutorial.md` with the existing step/shot structure, plus a
+  Remotion composition in `video/` (M35.B/C) — e.g. *find every call, then chart pitch against
+  loudness*: `noteMetrics` → Rhai (keep the loudest N) → a scatter visualizer.
+- **Agent reference** — update `.agents/skills/audio-analysis/*.md` for the new surface
+  (raw samples, export, print/debug console).
+- **README tables + roadmap check-off**.
 
 ### Validation
 
@@ -370,16 +556,14 @@ stays English.
 
 ## Delivery order
 
-1. M48.A (edge type) — every later phase types against it.
-2. M48.B (analyzer node) — unblocks the two-analyzer proof.
-3. M48.C (Rhai): C.1–C.2 (node), then C.3 (editor), C.4 (skill), C.5 (install skills).
-4. M48.D (visualizer sinks) — needs the typed edges and a chart to bind.
-5. M48.E (persistence + surface + edge visuals), including E.3's all-graphs test.
-6. M48.F (docs + tutorial + film).
-
-Each phase lands with its E2E: the graph editor interaction (M48.B/D), the Rhai editor
-(M48.C), the visualizer tab (M48.D), and the tutorial walkthrough (M48.F) get a WebdriverIO
-spec, run with `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts`.
+1. M48.G (raw samples) — independent; establishes the raw-PCM→family path.
+2. M48.H (results palette rename + collapse) — independent.
+3. M48.I (results sidebar) — builds on the results concept.
+4. M48.J (export node) — the results palette gains a file sink.
+5. M48.K (Rhai editor tab + console) — the big Rhai UX change.
+6. M48.L (Rhai engine + editor polish) — refines K.
+7. M48.M (E2E + polish) — rides on G–L.
+8. M48.N (docs + tutorial) — **gated on user approval**; English-only initially.
 
 ## Do not
 
@@ -397,6 +581,9 @@ spec, run with `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts`.
   split rather than raise.
 - **Ship `copy_skills` without its capability change** — the directory picker needs the
   `dialog` permission.
+- **Model `export` as a `VisualizerKind`** — it is a file sink, not a chart renderer.
+- **Let `print`/`debug` capture grow unbounded** — bound the console buffer like every other
+  sandbox limit.
 
 ## Out of scope / Deferred
 
@@ -404,5 +591,7 @@ spec, run with `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts`.
 - A Rhai node emitting a `Family` other than its declared output (coercion/loose typing).
 - A bespoke Lezer Rhai grammar and in-editor docs/completions beyond the declared ports
   (JS highlighting + port/API hints ship first).
+- A dedicated `Family::Samples` — deferred unless the raw-samples edge type must read "raw
+  PCM" (see M48.G's open decision).
 - Any change to analyzer numerics — the graph runs the same `analysis::run_window` the
   MCP/CLI do.
