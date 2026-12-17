@@ -122,7 +122,8 @@ jobs:
   # carries a `SHA256SUMS` and a `SHA256SUMS.sig` (an Ed25519 SSH signature, verified
   # against `.github/release-signing-key.pub`). This is what OpenSSF Scorecard's
   # Signed-Releases check looks for. The digests come from the release assets' own
-  # `digest` field, so the bundles are not downloaded again.
+  # `digest` field, so the bundles are not downloaded again. The same job attaches a
+  # CycloneDX SBOM and appends GitHub's generated notes as a `## Changelog` section.
   sign-release:
     name: Sign release checksums
     needs: release
@@ -130,7 +131,22 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Sign release checksums
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref_name }}
+          persist-credentials: false
+
+      - name: Generate SBOM
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: sbom.cyclonedx.json
+          upload-artifact: false
+          upload-release-assets: false
+          dependency-snapshot: false
+
+      - name: Publish SBOM and changelog, then sign checksums
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
@@ -138,7 +154,21 @@ jobs:
           SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
         run: |
           set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.-]+)?$ ]] \
+            || { echo "::error::tag '$TAG' is not a version tag"; exit 1; }
           work="$(mktemp -d)"
+          gh release upload "$TAG" sbom.cyclonedx.json --clobber
+
+          # Keep the release body's install note and append GitHub's generated notes.
+          gh api "repos/$GH_REPO/releases/generate-notes" -f tag_name="$TAG" --jq .body > "$work/changelog.md"
+          gh release view "$TAG" --json body --jq .body > "$work/body.md"
+          if grep -q '^## Changelog' "$work/body.md"; then
+            cp "$work/body.md" "$work/notes.md"
+          else
+            { cat "$work/body.md"; printf '\n## Changelog\n\n'; cat "$work/changelog.md"; printf '\n'; } > "$work/notes.md"
+          fi
+          gh release edit "$TAG" --notes-file "$work/notes.md"
+
           gh api "repos/$GH_REPO/releases/tags/$TAG" \
             --jq '.assets[] | select(.digest != null) | "\(.digest | sub("^sha256:"; ""))  \(.name)"' \
             | sort -k2 > "$work/SHA256SUMS"

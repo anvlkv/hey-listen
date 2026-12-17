@@ -26,6 +26,25 @@ Two rules worth knowing before you start:
 - Keep `npm run maid` green (format, lint, file size, duplication, dead code) before
   handing off.
 
+## Tests
+
+Behaviour changes and bug fixes must add or update the automated tests that cover them:
+
+- vitest suites in `src/tests/` for frontend logic and pure helpers;
+- Rust tests in `src-tauri/` for the core;
+- the reference suite in `tests/reference/` for audio analysis maths;
+- an E2E spec in `e2e/specs/` for behaviour visible in the UI.
+
+See the [manual's contributing chapter](docs/manual/en/013_contributing.md) for the exact
+command to run for each kind of change. CI runs all of these suites on every pull
+request.
+
+## Sign your commits
+
+Every commit in a pull request must carry a `Signed-off-by:` trailer certifying the
+[Developer Certificate of Origin](DCO): commit with `git commit -s`. The `DCO` workflow
+checks every commit in a pull request.
+
 ## Licence of contributions
 
 Hey Listen is released under the [Unlicense](LICENSE), a public-domain dedication. By
