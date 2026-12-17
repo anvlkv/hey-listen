@@ -10,13 +10,16 @@ on:
         description: Tag to release (e.g. v0.1.0)
         required: true
 
+# Read-only at the top level; each job asks for what it writes.
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
     name: Bundle (${{ matrix.os }} ${{ matrix.target }})
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
       matrix:
@@ -38,7 +41,7 @@ jobs:
             target: ""
             args: ""
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Install Linux dependencies
         if: matrix.os == 'ubuntu-24.04'
@@ -60,23 +63,23 @@ jobs:
             libspa-0.2-dev \
             libclang-dev
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 26
           cache: npm
 
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           targets: ${{ matrix.target }}
 
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: src-tauri
 
       - name: Install frontend dependencies
         run: npm ci
 
-      - uses: tauri-apps/tauri-action@v1
+      - uses: tauri-apps/tauri-action@2bdb93444bec41549fade7826d20ae1631b599eb # v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Updater signing (M33.C, ADR-30). `bundle.createUpdaterArtifacts` makes each
@@ -114,3 +117,34 @@ jobs:
           releaseDraft: false
           prerelease: false
           args: ${{ matrix.args }}
+
+  # Signs the checksum list of everything the release job published, so each release
+  # carries a `SHA256SUMS` and a `SHA256SUMS.sig` (an Ed25519 SSH signature, verified
+  # against `.github/release-signing-key.pub`). This is what OpenSSF Scorecard's
+  # Signed-Releases check looks for. The digests come from the release assets' own
+  # `digest` field, so the bundles are not downloaded again.
+  sign-release:
+    name: Sign release checksums
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Sign release checksums
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          gh api "repos/$GH_REPO/releases/tags/$TAG" \
+            --jq '.assets[] | select(.digest != null) | "\(.digest | sub("^sha256:"; ""))  \(.name)"' \
+            | sort -k2 > "$work/SHA256SUMS"
+          test -s "$work/SHA256SUMS"
+          printf '%s\n' "$SIGNING_KEY" > "$work/signing-key"
+          chmod 600 "$work/signing-key"
+          ssh-keygen -Y sign -f "$work/signing-key" -n hey-listen-release "$work/SHA256SUMS"
+          gh release upload "$TAG" "$work/SHA256SUMS" "$work/SHA256SUMS.sig" --clobber
+          rm -rf "$work"
