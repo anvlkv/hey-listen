@@ -143,6 +143,52 @@ fn a_note_metrics_multi_port_graph_round_trips_through_dot() {
 }
 
 #[test]
+fn a_labelled_sink_and_a_script_file_round_trip_through_dot() {
+    // A visualizer sink's `label` is a catalog param (its display name), not a record
+    // label; a Rhai node reading its source from `scriptFile` also round-trips.
+    let spec = AnalysisGraphSpec {
+        nodes: vec![
+            node("levels", "levels", json!({})),
+            node(
+                "stats",
+                "rhai",
+                json!({
+                    "scriptFile": "scripts/stats.rhai",
+                    "inputs": ["levels"],
+                    "outputs": { "out": { "family": "scalar", "axis": "scalar" } }
+                }),
+            ),
+            node(
+                "readout",
+                "viz:scalar",
+                json!({
+                    "xField": null,
+                    "yField": null,
+                    "colorField": null,
+                    "label": "Call summary"
+                }),
+            ),
+        ],
+        edges: vec![
+            edge("levels", 0, "stats", 0),
+            edge("stats", 0, "readout", 0),
+        ],
+    };
+    let text = dot::emit(&spec).expect("emit");
+    assert!(text.contains("scriptFile=\"scripts/stats.rhai\""), "{text}");
+    assert!(text.contains("label=\"Call summary\""), "{text}");
+
+    let parsed = dot::parse(&text).expect("parse");
+    assert_eq!(parsed, spec);
+    assert_eq!(
+        parsed.nodes[1].params["scriptFile"],
+        json!("scripts/stats.rhai")
+    );
+    assert_eq!(parsed.nodes[2].params["label"], json!("Call summary"));
+    assert_eq!(dot::emit(&parsed).expect("re-emit"), text);
+}
+
+#[test]
 fn legacy_json_and_dot_text_are_accepted() {
     let spec = AnalysisGraphSpec {
         nodes: vec![node("levels", "levels", json!({ "hop": 0.25 }))],

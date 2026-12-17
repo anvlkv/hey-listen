@@ -9023,7 +9023,7 @@
     "outputPorts": [],
     "params": [
       {
-        "help": "Rhai source; `fn run(...)` returns the declared outputs. Mutually exclusive with `scriptFile`.",
+        "help": "Rhai source; `fn main(...)` (or the script's sole `fn`) returns the declared outputs. Mutually exclusive with `scriptFile`.",
         "key": "script",
         "kind": "string",
         "label": "Script"
@@ -9051,7 +9051,7 @@
   },
   {
     "category": "time",
-    "hint": "Write the incoming value to a JSON or CSV file.",
+    "hint": "Write the incoming value to a JSON or CSV file. The input is untyped: it writes the upstream node's shaped result (set `includeData` on the analyzer for full arrays) or a Rhai output port's value.",
     "inputPorts": [
       {
         "edgeType": {

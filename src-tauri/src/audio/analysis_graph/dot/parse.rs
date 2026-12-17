@@ -92,12 +92,14 @@ fn parse_node(stmt: &NodeStmt<(&str, &str)>) -> Result<AnalysisNode, AnalysisGra
     Ok(node)
 }
 
-/// The node's param attributes with `kind`/`label` skipped and keys decoded.
+/// The node's param attributes with `kind` skipped and keys decoded. A `label`
+/// attribute is kept here because it doubles as a visualizer sink's own `label` param;
+/// the callers decide whether that key is a param or the DOT record label.
 fn param_attrs<'a>(
     attrs: &'a [(&'a str, &'a str)],
 ) -> impl Iterator<Item = (String, &'a str)> + 'a {
     attrs.iter().filter_map(|(key, raw)| {
-        if matches!(*key, "kind" | "label") {
+        if *key == "kind" {
             None
         } else {
             Some((decode(key), *raw))
@@ -114,16 +116,16 @@ fn parse_catalog_params(
 ) -> Result<Map<String, Value>, AnalysisGraphError> {
     let mut params = Map::new();
     for (key, raw) in param_attrs(attrs) {
-        let param = def
-            .params
-            .iter()
-            .find(|param| param.key == key.as_str())
-            .ok_or_else(|| {
-                AnalysisGraphError::UnknownParam(format!(
-                    "`{key}` (node '{id}', kind '{}')",
-                    def.kind
-                ))
-            })?;
+        let Some(param) = def.params.iter().find(|param| param.key == key.as_str()) else {
+            // A multi-port node's `label` is its DOT record label, not a param.
+            if key == "label" {
+                continue;
+            }
+            return Err(AnalysisGraphError::UnknownParam(format!(
+                "`{key}` (node '{id}', kind '{}')",
+                def.kind
+            )));
+        };
         params.insert(key, decode_param(param, raw)?);
     }
     Ok(params)
@@ -137,7 +139,7 @@ fn parse_rhai_params(
     let mut params = Map::new();
     for (key, raw) in param_attrs(attrs) {
         let value = match key.as_str() {
-            "script" => Value::String(decode(raw)),
+            "script" | "scriptFile" => Value::String(decode(raw)),
             "inputs" => {
                 let value = decode_embedded_json(&key, raw)?;
                 if !value.is_array() {
@@ -152,6 +154,8 @@ fn parse_rhai_params(
                 }
                 value
             }
+            // A Rhai node's `label` is its DOT record label, not a param.
+            "label" => continue,
             _ => {
                 return Err(AnalysisGraphError::UnknownParam(format!(
                     "`{key}` (node '{id}', kind 'rhai')"

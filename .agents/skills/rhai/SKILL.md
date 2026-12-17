@@ -128,7 +128,7 @@ let u = ();           // unit (JSON null)
 if n < 3 { n += 1; } else { n = 0; }
 while n > 0 { n -= 1; }
 for item in a { total += item; }
-for (i, item) in a { /* index, value */ }
+for (item, i) in a { /* value, index */ }  // Rhai yields the element first, the index second
 
 // Functions (helpers only when an entry is named `main`)
 fn clamp(x, lo, hi) { if x < lo { lo } else if x > hi { hi } else { x } }

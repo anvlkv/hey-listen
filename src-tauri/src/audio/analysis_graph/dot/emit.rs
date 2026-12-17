@@ -47,22 +47,22 @@ fn node_statement(node: &AnalysisNode) -> Result<String, AnalysisGraphError> {
     let mut attrs = vec![format!("kind={}", quote(&node.kind))];
     if node.kind == "rhai" {
         for key in node.params.keys() {
-            if !matches!(key.as_str(), "script" | "inputs" | "outputs") {
+            if !matches!(key.as_str(), "script" | "scriptFile" | "inputs" | "outputs") {
                 return Err(AnalysisGraphError::UnknownParam(format!(
                     "`{key}` (node '{}', kind 'rhai')",
                     node.id
                 )));
             }
         }
-        // Emit the three keys in their documented order when present.
-        for key in ["script", "inputs", "outputs"] {
+        // Emit the four keys in their documented order when present.
+        for key in ["script", "scriptFile", "inputs", "outputs"] {
             let Some(value) = node.params.get(key) else {
                 continue;
             };
             let token = match key {
-                "script" => match value {
+                "script" | "scriptFile" => match value {
                     Value::String(script) => quote(script),
-                    _ => return Err(bad(node, "`script` must be a string")),
+                    _ => return Err(bad(node, "`{key}` must be a string")),
                 },
                 "inputs" => {
                     if !value.is_array() {

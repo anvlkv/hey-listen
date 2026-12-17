@@ -3,9 +3,11 @@ import { invoke } from "../../lib/ipc";
 import { NODE_KINDS, toSpec } from "../../lib/graph";
 import {
   ANALYSIS_NODE_KINDS,
+  analysisDefaultParams,
   analysisNodeKind,
   emitAnalysisGraphDot,
 } from "../../lib/analysisGraph";
+import type { AnalysisNodeDef } from "../../bindings/AnalysisNodeDef";
 import {
   ANALYSIS_GRAPH,
   analysisGraphLayout,
@@ -48,9 +50,19 @@ export function getNode(args: Args) {
     const kind = str(args, "kind");
     const def = analysisNodeKind(kind);
     if (!def) throw new Error(`unknown analysis node kind: ${kind}`);
-    return { node: def, dot: null };
+    return { node: def, dot: analysisDotSkeleton(def) };
   }
   return invoke<Record<string, unknown>>("graph_node_detail", { kind: str(args, "kind") });
+}
+
+/** A ready-to-paste DOT skeleton for one analysis kind, with every param at its default.
+ * A Rhai node's ports are declared per instance, so it has no static skeleton. */
+function analysisDotSkeleton(def: AnalysisNodeDef): string | null {
+  if (def.kind === "rhai") return null;
+  return emitAnalysisGraphDot({
+    nodes: [{ id: "node", kind: def.kind, params: analysisDefaultParams(def) }],
+    edges: [],
+  });
 }
 
 export async function getGraph(args: Args) {

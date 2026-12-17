@@ -112,7 +112,7 @@ function parseStatements(parser: Parser): { nodes: RawNode[]; edges: RawEdge[] }
     }
     const first = parseEndpoint(parser);
     if (parser.consumePunct("->")) {
-      const chain = [first];
+      const chain = [first, parseEndpoint(parser)];
       while (parser.consumePunct("->")) chain.push(parseEndpoint(parser));
       if (parser.isPunct("[")) parseAttrList(parser);
       for (let i = 0; i + 1 < chain.length; i++) edges.push({ from: chain[i], to: chain[i + 1] });
@@ -163,10 +163,15 @@ function parseNode(raw: RawNode): AnalysisNode {
     if (!def) throw new Error(`unknown analysis node kind: ${kind}`);
     params = {};
     for (const [key, token] of raw.attrs) {
-      if (key === "kind" || key === "label") continue;
+      if (key === "kind") continue;
       const param = def.params.find((candidate) => candidate.key === key);
-      if (!param) throw new Error(`unknown param \`${key}\` (node '${id}', kind '${kind}')`);
-      params[key] = decodeParamValue(param, token);
+      if (param) {
+        params[key] = decodeParamValue(param, token);
+        continue;
+      }
+      // A multi-port node's `label` is its DOT record label, not a param.
+      if (key === "label") continue;
+      throw new Error(`unknown param \`${key}\` (node '${id}', kind '${kind}')`);
     }
   }
   const label = raw.attrs.find(([key]) => key === "label")?.[1].value;

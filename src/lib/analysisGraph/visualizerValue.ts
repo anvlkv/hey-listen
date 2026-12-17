@@ -1,8 +1,10 @@
 import type { MatrixResult } from "../../bindings/MatrixResult";
 import type { ModulationResult } from "../../bindings/ModulationResult";
-import type { NoteMetricsResult } from "../../bindings/NoteMetricsResult";
 import type { RhythmResult } from "../../bindings/RhythmResult";
 import type { JsonValue } from "../../bindings/serde_json/JsonValue";
+import { asRecord, finiteOrNull, numberArray, type Rec } from "./jsonValue";
+
+export { noteMetricsResult } from "./noteMetricsValue";
 
 /**
  * Shape guards for visualizer sink values (M48.E-d2b).
@@ -13,26 +15,6 @@ import type { JsonValue } from "../../bindings/serde_json/JsonValue";
  * and return `null` otherwise, so the chart shows an unavailable message instead of
  * failing.
  */
-
-type Rec = { [key: string]: JsonValue };
-
-function asRecord(value: JsonValue | undefined | null): Rec | null {
-  return value != null && typeof value === "object" && !Array.isArray(value) ? value : null;
-}
-
-function finiteOrNull(value: JsonValue | undefined): number | null {
-  return typeof value === "number" && Number.isFinite(value) ? value : null;
-}
-
-function numberArray(value: JsonValue | undefined): number[] | null {
-  if (!Array.isArray(value)) return null;
-  const out: number[] = [];
-  for (const item of value) {
-    if (typeof item !== "number" || !Number.isFinite(item)) return null;
-    out.push(item);
-  }
-  return out;
-}
 
 function nullableNumberArray(value: JsonValue | undefined): (number | null)[] | null {
   if (!Array.isArray(value)) return null;
@@ -228,37 +210,6 @@ export function spectrogramMatrix(value: JsonValue): MatrixResult | null {
     bins,
     magDb,
   );
-}
-
-/** A `notes` value as a full `NoteMetricsResult`, when it carries the note records. */
-export function noteMetricsResult(value: JsonValue): NoteMetricsResult | null {
-  const rec = asRecord(value);
-  if (!rec) return null;
-  if (
-    !Array.isArray(rec.notes) ||
-    !Array.isArray(rec.gaps) ||
-    !Array.isArray(rec.envelopePositions)
-  ) {
-    return null;
-  }
-  const notes = rec.notes as JsonValue[];
-  const gaps = rec.gaps as JsonValue[];
-  const syllables = Array.isArray(rec.syllables) ? rec.syllables : undefined;
-  return {
-    windowStart: finiteOrNull(rec.windowStart) ?? 0,
-    noteCount: finiteOrNull(rec.noteCount) ?? notes.length,
-    gapCount: finiteOrNull(rec.gapCount) ?? gaps.length,
-    totalGapSecs: finiteOrNull(rec.totalGapSecs) ?? 0,
-    longestGapSecs: finiteOrNull(rec.longestGapSecs) ?? 0,
-    medianNoteSecs: finiteOrNull(rec.medianNoteSecs) ?? 0,
-    medianGapSecs: finiteOrNull(rec.medianGapSecs) ?? 0,
-    thresholdDb: finiteOrNull(rec.thresholdDb) ?? 0,
-    envelopePositions: rec.envelopePositions as unknown as NoteMetricsResult["envelopePositions"],
-    referenceNoteIndex: typeof rec.referenceNoteIndex === "number" ? rec.referenceNoteIndex : null,
-    notes: notes as unknown as NoteMetricsResult["notes"],
-    gaps: gaps as unknown as NoteMetricsResult["gaps"],
-    syllables: syllables as unknown as NoteMetricsResult["syllables"],
-  };
 }
 
 /** A `modulation` value as a full `ModulationResult`, when it carries the spectra. */

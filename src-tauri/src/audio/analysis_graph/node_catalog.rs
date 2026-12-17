@@ -25,7 +25,7 @@ pub fn rhai_entry() -> Value {
                 "key": "script",
                 "label": "Script",
                 "kind": "string",
-                "help": "Rhai source; `fn run(...)` returns the declared outputs. Mutually exclusive with `scriptFile`.",
+                "help": "Rhai source; `fn main(...)` (or the script's sole `fn`) returns the declared outputs. Mutually exclusive with `scriptFile`.",
             },
             {
                 "key": "scriptFile",

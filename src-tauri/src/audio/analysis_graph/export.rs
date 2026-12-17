@@ -58,7 +58,7 @@ pub(super) fn def() -> &'static AnalysisNodeDef {
                 help: "File contents: JSON or CSV.",
             },
         ],
-        hint: "Write the incoming value to a JSON or CSV file.",
+        hint: "Write the incoming value to a JSON or CSV file. The input is untyped: it writes the upstream node's shaped result (set `includeData` on the analyzer for full arrays) or a Rhai output port's value.",
     })
 }
 
