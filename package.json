@@ -72,7 +72,7 @@
     "codemirror": "^6.0.2",
     "color2k": "^2.0.4",
     "dockview": "^8.5.1",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "i18next": "^25.10.10",
     "marked": "^18.1.1",
     "solid-i18next": "^0.0.5",
