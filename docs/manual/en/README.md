@@ -19,6 +19,7 @@ app you can open today, one task per chapter.
 | Find where something happens in a recording | [001](001_shell.md), then [003](003_timeline.md) |
 | Know what a moment sounds like by the numbers | [005](005_analyzers.md) |
 | Clean up or isolate part of the signal | [004](004_graphs.md) |
+| Compose analyzers, code, and charts into one graph | [014](014_analysis-graphs.md) |
 | Keep a decision you made, with its evidence | [006](006_annotations.md) |
 | Check one recording against another | [007](007_compare.md) |
 | Hear the window and work without the mouse | [008](008_preview.md) |
@@ -63,6 +64,7 @@ number depends on.
 | [011 — When something goes wrong](011_errors.md) | Where a failure appears, and how to get back |
 | [012 — Do one analysis, end to end](012_tutorial.md) | The chapters in order: one recording, one question, one pass |
 | [013 — Contribute ideas, issues, and code](013_contributing.md) | Issues, pull requests, and working with an agent |
+| [014 — Compose analyzers, code, and charts](014_analysis-graphs.md) | One typed graph: analyzer nodes, Rhai code, chart and export sinks |
 
 012 is a capstone, not a new region: it walks a single analysis from "what is this
 sound" to "here is the file", and links back to the chapter that owns each step.
@@ -93,6 +95,7 @@ The reference for that surface sits with this manual, so the two never disagree:
 | [Batch CLI](audio-analysis/cli.md) | `analyze`, `nodes`, `synth`, `compare`, `project`, `annotations` |
 | [Analyzers](audio-analysis/analyzers.md) | What each tool is for, and where it is not the right one |
 | [Filter and synth graphs](audio-analysis/graphs.md) | Node catalog, DOT, subsystems, sound design |
+| [Analysis graphs](audio-analysis/analysis-graphs.md) | Analyzer → Rhai → `viz:*` / `export` nodes, DOT, `get_graph` / `set_analysis_graph` / `run_analysis_graph` |
 
 Each chapter below ends with the one or two calls that do its work, so the agent layer is
 never far from the place you learned the task.

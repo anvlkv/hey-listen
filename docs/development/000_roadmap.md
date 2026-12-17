@@ -230,7 +230,7 @@ GUI, headless MCP server and stdio bridge as separate processes, with a *Follow 
 ## M47 — Python reference suite ✅
 A Python suite cross-checking engine numbers, with per-analyzer tiers and finding F-1 xfailed.
 
-## M48 — Analysis graphs (A–M delivered, N pending approval)
+## M48 — Analysis graphs (A–N delivered)
 Compose analyzers, code, and charts into one typed, saveable graph (design note `009_analysis-graphs.md`).
 
 ### M48.A — Edge type lattice ✅
@@ -272,5 +272,5 @@ Theme retune, bundled `rhai-sci`/`rhai-rand`, categorized snippets and an empty 
 ### M48.M — E2E + polish ✅
 WebdriverIO spec `e2e/specs/s5-analysis-graph.spec.ts` across the changed surfaces.
 
-### M48.N — Docs + tutorial (planned, gated on approval)
-Manual chapter + tutorial (with film), README/agent-reference updates. English-only; localisation deferred.
+### M48.N — Docs + tutorial ✅
+Manual chapter `014_analysis-graphs.md` and the tutorial act, plus README/agent-reference updates. English-only; localisation deferred.

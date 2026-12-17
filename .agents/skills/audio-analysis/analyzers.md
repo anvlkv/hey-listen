@@ -46,6 +46,11 @@ Peak, RMS (dBFS), duration. Quick headroom/loudness check, computed on the
 (`channel: 0/1`) to probe both sides of a stereo seam. No per-tool options, no code path
 beyond the channel selection.
 
+### rawSamples — `series`
+The raw PCM samples of the conditioned window, one value per sample (a time-axis series at
+sample resolution) — not an envelope. Thin it with `maxPoints` before a Rhai node or chart
+sees it; `waveform` is the bucketed envelope and `frameRms` the dBFS envelope.
+
 ### frameRms — `series`
 Frame-centred RMS in dBFS — the amplitude envelope at your resolution. Options: `frameMs`
 10 (0.1–1000), `hopMs` 5 (0.05–1000), `gateDb` 0, `gateFloorDb` −120.

@@ -171,6 +171,7 @@ export const SEL = {
   // A `snoop` node's live envelope.
   graphSnoop: '[data-testid="graph.snoop"]',
   // Analysis graph (M48.G–M): tabbed palette, nodes, results and the Rhai code tab.
+  analysisCanvas: '[data-testid="analysis.canvas"]',
   analysisNode: '[data-testid="analysis.node"]',
   analysisPaletteBtn: '[data-testid="analysis.palette.btn"]',
   analysisRun: '[data-testid="analysis.run"]',
@@ -179,6 +180,8 @@ export const SEL = {
   analysisNodeOpenChart: '[data-testid="analysis.node.openChart"]',
   analysisNodeConsole: '[data-testid="analysis.node.console"]',
   analysisNodeName: '[data-testid="analysis.node.name"]',
+  // A visualizer sink's result tab, addressed by its node id (`visualizer:<id>`).
+  analysisResultPanel: '[data-testid^="visualizer."]',
   analysisRhaiEdit: '[data-testid="analysis.rhai.edit"]',
   analysisRhaiPickFile: '[data-testid="analysis.rhai.pickFile"]',
   analysisRhaiScriptFile: '[data-testid="analysis.rhai.scriptFile"]',
@@ -191,6 +194,7 @@ export const SEL = {
   rhaiTitle: '[data-testid="rhai.title"]',
   rhaiRun: '[data-testid="rhai.run"]',
   rhaiConsole: '[data-testid="rhai.console"]',
+  rhaiEditor: '[data-testid="rhai.editor"]',
   // Autolayout (both editors): dagre, left to right.
   graphLayout: '[data-testid="graph.layout"]',
   // Graph toolbar hint (node/link counts + applied/bypassed state).

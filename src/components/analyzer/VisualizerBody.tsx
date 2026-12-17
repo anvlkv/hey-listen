@@ -1,4 +1,4 @@
-import { For, Show } from "solid-js";
+import { For, Match, Show, Switch } from "solid-js";
 import type { VisualizerKind } from "../../bindings/VisualizerKind";
 import type { JsonValue } from "../../bindings/serde_json/JsonValue";
 import { chartTheme } from "../../state/themes";
@@ -46,30 +46,37 @@ import type { SecondaryTrack } from "./TimeSeriesChart";
  * effect.
  */
 export default function VisualizerBody(props: { value: JsonValue; kind: VisualizerKind }) {
-  switch (props.kind) {
-    case "series":
-      return <SeriesVisualizer value={props.value} />;
-    case "spectrum":
-      return <SpectrumVisualizer value={props.value} />;
-    case "spectrogram":
-      return <SpectrogramVisualizer value={props.value} />;
-    case "matrix":
-      return <MatrixVisualizer value={props.value} />;
-    case "events":
-      return <EventsVisualizer value={props.value} />;
-    case "notes":
-      return <NotesVisualizer value={props.value} />;
-    case "modulation":
-      return <ModulationVisualizer value={props.value} />;
-    case "waveform":
-      return <WaveformVisualizer value={props.value} />;
-    case "scalar":
-      return <ReadoutVisualizer value={props.value} />;
-    default: {
-      const unreachable: never = props.kind;
-      return unreachable;
-    }
-  }
+  return (
+    <Switch fallback={<ChartUnavailable />}>
+      <Match when={props.kind === "series"}>
+        <SeriesVisualizer value={props.value} />
+      </Match>
+      <Match when={props.kind === "spectrum"}>
+        <SpectrumVisualizer value={props.value} />
+      </Match>
+      <Match when={props.kind === "spectrogram"}>
+        <SpectrogramVisualizer value={props.value} />
+      </Match>
+      <Match when={props.kind === "matrix"}>
+        <MatrixVisualizer value={props.value} />
+      </Match>
+      <Match when={props.kind === "events"}>
+        <EventsVisualizer value={props.value} />
+      </Match>
+      <Match when={props.kind === "notes"}>
+        <NotesVisualizer value={props.value} />
+      </Match>
+      <Match when={props.kind === "modulation"}>
+        <ModulationVisualizer value={props.value} />
+      </Match>
+      <Match when={props.kind === "waveform"}>
+        <WaveformVisualizer value={props.value} />
+      </Match>
+      <Match when={props.kind === "scalar"}>
+        <ReadoutVisualizer value={props.value} />
+      </Match>
+    </Switch>
+  );
 }
 
 function formatNumber(value: number): string {

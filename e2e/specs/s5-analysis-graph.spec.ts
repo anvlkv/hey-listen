@@ -6,6 +6,11 @@
  * stalls in WKWebView. Each test resets the analysis graph to its seed first via the
  * tab's Clear action so the tests do not depend on one another's graph state.
  */
+import {
+  analysisPaletteLabels,
+  clickAnalysisPaletteButton as clickPaletteButton,
+  clickLast,
+} from "../support/analysisGraph.ts";
 import { analysisNodeKind, analysisPaletteTab, SEL, sidebarTool } from "../support/selectors.ts";
 import {
   activateTab,
@@ -19,40 +24,6 @@ import {
   waitFor,
   waitForApp,
 } from "../support/helpers.ts";
-
-/** Click one analysis-palette button whose text contains `text` (on the active tab). */
-async function clickPaletteButton(text: string): Promise<void> {
-  await browser.execute(
-    (sel: string, want: string) => {
-      const button = Array.from(document.querySelectorAll(sel)).find((element) =>
-        (element.textContent ?? "").includes(want),
-      ) as HTMLElement | undefined;
-      if (!button) throw new Error(`no analysis palette button matching "${want}"`);
-      button.click();
-    },
-    SEL.analysisPaletteBtn,
-    text,
-  );
-}
-
-/** The text content of every analysis-palette button. */
-async function paletteLabels(): Promise<string[]> {
-  return (await browser.execute(
-    (sel: string) =>
-      Array.from(document.querySelectorAll(sel)).map((element) => element.textContent ?? ""),
-    SEL.analysisPaletteBtn,
-  )) as string[];
-}
-
-/** Click the last element matching `selector` (e.g. the newest node's action). */
-async function clickLast(selector: string): Promise<void> {
-  await browser.execute((sel: string) => {
-    const items = document.querySelectorAll(sel);
-    const last = items[items.length - 1] as HTMLElement | undefined;
-    if (!last) throw new Error(`no element matching ${sel}`);
-    last.click();
-  }, selector);
-}
 
 /** Reset the analysis graph to its seed and open the editor. */
 async function openAnalysis(): Promise<void> {
@@ -78,7 +49,7 @@ describe("S5. Analysis graphs", () => {
     expect(await count(analysisPaletteTab("results"))).toBe(1);
 
     await click(analysisPaletteTab("results"));
-    const results = await paletteLabels();
+    const results = await analysisPaletteLabels();
     expect(results.some((text) => text.includes("Export to file"))).toBe(true);
     expect(results.some((text) => text.includes("Spectrum chart"))).toBe(true);
   });
@@ -180,7 +151,7 @@ describe("S5. Analysis graphs", () => {
   it("S5.6 — the code palette groups snippets by category", async () => {
     await openAnalysis();
     await click(analysisPaletteTab("code"));
-    const labels = await paletteLabels();
+    const labels = await analysisPaletteLabels();
     expect(labels.some((text) => text.includes("Moving average"))).toBe(true);
     expect(labels.some((text) => text.includes("Random value"))).toBe(true);
     // The analysis editor is a sidebar tool too.

@@ -26,7 +26,7 @@ import { FIXTURES, GRAPH_FIXTURES, SUBSYSTEM_FIXTURES } from "../support/fixture
 import { importGraph } from "../support/graph.ts";
 import { settleGraphLayout } from "../support/manualGraph.ts";
 import { expectLogErrors } from "../support/logs.ts";
-import { analyzerAbout, analyzerPanel, SEL } from "../support/selectors.ts";
+import { analysisPaletteTab, analyzerAbout, analyzerPanel, SEL } from "../support/selectors.ts";
 import { closeShortcutsWindow, openShortcutsWindow } from "../support/shortcuts.ts";
 import {
   setInputValue,
@@ -225,6 +225,24 @@ async function captureLocale(locale: AppLocale): Promise<void> {
   await importGraph(SUBSYSTEM_FIXTURES.filter);
   await settleGraphLayout();
   await capture(SEL.workbench, "004-subsystem");
+
+  // 014 — the analysis graph: the default three-node example with its tabbed palette,
+  // then the Rhai code tab with its Run button and console.
+  await closeAllTabs();
+  await openTool("analysis");
+  await waitFor(async () => (await count(SEL.analysisNode)) > 0, "no analysis graph");
+  await click(SEL.analysisClear);
+  await waitFor(
+    async () => (await count(SEL.analysisNode)) === 3,
+    "the default analysis example did not load",
+  );
+  await settleGraphLayout(SEL.analysisLayout);
+  await click(analysisPaletteTab("analyzers"));
+  await browser.pause(200);
+  await capture(SEL.workbench, "014-graph");
+  await click(SEL.analysisRhaiEdit);
+  await waitFor(async () => (await count(SEL.rhaiTitle)) > 0, "the Rhai code tab did not open");
+  await capture(SEL.workbench, "014-rhai");
 
   // 005 — the spectrum of the same music, then its About popover.
   await closeAllTabs();

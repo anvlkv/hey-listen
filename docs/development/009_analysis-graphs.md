@@ -34,17 +34,19 @@ against it; the rest are ordered by dependency.
 | M48.K | Rhai editor tab + console |
 | M48.L | Rhai engine & editor polish |
 | M48.M | E2E + polish |
-| M48.N | Docs + tutorial (gated on approval) |
+| M48.N | Docs + tutorial |
 
 ## Status
 
-A–M delivered: the first pass built A–E; the refinement pass built G–M — the
+A–N delivered: the first pass built A–E; the refinement pass built G–M — the
 `rawSamples` analyzer, the single tabbed palette (Analyzers | Code | Results),
 first-class result entries in the sidebar (name + explicit open), the `export` file
 sink, the Rhai code tab with port management and captured `print`/`debug` console,
 project-relative `scriptFile`, the bundled `rhai-sci` / `rhai-rand` packages, and the
-E2E spec `e2e/specs/s5-analysis-graph.spec.ts`. **M48.N (docs + tutorial) is gated on
-user approval.**
+E2E spec `e2e/specs/s5-analysis-graph.spec.ts`. **M48.N (docs + tutorial) is delivered**
+too: the English-only manual chapter `docs/manual/en/014_analysis-graphs.md`, the tutorial
+act `e2e/manual/tutorial/steps/compose.ts` woven into `012_tutorial.md`, and the
+README/roadmap updates. Localisation of the chapter is deferred.
 
 ## Concrete types (exact, from the code)
 
@@ -550,10 +552,9 @@ same change as the UI, per the "rename its test id in the same change" rule. Reu
 
 The targeted E2E specs; one full `npm run maid` before hand-off.
 
-## M48.N — Docs + tutorial (gated on approval)
+## M48.N — Docs + tutorial
 
-The merged docs/tutorial item — **do not start until the user approves.** English-only
-initially (item 12); localisation deferred.
+The merged docs/tutorial item — delivered English-only (item 12); localisation deferred.
 
 - **Manual chapter** `docs/manual/en/014_analysis-graphs.md`: the three node kinds, the edge
   type, authoring a graph in DOT, the Rhai node + `rhai` skill, the *Install skills* action,
@@ -567,7 +568,9 @@ initially (item 12); localisation deferred.
 
 ### Validation
 
-`npm run check:landing` and `npm run build:landing`.
+`npm run check:landing` and `npm run build:landing`. Because the chapter is English-only,
+`check:landing` reports the missing `014_analysis-graphs.md` in the other locale trees
+until localisation lands; that is the expected state for this milestone.
 
 ## Delivery order
 
@@ -578,7 +581,7 @@ initially (item 12); localisation deferred.
 5. M48.K (Rhai editor tab + console) — the big Rhai UX change.
 6. M48.L (Rhai engine + editor polish) — refines K.
 7. M48.M (E2E + polish) — rides on G–L.
-8. M48.N (docs + tutorial) — **gated on user approval**; English-only initially.
+8. M48.N (docs + tutorial) — delivered; English-only initially.
 
 ## Do not
 

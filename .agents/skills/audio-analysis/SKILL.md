@@ -19,6 +19,7 @@ requested mode. The filter + synth graphs have their own `GraphSpec`/DOT form �
 | [`cli.md`](cli.md) | Batch CLI: `analyze` / `nodes` / `synth` / `compare` / `project` / `annotations`. |
 | [`analyzers.md`](analyzers.md) | Every analyzer: result family, options, usage hint. |
 | [`graphs.md`](graphs.md) | Filter + synth graphs: node catalog, GraphSpec/DOT, subsystems, snoop, sound design. |
+| [`analysis-graphs.md`](analysis-graphs.md) | Analysis graphs: analyzer → Rhai → `viz:*` / `export` nodes, DOT, `get_graph`/`set_analysis_graph`/`run_analysis_graph`, envelope, results. |
 
 These files live next to this one — read them as `<skill dir>/graphs.md`, not a bare
 `graphs.md`.

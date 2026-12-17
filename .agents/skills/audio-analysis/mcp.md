@@ -48,7 +48,7 @@ clipboard.
 | Compare | `compare_analysis`, `list_projects` | `compare_analysis` yes (project **path** headless, live label bridged, or `saved: true`) |
 | Export (data) | `export_analysis`, `export_all` | yes (`export_all` headless takes an explicit `tools` list) |
 | Export (audio) | `export_audio` | yes — writes the source through the filter graph to WAV / FLAC / AIFF (no GUI) |
-| Graphs | `get_graph`, `set_synth_graph` | `get_graph` yes (reads back as DOT); `set_synth_graph` app-only (editor layout) |
+| Graphs | `get_graph`, `set_synth_graph`, `set_analysis_graph`, `run_analysis_graph` | `get_graph` yes (reads back as DOT); `set_synth_graph` app-only (editor layout); analysis graph tools work headless |
 | Preview/capture | `preview`, `stop_preview`, `set_output_gain`, `start_capture`, `stop_capture` | app-only |
 | Annotations | `list_annotations`, `get_annotation`, `create_annotation`, `update_annotation`, `delete_annotation`, `set_selected_annotation` | app-only (but `save_project` writes the `annotations` you pass headless) |
 | Export (chart) | `export_chart` | app-only (needs the rendered canvas) |
@@ -80,15 +80,17 @@ a filter graph's bands in one call; it overrides `params.channel` and is always 
 - The last successful comparison is stored in the owner; `save_project` writes it to
   `COMPARE` and the app reopens it as a compare tab.
 
-## Filter & synth graphs
+## Filter, synth & analysis graphs
 
 Author the filter and synth graphs through the one node catalog and the `GraphSpec`/DOT
 form — see [`graphs.md`](graphs.md) for the model, the node map and sound design.
+Analysis graphs compose analyzers, Rhai code nodes, `viz:*` sinks and `export` — see
+[`analysis-graphs.md`](analysis-graphs.md) for the whole surface.
 
 - `list_nodes` / `get_node { kind }` — the catalog; `get_node` returns a ready-to-paste DOT
   skeleton plus `recordPorts` / `labelTemplate` (the exact multi-port `label=`). **Never
-  guess a port, key, or record label.**
-- `get_graph { graph: filter|synth }` — read the current graph back as DOT.
+  guess a port, key, or record label.** Pass `graph: "analysis"` for the analysis catalog.
+- `get_graph { graph: filter|synth|analysis }` — read the current graph back as DOT.
 - `set_filter_graph { graph, enabled: true }` — install the filter (runs upstream of preview
   and every analyzer); `graph` is DOT text, a `graphFile` path, or a `GraphSpec` object, and
   `null` / `enabled: false` clears it.
@@ -96,6 +98,9 @@ form — see [`graphs.md`](graphs.md) for the model, the node map and sound desi
   the source**; `graph` is the same DOT/path/`GraphSpec` forms (headless) or the editor graph
   (bridged).
 - `set_synth_graph { graph }` — app-only: set the synth editor's layout.
+- `set_analysis_graph { graph | graphFile }` — install (or `null`-clear) the analysis graph;
+  validated at install. `run_analysis_graph` computes it (or a one-shot graph) and returns
+  `{ graph, window, params, nodes, rhai, visualizers, exports }`.
 
 ## Projects, tabs, comparisons from a script
 

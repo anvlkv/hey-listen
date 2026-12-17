@@ -1,6 +1,6 @@
 # Hey Listen
 
-[![CI](https://github.com/anvlkv/hey-listen/actions/workflows/ci.yml/badge.svg)](https://github.com/anvlkv/hey-listen/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/anvlkv/hey-listen)](https://github.com/anvlkv/hey-listen/releases/latest) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/anvlkv/hey-listen/badge)](https://scorecard.dev/viewer/?uri=github.com/anvlkv/hey-listen) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18325/badge)](https://www.bestpractices.dev/projects/18325)
+[![CI](https://github.com/anvlkv/hey-listen/actions/workflows/ci.yml/badge.svg)](https://github.com/anvlkv/hey-listen/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/anvlkv/hey-listen)](https://github.com/anvlkv/hey-listen/releases/latest) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/anvlkv/hey-listen/badge)](https://scorecard.dev/viewer/?uri=github.com/anvlkv/hey-listen) [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18325/baseline)](https://www.bestpractices.dev/projects/18325)
 
 **An audio analysis workbench. Hear more. Spend less time searching.**
 
@@ -72,6 +72,8 @@ walks through the same steps with the app's own terms.
 - **Perception** — auditory models, sharpness, roughness, masking, and spatial cues.
 
 **Shape the signal.** Build visual Filter graphs to process audio before playback and analysis. Create Synth graphs to generate audio directly in the timeline.
+
+**Compose the analysis.** Wire analyzers, sandboxed Rhai code nodes, chart sinks, and a JSON/CSV export sink into one typed analysis graph, saved with the project and driveable by an agent as DOT.
 
 **Compare and keep your findings.** Compare measurements across projects, annotate interesting moments, and save your work in a `.heyl` project.
 

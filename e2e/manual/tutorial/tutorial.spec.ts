@@ -18,6 +18,7 @@ import { closeWindowsMatching } from "../../support/windows.ts";
 import { expectLogErrors } from "../../support/logs.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
 import type { GuideChapter } from "../../support/guideCapture.ts";
+import { composeSteps } from "./steps/compose.ts";
 import { frameSteps } from "./steps/frame.ts";
 import { keepSteps } from "./steps/keep.ts";
 import { openSteps } from "./steps/open.ts";
@@ -30,8 +31,8 @@ const CHAPTER: GuideChapter = {
   kind: "tutorial",
   title: "How to do audio analysis, end to end",
   summary:
-    "One recording, one question, one pass: characterise the sound, frame the part that matters, find a loop, prove the seam, and keep the evidence.",
-  steps: [...openSteps, ...frameSteps, ...keepSteps],
+    "One recording, one question, one pass: characterise the sound, frame the part that matters, find a loop, prove the seam, keep the evidence, and compose it into one graph.",
+  steps: [...openSteps, ...frameSteps, ...keepSteps, ...composeSteps],
 };
 
 describe("Manual guide — the analysis tutorial", () => {

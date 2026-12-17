@@ -7,13 +7,10 @@
 import { SEL } from "./selectors.ts";
 import { click, count, waitFor } from "./dom.ts";
 
-export async function settleGraphLayout(): Promise<void> {
-  await waitFor(
-    async () => (await count(SEL.graphLayout)) > 0,
-    "the graph Layout button is missing",
-  );
-  await click(SEL.graphLayout);
+export async function settleGraphLayout(selector: string = SEL.graphLayout): Promise<void> {
+  await waitFor(async () => (await count(selector)) > 0, "the graph Layout button is missing");
+  await click(selector);
   await browser.pause(700);
-  await click(SEL.graphLayout);
+  await click(selector);
   await browser.pause(700);
 }
