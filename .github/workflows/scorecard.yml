@@ -1,0 +1,58 @@
+name: Scorecard
+
+# OpenSSF Scorecard audits the repository's supply-chain posture (branch protection,
+# code review, pinned dependencies, token permissions, …). `publish_results: true`
+# sends the result to the public OpenSSF API, which the landing reads at build time
+# to show the score after the download section. The SARIF file also goes to GitHub
+# code scanning so findings surface in the Security tab.
+on:
+  # Only the default branch is supported, and branch-protection changes affect the
+  # Branch-Protection check.
+  branch_protection_rule:
+  # Keeps the Maintained check current between pushes.
+  schedule:
+    - cron: "20 7 * * 0"
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+# Read-only at the top level; the analysis job narrows what it actually needs.
+permissions: read-all
+
+jobs:
+  analysis:
+    name: Scorecard analysis
+    runs-on: ubuntu-latest
+    permissions:
+      # Upload the SARIF result to code scanning.
+      security-events: write
+      # Fetch the OIDC token that signs the published result.
+      id-token: write
+      # Read the repository for the checks.
+      contents: read
+      # Read workflow runs for the CI-Tests and Token-Permissions checks.
+      actions: read
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run Scorecard analysis
+        uses: ossf/scorecard-action@v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+
+      - name: Upload SARIF artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: scorecard-results
+          path: results.sarif
+          retention-days: 5
+
+      - name: Upload to code scanning
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: results.sarif

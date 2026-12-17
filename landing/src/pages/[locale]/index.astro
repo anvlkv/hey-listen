@@ -5,6 +5,7 @@ import FeatureIcon from "../../components/FeatureIcon.astro";
 import FeatureSection from "../../components/FeatureSection.astro";
 import HeroVideo from "../../components/HeroVideo.tsx";
 import ImageDeck from "../../components/ImageDeck.tsx";
+import ScorecardSection from "../../components/ScorecardSection.astro";
 import { locales, type AppLocale } from "../../i18n/locales";
 import { tl } from "../../i18n/ui";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -333,4 +334,6 @@ const tree = `hey-listen/
       <p class="download-note">{t("download.note")}</p>
     </div>
   </section>
+
+  <ScorecardSection locale={locale} />
 </BaseLayout>

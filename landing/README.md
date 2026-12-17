@@ -33,6 +33,7 @@ changed (`scripts/build-help.mjs --if-needed`).
 | `docs/development/000_roadmap.md` | `/{locale}/roadmap/` timeline |
 | `ACKNOWLEDGEMENTS.md` | `/{locale}/acknowledgements/` |
 | `package.json` | the download version |
+| OpenSSF Scorecard API (fetched at build time) | the security score after the download section; the `Scorecard` workflow publishes it |
 
 `public/manual-assets/` is generated and git-ignored. `scripts/sync-assets.mjs`
 runs before `dev` and `build`, so a fresh checkout needs no extra step.

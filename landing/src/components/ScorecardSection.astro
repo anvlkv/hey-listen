@@ -1,0 +1,73 @@
+---
+import type { AppLocale } from "../i18n/locales";
+import { tl } from "../i18n/ui";
+import { readScorecard, SCORECARD_VIEWER } from "../lib/scorecard";
+
+interface Props {
+  locale: AppLocale;
+}
+
+const { locale } = Astro.props;
+const t = (key: Parameters<typeof tl>[1], vars?: Record<string, string | number>) =>
+  tl(locale, key, vars);
+
+const report = await readScorecard();
+const scoreText = report
+  ? new Intl.NumberFormat(locale, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(report.score)
+  : null;
+const dateText = report?.date
+  ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(report.date))
+  : null;
+
+function band(score: number): string {
+  if (score >= 8) return "is-pass";
+  if (score >= 5) return "is-mixed";
+  return "is-fail";
+}
+---
+
+<section class="scorecard container" id="scorecard" aria-labelledby="scorecard-title">
+  <header class="scorecard-head">
+    <p class="eyebrow">{t("scorecard.eyebrow")}</p>
+    <h2 id="scorecard-title">{t("scorecard.title")}</h2>
+    <p class="scorecard-lede">{t("scorecard.lede")}</p>
+  </header>
+
+  {
+    report && scoreText ? (
+      <div class="scorecard-body">
+        <div class="scorecard-total">
+          <span class="scorecard-total__label">{t("scorecard.scoreLabel")}</span>
+          <span class="scorecard-total__score">
+            {scoreText}
+            <span class="scorecard-total__max">/ 10</span>
+          </span>
+          {dateText && (
+            <span class="scorecard-total__date">
+              {t("scorecard.checked", { date: dateText })}
+            </span>
+          )}
+        </div>
+        <ul class="scorecard-checks">
+          {report.checks.map((check) => (
+            <li class={`scorecard-check ${band(check.score)}`}>
+              <span class="scorecard-check__name">{check.name.replace(/-/g, " ")}</span>
+              <span class="scorecard-check__score">{check.score}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <p class="scorecard-unavailable">{t("scorecard.unavailable")}</p>
+    )
+  }
+
+  <p class="scorecard-link">
+    <a class="text-link" href={SCORECARD_VIEWER} target="_blank" rel="noopener">
+      {t("scorecard.report")}
+    </a>
+  </p>
+</section>
