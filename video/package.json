@@ -9,7 +9,7 @@
   },
   "private": true,
   "dependencies": {
-    "@remotion/cli": "^4.0.541",
+    "@remotion/cli": "^4.0.550",
     "@remotion/mac-cursors": "4.0.541",
     "@remotion/zod-types": "4.0.541",
     "react": "19.3.1",
