@@ -109,6 +109,7 @@
   "scorecard.eyebrow": "安全",
   "scorecard.title": "由 OpenSSF Scorecard 检查。",
   "scorecard.lede": "每次推送到默认分支都会在 GitHub Actions 上运行 OpenSSF Scorecard——分支保护、代码审查、固定依赖、令牌权限等等。最新结果发布到公开的 OpenSSF API，并显示在这里。",
+  "scorecard.scale": "每项检查按 0 到 10 分计，10 分最佳——表示该检查没有发现需要改进的地方。总分为所有适用检查的加权平均值。",
   "scorecard.scoreLabel": "总分",
   "scorecard.checked": "检查于 {date}",
   "scorecard.report": "查看完整报告 →",

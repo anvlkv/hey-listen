@@ -109,6 +109,7 @@
   "scorecard.eyebrow": "セキュリティ",
   "scorecard.title": "OpenSSF Scorecard で検査しています。",
   "scorecard.lede": "デフォルトブランチへのプッシュごとに、GitHub Actions 上で OpenSSF Scorecard が実行されます — ブランチ保護、コードレビュー、固定された依存関係、トークンの権限など。最新の結果は公開 OpenSSF API に公開され、ここに表示されます。",
+  "scorecard.scale": "各チェックは 0〜10 点で採点され、10 が最良です — 改善すべき点が見つからなかったことを意味します。総合スコアは対象となるチェックの加重平均です。",
   "scorecard.scoreLabel": "総合スコア",
   "scorecard.checked": "確認日: {date}",
   "scorecard.report": "レポート全文を見る →",

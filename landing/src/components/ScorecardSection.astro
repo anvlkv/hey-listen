@@ -38,28 +38,45 @@ function band(score: number): string {
 
   {
     report && scoreText ? (
-      <div class="scorecard-body">
-        <div class="scorecard-total">
-          <span class="scorecard-total__label">{t("scorecard.scoreLabel")}</span>
-          <span class="scorecard-total__score">
-            {scoreText}
-            <span class="scorecard-total__max">/ 10</span>
-          </span>
-          {dateText && (
-            <span class="scorecard-total__date">
-              {t("scorecard.checked", { date: dateText })}
+      <>
+        <p class="scorecard-scale">{t("scorecard.scale")}</p>
+        <div class="scorecard-body">
+          <div class={`scorecard-total ${band(report.score)}`}>
+            <span class="scorecard-total__label">{t("scorecard.scoreLabel")}</span>
+            <span class="scorecard-total__score">
+              {scoreText}
+              <span class="scorecard-total__max">/ 10</span>
             </span>
-          )}
+            {dateText && (
+              <span class="scorecard-total__date">
+                {t("scorecard.checked", { date: dateText })}
+              </span>
+            )}
+          </div>
+          <ul class="scorecard-checks">
+            {report.checks.map((check) => (
+              <li class={`scorecard-check ${band(check.score)}`}>
+                <div class="scorecard-check__head">
+                  <span class="scorecard-check__name">
+                    {check.docsUrl ? (
+                      <a href={check.docsUrl} target="_blank" rel="noopener">
+                        {check.name.replace(/-/g, " ")}
+                      </a>
+                    ) : (
+                      check.name.replace(/-/g, " ")
+                    )}
+                  </span>
+                  <span class="scorecard-check__score">{check.score}</span>
+                </div>
+                {check.description && (
+                  <p class="scorecard-check__description">{check.description}</p>
+                )}
+                {check.reason && <p class="scorecard-check__reason">{check.reason}</p>}
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul class="scorecard-checks">
-          {report.checks.map((check) => (
-            <li class={`scorecard-check ${band(check.score)}`}>
-              <span class="scorecard-check__name">{check.name.replace(/-/g, " ")}</span>
-              <span class="scorecard-check__score">{check.score}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      </>
     ) : (
       <p class="scorecard-unavailable">{t("scorecard.unavailable")}</p>
     )

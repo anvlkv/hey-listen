@@ -3,6 +3,12 @@ import { REPO } from "./site";
 export interface ScorecardCheck {
   name: string;
   score: number;
+  /** What the check measures (the API's documentation summary). */
+  description: string;
+  /** What the scan found in this repository. */
+  reason: string;
+  /** The check's documentation page. */
+  docsUrl: string | null;
 }
 
 export interface ScorecardReport {
@@ -18,9 +24,16 @@ export const SCORECARD_VIEWER = `https://scorecard.dev/viewer/?uri=github.com/${
 
 const API_URL = `https://api.securityscorecards.dev/projects/github.com/${slug}`;
 
+interface ApiDocumentation {
+  url?: unknown;
+  short?: unknown;
+}
+
 interface ApiCheck {
   name?: unknown;
   score?: unknown;
+  reason?: unknown;
+  documentation?: unknown;
 }
 
 interface ApiResult {
@@ -29,16 +42,37 @@ interface ApiResult {
   checks?: unknown;
 }
 
+function asString(value: unknown): string {
+  return typeof value === "string" ? value : "";
+}
+
+function parseCheck(entry: unknown): ScorecardCheck | null {
+  if (!entry || typeof entry !== "object") return null;
+  const check = entry as ApiCheck;
+  if (typeof check.name !== "string" || typeof check.score !== "number") return null;
+  // A negative score marks a check that does not apply to this repository.
+  if (check.score < 0) return null;
+  const docs: ApiDocumentation =
+    check.documentation && typeof check.documentation === "object"
+      ? (check.documentation as ApiDocumentation)
+      : {};
+  const url = asString(docs.url);
+  return {
+    name: check.name,
+    score: check.score,
+    description: asString(docs.short),
+    reason: asString(check.reason),
+    docsUrl: url || null,
+  };
+}
+
 function parse(raw: unknown): ScorecardReport | null {
   if (!raw || typeof raw !== "object") return null;
   const data = raw as ApiResult;
   if (typeof data.score !== "number" || data.score < 0 || !Array.isArray(data.checks)) return null;
   const checks = data.checks.flatMap((entry) => {
-    const check = entry as ApiCheck;
-    if (typeof check.name !== "string" || typeof check.score !== "number") return [];
-    // A negative score marks a check that does not apply to this repository.
-    if (check.score < 0) return [];
-    return [{ name: check.name, score: check.score }];
+    const check = parseCheck(entry);
+    return check ? [check] : [];
   });
   return {
     score: data.score,

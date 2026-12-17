@@ -109,6 +109,7 @@
   "scorecard.eyebrow": "Sécurité",
   "scorecard.title": "Vérifié avec l'OpenSSF Scorecard.",
   "scorecard.lede": "Chaque envoi sur la branche par défaut exécute l'OpenSSF Scorecard sur GitHub Actions : protection des branches, revue de code, dépendances épinglées, autorisations des jetons, et plus encore. Le dernier résultat est publié sur l'API publique OpenSSF et affiché ici.",
+  "scorecard.scale": "Chaque vérification est notée de 0 à 10, 10 étant le meilleur score : la vérification n'a rien trouvé à améliorer. La note globale est une moyenne pondérée des vérifications applicables.",
   "scorecard.scoreLabel": "Note globale",
   "scorecard.checked": "Vérifié le {date}",
   "scorecard.report": "Voir le rapport complet →",

@@ -109,6 +109,7 @@
   "scorecard.eyebrow": "Security",
   "scorecard.title": "Checked against the OpenSSF Scorecard.",
   "scorecard.lede": "Every push to the default branch runs the OpenSSF Scorecard on GitHub Actions — branch protection, code review, pinned dependencies, token permissions, and more. The latest result is published to the public OpenSSF API and shown here.",
+  "scorecard.scale": "Each check scores from 0 to 10, where 10 is best — the check found nothing to improve. The overall score is a weighted average of the checks that apply.",
   "scorecard.scoreLabel": "Overall score",
   "scorecard.checked": "Checked {date}",
   "scorecard.report": "View the full report →",

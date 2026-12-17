@@ -109,6 +109,7 @@
   "scorecard.eyebrow": "Sicherheit",
   "scorecard.title": "Geprüft mit dem OpenSSF Scorecard.",
   "scorecard.lede": "Bei jedem Push auf den Standardzweig läuft der OpenSSF Scorecard auf GitHub Actions — Branch-Schutz, Code-Review, gepinnte Abhängigkeiten, Token-Berechtigungen und mehr. Das neueste Ergebnis wird über die öffentliche OpenSSF-API veröffentlicht und hier angezeigt.",
+  "scorecard.scale": "Jede Prüfung wird von 0 bis 10 bewertet, wobei 10 das Beste ist – die Prüfung hat nichts zu verbessern gefunden. Die Gesamtwertung ist ein gewichteter Mittelwert der zutreffenden Prüfungen.",
   "scorecard.scoreLabel": "Gesamtwertung",
   "scorecard.checked": "Geprüft am {date}",
   "scorecard.report": "Vollständigen Bericht ansehen →",

@@ -109,6 +109,7 @@
   "scorecard.eyebrow": "Seguridad",
   "scorecard.title": "Comprobado con el OpenSSF Scorecard.",
   "scorecard.lede": "Cada envío a la rama predeterminada ejecuta el OpenSSF Scorecard en GitHub Actions: protección de ramas, revisión de código, dependencias fijadas, permisos de tokens y más. El último resultado se publica en la API pública de OpenSSF y se muestra aquí.",
+  "scorecard.scale": "Cada comprobación se puntúa de 0 a 10, donde 10 es lo mejor: la comprobación no encontró nada que mejorar. La puntuación total es la media ponderada de las comprobaciones aplicables.",
   "scorecard.scoreLabel": "Puntuación total",
   "scorecard.checked": "Comprobado el {date}",
   "scorecard.report": "Ver el informe completo →",
