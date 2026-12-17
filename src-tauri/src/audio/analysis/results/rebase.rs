@@ -37,7 +37,8 @@ impl AnalysisResult {
             | AnalysisResult::HarmonicRatio(result)
             | AnalysisResult::ZeroCrossingRate(result)
             | AnalysisResult::LoudnessMomentary(result)
-            | AnalysisResult::FrameRms(result) => {
+            | AnalysisResult::FrameRms(result)
+            | AnalysisResult::RawSamples(result) => {
                 result.window_start = start;
                 shift_times(&mut result.times, shift);
             }

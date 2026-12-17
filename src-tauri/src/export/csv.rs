@@ -33,7 +33,8 @@ pub fn csv(result: &AnalysisResult) -> String {
         | AnalysisResult::SpectralCrest(value)
         | AnalysisResult::HarmonicRatio(value)
         | AnalysisResult::ZeroCrossingRate(value)
-        | AnalysisResult::LoudnessMomentary(value) => series(&mut out, value),
+        | AnalysisResult::LoudnessMomentary(value)
+        | AnalysisResult::RawSamples(value) => series(&mut out, value),
         AnalysisResult::Sharpness(value)
         | AnalysisResult::Roughness(value)
         | AnalysisResult::FluctuationStrength(value)

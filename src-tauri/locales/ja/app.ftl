@@ -121,6 +121,9 @@ analyzer-tonality-description = 経時的な音高エネルギー比の代用指
 analyzer-spatial-title = Spatial
 analyzer-spatial-description = 時間経過に伴うミッド／サイドレベルおよびチャンネル間の相関（知覚される幅ではなく、音響的手がかり）
 
+analyzer-rawSamples-title = Raw samples
+analyzer-rawSamples-description = The raw PCM sample values over the window, at sample rate
+
 # --- Analyzer option labels and help ---------------------------------------
 option-frameRms-frameMs-label = フレーム
 option-frameRms-frameMs-help = RMSフレーム長（ms） — エンベロープの時間平滑化。

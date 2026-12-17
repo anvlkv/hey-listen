@@ -36,6 +36,8 @@ export interface SelectTriggerProps<T> {
   ariaLabel?: string;
   testId?: string;
   disabled?: boolean;
+  /** Match the popup width to the trigger (default true); a narrow trigger can opt out. */
+  sameWidth?: boolean;
 }
 
 export default function SelectTrigger<T>(props: SelectTriggerProps<T>) {
@@ -60,7 +62,7 @@ export default function SelectTrigger<T>(props: SelectTriggerProps<T>) {
         setOpen(isOpen);
         if (isOpen) portal.refresh();
       }}
-      sameWidth
+      sameWidth={props.sameWidth ?? true}
       itemComponent={(item) => (
         <Select.Item item={item.item} class="pop-item">
           <Select.ItemLabel class="pop-item-label">{item.item.rawValue.label}</Select.ItemLabel>

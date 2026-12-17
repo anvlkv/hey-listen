@@ -319,6 +319,7 @@ fn uses_spectral_grid(tool: AnalyzerId) -> bool {
             | AnalyzerId::NoteMetrics
             | AnalyzerId::Modulation
             | AnalyzerId::LoudnessMomentary
+            | AnalyzerId::RawSamples
     )
 }
 

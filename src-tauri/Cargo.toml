@@ -15,7 +15,7 @@ resolver = "2"
 # the bundle then takes this crate's `CARGO_PKG_VERSION`
 # process).
 [workspace.package]
-version = "0.10.0"
+version = "0.11.0"
 edition = "2021"
 license = "Unlicense"
 
@@ -35,6 +35,11 @@ tauri-plugin-prevent-default = "6"
 # engine. `grain` is the bytecode VM; `sync` makes the engine `Send + Sync` so one
 # configured engine can live in a `OnceLock`.
 rhai = { version = "1", features = ["grain", "sync"] }
+# Rhai standard-ecosystem packages bundled into the node engine (M48.L): scientific
+# computing (statistics, linear algebra, interpolation) and randomness. `io` (Polars /
+# CSV file reads) stays off so a script cannot reach the filesystem through it.
+rhai-sci = { version = "0.4", default-features = false, features = ["nalgebra"] }
+rhai-rand = "0.2"
 
 [package]
 name = "hey-listen"
@@ -73,6 +78,7 @@ e2e = ["dep:tauri-plugin-wdio", "dep:tauri-plugin-wdio-webdriver"]
 [dependencies]
 tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"     # native open/save dialogs (file source)
+tauri-plugin-opener = "2"     # open external URLs in the system browser (docs links)
 tauri-plugin-window-state = "2" # remember window size/position across launches
 tauri-plugin-log = "2"         # file logging (rotated per session / size)
 tauri-plugin-store = "2"        # persistent key-value store (MCP settings)
@@ -101,6 +107,8 @@ flexaudio = "0.8"                                    # capture: mic / system / p
 symphonia = { version = "0.6", features = ["all"] }  # decode audio files (demux + decode)
 fundsp = "0.23"                                      # audio nets: filtering and synthesis
 rhai.workspace = true                                # analysis-graph Rhai transform nodes (M48.C)
+rhai-sci.workspace = true                            # bundled Rhai scientific package (M48.L)
+rhai-rand.workspace = true                           # bundled Rhai random package (M48.L)
 # DOT text for the filter/synth graphs (ADR-36, M39). `dot-parser` is the parse/emit
 # boundary: its AST keeps the `node:port` reference that a higher-level graph conversion
 # would drop.

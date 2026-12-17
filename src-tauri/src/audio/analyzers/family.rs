@@ -83,7 +83,8 @@ pub fn family_of(id: AnalyzerId) -> Family {
         | AnalyzerId::Roughness
         | AnalyzerId::FluctuationStrength
         | AnalyzerId::Tonality
-        | AnalyzerId::Spatial => Family::Series,
+        | AnalyzerId::Spatial
+        | AnalyzerId::RawSamples => Family::Series,
     }
 }
 
@@ -136,6 +137,12 @@ pub fn about(id: AnalyzerId) -> Option<&'static str> {
              quantized levels; otherwise `fmReliable` is 0 and `fmDb`/`fmPeaks`/\
              `fmRateHz` stay empty (the cents spread is still reported). A steady run is \
              reliable and simply reports no rate.",
+        ),
+        AnalyzerId::RawSamples => Some(
+            "The raw PCM samples of the conditioned window, one value per sample (a \
+             `Series` with a time axis at sample resolution). Thin it with `maxPoints` \
+             before a Rhai node or visualizer sees it; `waveform` is the bucketed \
+             envelope instead.",
         ),
         AnalyzerId::LoudnessMomentary => Some(
             "EBU R128 momentary loudness over time. The default 400 ms block is useful \

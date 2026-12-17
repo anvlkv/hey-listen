@@ -26,11 +26,25 @@ against it; the rest are ordered by dependency.
 | M48.C | Rhai code node: instance-declared ports; the editor, the `rhai` skill, and *Install skills* |
 | M48.D | Visualizer sink nodes: one kind per chart renderer, mapped to a tab |
 | M48.E | Persistence + surface: round-trip, MCP/CLI, tabs, edge visuals — and an all-graphs save/load test |
-| M48.F | Docs: a manual chapter and an end-to-end tutorial (with film), per the M35.B/C pattern |
+| M48.F | Merged into M48.N |
+| M48.G | Raw samples analyzer |
+| M48.H | One tabbed palette (Analyzers \| Code \| Results) |
+| M48.I | Results sidebar entries |
+| M48.J | Export node |
+| M48.K | Rhai editor tab + console |
+| M48.L | Rhai engine & editor polish |
+| M48.M | E2E + polish |
+| M48.N | Docs + tutorial (gated on approval) |
 
 ## Status
 
-Planned. Nothing below is built; this note is the decision record and delivery plan.
+A–M delivered: the first pass built A–E; the refinement pass built G–M — the
+`rawSamples` analyzer, the single tabbed palette (Analyzers | Code | Results),
+first-class result entries in the sidebar (name + explicit open), the `export` file
+sink, the Rhai code tab with port management and captured `print`/`debug` console,
+project-relative `scriptFile`, the bundled `rhai-sci` / `rhai-rand` packages, and the
+E2E spec `e2e/specs/s5-analysis-graph.spec.ts`. **M48.N (docs + tutorial) is gated on
+user approval.**
 
 ## Concrete types (exact, from the code)
 
@@ -384,7 +398,12 @@ first; `Samples` is a clean follow-up if the edge type must read "raw PCM".
 and that `run_analysis_graph` emits the sample values. `cargo test` regenerates
 `src/bindings/`.
 
-## M48.H — Results palette: rename + collapse
+## M48.H — One tabbed palette (rename `visualizers` → `results`)
+
+The three side-by-side palettes collapse into **one palette panel with a tab strip on
+top** — `Analyzers` | `Code` | `Results` — so three columns no longer crowd the canvas
+and only one group is shown at a time. The panel's single collapse toggle stays (this
+replaces the per-palette collapse-height concern).
 
 - **Rename** `visualizers` → `results` in `src/lib/analysisGraph/palette.ts`:
 
@@ -397,23 +416,19 @@ and that `run_analysis_graph` emits the sample values. `cargo test` regenerates
   { id: "results", title: "Results", groups: visualizerGroups() }
   ```
 
-- **Collapse height** — today `.analysis-palettes-row` is `height: 100%; align-items: stretch`,
-  so all three bare palettes stretch to the tallest even when collapsed. In
-  `src/styles/analysisGraph.css`:
-
-  ```css
-  .analysis-palettes-row {
-    align-items: flex-start;   /* was stretch — collapsed palettes shrink to their label */
-  }
-  ```
-
-  `GraphPalette` already hides its body via `<Show when={!collapsed()}>`; this one rule is the
-  fix.
+- **`src/components/graphEditor/AnalysisGraphEditor.tsx`** — replace the
+  `.analysis-palettes-row` `<For each={palettes()}>` (three `<GraphPalette bare>`) with one
+  tabbed palette: a tab strip over the active palette's body. Add a tabbed mode to
+  `GraphPalette` (or a small `TabbedGraphPalette`) reusing its search, groups and
+  drag/click-add behaviour; the active tab is local state (`createSignal`), default
+  `"analyzers"`.
+- **`src/styles/analysisGraph.css`** — drop `.analysis-palettes-row`; add the tab-strip
+  styles (the panel keeps the single `max-height` and the existing collapse toggle).
 
 ### Validation
 
 `npm run typecheck` (the `id` union literal changes); UI-only — `npm run dev` →
-`preview.html`.
+`preview.html`; E2E tab switch in M48.M.
 
 ## M48.I — Results sidebar entries
 
@@ -523,7 +538,7 @@ dup / size gates).
 ## M48.M — E2E + polish
 
 WebdriverIO specs (run `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts`), one per changed
-surface: raw-samples node (G); three-palette collapse (H); results sidebar + node open-chart +
+surface: raw-samples node (G); single tabbed palette + tab switch (H); results sidebar + node open-chart +
 run-does-not-auto-open (I); export writes a file (J); Rhai code tab, port add/remove,
 print/debug console (K); theme switch recolors the editor (L).
 
@@ -557,7 +572,7 @@ initially (item 12); localisation deferred.
 ## Delivery order
 
 1. M48.G (raw samples) — independent; establishes the raw-PCM→family path.
-2. M48.H (results palette rename + collapse) — independent.
+2. M48.H (single tabbed palette: rename + tabs) — independent.
 3. M48.I (results sidebar) — builds on the results concept.
 4. M48.J (export node) — the results palette gains a file sink.
 5. M48.K (Rhai editor tab + console) — the big Rhai UX change.

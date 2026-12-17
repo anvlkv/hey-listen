@@ -121,6 +121,9 @@ analyzer-tonality-description = Tonal-energy ratio proxy over time (dimensionles
 analyzer-spatial-title = Spatial
 analyzer-spatial-description = Mid/side levels and inter-channel correlation over time (acoustic cues, not perceived width)
 
+analyzer-rawSamples-title = Raw samples
+analyzer-rawSamples-description = The raw PCM sample values over the window, at sample rate
+
 # --- Analyzer option labels and help ---------------------------------------
 option-frameRms-frameMs-label = Frame
 option-frameRms-frameMs-help = RMS frame length in ms — the envelope's time smoothing.

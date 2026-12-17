@@ -3,9 +3,10 @@ import GraphEditor from "./GraphEditor";
 import Button from "./Button";
 import Icon from "./Icon";
 import Tooltip from "./Tooltip";
+import AnalysisRunButton from "./graphEditor/AnalysisRunButton";
 import { useNsT } from "../lib/i18nT";
 import { ANALYSIS_GRAPH, resetAnalysisGraph } from "../state/analysisGraph";
-import { runAnalysisGraphAndShow, visualizerError, visualizerLoading } from "../state/analysisViz";
+import { visualizerError } from "../state/analysisViz";
 import { graphWarning } from "../state/graph";
 
 /**
@@ -39,16 +40,7 @@ export default function AnalysisGraphTab() {
           </span>
         )}
       </Show>
-      <Tooltip label={t("analysis.runHint")}>
-        <Button
-          class="graph-btn"
-          data-testid="analysis.run"
-          disabled={visualizerLoading()}
-          onClick={() => void runAnalysisGraphAndShow()}
-        >
-          {visualizerLoading() ? t("analysis.running") : t("analysis.run")}
-        </Button>
-      </Tooltip>
+      <AnalysisRunButton />
       <Tooltip label={t("chrome.clearHint")}>
         <Button
           class="graph-btn icon-btn"

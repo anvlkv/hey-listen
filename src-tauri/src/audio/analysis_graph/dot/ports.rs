@@ -35,7 +35,9 @@ impl NodePorts {
 
 /// The catalog entry for a non-Rhai node kind (analyzer or visualizer sink).
 pub(super) fn catalog_def(kind: &str) -> Option<&'static AnalysisNodeDef> {
-    analyzer_def(kind).or_else(|| sink_def(kind))
+    analyzer_def(kind)
+        .or_else(|| sink_def(kind))
+        .or_else(|| (kind == "export").then(|| super::super::export::def()))
 }
 
 /// The input/output port names of `node`.

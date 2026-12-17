@@ -59,6 +59,15 @@ const BASE: &[AnalyzerInfo] = &[
             "loudness",
         ],
     },
+    AnalyzerInfo {
+        id: AnalyzerId::RawSamples,
+        title: "Raw samples",
+        description: "The raw PCM sample values over the window, at sample rate",
+        section: Section::Time,
+        keywords: &[
+            "raw", "samples", "pcm", "sample", "waveform", "signal", "time",
+        ],
+    },
     // Spectral
     AnalyzerInfo {
         id: AnalyzerId::Spectrum,

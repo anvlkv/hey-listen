@@ -1,6 +1,7 @@
-import { For, Match, Show, Switch } from "solid-js";
+import { Match, Show, Switch } from "solid-js";
 import type { AnalysisParamDef } from "../../bindings/AnalysisParamDef";
 import type { JsonValue } from "../../bindings/serde_json/JsonValue";
+import SelectField, { type SelectOption } from "../SelectField";
 
 function numberText(value: JsonValue): string {
   return typeof value === "number" ? String(value) : "";
@@ -8,6 +9,10 @@ function numberText(value: JsonValue): string {
 
 function stringText(value: JsonValue): string {
   return typeof value === "string" ? value : "";
+}
+
+function choiceOptions(choices: readonly string[]): SelectOption<string>[] {
+  return choices.map((choice) => ({ value: choice, label: choice }));
 }
 
 /**
@@ -39,13 +44,14 @@ export default function AnalysisParamField(props: {
           />
         </Match>
         <Match when={kind() === "string" && choices()}>
-          <select
-            class={inputClass}
+          <SelectField
+            class="analysis-select nodrag nopan"
+            options={choiceOptions(choices() ?? [])}
             value={stringText(props.value)}
-            onChange={(event) => props.onInput(event.currentTarget.value)}
-          >
-            <For each={choices() ?? []}>{(choice) => <option value={choice}>{choice}</option>}</For>
-          </select>
+            onChange={(value) => props.onInput(value)}
+            ariaLabel={props.def.label}
+            sameWidth={false}
+          />
         </Match>
         <Match when={kind() === "string"}>
           <input
@@ -56,17 +62,14 @@ export default function AnalysisParamField(props: {
           />
         </Match>
         <Match when={kind() === "nullableString" && choices()}>
-          <select
-            class={inputClass}
+          <SelectField
+            class="analysis-select nodrag nopan"
+            options={[{ value: "", label: "Auto" }, ...choiceOptions(choices() ?? [])]}
             value={stringText(props.value)}
-            onChange={(event) => {
-              const text = event.currentTarget.value;
-              props.onInput(text === "" ? null : text);
-            }}
-          >
-            <option value="">Auto</option>
-            <For each={choices() ?? []}>{(choice) => <option value={choice}>{choice}</option>}</For>
-          </select>
+            onChange={(value) => props.onInput(value === "" ? null : value)}
+            ariaLabel={props.def.label}
+            sameWidth={false}
+          />
         </Match>
         <Match when={kind() === "nullableString"}>
           <input

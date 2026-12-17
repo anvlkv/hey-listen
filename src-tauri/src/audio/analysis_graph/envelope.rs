@@ -14,7 +14,7 @@ use serde_json::{json, Map, Value};
 use crate::audio::analysis::setup::OutputMode;
 use crate::audio::analysis::{shape_result_with_preview, Shape, SharedParams};
 
-use super::run::{AnalysisGraphOutput, NodeOutput, RhaiNodeOutput, VisualizerOutput};
+use super::run::{AnalysisGraphOutput, ExportOutput, NodeOutput, RhaiNodeOutput, VisualizerOutput};
 use super::AnalysisGraphSpec;
 
 /// The wire shape of one analyzer node: its kind, typed edge, canonical summary and
@@ -54,7 +54,7 @@ fn rhai_envelope(node: &RhaiNodeOutput) -> Value {
             })
         })
         .collect();
-    json!({ "ports": ports })
+    json!({ "ports": ports, "console": node.console })
 }
 
 /// The wire shape of one visualizer sink: its renderer kind, edge type and value. The
@@ -73,6 +73,15 @@ fn visualizer_envelope(visualizer: &VisualizerOutput, mode: Option<&OutputMode>)
         envelope["value"] = visualizer.value.clone();
     }
     envelope
+}
+
+/// The wire shape of one export sink: the resolved file path, format and byte count.
+fn export_envelope(export: &ExportOutput) -> Value {
+    json!({
+        "path": export.path,
+        "format": export.format,
+        "bytes": export.bytes,
+    })
 }
 
 fn build_envelope(
@@ -105,6 +114,11 @@ fn build_envelope(
         .iter()
         .map(|(id, visualizer)| (id.clone(), visualizer_envelope(visualizer, mode)))
         .collect();
+    let exports: Map<String, Value> = output
+        .exports
+        .iter()
+        .map(|(id, export)| (id.clone(), export_envelope(export)))
+        .collect();
     json!({
         "graph": "analysis",
         "window": { "start": window.0, "end": window.1 },
@@ -112,6 +126,7 @@ fn build_envelope(
         "nodes": Value::Object(nodes),
         "rhai": Value::Object(rhai),
         "visualizers": Value::Object(visualizers),
+        "exports": Value::Object(exports),
     })
 }
 

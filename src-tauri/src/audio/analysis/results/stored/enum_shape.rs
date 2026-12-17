@@ -58,6 +58,7 @@ macro_rules! stored_result_enum {
             Masking($crate::audio::analysis::StoredMasking),
             Tonality($series),
             Spatial($crate::audio::analysis::SpatialResult),
+            RawSamples($crate::audio::analysis::StoredSeries),
         }
     };
 }

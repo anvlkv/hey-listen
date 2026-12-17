@@ -227,6 +227,19 @@ def sanity_tonality(analyze) -> None:
     assert abs(_median(calibrated["values"]) - _median(tone["values"])) < 0.05
 
 
+def sanity_raw_samples(analyze) -> None:
+    result = _series_values(analyze, "sine_440", "rawSamples")["result"]
+    # One frame per source sample, with times one sample period apart.
+    assert result["sampleRate"] == 48000
+    assert result["hopSize"] == 1
+    assert result["frames"] == len(result["values"]) == len(result["times"])
+    assert result["times"][1] - result["times"][0] == pytest.approx(1.0 / 48000.0)
+    assert result["minValue"] <= result["maxValue"]
+    _all_finite(result["values"])
+    # A 0.5-amplitude sine never exceeds +/-0.5.
+    assert result["maxValue"] == pytest.approx(0.5, abs=1e-3)
+
+
 HANDLERS = {
     "harmonicRatio": sanity_harmonic_ratio,
     "modulation": sanity_modulation,
@@ -239,6 +252,7 @@ HANDLERS = {
     "fluctuationStrength": sanity_fluctuation_strength,
     "masking": sanity_masking,
     "tonality": sanity_tonality,
+    "rawSamples": sanity_raw_samples,
 }
 
 

@@ -307,6 +307,7 @@ pub enum AnalysisResult {
     Masking(MaskingResult),
     Tonality(CalibratedSeriesResult),
     Spatial(SpatialResult),
+    RawSamples(SeriesResult),
 }
 
 impl AnalysisResult {
@@ -352,6 +353,7 @@ impl AnalysisResult {
             AnalysisResult::Masking(_) => AnalyzerId::Masking,
             AnalysisResult::Tonality(_) => AnalyzerId::Tonality,
             AnalysisResult::Spatial(_) => AnalyzerId::Spatial,
+            AnalysisResult::RawSamples(_) => AnalyzerId::RawSamples,
         }
     }
 
@@ -369,7 +371,8 @@ impl AnalysisResult {
             | AnalysisResult::HarmonicRatio(r)
             | AnalysisResult::ZeroCrossingRate(r)
             | AnalysisResult::LoudnessMomentary(r)
-            | AnalysisResult::FrameRms(r) => Some(r),
+            | AnalysisResult::FrameRms(r)
+            | AnalysisResult::RawSamples(r) => Some(r),
             _ => None,
         }
     }

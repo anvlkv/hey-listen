@@ -187,6 +187,7 @@ impl From<StoredAnalysisResultV3> for StoredAnalysisResult {
             V3::Masking(v) => Self::Masking(v),
             V3::Tonality(v) => Self::Tonality(v.into()),
             V3::Spatial(v) => Self::Spatial(v),
+            V3::RawSamples(v) => Self::RawSamples(v),
         }
     }
 }

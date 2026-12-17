@@ -28,7 +28,9 @@ A `rhai` node carries exactly three keys. Any other key is rejected.
 }
 ```
 
-- **`script`** (required, non-empty string) — Rhai source.
+- **`script`** (required unless `scriptFile` is set) — inline Rhai source.
+- **`scriptFile`** — path to a `.rhai` file instead of inline `script` (mutually exclusive
+  with `script`). A relative path resolves against the project directory.
 - **`inputs`** (optional, default `[]`) — ordered array of unique non-empty port names.
   Incoming edges feed the function's parameters **positionally** in this order; the
   parameter names in the script are yours to choose. An unconnected input port arrives
@@ -93,10 +95,23 @@ error (it terminates; it does not hang):
 - `import` and `eval` are disabled — there is no module loading or dynamic evaluation.
 - No host functions are registered: calling `read_file(...)` etc. is a runtime
   "function not found" error.
-- `print` / `debug` are no-ops (output never reaches the host console).
+- `print` / `debug` are captured into a bounded console (256 lines, 1 KiB each) and
+  returned with the run envelope — shown in the code tab's console and on the node.
 - Limits: **1,000,000 operations**, expression depth **64**, call depth **64**,
   string size **1 MiB**, array length **1,000,000**, map size **100,000**.
 - Non-finite floats (`NaN`, `inf`) cannot be returned; reject/guard divisions.
+
+## Bundled packages
+
+The engine registers two Rhai ecosystem packages in addition to the language core:
+
+- **rhai-sci** — statistics and linear algebra: `mean`, `median`, `std`, `variance`,
+  `rms`, `sum`, `min`, `max`, `argmin`, `argmax`, `diff`, `cumsum`, `cumprod`, `trapz`,
+  `interp1`, `linspace`, `movmean`, `movmedian`, `movmax`, `movmin`, `movstd`, `prctile`,
+  `regress`, `inv`, `qr`, `svd`, `mtimes`, `dot`, `transpose`, `eye`, `ones`, `zeros`, …
+  (the file-reading `read_matrix` is **not** enabled — there is no filesystem access).
+- **rhai-rand** — randomness: `rand()`, `rand_int`-style ranges (`rand(1..=6)`),
+  `rand_float()`, `rand_bool()`, array `shuffle()` and `sample()`.
 
 ## Trimmed cheatsheet
 

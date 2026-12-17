@@ -8,9 +8,15 @@ import { analysisPalettes } from "../lib/analysisGraph/palette";
 import { analysisPortLabel, analysisPorts } from "../lib/analysisGraph/ports";
 import {
   RHAI_DEFAULT_SNIPPET,
+  RHAI_SEED_SNIPPET,
   RHAI_SNIPPETS,
   rhaiSnippetParams,
 } from "../lib/analysisGraph/snippets";
+import {
+  SEED_ANALYSIS_EDGES,
+  SEED_ANALYSIS_NODES,
+  isDefaultAnalysisGraph,
+} from "../lib/analysisGraph/seed";
 import {
   analysisParamChoices,
   visualizerFieldChoices,
@@ -35,9 +41,9 @@ it("reads every node kind from the generated catalog JSON", () => {
   expect(ANALYSIS_NODE_KINDS.every((def) => def.params.every((p) => p.key.length > 0))).toBe(true);
 });
 
-it("splits the editor into three palettes: analyzers, code, visualizers", () => {
+it("splits the editor into three palette tabs: analyzers, code, results", () => {
   const palettes = analysisPalettes();
-  expect(palettes.map((palette) => palette.id)).toEqual(["analyzers", "code", "visualizers"]);
+  expect(palettes.map((palette) => palette.id)).toEqual(["analyzers", "code", "results"]);
 
   // Analyzers are grouped by Sidebar section; every kind is an analyzer (no `rhai`/`viz:`).
   const analyzers = palettes[0].groups.flatMap((group) => group.kinds);
@@ -53,9 +59,12 @@ it("splits the editor into three palettes: analyzers, code, visualizers", () => 
   expect(snippets).toHaveLength(RHAI_SNIPPETS.length);
   expect(snippets.every((entry) => entry.kind === "rhai")).toBe(true);
 
-  // Visualizers: every `viz:*` sink.
-  const visualizers = palettes[2].groups.flatMap((group) => group.kinds);
-  expect(visualizers.every((entry) => entry.kind.startsWith("viz:"))).toBe(true);
+  // Results: every `viz:*` chart sink plus the `export` file sink.
+  const results = palettes[2].groups.flatMap((group) => group.kinds);
+  expect(results.every((entry) => entry.kind.startsWith("viz:") || entry.kind === "export")).toBe(
+    true,
+  );
+  expect(results.some((entry) => entry.kind === "export")).toBe(true);
 });
 
 it("starts a Rhai node with the default example script and typed ports", () => {
@@ -75,6 +84,9 @@ it("labels ports with their expected family", () => {
   const input = { name: "in", edgeType: { family: "series", axis: "time" } } as const;
   expect(analysisPortLabel(output, "out")).toBe("out (series)");
   expect(analysisPortLabel(input, "in")).toBe("(series) in");
+  // Untyped inputs (Rhai, export) say any instead of a fixed family.
+  expect(analysisPortLabel(input, "in", true)).toBe("(any) in");
+  expect(analysisPortLabel(output, "out", true)).toBe("out (any)");
 });
 
 it("offers dimension pickers for visualizer axis-mapping params", () => {
@@ -94,4 +106,33 @@ it("copies a snippet's params fresh for every node", () => {
   const second = rhaiSnippetParams(snippet);
   expect(first).toEqual(second);
   expect(first).not.toBe(second);
+});
+
+it("seeds the default example with a Rhai transform and hides results only while untouched", () => {
+  expect(SEED_ANALYSIS_NODES.map((node) => node.kind)).toEqual([
+    "spectrum",
+    "rhai",
+    "viz:spectrum",
+  ]);
+  expect(SEED_ANALYSIS_NODES[1].params.script).toBe(RHAI_SEED_SNIPPET.script);
+  expect(RHAI_SNIPPETS).toContainEqual(RHAI_SEED_SNIPPET);
+
+  const nodes = SEED_ANALYSIS_NODES.map((seed, index) => ({
+    id: `n${index}`,
+    data: { kind: seed.kind, params: seed.params },
+  }));
+  const edges = SEED_ANALYSIS_EDGES.map((edge) => ({
+    source: `n${edge.source}`,
+    target: `n${edge.target}`,
+  }));
+  expect(isDefaultAnalysisGraph(nodes, edges)).toBe(true);
+
+  const edited = nodes.map((node, index) =>
+    index === 0
+      ? { ...node, data: { ...node.data, params: { ...node.data.params, maxPoints: 64 } } }
+      : node,
+  );
+  expect(isDefaultAnalysisGraph(edited, edges)).toBe(false);
+  expect(isDefaultAnalysisGraph([...nodes, nodes[0]], edges)).toBe(false);
+  expect(isDefaultAnalysisGraph(nodes, edges.slice(0, 1))).toBe(false);
 });

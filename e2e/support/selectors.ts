@@ -31,6 +31,8 @@ export const SEL = {
   sidebarEmpty: '[data-testid="sidebar.empty"]',
   // A subsystem row under the Graphs activity tab (M40).
   sidebarSubsystem: '[data-testid="sidebar.subsystem"]',
+  // An analysis-graph result node row under the Graphs activity tab (M48.I).
+  sidebarAnalysisResult: '[data-testid="sidebar.analysisResult"]',
 
   // Toolbar.
   projectName: '[data-testid="toolbar.project.name"]',
@@ -168,6 +170,27 @@ export const SEL = {
   graphTableAdd: '[data-testid="graph.table.add"]',
   // A `snoop` node's live envelope.
   graphSnoop: '[data-testid="graph.snoop"]',
+  // Analysis graph (M48.G–M): tabbed palette, nodes, results and the Rhai code tab.
+  analysisNode: '[data-testid="analysis.node"]',
+  analysisPaletteBtn: '[data-testid="analysis.palette.btn"]',
+  analysisRun: '[data-testid="analysis.run"]',
+  analysisClear: '[data-testid="analysis.clear"]',
+  analysisLayout: '[data-testid="analysis.layout"]',
+  analysisNodeOpenChart: '[data-testid="analysis.node.openChart"]',
+  analysisNodeConsole: '[data-testid="analysis.node.console"]',
+  analysisNodeName: '[data-testid="analysis.node.name"]',
+  analysisRhaiEdit: '[data-testid="analysis.rhai.edit"]',
+  analysisRhaiPickFile: '[data-testid="analysis.rhai.pickFile"]',
+  analysisRhaiScriptFile: '[data-testid="analysis.rhai.scriptFile"]',
+  analysisRhaiClearFile: '[data-testid="analysis.rhai.clearFile"]',
+  analysisRhaiAddInput: '[data-testid="analysis.rhai.addInput"]',
+  analysisRhaiInput: '[data-testid="analysis.rhai.input"]',
+  analysisRhaiOutput: '[data-testid="analysis.rhai.output"]',
+  analysisRhaiAddOutput: '[data-testid="analysis.rhai.addOutput"]',
+  analysisRhaiRemoveOutput: '[data-testid="analysis.rhai.removeOutput"]',
+  rhaiTitle: '[data-testid="rhai.title"]',
+  rhaiRun: '[data-testid="rhai.run"]',
+  rhaiConsole: '[data-testid="rhai.console"]',
   // Autolayout (both editors): dagre, left to right.
   graphLayout: '[data-testid="graph.layout"]',
   // Graph toolbar hint (node/link counts + applied/bypassed state).
@@ -219,6 +242,13 @@ export const SEL = {
 
 /** A Sidebar tool entry (`filter`, `synth`, or an analyzer id). */
 export const sidebarTool = (id: string) => `[data-testid="sidebar.tool.${id}"]`;
+
+/** A tab in the analysis graph's single palette (analyzers | code | results). */
+export const analysisPaletteTab = (id: string) => `[data-testid="analysis.palette.tab.${id}"]`;
+
+/** An analysis-graph node of a given kind (each node carries `data-kind`). */
+export const analysisNodeKind = (kind: string) =>
+  `[data-testid="analysis.node"][data-kind="${kind}"]`;
 
 /** An activity-bar tab (an analyzer section, or `graph`). */
 export const activityTab = (id: string) => `[data-testid="activity.tab.${id}"]`;

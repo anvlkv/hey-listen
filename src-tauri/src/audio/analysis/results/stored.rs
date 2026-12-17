@@ -247,6 +247,7 @@ impl From<&AnalysisResult> for StoredAnalysisResult {
             AnalysisResult::Masking(value) => Self::Masking(value.into()),
             AnalysisResult::Tonality(value) => Self::Tonality(value.into()),
             AnalysisResult::Spatial(value) => Self::Spatial(value.clone()),
+            AnalysisResult::RawSamples(value) => Self::RawSamples(value.into()),
         }
     }
 }
@@ -294,6 +295,7 @@ impl From<StoredAnalysisResult> for AnalysisResult {
             StoredAnalysisResult::Masking(value) => Self::Masking(value.into()),
             StoredAnalysisResult::Tonality(value) => Self::Tonality(value.into()),
             StoredAnalysisResult::Spatial(value) => Self::Spatial(value),
+            StoredAnalysisResult::RawSamples(value) => Self::RawSamples(value.into()),
         }
     }
 }

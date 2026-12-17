@@ -66,37 +66,26 @@ pub fn e2e_enabled() -> bool {
     enabled
 }
 
-/// Open `url` in the system browser.
-#[tauri::command]
-pub fn open_external_url(url: String) -> Result<(), String> {
+/// Open `url` in the system browser via the opener plugin (`opener:default` in the
+/// capability manifest). Only `http(s)` is allowed, so this cannot be turned into a
+/// generic "launch anything" primitive.
+pub fn open_external_url_in<R: tauri::Runtime>(
+    app: &tauri::AppHandle<R>,
+    url: &str,
+) -> Result<(), String> {
     if !(url.starts_with("https://") || url.starts_with("http://")) {
         return Err(format!("refusing to open a non-http(s) URL: {url}"));
     }
-
-    #[cfg(target_os = "macos")]
-    let mut command = {
-        let mut command = std::process::Command::new("open");
-        command.arg(&url);
-        command
-    };
-    #[cfg(target_os = "windows")]
-    let mut command = {
-        // `start` is a cmd builtin; the empty title arg keeps a quoted URL intact.
-        let mut command = std::process::Command::new("cmd");
-        command.args(["/C", "start", "", &url]);
-        command
-    };
-    #[cfg(all(unix, not(target_os = "macos")))]
-    let mut command = {
-        let mut command = std::process::Command::new("xdg-open");
-        command.arg(&url);
-        command
-    };
-
-    command
-        .spawn()
-        .map(|_| ())
+    use tauri_plugin_opener::OpenerExt;
+    app.opener()
+        .open_url(url, None::<&str>)
         .map_err(|err| format!("could not open {url}: {err}"))
+}
+
+/// Open `url` in the system browser.
+#[tauri::command]
+pub fn open_external_url(app: tauri::AppHandle, url: String) -> Result<(), String> {
+    open_external_url_in(&app, &url)
 }
 
 #[cfg(test)]

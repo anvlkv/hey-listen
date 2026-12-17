@@ -30,13 +30,14 @@ pub(crate) fn open_help_window_for<R: tauri::Runtime>(app: &AppHandle<R>) -> Res
     let path = format!("help/{locale}/docs/index.html");
     // In `tauri dev` the tree is served by Vite, so the app origin is the dev server.
     let dev = app.config().build.dev_url.clone();
+    let opener_app = app.clone();
     WebviewWindowBuilder::new(app, HELP_LABEL, WebviewUrl::App(path.into()))
         .title(i18n::tr("help-window-title"))
         // Wide enough for the three-column docs layout (the landing hides the on-page
         // contents at 1080 px).
         .inner_size(1140.0, 820.0)
         .min_inner_size(620.0, 480.0)
-        .on_navigation(move |url| manual_navigation(url, dev.as_ref()))
+        .on_navigation(move |url| manual_navigation(url, dev.as_ref(), &opener_app))
         .build()
         .map_err(|err| err.to_string())?;
     Ok(())
@@ -91,12 +92,12 @@ fn swap_locale_segment(path: &str, locale: &str) -> Option<String> {
 /// It may only navigate inside the bundled `help/` tree. Anything else is refused: an
 /// `http(s)` address (the repository, an article) opens in the user's browser instead of
 /// replacing the manual, and every other scheme is simply blocked.
-fn manual_navigation(url: &Url, dev: Option<&Url>) -> bool {
+fn manual_navigation<R: tauri::Runtime>(url: &Url, dev: Option<&Url>, app: &AppHandle<R>) -> bool {
     if manual_url_allowed(url, dev) {
         return true;
     }
     if url.scheme() == "http" || url.scheme() == "https" {
-        if let Err(err) = crate::commands::app::open_external_url(url.as_str().to_string()) {
+        if let Err(err) = crate::commands::app::open_external_url_in(app, url.as_str()) {
             log::warn!("could not open {url} in the browser: {err}");
         }
     }

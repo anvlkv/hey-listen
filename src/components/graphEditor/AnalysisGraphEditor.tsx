@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, type JSX } from "solid-js";
+import { createMemo, createSignal, type JSX } from "solid-js";
 import {
   Background,
   Controls,
@@ -214,33 +214,32 @@ export default function AnalysisGraphEditor(props: { children?: JSX.Element }) {
               class="analysis-palettes"
               style={{ height: "calc(100% - 116px)", overflow: "hidden" }}
             >
-              <div class="analysis-palettes-row">
-                <For each={palettes()}>
-                  {(palette) => (
-                    <GraphPalette
-                      bare
-                      title={palette.title}
-                      maxHeight="100%"
-                      groups={() => palette.groups}
-                      labelOf={(def) =>
-                        isAnalyzerId(def.kind) ? analyzerTitle(def.kind) : def.label
-                      }
-                      hintOf={(def) => def.hint}
-                      kindOf={(def) => def.kind}
-                      canAdd={() => true}
-                      onAdd={(def) => addAnalysisNode(def.kind, def.params)}
-                      onDrop={onDropPaletteNode}
-                      {...paletteDragHandlers<AnalysisPaletteEntry>(
-                        () => canvasEl,
-                        setCanvasRect,
-                        setDragging,
-                        setDrag,
-                      )}
-                      testId={`analysis.palette.${palette.id}.btn`}
-                    />
-                  )}
-                </For>
-              </div>
+              <GraphPalette
+                bare
+                title="Nodes"
+                maxHeight="100%"
+                tabs={() =>
+                  palettes().map((palette) => ({
+                    id: palette.id,
+                    title: palette.title,
+                    groups: palette.groups,
+                  }))
+                }
+                labelOf={(def) => (isAnalyzerId(def.kind) ? analyzerTitle(def.kind) : def.label)}
+                hintOf={(def) => def.hint}
+                kindOf={(def) => def.kind}
+                canAdd={() => true}
+                onAdd={(def) => addAnalysisNode(def.kind, def.params)}
+                onDrop={onDropPaletteNode}
+                {...paletteDragHandlers<AnalysisPaletteEntry>(
+                  () => canvasEl,
+                  setCanvasRect,
+                  setDragging,
+                  setDrag,
+                )}
+                testId="analysis.palette.btn"
+                tabTestId="analysis.palette.tab"
+              />
             </Panel>
             <DragPreview state={preview()} />
             <AnalysisEdgeLegend />

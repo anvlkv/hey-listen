@@ -1,4 +1,4 @@
-import { createStore } from "solid-js/store";
+import { createStore, produce } from "solid-js/store";
 import type { AnalysisGraphSpec } from "../bindings/AnalysisGraphSpec";
 import type { JsonValue } from "../bindings/serde_json/JsonValue";
 import {
@@ -10,6 +10,13 @@ import {
 } from "../lib/analysisGraph";
 import { DROP_NODE_HEIGHT, DROP_NODE_WIDTH } from "../lib/graphDrop";
 import { layoutGraph } from "../lib/graphLayout";
+import {
+  SEED_ANALYSIS_EDGES,
+  SEED_ANALYSIS_NODES,
+  SEED_ANALYSIS_X,
+  SEED_ANALYSIS_Y,
+  isDefaultAnalysisGraph,
+} from "../lib/analysisGraph/seed";
 import {
   registerAnalysisGraph,
   type AnalysisGraphHandle,
@@ -23,8 +30,8 @@ import type { GraphEdge } from "./graphHandles";
  * whose params are positional numbers. Registered in [`graphHandles`](./graphHandles.ts)
  * so `graphFor("analysis")` resolves it like any other scope.
  *
- * It is seeded with the default example graph (`spectrum → viz:spectrum`), like the
- * filter/synth seeds, and survives its Workbench tab closing (module-scope store).
+ * It is seeded with the default example graph (`spectrum → rhai → viz:spectrum`), like
+ * the filter/synth seeds, and survives its Workbench tab closing (module-scope store).
  */
 
 let nextId = 1;
@@ -63,14 +70,22 @@ function link(source: string, target: string, targetPort = 0): GraphEdge {
   };
 }
 
-/** The fresh analysis graph: a `spectrum` analyzer feeding a `viz:spectrum` sink. */
+/** The fresh analysis graph: the default `spectrum → rhai → viz:spectrum` example. */
 export function seedAnalysisGraph(): {
   nodes: AnalysisGraphNode[];
   edges: GraphEdge[];
 } {
-  const analyzer = makeNode("spectrum", { x: 40, y: 120 }, { includeData: true, maxPoints: 256 });
-  const sink = makeNode("viz:spectrum", { x: 420, y: 120 });
-  return { nodes: [analyzer, sink], edges: [link(analyzer.id, sink.id)] };
+  const seeded = SEED_ANALYSIS_NODES.map((seed, index) =>
+    makeNode(
+      seed.kind,
+      { x: SEED_ANALYSIS_X[index] ?? 40 + index * 320, y: SEED_ANALYSIS_Y },
+      seed.params,
+    ),
+  );
+  const edges = SEED_ANALYSIS_EDGES.map((edge) =>
+    link(seeded[edge.source].id, seeded[edge.target].id),
+  );
+  return { nodes: seeded, edges };
 }
 
 const initial = seedAnalysisGraph();
@@ -117,21 +132,37 @@ export function updateAnalysisParam(id: string, key: string, value: JsonValue) {
 }
 
 /**
+ * Replace one keyed parameter of a node. Arrays and objects are replaced rather than
+ * merged: Solid's store merges a plain assignment, which would keep deleted keys (e.g.
+ * a removed Rhai output port) or removed array items.
+ */
+export function replaceAnalysisParam(id: string, key: string, value: JsonValue) {
+  handle.setNodes(
+    (node) => node.id === id,
+    "data",
+    "params",
+    produce((params: Record<string, JsonValue>) => {
+      delete params[key];
+      params[key] = value;
+    }),
+  );
+}
+
+/**
  * Remove one keyed parameter from a node. Used where a key's presence is meaningful
  * (`rhai`'s `script` / `scriptFile` are mutually exclusive; a present key with `null`
  * still counts as supplied to the core).
  */
 export function removeAnalysisParam(id: string, key: string) {
+  // `produce` deletes the key for real: assigning an object through Solid's store
+  // merges keys, so a spread-and-delete copy would leave `key` in place.
   handle.setNodes(
     (node) => node.id === id,
     "data",
     "params",
-    (params) => {
-      if (!(key in params)) return params;
-      const next = { ...params };
-      delete next[key];
-      return next;
-    },
+    produce((params: Record<string, JsonValue>) => {
+      delete params[key];
+    }),
   );
 }
 
@@ -176,6 +207,11 @@ export function resetAnalysisGraph() {
   const seeded = seedAnalysisGraph();
   handle.setEdges(seeded.edges);
   handle.setNodes(seeded.nodes);
+}
+
+/** Whether the graph is still the untouched default example. */
+export function isSeedAnalysisGraph(): boolean {
+  return isDefaultAnalysisGraph(handle.nodes, handle.edges);
 }
 
 /** The analysis graph as the IPC `AnalysisGraphSpec` (keyed params retained). */

@@ -18,6 +18,8 @@ export default function SelectField<T>(props: {
   ariaLabel?: string;
   testId?: string;
   disabled?: boolean;
+  /** Match the popup width to the trigger (default true); a narrow trigger can opt out. */
+  sameWidth?: boolean;
 }) {
   // A memo, not a plain function, so the lookup (and the option the `Select` receives as
   // its value) keeps its identity between unrelated re-renders.
@@ -35,6 +37,7 @@ export default function SelectField<T>(props: {
       ariaLabel={props.ariaLabel ?? props.label}
       testId={props.testId}
       disabled={props.disabled}
+      sameWidth={props.sameWidth}
     />
   );
 }

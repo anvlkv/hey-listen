@@ -7,6 +7,7 @@
 //! which defines (or replaces) the source, and **Live** ([`update_synth_source`]) which
 //! overwrites the synth source in place as the graph is edited.
 
+use std::path::Path;
 use std::sync::Arc;
 
 use tauri::ipc::{Channel, InvokeResponseBody};
@@ -293,6 +294,37 @@ pub async fn pick_graph_file(app: tauri::AppHandle) -> Option<String> {
         .blocking_pick_file()
         .and_then(|file| file.into_path().ok())
         .map(|path| path.to_string_lossy().into_owned())
+}
+
+/// Pick a `.rhai` script for a Rhai node. The returned path is **relative to the project
+/// folder** when the picked file lives under it (the project is known once saved), so a
+/// saved project keeps portably pointing at its script; otherwise it is absolute.
+#[tauri::command]
+pub async fn pick_rhai_script_file(
+    app: tauri::AppHandle,
+    project_path: Option<String>,
+) -> Option<String> {
+    use tauri_plugin_dialog::DialogExt;
+    let picked = app
+        .dialog()
+        .file()
+        .set_title("Choose a Rhai script")
+        .add_filter("Rhai script", &["rhai"])
+        .blocking_pick_file()
+        .and_then(|file| file.into_path().ok())?;
+    Some(project_relative(project_path.as_deref(), &picked))
+}
+
+/// `picked` as a path relative to the project's folder when it is inside it, else its
+/// full path.
+fn project_relative(project_path: Option<&str>, picked: &Path) -> String {
+    let Some(base) = project_path.and_then(|path| Path::new(path).parent()) else {
+        return picked.to_string_lossy().into_owned();
+    };
+    match picked.strip_prefix(base) {
+        Ok(relative) => relative.to_string_lossy().into_owned(),
+        Err(_) => picked.to_string_lossy().into_owned(),
+    }
 }
 
 /// Pick a text file of table rows to import (the dialog only; the reader is

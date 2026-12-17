@@ -121,6 +121,9 @@ analyzer-tonality-description = Прокси-показатель соотнош
 analyzer-spatial-title = Spatial
 analyzer-spatial-description = Уровни «Mid/Side» и межканальная корреляция во времени (акустические сигналы, а не воспринимаемая ширина)
 
+analyzer-rawSamples-title = Raw samples
+analyzer-rawSamples-description = The raw PCM sample values over the window, at sample rate
+
 # --- Analyzer option labels and help ---------------------------------------
 option-frameRms-frameMs-label = Рамка
 option-frameRms-frameMs-help = Длина кадра RMS в мс — временное сглаживание огибающей.

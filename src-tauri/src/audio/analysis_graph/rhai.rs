@@ -18,8 +18,10 @@
 //!   the output port names.
 
 use std::collections::HashSet;
-use std::sync::OnceLock;
+use std::path::Path;
+use std::sync::{Mutex, OnceLock};
 
+use rhai::packages::Package;
 use rhai::{Array, Dynamic, Engine, Map, Scope, AST};
 use serde_json::{Map as JsonMap, Value};
 
@@ -36,6 +38,10 @@ const MAX_CALL_LEVELS: usize = 64;
 const MAX_STRING_SIZE: usize = 1 << 20;
 const MAX_ARRAY_SIZE: usize = 1_000_000;
 const MAX_MAP_SIZE: usize = 100_000;
+
+/// Resource bounds for `print` / `debug` capture (one node evaluation).
+const MAX_CONSOLE_LINES: usize = 256;
+const MAX_CONSOLE_LINE_CHARS: usize = 1024;
 
 /// One output port declared by a Rhai node instance.
 #[derive(Debug, Clone)]
@@ -63,6 +69,7 @@ impl RhaiNode {
     pub(super) fn from_params(
         id: &str,
         params: &JsonMap<String, Value>,
+        base_dir: Option<&Path>,
     ) -> Result<Self, AnalysisGraphError> {
         for key in params.keys() {
             if !matches!(key.as_str(), "script" | "scriptFile" | "inputs" | "outputs") {
@@ -71,7 +78,7 @@ impl RhaiNode {
                 )));
             }
         }
-        let script = load_script(id, params)?;
+        let script = load_script(id, params, base_dir)?;
         let inputs = parse_inputs(id, params.get("inputs"))?;
         let outputs = parse_outputs(id, params.get("outputs"))?;
         let ast = engine()
@@ -88,8 +95,13 @@ impl RhaiNode {
     }
 }
 
-/// Resolve the Rhai source from `script` (inline) or `scriptFile` (a `.rhai` path).
-fn load_script(id: &str, params: &JsonMap<String, Value>) -> Result<String, AnalysisGraphError> {
+/// Resolve the Rhai source from `script` (inline) or `scriptFile` (a `.rhai` path,
+/// relative to the project directory when not absolute).
+fn load_script(
+    id: &str,
+    params: &JsonMap<String, Value>,
+    base_dir: Option<&Path>,
+) -> Result<String, AnalysisGraphError> {
     match (params.get("script"), params.get("scriptFile")) {
         (Some(_), Some(_)) => Err(bad(
             id,
@@ -106,14 +118,19 @@ fn load_script(id: &str, params: &JsonMap<String, Value>) -> Result<String, Anal
                 .map(str::trim)
                 .filter(|text| !text.is_empty())
                 .ok_or_else(|| bad(id, "`scriptFile` must be a non-empty string path"))?;
-            read_script_file(id, path)
+            read_script_file(id, path, base_dir)
         }
         (None, None) => Err(bad(id, "one of `script` or `scriptFile` is required")),
     }
 }
 
-/// Read a `.rhai` script file. A missing/unreadable file is a clear error.
-fn read_script_file(id: &str, path: &str) -> Result<String, AnalysisGraphError> {
+/// Read a `.rhai` script file. A missing/unreadable file is a clear error. A relative
+/// path joins `base_dir` (the project directory) when one is known.
+fn read_script_file(
+    id: &str,
+    path: &str,
+    base_dir: Option<&Path>,
+) -> Result<String, AnalysisGraphError> {
     let path_ref = std::path::Path::new(path);
     let has_rhai_ext = path_ref
         .extension()
@@ -125,7 +142,14 @@ fn read_script_file(id: &str, path: &str) -> Result<String, AnalysisGraphError> 
             &format!("`scriptFile` must point to a `.rhai` file (got `{path}`)"),
         ));
     }
-    let text = std::fs::read_to_string(path_ref).map_err(|error| {
+    let resolved = if path_ref.is_absolute() {
+        path_ref.to_path_buf()
+    } else if let Some(base) = base_dir {
+        base.join(path_ref)
+    } else {
+        path_ref.to_path_buf()
+    };
+    let text = std::fs::read_to_string(&resolved).map_err(|error| {
         AnalysisGraphError::Rhai(format!(
             "node '{id}': could not read script file `{path}`: {error}"
         ))
@@ -149,15 +173,25 @@ fn build_engine() -> Engine {
     // No module loading or dynamic eval — the two host-reach paths in a default engine.
     engine.disable_symbol("import");
     engine.disable_symbol("eval");
-    // A script's `print` / `debug` must not reach the host console.
-    engine.on_print(|_| {});
-    engine.on_debug(|_, _, _| {});
+    // `print` / `debug` go to a bounded per-evaluation buffer, never the host console.
+    engine.on_print(|message| push_console(message.to_string()));
+    engine.on_debug(|message, source, position| {
+        push_console(format!(
+            "{} @ {position} > {message}",
+            source.unwrap_or("unknown")
+        ));
+    });
     engine.set_max_operations(MAX_OPERATIONS);
     engine.set_max_expr_depths(MAX_EXPR_DEPTHS, MAX_EXPR_DEPTHS);
     engine.set_max_call_levels(MAX_CALL_LEVELS);
     engine.set_max_string_size(MAX_STRING_SIZE);
     engine.set_max_array_size(MAX_ARRAY_SIZE);
     engine.set_max_map_size(MAX_MAP_SIZE);
+    // The bundled Rhai ecosystem packages (M48.L): scientific computing (statistics,
+    // linear algebra, interpolation — without the file-reading `io` feature) and random
+    // numbers. Both are pure compute, so the sandbox bounds above still apply.
+    engine.register_global_module(rhai_rand::RandomPackage::new().as_shared_module());
+    engine.register_global_module(rhai_sci::SciPackage::new().as_shared_module());
     engine
 }
 
@@ -239,11 +273,45 @@ fn entry_function(id: &str, ast: &AST, arity: usize) -> Result<String, AnalysisG
     Ok(chosen.name.to_string())
 }
 
-/// Evaluate a compiled Rhai node over `inputs` (one per declared input port, in order).
-pub(super) fn eval_dynamic(node: &RhaiNode, inputs: Array) -> Result<Dynamic, AnalysisGraphError> {
+/// The process-wide `print` / `debug` buffer for the evaluation in progress.
+fn console_buffer() -> &'static Mutex<Vec<String>> {
+    static CONSOLE: OnceLock<Mutex<Vec<String>>> = OnceLock::new();
+    CONSOLE.get_or_init(|| Mutex::new(Vec::new()))
+}
+
+fn push_console(mut line: String) {
+    if line.chars().count() > MAX_CONSOLE_LINE_CHARS {
+        line = line.chars().take(MAX_CONSOLE_LINE_CHARS).collect();
+        line.push('…');
+    }
+    let mut buffer = console_buffer()
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
+    if buffer.len() >= MAX_CONSOLE_LINES {
+        buffer.remove(0);
+    }
+    buffer.push(line);
+}
+
+fn take_console() -> Vec<String> {
+    let mut buffer = console_buffer()
+        .lock()
+        .unwrap_or_else(|poison| poison.into_inner());
+    std::mem::take(&mut *buffer)
+}
+
+/// Evaluate a compiled Rhai node over `inputs` (one per declared input port, in order),
+/// returning the script's value and the `print` / `debug` lines it emitted.
+pub(super) fn eval_dynamic(
+    node: &RhaiNode,
+    inputs: Array,
+) -> Result<(Dynamic, Vec<String>), AnalysisGraphError> {
+    let _ = take_console();
     let mut scope = Scope::new();
-    engine()
-        .call_fn::<Dynamic>(&mut scope, &node.ast, node.function.as_str(), inputs)
+    let value = engine().call_fn::<Dynamic>(&mut scope, &node.ast, node.function.as_str(), inputs);
+    let console = take_console();
+    value
+        .map(|value| (value, console))
         .map_err(|error| AnalysisGraphError::Rhai(format!("node '{}': {error}", node.id)))
 }
 

@@ -102,4 +102,19 @@ export const TIME_ANALYZERS: AnalyzerDef[] = [
       ...GATE_PARAMS,
     ],
   },
+  {
+    id: "rawSamples",
+    title: "Raw samples",
+    description: "Raw PCM sample values over the window",
+    about:
+      "**What it shows.** The raw PCM samples of the conditioned window — one value per " +
+      "sample, at sample rate. Unlike *Waveform* (a bucketed peak/RMS envelope), this is " +
+      "the signal itself.\n\n" +
+      "**Why use it.** Feed actual samples into a Rhai node (a custom detector, a " +
+      "sample-accurate peak, a cross-correlation) or inspect the signal with `maxPoints` " +
+      "set to keep the response bounded.",
+    keywords: ["raw", "samples", "pcm", "sample", "waveform", "signal", "time"],
+    section: "time",
+    view: series("amplitude", (value) => value.toFixed(3)),
+  },
 ];

@@ -67,4 +67,5 @@ export const ANALYZER_TOOLS: AnalyzerTool[] = [
   { id: "masking", title: "Masking", view: "masking", section: "perception" },
   { id: "tonality", title: "Tonality", view: "series", section: "perception" },
   { id: "spatial", title: "Spatial", view: "series", section: "perception" },
+  { id: "rawSamples", title: "Raw samples", view: "series", section: "time" },
 ];

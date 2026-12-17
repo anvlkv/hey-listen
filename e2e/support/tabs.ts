@@ -10,7 +10,7 @@ import { ANALYZER_TOOLS } from "./tools.ts";
 
 /** The activity-bar tab a tool lives under: its section, or `graph` for the editors. */
 function tabFor(id: string): string {
-  if (id === "filter" || id === "synth") return "graph";
+  if (id === "filter" || id === "synth" || id === "analysis") return "graph";
   const tool = ANALYZER_TOOLS.find((item) => item.id === id);
   if (!tool) throw new Error(`unknown tool: ${id}`);
   return tool.section;
@@ -60,15 +60,8 @@ export async function openTool(id: string): Promise<void> {
   }
 }
 
-/**
- * Focus an already-open tool's tab.
- *
- * dockview activates a tab on **pointerdown** (it coordinates with its drag backend),
- * so a plain `click()` leaves the target panel hidden — and dockview only mounts the
- * visible panel, so its content never appears. Dispatch the gesture the tab listens for.
- */
-export async function activateTab(id: string): Promise<void> {
-  await waitForTab(id);
+/** Focus the tab matching `selector` with the pointer gesture dockview listens for. */
+async function pointerActivate(selector: string): Promise<void> {
   await browser.execute((sel: string) => {
     const el = document.querySelector(sel) as HTMLElement | null;
     if (!el) throw new Error(`no element for ${sel}`);
@@ -86,7 +79,19 @@ export async function activateTab(id: string): Promise<void> {
     };
     el.dispatchEvent(new PointerEvent("pointerdown", { ...at, buttons: 1 }));
     el.dispatchEvent(new PointerEvent("pointerup", { ...at, buttons: 0 }));
-  }, tab(id));
+  }, selector);
+}
+
+/**
+ * Focus an already-open tool's tab.
+ *
+ * dockview activates a tab on **pointerdown** (it coordinates with its drag backend),
+ * so a plain `click()` leaves the target panel hidden — and dockview only mounts the
+ * visible panel, so its content never appears. Dispatch the gesture the tab listens for.
+ */
+export async function activateTab(id: string): Promise<void> {
+  await waitForTab(id);
+  await pointerActivate(tab(id));
 }
 
 /** Close a tool's dockview tab (via the tab's close button). */

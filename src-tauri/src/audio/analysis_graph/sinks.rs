@@ -143,7 +143,7 @@ mod tests {
             assert_eq!(entry.input_ports[0].edge_type, visualizer_edge_type(kind));
             assert!(entry.output_ports.is_empty());
             let keys: Vec<&str> = entry.params.iter().map(|param| param.key).collect();
-            assert_eq!(keys, ["xField", "yField", "colorField"]);
+            assert_eq!(keys, ["xField", "yField", "colorField", "label"]);
         }
         assert_eq!(all().len(), VisualizerKind::iter().count());
     }

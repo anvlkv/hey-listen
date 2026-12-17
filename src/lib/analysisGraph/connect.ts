@@ -44,7 +44,7 @@ export function analysisConnectionProblem(
   );
   if (occupied) return translate("graphs", "warnings.inputOccupied");
   if (reachesVia(edges, target, source)) return translate("graphs", "warnings.loop");
-  if (targetNode.data.kind !== "rhai") {
+  if (targetNode.data.kind !== "rhai" && targetNode.data.kind !== "export") {
     const expected = targetIn[inPort].edgeType.family;
     const actual = analysisOutputEdgeType(sourceNode.data, outPort)?.family;
     if (actual && actual !== expected) {

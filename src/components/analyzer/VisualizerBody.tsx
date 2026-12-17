@@ -38,11 +38,12 @@ import type { SecondaryTrack } from "./TimeSeriesChart";
  * - `waveform`    → `TimeSeriesChart` (max/min envelope on one time axis)
  * - `scalar`      → the readout cards (`Readout` path)
  *
- * A sink receives the upstream node's **shaped** value: full arrays only when the node
- * opted into `includeData`. Any view whose required arrays are absent (the default
- * compact shape is stats objects) falls back to the same readout cards rather than
- * failing. Views reused with an `AnalyzerId` use a fixed representative id; chart-image
- * registration under that id is the known side effect.
+ * A sink receives the upstream node's **full** analyzer result (the core hands every
+ * visualizer chart the complete arrays), or whatever a Rhai node returned. A chart whose
+ * value is not plottable says so rather than falling back to readout cards; the readout
+ * cards are the `scalar` chart's own renderer. Views reused with an `AnalyzerId` use a
+ * fixed representative id; chart-image registration under that id is the known side
+ * effect.
  */
 export default function VisualizerBody(props: { value: JsonValue; kind: VisualizerKind }) {
   switch (props.kind) {
@@ -78,7 +79,7 @@ function formatNumber(value: number): string {
   return value.toFixed(4).replace(/\.?0+$/, "");
 }
 
-/** The scalar/fallback view: labelled readout cards from any shaped value. */
+/** The scalar view: labelled readout cards from any shaped value. */
 function ReadoutVisualizer(props: { value: JsonValue }) {
   const rows = () => readoutRows(props.value);
   return (
@@ -100,9 +101,18 @@ function ReadoutVisualizer(props: { value: JsonValue }) {
 function SeriesVisualizer(props: { value: JsonValue }) {
   const plot = () => seriesPlot(props.value);
   return (
-    <Show when={plot()} fallback={<ReadoutVisualizer value={props.value} />}>
+    <Show when={plot()} fallback={<ChartUnavailable />}>
       {(data) => <TimePlot data={data()} yLabel="value" formatY={formatNumber} />}
     </Show>
+  );
+}
+
+/** What a non-scalar chart shows when the incoming value carries no plottable data. */
+function ChartUnavailable() {
+  return (
+    <div class="analyzer-empty" data-testid="visualizer.unavailable">
+      The connected value has no plottable data for this chart.
+    </div>
   );
 }
 
@@ -133,7 +143,7 @@ function SpectrumVisualizer(props: { value: JsonValue }) {
   const plot = () => spectrumPlot(props.value);
   const zoom = createUplotZoom("freq");
   return (
-    <Show when={plot()} fallback={<ReadoutVisualizer value={props.value} />}>
+    <Show when={plot()} fallback={<ChartUnavailable />}>
       {(data) => (
         <div class="analyzer-chart">
           <UplotChartPlot zoom={zoom} onWheel={zoom.wheel}>
@@ -153,7 +163,7 @@ function SpectrumVisualizer(props: { value: JsonValue }) {
 function SpectrogramVisualizer(props: { value: JsonValue }) {
   const matrix = () => spectrogramMatrix(props.value);
   return (
-    <Show when={matrix()} fallback={<ReadoutVisualizer value={props.value} />}>
+    <Show when={matrix()} fallback={<ChartUnavailable />}>
       {(result) => <MatrixAdapter result={() => result()} />}
     </Show>
   );
@@ -162,7 +172,7 @@ function SpectrogramVisualizer(props: { value: JsonValue }) {
 function MatrixVisualizer(props: { value: JsonValue }) {
   const matrix = () => matrixResult(props.value);
   return (
-    <Show when={matrix()} fallback={<ReadoutVisualizer value={props.value} />}>
+    <Show when={matrix()} fallback={<ChartUnavailable />}>
       {(result) => <MatrixAdapter result={() => result()} />}
     </Show>
   );
@@ -191,7 +201,7 @@ function EventsVisualizer(props: { value: JsonValue }) {
     <Show
       when={result()}
       fallback={
-        <Show when={rhythmPlot(props.value)} fallback={<ReadoutVisualizer value={props.value} />}>
+        <Show when={rhythmPlot(props.value)} fallback={<ChartUnavailable />}>
           {(data) => <TimePlot data={data()} yLabel="onset strength" formatY={formatNumber} />}
         </Show>
       }
@@ -208,7 +218,7 @@ function RhythmAdapter(props: { result: () => NonNullable<ReturnType<typeof rhyt
 function NotesVisualizer(props: { value: JsonValue }) {
   const result = () => noteMetricsResult(props.value);
   return (
-    <Show when={result()} fallback={<ReadoutVisualizer value={props.value} />}>
+    <Show when={result()} fallback={<ChartUnavailable />}>
       {(value) => <NotesAdapter result={() => value()} />}
     </Show>
   );
@@ -221,7 +231,7 @@ function NotesAdapter(props: { result: () => NonNullable<ReturnType<typeof noteM
 function ModulationVisualizer(props: { value: JsonValue }) {
   const result = () => modulationResult(props.value);
   return (
-    <Show when={result()} fallback={<ReadoutVisualizer value={props.value} />}>
+    <Show when={result()} fallback={<ChartUnavailable />}>
       {(value) => <ModulationAdapter result={() => value()} />}
     </Show>
   );
@@ -236,7 +246,7 @@ function ModulationAdapter(props: {
 function WaveformVisualizer(props: { value: JsonValue }) {
   const plot = () => waveformPlot(props.value);
   return (
-    <Show when={plot()} fallback={<ReadoutVisualizer value={props.value} />}>
+    <Show when={plot()} fallback={<ChartUnavailable />}>
       {(data) => (
         <TimePlot
           data={{ times: data().times, values: data().max }}

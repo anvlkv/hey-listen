@@ -1,14 +1,34 @@
-/* Analysis graph editor (M48.E): nodes, keyed params, Rhai fields and edge legend. */
-.analysis-palettes-row {
+/* Analysis graph editor (M48.E/M48.H): tabbed palette, nodes, keyed params, Rhai fields, legend. */
+.graph-palette-tabs {
   display: flex;
-  flex-direction: row;
-  align-items: stretch;
-  gap: 8px;
-  height: 100%;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
-.analysis-palettes-row .graph-palette {
-  min-height: 0;
+.graph-palette-tab {
+  flex: 1 1 auto;
+  height: 22px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  background: var(--control);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.graph-palette-tab:hover {
+  background: var(--control-hover);
+  color: var(--fg);
+}
+
+.graph-palette-tab-active,
+.graph-palette-tab-active:hover {
+  color: var(--fg-strong);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .analysis-node {
@@ -16,8 +36,33 @@
   max-width: 280px;
 }
 
+.analysis-node-rhai {
+  max-width: 320px;
+}
+
 .analysis-node .graph-port {
   white-space: nowrap;
+}
+
+.analysis-node-open {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 6px;
+  font: inherit;
+  font-size: 0.625rem;
+  color: var(--fg);
+  background: var(--control);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.analysis-node-open:hover {
+  background: var(--control-hover);
+}
+
+.graph-toolbar .analysis-run {
+  margin-right: 12px;
 }
 
 .analysis-params {
@@ -51,8 +96,25 @@
   white-space: nowrap;
 }
 
-.analysis-param select.graph-param-input {
-  width: 82px;
+.analysis-param .select-field,
+.analysis-rhai-port .select-field {
+  flex: none;
+  min-width: 0;
+}
+
+.analysis-param .select-trigger,
+.analysis-rhai-port .select-trigger {
+  width: auto;
+  height: 20px;
+  gap: 3px;
+  padding: 0 3px;
+  font-size: 0.6875rem;
+  border-radius: 3px;
+}
+
+.analysis-param .select-icon,
+.analysis-rhai-port .select-icon {
+  font-size: 0.5rem;
 }
 
 .analysis-checkbox {
@@ -64,30 +126,182 @@
 .analysis-rhai {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 6px;
+  gap: 3px;
+  margin-top: 4px;
 }
 
-.analysis-rhai-field {
+.analysis-rhai-actions,
+.analysis-rhai-file {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: 3px;
 }
 
-.analysis-rhai-editor {
-  height: 150px;
-  min-height: 80px;
-  overflow: hidden;
+.analysis-rhai-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 0.625rem;
+  color: var(--fg);
+  background: var(--control);
   border: 1px solid var(--border-strong);
   border-radius: 4px;
+  cursor: pointer;
 }
 
-.analysis-rhai-outputs {
-  width: 100%;
-  min-width: 160px;
-  height: auto;
+.analysis-rhai-icon:hover {
+  background: var(--control-hover);
+}
+
+.analysis-rhai-file .graph-param-input {
+  flex: 1 1 60px;
+  width: auto;
+  min-width: 0;
+}
+
+.analysis-rhai-add {
+  align-self: flex-start;
+  padding: 2px 6px;
+  font: inherit;
+  font-size: 0.625rem;
+  color: var(--fg);
+  background: var(--control);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.analysis-rhai-add:hover {
+  background: var(--control-hover);
+}
+
+.analysis-rhai-ports {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.analysis-rhai-port {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.analysis-rhai-port .graph-param-input {
+  flex: 1 1 44px;
+  width: auto;
+  min-width: 0;
+}
+
+.analysis-rhai-remove {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  font: inherit;
+  line-height: 1;
+  color: var(--fg-muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.analysis-rhai-remove:hover {
+  color: var(--fg-strong);
+}
+
+.analysis-node-console {
+  margin-top: 4px;
+  padding: 2px 4px;
+  overflow: hidden;
   font-family: ui-monospace, monospace;
-  resize: vertical;
+  font-size: 0.625rem;
+  color: var(--fg-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--panel-2);
+  border-radius: 3px;
+}
+
+/* Rhai code tab (M48.K): full-height editor above the console. */
+.rhai-code-tab {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.rhai-code-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.rhai-code-editor {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rhai-console {
+  flex: none;
+  max-height: 30%;
+  min-height: 64px;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+  background: var(--panel-2);
+}
+
+.rhai-console-title {
+  padding: 3px 8px;
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.rhai-console-output {
+  margin: 0;
+  padding: 0 8px 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.6875rem;
+  color: var(--fg-body);
+  white-space: pre-wrap;
+}
+
+.rhai-file-placeholder {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 0;
+  padding: 12px;
+}
+
+.rhai-file-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--fg-body);
+}
+
+.rhai-docs-link {
+  margin-left: auto;
+  padding: 0;
+  font: inherit;
+  font-size: 0.6875rem;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.rhai-docs-link:hover {
+  text-decoration: underline;
 }
 
 .analysis-edge-legend {

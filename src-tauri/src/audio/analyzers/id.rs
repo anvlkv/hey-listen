@@ -127,6 +127,7 @@ workbench_ids! {
     Masking,
     Tonality,
     Spatial,
+    RawSamples,
 }
 
 wire_id!(AnalyzerId, "analyzer");

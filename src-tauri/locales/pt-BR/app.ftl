@@ -121,6 +121,9 @@ analyzer-tonality-description = Proxy da relação energia-tonalidade ao longo d
 analyzer-spatial-title = Spatial
 analyzer-spatial-description = Níveis mid/side e correlação entre canais ao longo do tempo (sinais acústicos, não largura percebida)
 
+analyzer-rawSamples-title = Raw samples
+analyzer-rawSamples-description = The raw PCM sample values over the window, at sample rate
+
 # --- Analyzer option labels and help ---------------------------------------
 option-frameRms-frameMs-label = Estrutura
 option-frameRms-frameMs-help = Comprimento do quadro RMS em ms — a suavização temporal do envelope.

@@ -230,7 +230,7 @@ GUI, headless MCP server and stdio bridge as separate processes, with a *Follow 
 ## M47 — Python reference suite ✅
 A Python suite cross-checking engine numbers, with per-analyzer tiers and finding F-1 xfailed.
 
-## M48 — Analysis graphs (A–E delivered, G–N planned)
+## M48 — Analysis graphs (A–M delivered, N pending approval)
 Compose analyzers, code, and charts into one typed, saveable graph (design note `009_analysis-graphs.md`).
 
 ### M48.A — Edge type lattice ✅
@@ -251,26 +251,26 @@ DOT/`GraphSpec` round-trip, MCP/CLI, tabs, edge visuals — and an all-graphs sa
 ### M48.F — Docs and tutorial (merged into M48.N)
 Folded into the final gated item M48.N.
 
-### M48.G — Raw samples analyzer (planned)
+### M48.G — Raw samples analyzer ✅
 A `RawSamples` analyzer node exposing the raw PCM buffer as a `Series` input.
 
-### M48.H — Results palette: rename + collapse (planned)
-Rename the `visualizers` palette to `results`; collapsed palettes shrink to their label.
+### M48.H — One tabbed palette: rename + tabs ✅
+Collapse the three side-by-side palettes into one panel with tabs (Analyzers | Code | Results); rename visualizers → results.
 
-### M48.I — Results sidebar entries (planned)
+### M48.I — Results sidebar entries ✅
 Chart nodes as named, persistent sidebar entries under a divider; run no longer auto-opens tabs.
 
-### M48.J — Export node (planned)
+### M48.J — Export node ✅
 An `export` sink that writes its input to a JSON/CSV file.
 
-### M48.K — Rhai editor tab + console (planned)
-A dedicated code tab, port management, and print/debug capture.
+### M48.K — Rhai editor tab + console ✅
+A dedicated code tab, port management, project-relative `scriptFile`, and print/debug capture.
 
-### M48.L — Rhai engine & editor polish (planned)
-Theme retune, `sync` feature, `rhai-sci`/`rhai-rand`, categorized snippets.
+### M48.L — Rhai engine & editor polish ✅
+Theme retune, bundled `rhai-sci`/`rhai-rand`, categorized snippets and an empty default node.
 
-### M48.M — E2E + polish (planned)
-WebdriverIO specs across the changed surfaces.
+### M48.M — E2E + polish ✅
+WebdriverIO spec `e2e/specs/s5-analysis-graph.spec.ts` across the changed surfaces.
 
 ### M48.N — Docs + tutorial (planned, gated on approval)
 Manual chapter + tutorial (with film), README/agent-reference updates. English-only; localisation deferred.

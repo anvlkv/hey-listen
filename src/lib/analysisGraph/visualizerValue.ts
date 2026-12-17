@@ -7,11 +7,11 @@ import type { JsonValue } from "../../bindings/serde_json/JsonValue";
 /**
  * Shape guards for visualizer sink values (M48.E-d2b).
  *
- * A visualizer receives whatever the upstream node shaped for it: `includeData` gives
- * full arrays (the existing charts can draw them), the default compact shape gives
- * stats objects (`{ length, min, max, … }`). These helpers extract the plottable view
- * when the arrays are present and return `null` otherwise, so the renderer falls back
- * to a readout instead of failing.
+ * A visualizer receives the upstream analyzer's full result (the core gives charts the
+ * complete arrays regardless of the node's `includeData` shaping), or a Rhai node's
+ * returned value. These helpers extract the plottable view when the arrays are present
+ * and return `null` otherwise, so the chart shows an unavailable message instead of
+ * failing.
  */
 
 type Rec = { [key: string]: JsonValue };

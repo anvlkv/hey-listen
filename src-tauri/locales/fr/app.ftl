@@ -121,6 +121,9 @@ analyzer-tonality-description = Indicateur du rapport tonalité-énergie au fil 
 analyzer-spatial-title = Spatial
 analyzer-spatial-description = Niveaux « mid/side » et corrélation intercanaux dans le temps (indices acoustiques, et non largeur perçue)
 
+analyzer-rawSamples-title = Raw samples
+analyzer-rawSamples-description = The raw PCM sample values over the window, at sample rate
+
 # --- Analyzer option labels and help ---------------------------------------
 option-frameRms-frameMs-label = Cadre
 option-frameRms-frameMs-help = Durée de la trame RMS en ms — lissage temporel de l'enveloppe.

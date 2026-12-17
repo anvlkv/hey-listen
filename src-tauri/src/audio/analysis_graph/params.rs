@@ -273,5 +273,12 @@ pub(super) fn visualizer_params() -> Vec<AnalysisParamDef> {
             "Result field bound to color/level; null uses the renderer's convention.",
         )
         .nullable_string(),
+        param(
+            "label",
+            "Name",
+            Value::Null,
+            "Optional display name for this result in the results list and its chart tab.",
+        )
+        .nullable_string(),
     ]
 }

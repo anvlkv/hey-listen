@@ -92,6 +92,11 @@ pub fn run_with(
     let lib_buf = || mono_buffer(lib_mono, sample_rate);
     let result = match tool {
         AnalyzerId::Waveform => Ok(AnalysisResult::Waveform(waveform(mono, sample_rate))),
+        AnalyzerId::RawSamples => Ok(AnalysisResult::RawSamples(series_from_vec(
+            mono.to_vec(),
+            1,
+            sample_rate,
+        ))),
         AnalyzerId::Levels => Ok(AnalysisResult::Levels(levels(mono, sample_rate))),
         AnalyzerId::FrameRms => {
             frame_rms_envelope(mono, sample_rate, options, cancel).map(AnalysisResult::FrameRms)

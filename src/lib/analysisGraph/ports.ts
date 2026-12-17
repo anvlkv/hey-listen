@@ -82,7 +82,12 @@ export function analysisOutputEdgeType(
  * A port's visible label carrying its expected `Family`: `(series) in` on the input side,
  * `out (series)` on the output side.
  */
-export function analysisPortLabel(port: AnalysisPortDef, side: "in" | "out"): string {
+export function analysisPortLabel(
+  port: AnalysisPortDef,
+  side: "in" | "out",
+  untyped = false,
+): string {
+  if (untyped) return side === "in" ? `(any) ${port.name}` : `${port.name} (any)`;
   const family = port.edgeType.family;
   return side === "in" ? `(${family}) ${port.name}` : `${port.name} (${family})`;
 }

@@ -9,8 +9,18 @@ import AudioExportPanel from "./export/AudioExportPanel";
 import SourcePanel from "./SourcePanel";
 import { GRAPH_ICONS, VIEW_ICONS, type IconName } from "../lib/icons";
 import { markdownSummary } from "../lib/markdown";
-import { openTool, openSystem, openTools, toolById, type ToolDef } from "../state/workbench";
+import {
+  openTool,
+  openSystem,
+  openVisualizerTab,
+  openTools,
+  toolById,
+  type ToolDef,
+} from "../state/workbench";
 import { subsystems } from "../state/subsystems";
+import { analysisResults } from "../state/analysisResults";
+import { isSeedAnalysisGraph } from "../state/analysisGraph";
+import { visualizerFor } from "../state/analysisViz";
 import { ANALYZER_SECTIONS, analyzersInSection, type AnalyzerDef } from "../state/analyzer";
 import { analyzerDescription, analyzerTitle, sectionLabel } from "../state/analyzer/catalog";
 import { activeTab, isAnalyzerTab, isGraphTab, isSourcesTab } from "../state/activityBar";
@@ -92,6 +102,19 @@ export default function Sidebar(props: { style?: JSX.CSSProperties }) {
     const active = activeTab();
     if (!isAnalyzerTab(active)) return [];
     return analyzersInSection(active).filter(matches).map(toTool);
+  });
+
+  /**
+   * The analysis Results entries: hidden while the graph is still the untouched default
+   * example and no run has rendered one of its sinks yet; a run of the example shows its
+   * result, and any edit to the graph shows every chart sink.
+   */
+  const visibleResults = createMemo(() => {
+    const list = analysisResults();
+    if (!isSeedAnalysisGraph() || list.some((result) => visualizerFor(result.nodeId) !== null)) {
+      return list;
+    }
+    return [];
   });
 
   const Tools = (props: { tools: SidebarTool[] }) => (
@@ -179,6 +202,25 @@ export default function Sidebar(props: { style?: JSX.CSSProperties }) {
                           {t("sidebar.nestedIn", { parent: parentLabel(t, system.parent) })}
                         </span>
                         <Icon name={GRAPH_ICONS.filter} class="sidebar-tool-icon" />
+                      </button>
+                    )}
+                  </For>
+                </div>
+              </Show>
+              <Show when={visibleResults().length > 0}>
+                <div class="sidebar-subtitle">Results</div>
+                <div class="sidebar-tools">
+                  <For each={visibleResults()}>
+                    {(result) => (
+                      <button
+                        type="button"
+                        class="sidebar-tool"
+                        data-testid="sidebar.analysisResult"
+                        data-node-id={result.nodeId}
+                        onClick={() => openVisualizerTab(result.nodeId, result.label)}
+                      >
+                        <span class="sidebar-tool-name">{result.label}</span>
+                        <span class="sidebar-tool-desc">{result.kind}</span>
                       </button>
                     )}
                   </For>

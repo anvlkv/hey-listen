@@ -33,6 +33,40 @@ fn a_spectrum_feeds_a_visualizer_sink() {
 }
 
 #[test]
+fn a_chart_sink_gets_the_full_result_without_include_data() {
+    let state = state_with_sine(0.25);
+    let spec: AnalysisGraphSpec = serde_json::from_value(json!({
+        "nodes": [
+            { "id": "spectrum", "kind": "spectrum", "params": { "fftSize": 1024 } },
+            { "id": "chart", "kind": "viz:spectrum", "params": {} }
+        ],
+        "edges": [
+            { "from": "spectrum", "fromPort": 0, "to": "chart", "toPort": 0 }
+        ]
+    }))
+    .expect("valid spec shape");
+
+    let output = run(&spec, &state).expect("graph runs");
+    let chart = &output.visualizers["chart"];
+    // The analyzer node's own shaping is compact (no arrays), but the chart needs them.
+    let shaped = output.nodes["spectrum"]
+        .shaped
+        .as_ref()
+        .expect("a compact shape is still returned to other consumers");
+    assert!(shaped.get("freqs").and_then(|v| v.as_array()).is_none());
+    assert!(chart
+        .value
+        .get("freqs")
+        .and_then(|v| v.as_array())
+        .is_some_and(|values| values.len() > 2));
+    assert!(chart
+        .value
+        .get("magDb")
+        .and_then(|v| v.as_array())
+        .is_some_and(|values| values.len() > 2));
+}
+
+#[test]
 fn a_visualizer_family_mismatch_is_rejected() {
     let state = state_with_sine(0.1);
     let spec: AnalysisGraphSpec = serde_json::from_value(json!({

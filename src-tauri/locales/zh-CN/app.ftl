@@ -121,6 +121,9 @@ analyzer-tonality-description = 随时间变化的音调-能量比代理指标�
 analyzer-spatial-title = Spatial
 analyzer-spatial-description = 随时间变化的中/侧声级及声道间相关性（声学线索，而非感知宽度）
 
+analyzer-rawSamples-title = Raw samples
+analyzer-rawSamples-description = The raw PCM sample values over the window, at sample rate
+
 # --- Analyzer option labels and help ---------------------------------------
 option-frameRms-frameMs-label = 帧
 option-frameRms-frameMs-help = RMS帧长度（单位：毫秒）——包络线的时间平滑度。

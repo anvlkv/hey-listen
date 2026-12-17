@@ -66,7 +66,8 @@ pub(super) fn decimate_result(result: &AnalysisResult, max_points: usize) -> Val
         | AnalysisResult::ZeroCrossingRate(_)
         | AnalysisResult::FrameRms(_)
         | AnalysisResult::LoudnessMomentary(_)
-        | AnalysisResult::Spatial(_) => aligned(object, max, &["times", "values"]),
+        | AnalysisResult::Spatial(_)
+        | AnalysisResult::RawSamples(_) => aligned(object, max, &["times", "values"]),
         // The calibrated perceptual tracks also carry a `frames × bands` contribution
         // grid and, for roughness / fluctuation, a `frames × bands × rates` rate matrix.
         // Both are thinned with them so a compact result keeps every cell aligned, with

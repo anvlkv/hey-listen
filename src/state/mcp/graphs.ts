@@ -133,9 +133,9 @@ export async function runAnalysisGraph(args: Args) {
   // covers both.
   if (includeData) {
     const envelope = await invokeAnalysisGraph(spec, options);
-    showVisualizerResults(envelope);
+    showVisualizerResults(envelope, { open: true });
     return envelope;
   }
-  showVisualizerResults(await invokeAnalysisGraph(spec));
+  showVisualizerResults(await invokeAnalysisGraph(spec), { open: true });
   return invokeAnalysisGraph(spec, options);
 }

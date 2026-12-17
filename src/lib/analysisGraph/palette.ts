@@ -3,13 +3,13 @@ import type { JsonValue } from "../../bindings/serde_json/JsonValue";
 import { isAnalyzerId } from "../../state/analyzer/lookup";
 import { ANALYZER_SECTIONS } from "../../state/analyzer/defs";
 import { ANALYSIS_NODE_KINDS } from "./catalog";
-import { RHAI_SNIPPETS, rhaiSnippetParams } from "./snippets";
+import { RHAI_SNIPPETS, RHAI_SNIPPET_CATEGORIES, rhaiSnippetParams } from "./snippets";
 import { visualizerKindOf } from "./visualizerFields";
 
 /**
- * The analysis editor's three palettes (M48.E): **analyzers** (grouped by Sidebar
- * `Section`), **code** (the `rhai` kind plus its built-in snippet presets), and
- * **visualizers** (every `viz:*` sink). The node list is derived from the generated
+ * The analysis editor's three palette tabs (M48.E/M48.H): **analyzers** (grouped by
+ * Sidebar `Section`), **code** (the `rhai` kind plus its built-in snippet presets), and
+ * **results** (every `viz:*` sink). The node list is derived from the generated
  * catalog, never restated here.
  */
 
@@ -31,7 +31,7 @@ export interface AnalysisPaletteGroup {
 }
 
 export interface AnalysisPalette {
-  id: "analyzers" | "code" | "visualizers";
+  id: "analyzers" | "code" | "results";
   title: string;
   groups: AnalysisPaletteGroup[];
 }
@@ -42,20 +42,32 @@ function entryOf(def: AnalysisNodeDef): AnalysisPaletteEntry {
   return { id: def.kind, kind: def.kind, label: def.label, hint: def.hint };
 }
 
-function codeEntries(): AnalysisPaletteEntry[] {
-  const entries: AnalysisPaletteEntry[] = [];
+function snippetEntry(snippet: (typeof RHAI_SNIPPETS)[number]): AnalysisPaletteEntry {
+  return {
+    id: `${RHAI_KIND}:${snippet.id}`,
+    kind: RHAI_KIND,
+    label: snippet.label,
+    hint: snippet.hint,
+    params: rhaiSnippetParams(snippet),
+  };
+}
+
+function codeGroups(): AnalysisPaletteGroup[] {
   const rhai = ANALYSIS_NODE_KINDS.find((def) => def.kind === RHAI_KIND);
-  if (rhai) entries.push(entryOf(rhai));
+  const basics: AnalysisPaletteEntry[] = [];
+  if (rhai) basics.push(entryOf(rhai));
   for (const snippet of RHAI_SNIPPETS) {
-    entries.push({
-      id: `${RHAI_KIND}:${snippet.id}`,
-      kind: RHAI_KIND,
-      label: snippet.label,
-      hint: snippet.hint,
-      params: rhaiSnippetParams(snippet),
-    });
+    if (snippet.category === "Basics") basics.push(snippetEntry(snippet));
   }
-  return entries;
+  const groups: AnalysisPaletteGroup[] = [{ category: "code", title: "Basics", kinds: basics }];
+  for (const category of RHAI_SNIPPET_CATEGORIES) {
+    if (category === "Basics") continue;
+    const kinds = RHAI_SNIPPETS.filter((snippet) => snippet.category === category).map(
+      snippetEntry,
+    );
+    if (kinds.length > 0) groups.push({ category: `code:${category}`, title: category, kinds });
+  }
+  return groups;
 }
 
 /** The analyzer nodes grouped by Sidebar section, in sidebar order. */
@@ -68,23 +80,41 @@ function analyzerGroups(): AnalysisPaletteGroup[] {
   })).filter((group) => group.kinds.length > 0);
 }
 
-/** The visualizer sink nodes (flat — they have no section). */
-function visualizerGroups(): AnalysisPaletteGroup[] {
+/** The file-export sink (M48.J) — a Results-palette entry with a starter path. */
+function exportEntry(): AnalysisPaletteEntry | null {
+  const def = ANALYSIS_NODE_KINDS.find((node) => node.kind === "export");
+  if (!def) return null;
+  return {
+    id: "export",
+    kind: "export",
+    label: def.label,
+    hint: def.hint,
+    params: { path: "export.json", format: "json" },
+  };
+}
+
+/** The visualizer sink nodes (charts, flat) plus the export file sink. */
+function resultGroups(): AnalysisPaletteGroup[] {
   const visualizers = ANALYSIS_NODE_KINDS.filter((def) => visualizerKindOf(def.kind) !== null).map(
     entryOf,
   );
-  return [{ category: "charts", title: "Charts", kinds: visualizers }];
+  const groups: AnalysisPaletteGroup[] = [
+    { category: "charts", title: "Charts", kinds: visualizers },
+  ];
+  const exporter = exportEntry();
+  if (exporter) groups.push({ category: "export", title: "Export", kinds: [exporter] });
+  return groups;
 }
 
-/** The three palettes, left to right: analyzers, code, visualizers. */
+/** The three palette tabs: analyzers, code, results. */
 export function analysisPalettes(): AnalysisPalette[] {
   return [
     { id: "analyzers", title: "Analyzers", groups: analyzerGroups() },
     {
       id: "code",
       title: "Code",
-      groups: [{ category: "code", title: "Code", kinds: codeEntries() }],
+      groups: codeGroups(),
     },
-    { id: "visualizers", title: "Visualizers", groups: visualizerGroups() },
+    { id: "results", title: "Results", groups: resultGroups() },
   ];
 }

@@ -188,6 +188,7 @@ pub fn summary_keys(tool: AnalyzerId) -> &'static [&'static str] {
         | AnalyzerId::SpectralCrest
         | AnalyzerId::HarmonicRatio
         | AnalyzerId::ZeroCrossingRate
-        | AnalyzerId::LoudnessMomentary => SERIES,
+        | AnalyzerId::LoudnessMomentary
+        | AnalyzerId::RawSamples => SERIES,
     }
 }

@@ -2,6 +2,7 @@ import { Show } from "solid-js";
 import { analysisNodeKind } from "../../lib/analysisGraph";
 import { parseVisualizerPanelId } from "../../lib/analysisGraph/visualizerTab";
 import { ANALYSIS_GRAPH } from "../../state/analysisGraph";
+import { visualizerLabel } from "../../state/analysisResults";
 import { visualizerFor } from "../../state/analysisViz";
 import VisualizerBody from "./VisualizerBody";
 
@@ -15,9 +16,9 @@ export default function VisualizerTab(props: { panelId: string }) {
   const nodeId = () => parseVisualizerPanelId(props.panelId) ?? props.panelId;
   const nodeKind = () => ANALYSIS_GRAPH.nodes.find((node) => node.id === nodeId())?.data.kind ?? "";
   const title = () => {
-    const result = visualizerFor(nodeId());
-    const label = result
-      ? (analysisNodeKind(`viz:${result.kind}`)?.label ?? result.kind)
+    const node = ANALYSIS_GRAPH.nodes.find((current) => current.id === nodeId());
+    const label = node
+      ? visualizerLabel(nodeId())
       : (analysisNodeKind(nodeKind())?.label ?? "Visualizer");
     return `${label} · ${nodeId()}`;
   };

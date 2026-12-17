@@ -4,9 +4,9 @@ import type { EdgeType } from "../bindings/EdgeType";
 import type { ResultSummary } from "../bindings/ResultSummary";
 import type { JsonValue } from "../bindings/serde_json/JsonValue";
 import type { VisualizerKind } from "../bindings/VisualizerKind";
-import { analysisNodeKind } from "../lib/analysisGraph";
 import { errorMessage, invoke } from "../lib/ipc";
-import { ANALYSIS_GRAPH, analysisGraphSpec } from "./analysisGraph";
+import { analysisGraphSpec } from "./analysisGraph";
+import { visualizerLabel } from "./analysisResults";
 import { openVisualizerTab } from "./workbench";
 
 /**
@@ -40,14 +40,21 @@ export interface RhaiPortResult {
   value: JsonValue;
 }
 
+export interface RhaiNodeResult {
+  ports: RhaiPortResult[];
+  /** `print` / `debug` lines emitted by the script on the last run. */
+  console?: string[];
+}
+
 /** The full response envelope shared by the app command and the headless MCP path. */
 export interface AnalysisGraphEnvelope {
   graph: "analysis";
   window: { start: number; end: number };
   params: JsonValue;
   nodes: Record<string, AnalyzerNodeResult>;
-  rhai: Record<string, { ports: RhaiPortResult[] }>;
+  rhai: Record<string, RhaiNodeResult>;
   visualizers: Record<string, VisualizerResult>;
+  exports?: Record<string, { path: string; format: string; bytes: number }>;
 }
 
 /** Optional global response shaping for a graph run (mirrors `run_analysis`). */
@@ -75,34 +82,38 @@ export function invokeAnalysisGraph(
 const [visualizerResults, setVisualizerResults] = createSignal<Record<string, VisualizerResult>>(
   {},
 );
+const [rhaiResults, setRhaiResults] = createSignal<Record<string, RhaiNodeResult>>({});
 const [visualizerLoading, setVisualizerLoading] = createSignal(false);
 const [visualizerError, setVisualizerError] = createSignal<string | null>(null);
 
 export { visualizerLoading, visualizerError };
+
+/** The `print` / `debug` lines a Rhai node emitted on the last run. */
+export function rhaiConsoleFor(nodeId: string): string[] {
+  return rhaiResults()[nodeId]?.console ?? [];
+}
 
 /** The latest computed result for one visualizer sink node, or `null`. */
 export function visualizerFor(nodeId: string): VisualizerResult | null {
   return visualizerResults()[nodeId] ?? null;
 }
 
-/** A sink tab's display title: the catalog label for its visualizer kind. */
-function visualizerTitle(nodeId: string): string {
-  const node = ANALYSIS_GRAPH.nodes.find((current) => current.id === nodeId);
-  const kind = node ? analysisNodeKind(node.data.kind) : undefined;
-  return `${kind?.label ?? "Visualizer"} · ${nodeId}`;
-}
-
 /**
- * Store the visualizer values from a run envelope and open/focus one Workbench tab per
- * visualizer sink. Shared by the UI Run button and the MCP bridge so a graph run from an
- * agent is visible in the window too (the envelope's `visualizers` map is keyed by the
- * sink node id, the same key the tab and store use).
+ * Store the visualizer values from a run envelope, and — only when `open` is set —
+ * open/focus one Workbench tab per visualizer sink. The UI Run button does not open
+ * charts (M48.I): a result opens from the Results sidebar entry or the node's button.
+ * The MCP bridge passes `open: true` so an agent-driven run is visible in the window.
  */
-export function showVisualizerResults(envelope: AnalysisGraphEnvelope) {
+export function showVisualizerResults(
+  envelope: AnalysisGraphEnvelope,
+  options?: { open?: boolean },
+) {
   const results = envelope.visualizers ?? {};
   setVisualizerResults({ ...results });
+  setRhaiResults({ ...(envelope.rhai ?? {}) });
+  if (!options?.open) return;
   for (const nodeId of Object.keys(results)) {
-    openVisualizerTab(nodeId, visualizerTitle(nodeId));
+    openVisualizerTab(nodeId, visualizerLabel(nodeId));
   }
 }
 

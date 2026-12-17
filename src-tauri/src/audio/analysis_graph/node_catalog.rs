@@ -52,7 +52,13 @@ pub fn rhai_entry() -> Value {
     })
 }
 
-/// The combined analysis catalog in palette order: analyzers, `viz:*` sinks, then `rhai`.
+/// The one `export` file-sink node: one untyped input, no outputs, and `path`/`format`.
+pub fn export_entry() -> Value {
+    serde_json::to_value(super::export::def()).unwrap_or(Value::Null)
+}
+
+/// The combined analysis catalog in palette order: analyzers, `viz:*` sinks, then `rhai`
+/// and the `export` file sink.
 pub fn catalog_json() -> Value {
     let mut items = super::nodes::list_json()
         .as_array()
@@ -65,5 +71,6 @@ pub fn catalog_json() -> Value {
             .unwrap_or_default(),
     );
     items.push(rhai_entry());
+    items.push(export_entry());
     Value::Array(items)
 }

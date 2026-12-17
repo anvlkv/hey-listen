@@ -15,6 +15,7 @@ import {
 } from "./subsystems";
 import { parseTableScope, tableScope, type TableScope } from "./tables";
 import { parseVisualizerPanelId, visualizerPanelId } from "../lib/analysisGraph/visualizerTab";
+import { parseRhaiPanelId, rhaiPanelId } from "../lib/analysisGraph/rhaiTab";
 import { graphFor, hasGraph } from "./graphHandles";
 import { nodeLabel } from "./nodeLabels";
 import { languageRevision, translate } from "../lib/i18nT";
@@ -63,16 +64,21 @@ export const [layoutRevision, setLayoutRevision] = createSignal(0);
  */
 export const [openCompareIds, setOpenCompareIds] = createSignal<string[]>([]);
 
-/** The focused Workbench tool id, or `null` when nothing (or a compare/subsystem/table view) is focused. */
+/** Whether a panel id is a transient view (compare, subsystem, table, result or code tab). */
+function isTransientPanel(id: string): boolean {
+  return (
+    isCompareId(id) ||
+    isSystemPanel(id) ||
+    isTablePanel(id) ||
+    parseVisualizerPanelId(id) != null ||
+    parseRhaiPanelId(id) != null
+  );
+}
+
+/** The focused Workbench tool id, or `null` when a transient view is focused. */
 export function focusedTool(): ToolId | null {
   const id = dockApi()?.activePanel?.id;
-  return id &&
-    !isCompareId(id) &&
-    !isSystemPanel(id) &&
-    !isTablePanel(id) &&
-    !parseVisualizerPanelId(id)
-    ? (id as ToolId)
-    : null;
+  return id && !isTransientPanel(id) ? (id as ToolId) : null;
 }
 
 /** The focused **analyzer** tab, or `null` (a graph tab, or nothing focused). */
@@ -183,16 +189,9 @@ export function workbenchGroups() {
   if (!api) return [];
   return api.groups.map((group) => ({
     id: group.id,
-    tools: group.panels
-      .map((panel) => panel.id)
-      .filter((id) => !isCompareId(id) && !isSystemPanel(id) && !parseVisualizerPanelId(id)),
+    tools: group.panels.map((panel) => panel.id).filter((id) => !isTransientPanel(id)),
     activeTool:
-      group.activePanel &&
-      !isCompareId(group.activePanel.id) &&
-      !isSystemPanel(group.activePanel.id) &&
-      !parseVisualizerPanelId(group.activePanel.id)
-        ? group.activePanel.id
-        : null,
+      group.activePanel && !isTransientPanel(group.activePanel.id) ? group.activePanel.id : null,
   }));
 }
 
@@ -204,15 +203,7 @@ export function synthEditorOpen(): boolean {
 /** The open Workbench tab ids, in dockview order: tools and (separately) compare views. */
 export function syncOpenTools(api: DockviewApi) {
   setOpenTools(
-    api.panels
-      .filter(
-        (panel) =>
-          !isCompareId(panel.id) &&
-          !isSystemPanel(panel.id) &&
-          !isTablePanel(panel.id) &&
-          !parseVisualizerPanelId(panel.id),
-      )
-      .map((panel) => panel.id as ToolId),
+    api.panels.filter((panel) => !isTransientPanel(panel.id)).map((panel) => panel.id as ToolId),
   );
   setOpenCompareIds(api.panels.filter((panel) => isCompareId(panel.id)).map((panel) => panel.id));
 }
@@ -312,6 +303,24 @@ export function openVisualizerTab(nodeId: string, title: string): void {
   addToMainGrid(api, id, title);
 }
 
+/** Keep an open visualizer tab's title in step with a renamed sink node. */
+export function refreshVisualizerTitle(nodeId: string, title: string): void {
+  dockApi()?.getPanel(visualizerPanelId(nodeId))?.api.setTitle(title);
+}
+
+/** Open (or focus) a Rhai node's code-editor tab, keyed by its node id. */
+export function openRhaiTab(nodeId: string, title: string): void {
+  const api = dockApi();
+  if (!api) return;
+  const id = rhaiPanelId(nodeId);
+  const existing = api.getPanel(id);
+  if (existing) {
+    existing.api.setActive();
+    return;
+  }
+  addToMainGrid(api, id, title);
+}
+
 /** A table tab's title: the node kind and its row count (`Sequence · 6 rows`). */
 function tableTitle(scope: TableScope): string {
   const ref = parseTableScope(scope);
@@ -357,7 +366,7 @@ export function resetSystems(parent: GraphScope): void {
 export function layoutJson(): SerializedDockview | null {
   return sanitizeLayout(
     dockApi()?.toJSON() ?? null,
-    (id) => isCompareId(id) || parseVisualizerPanelId(id) != null,
+    (id) => isCompareId(id) || parseVisualizerPanelId(id) != null || parseRhaiPanelId(id) != null,
   );
 }
 

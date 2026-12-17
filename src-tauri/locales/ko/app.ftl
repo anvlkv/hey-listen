@@ -121,6 +121,9 @@ analyzer-tonality-description = 시간에 따른 음조-에너지 비율 대리�
 analyzer-spatial-title = Spatial
 analyzer-spatial-description = 시간에 따른 미드/사이드 레벨 및 채널 간 상관관계 (지각된 폭이 아닌 음향적 단서)
 
+analyzer-rawSamples-title = Raw samples
+analyzer-rawSamples-description = The raw PCM sample values over the window, at sample rate
+
 # --- Analyzer option labels and help ---------------------------------------
 option-frameRms-frameMs-label = 프레임
 option-frameRms-frameMs-help = RMS 프레임 길이(ms) — 엔벨로프의 시간 평활화.

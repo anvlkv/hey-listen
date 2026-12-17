@@ -25,6 +25,7 @@ import { useNsT } from "../lib/i18nT";
 import { chooseCompareReference } from "../state/compare/picker";
 import { parseComparePanel } from "../state/compare/id";
 import { parseVisualizerPanelId } from "../lib/analysisGraph/visualizerTab";
+import { parseRhaiPanelId } from "../lib/analysisGraph/rhaiTab";
 import { popoutCompare, closeCompare } from "../state/compare/views";
 
 /**
@@ -107,7 +108,7 @@ export default function Workbench() {
             { label: t("menu.closeTab"), action: () => closeCompare(compare.tool, compare.id) },
           ];
         }
-        if (parseVisualizerPanelId(id)) {
+        if (parseVisualizerPanelId(id) || parseRhaiPanelId(id)) {
           return [{ label: t("menu.closeTab"), action: () => panel.api.close() }];
         }
         if (id === "filter" || id === "synth" || id === "analysis" || isSystemPanel(id)) {

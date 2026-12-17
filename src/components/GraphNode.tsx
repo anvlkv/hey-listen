@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, Show } from "solid-js";
+import { createMemo, For, Show } from "solid-js";
 import { Handle, Position, type NodeProps } from "@dschz/solid-flow";
 import { graphThumbnail } from "../lib/graph/thumbnail";
 import { nodeKind, portLabel } from "../lib/graph";
@@ -8,6 +8,7 @@ import { renameNode, updateParam, type GraphNodeData } from "../state/graph";
 import { systemScope } from "../state/subsystems";
 import { openSystem, refreshSystemTitle } from "../state/workbench";
 import ParamField from "./graphEditor/ParamField";
+import NodeTitleRename from "./graphEditor/NodeTitleRename";
 import SnoopTrace from "./graphEditor/SnoopTrace";
 import TableCard from "./graphEditor/TableCard";
 
@@ -48,20 +49,8 @@ export default function GraphNode(props: NodeProps<GraphNodeData, "graph">) {
 
   // Double-click a subsystem's title to rename it. Names live in the editor store
   // (like node positions), not in the DOT interchange.
-  const [editing, setEditing] = createSignal(false);
-  const [draft, setDraft] = createSignal("");
-
-  function startRename(event: MouseEvent) {
-    if (!isSystem()) return;
-    event.stopPropagation();
-    setDraft(title());
-    setEditing(true);
-  }
-
-  function commitRename() {
-    if (!editing()) return;
-    setEditing(false);
-    renameNode(props.data.graph, props.id, draft());
+  function rename(name: string) {
+    renameNode(props.data.graph, props.id, name);
     refreshSystemTitle(systemScope(props.data.graph, props.id));
   }
 
@@ -97,38 +86,14 @@ export default function GraphNode(props: NodeProps<GraphNodeData, "graph">) {
         )}
       </For>
 
-      <Show
-        when={editing()}
-        fallback={
-          <div
-            class="graph-node-title"
-            classList={{ "graph-node-title-renamable": isSystem() }}
-            title={isSystem() ? t("subsystem.renameHint") : def()?.hint}
-            onDblClick={startRename}
-          >
-            {title()}
-          </div>
-        }
-      >
-        <input
-          class="graph-node-title-input nodrag"
-          data-testid="graph.subsystem.name"
-          value={draft()}
-          // `autofocus` only applies to markup present at parse time, so focus the
-          // freshly inserted field ourselves and preselect the old name.
-          ref={(node) => queueMicrotask(() => node.select())}
-          onPointerDown={(event) => event.stopPropagation()}
-          onInput={(event) => setDraft(event.currentTarget.value)}
-          onBlur={commitRename}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") commitRename();
-            if (event.key === "Escape") {
-              event.stopPropagation();
-              setEditing(false);
-            }
-          }}
-        />
-      </Show>
+      <NodeTitleRename
+        title={title()}
+        renameable={isSystem()}
+        hint={def()?.hint}
+        renameHint={t("subsystem.renameHint")}
+        inputTestId="graph.subsystem.name"
+        onCommit={rename}
+      />
 
       {/* The anchors carry a `Ch` param (an Input reads a source channel, an Output writes
           one), so anchors are not excluded from the fields. */}

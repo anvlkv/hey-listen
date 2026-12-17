@@ -10,6 +10,7 @@ import VisualizerTab from "./analyzer/VisualizerTab";
 import type { AnalyzerId } from "../state/analyzer";
 import { parseComparePanel } from "../state/compare/id";
 import { parseVisualizerPanelId } from "../lib/analysisGraph/visualizerTab";
+import { parseRhaiPanelId } from "../lib/analysisGraph/rhaiTab";
 import { parseSystemScope, type SubsystemScope } from "../state/subsystems";
 import { parseTableScope, type TableScope } from "../state/tables";
 import {
@@ -31,6 +32,7 @@ const FilterGraphTab = lazy(() => import("./FilterGraphTab"));
 const SynthGraphTab = lazy(() => import("./SynthGraphTab"));
 const AnalysisGraphTab = lazy(() => import("./AnalysisGraphTab"));
 const SubsystemTab = lazy(() => import("./graphEditor/SubsystemTab"));
+const RhaiCodeTab = lazy(() => import("./graphEditor/RhaiCodeTab"));
 
 /** Analyzers that keep a bespoke chart; the rest use the generic [`AnalyzerView`]. */
 const SPECIAL_ANALYZER_VIEWS: Partial<Record<AnalyzerId, Component>> = {
@@ -74,6 +76,9 @@ export default function ToolContent(props: { id: ToolId | string }) {
         </Match>
         <Match when={parseVisualizerPanelId(props.id)}>
           <VisualizerTab panelId={props.id} />
+        </Match>
+        <Match when={parseRhaiPanelId(props.id)}>
+          <RhaiCodeTab nodeId={parseRhaiPanelId(props.id) ?? ""} />
         </Match>
         <Match when={compare()}>
           {(ref) => (

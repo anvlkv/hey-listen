@@ -16,12 +16,14 @@ use crate::audio::analysis::{self, AnalysisResult, ResultSummary};
 use crate::audio::analyzers::{family_of, AnalyzerId};
 use crate::state::WindowState;
 
-use super::compile::{compile, CompiledNode, NodeKind};
+use super::compile::{compile_with, CompiledNode, NodeKind};
 use super::error::AnalysisGraphError;
+use super::export::{resolve_path, write_output};
 use super::resolve::{ProjectSetup, ResolvedNode};
 use super::rhai::{collect_outputs, eval_dynamic, json_to_dynamic};
 use super::visualizer::{visualizer_edge_type, VisualizerKind};
 use super::{analyzer_axis, AnalysisGraphSpec, EdgeType};
+use crate::export::ExportFormat;
 
 /// The output of one analysis-graph run: one [`NodeOutput`] per analyzer node, one
 /// [`RhaiNodeOutput`] per Rhai node and one [`VisualizerOutput`] per visualizer sink,
@@ -31,6 +33,16 @@ pub struct AnalysisGraphOutput {
     pub nodes: HashMap<String, NodeOutput>,
     pub rhai: HashMap<String, RhaiNodeOutput>,
     pub visualizers: HashMap<String, VisualizerOutput>,
+    pub exports: HashMap<String, ExportOutput>,
+}
+
+/// One export sink's written file: its resolved path, format and byte count.
+#[derive(Debug, Clone, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExportOutput {
+    pub path: String,
+    pub format: ExportFormat,
+    pub bytes: usize,
 }
 
 /// One analyzer node's computed result.
@@ -59,6 +71,8 @@ pub struct RhaiPortOutput {
 #[derive(Debug, Clone)]
 pub struct RhaiNodeOutput {
     pub ports: Vec<RhaiPortOutput>,
+    /// `print` / `debug` lines the script emitted during this run.
+    pub console: Vec<String>,
 }
 
 /// A visualizer sink's renderable output: which chart renderer to draw, the edge type
@@ -79,7 +93,8 @@ pub fn run(
     spec: &AnalysisGraphSpec,
     state: &WindowState,
 ) -> Result<AnalysisGraphOutput, AnalysisGraphError> {
-    let compiled = compile(spec)?;
+    let base_dir = project_dir(state);
+    let compiled = compile_with(spec, base_dir.as_deref())?;
     let project = ProjectSetup::read(state);
     let index: HashMap<&str, usize> = compiled
         .iter()
@@ -94,13 +109,16 @@ pub fn run(
                 let node = project.resolve(entry.node.id.as_str(), *tool, &entry.node.params)?;
                 resolved.push(Some(node));
             }
-            NodeKind::Rhai(_) | NodeKind::Visualizer(_) => resolved.push(None),
+            NodeKind::Rhai(_) | NodeKind::Visualizer(_) | NodeKind::Export(_) => {
+                resolved.push(None)
+            }
         }
     }
 
     let mut nodes: HashMap<String, NodeOutput> = HashMap::with_capacity(compiled.len());
     let mut rhai_outputs: HashMap<String, RhaiNodeOutput> = HashMap::new();
     let mut visualizers: HashMap<String, VisualizerOutput> = HashMap::new();
+    let mut exports: HashMap<String, ExportOutput> = HashMap::new();
 
     for (position, entry) in compiled.iter().enumerate() {
         match &entry.kind {
@@ -148,7 +166,7 @@ pub fn run(
                         *slot = json_to_dynamic(&value);
                     }
                 }
-                let returned = eval_dynamic(rhai, args)?;
+                let (returned, console) = eval_dynamic(rhai, args)?;
                 let values = collect_outputs(rhai, returned)?;
                 let ports = rhai
                     .outputs
@@ -160,7 +178,7 @@ pub fn run(
                         value,
                     })
                     .collect();
-                rhai_outputs.insert(entry.node.id.clone(), RhaiNodeOutput { ports });
+                rhai_outputs.insert(entry.node.id.clone(), RhaiNodeOutput { ports, console });
             }
             NodeKind::Visualizer(kind) => {
                 let edge = spec
@@ -168,8 +186,16 @@ pub fn run(
                     .iter()
                     .find(|edge| edge.to == entry.node.id)
                     .expect("validated visualizer has one input edge");
-                let source = &compiled[index[edge.from.as_str()]];
-                let value = input_json(source, edge.from_port, &nodes, &rhai_outputs);
+                let source_position = index[edge.from.as_str()];
+                let source = &compiled[source_position];
+                let value = visualizer_input_json(
+                    source,
+                    source_position,
+                    edge.from_port,
+                    &resolved,
+                    &nodes,
+                    &rhai_outputs,
+                );
                 let edge_type = source
                     .output_edge_type(edge.from_port)
                     .unwrap_or_else(|| visualizer_edge_type(*kind));
@@ -182,13 +208,73 @@ pub fn run(
                     },
                 );
             }
+            NodeKind::Export(export) => {
+                let edge = spec
+                    .edges
+                    .iter()
+                    .find(|edge| edge.to == entry.node.id)
+                    .expect("validated export has one input edge");
+                let source = &compiled[index[edge.from.as_str()]];
+                let value = input_json(source, edge.from_port, &nodes, &rhai_outputs);
+                let base = project_dir(state);
+                let path = resolve_path(&export.path, base.as_deref());
+                let bytes = write_output(&path, export.format, &value)?;
+                exports.insert(
+                    entry.node.id.clone(),
+                    ExportOutput {
+                        path: path.display().to_string(),
+                        format: export.format,
+                        bytes,
+                    },
+                );
+            }
         }
     }
     Ok(AnalysisGraphOutput {
         nodes,
         rhai: rhai_outputs,
         visualizers,
+        exports,
     })
+}
+
+/// The value a visualizer sink renders: a chart needs the analyzer's **full** result
+/// arrays, regardless of the node's `summaryOnly` / `includeData` shaping (only the
+/// node's `maxPoints` still thins it). A Rhai source keeps its script-returned port
+/// value.
+fn visualizer_input_json(
+    source: &CompiledNode,
+    source_position: usize,
+    from_port: usize,
+    resolved: &[Option<ResolvedNode>],
+    nodes: &HashMap<String, NodeOutput>,
+    rhai: &HashMap<String, RhaiNodeOutput>,
+) -> Value {
+    if !matches!(&source.kind, NodeKind::Analyzer { .. }) {
+        return input_json(source, from_port, nodes, rhai);
+    }
+    let node = &nodes[&source.node.id];
+    let max_points = resolved[source_position]
+        .as_ref()
+        .and_then(|resolved| resolved.output.max_points);
+    let Some(full) = analysis::shape_result_with_preview(
+        &node.result,
+        analysis::Shape::Full,
+        max_points,
+        analysis::Axis::Array,
+        0,
+    ) else {
+        return Value::Null;
+    };
+    // A multi-port analyzer (noteMetrics) exposes named sub-result fields.
+    if source.output_count() > 1 {
+        if let Some(name) = source.output_port_name(from_port) {
+            if let Some(field) = full.get(name) {
+                return field.clone();
+            }
+        }
+    }
+    full
 }
 
 /// The JSON value a downstream node reads from output port `from_port` of `source`.
@@ -219,8 +305,24 @@ fn input_json(
             .and_then(|node| node.ports.get(from_port))
             .map(|port| port.value.clone())
             .unwrap_or(Value::Null),
-        NodeKind::Visualizer(_) => Value::Null,
+        NodeKind::Visualizer(_) | NodeKind::Export(_) => Value::Null,
     }
+}
+
+/// The project directory from the window's UI snapshot, used to resolve relative export
+/// paths (and relative Rhai script files).
+fn project_dir(state: &WindowState) -> Option<std::path::PathBuf> {
+    state
+        .ui_snapshot()
+        .get("project")
+        .and_then(|project| project.get("path"))
+        .and_then(Value::as_str)
+        .filter(|path| !path.is_empty())
+        .and_then(|path| {
+            std::path::Path::new(path)
+                .parent()
+                .map(std::path::Path::to_path_buf)
+        })
 }
 
 /// The value a `summaryOnly` upstream feeds: the summary as a Rhai map.

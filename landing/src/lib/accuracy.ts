@@ -158,6 +158,8 @@ const INVARIANT_EXAMPLES: Record<string, string> = {
     "Notes and gaps match their counts; 0 ≤ start ≤ end, durations are positive, and rmsDbRelLoudest ≤ 0.",
   roughness:
     "The calibrated asper grid has its declared frame × bin shape and non-negative finite values.",
+  rawSamples:
+    "One frame per source sample: hopSize 1, times one sample period apart, values finite and bounded by the signal's amplitude.",
   sharpness:
     "A 1 kHz reference reads 0.8–1.2 acum; a 4 kHz tone is sharper than a 500 Hz tone.",
   specificLoudness:

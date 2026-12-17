@@ -13,6 +13,7 @@ mod compile;
 mod dot;
 mod envelope;
 mod error;
+mod export;
 mod node_catalog;
 mod nodes;
 mod params;
@@ -34,6 +35,8 @@ mod tests_dot;
 #[cfg(test)]
 mod tests_envelope;
 #[cfg(test)]
+mod tests_export;
+#[cfg(test)]
 mod tests_rhai_file;
 #[cfg(test)]
 mod tests_visualizer;
@@ -51,7 +54,8 @@ pub use nodes::{
 };
 pub use params::{AnalysisParamDef, ParamKind};
 pub use run::{
-    run, AnalysisGraphOutput, NodeOutput, RhaiNodeOutput, RhaiPortOutput, VisualizerOutput,
+    run, AnalysisGraphOutput, ExportOutput, NodeOutput, RhaiNodeOutput, RhaiPortOutput,
+    VisualizerOutput,
 };
 pub use sinks::{all as all_sinks, detail_json as sink_detail_json, sink, sink_for, IN_PORT};
 pub use spec::{AnalysisGraphSpec, AnalysisNode};

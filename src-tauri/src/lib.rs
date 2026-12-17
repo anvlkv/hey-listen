@@ -67,6 +67,8 @@ pub fn run() {
         )
         .plugin(prevent)
         .plugin(tauri_plugin_dialog::init())
+        // External URLs (docs links) open in the system browser, never in the webview.
+        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_window_state::Builder::default().build())
         // The CLI plugin serves `--help` / `--version` only; its flags are declared in
         // `tauri.conf.json` (`plugins.cli`).
@@ -220,6 +222,7 @@ pub fn run() {
             commands::graph::graph_node_detail,
             commands::graph::graph_snoop,
             commands::graph::pick_graph_file,
+            commands::graph::pick_rhai_script_file,
             commands::graph::pick_table_file,
             commands::graph::read_table_file,
             commands::graph::write_table_file,

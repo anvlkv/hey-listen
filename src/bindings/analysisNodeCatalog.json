@@ -630,6 +630,200 @@
     ]
   },
   {
+    "category": "time",
+    "hint": "The raw PCM sample values over the window, at sample rate",
+    "inputPorts": [],
+    "kind": "rawSamples",
+    "label": "Raw samples",
+    "outputPorts": [
+      {
+        "edgeType": {
+          "axis": "time",
+          "family": "series"
+        },
+        "name": "out"
+      }
+    ],
+    "params": [
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional analysis window start in source seconds; null uses the current window.",
+        "key": "start",
+        "kind": "nullableNumber",
+        "label": "Start",
+        "max": null,
+        "min": 0.0,
+        "step": 0.01,
+        "unit": "s"
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional analysis window end in source seconds; null uses the current window.",
+        "key": "end",
+        "kind": "nullableNumber",
+        "label": "End",
+        "max": null,
+        "min": 0.0,
+        "step": 0.01,
+        "unit": "s"
+      },
+      {
+        "choices": null,
+        "default": 2048,
+        "help": "FFT window size in samples.",
+        "key": "fftSize",
+        "kind": "number",
+        "label": "FFT size",
+        "max": 32768.0,
+        "min": 64.0,
+        "step": 1.0,
+        "unit": "samples"
+      },
+      {
+        "choices": null,
+        "default": 0.25,
+        "help": "Hop as a fraction of `fftSize` (0.25 = 75% overlap).",
+        "key": "hop",
+        "kind": "number",
+        "label": "Hop",
+        "max": 1.0,
+        "min": 0.01,
+        "step": 0.01,
+        "unit": null
+      },
+      {
+        "choices": null,
+        "default": false,
+        "help": "Randomize the STFT frame overlap.",
+        "key": "randomizedOverlap",
+        "kind": "boolean",
+        "label": "Randomize overlap",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      },
+      {
+        "choices": [
+          "hann",
+          "hamming",
+          "blackman",
+          "rectangular"
+        ],
+        "default": "hann",
+        "help": "STFT window function.",
+        "key": "windowFn",
+        "kind": "string",
+        "label": "Window",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "0-based channel index, or null to downmix all channels.",
+        "key": "channel",
+        "kind": "nullableNumber",
+        "label": "Channel",
+        "max": null,
+        "min": 0.0,
+        "step": 1.0,
+        "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional analysis sample rate; null keeps the source rate.",
+        "key": "resampleTo",
+        "kind": "nullableNumber",
+        "label": "Resample to",
+        "max": 384000.0,
+        "min": 1.0,
+        "step": 1.0,
+        "unit": "Hz"
+      },
+      {
+        "choices": null,
+        "default": 0.0,
+        "help": "Low band limit for spectral tools in Hz; 0 is open.",
+        "key": "freqMinHz",
+        "kind": "number",
+        "label": "Min frequency",
+        "max": null,
+        "min": 0.0,
+        "step": 1.0,
+        "unit": "Hz"
+      },
+      {
+        "choices": null,
+        "default": 0.0,
+        "help": "High band limit for spectral tools in Hz; 0 is Nyquist.",
+        "key": "freqMaxHz",
+        "kind": "number",
+        "label": "Max frequency",
+        "max": null,
+        "min": 0.0,
+        "step": 1.0,
+        "unit": "Hz"
+      },
+      {
+        "choices": null,
+        "default": false,
+        "help": "Return only the summary, with no result data (mutually exclusive with `includeData`).",
+        "key": "summaryOnly",
+        "kind": "boolean",
+        "label": "Summary only",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      },
+      {
+        "choices": null,
+        "default": false,
+        "help": "Return the raw result arrays instead of the compact preview (mutually exclusive with `summaryOnly`).",
+        "key": "includeData",
+        "kind": "boolean",
+        "label": "Include data",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "With `includeData`, thin series/matrix arrays to at most this many points; null keeps them all.",
+        "key": "maxPoints",
+        "kind": "nullableNumber",
+        "label": "Max points",
+        "max": null,
+        "min": 2.0,
+        "step": 1.0,
+        "unit": null
+      },
+      {
+        "choices": [
+          "array",
+          "compact"
+        ],
+        "default": "array",
+        "help": "How a full result spells a uniform time axis: `array` (every time) or `compact` (`{ start, hop, length, end }`).",
+        "key": "axis",
+        "kind": "string",
+        "label": "Axis",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      }
+    ]
+  },
+  {
     "category": "spectral",
     "hint": "Averaged FFT magnitude vs frequency",
     "inputPorts": [],
@@ -8276,6 +8470,18 @@
         "min": null,
         "step": null,
         "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional display name for this result in the results list and its chart tab.",
+        "key": "label",
+        "kind": "nullableString",
+        "label": "Name",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
       }
     ]
   },
@@ -8326,6 +8532,18 @@
         "key": "colorField",
         "kind": "nullableString",
         "label": "Color field",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional display name for this result in the results list and its chart tab.",
+        "key": "label",
+        "kind": "nullableString",
+        "label": "Name",
         "max": null,
         "min": null,
         "step": null,
@@ -8384,6 +8602,18 @@
         "min": null,
         "step": null,
         "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional display name for this result in the results list and its chart tab.",
+        "key": "label",
+        "kind": "nullableString",
+        "label": "Name",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
       }
     ]
   },
@@ -8434,6 +8664,18 @@
         "key": "colorField",
         "kind": "nullableString",
         "label": "Color field",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional display name for this result in the results list and its chart tab.",
+        "key": "label",
+        "kind": "nullableString",
+        "label": "Name",
         "max": null,
         "min": null,
         "step": null,
@@ -8492,6 +8734,18 @@
         "min": null,
         "step": null,
         "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional display name for this result in the results list and its chart tab.",
+        "key": "label",
+        "kind": "nullableString",
+        "label": "Name",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
       }
     ]
   },
@@ -8542,6 +8796,18 @@
         "key": "colorField",
         "kind": "nullableString",
         "label": "Color field",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional display name for this result in the results list and its chart tab.",
+        "key": "label",
+        "kind": "nullableString",
+        "label": "Name",
         "max": null,
         "min": null,
         "step": null,
@@ -8600,6 +8866,18 @@
         "min": null,
         "step": null,
         "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional display name for this result in the results list and its chart tab.",
+        "key": "label",
+        "kind": "nullableString",
+        "label": "Name",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
       }
     ]
   },
@@ -8650,6 +8928,18 @@
         "key": "colorField",
         "kind": "nullableString",
         "label": "Color field",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional display name for this result in the results list and its chart tab.",
+        "key": "label",
+        "kind": "nullableString",
+        "label": "Name",
         "max": null,
         "min": null,
         "step": null,
@@ -8708,6 +8998,18 @@
         "min": null,
         "step": null,
         "unit": null
+      },
+      {
+        "choices": null,
+        "default": null,
+        "help": "Optional display name for this result in the results list and its chart tab.",
+        "key": "label",
+        "kind": "nullableString",
+        "label": "Name",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
       }
     ]
   },
@@ -8746,5 +9048,50 @@
       }
     ],
     "recordPorts": []
+  },
+  {
+    "category": "time",
+    "hint": "Write the incoming value to a JSON or CSV file.",
+    "inputPorts": [
+      {
+        "edgeType": {
+          "axis": "time",
+          "family": "series"
+        },
+        "name": "in"
+      }
+    ],
+    "kind": "export",
+    "label": "Export to file",
+    "outputPorts": [],
+    "params": [
+      {
+        "choices": null,
+        "default": "export.json",
+        "help": "Destination file; relative paths resolve against the project directory.",
+        "key": "path",
+        "kind": "string",
+        "label": "Path",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      },
+      {
+        "choices": [
+          "json",
+          "csv"
+        ],
+        "default": "json",
+        "help": "File contents: JSON or CSV.",
+        "key": "format",
+        "kind": "string",
+        "label": "Format",
+        "max": null,
+        "min": null,
+        "step": null,
+        "unit": null
+      }
+    ]
   }
 ]
