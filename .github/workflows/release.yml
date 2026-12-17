@@ -91,10 +91,6 @@ jobs:
           # optional: it exists only when the private key was generated encrypted.
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
-          # Only releases create updater artifacts. `createUpdaterArtifacts` is NOT in
-          # `tauri.conf.json` — if it were, every local/CI `tauri build` (e.g. the E2E
-          # suite) would demand a signing key. Enabled here, where the secrets exist.
-          TAURI_CONFIG: '{"bundle":{"createUpdaterArtifacts":true}}'
         with:
           tagName: ${{ github.event.inputs.tag || github.ref_name }}
           releaseName: "Hey Listen v__VERSION__"
@@ -116,7 +112,13 @@ jobs:
             > https://support.apple.com/en-gb/guide/mac-help/mh40616/mac
           releaseDraft: false
           prerelease: false
-          args: ${{ matrix.args }}
+          # Only releases create updater artifacts. `createUpdaterArtifacts` is NOT in
+          # `tauri.conf.json` — if it were, every local/CI `tauri build` (e.g. the E2E
+          # suite) would demand a signing key. `--config` merges the extra file into the
+          # config for this build; the Tauri CLI reads `TAURI_CONFIG` as output, not input,
+          # so an env override is ignored (tauri-action also parses `--config` itself to
+          # know the signature layout).
+          args: ${{ matrix.args }} --config src-tauri/tauri.updater.conf.json
 
   # Signs the checksum list of everything the release job published, so each release
   # carries a `SHA256SUMS` and a `SHA256SUMS.sig` (an Ed25519 SSH signature, verified

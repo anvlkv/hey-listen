@@ -1,5 +1,7 @@
 # Hey Listen
 
+[![CI](https://github.com/anvlkv/hey-listen/actions/workflows/ci.yml/badge.svg)](https://github.com/anvlkv/hey-listen/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/anvlkv/hey-listen)](https://github.com/anvlkv/hey-listen/releases/latest) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/anvlkv/hey-listen/badge)](https://scorecard.dev/viewer/?uri=github.com/anvlkv/hey-listen) [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18325/badge)](https://www.bestpractices.dev/projects/18325)
+
 **An audio analysis workbench. Hear more. Spend less time searching.**
 
 Open a recording, capture live audio, or create a sound with a synthesizer. Explore it by hand, or ask an agent to surface moments worth a closer listen. Then inspect the measurements and decide what they mean.
