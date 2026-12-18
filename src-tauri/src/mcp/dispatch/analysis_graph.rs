@@ -13,8 +13,114 @@
 use serde_json::{json, Map, Value};
 
 use crate::audio::analysis_graph::{self, AnalysisGraphSpec, AnalysisNode};
+use crate::audio::graph::GraphEdge;
 
 use super::HeadlessSession;
+
+/// The editor's `AnalysisGraphLayout` JSON for `spec`: `data.kind` + keyed params, and
+/// edge endpoints as handle strings. Positions are omitted, so the app lays the nodes
+/// out when it opens the file.
+///
+/// A headless-saved project must use the same shape the app writes (`LAYOUT` is the
+/// frontend's layout, not the wire spec).
+pub(super) fn analysis_layout(spec: &AnalysisGraphSpec) -> Value {
+    let nodes: Vec<Value> = spec
+        .nodes
+        .iter()
+        .map(|node| {
+            json!({
+                "id": node.id,
+                "data": { "kind": node.kind, "params": node.params },
+            })
+        })
+        .collect();
+    let edges: Vec<Value> = spec
+        .edges
+        .iter()
+        .enumerate()
+        .map(|(index, edge)| {
+            json!({
+                "id": format!("edge-{}", index + 1),
+                "source": edge.from,
+                "target": edge.to,
+                "sourceHandle": edge.from_port.to_string(),
+                "targetHandle": edge.to_port.to_string(),
+            })
+        })
+        .collect();
+    json!({ "nodes": nodes, "edges": edges })
+}
+
+/// Parse `LAYOUT.graphs.analysis`: the editor layout (`nodes[].data.kind`, handle
+/// strings) the app writes, or a wire spec (`nodes[].kind`, numeric ports) written by
+/// an older headless save.
+pub(super) fn analysis_spec_from_layout(value: &Value) -> Result<AnalysisGraphSpec, String> {
+    if value
+        .get("nodes")
+        .and_then(Value::as_array)
+        .is_some_and(|nodes| nodes.iter().all(|node| node.get("kind").is_some()))
+    {
+        return serde_json::from_value::<AnalysisGraphSpec>(value.clone())
+            .map_err(|err| format!("invalid LAYOUT.graphs.analysis: {err}"));
+    }
+    let nodes = value
+        .get("nodes")
+        .and_then(Value::as_array)
+        .ok_or("invalid LAYOUT.graphs.analysis: no nodes")?;
+    let nodes = nodes
+        .iter()
+        .map(|node| {
+            let id = text_field(node, "id")?;
+            let data = node
+                .get("data")
+                .ok_or("invalid LAYOUT.graphs.analysis: node data")?;
+            let kind = text_field(data, "kind")?;
+            let params = data
+                .get("params")
+                .cloned()
+                .map(serde_json::from_value::<Map<String, Value>>)
+                .transpose()
+                .map_err(|err| format!("invalid LAYOUT.graphs.analysis: {err}"))?
+                .unwrap_or_default();
+            Ok(AnalysisNode { id, kind, params })
+        })
+        .collect::<Result<Vec<_>, String>>()?;
+    let edges = value
+        .get("edges")
+        .and_then(Value::as_array)
+        .map(|edges| {
+            edges
+                .iter()
+                .map(|edge| {
+                    Ok(GraphEdge {
+                        from: text_field(edge, "source")?,
+                        from_port: handle_index(edge.get("sourceHandle")),
+                        to: text_field(edge, "target")?,
+                        to_port: handle_index(edge.get("targetHandle")),
+                    })
+                })
+                .collect::<Result<Vec<_>, String>>()
+        })
+        .transpose()?
+        .unwrap_or_default();
+    Ok(AnalysisGraphSpec { nodes, edges })
+}
+
+fn text_field(value: &Value, key: &str) -> Result<String, String> {
+    value
+        .get(key)
+        .and_then(Value::as_str)
+        .map(str::to_string)
+        .ok_or_else(|| format!("invalid LAYOUT.graphs.analysis: node {key}"))
+}
+
+fn handle_index(value: Option<&Value>) -> usize {
+    match value {
+        Some(Value::String(text)) => text.parse().unwrap_or(0),
+        Some(Value::Number(number)) => number.as_u64().unwrap_or(0) as usize,
+        _ => 0,
+    }
+}
 
 /// Which node catalog `list_nodes` / `get_node` answer from.
 enum Catalog {

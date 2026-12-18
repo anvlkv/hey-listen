@@ -12,7 +12,9 @@ export const TutorialCard: React.FC<{
   chapterCount: number;
   durationInFrames: number;
   totalFrames: number;
-}> = ({ chapter, chapterCount, durationInFrames, totalFrames }) => {
+  /** The cover's sub-line ("one complete pass", "one advanced case"). */
+  tagline: string;
+}> = ({ chapter, chapterCount, durationInFrames, totalFrames, tagline }) => {
   const frame = useCurrentFrame();
 
   // Only the outgoing edge fades, into the first step.
@@ -97,7 +99,7 @@ export const TutorialCard: React.FC<{
         >
           <span>{minutes} minutes</span>
           <span style={{ color: "rgba(200, 185, 223, 0.4)" }}>·</span>
-          <span>one complete pass</span>
+          <span>{tagline}</span>
         </div>
       </div>
 

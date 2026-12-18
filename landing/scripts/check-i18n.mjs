@@ -6,8 +6,9 @@
  *
  * - every `UiKey` exists in every `src/i18n/ui/*.json` dictionary, with no extras;
  * - the English manual tree exists and is valid, and any translated `docs/manual/{locale}/`
- *   tree that is present mirrors every English chapter slug and declares its own locale
- *   (the manual is English-only by default; untranslated locales fall back to it);
+ *   tree that is present mirrors every English chapter it translates (same slug, its own
+ *   locale, `machine-translated` status). A chapter it has not translated yet is allowed
+ *   and falls back to English per chapter;
  * - the two copies of `locales.ts` are byte-identical.
  */
 
@@ -74,10 +75,11 @@ if (!manualLocales.includes("en")) problems.push("manual: docs/manual/en is miss
 const trees = Object.fromEntries(manualLocales.map((locale) => [locale, chapters(locale)]));
 const enFiles = trees.en ? [...trees.en.keys()].sort() : [];
 
+const fallbacks = [];
 for (const locale of manualLocales.filter((id) => id !== "en")) {
   for (const file of enFiles) {
     if (!trees[locale].has(file)) {
-      problems.push(`manual: ${locale}/${file} is missing`);
+      fallbacks.push(`${locale}/${file}`);
       continue;
     }
     const reference = trees.en.get(file).slug;
@@ -113,5 +115,5 @@ if (problems.length > 0) {
 }
 
 console.log(
-  `i18n: ${enKeys.size} UI keys in ${LOCALES.length} locales, ${enFiles.length} manual chapters (${manualLocales.length} manual tree(s)), locales.ts identical`,
+  `i18n: ${enKeys.size} UI keys in ${LOCALES.length} locales, ${enFiles.length} manual chapters (${manualLocales.length} manual tree(s); ${fallbacks.length} English fallback(s)), locales.ts identical`,
 );

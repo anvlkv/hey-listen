@@ -40,6 +40,7 @@ import {
   documentDirection,
   documentLocale,
   fluent,
+  hasManualTree,
   manualPage,
   resolveInitialLocale,
   setAppLocale,
@@ -175,7 +176,7 @@ describe("U. Localisation", () => {
     expect(await documentLocale()).toBe(defaultLocale);
   });
 
-  it("U5 — the bundled manual ships every locale route and falls back to English", async () => {
+  it("U5 — the bundled manual ships every locale route, translating what it has and falling back to English", async () => {
     for (const locale of locales) {
       const index = await manualPage(`/help/${locale}/docs/index.html`);
       expect(index.status).toBe(200);
@@ -193,10 +194,17 @@ describe("U. Localisation", () => {
 
     const english = await manualPage("/help/en/docs/001-shell/index.html");
     for (const locale of locales.filter((id) => id !== defaultLocale)) {
-      const fallback = await manualPage(`/help/${locale}/docs/001-shell/index.html`);
-      // The manual content falls back to English; only the docs chrome follows the locale.
-      expect(fallback.h1).toBe(english.h1);
-      expect(fallback.title).toContain(english.h1);
+      const page = await manualPage(`/help/${locale}/docs/001-shell/index.html`);
+      if (hasManualTree(locale)) {
+        // A locale with its own manual tree serves the translated chapter.
+        expect(page.title).not.toBe(english.title);
+        expect(page.h1).not.toBe(english.h1);
+      } else {
+        // A locale with no translated tree falls back to the English content; only the
+        // docs chrome follows the locale.
+        expect(page.h1).toBe(english.h1);
+        expect(page.title).toContain(english.h1);
+      }
     }
   });
 });

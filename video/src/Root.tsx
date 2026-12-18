@@ -8,7 +8,11 @@ import {
   GUIDE_DURATION_IN_FRAMES,
 } from "./manual/plan";
 import { Tutorial } from "./tutorial/Tutorial";
-import { tutorialChapter, tutorialDurationInFrames } from "./tutorial/plan";
+import {
+  TUTORIALS,
+  tutorialCompositionId,
+  tutorialDurationInFrames,
+} from "./tutorial/plan";
 import { LOOP_DURATION_SECONDS } from "./hero/manifest";
 
 const FPS = 30;
@@ -46,14 +50,18 @@ export const RemotionRoot: React.FC = () => {
           height={900}
         />
       ))}
-      <Composition
-        id="AudioAnalysisTutorial"
-        component={Tutorial}
-        durationInFrames={tutorialChapter ? tutorialDurationInFrames(tutorialChapter) : FPS * 3}
-        fps={FPS}
-        width={1600}
-        height={900}
-      />
+      {TUTORIALS.map((chapter) => (
+        <Composition
+          key={chapter.id}
+          id={tutorialCompositionId(chapter.id)}
+          component={Tutorial}
+          defaultProps={{ chapterId: chapter.id }}
+          durationInFrames={tutorialDurationInFrames(chapter)}
+          fps={FPS}
+          width={1600}
+          height={900}
+        />
+      ))}
     </>
   );
 };

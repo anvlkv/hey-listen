@@ -1,4 +1,4 @@
-import { createEffect, onCleanup, onMount } from "solid-js";
+import { createEffect, onCleanup, onMount, untrack } from "solid-js";
 import { basicSetup } from "codemirror";
 import { Compartment, EditorState } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
@@ -66,7 +66,8 @@ export default function RhaiEditor(props: RhaiEditorProps) {
           keymap.of([indentWithTab]),
           EditorView.updateListener.of((update) => {
             if (!update.docChanged || syncing) return;
-            props.onChange(update.state.doc.toString());
+            // Read the current callback without subscribing CodeMirror to the prop.
+            untrack(() => props.onChange)(update.state.doc.toString());
           }),
         ],
       }),

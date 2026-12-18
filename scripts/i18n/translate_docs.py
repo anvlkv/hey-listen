@@ -2,7 +2,8 @@
 """Translate the English manual with DeepL, preserving Markdown structure.
 
 Usage:
-    python3 scripts/i18n/translate_docs.py [--dry-run] <locale> [<locale> ...]
+    python3 scripts/i18n/translate_docs.py [--dry-run] [--include-manual]
+        [--chapters 001 005 ...] <locale> [<locale> ...]
 
 The manual is translated chapter by chapter (headings, paragraphs, list items, table
 cells), deduplicated within each chapter so every request carries that chapter's title
@@ -30,6 +31,7 @@ from common import (
     resolve_glossary,
     translate_batch,
 )
+from docs_chapters import chapter_context, select_chapters
 
 MANUAL_EN = ROOT / "docs" / "manual" / "en"
 
@@ -253,35 +255,12 @@ def parse_body(body: str):
     return pieces
 
 
-def chapter_context(name: str, body: str) -> str:
-    """Build a chapter brief from its title and opening paragraph as DeepL context."""
-    title = next(
-        (line.lstrip("# ").strip() for line in body.splitlines() if line.startswith("#")),
-        name,
-    )
-    paragraph = []
-    for line in body.splitlines():
-        stripped = line.strip()
-        if not stripped or stripped.startswith(("#", "|", "```", "---")):
-            if paragraph:
-                break
-            continue
-        paragraph.append(stripped)
-        if len(" ".join(paragraph)) > 300:
-            break
-    summary = " ".join(paragraph)[:400]
-    brief = f"Chapter {title!r} ({name}) of the Hey Listen user manual. "
-    if summary:
-        brief += f"Opening summary: {summary}. "
-    return brief + (
-        "Translate each Markdown heading, paragraph, list item and table cell as prose in "
-        "this chapter, keeping Markdown structure and sentinel tokens like ⟦0⟧ intact."
-    )
-
-
-def collect_files():
+def collect_files(chapters: list[str] | None = None):
+    selected = set(select_chapters(chapters))
     files = {}
     for path in sorted(MANUAL_EN.glob("*.md")):
+        if path.name not in selected:
+            continue
         front, body = split_frontmatter(path.read_text())
         protected_pieces = []
         seen = {}
@@ -332,19 +311,25 @@ def main():
         action="store_true",
         help="confirm that the manual should be machine-translated (manual translation is off by default)",
     )
+    parser.add_argument(
+        "--chapters",
+        action="append",
+        help="comma-separated chapter numbers/stems/slugs/filenames, repeatable; default all",
+    )
     args = parser.parse_args()
 
     unknown = [loc for loc in args.locales if loc not in DEEPL_TARGET]
     if unknown:
         raise SystemExit(f"unsupported locale(s): {', '.join(unknown)}")
 
-    files = collect_files()
+    files = collect_files(args.chapters)
     segments = sum(len(entry[2]) for entry in files.values())
     chars = sum(
         len(protected)
         for _front, _pieces, seen, _context in files.values()
         for protected, _tokens in seen.values()
     )
+    print(f"chapters: {', '.join(files)}", flush=True)
     print(
         f"{segments} unique segments, {chars} chars per locale; "
         f"{len(args.locales)} locales = {chars * len(args.locales)} chars total",

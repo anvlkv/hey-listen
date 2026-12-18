@@ -152,8 +152,9 @@ graph in a script or CI, use the headless MCP server (`hey-listen-cli --mcp`) wi
 ## Where it fits
 
 The analysis graph reuses the same analyzers, window and shared parameters as the rest of
-the app — see [Measure what the window contains](005_analyzers.md) and
-[Do one analysis, end to end](012_tutorial.md). For the audio graphs, see
-[Shape the sound](004_graphs.md).
+the app — see [Measure what the window contains](005_analyzers.md),
+[Do one analysis, end to end](012_tutorial.md), and
+[Advanced analysis: split the bands and chart the call](015_advanced_analysis.md) for a
+worked case. For the audio graphs, see [Shape the sound](004_graphs.md).
 
 Back to [the manual index](README.md)

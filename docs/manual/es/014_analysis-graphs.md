@@ -1,7 +1,7 @@
 ---
 slug: 014-analysis-graphs
 locale: es
-sourceCommit: 58098e1
+sourceCommit: 323fbd2
 status: machine-translated
 ---
 
@@ -28,14 +28,14 @@ Un nodo `rhai` constituye el nivel de transformación en entorno aislado: filtra
 
 - Los **puertos** se encuentran en la tarjeta. Añada, renombre y elimine **entradas**; añada, renombre y elimine **salidas**, seleccionando la **familia** y el **eje** de cada salida. El orden de las entradas es el orden de los parámetros del script; los índices de los puertos de salida siguen el orden alfabético de sus nombres.
 - **Editar** (el botón del lápiz) abre la pestaña **Código Rhai** del nodo en Workbench. Contiene un editor a pantalla completa que ofrece los puertos de entrada declarados como sugerencias de autocompletado, su propio botón **Ejecutar**, un enlace a la **documentación de Rhai** en [`https://rhai.rs/book/`](https://rhai.rs/book/) y la **Consola** en la parte inferior.
-- **Archivo de script.** Un nodo ejecuta un `script` en línea de forma predeterminada. El botón de carpeta permite seleccionar un archivo `.rhai` (en relación con el directorio del proyecto); solo un nodo respaldado por un archivo muestra el campo de archivo, con botones para explorar o volver a un script en línea. `script` y `scriptFile` son mutuamente excluyentes.
+- **Archivo de script.** Un nodo ejecuta un `script` en línea de forma predeterminada. El botón de carpeta selecciona en su lugar un archivo `.rhai` (relativo al directorio del proyecto); solo un nodo respaldado por un archivo muestra el campo de archivo, con botones para explorar o volver a un script en línea. `script` y `scriptFile` son mutuamente excluyentes.
 - **Ejecución y consola.** La salida de `print` y `debug` se captura (se delimita) y se devuelve con la ejecución: la **Consola** de la pestaña de código muestra cada línea, y la ficha del nodo muestra la última.
-- **Entorno de pruebas.** El motor desactiva `import` y `eval` y no registra funciones de host; un script no puede leer archivos. Cada ejecución está limitada en cuanto a operaciones, profundidad, cadenas, matrices y mapas. Además del núcleo del lenguaje, están disponibles los paquetes incluidos **rhai-sci** (estadística y álgebra lineal) y **rhai-rand** (números aleatorios). El subconjunto restringido, las reglas de las funciones de entrada y la forma de retorno aceptada por cada familia se encuentran en la habilidad `rhai`: [`.agents/skills/rhai/SKILL.md`](https://github.com/anvlkv/hey-listen/blob/main/.agents/skills/rhai/SKILL.md).
+- **Entorno de pruebas.** El motor desactiva `import` y `eval` y no registra funciones de host; un script no puede leer archivos. Cada ejecución está limitada en cuanto a operaciones, profundidad, cadenas, matrices y mapas. Además del núcleo del lenguaje, están disponibles los paquetes incluidos **rhai-sci** (estadística y álgebra lineal) y **rhai-rand** (números aleatorios). El subconjunto restringido, las reglas de las funciones de entrada y la forma de retorno aceptada por familia se encuentran en la habilidad `rhai`: [`.agents/skills/rhai/SKILL.md`](https://github.com/anvlkv/hey-listen/blob/main/.agents/skills/rhai/SKILL.md).
 
 ## Escriba o dibuje un resultado
 
 - **Sumideros de gráficos**: cada renderizador de gráficos tiene un sumidero `viz:<kind>` (`viz:series`, `viz:spectrum`, `viz:spectrogram`, `viz:matrix`, `viz:events`, `viz:notes`, `viz:modulation`, `viz:waveform`, `viz:scalar`). Este dibuja el valor calculado en su propia pestaña, a la que se accede a través del nodo correspondiente al sumidero. Haga doble clic en el título de un sumidero para asignarle un nombre; dicho nombre constituirá su entrada **Resultados** y el título de su gráfico. Sus parámetros `xField` / `yField` / `colorField` anulan la asignación predeterminada del renderizador. Un gráfico conectado directamente a un analizador recibe el resultado completo, incluso cuando la propia configuración del analizador es compacta.
-- **Exportar** (la entrada *Exportar a archivo* de la paleta de resultados) escribe su entrada en un archivo en lugar de dibujarla: `path` es una ruta absoluta o relativa al directorio del proyecto (se crean las carpetas que falten), y `format` es `json` o `csv`. Su entrada no tiene tipo, por lo que acepta el resultado con forma de un analizador o el valor de un puerto Rhai.
+- **Exportar** (la entrada *Exportar a archivo* de la paleta de resultados) escribe su entrada en un archivo en lugar de dibujarla: `path` es una ruta absoluta o relativa al directorio del proyecto (se crean las carpetas que falten), y `format` es `json` o `csv`. Su entrada no tiene tipo, por lo que acepta el resultado moldeado de un analizador o el valor de un puerto Rhai.
 
 ## Avanzado: formato, texto y guardado
 
@@ -50,7 +50,7 @@ Un nodo `rhai` constituye el nivel de transformación en entorno aislado: filtra
 
 **DOT y el archivo del proyecto.** El gráfico forma parte del contenido del proyecto: se guarda en el archivo `.heyl` (`LAYOUT.graphs.analysis`) con las posiciones de sus nodos, y los pasos de deshacer/rehacer de sus ediciones se conservan junto con el resto del proyecto. DOT es el formato de texto canónico para el intercambio de datos y para un agente: `get_graph { graph: "analysis" }` lo lee y `set_analysis_graph` envía un gráfico editado. A diferencia de Filter y Synth, el editor de análisis no dispone de un botón propio de importación/exportación de DOT. La etiqueta de registro de un nodo multipuerto debe enumerar sus puertos en el orden de entradas y, a continuación, salidas, y el nombre de un puerto que comience con una letra cardinal debe ir entre comillas; utilice el esqueleto de `get_node` en lugar de intentar adivinarlo.
 
-**Instale las habilidades del agente.** En la ventana emergente **MCP** de la barra de herramientas, la opción **Instalar habilidades** copia las habilidades `audio-analysis` y `rhai` incluidas en el paquete a una carpeta que usted elija, de modo que su agente disponga del mismo catálogo, las mismas convenciones de DOT y el mismo contrato de Rhai que se describen en este capítulo.
+**Instale las habilidades del agente.** En la ventana emergente **MCP** de la barra de herramientas, la opción **Instalar habilidades** copia las habilidades `audio-analysis` y `rhai` incluidas en un paquete a la carpeta que usted elija, de modo que su agente disponga del mismo catálogo, las mismas convenciones de DOT y el mismo contrato de Rhai que se describen en este capítulo.
 
 ## Con un agente
 
@@ -76,6 +76,6 @@ La CLI por lotes aún no dispone de ningún comando para gráficos de análisis:
 
 ## Donde proceda
 
-El gráfico de análisis reutiliza los mismos analizadores, la misma ventana y los mismos parámetros compartidos que el resto de la aplicación; véase [Medir el contenido de la ventana](005_analyzers.md) y [Realizar un análisis de principio a fin](012_tutorial.md). Para los gráficos de audio, véase [Dar forma al sonido](004_graphs.md).
+El gráfico de análisis reutiliza los mismos analizadores, ventana y parámetros compartidos que el resto de la aplicación; consulte [Medir el contenido de la ventana](005_analyzers.md), [Realizar un análisis de principio a fin](012_tutorial.md) y [Análisis avanzado: dividir las bandas y representar gráficamente la llamada](015_advanced_analysis.md) para ver un caso práctico. En cuanto a los gráficos de audio, consulte [Modifique el sonido](004_graphs.md).
 
 Volver al [índice del manual](README.md)

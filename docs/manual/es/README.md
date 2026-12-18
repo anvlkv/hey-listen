@@ -1,7 +1,7 @@
 ---
 slug: readme
 locale: es
-sourceCommit: 58098e1
+sourceCommit: 323fbd2
 status: machine-translated
 ---
 
@@ -15,6 +15,7 @@ Hey Listen mide un sonido y guarda lo que aprende junto a él. Este manual sigue
 | --- | --- |
 | Instale Hey Listen o compílelo a partir del código fuente | [000](000_install.md) |
 | Vea un análisis completo, de principio a fin | [012](012_tutorial.md) |
+| Divida las bandas con un filtro de salidas múltiples y represéntelas en un gráfico | [015](015_advanced_analysis.md) |
 | Localice dónde ocurre algo en una grabación | [001](001_shell.md), luego [003](003_timeline.md) |
 | Descubra cómo suena un momento a través de las cifras | [005](005_analyzers.md) |
 | Limpie o aísle parte de la señal | [004](004_graphs.md) |
@@ -46,12 +47,12 @@ El agente es un colaborador externo opcional, no un elemento interno de la aplic
 | Capítulo | Respuestas |
 | --- | --- |
 | [000 — Instalación y compilación a partir del código fuente](000_install.md) | Dónde obtener la aplicación y cómo compilarla usted mismo |
-| [001 — Familiarícese con la ventana](001_shell.md) | Qué contiene cada región y cómo se comportan las pestañas |
+| [001 — Familiarícese con la ventana](001_shell.md) | Qué contiene cada sección y cómo se comportan las pestañas |
 | [002 — Abrir, grabar o sintetizar una fuente](002_sources.md) | De dónde procede el audio y dónde se almacena |
 | [003 — Plantee la pregunta en la línea de tiempo](003_timeline.md) | Qué es la ventana de análisis; zoom, canales, ajuste |
 | [004 — Dar forma al sonido](004_graphs.md) | Filtro, Synth, subsistemas e intercambio DOT |
 | [005 — Mida lo que contiene la ventana](005_analyzers.md) | Qué herramienta responde a qué pregunta y cómo interpretarla |
-| [006 — Guarde lo que encuentre](006_annotations.md) | Anotaciones: la nota, los valores fijos, el historial |
+| [006 — Guarde lo que encuentre](006_annotations.md) | Anotaciones: la nota, los valores congelados, el historial |
 | [007 — Comparar dos proyectos](007_compare.md) | A/B y Δ, alineación y cuándo un delta no es fiable |
 | [008 — Escuche y conduzca con el teclado](008_preview.md) | Transporte, velocidad, atajos y reasignación de teclas |
 | [009 — Conservar, deshacer y extraer los datos](009_projects.md) | El archivo `.heyl`, deshacer, exportación a JSON/CSV/PNG/audio |
@@ -60,12 +61,13 @@ El agente es un colaborador externo opcional, no un elemento interno de la aplic
 | [012 — Realice un análisis de principio a fin](012_tutorial.md) | Los capítulos en orden: una grabación, una pregunta, una ronda |
 | [013 — Aporte ideas, problemas y código](013_contributing.md) | Incidencias, solicitudes de incorporación de cambios y colaboración con un agente |
 | [014 — Crear analizadores, código y gráficos](014_analysis-graphs.md) | Un gráfico tipado: nodos del analizador, código Rhai, gráfico y receptores de exportación |
+| [015 — Análisis avanzado: divida las bandas y represente gráficamente la llamada](015_advanced_analysis.md) | Un caso real: un filtro de salidas múltiples y un gráfico de análisis de una grabación de un pájaro |
 
-El 012 es un capítulo de culminación, no una nueva sección: recorre un único análisis desde «¿qué es este sonido?» hasta «aquí está el archivo», y enlaza con el capítulo correspondiente a cada paso.
+El 012 es un capítulo de síntesis, no una nueva sección: recorre un único análisis desde «¿qué es este sonido?» hasta «aquí está el archivo», y enlaza con el capítulo correspondiente a cada paso.
 
 ## Un proyecto para seguir paso a paso
 
-Los capítulos que explican el funcionamiento de la ventana también están disponibles como guía en vídeo narrada: cada uno se reproduce junto con la aplicación en ejecución, con subtítulos, atajos de teclado y el cursor real. Se graba desde la propia aplicación, por lo que no puede desviarse de la página escrita. También hay un vídeo más extenso, [Realice un análisis de principio a fin](012_tutorial.md), que repasa los capítulos en orden; además, está transcrito, por lo que puede seguirlo sin sonido.
+Los capítulos que explican el funcionamiento de la ventana también están disponibles como guía en vídeo narrada: cada uno se reproduce junto con la aplicación en ejecución, con subtítulos, atajos de teclado y el cursor real. Se graba desde la propia aplicación, por lo que no puede desviarse de la página escrita. También hay dos vídeos más largos: [Realice un análisis de principio a fin](012_tutorial.md), que recorre los capítulos en orden, y [Divida las bandas y represente gráficamente la llamada](015_advanced_analysis.md), un caso avanzado sobre una grabación de un pájaro; ambos también están transcritos, por lo que puede seguirlos sin sonido.
 
 Los ejemplos proceden de una grabación: un preludio de Grieg con un bucle de 31 segundos que constituye la ventana de análisis, y las anotaciones que explican por qué se eligió ese bucle. Cuando abra ese proyecto y siga un capítulo, los números de una imagen coincidirán con los de la siguiente. El capítulo de comparación añade un segundo proyecto, más breve, para que haya algo con lo que comparar.
 

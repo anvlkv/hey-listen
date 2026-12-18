@@ -70,6 +70,14 @@ Both scripts accept:
 
 - `--include-manual` — required to translate the manual; without it the script exits
   with an explanatory message after the dry-run summary
+- `--chapters ...` — translate only selected chapters, by number (`001`), stem or slug
+  (`001_shell`, `001-shell`) or filename (`001_shell.md`), comma-separated and/or
+  repeated (`--chapters 000,001,012`); omitted means every chapter:
+
+  ```sh
+  # translate only the install, shell and tutorial chapters
+  uv run --project scripts/i18n python scripts/i18n/translate_docs.py --include-manual --chapters 000,001,012 ja
+  ```
 
 ## What the scripts do
 

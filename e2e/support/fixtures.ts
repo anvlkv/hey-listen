@@ -64,6 +64,14 @@ export const SUBSYSTEM_FIXTURES = {
 export const BAND_FIXTURE = path.resolve(HERE, "..", "fixtures", "tri-band.dot");
 
 /**
+ * The **advanced-analysis tutorial's** multi-output filter (M35.C): one input split into
+ * rumble (output 0), the call band (output 1) and air (output 2) for the bird recording.
+ * The tutorial imports it on screen; `video/story-assets/advanced-example.heyl` carries
+ * the same graph with the analysis graph (`e2e/fixtures/bird-analysis.dot`).
+ */
+export const BIRD_BANDS_FIXTURE = path.resolve(HERE, "..", "fixtures", "bird-bands.dot");
+
+/**
  * A **wavetable** fixture: six `amp,phase` rows (not a saw, and not the default sixteen),
  * imported into a `wave_synth` node's table tab. One row per line is the whole format, so
  * the same file the user writes in a spreadsheet round-trips.

@@ -180,6 +180,9 @@ export const SEL = {
   analysisNodeOpenChart: '[data-testid="analysis.node.openChart"]',
   analysisNodeConsole: '[data-testid="analysis.node.console"]',
   analysisNodeName: '[data-testid="analysis.node.name"]',
+  analysisParams: ".analysis-params",
+  analysisParamsBody: ".analysis-params-body",
+  analysisLegend: ".analysis-edge-legend",
   // A visualizer sink's result tab, addressed by its node id (`visualizer:<id>`).
   analysisResultPanel: '[data-testid^="visualizer."]',
   analysisRhaiEdit: '[data-testid="analysis.rhai.edit"]',
@@ -195,6 +198,7 @@ export const SEL = {
   rhaiRun: '[data-testid="rhai.run"]',
   rhaiConsole: '[data-testid="rhai.console"]',
   rhaiEditor: '[data-testid="rhai.editor"]',
+  rhaiDocs: '[data-testid="rhai.docs"]',
   // Autolayout (both editors): dagre, left to right.
   graphLayout: '[data-testid="graph.layout"]',
   // Graph toolbar hint (node/link counts + applied/bypassed state).

@@ -1,0 +1,20 @@
+// Advanced-analysis tutorial example: the call-band branch of the analysis graph.
+//
+// `spectrum` and `pitchYin` read the call band (filter output channel 1), the Rhai node
+// turns the call-band spectrum into its peak frequency, and each chart sink names the
+// result it draws. The graph lives in `video/story-assets/advanced-example.heyl`.
+digraph {
+    node [shape=record];
+
+    spectrum [kind="spectrum", channel=1, includeData=true, maxPoints=512];
+    peak [kind="rhai", inputs="[\"spec\"]", outputs="{\"peakHz\": {\"family\": \"scalar\", \"axis\": \"scalar\"}}", script="fn main(spec) {\n  let best = -1.0e30;\n  let best_index = 0;\n  let index = 0;\n  for value in spec.magDb {\n    if value > best {\n      best = value;\n      best_index = index;\n    }\n    index += 1;\n  }\n  if spec.freqs.len() == 0 { 0.0 } else { spec.freqs[best_index] }\n}"];
+    band_spectrum [kind="viz:spectrum", label="Call band spectrum"];
+    call_peak [kind="viz:scalar", label="Call peak (Hz)"];
+    pitch [kind="pitchYin", channel=1];
+    pitch_track [kind="viz:series", label="Call band pitch"];
+
+    spectrum -> band_spectrum;
+    spectrum -> peak;
+    peak -> call_peak;
+    pitch -> pitch_track;
+}

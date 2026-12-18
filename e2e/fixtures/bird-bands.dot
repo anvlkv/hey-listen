@@ -1,0 +1,25 @@
+// Advanced-analysis tutorial fixture: one input split into three bands, each wired to
+// its own `output` channel — 0 rumble (below 800 Hz), 1 call band (2.5–8 kHz), 2 air
+// (above 9 kHz). Import it into the filter editor and pick an output channel in the
+// shared `channel` param to analyse one band on its own.
+digraph {
+    node [shape=record];
+
+    in   [kind="input"];
+    low  [kind="lowpass", freq=800, q=0.8];
+    high [kind="highpass", freq=2500, q=0.8];
+    top  [kind="lowpass", freq=8000, q=0.8];
+    air  [kind="highpass", freq=9000, q=0.8];
+
+    rumble [kind="output", channel=0];
+    call   [kind="output", channel=1];
+    hiss   [kind="output", channel=2];
+
+    in -> low;
+    low -> rumble;
+    in -> high;
+    high -> top;
+    top -> call;
+    in -> air;
+    air -> hiss;
+}

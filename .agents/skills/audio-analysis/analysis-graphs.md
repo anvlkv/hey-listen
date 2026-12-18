@@ -55,7 +55,7 @@ Same conventions as the audio graph, with keyed params:
 digraph {
     node [shape=record];
     spec [kind="spectrum", includeData=true, maxPoints=256];
-    stats [kind="rhai", script="fn main(spec) { ... }", inputs=["spec"], outputs={"total": {"family": "scalar", "axis": "scalar"}}];
+    stats [kind="rhai", script="fn main(spec) { ... }", inputs="[\"spec\"]", outputs="{\"total\": {\"family\": \"scalar\", \"axis\": \"scalar\"}}"];
     readout [kind="viz:scalar", label="Spectrum total"];
     spec -> stats;
     stats -> readout;
@@ -65,7 +65,9 @@ digraph {
 - **Node statement** — `id [kind="…", param=value, …];`; strings are quoted, numbers /
   booleans / `null` bare. A `rhai` node accepts only `script` (or `scriptFile`),
   `inputs`, `outputs`; a sink's `label` is a normal param (its display name), not a
-  record label.
+  record label. `inputs` and `outputs` are **compact JSON inside a DOT quoted string**
+  (the escapes are decoded like any DOT string): `inputs="[\"spec\"]"`,
+  `outputs="{\"total\": {\"family\": \"scalar\", \"axis\": \"scalar\"}}"`.
 - **Record label** — a multi-port node (`noteMetrics`, or a `rhai` node with more than
   one input or output) must carry the exact `label="<a> a | <b> b | …"` listing its
   ports in **inputs-then-outputs** order. Take the string from `get_node`'s

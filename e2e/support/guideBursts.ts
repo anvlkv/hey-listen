@@ -19,6 +19,7 @@ import {
   waitFor,
   waitForAnalyzer,
 } from "./helpers.ts";
+import { closeWindowPopover } from "./timelinePrecision.ts";
 import { hoverTour, markGuide } from "./guideCapture.ts";
 import type { GuideStep } from "./guideCapture.ts";
 
@@ -104,6 +105,36 @@ export function exportPopoverBurst(success: string, prepare?: () => Promise<void
       if (index === 1) markGuide("success", success);
     },
     after: dismissPopovers,
+  };
+}
+
+/**
+ * Open the numeric window fields popover, tour Start / End / Duration (and the edit
+ * button and back/forward arrows), then close it. `labels` carries the film's own
+ * wording; a chapter with no success ding on this step passes only `interaction`.
+ */
+export function windowFieldsBurst(labels: { interaction?: string; success?: string }): Burst {
+  return {
+    before: async () => {
+      await click(SEL.timelineWindowEdit);
+      await waitFor(
+        async () => (await count(".pop-panel")) > 0,
+        "the numeric window fields did not open",
+      );
+      await browser.pause(250);
+    },
+    act: async (index) => {
+      await hoverTour([
+        SEL.timelineWindowEdit,
+        ".pop-panel",
+        SEL.windowStart,
+        SEL.windowEnd,
+        SEL.windowDuration,
+      ])(index);
+      if (index === 1 && labels.interaction) markGuide("interaction", labels.interaction);
+      if (index === 4 && labels.success) markGuide("success", labels.success);
+    },
+    after: closeWindowPopover,
   };
 }
 

@@ -14,10 +14,56 @@ export type TutorialScene =
   | GuideScene
   | { kind: "close"; from: number; durationInFrames: number };
 
-/** The captured tutorial, when `npm run capture:tutorial` has run. */
-export const tutorialChapter: GuideChapter | undefined = manifest.chapters.find(
+/** Every captured standalone tutorial film (`kind: "tutorial"`), in manifest order. */
+export const TUTORIALS: GuideChapter[] = manifest.chapters.filter(
   (chapter) => chapter.kind === "tutorial",
 );
+
+/** One tutorial by its capture directory id (`tutorial`, `tutorial-advanced`). */
+export function tutorialChapterById(id: string): GuideChapter | undefined {
+  return TUTORIALS.find((chapter) => chapter.id === id);
+}
+
+/** The Remotion composition id registered for a tutorial id. */
+export function tutorialCompositionId(id: string): string {
+  if (id === "tutorial") return "AudioAnalysisTutorial";
+  if (id === "tutorial-advanced") return "AdvancedAnalysisTutorial";
+  return `Tutorial-${id}`;
+}
+
+/** One tutorial's cover sub-line and closing recap. */
+export interface TutorialFlavour {
+  /** The cover's sub-line (the basic pass is "one complete pass"). */
+  tagline: string;
+  /** The closing card's recap lines, each `[verb, rest]`. */
+  recap: [string, string][];
+}
+
+const DEFAULT_FLAVOUR: TutorialFlavour = {
+  tagline: "one complete pass",
+  recap: [
+    ["Characterise", "spectrum, spectrogram, loudness, pitch, tempo"],
+    ["Frame", "set the analysis window, then step through candidates"],
+    ["Prove", "check the seam on level, brightness and pitch"],
+    ["Keep", "annotate the evidence, then export or save the project"],
+  ],
+};
+
+const FLAVOURS: Readonly<Record<string, TutorialFlavour>> = {
+  "tutorial-advanced": {
+    tagline: "one advanced case",
+    recap: [
+      ["Split", "multi-output filter: rumble, call band and air on three channels"],
+      ["Pin", "analyzers and a Rhai node to the call band's channel"],
+      ["Run", "one graph computes the spectrum, peak Hz and pitch together"],
+      ["Read", "open the named results and trust the window behind them"],
+    ],
+  },
+};
+
+export function tutorialFlavour(id: string): TutorialFlavour {
+  return FLAVOURS[id] ?? DEFAULT_FLAVOUR;
+}
 
 /** How many written chapters the tutorial follows (the count, never a literal). */
 export const manualChapterCount = manifest.chapters.filter(

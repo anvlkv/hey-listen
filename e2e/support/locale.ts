@@ -11,7 +11,7 @@
  * test that hard-codes "Спектр" duplicates the translation and goes stale with it, while
  * reading the file makes the assertion "the app shows what we ship".
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defaultLocale, normaliseLocale, type AppLocale } from "../../src/lib/locales.ts";
@@ -21,6 +21,14 @@ import { windowLabels } from "./windows.ts";
 
 /** The repository root (this file is `e2e/support/…`). */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
+/**
+ * Whether `locale` ships its own manual chapters under `docs/manual/{locale}/`. A locale
+ * without the tree serves the English chapters under its own `/help/{locale}/` routes.
+ */
+export function hasManualTree(locale: AppLocale): boolean {
+  return existsSync(path.join(ROOT, "docs", "manual", locale, "001_shell.md"));
+}
 
 /** The locale the document reports (`html[lang]`), or `null` before the first paint. */
 export async function documentLocale(): Promise<string | null> {

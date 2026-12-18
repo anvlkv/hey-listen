@@ -43,6 +43,9 @@ tests/reference/fixtures
 tests/reference/.venv
 tests/reference/.uv-cache
 tests/reference/.pytest_cache
+# Local Python environment and caches for the i18n translation scripts (uv). Not source.
+scripts/i18n/.venv
+scripts/i18n/.uv-cache
 **/__pycache__
 
 # Hand-authored prose. The planning docs under docs/ are deliberately line-wrapped

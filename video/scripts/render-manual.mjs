@@ -57,11 +57,35 @@ const descriptionFor = (chapter) =>
     `Hey Listen: ${SITE_URL}`,
   ].join("\n");
 
-/** The tutorial is a standalone film: its own composition, its own file name, its blurb. */
+/**
+ * The tutorial is a standalone film: its own composition, its own file name, its blurb.
+ * Mirrors `tutorialCompositionId` in `src/tutorial/plan.ts`.
+ */
 const isTutorial = (chapter) => chapter.kind === "tutorial";
+const tutorialCompositionId = (id) => {
+  if (id === "tutorial") return "AudioAnalysisTutorial";
+  if (id === "tutorial-advanced") return "AdvancedAnalysisTutorial";
+  return `Tutorial-${id}`;
+};
 const compositionFor = (chapter) =>
-  isTutorial(chapter) ? "AudioAnalysisTutorial" : `ManualChapter-${chapter.id}`;
-const fileBase = (chapter) => (isTutorial(chapter) ? "tutorial" : `manual-${chapter.id}`);
+  isTutorial(chapter) ? tutorialCompositionId(chapter.id) : `ManualChapter-${chapter.id}`;
+const fileBase = (chapter) => (isTutorial(chapter) ? chapter.id : `manual-${chapter.id}`);
+
+/** The per-tutorial paragraph under the shared summary: the arc each film walks. */
+const TUTORIAL_ARCS = {
+  tutorial:
+    "A complete pass at audio analysis in Hey Listen: characterise a recording with the " +
+    "spectrum, spectrogram, loudness, pitch and tempo tools; frame the part that matters " +
+    "with the analysis window; find a seamless loop and check the seam on level, " +
+    "brightness and pitch; keep the evidence as annotations; then export the data or save " +
+    "the whole project.",
+  "tutorial-advanced":
+    "A second case on a real recording: a multi-output filter graph splits a noisy bird " +
+    "capture into rumble, the call band and air on three output channels; each band is " +
+    "read through the shared analysis channel; and an analysis graph pins its analyzers " +
+    "and a Rhai transform to the call band, drawing the spectrum, the peak frequency and " +
+    "the pitch track as named results.",
+};
 
 /** The tutorial's blurb: a longer description for a lengthier film. */
 const tutorialDescription = (chapter) =>
@@ -70,15 +94,13 @@ const tutorialDescription = (chapter) =>
     "",
     chapter.summary,
     "",
-    "A complete pass at audio analysis in Hey Listen: characterise a recording with the " +
-      "spectrum, spectrogram, loudness, pitch and tempo tools; frame the part that matters " +
-      "with the analysis window; find a seamless loop and check the seam on level, " +
-      "brightness and pitch; keep the evidence as annotations; then export the data or save " +
-      "the whole project.",
+    TUTORIAL_ARCS[chapter.id] ?? "",
     "",
     `Written manual: ${MANUAL_URL}`,
     `Hey Listen: ${SITE_URL}`,
-  ].join("\n");
+  ]
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n");
 
 const chapterArg = process.argv
   .find((argument) => argument.startsWith("--chapter="))

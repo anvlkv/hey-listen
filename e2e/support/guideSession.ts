@@ -25,6 +25,11 @@ const STORY = path.resolve(HERE, "..", "..", "video", "story-assets");
 
 /** The recording every chapter is illustrated with. */
 export const EXAMPLE_PROJECT = path.join(STORY, "analysis-example.heyl");
+/**
+ * The advanced-analysis tutorial's project: the bird recording with its multi-output
+ * filter graph and the call-band analysis graph already saved (`bird-analysis.dot`).
+ */
+export const ADVANCED_PROJECT = path.join(STORY, "advanced-example.heyl");
 /** The shorter project the comparison chapter opens in a second window. */
 export const REFERENCE_PROJECT = path.join(STORY, "testdrive-melody.heyl");
 /** The original audio, for chapters that start from a file instead of a project. */
@@ -67,6 +72,11 @@ export async function openProject(file: string): Promise<void> {
 /** Open the manual's example project. */
 export async function openExampleProject(): Promise<void> {
   await openProject(EXAMPLE_PROJECT);
+}
+
+/** Open the advanced-analysis tutorial's project. */
+export async function openAdvancedProject(): Promise<void> {
+  await openProject(ADVANCED_PROJECT);
 }
 
 export interface ChapterRun {

@@ -5,13 +5,10 @@
  * to set it — drag or type — the right-click menu, and zoom as a view-only move.
  */
 import { SEL } from "../../support/selectors.ts";
-import { click, count, waitFor, wheelOver } from "../../support/helpers.ts";
-import {
-  closeWindowPopover,
-  closeTimelineMenu,
-  openTimelineMenu,
-} from "../../support/timelinePrecision.ts";
+import { wheelOver } from "../../support/helpers.ts";
+import { closeTimelineMenu, openTimelineMenu } from "../../support/timelinePrecision.ts";
 import { heroHover } from "../../support/hero.ts";
+import { windowFieldsBurst } from "../../support/guideBursts.ts";
 import { guideRects, hoverTour, markGuide } from "../../support/guideCapture.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
 import type { GuideChapter } from "../../support/guideCapture.ts";
@@ -48,24 +45,7 @@ const CHAPTER: GuideChapter = {
       extraRects: guideRects(),
       seconds: 4.8,
       frames: 7,
-      before: async () => {
-        await click(SEL.timelineWindowEdit);
-        await waitFor(
-          async () => (await count(".pop-panel")) > 0,
-          "the numeric window fields did not open",
-        );
-        await browser.pause(250);
-      },
-      act: async (index) => {
-        await hoverTour([
-          SEL.timelineWindowEdit,
-          ".pop-panel",
-          SEL.timelineWindowBack,
-          SEL.timelineWindowForward,
-        ])(index);
-        if (index === 1) markGuide("interaction", "type the window");
-      },
-      after: closeWindowPopover,
+      ...windowFieldsBurst({ interaction: "type the window" }),
     },
     {
       id: "03-menu",

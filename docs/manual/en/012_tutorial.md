@@ -12,8 +12,9 @@ order: one recording, one question, one pass — say what the sound is, frame th
 matters, characterise it, prove the loop on more than one tool, write the evidence down,
 listen, compare, and take the data out.
 
-It is the written form of the film above, and every screen in it was recorded from the
-app. Follow it in the example project and the numbers in one picture will match the next.
+It is the written form of the four-minute film above, and every screen in it was recorded
+from the app. Follow it in the example project and the numbers in one picture will match
+the next.
 
 ![The example's analysis window, measured by the spectrum](../assets/005-spectrum.png)
 
@@ -181,26 +182,6 @@ never changes the source, the switch or the window.
 the graphs, the parameters and per-tool options, the window, the annotations, the open tabs
 and any saved comparisons. Open it later and the pass is where you left it.
 
-## 9. Compose the analysis
-
-When a question needs more than one reading at once, put the tools in one **analysis
-graph** ([014](014_analysis-graphs.md)). Open **Graphs → Analysis graph**: the default
-example is a *Spectrum* analyzer feeding a Rhai transform feeding a *Spectrum chart*.
-
-- The one tabbed palette holds the node kinds: **Analyzers** (grouped by section),
-  **Code** (the `rhai` kind and its snippets), and **Results** (chart sinks and
-  **Export to file**). Nodes are wired port to port; each port carries a Family, and a
-  chart sink refuses an incompatible one.
-- A Rhai node's pencil button opens its **Rhai code** tab: edit the script, press its own
-  **Run**, and read captured `print` output in the **Console** below. On the card, the
-  ports are declared per node, and a `.rhai` file can stand in for the inline script.
-- **Run** computes the graph but does not open charts. Each chart sink is a named entry
-  in the Graphs Sidebar's **Results** section — or **Open chart** on the node — and opens
-  when you ask.
-
-The graph is saved in the `.heyl` file with the rest of the pass, and DOT is the same
-graph for an agent (`get_graph`, `set_analysis_graph`, `run_analysis_graph`).
-
 ## The film, by mark
 
 | Mark | Covers |
@@ -213,7 +194,6 @@ graph for an agent (`get_graph`, `set_analysis_graph`, `run_analysis_graph`).
 | 2:15 | Prove the seam on level, brightness and pitch |
 | 2:42 | Listen, transport, shortcuts, the command palette |
 | 3:17 | Compare, export the data, export the audio, save the project |
-| 3:51 | Compose the analysis graph: nodes, the tabbed palette, Rhai code tab and a result |
 
 ## Advanced — the keys this pass uses
 
@@ -282,6 +262,5 @@ PNG needs a canvas.
 | The `.heyl` file, undo, every export | [009](009_projects.md) |
 | Themes, updates, the log | [010](010_appearance_and_log.md) |
 | When something goes wrong | [011](011_errors.md) |
-| Analyzer, Rhai and chart nodes in one typed graph | [014](014_analysis-graphs.md) |
 
 Back to [the manual index](README.md)

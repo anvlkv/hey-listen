@@ -58,10 +58,12 @@ export default function GraphPalette<D>(props: GraphPaletteProps<D>): JSX.Elemen
   const [collapsed, setCollapsed] = createSignal(false);
   const [tab, setTab] = createSignal("");
   const drag = createPaletteDrag<D>({
-    onDragMove: props.onDragMove,
-    onDrop: props.onDrop,
-    onDraggingChange: props.onDraggingChange,
-    kindOf: props.kindOf,
+    // Read the latest handlers when the drag actually fires; the palette lives for the
+    // whole editor session, so the callbacks must not capture a stale prop.
+    onDragMove: (def, clientX, clientY) => props.onDragMove(def, clientX, clientY),
+    onDrop: (def, clientX, clientY) => props.onDrop(def, clientX, clientY),
+    onDraggingChange: (kind) => props.onDraggingChange(kind),
+    kindOf: (def) => props.kindOf(def),
   });
 
   /** The tab list (empty when the palette is not tabbed). */
@@ -94,12 +96,12 @@ export default function GraphPalette<D>(props: GraphPaletteProps<D>): JSX.Elemen
       .filter((group) => group.kinds.length > 0);
   };
 
-  const panelStyle = {
+  const panelStyle = () => ({
     "max-height": props.maxHeight ?? "calc(100% - 16px)",
     overflow: "hidden",
-  };
+  });
 
-  const body = (
+  const body = () => (
     <>
       <div class="graph-palette-head">
         <Tooltip
@@ -206,16 +208,18 @@ export default function GraphPalette<D>(props: GraphPaletteProps<D>): JSX.Elemen
     </>
   );
 
-  if (props.bare) {
-    return (
-      <div class="graph-palette" style={panelStyle}>
-        {body}
-      </div>
-    );
-  }
   return (
-    <Panel position="top-left" class="graph-palette" style={panelStyle}>
-      {body}
-    </Panel>
+    <Show
+      when={props.bare}
+      fallback={
+        <Panel position="top-left" class="graph-palette" style={panelStyle()}>
+          {body()}
+        </Panel>
+      }
+    >
+      <div class="graph-palette" style={panelStyle()}>
+        {body()}
+      </div>
+    </Show>
   );
 }

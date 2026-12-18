@@ -1,7 +1,7 @@
 ---
 slug: 012-tutorial
 locale: de
-sourceCommit: 58098e1
+sourceCommit: 323fbd2
 status: machine-translated
 ---
 
@@ -9,7 +9,7 @@ status: machine-translated
 
 **Kurz gesagt.** Jedes Kapitel behandelt einen Bereich des Fensters. Dieses Kapitel fasst die Schritte zusammen: eine Aufnahme, eine Frage, ein Durchgang – beschreiben Sie, um welchen Klang es sich handelt, grenzen Sie den relevanten Teil ein, charakterisieren Sie ihn, überprüfen Sie die Schleife mit mehr als einem Werkzeug, halten Sie die Ergebnisse schriftlich fest, hören Sie zu, vergleichen Sie und extrahieren Sie die Daten.
 
-Es handelt sich um die schriftliche Fassung des obigen Films, und jeder Bildschirm darin wurde über die App aufgezeichnet. Folgen Sie den Schritten im Beispielprojekt, dann stimmen die Nummern in einem Bild mit denen im nächsten überein.
+Es handelt sich um die schriftliche Fassung des obigen vierminütigen Films, und jeder Bildschirm darin wurde aus der App aufgezeichnet. Folgen Sie den Schritten im Beispielprojekt, und die Nummern in einem Bild stimmen mit denen im nächsten überein.
 
 ![Das Analysefenster des Beispiels, gemessen anhand des Spektrums](../assets/005-spectrum.png)
 
@@ -29,11 +29,11 @@ Eine Analyse ist keine Pipeline: Eine fehlgeschlagene Überprüfung schickt Sie 
 
 ## 1. Beschreiben Sie, um welches Geräusch es sich handelt
 
-Öffnen Sie eine Quelle – eine Datei, eine Aufnahme oder einen Synth-Render ([002](002_sources.md)). Bevor Sie Messungen vornehmen, überprüfen Sie die Quellenleiste: den Dateinamen, die Abtastrate, die Kanalanzahl und wie das Audio beim Speichern erhalten bleibt (**eingebettet** in die `.heyl`-Datei oder **verlinkt** auf den Pfad).
+Öffnen Sie eine Quelle – eine Datei, eine Aufnahme oder einen Synth-Render ([002](002_sources.md)). Bevor Sie Messungen vornehmen, überprüfen Sie die Spalte „Quellen“: den Dateinamen, die Abtastrate, die Kanalanzahl und wie das Audio beim Speichern erhalten bleibt (**eingebettet** in die `.heyl`-Datei oder **verlinkt** auf den Pfad).
 
 Zwei Faktoren bestimmen, was die übrigen Zahlen bedeuten können. Die Abtastrate legt die höchste Frequenz fest, die Sie erkennen können. Die Kanalanzahl entscheidet darüber, ob Sie eine Spur oder den Downmix analysieren. Eine Aufnahme, die Sie nicht in einer Zeile beschreiben können, werden Sie falsch interpretieren.
 
-## 2. Die Frage eingrenzen
+## 2. Die Frage umreißen
 
 Die Zeitleiste enthält die gesamte Aufnahme; der schattierte Bereich ist das **Analysefenster**, und dies ist der einzige Teil, den ein Tool messen darf ([003](003_timeline.md)).
 
@@ -53,29 +53,29 @@ Fangen Sie breit an und schränken Sie dann ein. Jede dieser Antworten beantwort
 
 | Tool | Erklärt Ihnen | Achten Sie auf |
 | --- | --- | --- |
-| *Spektrum* | Welche Frequenzen tragen Energie über das gesamte Fenster hinweg? | Es berechnet die durchschnittliche Abwesenheitszeit |
+| *Spektrum* | Welche Frequenzen tragen Energie über das gesamte Fenster hinweg? | Es berechnet die durchschnittliche Zeit, die außerhalb verbracht wird |
 | *Spektrogramm* | wo sich diese Energie bewegt und wo sie verweilt | Helligkeit ist nicht Lautstärke |
 | *Lautstärke (momentan)* | Das Push-and-Pull-Verfahren in LUFS | Es bedarf keiner Kalibrierung, um aussagekräftig zu sein |
 | *Tonhöhe (pYIN)* | Das Wesentliche in einem Satz | Bei dichten Akkorden wird meist keine Tonhöhe gemeldet |
-| *Tempo* / *Anschläge* | den Puls und die Anschlagpunkte | Lesen Sie den Konfidenzwert vor der Zahl |
+| *Tempo* / *Anschläge* | den Puls und die Anschlagstellen | Lesen Sie den Konfidenzwert vor der Zahl |
 
-Öffnen Sie ein Werkzeug aus dem entsprechenden Abschnitt in der Aktivitätsleiste oder suchen Sie in der Seitenleiste nach einem Stichwort – „Helligkeit“ führt zu *Spektralzentrum*. Ein Werkzeug wird einmal geöffnet: Wenn Sie erneut darauf klicken, wird dessen Registerkarte in den Fokus gerückt.
+Öffnen Sie ein Werkzeug aus dem entsprechenden Abschnitt in der Aktivitätsleiste oder suchen Sie in der Seitenleiste nach einem Stichwort – „Helligkeit“ findet *Spektralzentrum*. Ein Werkzeug wird einmal geöffnet: Ein erneuter Klick darauf rückt dessen Registerkarte in den Vordergrund.
 
 **Lesen Sie zunächst die Zeile unter dem Diagrammtitel.** Dort sind der Spitzenwert, die tatsächlich verwendeten Einstellungen und die Frame-Anzahl angegeben. Wenn diese Angaben nicht Ihren Erwartungen entsprechen, beantwortet das Diagramm Ihre Frage noch nicht.
 
 ![Die gemeinsamen Analyseparameter, die jedes geöffnete Tool liest](../assets/005-params.png)
 
-**Ein Raster.** Symbolleiste → Schieberegler: **FFT-Größe**, **Hop / Überlappung**, **Fenster**, **Analyserate**, **Zufällige Überlappung**, **Frequenzbereich** sowie die Modellparameter. Die Bearbeitung eines Elements führt zu einer Neuausführung aller geöffneten Werkzeuge, da diese dasselbe Signal beschreiben. Die tool-eigene Schaltfläche **Params** enthält Optionen, die ausschließlich zu dieser Messung gehören – ein Gate in dB, ein YIN-Schwellenwert – und hat keinerlei Auswirkungen auf andere Tools.
+**Ein Raster.** Symbolleiste → Schieberegler: **FFT-Größe**, **Hop / Überlappung**, **Fenster**, **Analyserate**, **Zufällige Überlappung**, **Frequenzbereich** sowie die Modellparameter. Die Bearbeitung eines Elements führt zu einer erneuten Ausführung aller geöffneten Werkzeuge, da diese dasselbe Signal beschreiben. Die tool-eigene Schaltfläche **Params** enthält Optionen, die ausschließlich zu dieser Messung gehören – ein Gate in dB, ein YIN-Schwellenwert – und hat keinerlei Auswirkungen auf andere Werkzeuge.
 
 ## 4. Formulieren Sie die Frage konkret
 
 Sobald Sie ungefähr wissen, wo sich der Klang ändert, hören Sie auf zu blättern: Geben Sie den Ausschnitt ein. Jedes geöffnete Tool wird ausschließlich für diesen Ausschnitt neu ausgeführt, und sein Diagramm passt sich neu an, anstatt eine veraltete Ansicht anzuzeigen.
 
-Die Zeitleiste bietet zudem direkte Befehlsmöglichkeiten: Klicken Sie mit der rechten Maustaste auf die Wellenform, um *Fenster hier beginnen*, *Fenster hier enden*, *Hier eine Anmerkung hinzufügen*, *Fenster: gesamte Quelle*, *Auf Fenster zoomen*, *Alles anpassen* und *An Raster und Markierungen ausrichten* auszuwählen.
+Die Zeitleiste bietet zudem direkte Funktionen: Klicken Sie mit der rechten Maustaste auf die Wellenform, um *Fenster hier beginnen*, *Fenster hier enden*, *Hier eine Anmerkung hinzufügen*, *Fenster: gesamte Quelle*, *Auf Fenster zoomen*, *Alles anpassen* und *An Raster und Markierungen ausrichten* auszuwählen.
 
 ![Das Rechtsklick-Menü der Zeitleiste](../assets/003-menu.png)
 
-**Das Einrasten** ist standardmäßig deaktiviert. Aktivieren Sie es, wenn ein Griff auf dem Linealraster oder einer Markierung liegen soll; lassen Sie es deaktiviert, wenn Sie genau den Frame erreichen möchten, zu dem Sie gezogen haben.
+**Das Einrasten** ist standardmäßig deaktiviert. Aktivieren Sie es, wenn ein Griff auf dem Linealraster oder einer Markierung landen soll; lassen Sie es deaktiviert, wenn Sie genau den Frame erreichen möchten, zu dem Sie gezogen haben.
 
 **Erstellen Sie anschließend eine Schleife.** Eine Schleife ist nur dann eine Schleife, wenn ihre beiden Endpunkte übereinstimmen. Drei Lesarten, drei Werkzeuge:
 
@@ -89,11 +89,11 @@ Die Zeitleiste bietet zudem direkte Befehlsmöglichkeiten: Klicken Sie mit der r
 
 ## 5. Notieren Sie die Belege
 
-Eine **Anmerkung** ist Ihre Notiz, die Sie einem Moment oder einem Abschnitt zuordnen, wobei die Werte und Einstellungen, die dazu geführt haben, darin festgehalten sind ([006](006_annotations.md)).
+Eine **Anmerkung** ist Ihre Notiz, die Sie einem Moment oder einem Abschnitt zuordnen, wobei die Werte und Einstellungen, die dazu geführt haben, darin festgehalten werden ([006](006_annotations.md)).
 
-![Eine ausgewählte Anmerkung, eingezeichnet auf der Zeitleiste und jedem zeitbasierten Diagramm](../assets/006-annotations.png)
+![Eine ausgewählte Anmerkung, eingezeichnet auf der Zeitachse und jedem zeitbasierten Diagramm](../assets/006-annotations.png)
 
-1. Drücken Sie `N`, um einen am Abspielkopf hinzuzufügen, oder verwenden Sie **+** in der Leiste, in der Zeitleisten-Symbolleiste oder über einen Rechtsklick auf ein Diagramm.
+1. Drücken Sie `N`, um einen am Abspielkopf hinzuzufügen, oder verwenden Sie **+** in der Zeitleiste, in der Timeline-Symbolleiste oder über einen Rechtsklick auf ein Diagramm.
 2. Verfassen Sie den Text in Markdown; die erste Zeile wird zum Titel.
 3. Drücken Sie `Cmd/Ctrl+Enter`, um zu speichern. Das Verfassen einer Notiz verschiebt weder das Fenster noch den Abspielkopf.
 4. Wählen Sie es aus, um es gleichzeitig in der Schiene, auf der Anmerkungsspur der Zeitleiste und in jedem zeitbasierten Diagramm dargestellt zu sehen.
@@ -106,10 +106,10 @@ Die Zahlen grenzen die Kandidaten ein; das Ohr entscheidet ([008](008_preview.md
 
 - `Space` spielt das Analysefenster in einer Schleife ab; `Shift+Space` stoppt die Wiedergabe und hält die Wiedergabeposition fest.
 - `L` schaltet die Schleife um, `F` folgt dem Abspielkopf, die Positionsanzeige ist `playhead / source duration`.
-- Verlangsamen Sie die Wiedergabe im Geschwindigkeits-Popover: Die Skala ist logarithmisch, und die Geschwindigkeit verändert das, was Sie hören, niemals jedoch das, was gemessen wird.
+- Verlangsamen Sie die Wiedergabe im Geschwindigkeits-Popover: Die Skala ist logarithmisch, und die Geschwindigkeit verändert das, was Sie hören, niemals das, was gemessen wird.
 - Der gemeinsame Abspielzeiger wird in jedes zeitbasierte Diagramm eingezeichnet, sodass ein Moment, den Sie hören, auch ein Moment ist, den Sie lesen können.
 
-Wenn eine Schleife die drei Nahtstellenprüfungen übersteht und kontinuierlich klingt, handelt es sich um eine Schleife. Wenn es „klickt“, kehren Sie mit einem engeren Zeitfenster zu Schritt 4 zurück.
+Wenn eine Schleife die drei Nahtstellenprüfungen übersteht und kontinuierlich klingt, handelt es sich um eine Schleife. Wenn es klickt, kehren Sie mit einem engeren Zeitfenster zu Schritt 4 zurück.
 
 ## 7. Steuerung über die Tastatur
 
@@ -119,23 +119,13 @@ Jeder Befehl hat eine Tastenkombination. `?` öffnet **Tastaturkürzel**, wo jed
 
 ## 8. Vergleichen, exportieren, speichern
 
-**Vergleichen.** Ein Vergleich ist derselbe Analysator, der zwei **Projekte** gleichzeitig auswertet, wobei jedes über ein eigenes Fenster, einen eigenen Filter und eigene Optionen verfügt ([007](007_compare.md)). Öffnen Sie die zweite Aufnahme in einem eigenen Fenster, klicken Sie dann mit der rechten Maustaste auf die Registerkarte des Analysators → **Vergleichen mit…**. Lesen Sie zunächst die Anzeige: Wenn dort **Ausgerichtet** steht und der Hinweisbalken leer ist, handelt es sich bei dem Delta um einen klanglichen Unterschied. Wenn sich die Raster unterscheiden, die Filter abweichen oder sich die Fenster kaum überlappen, dient dies lediglich als Indikator.
+**Vergleichen.** Ein Vergleich ist derselbe Analysator, der zwei **Projekte** gleichzeitig auswertet, wobei jedes über ein eigenes Fenster, einen eigenen Filter und eigene Optionen verfügt ([007](007_compare.md)). Öffnen Sie die zweite Aufnahme in einem eigenen Fenster, klicken Sie dann mit der rechten Maustaste auf die Registerkarte des Analysators → **Vergleichen mit…**. Lesen Sie zunächst die Anzeige: Wenn dort **Ausgerichtet** steht und der Hinweisstreifen leer ist, handelt es sich bei dem Delta um einen klanglichen Unterschied. Wenn sich die Raster unterscheiden, die Filter abweichen oder sich die Fenster kaum überlappen, dient dies lediglich als Indikator.
 
 ![Ein Vergleich mit seinen Abweichungen und Vorbehalten](../assets/007-compare.png)
 
 **Exportieren Sie die Ergebnisse.** Jede Registerkarte des Analysators exportiert *JSON* (ein selbstbeschreibendes Format), *CSV* (eine Matrix plus Metadaten-Sidecar), das Diagramm als *PNG* oder **alle geöffneten Analysen** in einen Ordner ([009](009_projects.md)). Die Registerkarte „**Export**“ schreibt das Analysefenster selbst – Format, Tiefe, Kanäle, optional über den Filtergraphen – und verändert dabei niemals die Quelle, den Schalter oder das Fenster.
 
 **Behalten Sie das Projekt bei.** `Cmd/Ctrl+S` erstellt eine `.heyl`-Datei: die Quelle und deren Speichermodus, die Diagramme, die Parameter und die werkzeugspezifischen Optionen, das Fenster, die Anmerkungen, die geöffneten Registerkarten sowie alle gespeicherten Vergleiche. Öffnen Sie die Datei später, und der Durchlauf befindet sich genau dort, wo Sie ihn zurückgelassen haben.
-
-## 9. Verfassen Sie die Analyse
-
-Wenn eine Frage mehr als eine Auswertung gleichzeitig erfordert, fügen Sie die Werkzeuge in ein **Analyse-Diagramm** ([014](014_analysis-graphs.md)) ein. Öffnen Sie **Diagramme → Analyse-Diagramm**: Das Standardbeispiel ist ein *Spektrum*-Analysator, der eine Rhai-Transformation speist, die wiederum ein *Spektrumdiagramm* speist.
-
-- Die einzige Palette mit Registerkarten enthält die Knotentypen: **Analysatoren** (nach Abschnitten gruppiert), **Code** (der Typ `rhai` und seine Codeausschnitte) sowie **Ergebnisse** (Diagramm-Senken und **In Datei exportieren**). Knoten sind Port-zu-Port verbunden; jeder Port überträgt eine Familie, und eine Diagramm-Senke lehnt eine inkompatible Familie ab.
-- Die Bleistift-Schaltfläche eines Rhai-Knotens öffnet dessen Registerkarte **Rhai-Code**: Bearbeiten Sie das Skript, klicken Sie auf die Schaltfläche **Ausführen** und lesen Sie die erfasste `print`-Ausgabe in der **Konsole** darunter ab. Auf der Karte werden die Ports pro Knoten deklariert, und eine `.rhai`-Datei kann das Inline-Skript ersetzen.
-- **Ausführen** berechnet den Graphen, öffnet jedoch keine Diagramme. Jeder Diagramm-Empfänger ist ein benannter Eintrag im Abschnitt **Ergebnisse** der Seitenleiste „Graphen“ – oder **Diagramm öffnen** am Knoten – und wird auf Ihre Anforderung hin geöffnet.
-
-Der Graph wird zusammen mit dem Rest des Durchlaufs in der Datei `.heyl` gespeichert, und DOT ist derselbe Graph für einen Agenten (`get_graph`, `set_analysis_graph`, `run_analysis_graph`).
 
 ## Der Film von Mark
 
@@ -149,7 +139,6 @@ Der Graph wird zusammen mit dem Rest des Durchlaufs in der Datei `.heyl` gespeic
 | 2:15 | Überprüfen Sie die Übereinstimmung hinsichtlich Pegel, Helligkeit und Tonhöhe |
 | 2:42 | Anhören, Transport, Tastenkombinationen, die Befehlspalette |
 | 3:17 | Vergleichen Sie die Daten, exportieren Sie sie, exportieren Sie die Audiodatei und speichern Sie das Projekt. |
-| 3:51 | Erstellen Sie das Analyse-Diagramm: Knoten, die Registerkarten-Palette, die Rhai-Code-Registerkarte und ein Ergebnis |
 
 ## Fortgeschritten – die Schlüssel, die dieser Durchlauf verwendet
 
@@ -183,7 +172,7 @@ export_analysis    { tool: "spectrum", format: "json", path: "out/spectrum.json"
 save_project       { path: "pass.heyl" }
 ```
 
-Ein Agent erhält dasselbe Fenster, dieselben Einstellungen und dieselben Zahlen – und er sollte das von ihm gemessene Fenster melden, da eine Messung ohne das zugehörige Fenster kein Nachweis ist. Die Referenz für die gesamte Oberfläche ist [die Agentenfähigkeit](audio-analysis/SKILL.md).
+Ein Agent erhält dasselbe Fenster, dieselben Einstellungen und dieselben Zahlen – und er sollte das von ihm gemessene Fenster melden, da eine Messung ohne das zugehörige Fenster keinen Beweis darstellt. Die Referenz für die gesamte Oberfläche ist [die Agentenkompetenz](audio-analysis/SKILL.md).
 
 ## Über die Befehlszeile
 
@@ -214,6 +203,5 @@ Die Wiedergabe und das Diagrammbild verbleiben in der App: Ein Batch darf nicht 
 | Die `.heyl`-Datei, Rückgängig, jeder Export | [009](009_projects.md) |
 | Themen, Aktualisierungen, das Protokoll | [010](010_appearance_and_log.md) |
 | Wenn etwas schiefgeht | [011](011_errors.md) |
-| Analyzer-, Rhai- und Diagrammknoten in einem typisierten Graphen | [014](014_analysis-graphs.md) |
 
 Zurück zum [Handbuch-Index](README.md)

@@ -1,7 +1,7 @@
 ---
 slug: 014-analysis-graphs
 locale: de
-sourceCommit: 58098e1
+sourceCommit: 323fbd2
 status: machine-translated
 ---
 
@@ -27,8 +27,8 @@ status: machine-translated
 Ein `rhai`-Knoten ist die isolierte Transformationsschicht: Er filtert, formt um und leitet Werte aus den Ergebnissen des Analysators ab. Seine Karte verwaltet die Anschlüsse und öffnet die Registerkarte „Code“.
 
 - **Ports** befinden sich auf der Karte. Fügen Sie **Eingänge** hinzu, benennen Sie diese um und entfernen Sie sie; fügen Sie **Ausgänge** hinzu, benennen Sie diese um und entfernen Sie sie, wobei Sie für jeden Ausgang die **Familie** und die **Achse** auswählen. Die Reihenfolge der Eingänge entspricht der Parameterreihenfolge des Skripts; die Indizes der Ausgangsports folgen der alphabetischen Reihenfolge ihrer Namen.
-- **Bearbeiten** (die Bleistift-Schaltfläche) öffnet die Registerkarte **Rhai-Code** des Knotens in der Workbench. Dort befindet sich ein Editor in voller Höhe, der die deklarierten Eingangsports als Vervollständigungsvorschläge anbietet, eine eigene **Ausführen**-Schaltfläche, einen Link zu den **Rhai-Dokumenten** unter [`https://rhai.rs/book/`](https://rhai.rs/book/) sowie die **Konsole** darunter.
-- **Skriptdatei.** Ein Knoten führt standardmäßig ein Inline-`script` aus. Über die Ordnerschaltfläche wird stattdessen eine `.rhai`-Datei ausgewählt (relativ zum Projektverzeichnis); nur ein dateibasierter Knoten zeigt das Dateifeld mit Schaltflächen zum Durchsuchen oder zur Rückkehr zu einem Inline-Skript an. `script` und `scriptFile` schließen sich gegenseitig aus.
+- **Bearbeiten** (die Bleistift-Schaltfläche) öffnet die Registerkarte **Rhai-Code** des Knotens in der Workbench. Dort befindet sich ein Editor in voller Höhe, der die deklarierten Eingangsports als Vervollständigungsvorschläge anbietet, sowie eine eigene **Ausführen**-Schaltfläche, einen Link zu den **Rhai-Dokumenten** unter [`https://rhai.rs/book/`](https://rhai.rs/book/) und die **Konsole** darunter.
+- **Skriptdatei.** Ein Knoten führt standardmäßig ein Inline-`script` aus. Über die Ordner-Schaltfläche wird stattdessen eine `.rhai`-Datei ausgewählt (relativ zum Projektverzeichnis); nur ein dateibasierter Knoten zeigt das Dateifeld mit Schaltflächen zum Durchsuchen oder zur Rückkehr zu einem Inline-Skript an. `script` und `scriptFile` schließen sich gegenseitig aus.
 - **Ausführung und Konsole.** Die Ausgabe von `print` und `debug` wird erfasst (begrenzt) und mit der Ausführung zurückgegeben: Die **Konsole** auf der Registerkarte „Code“ zeigt jede Zeile an, und die Knoten-Karte zeigt die letzte Zeile an.
 - **Sandbox.** Die Engine deaktiviert `import` und `eval` und registriert keine Host-Funktionen – ein Skript kann keine Dateien lesen. Für jeden Durchlauf gelten Begrenzungen hinsichtlich Operationen, Tiefe, Zeichenketten, Arrays und Maps. Zusätzlich zum Sprachkern stehen die mitgelieferten Pakete **rhai-sci** (Statistik und lineare Algebra) und **rhai-rand** (Zufallszahlen) zur Verfügung. Die eingeschränkte Teilmenge, die Regeln für Einstiegsfunktionen und die zulässige Rückgabestruktur pro Familie sind in der Fähigkeit `rhai` enthalten: [`.agents/skills/rhai/SKILL.md`](https://github.com/anvlkv/hey-listen/blob/main/.agents/skills/rhai/SKILL.md).
 
@@ -39,16 +39,16 @@ Ein `rhai`-Knoten ist die isolierte Transformationsschicht: Er filtert, formt um
 
 ## Fortgeschritten – Formatierung, Text und Speichern
 
-**Parameter der Analysierknoten.** Jeder Analysierknoten enthält neben seinen eigenen Tool-Optionen: `start` / `end` (Quellsekunden; bei leerem Wert wird das Projektfenster verwendet), die gemeinsamen Parameter (`fftSize`, `hop` als Bruchteil von `fftSize`, `randomizedOverlap`, `windowFn`, `channel`, `resampleTo`, `freqMinHz`, `freqMaxHz`) sowie die Formungsparameter, die ein MCP-Aufruf `run_analysis` benötigt:
+**Parameter der Analysierknoten.** Jeder Analysierknoten enthält neben seinen eigenen Tool-Optionen: `start` / `end` (Quellzeit in Sekunden; bei leerem Wert wird das Projektfenster verwendet), die gemeinsamen Parameter (`fftSize`, `hop` als Bruchteil von `fftSize`, `randomizedOverlap`, `windowFn`, `channel`, `resampleTo`, `freqMinHz`, `freqMaxHz`) sowie die Formungsparameter, die ein MCP-Aufruf `run_analysis` benötigt:
 
 - **Nur Zusammenfassung** (`summaryOnly`) speist die kanonische Zusammenfassungs-Map anstelle von Daten.
-- **Include data** (`includeData`) gibt die Rohergebnis-Arrays anstelle der kompakten Vorschau zurück. Diese Option ist standardmäßig deaktiviert, sodass ein Rhai-Knoten, der mit einem Analysator gespeist wird, Statistiken und keine Arrays sieht – aktivieren Sie sie (und stellen Sie **Max points** ein, um die Daten zu verdünnen), bevor ein Skript `magDb` oder `values` liest.
+- **Include data** (`includeData`) gibt die Rohdaten-Arrays anstelle der kompakten Vorschau zurück. Diese Option ist standardmäßig deaktiviert, sodass ein Rhai-Knoten, der mit einem Analysator gespeist wird, Statistiken und keine Arrays sieht – aktivieren Sie sie (und stellen Sie **Max points** ein, um die Daten zu verdünnen), bevor ein Skript `magDb` oder `values` liest.
 - **Max-Punkte** (`maxPoints`) reduziert Reihen und Matrix-Arrays, wenn Daten enthalten sind.
 - **Achse** (`array` oder `compact`) bezeichnet eine einheitliche Zeitachse als „jedes Mal“ oder als `{ start, hop, length, end }`.
 
-**Rhai-Werte.** Das geformte Ergebnis eines Analysators wird als einfache Rhai-Map oder als Array zurückgegeben; eine nicht verbundene Eingabe wird als Einheit `()` zurückgegeben. Eine Ausgabe gibt den Wert direkt zurück; mehrere Ausgänge geben eine Map zurück, deren Schlüssel die Portnamen sind. Der zurückgegebene Wert wird strukturell anhand der deklarierten Familie überprüft.
+**Rhai-Werte.** Das geformte Ergebnis eines Analysators wird als einfache Rhai-Map oder -Array zurückgegeben; eine nicht verbundene Eingabe wird als Einheit `()` zurückgegeben. Eine Ausgabe gibt den Wert direkt zurück; mehrere Ausgänge geben eine Map zurück, deren Schlüssel die Portnamen sind. Der zurückgegebene Wert wird strukturell anhand der deklarierten Familie überprüft.
 
-**DOT und die Projektdatei.** Der Graph ist Teil des Projektinhalts: Er wird in der `.heyl`-Datei (`LAYOUT.graphs.analysis`) zusammen mit seinen Knotenpositionen gespeichert, und die Schritte zum Rückgängigmachen und Wiederherstellen seiner Bearbeitungen werden zusammen mit dem Rest des Projekts gespeichert. DOT ist die kanonische Textform für den Austausch und für einen Agenten: `get_graph { graph: "analysis" }` liest sie ein und `set_analysis_graph` sendet einen bearbeiteten Graphen zurück. Im Gegensatz zu „Filter“ und „Synth“ verfügt der Analyse-Editor über keine eigene Schaltfläche zum Importieren bzw. Exportieren von DOT. Die Beschriftung eines Knotens mit mehreren Anschlüssen muss dessen Anschlüsse in der Reihenfolge „Eingänge, dann Ausgänge“ auflisten, und ein mit einem Himmelsrichtungsbuchstaben beginnender Anschlussname muss in Anführungszeichen gesetzt werden; übernehmen Sie das Grundgerüst aus `get_node`, anstatt zu raten.
+**DOT und die Projektdatei.** Der Graph ist Teil des Projektinhalts: Er wird in der `.heyl`-Datei (`LAYOUT.graphs.analysis`) zusammen mit seinen Knotenpositionen gespeichert, ebenso wie die Schritte zum Rückgängigmachen und Wiederherstellen der Bearbeitungen, zusammen mit dem Rest des Projekts. DOT ist die kanonische Textform für den Austausch und für einen Agenten: `get_graph { graph: "analysis" }` liest sie ein und `set_analysis_graph` sendet einen bearbeiteten Graphen zurück. Im Gegensatz zu „Filter“ und „Synth“ verfügt der Analyse-Editor über keine eigene Schaltfläche zum Importieren bzw. Exportieren von DOT. Die Beschriftung eines Knotens mit mehreren Anschlüssen muss dessen Anschlüsse in der Reihenfolge „Eingänge, dann Ausgänge“ auflisten, und ein mit einem Himmelsrichtungsbuchstaben beginnender Anschlussname muss in Anführungszeichen gesetzt werden; übernehmen Sie das Grundgerüst aus `get_node`, anstatt zu raten.
 
 **Installieren Sie die Agent-Skills.** Im Popover **MCP** der Symbolleiste kopiert die Option **Skills installieren** die gebündelten Skills `audio-analysis` und `rhai` in einen von Ihnen ausgewählten Ordner, sodass Ihr Agent über denselben Katalog, dieselben DOT-Konventionen und denselben Rhai-Vertrag verfügt, wie in diesem Kapitel beschrieben.
 
@@ -64,9 +64,9 @@ run_analysis_graph { graphFile: "graph.dot", includeData: true, maxPoints: 256 }
 ```
 
 - `get_graph` gibt DOT, das strukturierte `spec` und den Editor `layout` (in der App) zurück. `set_analysis_graph` validiert bei der Installation Typen, Parameter, Ports und Kantentypen, sodass ein ungültiger Graph abgelehnt wird, bevor irgendetwas berechnet wird.
-- `run_analysis_graph` beantwortet `{ graph, window, params, nodes, rhai, visualizers, exports }`. `nodes` ordnet jede Analysator-ID ihrer Zusammenfassung (und, auf Anfrage, ihrem Ergebnis) zu, `rhai` ordnet jede Knoten-ID ihren Ports und dem erfassten `console` zu, `visualizers` ordnet jede Senken-ID ihrem Wert zu und `exports` meldet den Pfad, das Format und die Byte-Anzahl jedes Exports.
+- `run_analysis_graph` beantwortet `{ graph, window, params, nodes, rhai, visualizers, exports }`. `nodes` ordnet jede Analysator-ID ihrer Zusammenfassung (und, auf Anfrage, ihrem Ergebnis) zu, `rhai` ordnet jede Knoten-ID ihren Ports und dem erfassten `console` zu, `visualizers` ordnet jede Senken-ID ihrem Wert zu und `exports` meldet den Pfad, das Format und die Byte jedes Exports.
 - Die Aufrufparameter `summaryOnly` / `includeData` / `maxPoints` / `axis` begrenzen die Antwort, unabhängig von der jeweiligen Formgebung der einzelnen Knoten. Auf der Bridge werden beim Ausführen eines installierten Graphen dessen Diagramme ebenfalls im Fenster angezeigt; ein einmaliger `graph`-Aufruf berührt keine Registerkarten.
-- Verwenden Sie vorzugsweise `graphFile` für einen mehrzeiligen DOT-Graphen: Ein JSON-String-Argument kann seine Zeilenumbrüche verlieren, bevor der Parser es verarbeitet.
+- Verwenden Sie für einen mehrzeiligen DOT-Graphen vorzugsweise `graphFile`: Bei einem JSON-String-Argument können die Zeilenumbrüche verloren gehen, bevor der Parser es verarbeitet.
 
 Der vollständige Überblick – Knotentypen, Regeln für Ports und Datensatzbezeichnungen, die Hüllkurve und die Fallstricke – finden Sie in der Agent-Referenz: [Steuerung der Analyse-Engine](audio-analysis/SKILL.md), [Analysegraphen](audio-analysis/analysis-graphs.md), [MCP-Server](audio-analysis/mcp.md) und [Filter- und Synth-Graphen](audio-analysis/graphs.md) für die gemeinsamen DOT-Konventionen.
 
@@ -76,6 +76,6 @@ Die Batch-CLI verfügt noch nicht über einen Befehl für Analysegraphen: `hey-l
 
 ## Wo dies angebracht ist
 
-Der Analyse-Graph verwendet dieselben Analysatoren, dasselbe Fenster und dieselben gemeinsamen Parameter wie der Rest der App – siehe [Messen, was das Fenster enthält](005_analyzers.md) und [Eine Analyse von Anfang bis Ende durchführen](012_tutorial.md). Informationen zu den Audio-Graphen finden Sie unter [Den Klang gestalten](004_graphs.md).
+Der Analyse-Graph verwendet dieselben Analysatoren, dasselbe Fenster und dieselben gemeinsamen Parameter wie der Rest der App – siehe [Messen Sie, was das Fenster enthält](005_analyzers.md), [Führen Sie eine End-to-End-Analyse durch](012_tutorial.md) und [Erweiterte Analyse: Teilen Sie die Bänder auf und stellen Sie den Aufruf grafisch dar](015_advanced_analysis.md) für ein Beispiel. Informationen zu den Audiodiagrammen finden Sie unter [Den Klang gestalten](004_graphs.md).
 
 Zurück zum [Handbuch-Index](README.md)

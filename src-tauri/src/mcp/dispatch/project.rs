@@ -18,13 +18,13 @@ use std::path::Path;
 use serde_json::{json, Map, Value};
 
 use crate::audio::analysis::{canonical_option_key, ToolOptions};
-use crate::audio::analysis_graph::AnalysisGraphSpec;
 use crate::audio::analyzers::ToolId;
 use crate::project::{
     read_project, write_project_atomic, AnalysisSetup, AnalysisWindow, Annotation, SaveProject,
     SourceDescriptor, SourceKind, SourceStorage,
 };
 
+use super::analysis_graph::{analysis_layout, analysis_spec_from_layout};
 use super::args::{default_params, restore_options};
 use super::HeadlessSession;
 
@@ -170,9 +170,8 @@ impl HeadlessSession {
             .get("graphs")
             .and_then(|graphs| graphs.get("analysis"))
             .filter(|value| !value.is_null())
-            .map(|value| serde_json::from_value::<AnalysisGraphSpec>(value.clone()))
-            .transpose()
-            .map_err(|err| format!("invalid LAYOUT.graphs.analysis: {err}"))?;
+            .map(analysis_spec_from_layout)
+            .transpose()?;
         // The loaded project's saved comparisons (M25.C) become the session's snapshots;
         // headless has no compare view, but a later save keeps them.
         self.state.replace_saved_comparisons(loaded.compare.clone());
@@ -249,7 +248,7 @@ impl HeadlessSession {
     /// The `LAYOUT.graphs` map: the installed analysis graph when there is one.
     fn layout_graphs(&self) -> Value {
         match &self.analysis {
-            Some(spec) => json!({ "analysis": spec }),
+            Some(spec) => json!({ "analysis": analysis_layout(spec) }),
             None => json!({}),
         }
     }

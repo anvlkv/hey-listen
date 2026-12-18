@@ -13,10 +13,11 @@ export interface DocNavItem {
 }
 
 /**
- * The capstone pass (`012_tutorial.md`) walks the whole window in order, so the sidebar
- * lists it under **Tutorials** instead of among the chapters that each own one region.
+ * The tutorials (`012_tutorial.md`, `015_advanced_analysis.md`) walk the whole window or a
+ * whole advanced case in order, so the sidebar lists them under **Tutorials** instead of
+ * among the chapters that each own one region.
  */
-export const TUTORIAL_ID = "012-tutorial";
+export const TUTORIAL_IDS = ["012-tutorial", "015-advanced-analysis"] as const;
 
 /** The manual's title is its first H1 (front matter carries slug/locale/status only). */
 export function titleFromBody(body?: string): string {
@@ -37,7 +38,7 @@ function navTitle(id: string, body?: string): string {
 /** Which sidebar section a page belongs to. */
 function groupOf(slug: string): DocNavItem["group"] {
   if (slug.startsWith("audio-analysis/")) return "agent";
-  return slug === TUTORIAL_ID ? "tutorial" : "manual";
+  return (TUTORIAL_IDS as readonly string[]).includes(slug) ? "tutorial" : "manual";
 }
 
 /** An entry id is `<locale>/<slug>`; the slug is what the URL carries. */
@@ -65,7 +66,27 @@ export async function manualSourceLocale(locale: AppLocale): Promise<AppLocale> 
 /** All manual entries backing `locale`, falling back to English when untranslated. */
 export async function getManualEntries(locale: AppLocale) {
   const source = await manualSourceLocale(locale);
-  return getCollection("docs", (entry) => entry.id.startsWith(`${source}/`));
+  if (source === locale && locale === defaultLocale) {
+    return getCollection("docs", (entry) => entry.id.startsWith(`${locale}/`));
+  }
+  const english = await getCollection("docs", (entry) =>
+    entry.id.startsWith(`${defaultLocale}/`),
+  );
+  if (source === defaultLocale) return english;
+  // A chapter a locale has not translated yet falls back to its English source while the
+  // rest of the tree stays translated; the English tree fixes the chapter order.
+  const translated = await getCollection("docs", (entry) => entry.id.startsWith(`${locale}/`));
+  const local = new Map(translated.map((entry) => [slugOf(entry.id), entry]));
+  const used = new Set<string>();
+  const entries = english.map((entry) => {
+    const slug = slugOf(entry.id);
+    used.add(slug);
+    return local.get(slug) ?? entry;
+  });
+  for (const [slug, entry] of local) {
+    if (!used.has(slug)) entries.push(entry);
+  }
+  return entries;
 }
 
 export async function getDocNav(locale: AppLocale): Promise<DocNavItem[]> {

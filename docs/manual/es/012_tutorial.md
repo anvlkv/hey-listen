@@ -1,15 +1,15 @@
 ---
 slug: 012-tutorial
 locale: es
-sourceCommit: 58098e1
+sourceCommit: 323fbd2
 status: machine-translated
 ---
 
 # 012 — Realice un análisis de principio a fin
 
-**En resumen.** Cada uno de los capítulos aborda una zona de la ventana. Este capítulo los ordena de la siguiente manera: una grabación, una pregunta, una pasada —describa de qué se trata el sonido, delimite la parte relevante, caracterícela, compruebe el bucle con más de una herramienta, anote las pruebas, escuche, compare y extraiga los datos—.
+**En resumen.** Cada uno de los capítulos aborda una zona de la ventana. Este capítulo los ordena: una grabación, una pregunta, una pasada —describa de qué se trata el sonido, delimite la parte relevante, caracterícela, compruebe el bucle con más de una herramienta, anote las pruebas, escuche, compare y extraiga los datos—.
 
-Se trata de la versión escrita del vídeo anterior, y cada pantalla que aparece en él se ha grabado desde la aplicación. Siga estos pasos en el proyecto de ejemplo y los números de una imagen coincidirán con los de la siguiente.
+Se trata de la versión escrita del vídeo de cuatro minutos anterior, y cada pantalla que aparece en él se ha grabado desde la aplicación. Siga estos pasos en el proyecto de ejemplo y los números de una imagen coincidirán con los de la siguiente.
 
 ![La ventana de análisis del ejemplo, medida mediante el espectro](../assets/005-spectrum.png)
 
@@ -19,13 +19,13 @@ Cinco pasos, que se repiten hasta que se responda a la pregunta:
 
 | Mover | Pregunta a la que responde | Donde |
 | --- | --- | --- |
-| **Pregunte** | ¿Qué es lo que debo escuchar? | su propia mente, entonces [003](003_timeline.md) |
+| **Pregunte** | ¿Qué es lo que debo escuchar? | su propia mente, luego [003](003_timeline.md) |
 | **Enmarcar** | ¿Qué parte de la grabación constituye la pregunta? | la ventana de análisis |
 | **Medir** | ¿Qué indican los números sobre esa parte? | los analizadores |
 | **Comprobar** | ¿Coinciden dos lecturas independientes? | una segunda herramienta y, a continuación, su oído |
 | **Mantenga** | ¿Qué quiero poder mostrar más adelante? | anotaciones, el proyecto, una exportación |
 
-Un análisis no es un proceso lineal: una comprobación que falla le hace volver atrás para enmarcar una ventana diferente, y un encuadre que no puede defender le hace volver atrás para plantear una pregunta más concreta.
+Un análisis no es un proceso lineal: una comprobación que falla le devuelve a definir una ventana diferente, y una definición que no puede defender le devuelve a plantear una pregunta más concreta.
 
 ## 1. Describa de qué sonido se trata
 
@@ -35,7 +35,7 @@ Dos factores determinan el significado del resto de los números. La frecuencia 
 
 ## 2. Plantee la pregunta
 
-La línea de tiempo contiene la grabación completa; la banda sombreada es la **ventana de análisis**, y es la única parte que cualquier herramienta puede medir ([003](003_timeline.md)).
+La línea de tiempo contiene la grabación completa; la franja sombreada es la **ventana de análisis**, y es la única parte que cualquier herramienta puede medir ([003](003_timeline.md)).
 
 ![La línea de tiempo, la ventana y la barra de canales](../assets/003-timeline.png)
 
@@ -45,7 +45,7 @@ La línea de tiempo contiene la grabación completa; la banda sombreada es la **
 
 El ejemplo de la película abarca **1:00.00 → 1:31.20**: un bucle de 31,2 segundos de un preludio de Grieg. Lo suficientemente breve como para escucharlo dos veces, lo suficientemente largo como para contener una frase.
 
-**El zoom no equivale a un encuadre.** Desplácese para hacer zoom, pulse `0` para ajustar la fuente y `Z` para ajustar el zoom a la ventana. El zoom cambia lo que ve, nunca lo que se mide.
+**El zoom no equivale a un encuadre.** Desplácese para hacer zoom, pulse `0` para ajustar la fuente y `Z` para hacer zoom a la ventana. El zoom cambia lo que ve, nunca lo que se mide.
 
 ## 3. Caracterícelo
 
@@ -59,7 +59,7 @@ Empiece por lo general y luego vaya concretando. Cada una de estas respuestas ab
 | *Tono (pYIN)* | Lo fundamental en una sola línea | En el caso de los acordes densos, en su mayoría no indica ningún tono |
 | *Tempo* / *Inicios* | el pulso y dónde se producen los ataques | Lea el nivel de confianza antes del número |
 
-Abra una herramienta de la sección en la barra de actividades o busque en la barra lateral por palabra clave —«brillo» encuentra *centroide espectral*. Una herramienta se abre una sola vez: al hacer clic en ella de nuevo, se activa su pestaña.
+Abra una herramienta de la sección en la barra de actividades o busque en la barra lateral por palabra clave: «brillo» encuentra *centroide espectral*. Una herramienta se abre una sola vez: al hacer clic en ella de nuevo, se activa su pestaña.
 
 **Lea primero la línea que aparece debajo del título del gráfico.** En ella se indican el pico, los ajustes realmente utilizados y el recuento de fotogramas. Si estos datos no se corresponden con lo que esperaba, el gráfico aún no responde a su pregunta.
 
@@ -109,33 +109,23 @@ Los números reducen el número de candidatos; el oído decide ([008](008_previe
 - Reduzca la velocidad en la ventana emergente de velocidad: la escala es logarítmica, y la velocidad cambia lo que se oye, nunca lo que se mide.
 - El indicador de reproducción compartido se dibuja en cada gráfico basado en el tiempo, de modo que un momento que se escucha es un momento que se puede leer.
 
-Si un bucle supera las tres comprobaciones de continuidad y suena ininterrumpido, se trata de un bucle. Si se detecta un clic, vuelva al paso 4 con una ventana más estrecha.
+Si un bucle supera las tres comprobaciones de continuidad y suena continuo, se trata de un bucle. Si se oye un chasquido, vuelva al paso 4 con una ventana más estrecha.
 
-## 7. Controle el proceso mediante el teclado
+## 7. Controlo con el teclado
 
-Cada comando tiene una combinación de teclas. `?` abre **Atajos de teclado**, que enumera cada comando por categoría con su asignación actual; una reasignación surte efecto de inmediato, y una combinación de teclas ya utilizada en un ámbito que se solapa se rechaza en lugar de ser «robada» en silencio.
+Cada comando tiene una combinación de teclas. `?` abre **Atajos de teclado**, que enumera cada comando por categoría con su asignación actual; una reasignación surte efecto de inmediato, y una combinación de teclas ya utilizada en un ámbito superpuesto se rechaza en lugar de ser «robada» en silencio.
 
 `Cmd/Ctrl+K` abre la paleta de comandos: todos los comandos, incluidas las herramientas que aún no haya abierto, se ejecutan desde una sola búsqueda.
 
 ## 8. Comparar, exportar, conservar
 
-**Comparar.** Una comparación consiste en aplicar el mismo analizador a dos **proyectos**, cada uno con su propia ventana, filtro y opciones ([007](007_compare.md)). Abra la segunda grabación en su propia ventana y, a continuación, haga clic con el botón derecho del ratón en la pestaña del analizador → **Comparar con…**. Lea primero la insignia: cuando indique **Alineado** y la barra de avisos esté en silencio, la diferencia (delta) es una diferencia en el sonido. Cuando las cuadrículas difieren, los filtros difieren o las ventanas apenas se solapan, se trata únicamente de un indicador.
+**Comparar.** Una comparación consiste en aplicar el mismo analizador a dos **proyectos**, cada uno con su propia ventana, filtro y opciones ([007](007_compare.md)). Abra la segunda grabación en su propia ventana y, a continuación, haga clic con el botón derecho del ratón en la pestaña del analizador → **Comparar con…**. Lea primero la insignia: cuando indique **Alineado** y la barra de avisos esté en silencio, la diferencia es una variación en el sonido. Cuando las cuadrículas difieren, los filtros difieren o las ventanas apenas se solapan, se trata únicamente de un indicador.
 
 ![Una comparación, con sus diferencias y sus salvedades](../assets/007-compare.png)
 
-**Exporte la evidencia.** Cada pestaña del analizador exporta *JSON* (una envoltura autodescriptiva), *CSV* (una matriz más un archivo adjunto de metadatos), el gráfico como *PNG* o **Exportar todos los análisis abiertos** a una sola carpeta ([009](009_projects.md)). La pestaña de actividad **Exportar** guarda la propia ventana de análisis —Formato, Profundidad, Canales y, opcionalmente, a través del gráfico de filtros— y nunca modifica la fuente, el conmutador ni la ventana.
+**Exporte la evidencia.** Cada pestaña del analizador exporta *JSON* (una envoltura autodescriptiva), *CSV* (una matriz más un archivo adjunto de metadatos), el gráfico como *PNG* o **Exportar todos los análisis abiertos** a una sola carpeta ([009](009_projects.md)). La pestaña de actividad **Exportar** guarda la propia ventana de análisis —Formato, Profundidad, Canales, opcionalmente a través del gráfico de filtros— y nunca modifica la fuente, el conmutador ni la ventana.
 
 **Conserve el proyecto.** `Cmd/Ctrl+S` genera un archivo `.heyl`: la fuente y su modo de almacenamiento, los gráficos, los parámetros y las opciones específicas de cada herramienta, la ventana, las anotaciones, las pestañas abiertas y cualquier comparación guardada. Ábralo más tarde y la sesión estará tal y como la dejó.
-
-## 9. Redacte el análisis
-
-Cuando una pregunta requiera más de una lectura a la vez, coloque las herramientas en un **gráfico de análisis** ([014](014_analysis-graphs.md)). Abra **Gráficos → Gráfico de análisis**: el ejemplo predeterminado es un analizador de *espectro* que alimenta una transformada de Rhai, la cual a su vez alimenta un *gráfico de espectro*.
-
-- La única paleta con pestañas contiene los tipos de nodos: **Analizadores** (agrupados por sección), **Código** (el tipo `rhai` y sus fragmentos) y **Resultados** (destinos de gráficos y **Exportar a archivo**). Los nodos se conectan puerto a puerto; cada puerto lleva una familia, y un destino de gráfico rechaza uno incompatible.
-- El botón del lápiz de un nodo Rhai abre su pestaña **Código Rhai**: edite el script, pulse su propio botón **Ejecutar** y lea la salida `print` capturada en la **Consola** situada más abajo. En la ficha, los puertos se declaran por nodo, y un archivo `.rhai` puede sustituir al script en línea.
-- **Ejecutar** calcula el gráfico, pero no abre los diagramas. Cada destino de diagrama es una entrada con nombre en la sección **Resultados** de la barra lateral de gráficos —o en **Abrir diagrama** en el nodo— y se abre cuando usted lo solicite.
-
-El gráfico se guarda en el archivo `.heyl` junto con el resto de la pasada, y DOT es el mismo gráfico para un agente (`get_graph`, `set_analysis_graph`, `run_analysis_graph`).
 
 ## La película, de Mark
 
@@ -149,7 +139,6 @@ El gráfico se guarda en el archivo `.heyl` junto con el resto de la pasada, y D
 | 2:15 | Compruebe la transición en cuanto a nivel, brillo y tono |
 | 2:42 | Escuchar, transportar, atajos, la paleta de comandos |
 | 3:17 | Compare, exporte los datos, exporte el audio y guarde el proyecto |
-| 3:51 | Elabore el gráfico de análisis: nodos, la paleta con pestañas, la pestaña de código Rhai y un resultado |
 
 ## Avanzado: las claves que utiliza esta pasada
 
@@ -214,6 +203,5 @@ La reproducción y la imagen del gráfico permanecen en la aplicación: un lote 
 | El archivo `.heyl`, deshacer, cada exportación | [009](009_projects.md) |
 | Temas, actualizaciones, el registro | [010](010_appearance_and_log.md) |
 | Cuando algo sale mal | [011](011_errors.md) |
-| Nodos «Analyzer», «Rhai» y «chart» en un grafo tipado | [014](014_analysis-graphs.md) |
 
 Volver al [índice del manual](README.md)

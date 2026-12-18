@@ -2,16 +2,12 @@ import type React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { MONO, OVERLAY, SANS } from "../hero/theme";
 
-/** The lines the close card recaps — the arc of one analysis, in order. */
-const RECAP = [
-  ["Characterise", "spectrum, spectrogram, loudness, pitch, tempo"],
-  ["Frame", "set the analysis window, then step through candidates"],
-  ["Prove", "check the seam on level, brightness and pitch"],
-  ["Keep", "annotate the evidence, then export or save the project"],
-];
-
 /** The tutorial's closing card: what the film asked you to remember. */
-export const CloseCard: React.FC<{ durationInFrames: number }> = ({ durationInFrames }) => {
+export const CloseCard: React.FC<{
+  durationInFrames: number;
+  /** The lines to recap, each `[verb, rest]` (the basic pass's arc by default). */
+  recap: [string, string][];
+}> = ({ durationInFrames, recap }) => {
   const frame = useCurrentFrame();
   const opacity = interpolate(
     frame,
@@ -58,7 +54,7 @@ export const CloseCard: React.FC<{ durationInFrames: number }> = ({ durationInFr
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20, marginTop: 40 }}>
-          {RECAP.map(([verb, rest]) => (
+          {recap.map(([verb, rest]) => (
             <div key={verb} style={{ display: "flex", alignItems: "baseline", gap: 22 }}>
               <span
                 style={{

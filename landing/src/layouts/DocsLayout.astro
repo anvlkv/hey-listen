@@ -7,7 +7,7 @@ import { tl } from "../i18n/ui";
 import type { DocNavItem } from "../lib/docs";
 import { chapterNumber } from "../lib/docs";
 import { localeHref } from "../lib/i18n";
-import { chapterFilm, tutorialFilm } from "../lib/videos";
+import { chapterFilm, tutorialFilms } from "../lib/videos";
 
 interface Heading {
   depth: number;
@@ -60,7 +60,7 @@ const Layout = help ? HelpLayout : BaseLayout;
  */
 const film = help ? undefined : chapterFilm(chapterNumber(current));
 /** The capstone chapter plays the one longer film, so it is labelled as a tutorial. */
-const filmLabel = film === tutorialFilm ? tl(locale, "docs.videoTutorial") : undefined;
+const filmLabel = film && tutorialFilms.includes(film) ? tl(locale, "docs.videoTutorial") : undefined;
 ---
 
 <Layout

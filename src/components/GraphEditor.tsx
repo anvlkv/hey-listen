@@ -1,5 +1,5 @@
 import "@dschz/solid-flow/styles";
-import { createEffect, createMemo, createSignal, type JSX } from "solid-js";
+import { createEffect, createMemo, createSignal, Show, untrack, type JSX } from "solid-js";
 import { Background, Controls, MiniMap, SolidFlow, type NodeTypes } from "@dschz/solid-flow";
 import { surplusAnchors, withDeletable } from "../lib/graph/deletable";
 import { nodeKind, paletteFor, type GraphScope, type NodeKindDef } from "../lib/graph";
@@ -65,14 +65,17 @@ const flowStyle = () => themeFlow() as JSX.CSSProperties;
  * the audio filter/synth/subsystem graphs keep the fundsp editor below untouched.
  */
 export default function GraphEditor(props: { graph: GraphScope; children?: JSX.Element }) {
-  // Each tab mounts one GraphEditor with a fixed scope, so the shape choice is once.
-  if (props.graph === "analysis") {
-    return <AnalysisGraphEditor>{props.children}</AnalysisGraphEditor>;
-  }
   return (
-    <FundspGraphEditor graph={props.graph as Exclude<GraphScope, "analysis">}>
-      {props.children}
-    </FundspGraphEditor>
+    <Show
+      when={props.graph === "analysis"}
+      fallback={
+        <FundspGraphEditor graph={props.graph as Exclude<GraphScope, "analysis">}>
+          {props.children}
+        </FundspGraphEditor>
+      }
+    >
+      <AnalysisGraphEditor>{props.children}</AnalysisGraphEditor>
+    </Show>
   );
 }
 
@@ -181,8 +184,10 @@ function FundspGraphEditor(props: {
   function autoLayout() {
     const api = flow;
     if (!api) return;
+    // A one-shot read in the click handler; the callback is not a reactive scope.
+    const graph = untrack(() => props.graph);
     autoLayoutFlow(api, handle().nodes, handle().edges, (positions) =>
-      setNodesPositions(props.graph, positions),
+      setNodesPositions(graph, positions),
     );
   }
 

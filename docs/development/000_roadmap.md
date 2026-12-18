@@ -151,8 +151,10 @@ The 31.2 s landing hero: a captured session cut to the Grieg loop, with beat cap
 ## M35.B — Video how-to guide ✅
 Every manual chapter replayed as its own narrated interaction film, embedded above the chapter text.
 
-## M35.C — The end-to-end analysis tutorial ✅
-A four-minute end-to-end analysis film, tied to the capstone chapter.
+## M35.C — The end-to-end analysis tutorials ✅
+A four-minute end-to-end analysis film, tied to the capstone chapter, plus a second
+advanced-analysis tutorial (`tutorial-advanced`) on the bird recording: a multi-output
+filter and an analysis graph, tied to chapter `015`.
 
 ## M36 — Informative, telling charts ✅
 Charts that are truthful, linked and legible.
@@ -273,4 +275,6 @@ Theme retune, bundled `rhai-sci`/`rhai-rand`, categorized snippets and an empty 
 WebdriverIO spec `e2e/specs/s5-analysis-graph.spec.ts` across the changed surfaces.
 
 ### M48.N — Docs + tutorial ✅
-Manual chapter `014_analysis-graphs.md` and the tutorial act, plus README/agent-reference updates. English-only; localisation deferred.
+Manual chapter `014_analysis-graphs.md` with its own chapter film, the advanced-analysis
+tutorial chapter and film (`015_advanced_analysis.md`, `tutorial-advanced`), plus
+README/agent-reference updates. English-only; localisation deferred.

@@ -16,6 +16,7 @@ app you can open today, one task per chapter.
 | --- | --- |
 | Install Hey Listen, or build it from source | [000](000_install.md) |
 | See one whole analysis, start to finish | [012](012_tutorial.md) |
+| Split bands with a multi-output filter and chart them in a graph | [015](015_advanced_analysis.md) |
 | Find where something happens in a recording | [001](001_shell.md), then [003](003_timeline.md) |
 | Know what a moment sounds like by the numbers | [005](005_analyzers.md) |
 | Clean up or isolate part of the signal | [004](004_graphs.md) |
@@ -65,6 +66,7 @@ number depends on.
 | [012 — Do one analysis, end to end](012_tutorial.md) | The chapters in order: one recording, one question, one pass |
 | [013 — Contribute ideas, issues, and code](013_contributing.md) | Issues, pull requests, and working with an agent |
 | [014 — Compose analyzers, code, and charts](014_analysis-graphs.md) | One typed graph: analyzer nodes, Rhai code, chart and export sinks |
+| [015 — Advanced analysis: split the bands and chart the call](015_advanced_analysis.md) | A real case: a multi-output filter and an analysis graph on a bird recording |
 
 012 is a capstone, not a new region: it walks a single analysis from "what is this
 sound" to "here is the file", and links back to the chapter that owns each step.
@@ -73,9 +75,11 @@ sound" to "here is the file", and links back to the chapter that owns each step.
 
 The chapters that teach the window are also available as a narrated video guide: each is
 replayed against the running app, with captions, keyboard shortcuts and the real cursor. It
-is recorded from the app itself, so it cannot drift from the written page. There is also one
-longer film, [Do one analysis, end to end](012_tutorial.md), which runs the chapters in
-order; it is written out as well, so you can follow it without sound.
+is recorded from the app itself, so it cannot drift from the written page. There are also two
+longer films: [Do one analysis, end to end](012_tutorial.md), which runs the chapters in
+order, and [Split the bands and chart the call](015_advanced_analysis.md), an advanced
+case on a bird recording; both are written out as well, so you can follow them without
+sound.
 
 The examples come from one recording: a Grieg prelude with a 31-second loop framed as the
 analysis window, and the annotations that record why that loop was chosen. When you open

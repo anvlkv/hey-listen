@@ -1,13 +1,13 @@
 ---
 slug: readme
 locale: de
-sourceCommit: 58098e1
+sourceCommit: 323fbd2
 status: machine-translated
 ---
 
 # Hey Listen – Benutzerhandbuch
 
-Hey Listen misst ein Geräusch und speichert das, was Sie dabei lernen, direkt daneben. Dieses Handbuch orientiert sich an der App, die Sie heute öffnen können – eine Aufgabe pro Kapitel.
+Hey Listen misst ein Geräusch und speichert das, was Sie dabei lernen, daneben. Dieses Handbuch orientiert sich an der App, die Sie heute öffnen können – eine Aufgabe pro Kapitel.
 
 ## Beginnen Sie mit der Frage
 
@@ -15,6 +15,7 @@ Hey Listen misst ein Geräusch und speichert das, was Sie dabei lernen, direkt d
 | --- | --- |
 | Installieren Sie Hey Listen oder erstellen Sie es aus dem Quellcode | [000](000_install.md) |
 | Sehen Sie sich eine vollständige Analyse von Anfang bis Ende an | [012](012_tutorial.md) |
+| Teilen Sie Frequenzbänder mit einem Filter mit mehreren Ausgängen auf und stellen Sie sie in einem Diagramm dar | [015](015_advanced_analysis.md) |
 | Finden Sie heraus, an welcher Stelle in einer Aufnahme etwas geschieht | [001](001_shell.md), dann [003](003_timeline.md) |
 | Erfahren Sie anhand der Zahlen, wie sich ein Moment anhört | [005](005_analyzers.md) |
 | Reinigen oder Isolieren eines Teils des Signals | [004](004_graphs.md) |
@@ -29,7 +30,7 @@ Hey Listen misst ein Geräusch und speichert das, was Sie dabei lernen, direkt d
 
 ## Der Aufbau der einzelnen Kapitel
 
-Lesen Sie den Anfang einmal durch; springen Sie anschließend zu dem Abschnitt, den Sie benötigen. Der mittlere Abschnitt ist nach der Aufgabe benannt, die er erfüllt, nicht nach einer festen Phase.
+Lesen Sie den Anfang einmal durch; springen Sie anschließend zu dem Abschnitt, den Sie benötigen. Der mittlere Abschnitt ist nach der Aufgabe benannt, die er abdeckt, nicht nach einer festen Phase.
 
 | Ebene | Was Sie davon haben |
 | --- | --- |
@@ -56,16 +57,17 @@ Der Agent ist ein optionaler externer Mitarbeiter, nicht etwas innerhalb der App
 | [008 – Hören und per Tastatur steuern](008_preview.md) | Transport, Geschwindigkeit, Tastenkombinationen und Neuzuweisung |
 | [009 – Daten speichern, rückgängig machen und exportieren](009_projects.md) | Die `.heyl`-Datei, Rückgängig-Funktion, Export in JSON/CSV/PNG/Audio |
 | [010 – Das Erscheinungsbild ändern, aktualisieren, das Protokoll lesen](010_appearance_and_log.md) | Themen, Updates, die CLI-Installation, das App-Protokoll |
-| [011 – Wenn etwas schiefgeht](011_errors.md) | Wo ein Fehler auftritt und wie Sie wieder zurückgelangen |
+| [011 – Wenn etwas schiefgeht](011_errors.md) | Wo ein Fehler auftritt und wie Sie wieder zurückkommen |
 | [012 – Führen Sie eine Analyse von Anfang bis Ende durch](012_tutorial.md) | Die Kapitel in der Reihenfolge: eine Aufnahme, eine Frage, ein Durchgang |
 | [013 – Ideen, Probleme und Code einbringen](013_contributing.md) | Issues, Pull-Anfragen und die Zusammenarbeit mit einem Agenten |
 | [014 – Analysatoren, Code und Diagramme erstellen](014_analysis-graphs.md) | Ein typisierter Graph: Analysator-Knoten, Rhai-Code, Diagramm und Export-Senken |
+| [015 – Erweiterte Analyse: Frequenzbänder aufteilen und den Anruf grafisch darstellen](015_advanced_analysis.md) | Ein konkretes Beispiel: ein Filter mit mehreren Ausgängen und ein Analysediagramm zu einer Vogelaufnahme |
 
 012 ist ein Abschlusskapitel, kein neuer Abschnitt: Es führt durch eine einzelne Analyse von „Was ist das für ein Ton?“ bis hin zu „Hier ist die Datei“ und verweist zurück auf das jeweilige Kapitel, in dem die einzelnen Schritte behandelt werden.
 
 ## Ein Projekt zum Mitmachen
 
-Die Kapitel, die die Bedienung des Fensters erklären, sind auch als Videoanleitung mit Sprachausgabe verfügbar: Jedes wird parallel zur laufenden App abgespielt, mit Untertiteln, Tastaturkürzeln und dem tatsächlichen Cursor. Da die Aufzeichnung direkt aus der App selbst stammt, weicht sie nicht vom geschriebenen Text ab. Außerdem gibt es einen längeren Film, [Führen Sie eine Analyse von Anfang bis Ende durch](012_tutorial.md), der die Kapitel der Reihe nach durchläuft; er ist ebenfalls schriftlich niedergelegt, sodass Sie ihm auch ohne Ton folgen können.
+Die Kapitel, die die Bedienung des Fensters erklären, sind auch als Videoanleitung mit Sprachausgabe verfügbar: Jedes wird parallel zur laufenden App abgespielt, mit Untertiteln, Tastaturkürzeln und dem tatsächlichen Cursor. Die Aufzeichnung erfolgt direkt aus der App selbst, sodass sie nicht vom geschriebenen Text abweichen kann. Außerdem gibt es zwei längere Videos: [Führen Sie eine Analyse von Anfang bis Ende durch](012_tutorial.md), in dem die Kapitel der Reihe nach durchgegangen werden, und [Teilen Sie die Frequenzbänder auf und stellen Sie den Ruf grafisch dar](015_advanced_analysis.md), ein fortgeschrittenes Beispiel anhand einer Vogelaufnahme; beide sind ebenfalls schriftlich niedergelegt, sodass Sie ihnen auch ohne Ton folgen können.
 
 Die Beispiele stammen aus einer einzigen Aufnahme: einem Präludium von Grieg mit einer 31-Sekunden-Schleife, die als Analysefenster dient, sowie den Anmerkungen, die begründen, warum diese Schleife ausgewählt wurde. Wenn Sie dieses Projekt öffnen und einem Kapitel folgen, stimmen die Nummern in einem Bild mit denen im nächsten überein. Das Vergleichskapitel fügt ein zweites, kürzeres Projekt hinzu, damit ein Vergleich möglich ist.
 
@@ -75,7 +77,7 @@ Ein Agent steuert dieselbe Engine über das Model Context Protocol (MCP) oder di
 
 | Seite | Umfasst |
 | --- | --- |
-| [Die Analyse-Engine steuern](audio-analysis/SKILL.md) | Welche Oberfläche verwendet werden soll und der gemeinsame Arbeitsablauf |
+| [Die Analyse-Engine steuern](audio-analysis/SKILL.md) | Welche Benutzeroberfläche verwendet werden soll und der gemeinsame Arbeitsablauf |
 | [MCP-Server](audio-analysis/mcp.md) | Werkzeuge, Registerkarten, Fenster, Projekte, Anmerkungen, Export |
 | [Batch-CLI](audio-analysis/cli.md) | `analyze`, `nodes`, `synth`, `compare`, `project`, `annotations` |
 | [Analysatoren](audio-analysis/analyzers.md) | Wozu die einzelnen Tools dienen und in welchen Fällen sie nicht geeignet sind |
