@@ -1,21 +1,21 @@
 {
   "tab": {
     "emptyTitle": "Comparar con otro proyecto",
-    "emptyHint": "Para realizar una comparación se necesitan dos proyectos, o una comparación guardada. Abre otra ventana (Archivo → Nueva ventana) y, a continuación, selecciónala aquí.",
-    "choose": "Elige un proyecto…",
+    "emptyHint": "Para realizar una comparación se necesitan dos proyectos —o una comparación guardada—. Abra otra ventana (Archivo → Nueva ventana) y, a continuación, selecciónela aquí.",
+    "choose": "Elija un proyecto…",
     "waiting": "A la espera del proyecto de referencia…",
-    "retry": "Volver a intentarlo",
+    "retry": "Reintentar",
     "comparing": "Comparando…",
     "comparingElapsed": "Comparando… {{seconds}} s",
-    "title": "Compara: {{tool}} — {{a}} ↔ {{b}}",
+    "title": "Comparar: {{tool}} — {{a}} ↔ {{b}}",
     "aFallback": "A",
     "bFallback": "B"
   },
   "header": {
-    "compare": "Compara: {{tool}}",
+    "compare": "Comparar: {{tool}}",
     "aligned": "Alineado",
-    "gridsDiffer": "Las cuadrículas varían",
-    "filtersDiffer": "Los filtros varían",
+    "gridsDiffer": "Las cuadrículas difieren",
+    "filtersDiffer": "Los filtros difieren",
     "referenceClosed": "Referencia cerrada",
     "savedReference": "Referencia guardada",
     "referenceAria": "Proyecto de referencia",
@@ -24,26 +24,26 @@
     "closedOption": "{{name}} (cerrado)",
     "showReference": "Mostrar referencia",
     "openReference": "Referencia abierta",
-    "showReferenceTitle": "Trae la ventana del proyecto de referencia al primer plano",
-    "openReferenceTitle": "Abrir el proyecto de referencia en una ventana independiente",
-    "fineTune": "Ajustar B",
+    "showReferenceTitle": "Traiga la ventana del proyecto de referencia al primer plano",
+    "openReferenceTitle": "Abra el proyecto de referencia en una ventana independiente",
+    "fineTune": "Ajuste fino de B",
     "reset": "Restablecer",
     "thisProject": "este proyecto",
-    "channelMix": "mezcla",
+    "channelMix": "mix",
     "channelLeft": "L",
     "channelRight": "R",
     "channelNumber": "ch {{number}}"
   },
   "picker": {
-    "title": "Compáralo con…",
+    "title": "Comparar con…",
     "close": "Cerrar",
-    "hint": "Elige otro proyecto abierto o una de las comparaciones guardadas de este proyecto. Cada lado conserva su propia fuente, filtro, ventana de análisis y parámetros; la comparación es de solo lectura.",
+    "hint": "Seleccione otro proyecto abierto o una de las comparaciones guardadas de este proyecto. Cada lado conserva su propio código fuente, filtro, ventana de análisis y parámetros; la comparación es de solo lectura.",
     "saved": "Guardado: {{name}}",
-    "savedHint": "«{{name}}» está abierto: selecciónalo arriba para volver a conectarte en directo (la instantánea guardada se mantiene tal y como estaba).",
-    "noSourceTitle": "Este proyecto aún no tiene fuente de audio.",
+    "savedHint": "«{{name}}» está abierto: selecciónelo arriba para volver a conectarse en tiempo real (la instantánea guardada permanece tal y como estaba).",
+    "noSourceTitle": "Este proyecto aún no cuenta con ninguna fuente de audio.",
     "filtered": "filtrado",
-    "empty": "No hay ningún otro proyecto abierto y este proyecto no tiene ninguna comparación guardada. Utiliza «Archivo → Ventana nueva» y, a continuación, vuelve a comparar.",
-    "noSource": "sin fuente",
+    "empty": "No hay ningún otro proyecto abierto y este proyecto no tiene ninguna comparación guardada. Utilice Archivo → Nueva ventana y, a continuación, vuelva a realizar la comparación.",
+    "noSource": "sin código fuente",
     "noWindow": "ventana —"
   },
   "legend": {
@@ -54,39 +54,39 @@
     "reference": "referencia"
   },
   "notices": {
-    "saved": "Referencia guardada: la referencia de la última comparación guardada. Elige un proyecto activo para volver a conectarte.",
-    "closed": "Proyecto de referencia cerrado: se muestra el último resultado. Se han interrumpido las actualizaciones en tiempo real.",
-    "clipped": "Las ventanas difieren: el delta se recorta a la ventana más corta, y la otra envolvente se muestrea en los tiempos de «bucket» de esta ventana.",
-    "regridded": "El audio de referencia se almacena junto con la comparación, por lo que se volvió a analizar en la cuadrícula de esta ventana.",
-    "noFragment": "Esta referencia guardada no contiene audio (se guardó antes de la versión 8), por lo que se muestra en su propia cuadrícula.",
+    "saved": "Referencia guardada: la referencia de la última comparación guardada. Elija un proyecto activo para volver a conectarse.",
+    "closed": "Proyecto de referencia cerrado: se muestra el último resultado. Se han detenido las actualizaciones en tiempo real.",
+    "clipped": "Las ventanas difieren: el delta se recorta a la ventana más corta, y la otra envolvente se muestrea en los tiempos de intervalo de este lado.",
+    "regridded": "El audio de referencia se almacena junto con la comparación, por lo que se ha vuelto a analizar en la cuadrícula de esta ventana.",
+    "noFragment": "Esta referencia guardada no contiene audio almacenado (se guardó antes de la versión v8), por lo que se muestra en su propia cuadrícula.",
     "update": "El proyecto de referencia está abierto, por lo que la comparación se puede actualizar a partir de él.",
-    "updateAction": "Actualización de la referencia abierta",
-    "noMeeting": "Las ventanas desplazadas no coinciden: ajusta el desplazamiento de ajuste fino",
-    "commonSpan": "Delta en el vano común {{span}}",
+    "updateAction": "Actualización a partir de la referencia abierta",
+    "noMeeting": "Las ventanas desplazadas no coinciden: ajuste el desplazamiento de afinación",
+    "commonSpan": "Diferencia en el intervalo común {{span}}",
     "mismatchAligned": "Los dos resultados comparten una cuadrícula, por lo que se calcula B − A.",
     "mismatchLine": "{{key}}: {{a}} → {{b}}",
     "dismissAll": "Descartar todo",
     "dismiss": {
-      "saved": "Cerrar el aviso de referencia guardada",
-      "closed": "Ignorar el aviso de cierre de la referencia",
-      "error": "Ignorar el mensaje de error",
-      "span": "Desestimar la notificación sobre la luz libre",
-      "clipped": "Cerrar el aviso de recorte",
-      "mismatch": "Ignorar el aviso sobre configuraciones diferentes",
-      "regridded": "Cerrar el aviso de reajuste de la cuadrícula",
-      "no-fragment": "Ignorar el aviso de que no hay audio almacenado",
-      "update": "Descartar el aviso de actualización de referencia"
+      "saved": "Ignore el aviso de referencia guardada",
+      "closed": "Ignore el aviso de referencia cerrada",
+      "error": "Ignore el aviso de error",
+      "span": "Ignore el aviso de «common-span»",
+      "clipped": "Ignore el aviso de recorte",
+      "mismatch": "Ignore el aviso de configuraciones diferentes",
+      "regridded": "Ignore el aviso de reajuste de la cuadrícula",
+      "no-fragment": "Ignore el aviso de «sin audio almacenado»",
+      "update": "Ignore el aviso de actualización de la referencia"
     },
-    "mismatch_one": "El ajuste {{count}} es diferente: ábrelo para verlo",
-    "mismatch_many": "La configuración de {{count}} varía; ábrela para verla",
-    "mismatch_other": "La configuración de {{count}} varía; ábrela para verla"
+    "mismatch_one": "El ajuste {{count}} difiere: ábralo para verlo",
+    "mismatch_many": "La configuración de {{count}} difiere: ábrala para verla",
+    "mismatch_other": "La configuración de {{count}} difiere: ábrala para verla"
   },
   "readouts": {
     "field": "Campo",
     "noComparable": "No hay valores comparables en esta ventana.",
-    "noDelta": "Sin delta: {{reasons}}.",
+    "noDelta": "Sin diferencias: {{reasons}}.",
     "fields": {
-      "peak": "Pico",
+      "peak": "Peak",
       "rms": "RMS",
       "peakDb": "Pico (dB)",
       "rmsDb": "RMS (dB)",
@@ -99,28 +99,28 @@
     "maxAbs": "max |Δ|",
     "pairs": "Pares",
     "correlation": "r",
-    "correlationTitle": "Correlación de Pearson entre A y B en los fotogramas emparejados",
-    "deltaLine": "Línea Δ",
-    "noResult": "Este proyecto no tiene ningún resultado para la ventana."
+    "correlationTitle": "Correlación de Pearson entre A y B en los fotogramas coincidentes",
+    "deltaLine": "Δ línea",
+    "noResult": "Este proyecto no presenta ningún resultado para la ventana."
   },
   "spectrum": {
     "bins": "Contenedores",
-    "curve": "Curva",
-    "correlationTitle": "Correlación de Pearson entre A y B en los intervalos emparejados",
-    "curveTitle": "La cantidad que muestran el gráfico y la línea Δ",
-    "noSpectrum": "Este proyecto no cuenta con un espectro para la ventana."
+    "curve": "Curve",
+    "correlationTitle": "Correlación de Pearson entre A y B en los intervalos coincidentes",
+    "curveTitle": "La cantidad que muestran el gráfico y el gráfico de líneas Δ",
+    "noSpectrum": "Este proyecto no dispone de espectro para la ventana."
   },
   "waveform": {
-    "buckets": "Cubos",
-    "peakA": "Cima A",
-    "peakB": "Cima B",
-    "aPeak": "Un pico",
+    "buckets": "Categorías",
+    "peakA": "Pico A",
+    "peakB": "Pico B",
+    "aPeak": "Un resumen",
     "bPeak": "Pico B",
-    "legendNote": "Cada lado está anclado en el inicio de su propia ventana; δ desplaza la referencia",
-    "noWaveform": "Este proyecto no tiene ninguna forma de onda para la ventana."
+    "legendNote": "Cada lado está anclado al inicio de su propia ventana; δ desplaza la referencia",
+    "noWaveform": "Este proyecto no dispone de forma de onda para la ventana."
   },
   "events": {
-    "legendNote": "A arriba · B abajo · línea continua = coincidente · línea discontinua = solo por un lado",
+    "legendNote": "A arriba · B abajo · enlazado = coincidente · rayado = solo en un lado",
     "matched": "{{count}} coincidió",
     "onlyA": "{{count}} solo A",
     "onlyB": "{{count}} solo B",
@@ -129,47 +129,47 @@
     "kinds": {
       "onsets": "Inicios",
       "beats": "Beats",
-      "downbeats": "Tiempos fuertes"
+      "downbeats": "Accentos"
     }
   },
   "matrix": {
     "grid": "Cuadrícula",
-    "legendNote": "A y B comparten una gama de colores; Δ tiene su centro en cero",
-    "noDelta": "Sin delta.",
-    "noValues": "No hay valores.",
+    "legendNote": "A y B comparten una gama de colores; Δ está centrado en cero",
+    "noDelta": "Sin diferencias.",
+    "noValues": "Sin valores.",
     "gridsDiffer": "Las cuadrículas difieren: A y B se dibujan por separado; no hay Δ.",
-    "noGrid": "Este proyecto no tiene cuadrícula para la ventana.",
+    "noGrid": "Este proyecto no dispone de cuadrícula para la ventana.",
     "bMinusA": "B − A"
   },
   "modulation": {
-    "amMean": "Δ media de AM",
+    "amMean": "Δ Media de AM",
     "amMax": "Δ AM máx.",
-    "fmMean": "Δ media de FM",
+    "fmMean": "Δ Media de FM",
     "fmMax": "Δ FM máx.",
-    "empty": "En esta ventana no hay modulación por encima del nivel mínimo; amplíala o elige un material con un nivel o tono variable.",
+    "empty": "No aplique modulación por encima del umbral mínimo en esta ventana; amplíela o elija material con un nivel o tono variable.",
     "noSpectrum": "Este proyecto no tiene espectro de modulación.",
-    "delta": "{{band}} Δ: media de {{mean}} · máximo |Δ| {{max}} · intervalos de {{bins}}"
+    "delta": "{{band}} Δ: media {{mean}} · máximo |Δ| {{max}} · intervalos {{bins}}"
   },
   "notes": {
-    "matched": "Coincidencia {{count}}",
+    "matched": "Coincide con {{count}}",
     "onlyA": "Solo A {{count}}",
     "onlyB": "Solo B {{count}}",
     "meanDt": "media |Δt| {{value}}",
-    "legendNote": "A arriba · B abajo · línea discontinua = solo por un lado",
-    "rowA": "Solo A",
+    "legendNote": "A arriba · B abajo · línea discontinua = solo un lado",
+    "rowA": "A únicamente",
     "rowB": "Solo B",
     "headers": {
       "aStart": "Un comienzo",
-      "bStart": "Inicio B",
+      "bStart": "B inicio",
       "dt": "Δt",
       "aDuration": "Una duración",
-      "bDuration": "Duración de «B»",
+      "bDuration": "B duración",
       "durationDelta": "Δduración",
-      "aRms": "A RMS",
+      "aRms": "An RMS",
       "bRms": "B RMS",
       "rmsDelta": "Δ RMS"
     },
-    "empty": "No se han detectado notas que comparar en esta ventana: reduce el valor de «Gate» o amplía la ventana."
+    "empty": "No se han detectado notas que comparar en esta ventana: reduzca el umbral o amplíe la ventana."
   },
-  "referenceStrip": "ref. {{span}}"
+  "referenceStrip": "ref {{span}}"
 }

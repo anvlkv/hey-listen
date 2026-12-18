@@ -3,36 +3,36 @@
     "title": "Anotaciones",
     "previous": "Anotación anterior",
     "next": "Siguiente anotación",
-    "add": "Añadir una anotación en la ventana de análisis",
-    "addAria": "Añadir anotación",
+    "add": "Añada una anotación en la ventana de análisis",
+    "addAria": "Añadir una anotación",
     "collapse": "Ocultar el panel de anotaciones",
     "collapseAria": "Ocultar el panel de anotaciones",
-    "empty": "Aún no hay anotaciones. Añade una pulsando el signo «+» en la ventana de análisis, arrastra un fragmento en la pista de anotaciones de la línea de tiempo para marcar un intervalo, o haz clic con el botón derecho del ratón en un gráfico y selecciona «Añadir anotación aquí»."
+    "empty": "Aún no hay anotaciones. Añada una con el signo «+» en la ventana de análisis, arrastre un intervalo en la banda de anotaciones de la línea de tiempo para marcar un intervalo, o haga clic con el botón derecho del ratón en un gráfico y seleccione «Añadir anotación aquí»."
   },
   "row": {
-    "select": "Selecciona esta anotación",
-    "analyzeSpan": "Analiza este tramo",
-    "analyzeMoment": "Analiza este momento",
-    "analyzeAria": "Analizar esta anotación",
-    "openChart": "Abre la tabla {{tool}}",
-    "openChartAria": "Abre el gráfico",
+    "select": "Seleccione esta anotación",
+    "analyzeSpan": "Analice este fragmento",
+    "analyzeMoment": "Analice este momento",
+    "analyzeAria": "Analice esta anotación",
+    "openChart": "Abra el gráfico {{tool}}",
+    "openChartAria": "Abrir el gráfico",
     "edit": "Editar",
     "editAria": "Editar la anotación",
     "popout": "Abrir la anotación en una ventana independiente",
     "popoutAria": "Abrir la anotación en una ventana independiente",
     "delete": "Eliminar",
-    "deleteAria": "Eliminar la anotación",
-    "annotation": "Nota",
+    "deleteAria": "Elimine la anotación",
+    "annotation": "Anotación",
     "timeline": "Timeline",
     "collapse": "Ocultar la anotación",
-    "expand": "Despliega la anotación"
+    "expand": "Amplíe la anotación"
   },
   "editor": {
-    "placeholder": "Escribe en Markdown: la primera línea es el título",
-    "discard": "Deshacer la modificación",
-    "discardTitle": "Deshacer la modificación (Esc)",
+    "placeholder": "Escriba en Markdown: la primera línea es el título",
+    "discard": "Descartar la edición",
+    "discardTitle": "Descartar la edición (Esc)",
     "save": "Guardar la anotación",
-    "saveTitle": "Guarda la anotación (⌘/Ctrl+Intro)"
+    "saveTitle": "Guarde la anotación (⌘/Ctrl+Intro)"
   },
   "window": {
     "done": "Hecho",
@@ -40,7 +40,7 @@
     "deleted": "Esta anotación se ha eliminado."
   },
   "hint": {
-    "move": "Arrastra para mover",
-    "resize": "Arrastra un borde para cambiar el tamaño"
+    "move": "arrastre para mover",
+    "resize": "Arrastre un borde para cambiar el tamaño"
   }
 }

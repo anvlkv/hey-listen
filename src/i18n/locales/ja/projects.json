@@ -1,6 +1,6 @@
 {
   "project": {
-    "untitled": "プロジェクト名未定"
+    "untitled": "未タイトルのプロジェクト"
   },
   "tabs": {
     "system": "サブシステム · {{label}}",
@@ -11,220 +11,220 @@
   },
   "menu": {
     "changeReference": "参照を変更…",
-    "compareWith": "…と比較すると…",
-    "popOut": "ウィンドウにポップアウト",
+    "compareWith": "以下と比較してください…",
+    "popOut": "ウィンドウとしてポップアウト",
     "closeTab": "タブを閉じる",
-    "exportJson": "データをエクスポート（JSON）…",
+    "exportJson": "データのエクスポート（JSON）…",
     "exportCsv": "データのエクスポート（CSV）…",
-    "exportPng": "グラフをエクスポート（PNG）…",
-    "exportAll": "開いているすべての分析をエクスポート…"
+    "exportPng": "チャートをエクスポート（PNG）…",
+    "exportAll": "開いているすべての解析をエクスポート…"
   },
   "source": {
     "add": "音声を追加する",
     "replace": "ソースを置き換える",
-    "heroHint": "ファイルを開いたり、マイクやシステム、アプリケーションからの音声を録音したり、シンセサイザーを作成したり――それらがすべてタイムラインになります。",
+    "heroHint": "ファイルを開く、マイク／システム／アプリケーションから録音する、あるいはシンセを構築する――それらがすべてタイムラインとなります。",
     "openFile": "オーディオファイルを開く",
     "openFileAria": "オーディオファイルを開く",
     "openSynth": "シンセグラフを開く…",
-    "watching": "見ている",
-    "storageBadge": "{{label}} · 視聴中",
+    "watching": "監視中",
+    "storageBadge": "{{label}} · ウォッチ中",
     "length": "長さ",
-    "lengthHint": "レンダリングにかかる時間（秒単位）（上下にドラッグして変更）",
-    "liveHint": "グラフの変化に合わせてシンセソースをその場で上書きし、分析がそれに追従するようにします",
+    "lengthHint": "レンダリングされた長さ（秒単位）（上下にドラッグして変更してください）",
+    "liveHint": "グラフが変化するにつれてシンセソースをその場で上書きし、解析がそれに追従するようにします。",
     "live": "ライブ",
     "liveRendering": "レンダリング",
     "liveOn": "on",
-    "liveOff": "オフ",
-    "liveCap": "ライブ再生は {{seconds}} 秒に制限されています。再生時間を延長するには、Render を 1 回実行してください。",
+    "liveOff": "off",
+    "liveCap": "ライブ表示は {{seconds}} に制限されています。それより長い場合は、Render を一度実行してください。",
     "render": "レンダリング",
     "rendering": "レンダリング中…",
     "synthName": "Synth",
-    "fallbackName": "出典",
-    "detailProject": "プロジェクトの音声",
+    "fallbackName": "ソース",
+    "detailProject": "プロジェクトのオーディオ",
     "detailFile": "ファイル",
-    "detailSynth": "fundsp synth",
+    "detailSynth": "fundsp シンセ",
     "detailLive": "ライブキャプチャ"
   },
   "kinds": {
     "file": "音声ファイル",
     "mic": "マイク",
     "system": "システムオーディオ",
-    "process": "用途",
+    "process": "アプリケーション",
     "mix": "マイク＋システム",
-    "synth": "シンセ（グラフ）"
+    "synth": "Synth（グラフ）"
   },
   "live": {
     "device": "デバイス",
     "systemDefault": "システムのデフォルト設定",
-    "application": "用途",
+    "application": "アプリケーション",
     "chooseApp": "アプリケーションを選択してください…",
-    "refreshApps": "アプリ一覧を更新する",
-    "refreshAppsAria": "アプリケーションを更新する",
+    "refreshApps": "アプリケーション一覧を更新する",
+    "refreshAppsAria": "アプリケーションの更新",
     "micDefault": "マイク：デフォルト",
     "systemDefaultDevice": "システム：デフォルト",
-    "micDevice": "マイク装置",
+    "micDevice": "マイクデバイス",
     "systemDevice": "システムデバイス",
     "inputGain": "入力ゲイン",
-    "gain": "ゲイン",
+    "gain": "Gain",
     "level": "レベル",
     "levelLive": "入力レベル — ライブ",
     "levelPlain": "入力レベル",
-    "startIn": "開始は",
-    "startHint": "録音開始までの遅延時間（秒単位）（上下にドラッグして変更）",
-    "stopAfter": "「stop」の後に",
-    "stopHint": "この秒数経過後に自動的に停止する（0 = 停止するまで）；上下にドラッグして変更する",
+    "startIn": "ここから始めましょう",
+    "startHint": "録画開始までの遅延時間（秒単位）（上下にドラッグして変更してください）",
+    "stopAfter": "ここで終了してください",
+    "stopHint": "この秒数経過後に自動的に停止します（0 = 停止されるまで）；上下にドラッグして変更してください",
     "cancel": "キャンセル ({{seconds}})",
     "record": "記録",
-    "resume": "履歴書",
+    "resume": "要約",
     "pause": "一時停止",
-    "resumeAria": "録音を再開する",
-    "pauseAria": "録画を一時停止する",
-    "stop": "停止",
-    "stopAria": "録画を停止する"
+    "resumeAria": "記録を再開する",
+    "pauseAria": "記録を一時停止する",
+    "stop": "終了",
+    "stopAria": "記録を停止します"
   },
   "storage": {
-    "aria": "このプロジェクトにおける音声データの保存方法",
+    "aria": "このプロジェクトにおけるオーディオの保存方法",
     "embedded": "組み込み",
-    "embeddedHint": "サンプルはプロジェクトファイル内に保存されます。",
-    "linked": "リンク先",
-    "linkedHint": "このプロジェクトはオーディオファイルを指定しています。ファイルは一緒に保管してください。",
+    "embeddedHint": "サンプルはプロジェクトファイル内に保存されています。",
+    "linked": "関連項目",
+    "linkedHint": "プロジェクトはオーディオファイルを指し示しています。これらを一緒に保管してください。",
     "liveLink": "ライブリンク",
-    "liveLinkHint": "ファイルを指し示し、ファイルが変更されるたびにそのファイルを再読み込みします。",
-    "linkBlocked": "リンクを張るためにソースを置き換えてください。",
+    "liveLinkHint": "ファイルを指し示し、ファイルが変更されるたびに再読み込みを行います。",
+    "linkBlocked": "リンク先となるソースを置き換えてください。",
     "dialogTitle": "この音声を保存する",
-    "dialogSubtitle": "プロジェクトがサンプルをどのように管理するかを選択します",
+    "dialogSubtitle": "プロジェクトがサンプルをどのように管理するかを選択してください",
     "dialogOpen": "開く",
     "cancel": "キャンセル",
     "close": "閉じる"
   },
   "brokenLink": {
-    "title": "リンク先の音声が表示されていません",
-    "saving": "このプロジェクトを保存する",
-    "opened": "このプロジェクトは音声なしで公開された",
-    "blurbSave": "このプロジェクトがリンクしているファイルを読み込むことができませんでした。ファイルを再度指定するか、メモリ内にすでに存在する音声を保存してください。",
-    "blurbOpen": "このプロジェクトがリンクしているファイルを読み込めなかったため、タイムラインが空になっています。そのファイルを見つけて、音声を復元してください。",
-    "locate": "ファイルを探す…",
-    "locateHint": "オーディオをもう一度選択してください。プロジェクトはそのオーディオにリンクされています。",
+    "title": "リンク先の音声が欠落しています",
+    "saving": "このプロジェクトの保存",
+    "opened": "オーディオなしでプロジェクトが開かれました",
+    "blurbSave": "このプロジェクトがリンクしているファイルを読み込むことができませんでした。ファイルを再度指定するか、メモリ内にすでに存在するオーディオを保存してください。",
+    "blurbOpen": "このプロジェクトがリンクしているファイルを読み込むことができなかったため、タイムラインは空になっています。ファイルを特定して、音声を復元してください。",
+    "locate": "ファイルを選択…",
+    "locateHint": "音声を再度選択してください。プロジェクトはその音声にリンクしています。",
     "embed": "この音声を埋め込む",
-    "embedHint": "メモリ内にすでに格納されているサンプルをプロジェクトファイル内に保存します。",
-    "cancelHintSave": "プロジェクトは保存せずにそのままにしておいてください。",
+    "embedHint": "メモリ内にすでに存在するサンプルを、プロジェクトファイル内に保存してください。",
+    "cancelHintSave": "プロジェクトは未保存のままにしておいてください。",
     "cancelHintOpen": "タイムラインは空のままにしておいてください。"
   },
   "export": {
-    "heading": "音声をエクスポートする",
-    "hero": "プロジェクトソースの分析ウィンドウをファイルとして保存します。",
+    "heading": "オーディオのエクスポート",
+    "hero": "プロジェクトソースの解析ウィンドウを、ファイルとして表示します。",
     "range": "範囲",
-    "format": "フォーマット",
+    "format": "書式",
     "formatAria": "エクスポート形式",
-    "depth": "深さ",
-    "depthAria": "エクスポートの深度",
-    "channels": "チャンネル",
+    "depth": "詳細",
+    "depthAria": "エクスポートの階層",
+    "channels": "チャネル",
     "channelsAria": "エクスポートチャネル",
     "channel": "チャンネル",
     "channelAria": "エクスポートチャネル",
     "allChannels": "すべてのチャンネル",
     "mono": "ダウンミックス（モノラル）",
     "single": "シングルチャンネル",
-    "applyFilter": "フィルタグラフを適用する",
-    "applyFilterHint": "エクスポートされたオーディオにフィルターグラフを適用する（アプリのフィルター切り替えとは無関係に）",
-    "composeFilterHint": "フィルタグラフを作成して、フィルタ処理済みのオーディオを出力する",
-    "run": "オーディオをエクスポート…",
+    "applyFilter": "フィルターグラフを適用します",
+    "applyFilterHint": "エクスポートされたオーディオにフィルターグラフを適用します（アプリのフィルター切り替えとは独立して）。",
+    "composeFilterHint": "フィルタグラフを構成して、フィルタリングされたオーディオをエクスポートします",
+    "run": "オーディオのエクスポート…",
     "exporting": "エクスポート中…",
     "peak": "ピーク {{value}}",
-    "clipped": "切り取られた",
-    "openFirst": "まず、「ソース」でソースを開くか、記録してください。",
-    "outputChannels_other": "グラフから{{count}}の出力チャンネル"
+    "clipped": "（一部省略）",
+    "openFirst": "まず「Sources」でソースを開くか、記録してください。",
+    "outputChannels_other": "グラフからの{{count}}出力チャネル"
   },
   "about": {
-    "blurb": "ファイル、ライブ入力、合成音源からのオーディオをキャプチャ、フィルタリング、分析します。Tauri、SolidJS、およびRust DSPを基盤としています。",
+    "blurb": "ファイル、ライブ入力、合成音源からのオーディオのキャプチャ、フィルタリング、および分析を行います。Tauri、SolidJS、およびRust DSPを基盤としています。",
     "build": "ビルド",
     "app": "アプリ",
-    "projectFormat": "プロジェクトの形式",
+    "projectFormat": "プロジェクトのフォーマット",
     "commit": "コミット",
     "buildLabel": "ビルド",
-    "updates": "最新情報",
+    "updates": "更新内容",
     "unavailable": "利用不可",
-    "acknowledgements": "Tauri、SolidJS、Rustを基盤として構築されており、「ACKNOWLEDGEMENTS.md」に記載されているすべてのオープンソースのメンテナンス担当者に感謝いたします。",
+    "acknowledgements": "Tauri、SolidJS、およびRustを基盤として構築されており、ACKNOWLEDGEMENTS.mdに記載されているすべてのオープンソースのメンテナーの皆様に感謝申し上げます。",
     "viewAcknowledgements": "謝辞を表示する",
     "fontAwesomeLicense": "Font Awesomeのライセンス：",
-    "foot": "リポジトリ内に謝辞の全文が掲載されています。",
+    "foot": "リポジトリ内に完全な謝辞を記載してください。",
     "close": "閉じる",
     "tagline": "音声解析ワークベンチ",
-    "dirty": "{{commit}} (汚れている)"
+    "dirty": "{{commit}} (未完了)"
   },
   "updates": {
-    "checking": "更新の確認中…",
-    "upToDate": "「Hey Listen」{{version}} は最新の状態です。",
+    "checking": "更新を確認しています…",
+    "upToDate": "Hey Listen {{version}} は最新の状態です。",
     "available": "バージョン {{version}} が利用可能です（現在お使いのバージョンは {{current}} です）。",
     "downloadingPercent": "ダウンロード中… {{percent}}%",
     "downloadingSize": "ダウンロード中… {{size}}",
-    "ready": "アップデートのインストールが完了しました。Hey Listen をご利用になるには、アプリを再起動してください。",
-    "idle": "更新は、ユーザーが指示した場合にのみインストールされます。",
-    "install": "ダウンロードしてインストールする",
+    "ready": "更新がインストールされました。ご利用になるには、Hey Listenを再起動してください。",
+    "idle": "更新は、ユーザーが要求した場合にのみインストールされます。",
+    "install": "ダウンロードとインストール",
     "restart": "今すぐ再起動",
     "check": "更新を確認…"
   },
   "cli": {
     "title": "コマンドラインツール",
-    "subtitle": "スクリプトやCI用に{{name}}をインストールする",
-    "blurb": "このアプリに同梱されているコマンドラインツールを、ユーザーのbinフォルダにコピーします。このツールはアプリと連動しているため、「Hey Listen」を更新すると、このツールも自動的に更新されます。",
+    "subtitle": "スクリプトおよびCI用に{{name}}をインストールしてください。",
+    "blurb": "このアプリに同梱されているコマンドラインツールを、ユーザーの bin フォルダにコピーします。このツールはアプリと連動しているため、Hey Listen を更新すると、ツールも更新されます。",
     "status": "ステータス",
     "reading": "インストール状態を読み込んでいます…",
-    "installedAt": "設置場所：",
+    "installedAt": "インストール先：",
     "notInstalled": "インストールされていません。インストール先は以下の通りです：",
     "appVersion": "アプリバージョン {{version}}",
     "recorded": "{{version}} からインストールされました",
-    "noRecorded": "録音版は存在しない",
-    "stale": "インストール済みのバージョンがこのアプリと一致しません。バンドルされている {{version}} をインストールするには、更新を行ってください。",
-    "onPath": "インストールフォルダはPATHに追加されています。ターミナルから{{name}}を実行してください。",
-    "notOnPath": "インストールフォルダがPATHに設定されていません。PATHに追加するか、{{name}}をフルパスで実行してください。",
+    "noRecorded": "記録されたバージョンはありません",
+    "stale": "インストール済みのコピーがこのアプリと一致していません。バンドルされている {{version}} をインストールするように更新してください。",
+    "onPath": "インストールフォルダはPATHに追加されています。ターミナルから {{name}} を実行してください。",
+    "notOnPath": "インストールフォルダはPATHに含まれていません。PATHに追加するか、フルパスで{{name}}を実行してください。",
     "install": "インストール",
     "update": "更新",
-    "repair": "修理",
+    "repair": "修正",
     "installing": "インストール中…",
     "removing": "削除中…",
     "uninstall": "アンインストール",
-    "installed": "{{path}} にインストールされました。",
-    "removed": "コマンドラインツールが削除されました。",
+    "installed": "{{path}}にインストールされます。",
+    "removed": "コマンドラインツールは削除されました。",
     "nothing": "何もインストールされませんでした。",
     "close": "閉じる"
   },
   "shortcuts": {
     "title": "キーボードショートカット",
-    "hint": "「編集」を選択して新しいコードを登録します。「Esc」キーでキャンセル、「Backspace」キーで割り当てを解除します。",
+    "hint": "「編集」を選択して新しいコードを録音してください。「Esc」キーでキャンセル、「Backspace」キーで割り当てを解除します。",
     "resetAll": "すべてリセット",
-    "searchPlaceholder": "検索のショートカット…",
+    "searchPlaceholder": "検索ショートカット…",
     "native": "ネイティブメニュー",
-    "nativeScope": "システムメニューで修正されました",
+    "nativeScope": "システムメニューにより修正されました",
     "default": "デフォルト",
     "current": "現在",
-    "modified": "変更済み",
+    "modified": "修正済み",
     "edit": "編集",
-    "pressKeys": "キーを押してください…",
+    "pressKeys": "キーを押すと…",
     "scopes": {
-      "global": "グローバル",
+      "global": "global",
       "timeline": "タイムライン",
-      "workbench": "作業台",
-      "graph": "グラフ",
+      "workbench": "ワークベンチ",
+      "graph": "graph",
       "annotations": "注釈",
       "dialog": "ダイアログ"
     },
     "nativeLabels": {
-      "newProject": "新しいプロジェクト",
+      "newProject": "新規プロジェクト",
       "openProject": "プロジェクトを開く…",
       "save": "保存",
-      "saveAs": "「名前を付けて保存…」",
+      "saveAs": "[名前を付けて保存…]",
       "newWindow": "新しいウィンドウ",
-      "manual": "「Hey Listen」マニュアル",
+      "manual": "Hey Listen マニュアル",
       "quit": "終了"
     },
     "notice": {
-      "modifiers": "修飾キーだけを押しても近道にはなりません。キーも一緒に押してください。",
-      "unbound": "アンバウンド {{title}}。",
-      "reserved": "{{key}} はナビゲーション用に予約されています。",
-      "cannotUse": "そのキーはショートカットでは使用できません。",
-      "usedBy": "「{{title}}」によってすでに使用されています。",
-      "bound": "{{title}} を {{binding}} にバインドした。",
+      "modifiers": "修飾キーのみではショートカットとして機能しません。必ずキーも同時に押してください。",
+      "unbound": "未定義の {{title}}。",
+      "reserved": "{{key}}はナビゲーション用に予約されています。",
+      "cannotUse": "そのキーはショートカットとして使用できません。",
+      "usedBy": "すでに「{{title}}」によって使用されています。",
+      "bound": "{{title}}を{{binding}}にバインドしてください。",
       "resetAll": "すべてのショートカットがデフォルト設定にリセットされました。"
     }
   },
@@ -232,14 +232,14 @@
     "filter": "フィルタ…",
     "filterAria": "Filter",
     "level": "レベル",
-    "follow": "フォロー",
-    "followTitle": "最新のレコードまでスクロールする",
+    "follow": "以下のルールに従ってください",
+    "followTitle": "最新のレコードまでスクロールしてください",
     "copy": "コピー",
-    "copied": "コピーしました",
+    "copied": "コピーされました",
     "openFolder": "ログフォルダを開く",
     "openFolderTitle": "ファイルマネージャーでログファイルを表示する",
-    "truncated": "ファイルの末尾を表示しています。",
-    "empty": "まだログ行はありません。",
+    "truncated": "ファイルの末尾を表示します。",
+    "empty": "ログ行はまだありません。",
     "levels": {
       "trace": "トレース",
       "debug": "デバッグ",
@@ -250,17 +250,17 @@
   },
   "confirm": {
     "discardTitle": "変更を破棄しますか？",
-    "discardMessage": "保存されていない変更があります。破棄しますか？",
+    "discardMessage": "未保存の変更があります。破棄しますか？",
     "replaceTitle": "ソースを置き換えますか？",
-    "replaceMessage": "ソースディスクを差し替えると、既存の音声データは上書きされます。"
+    "replaceMessage": "現在のソースを置き換えると、既存のオーディオは破棄されます。"
   },
   "notices": {
     "firstProject": "これは、このフォルダ内の最初のプロジェクトです。",
-    "lastProject": "これがこのフォルダ内の最後のプロジェクトです。"
+    "lastProject": "これは、このフォルダ内の最後のプロジェクトです。"
   },
   "commands": {
     "categories": {
-      "Transport": "輸送",
+      "Transport": "トランスポート",
       "Timeline": "Timeline",
       "Navigate": "ナビゲート",
       "Annotations": "注釈",
@@ -277,31 +277,31 @@
       "title": "再生 / 一時停止"
     },
     "transport_stop": {
-      "title": "停止"
+      "title": "終了"
     },
     "transport_loop": {
       "title": "ループ"
     },
     "transport_seekBack": {
-      "title": "戻る"
+      "title": "前へ戻る"
     },
     "transport_seekForward": {
-      "title": "前へ進む"
+      "title": "先へ進む"
     },
     "transport_seekBack10x": {
-      "title": "10倍に引き戻す"
+      "title": "10倍速で巻き戻す"
     },
     "transport_seekForward10x": {
       "title": "10倍速で早送り"
     },
     "transport_seekFrameBack": {
-      "title": "1コマ前に戻す"
+      "title": "1フレーム前に戻る"
     },
     "transport_seekFrameForward": {
       "title": "1フレーム先へ進む"
     },
     "transport_returnToStart": {
-      "title": "トップへ戻る"
+      "title": "先頭に戻る"
     },
     "transport_jumpToEnd": {
       "title": "末尾へ移動"
@@ -313,31 +313,31 @@
       "title": "次の分析ウィンドウ"
     },
     "transport_setWindowStartHere": {
-      "title": "ウィンドウの開始位置を再生ヘッドに設定する"
+      "title": "ウィンドウの開始位置を再生ヘッドに設定します"
     },
     "transport_setWindowEndHere": {
-      "title": "ウィンドウの終了位置を再生ヘッドに設定する"
+      "title": "ウィンドウの終了位置を再生ヘッドに設定します"
     },
     "transport_followPlayhead": {
-      "title": "再生ヘッドの追従を切り替える"
+      "title": "再生ヘッドの追跡を切り替える"
     },
     "timeline_zoomToWindow": {
-      "title": "ウィンドウに拡大表示"
+      "title": "ウィンドウにズーム"
     },
     "timeline_fitAll": {
-      "title": "すべてに合わせる"
+      "title": "すべてを収める"
     },
     "timeline_zoomIn": {
-      "title": "拡大する"
+      "title": "拡大表示"
     },
     "timeline_zoomOut": {
       "title": "ズームアウト"
     },
     "annotations_addAtPlayhead": {
-      "title": "再生位置に注釈を追加する"
+      "title": "再生位置に注釈を追加してください"
     },
     "annotations_togglePanel": {
-      "title": "「注釈」パネルの表示/非表示を切り替える"
+      "title": "「アノテーション」パネルの表示/非表示を切り替える"
     },
     "annotations_analyzeSelected": {
       "title": "選択したアノテーションを分析する"
@@ -355,7 +355,7 @@
       "title": "キーボードショートカット"
     },
     "navigate_nextRegion": {
-      "title": "次の注釈を選択する"
+      "title": "次の注釈を選択してください"
     },
     "navigate_previousRegion": {
       "title": "前の注釈を選択する"
@@ -364,94 +364,94 @@
       "title": "フォーカスアナライザーの検索"
     },
     "navigate_nextWorkbenchTab": {
-      "title": "次の「ワークベンチ」タブ"
+      "title": "次の Workbench タブ"
     },
     "navigate_previousWorkbenchTab": {
-      "title": "前の「ワークベンチ」タブ"
+      "title": "前の「Workbench」タブ"
     },
     "navigate_activateWorkbenchTab1": {
-      "title": "「ワークベンチ」タブ 1 を有効にする"
+      "title": "Workbenchのタブ1を有効にします"
     },
     "navigate_activateWorkbenchTab2": {
-      "title": "「ワークベンチ」タブ 2 を有効にする"
+      "title": "Workbenchのタブ2を有効にしてください"
     },
     "navigate_activateWorkbenchTab3": {
-      "title": "「ワークベンチ」タブ 3 を有効にする"
+      "title": "Workbenchのタブ3を有効にしてください"
     },
     "navigate_activateWorkbenchTab4": {
-      "title": "「ワークベンチ」タブ 4 を有効にする"
+      "title": "Workbenchのタブ4を有効にしてください"
     },
     "navigate_activateWorkbenchTab5": {
-      "title": "「ワークベンチ」タブ 5 を有効にする"
+      "title": "Workbenchのタブ5を有効にしてください"
     },
     "navigate_activateWorkbenchTab6": {
-      "title": "「ワークベンチ」タブ 6 を有効にする"
+      "title": "Workbenchのタブ6を有効にしてください"
     },
     "navigate_activateWorkbenchTab7": {
-      "title": "「ワークベンチ」タブ 7 を有効にする"
+      "title": "Workbenchのタブ7を有効にしてください"
     },
     "navigate_activateWorkbenchTab8": {
-      "title": "「ワークベンチ」タブ 8 を有効にする"
+      "title": "Workbenchのタブ8を有効にしてください"
     },
     "navigate_activateWorkbenchTab9": {
-      "title": "「ワークベンチ」タブ 9 を有効にする"
+      "title": "Workbenchのタブ9を有効にしてください"
     },
     "graph_renderSynth": {
-      "title": "レンダー・シンセ"
+      "title": "シンセのレンダリング"
     }
   },
   "mcp": {
     "label": "MCP",
-    "title": "モデルコンテキストプロトコルサーバー（AIエージェントにアプリを操作させる）",
+    "title": "モデルコンテキストプロトコル（MCP）サーバー（AIエージェントにアプリを操作させます）",
     "server": "MCPサーバー",
     "enabled": "有効",
-    "enabledHint": "「Hey Listen」をループバックポート上のMCPツールとして提供する",
-    "port": "ポート",
-    "listening": "{{endpoint}} でリスニング中",
-    "notListening": "聞いていない",
-    "off": "オフ",
+    "enabledHint": "Hey Listenをループバックポート上でMCPツールとして提供します",
+    "port": "移植",
+    "listening": "{{endpoint}} でリスニングしています",
+    "notListening": "聞いていません",
+    "off": "off",
     "clientConfig": "クライアント設定",
     "appBinary": "アプリのバイナリ",
     "copy": "コピー",
-    "copied": "コピーしました",
-    "hint": "MCPクライアントの設定に以下を追加してください。アプリエントリでは「Hey Listen」が実行されている必要がありますが、「heylisten-mcp」は単独でも動作します。",
-    "follow": "エージェントのアクションを追跡する",
-    "followHint": "このウィンドウにエージェントの操作を反映する（オフ = 分離されたヘッドレスセッション）",
-    "hintBridge": "実行中のアプリに到達します。エージェントのアクションはウィンドウに追従します（上部の「追従」トグル）。",
-    "hintHeadless": "ヘッドレスでGUIのないサーバー（コンソールトレースを表示するには --follow を追加してください）。",
-    "installSkills": "Install skills",
-    "skillsInstalled": "Copied {{skills}} skills to {{destination}}.",
-    "skillsFailed": "Could not copy the skills: {{message}}"
+    "copied": "コピーされました",
+    "hint": "MCPクライアントの設定に以下を追加してください：アプリエントリにはHey Listenの実行が必要ですが、heylisten-mcpはスタンドアロンで動作します。",
+    "follow": "エージェントのアクションに従ってください",
+    "followHint": "このウィンドウにはエージェントの動作を反映させてください（off = 切り離されたヘッドレスセッション）",
+    "hintBridge": "実行中のアプリにアクセスします。エージェントのアクションはウィンドウに追従します（上記の「Follow」トグル）。",
+    "hintHeadless": "ヘッドレスでGUIのないサーバー（コンソールトレースを表示するには `--follow` を追加してください）。",
+    "installSkills": "スキルのインストール",
+    "skillsInstalled": "{{skills}}のスキルを{{destination}}にコピーしました。",
+    "skillsFailed": "スキルをコピーできませんでした：{{message}}"
   },
   "appearance": {
     "label": "外観",
     "title": "UIのスケールとテーマ",
     "uiScale": "UIのスケール",
-    "textSize": "文字サイズ",
-    "decrease": "UIのフォントサイズを小さくする",
+    "textSize": "テキストサイズ",
+    "decrease": "UIのフォントサイズを小さくしてください",
     "increase": "UIのフォントサイズを大きくする",
     "theme": "テーマ",
     "mode": "モード",
     "modeName": "{{mode}} モード",
     "modes": {
-      "auto": "自動車",
+      "auto": "自動",
       "dark": "ダーク",
-      "light": "光"
+      "light": "Light"
     },
     "darkTheme": "ダークテーマ",
     "lightTheme": "ライトテーマ",
-    "darkSlotAria": "ダークなスロットテーマ",
-    "lightSlotAria": "明るいスロットテーマ",
+    "darkSlotAria": "ダークスロットテーマ",
+    "lightSlotAria": "ライトスロットテーマ",
     "themes": "テーマ",
-    "importHint": ".heyltheme ファイルをインポートする",
-    "importAria": "テーマをインポートする",
+    "importHint": ".heyltheme ファイルをインポートします",
+    "importAria": "テーマのインポート",
     "exportHint": "現在のテーマをエクスポートする",
-    "exportAria": "テーマをエクスポート",
-    "deleteBuiltin": "組み込みのテーマは削除できません",
-    "deleteHint": "現在のテーマを削除する",
+    "exportAria": "テーマのエクスポート",
+    "deleteBuiltin": "組み込みのテーマは削除できません。",
+    "deleteHint": "現在のテーマを削除します",
     "deleteAria": "テーマを削除する",
     "revealHint": "「themes」フォルダを表示する",
-    "revealAria": "「themes」フォルダを表示する",
+    "revealAria": "テーマフォルダを表示する",
     "imported": "「{{name}}」をインポートしました。",
     "exported": "「{{name}}」をエクスポートしました。",
     "deleted": "テーマが削除されました。",

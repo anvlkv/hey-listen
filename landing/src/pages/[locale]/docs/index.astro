@@ -4,7 +4,7 @@ import { getEntry, render } from "astro:content";
 import { locales, type AppLocale } from "../../../i18n/locales";
 import { tl } from "../../../i18n/ui";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
-import { getDocNav, readmeId, titleFromBody } from "../../../lib/docs";
+import { getDocNav, manualSourceLocale, readmeId, titleFromBody } from "../../../lib/docs";
 import { localeHref } from "../../../lib/i18n";
 
 export function getStaticPaths() {
@@ -13,10 +13,11 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as AppLocale;
 const nav = await getDocNav(locale);
-const entry = await getEntry("docs", readmeId(locale));
+const source = await manualSourceLocale(locale);
+const entry = await getEntry("docs", readmeId(source));
 
 if (!entry) {
-  throw new Error(`docs/manual/${locale}/README.md is missing`);
+  throw new Error(`docs/manual/${source}/README.md is missing`);
 }
 
 const { Content, headings } = await render(entry);

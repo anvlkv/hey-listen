@@ -1,18 +1,18 @@
 ---
 slug: 000-install
 locale: es
-sourceCommit: ce35021
+sourceCommit: 58098e1
 status: machine-translated
 ---
 
-# 000 — Instalar y compilar desde el código fuente
+# 000 — Instalación y compilación a partir del código fuente
 
-**En resumen.** Hey Listen es una aplicación de escritorio para macOS, Windows y Linux. Descarga el paquete correspondiente a tu plataforma desde GitHub Releases o compílala tú mismo a partir del código fuente con Rust y Node.js.
+**En resumen.** Hey Listen es una aplicación de escritorio para macOS, Windows y Linux. Descargue el paquete correspondiente a su plataforma desde GitHub Releases o compílelo usted mismo a partir del código fuente con Rust y Node.js.
 
-## Instalar una versión
+## Instale una versión
 
-1. Abre la [última versión](https://github.com/anvlkv/hey-listen/releases/latest).
-2. Descarga el paquete para tu plataforma en la sección *Recursos*:
+1. Abra la [última versión](https://github.com/anvlkv/hey-listen/releases/latest).
+2. Descargue el paquete para su plataforma en la sección *Recursos*:
 
    | Plataforma | Paquete |
    | --- | --- |
@@ -21,19 +21,19 @@ status: machine-translated
    | Windows | `.msi` |
    | Linux | `.deb` o `.AppImage` |
 
-3. Instálala —arrastra la aplicación a *Aplicaciones* en macOS, ejecuta el instalador en Windows o instala el paquete en Linux— y ábrela.
+3. Instálela —arrastre la aplicación a *Aplicaciones* en macOS, ejecute el instalador en Windows o instale el paquete en Linux— y ábrala.
 
-Las versiones para macOS aún no están firmadas ni certificadas, por lo que al iniciarlas por primera vez aparece el mensaje «Apple no ha podido verificar que … esté libre de malware que pueda dañar tu Mac». Abre **Ajustes del sistema → Privacidad y seguridad**, autoriza la aplicación y vuelve a iniciarla, tal y como se describe en [las instrucciones de Apple](https://support.apple.com/en-gb/guide/mac-help/mh40616/mac).
+Las compilaciones para macOS aún no están firmadas ni certificadas, por lo que el primer inicio se bloquea con el mensaje «Apple no ha podido verificar que … esté libre de malware que pueda dañar su Mac». Abra **Ajustes del sistema → Privacidad y seguridad**, autorice la aplicación y vuelva a iniciarla, tal y como se describe en [las instrucciones de Apple](https://support.apple.com/en-gb/guide/mac-help/mh40616/mac).
 
-Las copias instaladas se actualizan automáticamente desde **Ayuda → Buscar actualizaciones…**, que lee el feed `latest.json` publicado con cada lanzamiento. Desde ese mismo menú se instala la herramienta de línea de comandos ([010](010_appearance_and_log.md)).
+Las copias instaladas se actualizan automáticamente desde **Ayuda → Buscar actualizaciones…**, que lee el feed `latest.json` publicado con cada lanzamiento. El mismo menú instala la herramienta de línea de comandos ([010](010_appearance_and_log.md)).
 
-## Compilar desde el código fuente
+## Compilar a partir del código fuente
 
 Requisitos:
 
-- Rust 1.90 o superior
-- Node.js 22.19 o superior
-- Solo para Linux: los encabezados de desarrollo de Tauri y del backend de audio, de Ubuntu 24.04 o versiones posteriores:
+- Rust 1.90+
+- Node.js 22.19+
+- Solo para Linux: los encabezados de desarrollo de Tauri y del backend de audio, a partir de Ubuntu 24.04 o versiones posteriores:
 
 ```sh
 sudo apt-get install -y \
@@ -51,18 +51,18 @@ npm run tauri dev      # run the app
 npm run tauri build    # write a release bundle
 ```
 
-`npm run sidecar` debe ejecutarse antes de **cualquier** comando `cargo`, ya que Tauri resuelve `bundle.externalBin` en cada invocación de cargo, no solo en `tauri build`. El paquete final se almacena en `src-tauri/target/release/bundle/`.
+`npm run sidecar` debe ejecutarse antes de **cualquier** comando `cargo`, ya que Tauri resuelve `bundle.externalBin` en cada invocación de cargo, no solo en `tauri build`. El paquete final se guarda en `src-tauri/target/release/bundle/`.
 
-## Opciones avanzadas: lo que estás instalando
+## Avanzado: qué está instalando
 
-La aplicación de escritorio es uno de los tres archivos binarios; los otros dos se incluyen junto a ella:
+La aplicación de escritorio es uno de los tres binarios; los otros dos se incluyen junto a ella:
 
-- **`hey-listen`** — la ventana y el servidor MCP integrado en la aplicación, cuando está activado.
-- **`hey-listen-cli`** — el motor de lotes y la entrada MCP «headless» de stdio.
+- **`hey-listen`**: la ventana y el servidor MCP integrado en la aplicación cuando está habilitado.
+- **`hey-listen-cli`**: el motor por lotes y la entrada MCP de stdio sin interfaz gráfica.
 - **`heylisten-mcp`**: un puente stdio hacia el servidor MCP de la aplicación en ejecución.
 
-La [nota de desarrollo 007](../development/007_cli-gui-mcp-separation.md) explica esta división. La CLI y el puente se incluyen en `npm run sidecar`, por lo que una compilación de código fuente también los contiene.
+[Nota de desarrollo 007](../development/007_cli-gui-mcp-separation.md) explica esta división. La CLI y el puente se gestionan mediante `npm run sidecar`, por lo que una compilación a partir del código fuente también los incluye.
 
 ## Con un agente
 
-La instalación no requiere ninguna llamada al MCP, pero, una vez abierta la aplicación, es un agente el que la controla. Activa el MCP en la ventana emergente del agente y, a continuación, asigna el agente a la aplicación; en [Cómo controlar el motor de análisis](audio-analysis/SKILL.md) se explican los dos entornos (aplicación en tiempo real o sin interfaz gráfica) y cómo empezar.
+La instalación no requiere ninguna llamada a MCP, pero una vez abierta la aplicación, un agente se encarga de gestionarla. Active MCP en la ventana emergente del agente y, a continuación, asigne el agente a la aplicación; [Cómo gestionar el motor de análisis](audio-analysis/SKILL.md) aborda los dos entornos (aplicación en tiempo real o sin interfaz gráfica) y explica por dónde empezar.

@@ -1,0 +1,11 @@
+[project]
+name = "hey-listen-i18n"
+version = "0.1.0"
+description = "DeepL translation scripts for Hey Listen's localisation surfaces"
+requires-python = ">=3.11"
+dependencies = [
+  "deepl>=2.0,<3",
+]
+
+[tool.uv]
+package = false

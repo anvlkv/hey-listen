@@ -1,52 +1,52 @@
 ---
 slug: 011-errors
 locale: fr
-sourceCommit: ce35021
+sourceCommit: 58098e1
 status: machine-translated
 ---
 
-# 011 — Quand quelque chose tourne mal
+# 011 — Lorsqu’un problème survient
 
-**En bref.** Hey Listen signale l'erreur là où elle s'est produite, tout en permettant de continuer à utiliser le reste de la fenêtre. Rien n'est chargé à moitié : un fichier qui ne s'ouvre pas affiche une timeline vide et un message d'erreur, et non un silence qui ressemble à un enregistrement sans son.
+**En bref.** Hey Listen signale une erreur à l’endroit même où elle s’est produite, tout en conservant le reste de la fenêtre utilisable. Rien n’est chargé à moitié : un fichier qui ne s’ouvre pas laisse une chronologie vide et un message, et non un silence qui ressemble à un enregistrement silencieux.
 
-![Fichier impossible à décoder](../assets/011-error.png)
+![Un fichier qui n’a pas pu être décodé](../assets/011-error.png)
 
 ## Lisez le message là où il apparaît
 
-1. Lisez le message là où il s'est affiché : dans la barre d'outils, dans le volet « Sources », dans l'onglet « Analyseur » ou dans l'éditeur de graphiques.
-2. Corrigez la cause du problème, puis réessayez. La plupart des erreurs disparaissent dès la prochaine action réussie.
-3. Si une modification ne vous convient pas, annulez-la. Si toute une session ne vous convient pas, rouvrez le fichier enregistré `.heyl` : un fichier constitue un point de départ reproductible.
+1. Lisez le message là où il est apparu : dans la barre d’outils, le volet « Sources », l’onglet « Analyseur » ou l’éditeur de graphiques.
+2. Corrigez la cause du problème et réessayez. La plupart des erreurs disparaissent dès la prochaine action réussie.
+3. Si une modification a mal tourné, annulez-la. Si toute une session a mal tourné, rouvrez le fichier `.heyl` enregistré — un fichier est un point de départ reproductible.
 
-La règle est la suivante : un message par interface. Une source défaillante n'entraîne pas la désactivation d'un analyseur, et un analyseur qui échoue ne ferme pas son onglet. Ainsi, le message qui s'affiche indique précisément ce qui doit être corrigé.
+La règle est la suivante : un seul message par interface. Une source défaillante n’assombrit pas pour autant un analyseur, et l’échec d’une exécution d’analyseur ne ferme pas son onglet. Ainsi, le message que vous voyez identifie précisément ce qui doit être corrigé.
 
-## Avancé — chaque message, ce qu’il signifie
+## Avancé — chaque message, sa signification
 
 | Ce que vous voyez | Ce que cela signifie |
 | --- | --- |
-| Erreur dans la barre d'outils, timeline vide, `Source failed — see Sources` | Le fichier n'a pas pu être analysé ni décodé. Aucune information issue de ce fichier n'a été conservée. |
-| Une erreur dans l'onglet d'un analyseur | Cette exécution a échoué. L'onglet reste ouvert ; modifiez la fenêtre ou les options, puis relancez l'opération. |
-| Erreur de graphique, le graphique précédent a été conservé | Le graphique a été rejeté. Son état (appliqué/contourné) reste inchangé jusqu'à ce que vous le corrigiez. |
-| Avertissement concernant le graphique : *La sortie n'est pas connectée* | Le graphique ne génère aucun signal de sortie ; il n'y a donc rien à entendre ni à mesurer. |
-| Un rendu qui a échoué | L'éditeur de graphiques ou le volet « Sources » l'indique ; l'option **Render** redevient disponible. |
-| Une bannière concernant le périphérique de sortie | L'appareil a disparu ou est occupé. Ce message disparaît dès qu'un appareil est à nouveau disponible. |
-| Un aperçu qui ne démarre pas | La barre d'outils affiche ce message ; une nouvelle tentative permet de le faire disparaître dès que la lecture fonctionne. |
-| Un projet qui ne verra pas le jour | La barre d'outils le signale. Un *lien manquant* est différent : le projet s'ouvre sans le fichier audio. |
+| Une erreur dans la barre d’outils, une chronologie vide, `Source failed — see Sources` | Le fichier n’a pu être analysé ni décodé. Aucune partie de celui-ci n’a été conservée. |
+| Une erreur dans un onglet d’analyseur | Cette exécution a échoué. L’onglet reste ouvert ; ajustez la fenêtre ou les options, puis relancez l’opération. |
+| Une erreur de graphique, le graphique précédent a été conservé | Le graphique a été rejeté. Son état (appliqué/contourné) reste inchangé jusqu’à ce que vous le corrigiez. |
+| Avertissement concernant le graphique : *La sortie n’est pas connectée* | Le graphique ne produit aucun résultat ; il n’y a donc rien à entendre ni à mesurer. |
+| Un rendu ayant échoué | L’éditeur de graphiques ou le volet « Sources » le signale ; la fonction **Rendu** redevient disponible. |
+| Une bannière concernant le périphérique de sortie | L’appareil a disparu ou est occupé. Ce message disparaît dès qu’un appareil est à nouveau disponible. |
+| Un aperçu qui ne démarre pas | La barre d’outils signale le problème ; une nouvelle tentative efface le message dès que la lecture fonctionne à nouveau. |
+| Un projet qui ne s'ouvre pas | La barre d’outils le signale. Un *lien manquant* est différent : le projet s’ouvre sans l’audio. |
 
-Le journal de l'application enregistre ces mêmes échecs avec leur horodatage. L'option *Aide → Afficher le journal…* permet de l'ouvrir ; *Ouvrir le dossier du journal* permet d'accéder au fichier. Une analyse lente y apparaît également, avec des répétitions tant qu'elle est en cours ; c'est ainsi que l'on distingue une analyse « toujours en cours » d'une analyse « bloquée ».
+Le journal de l’application enregistre ces mêmes erreurs avec des horodatages. *Aide → Afficher le journal…* permet de l’ouvrir ; *Ouvrir le dossier du journal* affiche le fichier. Une analyse lente y apparaît également, avec des répétitions tant qu’elle est en cours d’exécution, ce qui vous permet de distinguer « toujours en cours » de « bloqué ».
 
 ## Avec un agent
 
-Un appel ayant échoué renvoie une erreur, et non un résultat vide ; un agent doit donc signaler l'échec plutôt que de se poser des questions sur la présence de zéros :
+Un appel ayant échoué renvoie une erreur, et non un résultat vide ; un agent doit donc signaler l’échec plutôt que de s’interroger sur la signification des zéros :
 
-- Un chemin incorrect ou un fichier indécodable entraîne un échec `open_audio_file`.
-- Un outil ou une clé d'option inconnu(e) entraîne l'échec de l'appel au lieu d'être ignoré(e) (les clés d'option sont validées par rapport au catalogue).
-- `compare_analysis` renvoie les informations de comparabilité même lorsque le delta est limité ; lisez les sections `mismatches` et `alignment.common` avant de signaler une différence.
+- Un chemin d’accès incorrect ou un fichier indécodable génère l’erreur `open_audio_file`.
+- Un outil ou une touche d’option inconnu(e) entraîne l’échec de l’appel au lieu d’être ignoré(e) (les touches d’option sont validées par rapport au catalogue).
+- `compare_analysis` renvoie les faits de comparabilité même lorsque le delta est limité ; veuillez lire les sections `mismatches` et `alignment.common` avant de signaler une différence.
 
-En mode « headless », il n'y a pas de barre d'outils : l'erreur est la réponse. Sur le pont, la fenêtre l'affiche également, ce qui vous permet de voir ce que voit l'agent.
+En mode « headless », il n’y a pas de barre d’outils : l’erreur est la réponse. Sur le « bridge », la fenêtre l’affiche également, ce qui vous permet de voir ce que l’agent voit.
 
 ## Depuis la ligne de commande
 
-L'interface CLI génère une ligne JSON par résultat, et tout fichier ou outil présentant un problème est signalé dans cette ligne plutôt que d'entraîner l'interruption du traitement par lots :
+L’interface en ligne de commande (CLI) génère une ligne JSON par résultat, et un fichier ou un outil défaillant est signalé dans cette ligne plutôt que d’interrompre le traitement par lots :
 
 ```sh
 hey-listen-cli analyze *.heyl -t spectrum --fail-fast   # stop at the first failure
@@ -54,10 +54,10 @@ hey-listen-cli analyze *.heyl -t spectrum --fail-fast   # stop at the first fail
 
 Codes de sortie :
 
-- `0` — tous les fichiers et outils ont été traités avec succès.
-- `1` — au moins une opération a échoué, ou la sortie n'a pas pu être enregistrée.
-- `2` — une erreur d'utilisation (un argument incorrect, une option inconnue, un `--filter` inutilisable).
+- `0` — tous les fichiers et outils ont fonctionné correctement.
+- `1` — au moins un échec, ou la sortie n’a pas pu être écrite.
+- `2` — une erreur d’utilisation (un argument incorrect, une option inconnue, un `--filter` inutilisable).
 
-Sans `--fail-fast`, un fichier de mauvaise qualité ne masque pas les bons résultats qui l'entourent.
+Sans `--fail-fast`, un fichier défectueux ne masque pas les bons résultats qui se trouvent à côté.
 
 Suivant : [Effectuer une analyse de bout en bout](012_tutorial.md)

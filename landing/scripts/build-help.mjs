@@ -24,7 +24,7 @@ const LANDING = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const ROOT = path.resolve(LANDING, "..");
 const OUT_DIR = path.join(LANDING, "help-dist");
 const DEST = path.join(ROOT, "public", "help");
-/** The locales the manual ships in; each has its own `/help/{locale}/docs/` tree. */
+/** The locales the manual ships routes for; untranslated ones fall back to English. */
 const LOCALES = [...locales];
 const ENTRY = path.join(DEST, "en", "docs", "index.html");
 

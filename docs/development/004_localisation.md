@@ -158,17 +158,20 @@ The Astro source is already the in-app manual. It gains i18n:
 - `landing/astro.config.mjs`: `i18n` with `defaultLocale: 'en'`,
   `locales: [...locales]` (every supported locale), `routing.prefixDefaultLocale: true`, plus `hreflang`
   alternates and `x-default → /en/`.
-- `docs/manual/` becomes `docs/manual/{locale}/` with identical filenames and slugs.
-  The agent reference stays English-only: the `audio-analysis` symlink lives under
-  `en/`, and translated pages link to it with a one-line "reference is in English"
-  notice — translating the skill would fork the API reference from the code.
+- `docs/manual/` holds the English source under `docs/manual/en/`; translated trees
+  (`docs/manual/{locale}/`, identical filenames and slugs) are optional and excluded from
+  the default translation pipeline. `landing/src/lib/docs.ts` resolves a locale to its
+  own tree when present and falls back to English otherwise, keeping the requested
+  locale's `/docs/` routes and chrome. The agent reference stays English-only: the
+  `audio-analysis` symlink lives under `en/`, and translated pages link to it with a
+  one-line "reference is in English" notice — translating the skill would fork the API
+  reference from the code.
 - Front matter on every chapter: `slug`, `locale`, `sourceCommit`, `status`
-  (`source` for English, `machine-translated` for every translated tree).
-  `landing/src/lib/docs.ts` keys the collection by locale and builds the nav per locale;
-  editing English prose marks translations stale until `sourceCommit` moves.
+  (`source` for English, `machine-translated` for a translated tree, when present).
 - Help window: `open_help_window_for` opens `help/{locale}/docs/index.html`; the
   navigation guard already accepts the whole `/help/` tree. On `app:locale` the window
-  swaps only the locale segment of the current path.
+  swaps only the locale segment of the current path, and untranslated locales serve the
+  English manual under that locale's route.
 - Screenshots: `npm run capture:manual` and `npm run capture:landing` loop every
   supported locale. English writes the existing root paths (`docs/manual/assets/*.png`,
   `landing/public/images/**`); other locales write `docs/manual/assets/{locale}/` and
@@ -215,7 +218,7 @@ Rust metadata), and D is independent of B/C.
   section label, engine option label from `analyzer_detail`) and the open tabs re-title,
   the saved preference wins over the webview's languages (via `initial_locale`, the boot
   query) and an unsupported id normalises to English, and the bundled manual ships every
-  locale with matching chapter slugs.
+  locale route with matching chapter slugs, falling back to English when untranslated.
   Expected strings are read from the shipped catalogues (`e2e/support/locale.ts`), so an
   assertion says "the app shows what we ship" instead of restating a translation.
   `e2e/support/localeHook.ts` pins **every** spec file to English first: the locale is
@@ -226,25 +229,30 @@ Rust metadata), and D is independent of B/C.
   drives the same `set_app_locale` command the menu handler calls — exactly as `menuAction`
   stands in for the File/Edit items. Restart persistence is proven through `initial_locale`
   rather than a relaunch.
-- **Landing**: `check:landing` verifies every `UiKey` exists per locale, every manual slug
-  exists in every tree, and the two `locales.ts` copies are identical.
+- **Landing**: `check:landing` verifies every `UiKey` exists per locale, English manual
+  slugs exist and any translated manual tree present mirrors them, and the two
+  `locales.ts` copies are identical.
 
 ## Translation workflow and policy
 
-Translations are generated with DeepL CLI (`@deepl/cli`) from English, in the order the
-product surfaces matter. The maintained pipeline lives in `scripts/i18n/` — see
+Translations are generated with the DeepL Python SDK (`deepl`) from English, in the order
+the product surfaces matter. The maintained pipeline lives in `scripts/i18n/` — see
 `scripts/i18n/README.md` for commands; both scripts support `--dry-run`, the controlled
-glossary, placeholder protection and per-tier execution.
+glossary, placeholder protection and per-tier execution. Every request carries a shared
+style brief plus per-surface or per-chapter context, uses `formality: prefer_more` for a
+consistent formal/polite register, and requests the quality-optimized model.
 
 1. **Website** (landing UI dictionaries) and **application UI** (frontend `src/i18n`
-   namespaces + Rust Fluent catalogue) for every locale.
-2. **Technical documentation** (`docs/manual/{locale}/`) progressively, one locale tier at
-   a time, with the same pipeline.
+   namespaces + Rust Fluent catalogue) for every locale. These are the default translated
+   surfaces.
+2. **Technical documentation** (`docs/manual/`) is excluded from the default pipeline:
+   English is the manual source and every locale route falls back to it. `translate_docs.py`
+   is opt-in via `--include-manual` if a manual translation is ever desired again.
 
 The language expansion ran in three tiers so a bounded character quota is spent on the
 highest-value surfaces first: **1** Japanese, German, Simplified Chinese; **2** Spanish,
-French, Brazilian Portuguese; **3** Korean, Russian. Within each tier the website and UI
-are translated before any manual chapter.
+French, Brazilian Portuguese; **3** Korean, Russian. Each tier translates the website and
+application UI.
 
 Policy applied to the generated pass:
 
@@ -252,7 +260,7 @@ Policy applied to the generated pass:
 | --- | --- |
 | Website | Translate fully (UI copy, hero, accuracy, footer, docs chrome). |
 | Application UI | Translate fully (shell, analyzers, graphs, compare, annotations, projects, errors, menus, options, node labels). |
-| Technical documentation | Translate progressively; structure/code/links/URLs preserved verbatim. |
+| Technical documentation | English-only by default (not machine-translated); locale docs routes fall back to English. An opt-in pass preserves structure/code/links/URLs verbatim. |
 | Analyzer names | Keep canonical English `analyzer-*-title`; translate descriptions and the rest. |
 | API, CLI, MCP | English identifiers and output; console binaries pin English at start-up. |
 | Measurement terminology | Controlled multilingual glossary (`translation-glossary.tsv`): Hz, kHz, dBFS, LUFS, RMS, FFT, STFT, MFCC, pYIN, YIN, BPM, LRA, ERB, Bark, Mel, sone, phon, … kept canonical. |
@@ -261,8 +269,9 @@ Implementation notes from the DeepL pass:
 
 - i18next `{{placeholders}}` and landing `{placeholders}` are protected with sentinels
   before sending and restored after; DeepL otherwise inflects or translates inside them.
-- Manual segments protect fenced/inline code, Markdown links/images and HTML tags; only
-  headings, paragraphs, list items and table cells are sent, deduplicated across files.
+- The opt-in manual pass protects fenced/inline code, Markdown links/images and HTML
+  tags; only headings, paragraphs, list items and table cells are sent, deduplicated per
+  chapter. The previously generated translated manual trees were dropped.
 - Russian needs `one/few/many/other` plural forms; those are curated per key because
   DeepL only produces the `one`/`other` pair. Other locales use the CLDR categories
   i18next selects.
@@ -294,8 +303,8 @@ visible behaviour; `npm run maid` once before handing off.
 
 ## Open questions
 
-- Should `ru`/`zh-CN` ship as `machine-translated` in the release, with the status visible
-  in the manual, or wait for a reviewed pass?
+- The manual currently ships English-only with locale routes falling back to it; revisit
+  translated manual trees only if a reviewed pass is planned.
 - Do we translate the *About* attributions and licence names, or keep those English?
 - Does the shortcuts sheet keep chord glyphs as-is across locales (proposed) or localise
   key names?

@@ -41473,7 +41473,7 @@
       "id": "tutorial",
       "kind": "tutorial",
       "title": "How to do audio analysis, end to end",
-      "summary": "One recording, one question, one pass: characterise the sound, frame the part that matters, find a loop, prove the seam, and keep the evidence.",
+      "summary": "One recording, one question, one pass: characterise the sound, frame the part that matters, find a loop, prove the seam, keep the evidence, and compose it into one graph.",
       "audio": {
         "music": "music.wav",
         "click": "click.wav",
@@ -41490,7 +41490,7 @@
           "step": "01-window",
           "kind": "success",
           "label": "one window, one recording, one question",
-          "at": 0.253
+          "at": 0.246
         },
         {
           "step": "02-source",
@@ -41502,7 +41502,7 @@
           "step": "02-source",
           "kind": "success",
           "label": "you know what you are measuring",
-          "at": 0.139
+          "at": 0.144
         },
         {
           "step": "03-timeline",
@@ -41514,7 +41514,7 @@
           "step": "03-timeline",
           "kind": "success",
           "label": "the window is the question",
-          "at": 0.137
+          "at": 0.149
         },
         {
           "step": "04-spectrum",
@@ -41526,13 +41526,13 @@
           "step": "04-spectrum",
           "kind": "interaction",
           "label": "hover the spectrum",
-          "at": 0.255
+          "at": 0.259
         },
         {
           "step": "04-spectrum",
           "kind": "success",
           "label": "the brightest band is visible",
-          "at": 0.641
+          "at": 0.636
         },
         {
           "step": "05-spectrogram",
@@ -41544,13 +41544,13 @@
           "step": "05-spectrogram",
           "kind": "interaction",
           "label": "read the energy over time",
-          "at": 0.358
+          "at": 0.342
         },
         {
           "step": "05-spectrogram",
           "kind": "success",
           "label": "where the sound stays steady",
-          "at": 0.686
+          "at": 0.649
         },
         {
           "step": "06-loudness",
@@ -41562,13 +41562,13 @@
           "step": "06-loudness",
           "kind": "interaction",
           "label": "read the dynamics",
-          "at": 0.367
+          "at": 0.376
         },
         {
           "step": "06-loudness",
           "kind": "success",
           "label": "quiet and loud are now numbers",
-          "at": 0.687
+          "at": 0.69
         },
         {
           "step": "07-pitch",
@@ -41580,13 +41580,13 @@
           "step": "07-pitch",
           "kind": "interaction",
           "label": "follow the fundamental",
-          "at": 0.412
+          "at": 0.397
         },
         {
           "step": "07-pitch",
           "kind": "success",
           "label": "the melody is a line, not a guess",
-          "at": 0.805
+          "at": 0.763
         },
         {
           "step": "08-tempo",
@@ -41598,13 +41598,13 @@
           "step": "08-tempo",
           "kind": "interaction",
           "label": "count the attacks",
-          "at": 0.356
+          "at": 0.434
         },
         {
           "step": "08-tempo",
           "kind": "success",
           "label": "the pulse is in the picture",
-          "at": 0.782
+          "at": 0.836
         },
         {
           "step": "09-params",
@@ -41616,7 +41616,7 @@
           "step": "09-params",
           "kind": "success",
           "label": "one grid behind every chart",
-          "at": 0.146
+          "at": 0.152
         },
         {
           "step": "10-frame",
@@ -41628,13 +41628,13 @@
           "step": "10-frame",
           "kind": "interaction",
           "label": "type the exact bounds",
-          "at": 0.493
+          "at": 0.456
         },
         {
           "step": "10-frame",
           "kind": "success",
           "label": "the window is now a specific question",
-          "at": 0.593
+          "at": 0.556
         },
         {
           "step": "11-history",
@@ -41646,13 +41646,13 @@
           "step": "11-history",
           "kind": "success",
           "label": "compare candidates without losing your place",
-          "at": 0.263
+          "at": 0.282
         },
         {
           "step": "11-history",
           "kind": "interaction",
           "label": "step forward again",
-          "at": 0.465
+          "at": 0.487
         },
         {
           "step": "12-zoom",
@@ -41664,7 +41664,7 @@
           "step": "12-zoom",
           "kind": "interaction",
           "label": "scroll to zoom",
-          "at": 0.205
+          "at": 0.194
         },
         {
           "step": "13-menu",
@@ -41676,7 +41676,7 @@
           "step": "13-menu",
           "kind": "success",
           "label": "the quick actions are one right-click away",
-          "at": 0.192
+          "at": 0.18
         },
         {
           "step": "14-annotations",
@@ -41688,7 +41688,7 @@
           "step": "14-annotations",
           "kind": "success",
           "label": "one note, drawn everywhere",
-          "at": 0.18
+          "at": 0.153
         },
         {
           "step": "15-annotate",
@@ -41700,13 +41700,13 @@
           "step": "15-annotate",
           "kind": "interaction",
           "label": "N adds a note at the playhead",
-          "at": 0.166
+          "at": 0.155
         },
         {
           "step": "15-annotate",
           "kind": "success",
           "label": "the evidence is frozen with the note",
-          "at": 0.443
+          "at": 0.432
         },
         {
           "step": "16-seam-level",
@@ -41718,19 +41718,19 @@
           "step": "16-seam-level",
           "kind": "interaction",
           "label": "read the first frame",
-          "at": 0.231
+          "at": 0.205
         },
         {
           "step": "16-seam-level",
           "kind": "interaction",
           "label": "and the last frame",
-          "at": 0.419
+          "at": 0.421
         },
         {
           "step": "16-seam-level",
           "kind": "success",
           "label": "the edges are level-matched",
-          "at": 0.706
+          "at": 0.691
         },
         {
           "step": "17-seam-brightness",
@@ -41742,13 +41742,13 @@
           "step": "17-seam-brightness",
           "kind": "interaction",
           "label": "centroid at the start",
-          "at": 0.225
+          "at": 0.224
         },
         {
           "step": "17-seam-brightness",
           "kind": "success",
           "label": "the seam is bright-matched",
-          "at": 0.706
+          "at": 0.711
         },
         {
           "step": "18-seam-pitch",
@@ -41760,13 +41760,13 @@
           "step": "18-seam-pitch",
           "kind": "interaction",
           "label": "pitch at the start",
-          "at": 0.229
+          "at": 0.207
         },
         {
           "step": "18-seam-pitch",
           "kind": "success",
           "label": "the seam holds its pitch",
-          "at": 0.731
+          "at": 0.654
         },
         {
           "step": "19-listen",
@@ -41778,13 +41778,13 @@
           "step": "19-listen",
           "kind": "interaction",
           "label": "Space plays the window",
-          "at": 0.055
+          "at": 0.064
         },
         {
           "step": "19-listen",
           "kind": "success",
           "label": "the loop is auditioned, not assumed",
-          "at": 0.478
+          "at": 0.462
         },
         {
           "step": "20-transport",
@@ -41796,7 +41796,7 @@
           "step": "20-transport",
           "kind": "success",
           "label": "playback never changes the analysis",
-          "at": 0.283
+          "at": 0.305
         },
         {
           "step": "21-shortcuts",
@@ -41808,7 +41808,7 @@
           "step": "21-shortcuts",
           "kind": "success",
           "label": "every command lists its current chord",
-          "at": 0.3
+          "at": 0.352
         },
         {
           "step": "22-palette",
@@ -41820,13 +41820,13 @@
           "step": "22-palette",
           "kind": "interaction",
           "label": "Cmd/Ctrl+K opens the palette",
-          "at": 0.177
+          "at": 0.175
         },
         {
           "step": "22-palette",
           "kind": "success",
           "label": "every command is one search away",
-          "at": 0.462
+          "at": 0.433
         },
         {
           "step": "23-compare",
@@ -41838,7 +41838,7 @@
           "step": "23-compare",
           "kind": "success",
           "label": "the delta says how much to trust it",
-          "at": 0.45
+          "at": 0.438
         },
         {
           "step": "24-export",
@@ -41850,7 +41850,7 @@
           "step": "24-export",
           "kind": "success",
           "label": "the export carries its settings",
-          "at": 0.216
+          "at": 0.19
         },
         {
           "step": "25-audio-export",
@@ -41874,7 +41874,85 @@
           "step": "26-keep",
           "kind": "success",
           "label": "one file holds the source, the setup and the evidence",
-          "at": 0.143
+          "at": 0.148
+        },
+        {
+          "step": "27-analysis-graph",
+          "kind": "step",
+          "label": "27-analysis-graph",
+          "at": 0
+        },
+        {
+          "step": "27-analysis-graph",
+          "kind": "interaction",
+          "label": "analyzer, code, chart",
+          "at": 0.205
+        },
+        {
+          "step": "27-analysis-graph",
+          "kind": "success",
+          "label": "one typed graph, saved with the project",
+          "at": 0.387
+        },
+        {
+          "step": "28-analysis-palette",
+          "kind": "step",
+          "label": "28-analysis-palette",
+          "at": 0
+        },
+        {
+          "step": "28-analysis-palette",
+          "kind": "interaction",
+          "label": "Code: Rhai and its snippets",
+          "at": 0.141
+        },
+        {
+          "step": "28-analysis-palette",
+          "kind": "interaction",
+          "label": "Results: charts and export",
+          "at": 0.477
+        },
+        {
+          "step": "28-analysis-palette",
+          "kind": "success",
+          "label": "one palette, three tabs",
+          "at": 0.797
+        },
+        {
+          "step": "29-rhai-code",
+          "kind": "step",
+          "label": "29-rhai-code",
+          "at": 0
+        },
+        {
+          "step": "29-rhai-code",
+          "kind": "interaction",
+          "label": "Run runs the whole graph",
+          "at": 0.186
+        },
+        {
+          "step": "29-rhai-code",
+          "kind": "success",
+          "label": "print output lands in the console",
+          "at": 0.418
+        },
+        {
+          "step": "30-analysis-result",
+          "kind": "step",
+          "label": "30-analysis-result",
+          "at": 0
+        },
+        {
+          "step": "30-analysis-result",
+          "kind": "interaction",
+          "label": "open a result from the Sidebar",
+          "at": 0.142
+        },
+        {
+          "step": "30-analysis-result",
+          "kind": "success",
+          "label": "charts open when you ask",
+          "at": 0.387
         }
       ],
       "shots": [
@@ -67089,9 +67167,9 @@
               },
               "cursor": {
                 "x": 714,
-                "y": -2265.234375,
+                "y": -2327.234375,
                 "nx": 0.49583333333333335,
-                "ny": -2.6744207497048404
+                "ny": -2.747620277449823
               },
               "rows": [
                 {
@@ -67238,9 +67316,9 @@
               },
               "cursor": {
                 "x": 714,
-                "y": -2265.234375,
+                "y": -2327.234375,
                 "nx": 0.49583333333333335,
-                "ny": -2.6744207497048404
+                "ny": -2.747620277449823
               },
               "rows": [
                 {
@@ -67387,9 +67465,9 @@
               },
               "cursor": {
                 "x": 714,
-                "y": -2265.234375,
+                "y": -2327.234375,
                 "nx": 0.49583333333333335,
-                "ny": -2.6744207497048404
+                "ny": -2.747620277449823
               },
               "rows": [
                 {
@@ -67536,9 +67614,9 @@
               },
               "cursor": {
                 "x": 714,
-                "y": -2265.234375,
+                "y": -2327.234375,
                 "nx": 0.49583333333333335,
-                "ny": -2.6744207497048404
+                "ny": -2.747620277449823
               },
               "rows": [
                 {
@@ -67685,9 +67763,9 @@
               },
               "cursor": {
                 "x": 714,
-                "y": -2265.234375,
+                "y": -2327.234375,
                 "nx": 0.49583333333333335,
-                "ny": -2.6744207497048404
+                "ny": -2.747620277449823
               },
               "rows": [
                 {
@@ -72220,6 +72298,5085 @@
             "Cmd/Ctrl+S"
           ],
           "focus": "app"
+        },
+        {
+          "id": "27-analysis-graph",
+          "kind": "burst",
+          "theme": "dark",
+          "seconds": 6.2,
+          "viewport": {
+            "width": 1440,
+            "height": 847
+          },
+          "dpr": 2,
+          "frames": [
+            {
+              "image": "shots/27-analysis-graph-00.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 435.7178955078125,
+                "y": 330.5,
+                "nx": 0.30258187188042535,
+                "ny": 0.3902007083825266
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/27-analysis-graph-01.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732.1632385253906,
+                "y": 330.5,
+                "nx": 0.5084466934204102,
+                "ny": 0.3902007083825266
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/27-analysis-graph-02.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 1028.2821044921875,
+                "y": 330.49998474121094,
+                "nx": 0.7140847947862413,
+                "ny": 0.3902006903674273
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/27-analysis-graph-03.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 330.5,
+                "nx": 0.5083333333333333,
+                "ny": 0.3902007083825266
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/27-analysis-graph-04.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 330.5,
+                "nx": 0.5083333333333333,
+                "ny": 0.3902007083825266
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/27-analysis-graph-05.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 330.5,
+                "nx": 0.5083333333333333,
+                "ny": 0.3902007083825266
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/27-analysis-graph-06.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 330.5,
+                "nx": 0.5083333333333333,
+                "ny": 0.3902007083825266
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/27-analysis-graph-07.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 330.5,
+                "nx": 0.5083333333333333,
+                "ny": 0.3902007083825266
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            }
+          ],
+          "caption": "Some questions need several readings at once. The Analysis graph composes analyzer nodes, Rhai code and chart sinks into one typed graph — a spectrum, a gain transform, a chart.",
+          "focus": "analysis.canvas"
+        },
+        {
+          "id": "28-analysis-palette",
+          "kind": "burst",
+          "theme": "dark",
+          "seconds": 6,
+          "viewport": {
+            "width": 1440,
+            "height": 847
+          },
+          "dpr": 2,
+          "frames": [
+            {
+              "image": "shots/28-analysis-palette-00.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 370.78125,
+                "y": 165,
+                "nx": 0.2574869791666667,
+                "ny": 0.19480519480519481
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/28-analysis-palette-01.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 370.78125,
+                "y": 165,
+                "nx": 0.2574869791666667,
+                "ny": 0.19480519480519481
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/28-analysis-palette-02.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 436.7265625,
+                "y": 165,
+                "nx": 0.30328233506944446,
+                "ny": 0.19480519480519481
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/28-analysis-palette-03.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.40731995277449823,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 436.7265625,
+                "y": 165,
+                "nx": 0.30328233506944446,
+                "ny": 0.19480519480519481
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/28-analysis-palette-04.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.39669421487603307,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.39669421487603307,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 436.7265625,
+                "y": 165,
+                "nx": 0.30328233506944446,
+                "ny": 0.19480519480519481
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/28-analysis-palette-05.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.39669421487603307,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.39669421487603307,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 495.9453125,
+                "y": 165,
+                "nx": 0.3444064670138889,
+                "ny": 0.19480519480519481
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/28-analysis-palette-06.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.39669421487603307,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.39669421487603307,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 495.9453125,
+                "y": 165,
+                "nx": 0.3444064670138889,
+                "ny": 0.19480519480519481
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/28-analysis-palette-07.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.39669421487603307,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.39669421487603307,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 495.9453125,
+                "y": 165,
+                "nx": 0.3444064670138889,
+                "ny": 0.19480519480519481
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/28-analysis-palette-08.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.canvas": {
+                  "height": 0.5442739079102715,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "analysis.palette": {
+                  "height": 0.39669421487603307,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "graph.palette": {
+                  "height": 0.39669421487603307,
+                  "width": 0.14583333333333334,
+                  "x": 0.22569444444444445,
+                  "y": 0.1357733175914994
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 495.9453125,
+                "y": 165,
+                "nx": 0.3444064670138889,
+                "ny": 0.19480519480519481
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            }
+          ],
+          "caption": "One tabbed palette holds every node kind: Analyzers grouped by section, Code with its Rhai snippets, and Results with the chart sinks and the export file sink.",
+          "focus": "analysis.palette"
+        },
+        {
+          "id": "29-rhai-code",
+          "kind": "burst",
+          "theme": "dark",
+          "seconds": 6,
+          "viewport": {
+            "width": 1440,
+            "height": 847
+          },
+          "dpr": 2,
+          "frames": [
+            {
+              "image": "shots/29-rhai-code-00.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "rhai.console": {
+                  "height": 0.0755608028335301,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.5867768595041323
+                },
+                "rhai.editor": {
+                  "height": 0.46871310507674147,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 298.5,
+                "nx": 0.5083333333333333,
+                "ny": 0.3524203069657615
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/29-rhai-code-01.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "rhai.console": {
+                  "height": 0.0755608028335301,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.5867768595041323
+                },
+                "rhai.editor": {
+                  "height": 0.46871310507674147,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 529,
+                "nx": 0.5083333333333333,
+                "ny": 0.6245572609208973
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/29-rhai-code-02.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "rhai.console": {
+                  "height": 0.0755608028335301,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.5867768595041323
+                },
+                "rhai.editor": {
+                  "height": 0.46871310507674147,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 529,
+                "nx": 0.5083333333333333,
+                "ny": 0.6245572609208973
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/29-rhai-code-03.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "rhai.console": {
+                  "height": 0.0755608028335301,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.5867768595041323
+                },
+                "rhai.editor": {
+                  "height": 0.46871310507674147,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 356.9921875,
+                "y": 82.5,
+                "nx": 0.24791124131944445,
+                "ny": 0.09740259740259741
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/29-rhai-code-04.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "rhai.console": {
+                  "height": 0.0755608028335301,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.5867768595041323
+                },
+                "rhai.editor": {
+                  "height": 0.46871310507674147,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 529,
+                "nx": 0.5083333333333333,
+                "ny": 0.6245572609208973
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/29-rhai-code-05.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "rhai.console": {
+                  "height": 0.0755608028335301,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.5867768595041323
+                },
+                "rhai.editor": {
+                  "height": 0.46871310507674147,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 529,
+                "nx": 0.5083333333333333,
+                "ny": 0.6245572609208973
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/29-rhai-code-06.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "rhai.console": {
+                  "height": 0.0755608028335301,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.5867768595041323
+                },
+                "rhai.editor": {
+                  "height": 0.46871310507674147,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 529,
+                "nx": 0.5083333333333333,
+                "ny": 0.6245572609208973
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/29-rhai-code-07.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "rhai.console": {
+                  "height": 0.0755608028335301,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.5867768595041323
+                },
+                "rhai.editor": {
+                  "height": 0.46871310507674147,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.1180637544273908
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 732,
+                "y": 529,
+                "nx": 0.5083333333333333,
+                "ny": 0.6245572609208973
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            }
+          ],
+          "caption": "A Rhai node is the glue tier. Open its code tab to edit the script, run the graph from its own Run button, and read captured print output below in the console.",
+          "focus": "workbench"
+        },
+        {
+          "id": "30-analysis-result",
+          "kind": "burst",
+          "theme": "dark",
+          "seconds": 5.8,
+          "viewport": {
+            "width": 1440,
+            "height": 847
+          },
+          "dpr": 2,
+          "frames": [
+            {
+              "image": "shots/30-analysis-result-00.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.result": {
+                  "height": 0.5371900826446281,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.12514757969303425
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "sidebar.result": {
+                  "height": 0.05785123966942149,
+                  "width": 0.15555555555555556,
+                  "x": 0.03888888888888889,
+                  "y": 0.35064935064935066
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 168,
+                "y": 321.5,
+                "nx": 0.11666666666666667,
+                "ny": 0.3795749704840614
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/30-analysis-result-01.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.result": {
+                  "height": 0.5371900826446281,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.12514757969303425
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "sidebar.result": {
+                  "height": 0.05785123966942149,
+                  "width": 0.15555555555555556,
+                  "x": 0.03888888888888889,
+                  "y": 0.35064935064935066
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 763.5,
+                "y": 301,
+                "nx": 0.5302083333333333,
+                "ny": 0.35537190082644626
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/30-analysis-result-02.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.result": {
+                  "height": 0.5371900826446281,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.12514757969303425
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "sidebar.result": {
+                  "height": 0.05785123966942149,
+                  "width": 0.15555555555555556,
+                  "x": 0.03888888888888889,
+                  "y": 0.35064935064935066
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 763.5,
+                "y": 301,
+                "nx": 0.5302083333333333,
+                "ny": 0.35537190082644626
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/30-analysis-result-03.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.result": {
+                  "height": 0.5371900826446281,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.12514757969303425
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "sidebar.result": {
+                  "height": 0.05785123966942149,
+                  "width": 0.15555555555555556,
+                  "x": 0.03888888888888889,
+                  "y": 0.35064935064935066
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 763.5,
+                "y": 301,
+                "nx": 0.5302083333333333,
+                "ny": 0.35537190082644626
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/30-analysis-result-04.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.result": {
+                  "height": 0.5371900826446281,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.12514757969303425
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "sidebar.result": {
+                  "height": 0.05785123966942149,
+                  "width": 0.15555555555555556,
+                  "x": 0.03888888888888889,
+                  "y": 0.35064935064935066
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 763.5,
+                "y": 301,
+                "nx": 0.5302083333333333,
+                "ny": 0.35537190082644626
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/30-analysis-result-05.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.result": {
+                  "height": 0.5371900826446281,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.12514757969303425
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "sidebar.result": {
+                  "height": 0.05785123966942149,
+                  "width": 0.15555555555555556,
+                  "x": 0.03888888888888889,
+                  "y": 0.35064935064935066
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 763.5,
+                "y": 301,
+                "nx": 0.5302083333333333,
+                "ny": 0.35537190082644626
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/30-analysis-result-06.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.result": {
+                  "height": 0.5371900826446281,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.12514757969303425
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "sidebar.result": {
+                  "height": 0.05785123966942149,
+                  "width": 0.15555555555555556,
+                  "x": 0.03888888888888889,
+                  "y": 0.35064935064935066
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 763.5,
+                "y": 301,
+                "nx": 0.5302083333333333,
+                "ny": 0.35537190082644626
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            },
+            {
+              "image": "shots/30-analysis-result-07.png",
+              "imageSize": {
+                "width": 2880,
+                "height": 1694
+              },
+              "rects": {
+                "activitybar": {
+                  "height": 0.615112160566706,
+                  "width": 0.030555555555555555,
+                  "x": 0,
+                  "y": 0.047225501770956316
+                },
+                "analysis.result": {
+                  "height": 0.5371900826446281,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.12514757969303425
+                },
+                "annotations": {
+                  "height": 0.615112160566706,
+                  "width": 0.19444444444444445,
+                  "x": 0.8055555555555556,
+                  "y": 0.047225501770956316
+                },
+                "annotations.rows": {
+                  "height": 1,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "app": {
+                  "height": 1,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "first.annotation": {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                "sidebar": {
+                  "height": 0.615112160566706,
+                  "width": 0.18055555555555555,
+                  "x": 0.030555555555555555,
+                  "y": 0.047225501770956316
+                },
+                "sidebar.result": {
+                  "height": 0.05785123966942149,
+                  "width": 0.15555555555555556,
+                  "x": 0.03888888888888889,
+                  "y": 0.35064935064935066
+                },
+                "timeline": {
+                  "height": 0.3305785123966942,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.6694214876033058
+                },
+                "timeline.canvas": {
+                  "height": 0.2715466351829988,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0.7095631641086186
+                },
+                "toolbar": {
+                  "height": 0.047225501770956316,
+                  "width": 1,
+                  "x": 0,
+                  "y": 0
+                },
+                "toolbar.appearance": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.8934895833333333,
+                  "y": 0.00885478158205431
+                },
+                "toolbar.mcp": {
+                  "height": 0.02833530106257379,
+                  "width": 0.018880208333333332,
+                  "x": 0.9220920138888888,
+                  "y": 0.00885478158205431
+                },
+                "workbench": {
+                  "height": 0.615112160566706,
+                  "width": 0.5861111111111111,
+                  "x": 0.2152777777777778,
+                  "y": 0.047225501770956316
+                }
+              },
+              "cursor": {
+                "x": 763.5,
+                "y": 301,
+                "nx": 0.5302083333333333,
+                "ny": 0.35537190082644626
+              },
+              "rows": [
+                {
+                  "height": 0.20188902007083825,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.09208972845336481
+                },
+                {
+                  "height": 0.1357733175914994,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.3010625737898465
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.44391971664698937
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.5442739079102715
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.6446280991735537
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.7449822904368358
+                },
+                {
+                  "height": 0.09327036599763873,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.8453364817001181
+                },
+                {
+                  "height": 0.22195985832349469,
+                  "width": 0.17777777777777778,
+                  "x": 0.8097222222222222,
+                  "y": 0.9456906729634003
+                }
+              ]
+            }
+          ],
+          "caption": "Running the graph does not throw charts at you. Every chart sink is a named result in the Sidebar — open one when you want it.",
+          "focus": "analysis.result"
         }
       ]
     }

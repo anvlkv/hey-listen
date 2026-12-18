@@ -1,82 +1,85 @@
 ---
 slug: readme
 locale: es
-sourceCommit: ce35021
+sourceCommit: 58098e1
 status: machine-translated
 ---
 
 # Hey Listen — manual de usuario
 
-«Hey Listen» mide un sonido y guarda lo que aprendes junto a él. Este manual acompaña a la aplicación que puedes abrir hoy mismo, con una tarea por capítulo.
+Hey Listen mide un sonido y guarda lo que aprende junto a él. Este manual sigue el esquema de la aplicación que puede abrir hoy mismo, con una tarea por capítulo.
 
-## Empieza por la pregunta
+## Comience con la pregunta
 
-| ¿Quieres…? | Leer |
+| Usted desea… | Leer |
 | --- | --- |
-| Instala Hey Listen o compílalo desde el código fuente | [000](000_install.md) |
-| Echa un vistazo a un análisis completo, de principio a fin | [012](012_tutorial.md) |
-| Averiguar en qué momento ocurre algo en una grabación | [001](001_shell.md), luego [003](003_timeline.md) |
-| Descubre cómo suena un momento a través de los números | [005](005_analyzers.md) |
-| Limpiar o aislar parte de la señal | [004](004_graphs.md) |
-| Conserva la decisión que tomaste, junto con las pruebas que la respaldan | [006](006_annotations.md) |
-| Comparar una grabación con otra | [007](007_compare.md) |
-| Controla la ventana y trabaja sin el ratón | [008](008_preview.md) |
-| Guarda el proyecto o transfiere los datos a otro lugar | [009](009_projects.md) |
-| Importa audio o créalo | [002](002_sources.md) |
-| Deja que un agente se encargue de la primera revisión | la capa *Con un agente* en cualquier capítulo, entonces [la referencia al agente](audio-analysis/SKILL.md) |
-| Informar de un error, proponer una función o enviar un parche | [013](013_contributing.md) |
+| Instale Hey Listen o compílelo a partir del código fuente | [000](000_install.md) |
+| Vea un análisis completo, de principio a fin | [012](012_tutorial.md) |
+| Localice dónde ocurre algo en una grabación | [001](001_shell.md), luego [003](003_timeline.md) |
+| Descubra cómo suena un momento a través de las cifras | [005](005_analyzers.md) |
+| Limpie o aísle parte de la señal | [004](004_graphs.md) |
+| Combine analizadores, código y gráficos en un único gráfico | [014](014_analysis-graphs.md) |
+| Conserve la decisión que haya tomado, junto con sus fundamentos | [006](006_annotations.md) |
+| Compare una grabación con otra | [007](007_compare.md) |
+| Escuche la ventana y trabaje sin el ratón | [008](008_preview.md) |
+| Guarde el proyecto o transfiera los datos a otro lugar | [009](009_projects.md) |
+| Incorpore el audio o créelo | [002](002_sources.md) |
+| Deje que un agente realice la primera revisión | la sección *Con un agente* de cualquier capítulo, y a continuación [la referencia al agente](audio-analysis/SKILL.md) |
+| Notifique un error, proponga una función o envíe un parche | [013](013_contributing.md) |
 
-## Cómo se estructura cada capítulo
+## Estructura de cada capítulo
 
-Lee la parte superior una vez; después, ve directamente a la capa que necesites. La sección central recibe su nombre por la tarea que realiza, no por una fase concreta.
+Lea la introducción una vez; después, vaya directamente a la sección que necesite. La sección central recibe su nombre por la tarea que realiza, no por una etapa fija.
 
-| Capa | Qué te ofrece |
+| Capa | Qué le ofrece |
 | --- | --- |
-| **En resumen** | La pregunta a la que responde este capítulo, en unas pocas frases. |
-| **La tarea** (nombre del capítulo) | Los pasos necesarios para llevar a cabo la tarea, en el orden en que hay que realizarlos. |
-| **Avanzado: opciones y teclas** | Todos los controles de esa zona y solo los atajos que pertenecen a ella. |
-| **Con un agente** | Las herramientas del Protocolo de Contexto de Modelos (MCP) que realizan la misma función. |
+| **En resumen** | La pregunta a la que responde el capítulo, en unas pocas frases. |
+| **La tarea** (con el nombre del capítulo) | Los pasos necesarios para realizar el trabajo, en el orden en que deben llevarse a cabo. |
+| **Avanzado — opciones y teclas** | Todos los controles de esa zona y únicamente los atajos que le pertenecen. |
+| **Con un agente** | Las herramientas del Protocolo de Contexto del Modelo (MCP) que realizan la misma tarea. |
 | **Desde la línea de comandos** | El comando `hey-listen-cli` para un lote, un script o la integración continua (CI). |
 
-El agente es un colaborador externo opcional, no un elemento integrado en la aplicación que conozca la respuesta. El uso manual de la ventana y de la CLI es suficiente por sí solo. Cuando interviene un modelo —los analizadores psicoacústicos—, el manual lo indica y explica de qué depende el valor.
+El agente es un colaborador externo opcional, no un elemento interno de la aplicación que conozca la respuesta. El uso manual de la ventana y de la CLI es completo por sí mismo. Cuando interviene un modelo —los analizadores psicoacústicos—, el manual lo indica y explica de qué depende el valor numérico.
 
 ## Capítulos
 
 | Capítulo | Respuestas |
 | --- | --- |
-| [000 — Instalar y compilar desde el código fuente](000_install.md) | Dónde conseguir la aplicación y cómo crearla tú mismo |
-| [001 — Familiarízate con la ventana](001_shell.md) | Qué contiene cada región y cómo se comportan las pestañas |
+| [000 — Instalación y compilación a partir del código fuente](000_install.md) | Dónde obtener la aplicación y cómo compilarla usted mismo |
+| [001 — Familiarícese con la ventana](001_shell.md) | Qué contiene cada región y cómo se comportan las pestañas |
 | [002 — Abrir, grabar o sintetizar una fuente](002_sources.md) | De dónde procede el audio y dónde se almacena |
-| [003 — Plantea la pregunta en la línea de tiempo](003_timeline.md) | Qué es la ventana de análisis; zoom, canales, ajuste |
-| [004 — Dar forma al sonido](004_graphs.md) | Filtro, sintetizador, subsistemas e intercambio DOT |
-| [005 — Mide el contenido de la ventana](005_analyzers.md) | ¿Qué herramienta responde a cada pregunta y cómo interpretarla? |
-| [006 — Quédate con lo que encuentres](006_annotations.md) | Anotaciones: la nota, los valores fijos, el rastro |
+| [003 — Plantee la pregunta en la línea de tiempo](003_timeline.md) | Qué es la ventana de análisis; zoom, canales, ajuste |
+| [004 — Dar forma al sonido](004_graphs.md) | Filtro, Synth, subsistemas e intercambio DOT |
+| [005 — Mida lo que contiene la ventana](005_analyzers.md) | Qué herramienta responde a qué pregunta y cómo interpretarla |
+| [006 — Guarde lo que encuentre](006_annotations.md) | Anotaciones: la nota, los valores fijos, el historial |
 | [007 — Comparar dos proyectos](007_compare.md) | A/B y Δ, alineación y cuándo un delta no es fiable |
-| [008 — Escuchar y conducir con el teclado](008_preview.md) | Desplazamiento, velocidad, atajos y reconfiguración de teclas |
+| [008 — Escuche y conduzca con el teclado](008_preview.md) | Transporte, velocidad, atajos y reasignación de teclas |
 | [009 — Conservar, deshacer y extraer los datos](009_projects.md) | El archivo `.heyl`, deshacer, exportación a JSON/CSV/PNG/audio |
-| [010 — Cambiar el aspecto, actualizar, leer el registro](010_appearance_and_log.md) | Temas, actualizaciones, instalación mediante la CLI, registro de la aplicación |
-| [011 — Cuando algo sale mal](011_errors.md) | Cuándo se produce un fallo y cómo recuperarse |
-| [012 — Realizar un análisis de principio a fin](012_tutorial.md) | Los capítulos, por orden: una grabación, una pregunta, una pasada |
-| [013 — Aporta ideas, problemas y código](013_contributing.md) | Incidencias, solicitudes de incorporación de cambios y cómo trabajar con un agente |
+| [010 — Cambiar el aspecto, actualizar, leer el registro](010_appearance_and_log.md) | Temas, actualizaciones, instalación de la CLI, registro de la aplicación |
+| [011 — Cuando algo sale mal](011_errors.md) | Dónde se produce un error y cómo solucionarlo |
+| [012 — Realice un análisis de principio a fin](012_tutorial.md) | Los capítulos en orden: una grabación, una pregunta, una ronda |
+| [013 — Aporte ideas, problemas y código](013_contributing.md) | Incidencias, solicitudes de incorporación de cambios y colaboración con un agente |
+| [014 — Crear analizadores, código y gráficos](014_analysis-graphs.md) | Un gráfico tipado: nodos del analizador, código Rhai, gráfico y receptores de exportación |
 
-El 012 es un resumen final, no una nueva sección: recorre un único proceso de análisis, desde «¿qué es este sonido?» hasta «aquí está el archivo», y remite al capítulo correspondiente a cada paso.
+El 012 es un capítulo de culminación, no una nueva sección: recorre un único análisis desde «¿qué es este sonido?» hasta «aquí está el archivo», y enlaza con el capítulo correspondiente a cada paso.
 
-## Un proyecto para seguir de cerca
+## Un proyecto para seguir paso a paso
 
-Los capítulos que explican el funcionamiento de la ventana también están disponibles en forma de guía en vídeo narrada: cada uno se reproduce junto con la aplicación en ejecución, con subtítulos, atajos de teclado y el cursor real. Se graba desde la propia aplicación, por lo que no puede desviarse del contenido escrito. También hay un vídeo más extenso, [Realizar un análisis de principio a fin](012_tutorial.md), que repasa los capítulos en orden; además, está transcrito, por lo que puedes seguirlo sin sonido.
+Los capítulos que explican el funcionamiento de la ventana también están disponibles como guía en vídeo narrada: cada uno se reproduce junto con la aplicación en ejecución, con subtítulos, atajos de teclado y el cursor real. Se graba desde la propia aplicación, por lo que no puede desviarse de la página escrita. También hay un vídeo más extenso, [Realice un análisis de principio a fin](012_tutorial.md), que repasa los capítulos en orden; además, está transcrito, por lo que puede seguirlo sin sonido.
 
-Los ejemplos proceden de una grabación: un preludio de Grieg con un bucle de 31 segundos que sirve de ventana de análisis, y las anotaciones que explican por qué se eligió ese bucle. Cuando abres ese proyecto y sigues un capítulo, los números de una imagen coinciden con los de la siguiente. El capítulo de comparación añade un segundo proyecto, más breve, para que haya algo con lo que comparar.
+Los ejemplos proceden de una grabación: un preludio de Grieg con un bucle de 31 segundos que constituye la ventana de análisis, y las anotaciones que explican por qué se eligió ese bucle. Cuando abra ese proyecto y siga un capítulo, los números de una imagen coincidirán con los de la siguiente. El capítulo de comparación añade un segundo proyecto, más breve, para que haya algo con lo que comparar.
 
 ## El mismo trabajo, para un agente
 
-Un agente controla el mismo motor a través del Protocolo de Contexto de Modelo (MCP) o de la CLI por lotes. La referencia para esa interfaz se encuentra en este manual, por lo que ambas nunca presentan discrepancias:
+Un agente ejecuta el mismo motor a través del Protocolo de Contexto de Modelo (MCP) o de la CLI por lotes. La referencia para esa interfaz se encuentra en este manual, por lo que ambos nunca discrepan:
 
-| Página | Portadas |
+| Página | Contenido |
 | --- | --- |
-| [Funcionamiento del motor de análisis](audio-analysis/SKILL.md) | Qué superficie utilizar y el flujo de trabajo que ambas comparten |
+| [Funcionamiento del motor de análisis](audio-analysis/SKILL.md) | Qué interfaz utilizar y el flujo de trabajo que ambas comparten |
 | [Servidor MCP](audio-analysis/mcp.md) | Herramientas, pestañas, ventanas, proyectos, anotaciones, exportación |
 | [CLI por lotes](audio-analysis/cli.md) | `analyze`, `nodes`, `synth`, `compare`, `project`, `annotations` |
-| [Analizadores](audio-analysis/analyzers.md) | Para qué sirve cada herramienta y en qué casos no es la más adecuada |
+| [Analizadores](audio-analysis/analyzers.md) | Para qué sirve cada herramienta y en qué casos no es la adecuada |
 | [Gráficos de filtros y sintetizadores](audio-analysis/graphs.md) | Catálogo de nodos, DOT, subsistemas, diseño de sonido |
+| [Gráficos de análisis](audio-analysis/analysis-graphs.md) | Analizador → Rhai → nodos `viz:*` / `export`, DOT, `get_graph` / `set_analysis_graph` / `run_analysis_graph` |
 
-Cada uno de los capítulos que aparecen a continuación termina con una o dos llamadas que realizan la tarea, por lo que la capa de agente nunca está lejos del lugar donde has aprendido la tarea.
+Cada uno de los capítulos que figuran a continuación termina con una o dos llamadas que realizan su función, por lo que la capa de agente nunca se aleja del lugar en el que ha aprendido la tarea.

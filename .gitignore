@@ -43,3 +43,4 @@ logs/
 *.tmp
 *.log
 .env
+scripts/i18n/__pycache__/

@@ -1,49 +1,49 @@
 ---
 slug: 008-preview
 locale: de
-sourceCommit: ce35021
+sourceCommit: 58098e1
 status: machine-translated
 ---
 
-# 008 — Zuhören und per Tastatur steuern
+# 008 — Hören Sie zu und steuern Sie das Programm über die Tastatur
 
-**Kurz gesagt:** Durch Zuhören überprüft man eine Interpretation. Der Transport spielt das Analysefenster ab, die Noten folgen einem gemeinsamen Abspielkopf, und die Tastatur rahmt ein Fenster ein, ohne die Aufnahme zu verlassen.
+**Kurz gesagt.** Durch das Anhören überprüfen Sie eine Interpretation. Der Transport spielt das Analysefenster ab, die Diagramme folgen einem gemeinsamen Abspielkopf, und die Tastatur rahmt ein Fenster ein, ohne die Aufnahme zu verlassen.
 
 ![Der Transport unter der Wellenform](../assets/008-transport.png)
 
 ## Das Fenster abspielen
 
-1. Drücken Sie **Play** (oder `Space`), um das Analysefenster in einer Schleife abzuspielen. Mit **Stop** bleibt der Abspielkopf an seiner aktuellen Position; die Schaltfläche „Zurück zum Anfang“ springt an den Anfang.
-2. Wählen Sie in der Symbolleiste das **Ausgabegerät** und die **Verstärkung** aus und beobachten Sie die **Pegelanzeige**.
+1. Drücken Sie **Play** (oder `Space`), um das Analysefenster in einer Schleife abzuspielen. Mit **Stop** bleibt der Abspielkopf an seiner Position; die Schaltfläche „Zurück zum Anfang“ springt zurück.
+2. Wählen Sie das **Ausgabegerät** und die **Verstärkung** in der Symbolleiste aus und beobachten Sie die **Pegelanzeige**.
 3. Wenn Sie das Analysefenster während der Wiedergabe verschieben, wird die Vorschau auf den neuen Bereich neu geladen, anstatt Audio abzuspielen, das Sie nicht mehr sehen können.
-4. Öffnen Sie das Popover „Geschwindigkeit“, um die Geschwindigkeit anzupassen. Eine Verlangsamung verändert nur das, was Sie hören, niemals jedoch die gemessenen Werte.
+4. Öffnen Sie das Popover „Geschwindigkeit“, um die Wiedergabegeschwindigkeit anzupassen. Eine Verlangsamung verändert das, was Sie hören, niemals jedoch die gemessenen Werte.
 
-Die Skala ist logarithmisch, sodass sich die halbe und die doppelte Geschwindigkeit gleichermaßen weit von der Normalgeschwindigkeit entfernt anfühlen. Während Sie zuhören, wird der Abspielkopf in jedem zeitbasierten Diagramm – Wellenform, Spektrogramm, Tonhöhenverlauf – eingezeichnet, sodass jeder Moment, den Sie hören, auch visuell nachvollziehbar ist.
+Die Skala ist logarithmisch, sodass sich die halbe und die doppelte Geschwindigkeit gleichermaßen weit von der Normalgeschwindigkeit entfernt anfühlen. Während Sie zuhören, wird der Abspielkopf auf jedem zeitbasierten Diagramm – Wellenform, Spektrogramm, Tonhöhenkurve – eingezeichnet, sodass ein Moment, den Sie hören, auch ein Moment ist, den Sie ablesen können.
 
-## Fortgeschrittene – Schleifen, „follow“ und Bindungen
+## Fortgeschrittene Funktionen – Schleife, Folgen und Bindungen
 
-- **Loop** (standardmäßig aktiviert) spielt das Fenster in einer Endlosschleife ab; ist diese Option deaktiviert, wird die Wiedergabe am Ende beendet.
-- **„Dem Abspielkopf folgen“** scrollt die Zeitleiste so, dass der gerade abspielende Abspielkopf sichtbar bleibt.
-- Der Positionswert lautet `playhead / source duration`, unabhängig vom Fenster.
-- Wenn eine Vorschau nicht startet, wird der Grund dafür in der Symbolleiste angezeigt; durch einen erneuten Versuch wird die Meldung gelöscht, sobald die Wiedergabe funktioniert.
+- **Loop** (standardmäßig aktiviert) spielt das Fenster in einer Schleife ab; ist diese Funktion deaktiviert, stoppt die Wiedergabe am Ende.
+- **Dem Abspielkopf folgen** scrollt die Zeitleiste, um den abspielenden Abspielkopf sichtbar zu halten.
+- Die Positionsanzeige lautet `playhead / source duration`, unabhängig vom Fenster.
+- Wenn eine Vorschau nicht startet, wird der Grund dafür in der Symbolleiste angezeigt; ein erneuter Versuch löscht die Meldung, sobald die Wiedergabe funktioniert.
 
-| Schlüssel | Ist |
+| Schlüssel | Gilt |
 | --- | --- |
-| `Space` / `Shift+Space` | Wiedergabe oder Pause/Stopp |
-| `L` | Das Fenster in eine Schleife einbinden |
-| `←` / `→` | Suchen (1 % der sichtbaren Spannweite); `Shift` für zehn Schritte |
-| `Alt+←` / `Alt+→` | Nach einem einzelnen Stichprobenrahmen suchen |
-| `Home` / `End` | Abspielposition an den Anfang / das Ende |
-| `F` | Dem Abspielzeiger folgen |
+| `Space` / `Shift+Space` | Abspielen oder Anhalten / Stoppen |
+| `L` | Das Fenster wiederholen |
+| `←` / `→` | Springen (1 % des sichtbaren Bereichs); `Shift` für zehn Schritte |
+| `Alt+←` / `Alt+→` | Um einen Sample-Frame vorspulen |
+| `Home` / `End` | Wiedergabe-Cursor an den Anfang / das Ende |
+| `F` | Folgen Sie dem Abspielkopf |
 | `?` | Tastaturkürzel |
 
-![Das Fenster „Tastaturkürzel“: jeder Befehl, seine Standardkombination und die aktuelle Tastenkombination](../assets/008-shortcuts.png)
+![Das Fenster „Tastaturkürzel“: jeder Befehl, sein Standard- und aktueller Akkord](../assets/008-shortcuts.png)
 
-**Ändern Sie Ihre Tastenbelegungen.** Das Fenster listet alle Befehle nach Kategorien geordnet mit ihrer aktuellen Tastenkombination auf, zusätzlich zu den festen Tasten des nativen Menüs (Neu, Öffnen, Speichern, Speichern unter, Neues Fenster, Beenden). Suchen Sie nach einem Befehl und legen Sie dann eine neue Tastenkombination fest: `Escape` bricht den Vorgang ab, ein einzelnes `Backspace` hebt die Zuordnung auf, und eine Tastenkombination, die bereits von einem anderen Befehl in einem überlappenden Geltungsbereich verwendet wird, wird abgelehnt, anstatt stillschweigend übernommen zu werden. **Alle zurücksetzen** stellt die Standardeinstellungen wieder her. Eine neue Tastenkombination wird sofort wirksam.
+**Ändern Sie Ihre Tastenbelegungen.** Das Fenster listet jeden Befehl nach Kategorie mit seiner aktuellen Tastenkombination auf, zusätzlich zu den festen Tasten des nativen Menüs (Neu, Öffnen, Speichern, Speichern unter, Neues Fenster, Beenden). Suchen Sie nach einem Befehl und nehmen Sie dann eine neue Tastenkombination auf: `Escape` bricht den Vorgang ab, ein einzelnes `Backspace` hebt die Zuordnung auf, und eine Tastenkombination, die bereits von einem anderen Befehl in einem überlappenden Geltungsbereich verwendet wird, wird abgelehnt, anstatt stillschweigend übernommen zu werden. **Alle zurücksetzen** stellt die Standardeinstellungen wieder her. Eine neue Tastenkombination wird sofort wirksam.
 
-Das Eingeben von Text in ein Suchfeld löst niemals eine Tastenkombination aus.
+Die Eingabe in ein Suchfeld löst niemals eine Tastenkombination aus.
 
-## Mit einem Makler
+## Mit einem Agenten
 
 ```text
 preview            { start: 52.0, end: 83.2, loop: true, speed: 0.5 }
@@ -52,10 +52,10 @@ set_output_gain    { gain: 0.8 }
 list_output_devices { }
 ```
 
-`preview` wählt standardmäßig das aktuelle Analysefenster aus und spielt es in einer Schleife ab, sodass ein Agent auf den Moment zeigen kann, den er gerade beschreibt, und Sie ihn anhören können. Für die Wiedergabe ist die App erforderlich: Im Headless-Modus gibt es kein Ausgabegerät, über das die Wiedergabe erfolgen könnte.
+`preview` ist standardmäßig auf das aktuelle Analysefenster eingestellt und lässt dieses in einer Schleife ablaufen, sodass ein Agent auf den Moment zeigen kann, den er beschreibt, und Sie diesen anhören können. Für die Wiedergabe ist die App erforderlich: Im Headless-Modus gibt es kein Ausgabegerät, über das die Wiedergabe erfolgen könnte.
 
 ## Über die Befehlszeile
 
-Die CLI verfügt über keine Wiedergabefunktion und kein Ausgabegerät – das ist beabsichtigt: Ein Batch-Lauf darf nicht von einem Lautsprecher abhängig sein. Um einen Bereich akustisch zu überprüfen, spielen Sie ihn in der App oder in einem beliebigen Player ab. Um sie anhand von Zahlen zu überprüfen, führen Sie die Analysatoren über dieses Fenster aus (`--start`/`--end` oder eine `--windows`-Liste). Siehe [Messen, was das Fenster enthält](005_analyzers.md).
+Die CLI verfügt über keine Wiedergabefunktion und kein Ausgabegerät – dies ist beabsichtigt: Ein Batch-Lauf darf nicht von einem Lautsprecher abhängig sein. Um einen Abschnitt nach Gehör zu überprüfen, spielen Sie ihn in der App oder in einem beliebigen Player ab. Um ihn anhand von Zahlen zu überprüfen, führen Sie die Analysatoren über dieses Fenster aus (`--start`/`--end` oder eine `--windows`-Liste). Siehe [Messen Sie den Inhalt des Fensters](005_analyzers.md).
 
-Weiter: [Behalten, rückgängig machen und Daten entfernen](009_projects.md)
+Weiter: [Daten beibehalten, rückgängig machen und extrahieren](009_projects.md)

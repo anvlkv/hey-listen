@@ -8,64 +8,64 @@
     "filtercv": "Filtros (control)",
     "dynamics": "Dinámica",
     "modulation": "Modulación",
-    "reverb": "Reverberación",
+    "reverb": "Reverb",
     "control": "Control",
     "subsystem": "Subsistemas"
   },
   "palette": {
     "title": "Nodos",
-    "expand": "Expandir la paleta de nodos",
+    "expand": "Amplíe la paleta de nodos",
     "collapse": "Ocultar la paleta de nodos",
-    "expandAria": "Nodos — ampliar paleta",
-    "collapseAria": "Nodos — contraer la paleta",
+    "expandAria": "Nodos: ampliar la paleta",
+    "collapseAria": "Nodos — Paleta de colapso",
     "searchPlaceholder": "Buscar nodos…",
     "searchLabel": "Buscar nodos",
     "noMatches": "No hay nodos coincidentes",
-    "addHint": "{{label}} — {{hint}}. Haz clic para añadirlo o arrástralo al lienzo.",
-    "add": "Añadir {{label}}",
+    "addHint": "{{label}} — {{hint}}. Haga clic para añadir o arrastre sobre el lienzo.",
+    "add": "Añada {{label}}",
     "insertIntoLink": "Insertar en el enlace"
   },
   "editor": {
     "layout": "Diseño",
-    "layoutHint": "Coloca el gráfico de izquierda a derecha",
+    "layoutHint": "Disponga el gráfico de izquierda a derecha",
     "resetNode": "Restablecer nodo",
-    "dropOnCanvas": "Deja caer sobre el lienzo",
-    "synthNoInput": "Los sintetizadores no tienen ningún nodo de entrada",
+    "dropOnCanvas": "Arrastrar y soltar en el lienzo",
+    "synthNoInput": "Los «Synths» no tienen nodo de entrada",
     "oneInputPerGraph": "Una entrada por gráfico"
   },
   "chrome": {
     "clear": "Borrar gráfico",
-    "clearHint": "Elimina todos los nodos y enlaces de este grafo",
+    "clearHint": "Elimine todos los nodos y enlaces de este gráfico",
     "import": "Importar gráfico",
     "importHint": "Importar un gráfico DOT (.dot / .gv)",
     "export": "Exportar gráfico",
-    "exportHint": "Exportar este gráfico como un archivo DOT",
-    "silentFilter": "La salida no está conectada; el gráfico no muestra nada.",
-    "silentSynth": "La salida no está conectada; el renderizado se realiza en silencio",
-    "silentSubsystem": "La salida no está conectada; el subsistema no emite ningún sonido"
+    "exportHint": "Exporte este gráfico como un archivo DOT",
+    "silentFilter": "La salida no está conectada: el gráfico no genera ningún mensaje.",
+    "silentSynth": "La salida no está conectada: la representación se realiza de forma silenciosa",
+    "silentSubsystem": "La salida no está conectada: el subsistema no genera ningún mensaje."
   },
   "filter": {
-    "title": "Gráfico de filtros",
-    "description": "Ajusta la señal antes de la previsualización y el análisis",
-    "applied": "aplicado antes de la vista previa y el análisis",
-    "bypassed": "eludido",
+    "title": "Gráfico de Filter",
+    "description": "Modifique la señal antes de la vista previa y el análisis",
+    "applied": "Se aplica antes de la vista previa y el análisis",
+    "bypassed": "omitido",
     "multiOutputHint": "Un gráfico con varios nodos de salida se ejecuta y se analiza salida por salida.",
-    "output": "Resultado",
+    "output": "Salida",
     "outputAria": "Salida del filtro",
-    "applying": "solicitando…"
+    "applying": "Aplicando…"
   },
   "synth": {
-    "title": "Gráfico de sintetizador",
-    "description": "Crea un sintetizador de efectos de fondo y reprodúcelo en la línea de tiempo"
+    "title": "Grafo de síntesis",
+    "description": "Cree un «fundsp synth» y visualícelo en la línea de tiempo"
   },
   "analysis": {
-    "title": "Analysis graph",
-    "description": "Compose analyzers, Rhai code, and visualizers",
-    "invalidConnection": "That connection is not valid for these ports.",
-    "typeMismatch": "Family mismatch: expected {{expected}}, got {{actual}}",
-    "run": "Run",
-    "runHint": "Run this analysis graph and open a tab for each visualizer",
-    "running": "Running…"
+    "title": "Gráfico de análisis",
+    "description": "Componga analizadores, código Rhai y visualizadores",
+    "invalidConnection": "Esa conexión no es válida para estos puertos.",
+    "typeMismatch": "Discrepancia de familia: se esperaba {{expected}}, se obtuvo {{actual}}",
+    "run": "Ejecutar",
+    "runHint": "Ejecute este gráfico de análisis y abra una pestaña para cada visualizador",
+    "running": "En ejecución…"
   },
   "subsystem": {
     "title": "Subsistema {{label}}",
@@ -73,8 +73,8 @@
     "hint": "{{nodeCount}} · {{linkCount}} · anidado en {{parent}}",
     "parentFallback": "un gráfico",
     "previewAria": "Vista previa del subsistema",
-    "renameHint": "Haz doble clic para cambiar el nombre de este subsistema",
-    "openTitle": "Abre este subsistema en una pestaña independiente",
+    "renameHint": "Haga doble clic para cambiar el nombre de este subsistema",
+    "openTitle": "Abra este subsistema en una pestaña independiente",
     "linkCount_one": "Enlace {{count}}",
     "linkCount_many": "Enlaces {{count}}",
     "linkCount_other": "Enlaces {{count}}",
@@ -92,31 +92,31 @@
     "import": "Importar filas",
     "importHint": "Cargar filas desde un archivo de texto (una línea {{columns}} por fila)",
     "export": "Exportar filas",
-    "exportHint": "Guarda estas filas como un archivo de texto (una línea {{columns}} por fila)",
+    "exportHint": "Guarde estas filas como un archivo de texto (una línea {{columns}} por fila)",
     "reset": "Restablecer tabla",
-    "resetHint": "Restablecer la tabla a las filas predeterminadas del catálogo",
+    "resetHint": "Restablezca la tabla a las filas predeterminadas del catálogo",
     "missing": "El nodo de esta tabla ha desaparecido.",
     "previewAria": "Vista previa de la tabla",
-    "figureAria": "Figura de la tabla",
+    "figureAria": "Tabla, figura",
     "captionNotes": "tiempo → tono ↑",
     "captionWave": "un ciclo, normalizado",
     "rowAria": "Fila {{row}} {{column}}",
-    "remove": "Eliminar la fila {{row}}",
+    "remove": "Elimine la fila {{row}}",
     "add": "Añadir fila",
-    "openTitle": "Edita las filas de la tabla en su propia pestaña",
+    "openTitle": "Edite las filas de la tabla en su propia pestaña",
     "open_one": "Fila {{count}} · Abierta",
     "open_many": "{{count}} filas · Abierto",
     "open_other": "{{count}} filas · Abierto",
     "rows_one": "Fila {{count}}",
-    "rows_many": "{{count}} filas",
-    "rows_other": "{{count}} filas"
+    "rows_many": "Filas {{count}}",
+    "rows_other": "Filas {{count}}"
   },
   "snoop": {
     "aria": "Forma de onda captada"
   },
   "warnings": {
     "self": "Un nodo no puede conectarse consigo mismo.",
-    "inputOccupied": "Esa entrada ya tiene una conexión: cada entrada admite una fuente.",
+    "inputOccupied": "Esa entrada ya tiene una conexión: cada entrada admite una sola fuente.",
     "loop": "Esa conexión crearía un bucle."
   }
 }

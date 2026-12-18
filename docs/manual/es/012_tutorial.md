@@ -1,162 +1,173 @@
 ---
 slug: 012-tutorial
 locale: es
-sourceCommit: ce35021
+sourceCommit: 58098e1
 status: machine-translated
 ---
 
-# 012 — Realiza un análisis de principio a fin
+# 012 — Realice un análisis de principio a fin
 
-**En resumen.** Cada capítulo trata una parte de la ventana. Este los ordena de la siguiente manera: una grabación, una pregunta, un paso —decir qué es el sonido, delimitar la parte relevante, caracterizarla, comprobar el bucle con más de una herramienta, anotar las pruebas, escuchar, comparar y extraer los datos—.
+**En resumen.** Cada uno de los capítulos aborda una zona de la ventana. Este capítulo los ordena de la siguiente manera: una grabación, una pregunta, una pasada —describa de qué se trata el sonido, delimite la parte relevante, caracterícela, compruebe el bucle con más de una herramienta, anote las pruebas, escuche, compare y extraiga los datos—.
 
-Es la versión escrita del vídeo de cuatro minutos que aparece más arriba, y cada pantalla que se muestra en él se ha grabado desde la aplicación. Si sigues los pasos del proyecto de ejemplo, los números de una imagen coincidirán con los de la siguiente.
+Se trata de la versión escrita del vídeo anterior, y cada pantalla que aparece en él se ha grabado desde la aplicación. Siga estos pasos en el proyecto de ejemplo y los números de una imagen coincidirán con los de la siguiente.
 
-![Ventana de análisis del ejemplo, medida mediante el espectro](../assets/005-spectrum.png)
+![La ventana de análisis del ejemplo, medida mediante el espectro](../assets/005-spectrum.png)
 
-## La forma de un pase
+## La estructura de una pasada
 
 Cinco pasos, que se repiten hasta que se responda a la pregunta:
 
-| Mover | Pregunta a la que responde | Dónde |
+| Mover | Pregunta a la que responde | Donde |
 | --- | --- | --- |
-| **Pregunta** | ¿Qué es lo que estoy escuchando? | tu propia cabeza, entonces [003](003_timeline.md) |
-| **Marco** | ¿En qué parte de la grabación se plantea la pregunta? | la ventana de análisis |
-| **Medida** | ¿Qué indican las cifras sobre ese aspecto? | los analizadores |
-| **Comprobar** | ¿Coinciden dos lecturas independientes? | una segunda herramienta, y luego tu oído |
-| **Conservar** | ¿Qué quiero poder enseñar más adelante? | anotaciones, el proyecto, una exportación |
+| **Pregunte** | ¿Qué es lo que debo escuchar? | su propia mente, entonces [003](003_timeline.md) |
+| **Enmarcar** | ¿Qué parte de la grabación constituye la pregunta? | la ventana de análisis |
+| **Medir** | ¿Qué indican los números sobre esa parte? | los analizadores |
+| **Comprobar** | ¿Coinciden dos lecturas independientes? | una segunda herramienta y, a continuación, su oído |
+| **Mantenga** | ¿Qué quiero poder mostrar más adelante? | anotaciones, el proyecto, una exportación |
 
-Un análisis no es un proceso lineal: si una comprobación falla, te lleva a replantear la cuestión desde una perspectiva diferente, y si no puedes defender ese planteamiento, te lleva a plantearte una pregunta más concreta.
+Un análisis no es un proceso lineal: una comprobación que falla le hace volver atrás para enmarcar una ventana diferente, y un encuadre que no puede defender le hace volver atrás para plantear una pregunta más concreta.
 
-## 1. Di qué sonido es
+## 1. Describa de qué sonido se trata
 
-Abre una fuente: un archivo, una captura o una reproducción de sintetizador ([002](002_sources.md)). Antes de realizar cualquier medición, comprueba el panel «Fuentes»: el nombre del archivo, la frecuencia de muestreo, el número de canales y cómo se guardará el audio (**incrustado** en el archivo `.heyl` o **vinculado** a la ruta).
+Abra una fuente —un archivo, una captura o una reproducción de sintetizador ([002](002_sources.md)). Antes de medir nada, compruebe el panel «Fuentes»: el nombre del archivo, la frecuencia de muestreo, el número de canales y cómo se guardará el audio al guardar (**incrustado** en el archivo `.heyl` o **vinculado** a la ruta).
 
-Hay dos factores que determinan el significado del resto de las cifras. La frecuencia de muestreo establece la frecuencia más alta que se puede percibir. El número de canales determina si se analiza una pista o la mezcla final. Una grabación que no se pueda describir en una sola línea es una grabación que se interpretará erróneamente.
+Dos factores determinan el significado del resto de los números. La frecuencia de muestreo establece la frecuencia más alta que se le permite percibir. El número de canales determina si se analiza un canal individual o la mezcla final. Una grabación que no pueda describir en una sola línea es una grabación que interpretará erróneamente.
 
-## 2. Plantea la pregunta
+## 2. Plantee la pregunta
 
-La línea de tiempo contiene la grabación completa; la franja sombreada es la **ventana de análisis**, y es la única parte que cualquier herramienta puede medir ([003](003_timeline.md)).
+La línea de tiempo contiene la grabación completa; la banda sombreada es la **ventana de análisis**, y es la única parte que cualquier herramienta puede medir ([003](003_timeline.md)).
 
 ![La línea de tiempo, la ventana y la barra de canales](../assets/003-timeline.png)
 
-1. Arrastra el cursor por la forma de onda para seleccionarla, igual que se selecciona texto; arrastra un borde para ajustarla.
-2. O bien, introduce unos límites exactos: el lápiz que aparece junto a la lectura abre los campos **Inicio**, **Fin** y **Duración**.
-3. Las flechas que hay junto a él permiten avanzar y retroceder por las ventanas recientes, por lo que es muy sencillo comparar las posibles composiciones.
+1. Arrastre el cursor por la forma de onda para seleccionar, del mismo modo que selecciona texto; arrastre un borde para ajustar.
+2. O introduzca límites exactos: el lápiz situado junto a la lectura abre **Inicio**, **Fin** y **Duración**.
+3. Las flechas situadas junto a ella permiten avanzar y retroceder por las ventanas recientes, por lo que comparar los posibles marcos resulta sencillo.
 
-El fragmento de ejemplo de la película va de **1:00.00 a 1:31.20**: un bucle de 31,2 segundos de un preludio de Grieg. Lo suficientemente corto como para escucharlo dos veces, lo suficientemente largo como para contener una frase.
+El ejemplo de la película abarca **1:00.00 → 1:31.20**: un bucle de 31,2 segundos de un preludio de Grieg. Lo suficientemente breve como para escucharlo dos veces, lo suficientemente largo como para contener una frase.
 
-**El zoom no ajusta el encuadre.** Desplázate para hacer zoom; pulsa `0` para ajustar la imagen a la fuente y `Z` para ajustar el zoom a la ventana. El zoom cambia lo que ves, pero nunca lo que se mide.
+**El zoom no equivale a un encuadre.** Desplácese para hacer zoom, pulse `0` para ajustar la fuente y `Z` para ajustar el zoom a la ventana. El zoom cambia lo que ve, nunca lo que se mide.
 
-## 3. Caracterízalo
+## 3. Caracterícelo
 
-Empieza por lo general y luego ve concretando. Cada una de ellas responde a una pregunta diferente sobre la misma ventana, y todas comparten una misma cuadrícula de ajustes.
+Empiece por lo general y luego vaya concretando. Cada una de estas respuestas aborda una pregunta diferente sobre la misma ventana, y todas ellas comparten una misma cuadrícula de ajustes.
 
-| Herramienta | Te dice | Estad atentos a |
+| Herramienta | Le indica | Esté atento a |
 | --- | --- | --- |
-| *Espectro* | qué frecuencias transportan energía en toda la ventana | calcula el tiempo medio de ausencia |
-| *Espectrograma* | adónde se desplaza esa energía y dónde se acumula | El brillo no es lo mismo que el volumen |
-| *Intensidad sonora (momentánea)* | el vaivén, en LUFS | No hace falta calibrarlo para que tenga sentido |
-| *Pitch (pYIN)* | lo fundamental como una línea | En los acordes densos, en la mayoría de los casos no indica la altura del sonido. |
-| *Tempo* / *Inicios* | el pulso y dónde se producen los ataques | Lee el signo de confianza que precede al número |
+| *Espectro* | ¿Qué frecuencias transportan energía en toda la ventana? | El tiempo medio de ausencia |
+| *Espectrograma* | dónde se desplaza esa energía y dónde se acumula | El brillo no es lo mismo que el volumen |
+| *Intensidad sonora (momentánea)* | el «push» y el «pull», en LUFS | No necesita calibración para ser significativo. |
+| *Tono (pYIN)* | Lo fundamental en una sola línea | En el caso de los acordes densos, en su mayoría no indica ningún tono |
+| *Tempo* / *Inicios* | el pulso y dónde se producen los ataques | Lea el nivel de confianza antes del número |
 
-Abre una herramienta desde la sección de la barra de actividades o busca en la barra lateral por palabra clave: al escribir «brillo» aparecerá *Centroide espectral*. La herramienta se abre una sola vez: al volver a hacer clic en ella, se activa su pestaña.
+Abra una herramienta de la sección en la barra de actividades o busque en la barra lateral por palabra clave —«brillo» encuentra *centroide espectral*. Una herramienta se abre una sola vez: al hacer clic en ella de nuevo, se activa su pestaña.
 
-**Lee primero la línea que aparece debajo del título del gráfico.** En ella se indican el pico, los ajustes que se han utilizado realmente y el número de fotogramas. Si esos datos no se corresponden con lo que esperabas, el gráfico aún no responde a tu pregunta.
+**Lea primero la línea que aparece debajo del título del gráfico.** En ella se indican el pico, los ajustes realmente utilizados y el recuento de fotogramas. Si estos datos no se corresponden con lo que esperaba, el gráfico aún no responde a su pregunta.
 
-![Los parámetros de análisis compartidos, que lee cada herramienta abierta](../assets/005-params.png)
+![Los parámetros de análisis compartidos, que lee cualquier herramienta abierta](../assets/005-params.png)
 
-**Una cuadrícula.** Barra de herramientas → controles deslizantes: **Tamaño de la FFT**, **Salto / solapamiento**, **Ventana**, **Frecuencia de análisis**, **Solapamiento aleatorio**, **Rango de frecuencias**, además de los parámetros del modelo. Al editar una, se vuelven a ejecutar todas las herramientas abiertas, ya que describen la misma señal. El botón **Parámetros** de cada herramienta contiene opciones que pertenecen exclusivamente a esa medición —una puerta en dB, un umbral YIN— y nunca afecta a otra herramienta.
+**Una sola cuadrícula.** Barra de herramientas → controles deslizantes: **Tamaño de la FFT**, **Salto / solapamiento**, **Ventana**, **Frecuencia de análisis**, **Solapamiento aleatorio**, **Rango de frecuencias**, además de los parámetros del modelo. Al editar uno de ellos, se vuelven a ejecutar todas las herramientas abiertas, ya que describen la misma señal. El botón **Parámetros** de cada herramienta contiene opciones que pertenecen exclusivamente a esa medición —una puerta en dB, un umbral YIN— y nunca afecta a ninguna otra herramienta.
 
-## 4. Formula la pregunta de forma concreta
+## 4. Formule la pregunta de manera específica
 
-En cuanto sepas más o menos dónde cambia el sonido, deja de navegar: escribe en la ventana. Todas las herramientas abiertas se vuelven a ejecutar únicamente en ese tramo, y su gráfico se actualiza en lugar de mostrar una vista desactualizada.
+Una vez que sepa aproximadamente dónde cambia el sonido, deje de navegar: escriba en la ventana. Cada herramienta abierta se vuelve a ejecutar únicamente en ese tramo, y su gráfico se reajusta en lugar de mostrar una vista obsoleta.
 
-La línea de tiempo también permite realizar acciones directamente sobre ella: haz clic con el botón derecho del ratón en la forma de onda para seleccionar *Establecer el inicio de la ventana aquí*, *Establecer el final de la ventana aquí*, *Añadir una anotación aquí*, *Ventana: fuente completa*, *Acercar a la ventana*, *Ajustar todo* y *Ajustar a la cuadrícula y a los marcadores*.
+La línea de tiempo también permite realizar acciones directamente en ella: haga clic con el botón derecho del ratón en la forma de onda para seleccionar *Establecer el inicio de la ventana aquí*, *Establecer el final de la ventana aquí*, *Añadir una anotación aquí*, *Ventana: fuente completa*, *Acercar a la ventana*, *Ajustar todo* y *Ajustar a la cuadrícula y a los marcadores*.
 
-![Menú contextual de la línea de tiempo](../assets/003-menu.png)
+![El menú contextual de la línea de tiempo](../assets/003-menu.png)
 
-La función **Ajustar** está desactivada por defecto. Actívala cuando quieras que un controlador se sitúe sobre la cuadrícula de la regla o sobre un marcador; déjala desactivada cuando quieras que el fotograma se sitúe exactamente donde lo has arrastrado.
+La función **Ajustar** está desactivada por defecto. Actívela cuando desee que un controlador se sitúe sobre la cuadrícula de la regla o un marcador; déjela desactivada cuando desee el fotograma exacto al que ha arrastrado.
 
-**A continuación, haz un bucle.** Un bucle solo es un bucle si sus dos extremos coinciden. Tres lecturas, tres herramientas:
+**A continuación, cree un bucle.** Un bucle solo es un bucle si sus dos extremos coinciden. Tres lecturas, tres herramientas:
 
-| Comprobar | Herramienta | ¿Qué lo delataría? |
+| Compruebe | Herramienta | ¿Qué lo delataría? |
 | --- | --- | --- |
-| Nivel | *RMS por fotograma* | los marcos del primer y el último sobre difieren en cuanto al nivel |
-| Brillo | *Centroide espectral* | el centroide da un salto en Hz a lo largo de la unión |
-| Tono | *Pitch (pYIN)* | los cambios fundamentales, o bien no se informa de ellos, en un extremo |
+| Nivel | *Marco RMS* | Los primeros y últimos fotogramas de la envolvente difieren en nivel |
+| Brillo | *Centroide espectral* | El centroide salta en Hz a lo largo de la unión |
+| Tono | *Tono (pYIN)* | los cambios fundamentales, o bien no se informa de ellos, en un extremo |
 
-`frameRms` muestra detalles a nivel de muestra solo en un intervalo corto: un intervalo de 31 segundos amplía el salto a milisegundos, así que utilízalo como una envolvente, no como un medidor con precisión de muestra. En una fuente polifónica, una pista de tono que no muestra ningún dato es una respuesta veraz, no un error.
+`frameRms` muestra detalles a nivel de muestra solo en una ventana corta: una ventana de 31 segundos amplía el intervalo a milisegundos, por lo que debe utilizarse como una envolvente, no como un medidor con precisión de muestra. En una fuente polifónica, una pista de tono que no registra nada es una respuesta veraz, no un fallo.
 
-## 5. Anota las pruebas
+## 5. Anote las pruebas
 
-Una **anotación** es una nota que se adjunta a un momento o a un intervalo, en la que quedan congelados los valores y ajustes que la generaron ([006](006_annotations.md)).
+Una **anotación** es su nota adjunta a un momento o un intervalo, con los valores y ajustes que la generaron congelados en su interior ([006](006_annotations.md)).
 
 ![Una anotación seleccionada, dibujada en la línea de tiempo y en todos los gráficos basados en el tiempo](../assets/006-annotations.png)
 
-1. Pulsa `N` para añadir uno en el indicador de reproducción, o utiliza **+** en el rail, en la barra de herramientas de la línea de tiempo o al hacer clic con el botón derecho del ratón en un gráfico.
-2. Escríbelo en Markdown; la primera línea se convertirá en el título.
-3. Pulsa `Cmd/Ctrl+Enter` para guardar. Al escribir una nota, la ventana ni el indicador de reproducción se desplazan.
-4. Selecciónalo para verlo representado en la barra, en el carril de anotaciones de la línea de tiempo y en todos los gráficos temporales a la vez.
+1. Pulse `N` para añadir uno en el indicador de reproducción, o utilice **+** en la barra lateral, en la barra de herramientas de la línea de tiempo o al hacer clic con el botón derecho en un gráfico.
+2. Escríbalo en Markdown; la primera línea se convertirá en el título.
+3. Pulse `Cmd/Ctrl+Enter` para guardar. Al escribir una nota, la ventana ni el indicador de reproducción se desplazan.
+4. Selecciónelo para verlo representado en el carril, en la banda de anotaciones de la línea de tiempo y en todos los gráficos basados en el tiempo a la vez.
 
-Lo importante es la instantánea congelada. Si más tarde modificas la FFT o vuelves a ejecutar la herramienta, la tarjeta conserva lo que has visto; cuando la lectura en tiempo real varía, aparece tachada junto a la congelada.
+La instantánea congelada es lo importante. Si cambia la FFT más tarde o vuelve a ejecutar la herramienta, la ficha conserva lo que vio; cuando la lectura en tiempo real se desvía, se muestra tachada junto a la congelada.
 
-## 6. Escucha
+## 6. Escuche
 
-Las cifras reducen el número de candidatos; el oído es quien decide ([008](008_preview.md)).
+Los números reducen el número de candidatos; el oído decide ([008](008_preview.md)).
 
-- `Space` reproduce la ventana de análisis en bucle; `Shift+Space` detiene la reproducción y mantiene la posición del indicador de reproducción.
-- `L` activa o desactiva el bucle, `F` sigue el indicador de reproducción y `playhead / source duration` muestra la posición.
-- Reduce la velocidad en el menú emergente de velocidad: la escala es logarítmica, y la velocidad modifica lo que oyes, nunca lo que se mide.
-- El indicador de reproducción compartido aparece en todos los gráficos basados en el tiempo, por lo que cualquier momento que oigas es un momento que puedes leer.
+- `Space` reproduce la ventana de análisis en bucle; `Shift+Space` detiene la reproducción y mantiene el indicador de reproducción.
+- `L` activa o desactiva el bucle, `F` sigue el indicador de reproducción y la lectura de la posición es `playhead / source duration`.
+- Reduzca la velocidad en la ventana emergente de velocidad: la escala es logarítmica, y la velocidad cambia lo que se oye, nunca lo que se mide.
+- El indicador de reproducción compartido se dibuja en cada gráfico basado en el tiempo, de modo que un momento que se escucha es un momento que se puede leer.
 
-Si un bucle supera las tres comprobaciones de continuidad y suena ininterrumpido, se trata de un bucle. Si se oyen chasquidos, vuelve al paso 4 con un intervalo más estrecho.
+Si un bucle supera las tres comprobaciones de continuidad y suena ininterrumpido, se trata de un bucle. Si se detecta un clic, vuelva al paso 4 con una ventana más estrecha.
 
-## 7. Controlarlo con el teclado
+## 7. Controle el proceso mediante el teclado
 
-Cada comando tiene una combinación de teclas. `?` abre **Atajos de teclado**, donde se enumeran todos los comandos por categorías junto con su combinación actual; los cambios en las combinaciones surten efecto de inmediato, y si una combinación ya está en uso en un ámbito que se solapa, se rechaza en lugar de ser «robada» sin previo aviso.
+Cada comando tiene una combinación de teclas. `?` abre **Atajos de teclado**, que enumera cada comando por categoría con su asignación actual; una reasignación surte efecto de inmediato, y una combinación de teclas ya utilizada en un ámbito que se solapa se rechaza en lugar de ser «robada» en silencio.
 
-`Cmd/Ctrl+K` abre la paleta de comandos: todos los comandos, incluidas las herramientas que aún no hayas abierto, se ejecutan desde una sola búsqueda.
+`Cmd/Ctrl+K` abre la paleta de comandos: todos los comandos, incluidas las herramientas que aún no haya abierto, se ejecutan desde una sola búsqueda.
 
 ## 8. Comparar, exportar, conservar
 
-**Comparar.** Una comparación consiste en utilizar el mismo analizador en dos **proyectos**, cada uno con su propia ventana, filtro y opciones ([007](007_compare.md)). Abre la segunda grabación en su propia ventana y, a continuación, haz clic con el botón derecho del ratón en la pestaña del analizador → **Comparar con…**. Lee primero la etiqueta: cuando pone **Alineado** y la barra de aviso está en silencio, la diferencia es una variación en el sonido. Cuando las cuadrículas difieren, los filtros difieren o las ventanas apenas se solapan, solo se trata de un indicador.
+**Comparar.** Una comparación consiste en aplicar el mismo analizador a dos **proyectos**, cada uno con su propia ventana, filtro y opciones ([007](007_compare.md)). Abra la segunda grabación en su propia ventana y, a continuación, haga clic con el botón derecho del ratón en la pestaña del analizador → **Comparar con…**. Lea primero la insignia: cuando indique **Alineado** y la barra de avisos esté en silencio, la diferencia (delta) es una diferencia en el sonido. Cuando las cuadrículas difieren, los filtros difieren o las ventanas apenas se solapan, se trata únicamente de un indicador.
 
-![Una comparación, con su delta y sus matizaciones](../assets/007-compare.png)
+![Una comparación, con sus diferencias y sus salvedades](../assets/007-compare.png)
 
-**Exportar los datos.** Cada pestaña del analizador exporta *JSON* (una envoltura autodescriptiva), *CSV* (una matriz más un archivo adjunto de metadatos), el gráfico como *PNG* o **Exporta todos los análisis abiertos** a una sola carpeta ([009](009_projects.md)). La pestaña de actividad **Exportar** guarda la propia ventana de análisis —formato, profundidad, canales y, opcionalmente, a través del gráfico de filtro— y nunca modifica la fuente, el conmutador ni la ventana.
+**Exporte la evidencia.** Cada pestaña del analizador exporta *JSON* (una envoltura autodescriptiva), *CSV* (una matriz más un archivo adjunto de metadatos), el gráfico como *PNG* o **Exportar todos los análisis abiertos** a una sola carpeta ([009](009_projects.md)). La pestaña de actividad **Exportar** guarda la propia ventana de análisis —Formato, Profundidad, Canales y, opcionalmente, a través del gráfico de filtros— y nunca modifica la fuente, el conmutador ni la ventana.
 
-**Guarda el proyecto.** `Cmd/Ctrl+S` escribe un archivo `.heyl`: el código fuente y su modo de almacenamiento, los gráficos, los parámetros y las opciones de cada herramienta, la ventana, las anotaciones, las pestañas abiertas y cualquier comparación guardada. Si lo abres más tarde, la sesión estará tal y como la dejaste.
+**Conserve el proyecto.** `Cmd/Ctrl+S` genera un archivo `.heyl`: la fuente y su modo de almacenamiento, los gráficos, los parámetros y las opciones específicas de cada herramienta, la ventana, las anotaciones, las pestañas abiertas y cualquier comparación guardada. Ábralo más tarde y la sesión estará tal y como la dejó.
+
+## 9. Redacte el análisis
+
+Cuando una pregunta requiera más de una lectura a la vez, coloque las herramientas en un **gráfico de análisis** ([014](014_analysis-graphs.md)). Abra **Gráficos → Gráfico de análisis**: el ejemplo predeterminado es un analizador de *espectro* que alimenta una transformada de Rhai, la cual a su vez alimenta un *gráfico de espectro*.
+
+- La única paleta con pestañas contiene los tipos de nodos: **Analizadores** (agrupados por sección), **Código** (el tipo `rhai` y sus fragmentos) y **Resultados** (destinos de gráficos y **Exportar a archivo**). Los nodos se conectan puerto a puerto; cada puerto lleva una familia, y un destino de gráfico rechaza uno incompatible.
+- El botón del lápiz de un nodo Rhai abre su pestaña **Código Rhai**: edite el script, pulse su propio botón **Ejecutar** y lea la salida `print` capturada en la **Consola** situada más abajo. En la ficha, los puertos se declaran por nodo, y un archivo `.rhai` puede sustituir al script en línea.
+- **Ejecutar** calcula el gráfico, pero no abre los diagramas. Cada destino de diagrama es una entrada con nombre en la sección **Resultados** de la barra lateral de gráficos —o en **Abrir diagrama** en el nodo— y se abre cuando usted lo solicite.
+
+El gráfico se guarda en el archivo `.heyl` junto con el resto de la pasada, y DOT es el mismo gráfico para un agente (`get_graph`, `set_analysis_graph`, `run_analysis_graph`).
 
 ## La película, de Mark
 
 | Mark | Portadas |
 | --- | --- |
-| 0:00 | La portada, luego la ventana, la fuente y la pregunta |
-| 0:35 | Características: espectro, espectrograma, intensidad sonora, tono, tempo |
-| 1:13 | Una tabla de ajustes compartidos |
-| 1:22 | Límites exactos, historial de ventanas, zoom, menú contextual |
+| 0:00 | Cubra primero la ventana, luego la fuente y, por último, la pregunta. |
+| 0:35 | Caracterizar: espectro, espectrograma, volumen, tono, tempo |
+| 1:13 | Una cuadrícula de ajustes compartidos |
+| 1:22 | Límites exactos, historial de la ventana, zoom, menú contextual |
 | 1:57 | Anotaciones: la nota y sus valores fijos |
-| 2:15 | Comprueba que la costura esté alineada, tenga el brillo adecuado y la inclinación correcta |
-| 2:42 | Escuchar, desplazamiento, atajos, la paleta de comandos |
-| 3:17 | Comparar, exportar los datos, exportar el audio, guardar el proyecto |
+| 2:15 | Compruebe la transición en cuanto a nivel, brillo y tono |
+| 2:42 | Escuchar, transportar, atajos, la paleta de comandos |
+| 3:17 | Compare, exporte los datos, exporte el audio y guarde el proyecto |
+| 3:51 | Elabore el gráfico de análisis: nodos, la paleta con pestañas, la pestaña de código Rhai y un resultado |
 
-## Avanzado: las claves que utiliza este pase
+## Avanzado: las claves que utiliza esta pasada
 
-| Clave | ¿Es así? |
+| Clave | ¿ |
 | --- | --- |
-| `0` / `Z` / `=` / `-` | Ajustar a la fuente / ajustar a la ventana / acercar / alejar |
-| `[` / `]` | Establecer el inicio y el final del fragmento en el indicador de reproducción |
+| `0` / `Z` / `=` / `-` | Ajustar el contenido / ajustar a la ventana / acercar / alejar |
+| `[` / `]` | Establezca el inicio y el final de la ventana en el indicador de reproducción |
 | `PageUp` / `PageDown` | Ventana de análisis anterior / siguiente |
 | `Space` / `Shift+Space` | Reproducir o pausar / detener |
-| `L` / `F` | Repetir la ventana / seguir el indicador de reproducción |
-| `N` / `E` | Añadir una anotación en el indicador de reproducción / editar la seleccionada |
-| `Cmd/Ctrl+Enter` | Guardar una anotación o analizar la seleccionada |
+| `L` / `F` | Repita la ventana / siga el indicador de reproducción |
+| `N` / `E` | Añada una anotación en el indicador de reproducción / edite la seleccionada |
+| `Cmd/Ctrl+Enter` | Guarde una anotación o analice la seleccionada |
 | `?` / `Cmd/Ctrl+K` | Atajos de teclado / paleta de comandos |
-| `Cmd/Ctrl+S` / `Cmd/Ctrl+Z` | Guardar / Deshacer |
+| `Cmd/Ctrl+S` / `Cmd/Ctrl+Z` | Guardar / deshacer |
 
 ## Con un agente
 
-El mismo turno, una llamada por movimiento. Empieza con poco y ve subiendo solo cuando el resumen no sea suficiente:
+La misma pasada, una llamada por movimiento. Empiece con lo básico y amplíe el alcance solo cuando el resumen no sea suficiente:
 
 ```text
 get_state          { }                                      # source, window, params, mode
@@ -172,11 +183,11 @@ export_analysis    { tool: "spectrum", format: "json", path: "out/spectrum.json"
 save_project       { path: "pass.heyl" }
 ```
 
-Un agente obtiene la misma ventana, los mismos ajustes y los mismos números, y debe informar de la ventana que ha medido, ya que una lectura sin su ventana no constituye una prueba. La referencia para toda la superficie es [la habilidad del agente](audio-analysis/SKILL.md).
+Un agente obtiene la misma ventana, los mismos ajustes y los mismos números —y debe informar de la ventana que ha medido, ya que una lectura sin su ventana no constituye una prueba—. La referencia para toda la superficie es [la habilidad del agente](audio-analysis/SKILL.md).
 
 ## Desde la línea de comandos
 
-Las partes de un pase que no necesitan ventana ni altavoz se limpian de forma ordenada:
+Las partes de una pasada que no requieren ventana ni altavoz se procesan de forma ordenada:
 
 ```sh
 hey-listen-cli analyze song.heyl -t spectrum --start 60 --end 91.2 --summary
@@ -186,22 +197,23 @@ hey-listen-cli project pass.heyl --source song.wav --start 60 --end 91.2 \
   --open-tool spectrum --annotations notes.json
 ```
 
-La reproducción y la imagen del gráfico permanecen en la aplicación: un lote no debe depender de un dispositivo, y un archivo PNG necesita un lienzo.
+La reproducción y la imagen del gráfico permanecen en la aplicación: un lote no debe depender de un dispositivo, y un PNG necesita un lienzo.
 
-## En cada capítulo se profundiza en el tema
+## En qué aspectos profundiza cada capítulo
 
 | Se busca | Capítulo |
 | --- | --- |
-| Las secciones, las pestañas y las ventanas emergentes de la ventana | [001](001_shell.md) |
+| Las regiones, pestañas y ventanas emergentes de la ventana | [001](001_shell.md) |
 | Archivos, capturas, renderizados de sintetizador, modos de almacenamiento | [002](002_sources.md) |
-| La ventana, las filas, el clic, el zoom | [003](003_timeline.md) |
-| Gráficos de filtros y sintetizadores, DOT | [004](004_graphs.md) |
+| La ventana, las bandas, el ajuste automático y el zoom | [003](003_timeline.md) |
+| Filtros y gráficos de sintetizador, DOT | [004](004_graphs.md) |
 | Cada analizador y en qué casos no es la herramienta adecuada | [005](005_analyzers.md) |
-| Anotaciones, intervalos, el rastro congelado | [006](006_annotations.md) |
-| A/B, alineación, cuando se encuentra un delta | [007](007_compare.md) |
-| Transporte, velocidad, reencuadernación | [008](008_preview.md) |
+| Anotaciones, rangos, el rastro congelado | [006](006_annotations.md) |
+| A/B, alineación, cuándo existe una diferencia | [007](007_compare.md) |
+| Transporte, velocidad, reasignación | [008](008_preview.md) |
 | El archivo `.heyl`, deshacer, cada exportación | [009](009_projects.md) |
 | Temas, actualizaciones, el registro | [010](010_appearance_and_log.md) |
 | Cuando algo sale mal | [011](011_errors.md) |
+| Nodos «Analyzer», «Rhai» y «chart» en un grafo tipado | [014](014_analysis-graphs.md) |
 
 Volver al [índice del manual](README.md)

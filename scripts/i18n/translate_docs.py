@@ -4,27 +4,32 @@
 Usage:
     python3 scripts/i18n/translate_docs.py [--dry-run] <locale> [<locale> ...]
 
-The manual is translated segment by segment (headings, paragraphs, list items, table
-cells) through one deduplicated JSON payload per locale, so repeated prose is billed
-once and fenced code / inline code / URLs / HTML tags are replaced with sentinels and
-never sent to the API. Markdown structure (headings, list markers, table pipes, code
-fences, links) is restored verbatim.
+The manual is translated chapter by chapter (headings, paragraphs, list items, table
+cells), deduplicated within each chapter so every request carries that chapter's title
+and summary as DeepL context. Fenced code / inline code / URLs / HTML tags are replaced
+with sentinels and never sent to the API. Markdown structure (headings, list markers,
+table pipes, code fences, links) is restored verbatim.
 
-This is the "technical documentation translated progressively" tier: call it only for
-the locales whose manual should be advanced, after the website and app UI are done.
-Front matter keeps the English slug and moves locale/status/sourceCommit.
+The manual is excluded from the default translation pipeline (English is the source
+and the site/app fall back to it). This script is opt-in: pass `--include-manual` to
+translate a locale's manual deliberately. Front matter keeps the English slug and moves
+locale/status/sourceCommit.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import subprocess
-import tempfile
-from pathlib import Path
 
-from common import DEEPL_TARGET, DEFAULT_GLOSSARY, ROOT, run_deepl
+from common import (
+    DEEPL_TARGET,
+    DEFAULT_GLOSSARY,
+    ROOT,
+    make_client,
+    resolve_glossary,
+    translate_batch,
+)
 
 MANUAL_EN = ROOT / "docs" / "manual" / "en"
 
@@ -248,12 +253,38 @@ def parse_body(body: str):
     return pieces
 
 
-def collect_segments():
+def chapter_context(name: str, body: str) -> str:
+    """Build a chapter brief from its title and opening paragraph as DeepL context."""
+    title = next(
+        (line.lstrip("# ").strip() for line in body.splitlines() if line.startswith("#")),
+        name,
+    )
+    paragraph = []
+    for line in body.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("#", "|", "```", "---")):
+            if paragraph:
+                break
+            continue
+        paragraph.append(stripped)
+        if len(" ".join(paragraph)) > 300:
+            break
+    summary = " ".join(paragraph)[:400]
+    brief = f"Chapter {title!r} ({name}) of the Hey Listen user manual. "
+    if summary:
+        brief += f"Opening summary: {summary}. "
+    return brief + (
+        "Translate each Markdown heading, paragraph, list item and table cell as prose in "
+        "this chapter, keeping Markdown structure and sentinel tokens like ⟦0⟧ intact."
+    )
+
+
+def collect_files():
     files = {}
-    unique = {}
     for path in sorted(MANUAL_EN.glob("*.md")):
         front, body = split_frontmatter(path.read_text())
         protected_pieces = []
+        seen = {}
         for kind, text in parse_body(body):
             if kind == "raw":
                 protected_pieces.append((kind, text))
@@ -262,38 +293,25 @@ def collect_segments():
             if not needs_translation(protected):
                 protected_pieces.append(("raw", text))
                 continue
-            unique.setdefault(text, (protected, tokens))
+            seen.setdefault(text, (protected, tokens))
             protected_pieces.append(("seg", text))
-        files[path.name] = (front, protected_pieces)
-
-    payload = {}
-    originals = {}
-    for i, (key, (protected, tokens)) in enumerate(unique.items()):
-        skey = f"s{i}"
-        payload[skey] = protected
-        originals[skey] = (key, tokens)
-    return files, payload, originals
+        files[path.name] = (front, protected_pieces, seen, chapter_context(path.name, body))
+    return files
 
 
-def translate_segments(locale, payload, originals, glossary, tmp):
-    src = Path(tmp) / "docs-en.json"
-    out = Path(tmp) / f"docs-{locale}.json"
-    src.write_text(json.dumps(payload, ensure_ascii=False, indent=2))
-    args = [
-        "translate", str(src), "--from", "en", "--to", DEEPL_TARGET[locale],
-        "--preserve-code", "--output", str(out),
-    ]
-    if glossary:
-        args += ["--glossary", glossary]
-    run_deepl(args)
-    translated = json.loads(out.read_text())
-    mapping = {}
-    for key, (original, tokens) in originals.items():
-        value = translated.get(key)
-        if value is None:
-            raise RuntimeError(f"DeepL dropped {key}: {original!r}")
-        mapping[original] = restore_tokens(value, tokens)
-    return mapping
+def translate_files(client, files, locale, glossary_id):
+    target_lang = DEEPL_TARGET[locale]
+    mappings = {}
+    for name, (_front, _pieces, seen, context) in files.items():
+        originals = list(seen)
+        payload = [seen[text][0] for text in originals]
+        values = translate_batch(client, payload, target_lang, context, glossary_id)
+        mapping = {}
+        for text, value in zip(originals, values):
+            _protected, tokens = seen[text]
+            mapping[text] = restore_tokens(value, tokens)
+        mappings[name] = mapping
+    return mappings
 
 
 def render_file(front, pieces, mapping, locale, commit):
@@ -309,31 +327,50 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="print payload statistics only")
     parser.add_argument("--glossary", default=DEFAULT_GLOSSARY, help="DeepL glossary name or id")
     parser.add_argument("--source-commit", default=None, help="sourceCommit written to front matter")
+    parser.add_argument(
+        "--include-manual",
+        action="store_true",
+        help="confirm that the manual should be machine-translated (manual translation is off by default)",
+    )
     args = parser.parse_args()
 
     unknown = [loc for loc in args.locales if loc not in DEEPL_TARGET]
     if unknown:
         raise SystemExit(f"unsupported locale(s): {', '.join(unknown)}")
 
-    files, payload, originals = collect_segments()
-    chars = sum(len(v) for v in payload.values())
+    files = collect_files()
+    segments = sum(len(entry[2]) for entry in files.values())
+    chars = sum(
+        len(protected)
+        for _front, _pieces, seen, _context in files.values()
+        for protected, _tokens in seen.values()
+    )
     print(
-        f"{len(payload)} unique segments, {chars} chars per locale; "
-        f"{len(args.locales)} locales = {chars * len(args.locales)} chars",
+        f"{segments} unique segments, {chars} chars per locale; "
+        f"{len(args.locales)} locales = {chars * len(args.locales)} chars total",
         flush=True,
     )
     if args.dry_run:
         return
+    if not args.include_manual:
+        raise SystemExit(
+            "Manual translation is disabled by default (English is the manual source and "
+            "untranslated locales fall back to it). Pass --include-manual to translate "
+            "docs/manual explicitly."
+        )
 
     commit = args.source_commit or source_commit()
-    with tempfile.TemporaryDirectory(prefix="heylisten-i18n-docs-") as tmp:
-        for locale in args.locales:
-            mapping = translate_segments(locale, payload, originals, args.glossary, tmp)
-            out_dir = ROOT / "docs" / "manual" / locale
-            out_dir.mkdir(parents=True, exist_ok=True)
-            for name, (front, pieces) in files.items():
-                (out_dir / name).write_text(render_file(front, pieces, mapping, locale, commit))
-            print(f"wrote docs/manual/{locale}/ ({len(files)} files)", flush=True)
+    client = make_client()
+    glossary_id = resolve_glossary(client, args.glossary)
+    for locale in args.locales:
+        mappings = translate_files(client, files, locale, glossary_id)
+        out_dir = ROOT / "docs" / "manual" / locale
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for name, (front, pieces, _seen, _context) in files.items():
+            (out_dir / name).write_text(
+                render_file(front, pieces, mappings[name], locale, commit)
+            )
+        print(f"wrote docs/manual/{locale}/ ({len(files)} files)", flush=True)
 
 
 if __name__ == "__main__":

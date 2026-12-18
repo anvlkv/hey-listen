@@ -3,15 +3,15 @@
     "saveFirst": "Salve este projeto antes de passar para outro projeto na pasta."
   },
   "export": {
-    "noSource": "Primeiro, abra uma fonte de áudio.",
+    "noSource": "Abra primeiro uma fonte de áudio.",
     "emptyWindow": "A janela de análise está vazia."
   },
   "capture": {
     "chooseApplication": "Escolha um aplicativo para capturar."
   },
   "compare": {
-    "needProjects": "Para fazer uma comparação, são necessários dois projetos (ou uma comparação salva). Abra outra janela (Arquivo → Nova Janela) e, em seguida, faça a comparação novamente.",
-    "noSource": "“{{name}}” ainda não possui nenhuma fonte de áudio.",
-    "focusAnalyzer": "Selecione uma guia do analisador e, em seguida, compare."
+    "needProjects": "Uma comparação requer dois projetos (ou uma comparação salva). Abra outra janela (Arquivo → Nova Janela) e, em seguida, compare novamente.",
+    "noSource": "“{{name}}” ainda não possui fonte de áudio.",
+    "focusAnalyzer": "Concentre-se em uma guia do analisador e, em seguida, compare."
   }
 }

@@ -3,11 +3,11 @@
     "title": "Anotações",
     "previous": "Anotação anterior",
     "next": "Próxima anotação",
-    "add": "Adicionar uma anotação na janela de análise",
+    "add": "Adicione uma anotação na janela de análise",
     "addAria": "Adicionar anotação",
-    "collapse": "Minimizar o painel de anotações",
-    "collapseAria": "Minimizar o painel de anotações",
-    "empty": "Ainda não há anotações. Adicione uma clicando no sinal de mais (+) na janela de análise, arraste um intervalo na faixa de anotações da Linha do Tempo para marcar um trecho ou clique com o botão direito do mouse em um gráfico e selecione “Adicionar anotação aqui”."
+    "collapse": "Recolher o painel de anotações",
+    "collapseAria": "Recolher o painel de anotações",
+    "empty": "Ainda não há anotações. Adicione uma clicando no sinal “+” na janela de análise, arraste um intervalo na faixa de anotações da Linha do Tempo para marcar um intervalo ou clique com o botão direito do mouse em um gráfico e selecione “Adicionar anotação aqui”."
   },
   "row": {
     "select": "Selecione esta anotação",
@@ -18,13 +18,13 @@
     "openChartAria": "Abra o gráfico",
     "edit": "Editar",
     "editAria": "Editar a anotação",
-    "popout": "Abrir a anotação em uma janela separada",
-    "popoutAria": "Abrir a anotação em uma janela separada",
+    "popout": "Abra a anotação em uma janela separada",
+    "popoutAria": "Abra a anotação em uma janela separada",
     "delete": "Excluir",
     "deleteAria": "Excluir a anotação",
     "annotation": "Anotação",
     "timeline": "Timeline",
-    "collapse": "Ocultar a anotação",
+    "collapse": "Recolher a anotação",
     "expand": "Expandir a anotação"
   },
   "editor": {
@@ -37,7 +37,7 @@
   "window": {
     "done": "Concluído",
     "close": "Fechar",
-    "deleted": "Essa anotação foi excluída."
+    "deleted": "Esta anotação foi excluída."
   },
   "hint": {
     "move": "arraste para mover",

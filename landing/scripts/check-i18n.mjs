@@ -5,13 +5,13 @@
  * Three surfaces must agree, so this fails the build when they do not:
  *
  * - every `UiKey` exists in every `src/i18n/ui/*.json` dictionary, with no extras;
- * - every manual chapter slug exists in every `docs/manual/{locale}/` tree, with the
- *   same front-matter `slug` (the agent reference under `en/audio-analysis/` is
- *   English-only and is not compared);
+ * - the English manual tree exists and is valid, and any translated `docs/manual/{locale}/`
+ *   tree that is present mirrors every English chapter slug and declares its own locale
+ *   (the manual is English-only by default; untranslated locales fall back to it);
  * - the two copies of `locales.ts` are byte-identical.
  */
 
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -68,11 +68,14 @@ function chapters(locale) {
   );
 }
 
-const trees = Object.fromEntries(LOCALES.map((locale) => [locale, chapters(locale)]));
-const enFiles = [...trees.en.keys()].sort();
+const manualRoot = path.join(ROOT, "docs", "manual");
+const manualLocales = LOCALES.filter((locale) => existsSync(path.join(manualRoot, locale)));
+if (!manualLocales.includes("en")) problems.push("manual: docs/manual/en is missing");
+const trees = Object.fromEntries(manualLocales.map((locale) => [locale, chapters(locale)]));
+const enFiles = trees.en ? [...trees.en.keys()].sort() : [];
 
-for (const file of enFiles) {
-  for (const locale of LOCALES) {
+for (const locale of manualLocales.filter((id) => id !== "en")) {
+  for (const file of enFiles) {
     if (!trees[locale].has(file)) {
       problems.push(`manual: ${locale}/${file} is missing`);
       continue;
@@ -86,7 +89,7 @@ for (const file of enFiles) {
   }
 }
 
-for (const locale of LOCALES) {
+for (const locale of manualLocales) {
   for (const file of trees[locale].keys()) {
     if (!enFiles.includes(file)) problems.push(`manual: ${locale}/${file} has no English source`);
   }
@@ -110,5 +113,5 @@ if (problems.length > 0) {
 }
 
 console.log(
-  `i18n: ${enKeys.size} UI keys in ${LOCALES.length} locales, ${enFiles.length} manual chapters per locale, locales.ts identical`,
+  `i18n: ${enKeys.size} UI keys in ${LOCALES.length} locales, ${enFiles.length} manual chapters (${manualLocales.length} manual tree(s)), locales.ts identical`,
 );

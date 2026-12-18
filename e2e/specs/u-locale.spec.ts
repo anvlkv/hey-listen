@@ -175,7 +175,7 @@ describe("U. Localisation", () => {
     expect(await documentLocale()).toBe(defaultLocale);
   });
 
-  it("U5 — the bundled manual ships every locale, with matching chapters", async () => {
+  it("U5 — the bundled manual ships every locale route and falls back to English", async () => {
     for (const locale of locales) {
       const index = await manualPage(`/help/${locale}/docs/index.html`);
       expect(index.status).toBe(200);
@@ -183,8 +183,8 @@ describe("U. Localisation", () => {
       expect(index.dir).toBe("ltr");
       expect(index.h1).toContain("Hey Listen");
 
-      // The chapter slugs mirror across the three trees, so the Help window can swap only
-      // the locale segment and keep the reader on the same page.
+      // The chapter slugs mirror across the trees, so the Help window can swap only the
+      // locale segment and keep the reader on the same page.
       const chapter = await manualPage(`/help/${locale}/docs/001-shell/index.html`);
       expect(chapter.status).toBe(200);
       expect(chapter.lang).toBe(locale);
@@ -193,9 +193,10 @@ describe("U. Localisation", () => {
 
     const english = await manualPage("/help/en/docs/001-shell/index.html");
     for (const locale of locales.filter((id) => id !== defaultLocale)) {
-      const translated = await manualPage(`/help/${locale}/docs/001-shell/index.html`);
-      expect(translated.title).not.toBe(english.title);
-      expect(translated.h1).not.toBe(english.h1);
+      const fallback = await manualPage(`/help/${locale}/docs/001-shell/index.html`);
+      // The manual content falls back to English; only the docs chrome follows the locale.
+      expect(fallback.h1).toBe(english.h1);
+      expect(fallback.title).toContain(english.h1);
     }
   });
 });

@@ -7,14 +7,14 @@
     "systemFallback": "Subsistema",
     "table": "{{label}} · {{rows}}",
     "tableFallback": "Tabela",
-    "rowCount_one": "linha {{count}}",
-    "rowCount_many": "{{count}} linhas",
-    "rowCount_other": "{{count}} linhas"
+    "rowCount_one": "Linha {{count}}",
+    "rowCount_many": "Linhas {{count}}",
+    "rowCount_other": "Linhas {{count}}"
   },
   "menu": {
     "changeReference": "Alterar referência…",
     "compareWith": "Compare com…",
-    "popOut": "Abrir em uma janela separada",
+    "popOut": "Abrir em janela separada",
     "closeTab": "Fechar aba",
     "exportJson": "Exportar dados (JSON)…",
     "exportCsv": "Exportar dados (CSV)…",
@@ -23,42 +23,42 @@
   },
   "source": {
     "add": "Adicionar áudio",
-    "replace": "Substituir fonte",
-    "heroHint": "Abra um arquivo, grave a partir de um microfone, do sistema ou de um aplicativo, ou crie um sintetizador — tudo isso se torna a linha do tempo.",
+    "replace": "Substituir código-fonte",
+    "heroHint": "Abra um arquivo, grave a partir de um microfone/sistema/aplicativo ou crie um sintetizador — tudo isso se torna a linha do tempo.",
     "openFile": "Abrir arquivo de áudio",
     "openFileAria": "Abrir arquivo de áudio",
-    "openSynth": "Abrir o gráfico do sintetizador…",
-    "watching": "assistindo",
-    "storageBadge": "{{label}} · assistindo",
+    "openSynth": "Abrir gráfico de sintetizador…",
+    "watching": "observando",
+    "storageBadge": "{{label}} · acompanhando",
     "length": "Comprimento",
-    "lengthHint": "Duração da renderização, em segundos (arraste para cima/para baixo para alterar)",
-    "liveHint": "Substitua a fonte do sintetizador no próprio local à medida que o gráfico muda, para que a análise acompanhe essas mudanças",
+    "lengthHint": "Tempo de renderização, em segundos (arraste para cima/baixo para alterar)",
+    "liveHint": "Substitua a fonte do sintetizador no local à medida que o gráfico muda, para que a análise acompanhe",
     "live": "Ao vivo",
     "liveRendering": "renderização",
     "liveOn": "em",
-    "liveOff": "desligado",
-    "liveCap": "A transmissão ao vivo é limitada a {{seconds}} s — use o Render uma vez para prolongar a duração",
-    "render": "Renderizar",
+    "liveOff": "off",
+    "liveCap": "A visualização em tempo real é limitada a {{seconds}}s — utilize o comando “Renderizar” uma vez para um período mais longo",
+    "render": "Renderização",
     "rendering": "Renderizando…",
     "synthName": "Synth",
     "fallbackName": "Fonte",
     "detailProject": "áudio do projeto",
     "detailFile": "arquivo",
-    "detailSynth": "resumo do fundsp",
-    "detailLive": "captura ao vivo"
+    "detailSynth": "fundsp synth",
+    "detailLive": "captura em tempo real"
   },
   "kinds": {
     "file": "Arquivo de áudio",
     "mic": "Microfone",
     "system": "Áudio do sistema",
-    "process": "Inscrição",
+    "process": "Aplicativo",
     "mix": "Microfone + sistema",
     "synth": "Synth (gráfico)"
   },
   "live": {
     "device": "Dispositivo",
     "systemDefault": "Padrão do sistema",
-    "application": "Inscrição",
+    "application": "Aplicativo",
     "chooseApp": "Escolha um aplicativo…",
     "refreshApps": "Atualizar a lista de aplicativos",
     "refreshAppsAria": "Atualizar aplicativos",
@@ -67,56 +67,56 @@
     "micDevice": "Dispositivo de microfone",
     "systemDevice": "Dispositivo do sistema",
     "inputGain": "Ganho de entrada",
-    "gain": "Ganho",
+    "gain": "Gain",
     "level": "Nível",
     "levelLive": "Nível de entrada — ao vivo",
     "levelPlain": "Nível de entrada",
     "startIn": "Comece em",
     "startHint": "Atraso antes do início da gravação, em segundos (arraste para cima/baixo para alterar)",
-    "stopAfter": "Pare depois de",
-    "stopHint": "Parar automaticamente após esse número de segundos (0 = até ser interrompido); arraste para cima/baixo para alterar",
+    "stopAfter": "Pare após",
+    "stopHint": "Pare automaticamente após este número de segundos (0 = até ser interrompido); arraste para cima/baixo para alterar",
     "cancel": "Cancelar ({{seconds}})",
     "record": "Registro",
     "resume": "Currículo",
     "pause": "Pausa",
     "resumeAria": "Retomar a gravação",
     "pauseAria": "Pausar a gravação",
-    "stop": "Pare",
-    "stopAria": "Parar a gravação"
+    "stop": "Parar",
+    "stopAria": "Interromper a gravação"
   },
   "storage": {
     "aria": "Como este projeto armazena seus arquivos de áudio",
     "embedded": "Incorporado",
-    "embeddedHint": "As amostras são salvas dentro do arquivo do projeto.",
-    "linked": "Relacionado",
+    "embeddedHint": "Os exemplos são salvos dentro do arquivo do projeto.",
+    "linked": "Vínculos",
     "linkedHint": "O projeto aponta para o arquivo de áudio — mantenha-os juntos.",
-    "liveLink": "Link ao vivo",
+    "liveLink": "Link ativo",
     "liveLinkHint": "Aponta para o arquivo e o recarrega sempre que houver alterações no arquivo.",
     "linkBlocked": "Substitua a fonte para criar o link.",
-    "dialogTitle": "Salve este áudio",
-    "dialogSubtitle": "Escolha como o projeto armazena suas amostras",
+    "dialogTitle": "Armazene este áudio",
+    "dialogSubtitle": "Escolha como o projeto mantém suas amostras",
     "dialogOpen": "Abrir",
     "cancel": "Cancelar",
     "close": "Fechar"
   },
   "brokenLink": {
-    "title": "O áudio do link está faltando",
+    "title": "O áudio vinculado está faltando",
     "saving": "Salvando este projeto",
-    "opened": "O projeto foi lançado sem áudio",
-    "blurbSave": "Não foi possível ler o arquivo ao qual este projeto está vinculado. Localize-o novamente ou salve o áudio que já está na memória.",
-    "blurbOpen": "O arquivo ao qual este projeto está vinculado não pôde ser lido; por isso, a linha do tempo está vazia. Localize-o para restaurar o áudio.",
+    "opened": "O projeto foi aberto sem seu áudio",
+    "blurbSave": "O arquivo ao qual este projeto está vinculado não pôde ser lido. Localize-o novamente ou salve o áudio que já está na memória.",
+    "blurbOpen": "O arquivo ao qual este projeto está vinculado não pôde ser lido; portanto, a linha do tempo está vazia. Localize-o para restaurar o áudio.",
     "locate": "Localizar arquivo…",
-    "locateHint": "Selecione o arquivo de áudio novamente; o projeto está vinculado a ele.",
-    "embed": "Incorporar este áudio",
-    "embedHint": "Salve as amostras que já estão na memória no arquivo do projeto.",
-    "cancelHintSave": "Não salve o projeto.",
+    "locateHint": "Selecione o áudio novamente; o projeto está vinculado a ele.",
+    "embed": "Incorpore este áudio",
+    "embedHint": "Salve as amostras já presentes na memória dentro do arquivo do projeto.",
+    "cancelHintSave": "Deixe o projeto sem salvar.",
     "cancelHintOpen": "Mantenha a linha do tempo vazia."
   },
   "export": {
     "heading": "Exportar áudio",
     "hero": "A janela de análise do código-fonte do projeto, na forma de um arquivo.",
-    "range": "Faixa",
-    "format": "Formato",
+    "range": "Intervalo",
+    "format": "Formatação",
     "formatAria": "Formato de exportação",
     "depth": "Profundidade",
     "depthAria": "Profundidade de exportação",
@@ -125,27 +125,27 @@
     "channel": "Canal",
     "channelAria": "Canal de exportação",
     "allChannels": "Todos os canais",
-    "mono": "Mixagem reduzida (mono)",
+    "mono": "Downmix (mono)",
     "single": "Canal único",
-    "applyFilter": "Aplicar o gráfico de filtro",
-    "applyFilterHint": "Aplique o gráfico de filtro ao áudio exportado (independentemente do botão de filtro do aplicativo)",
-    "composeFilterHint": "Crie um gráfico de filtros para exportar o áudio filtrado",
+    "applyFilter": "Aplique o gráfico de filtros",
+    "applyFilterHint": "Aplique o gráfico de filtros ao áudio exportado (independentemente da opção de filtro do aplicativo)",
+    "composeFilterHint": "Elabore um gráfico de filtro para exportar áudio filtrado",
     "run": "Exportar áudio…",
     "exporting": "Exportando…",
     "peak": "Pico {{value}}",
-    "clipped": "recortado",
-    "openFirst": "Primeiro, abra ou grave uma fonte na seção “Fontes”.",
+    "clipped": "truncado",
+    "openFirst": "Primeiro, abra ou registre uma fonte em “Fontes”.",
     "outputChannels_one": "Canal de saída {{count}} do gráfico",
-    "outputChannels_many": "{{count}} canais de saída do gráfico",
-    "outputChannels_other": "{{count}} canais de saída do gráfico"
+    "outputChannels_many": "Canais de saída {{count}} do gráfico",
+    "outputChannels_other": "Canais de saída {{count}} do gráfico"
   },
   "about": {
     "blurb": "Capture, filtre e analise áudio — a partir de arquivos, entradas ao vivo e síntese. Desenvolvido com Tauri, SolidJS e Rust DSP.",
-    "build": "Construir",
+    "build": "Compilação",
     "app": "Aplicativo",
     "projectFormat": "Formato do projeto",
     "commit": "Confirmar",
-    "buildLabel": "Construir",
+    "buildLabel": "Compilação",
     "updates": "Atualizações",
     "unavailable": "indisponível",
     "acknowledgements": "Desenvolvido com base em Tauri, SolidJS e Rust, com agradecimentos a todos os mantenedores de código aberto listados no arquivo ACKNOWLEDGEMENTS.md.",
@@ -154,16 +154,16 @@
     "foot": "Agradecimentos completos no repositório.",
     "close": "Fechar",
     "tagline": "Ambiente de trabalho para análise de áudio",
-    "dirty": "{{commit}} (sujo)"
+    "dirty": "{{commit}} (sujeito a alterações)"
   },
   "updates": {
     "checking": "Verificando se há atualizações…",
-    "upToDate": "O Hey Listen {{version}} está atualizado.",
-    "available": "A versão {{version}} está disponível (você tem a {{current}}).",
+    "upToDate": "Hey Listen {{version}} está atualizado.",
+    "available": "A versão {{version}} está disponível (o senhor possui a {{current}}).",
     "downloadingPercent": "Baixando… {{percent}}%",
     "downloadingSize": "Baixando… {{size}}",
-    "ready": "A atualização foi instalada. Reinicie o Hey Listen para utilizá-la.",
-    "idle": "As atualizações só são instaladas quando você solicitar.",
+    "ready": "A atualização está instalada. Reinicie o Hey Listen para utilizá-la.",
+    "idle": "As atualizações só são instaladas quando o senhor solicitar.",
     "install": "Baixe e instale",
     "restart": "Reiniciar agora",
     "check": "Verificar se há atualizações…"
@@ -171,20 +171,20 @@
   "cli": {
     "title": "Ferramenta de linha de comando",
     "subtitle": "Instale o {{name}} para scripts e CI",
-    "blurb": "Copia a ferramenta de linha de comando incluída neste aplicativo para a pasta “bin” do seu usuário. Ela acompanha as atualizações do aplicativo; portanto, ao atualizar o Hey Listen, ela também é atualizada.",
+    "blurb": "Copia a ferramenta de linha de comando incluída neste aplicativo para a pasta `bin` do usuário. Ela acompanha as atualizações do aplicativo; portanto, ao atualizar Hey Listen, ela também é atualizada.",
     "status": "Status",
-    "reading": "Verificando o status da instalação…",
+    "reading": "Lendo o estado da instalação…",
     "installedAt": "Instalado em:",
     "notInstalled": "Não está instalado. Ele é instalado em:",
     "appVersion": "Versão do aplicativo {{version}}",
     "recorded": "instalado a partir de {{version}}",
-    "noRecorded": "não há versão gravada",
-    "stale": "A versão instalada não corresponde a este aplicativo. Atualize-a para instalar o {{version}} incluído no pacote.",
-    "onPath": "A pasta de instalação está no seu PATH — execute {{name}} em um terminal.",
-    "notOnPath": "A pasta de instalação não está no seu PATH — adicione-a ou execute o {{name}} usando o caminho completo.",
+    "noRecorded": "nenhuma versão registrada",
+    "stale": "A cópia instalada não corresponde a este aplicativo. Atualize-a para instalar o {{version}} incluído no pacote.",
+    "onPath": "A pasta de instalação está no seu PATH — execute {{name}} a partir de um terminal.",
+    "notOnPath": "A pasta de instalação não está no seu PATH — adicione-a ou execute {{name}} pelo caminho completo.",
     "install": "Instalar",
     "update": "Atualização",
-    "repair": "Reparo",
+    "repair": "Corrigir",
     "installing": "Instalando…",
     "removing": "Removendo…",
     "uninstall": "Desinstalar",
@@ -195,7 +195,7 @@
   },
   "shortcuts": {
     "title": "Atalhos de teclado",
-    "hint": "Selecione “Editar” para gravar um novo acorde. A tecla Escape cancela, e a tecla Backspace desativa a atribuição.",
+    "hint": "Selecione “Editar” para gravar um novo acorde. A tecla Escape cancela, a tecla Backspace desativa a ligação.",
     "resetAll": "Redefinir tudo",
     "searchPlaceholder": "Atalhos de pesquisa…",
     "native": "Menu nativo",
@@ -204,32 +204,32 @@
     "current": "Atual",
     "modified": "modificado",
     "edit": "Editar",
-    "pressKeys": "Pressione as teclas…",
+    "pressKeys": "Teclas de teclado…",
     "scopes": {
       "global": "global",
       "timeline": "linha do tempo",
-      "workbench": "bancada",
+      "workbench": "workbench",
       "graph": "gráfico",
       "annotations": "anotações",
-      "dialog": "diálogo"
+      "dialog": "caixa de diálogo"
     },
     "nativeLabels": {
-      "newProject": "Novo projeto",
+      "newProject": "Novo Projeto",
       "openProject": "Abrir projeto…",
       "save": "Salvar",
       "saveAs": "Salvar como…",
       "newWindow": "Nova janela",
-      "manual": "Manual do Hey Listen",
+      "manual": "Manual Hey Listen",
       "quit": "Sair"
     },
     "notice": {
-      "modifiers": "Os modificadores por si só não são um atalho — pressione uma tecla também.",
-      "unbound": "Sem restrições {{title}}.",
+      "modifiers": "Os modificadores por si só não constituem um atalho — pressione também uma tecla.",
+      "unbound": "Não vinculado {{title}}.",
       "reserved": "{{key}} está reservado para navegação.",
-      "cannotUse": "Essa tecla não pode ser usada em um atalho.",
-      "usedBy": "Já está sendo usado por “{{title}}”.",
-      "bound": "Associou {{title}} a {{binding}}.",
-      "resetAll": "Todos os atalhos foram redefinidos para os valores padrão."
+      "cannotUse": "Essa chave não pode ser utilizada em um atalho.",
+      "usedBy": "Já utilizado por “{{title}}”.",
+      "bound": "Vincule {{title}} a {{binding}}.",
+      "resetAll": "Todos os atalhos foram redefinidos para seus valores padrão."
     }
   },
   "log": {
@@ -242,10 +242,10 @@
     "copied": "Copiado",
     "openFolder": "Abrir pasta de logs",
     "openFolderTitle": "Exiba o arquivo de log no gerenciador de arquivos",
-    "truncated": "Exibindo o final do arquivo.",
-    "empty": "Ainda não há sinopses.",
+    "truncated": "Indicando o fim do arquivo.",
+    "empty": "Ainda não há linhas de log.",
     "levels": {
-      "trace": "Traço",
+      "trace": "Rastreamento",
       "debug": "Depuração",
       "info": "Informações",
       "warn": "Aviso",
@@ -254,13 +254,13 @@
   },
   "confirm": {
     "discardTitle": "Descartar as alterações?",
-    "discardMessage": "Você tem alterações não salvas. Deseja descartá-las?",
-    "replaceTitle": "Substituir a fonte?",
-    "replaceMessage": "A substituição do disco de origem atual descarta o áudio existente."
+    "discardMessage": "O senhor tem alterações não salvas. Deseja descartá-las?",
+    "replaceTitle": "Substituir o código-fonte?",
+    "replaceMessage": "A substituição da fonte atual descarta o áudio existente."
   },
   "notices": {
-    "firstProject": "Este é o primeiro projeto da pasta.",
-    "lastProject": "Este é o último projeto da pasta."
+    "firstProject": "Este é o primeiro projeto na pasta.",
+    "lastProject": "Este é o último projeto na pasta."
   },
   "commands": {
     "categories": {
@@ -281,7 +281,7 @@
       "title": "Reproduzir / Pausar"
     },
     "transport_stop": {
-      "title": "Pare"
+      "title": "Parar"
     },
     "transport_loop": {
       "title": "Loop"
@@ -290,19 +290,19 @@
       "title": "Voltar"
     },
     "transport_seekForward": {
-      "title": "Olhe para frente"
+      "title": "Avançar"
     },
     "transport_seekBack10x": {
-      "title": "Retroceder 10×"
+      "title": "Retroceda 10×"
     },
     "transport_seekForward10x": {
-      "title": "Avançar 10 vezes"
+      "title": "Avançar 10×"
     },
     "transport_seekFrameBack": {
-      "title": "Voltar um quadro"
+      "title": "Retroceda um quadro"
     },
     "transport_seekFrameForward": {
-      "title": "Avançar um quadro"
+      "title": "Avance um quadro"
     },
     "transport_returnToStart": {
       "title": "Voltar ao início"
@@ -317,16 +317,16 @@
       "title": "Próxima janela de análise"
     },
     "transport_setWindowStartHere": {
-      "title": "Definir o início da janela na posição do indicador de reprodução"
+      "title": "Defina o início da janela no cursor de reprodução"
     },
     "transport_setWindowEndHere": {
-      "title": "Definir o fim da janela na cabeça de reprodução"
+      "title": "Defina o fim da janela no cursor de reprodução"
     },
     "transport_followPlayhead": {
       "title": "Alternar entre acompanhar o indicador de reprodução"
     },
     "timeline_zoomToWindow": {
-      "title": "Ampliar para o tamanho da janela"
+      "title": "Ampliar para a janela"
     },
     "timeline_fitAll": {
       "title": "Ajustar tudo"
@@ -335,22 +335,22 @@
       "title": "Ampliar"
     },
     "timeline_zoomOut": {
-      "title": "Amenizar o zoom"
+      "title": "Reduzir o zoom"
     },
     "annotations_addAtPlayhead": {
-      "title": "Adicionar anotação no cursor de reprodução"
+      "title": "Adicione uma anotação no indicador de reprodução"
     },
     "annotations_togglePanel": {
-      "title": "Ativar/desativar o painel de anotações"
+      "title": "Alternar o painel de anotações"
     },
     "annotations_analyzeSelected": {
-      "title": "Analisar a anotação selecionada"
+      "title": "Analise a anotação selecionada"
     },
     "annotations_editSelected": {
       "title": "Editar anotação selecionada"
     },
     "annotations_deleteSelected": {
-      "title": "Excluir a anotação selecionada"
+      "title": "Excluir anotação selecionada"
     },
     "navigate_commandPalette": {
       "title": "Paleta de comandos"
@@ -359,16 +359,16 @@
       "title": "Atalhos de teclado"
     },
     "navigate_nextRegion": {
-      "title": "Selecionar a próxima anotação"
+      "title": "Selecione a próxima anotação"
     },
     "navigate_previousRegion": {
-      "title": "Selecionar a anotação anterior"
+      "title": "Selecione a anotação anterior"
     },
     "navigate_focusAnalyzerSearch": {
-      "title": "Pesquisa no Focus Analyzer"
+      "title": "Pesquisa no analisador de foco"
     },
     "navigate_nextWorkbenchTab": {
-      "title": "Próxima aba do Workbench"
+      "title": "Próximo separador do Workbench"
     },
     "navigate_previousWorkbenchTab": {
       "title": "Guia “Workbench” anterior"
@@ -377,84 +377,84 @@
       "title": "Ativar a guia 1 do Workbench"
     },
     "navigate_activateWorkbenchTab2": {
-      "title": "Ativar a guia 2 do Workbench"
+      "title": "Ative a guia 2 do Workbench"
     },
     "navigate_activateWorkbenchTab3": {
-      "title": "Ativar a guia 3 do Workbench"
+      "title": "Ative a guia 3 do Workbench"
     },
     "navigate_activateWorkbenchTab4": {
-      "title": "Ativar a guia 4 do Workbench"
+      "title": "Ative a guia 4 do Workbench"
     },
     "navigate_activateWorkbenchTab5": {
-      "title": "Ativar a guia 5 do Workbench"
+      "title": "Ative a guia 5 do Workbench"
     },
     "navigate_activateWorkbenchTab6": {
-      "title": "Ativar a guia 6 do Workbench"
+      "title": "Ative a guia 6 do Workbench"
     },
     "navigate_activateWorkbenchTab7": {
-      "title": "Ativar a guia 7 do Workbench"
+      "title": "Ative a guia 7 do Workbench"
     },
     "navigate_activateWorkbenchTab8": {
-      "title": "Ativar a guia 8 do Workbench"
+      "title": "Ative a guia 8 do Workbench"
     },
     "navigate_activateWorkbenchTab9": {
-      "title": "Ativar a guia 9 do Workbench"
+      "title": "Ative a guia 9 do Workbench"
     },
     "graph_renderSynth": {
-      "title": "Sintetizador de renderização"
+      "title": "Renderização do sintetizador"
     }
   },
   "mcp": {
     "label": "MCP",
-    "title": "Servidor do Protocolo de Contexto de Modelo (permite que um agente de IA controle o aplicativo)",
+    "title": "Servidor do Protocolo de Contexto de Modelo (permita que um agente de IA controle o aplicativo)",
     "server": "Servidor MCP",
-    "enabled": "Ativado",
-    "enabledHint": "Execute o Hey Listen como ferramentas MCP em uma porta de loopback",
-    "port": "Porto",
-    "listening": "em escuta no {{endpoint}}",
-    "notListening": "não está prestando atenção",
-    "off": "desligado",
+    "enabled": "Habilitado",
+    "enabledHint": "Forneça o Hey Listen como ferramentas do MCP em uma porta de loopback",
+    "port": "Port",
+    "listening": "em escuta em {{endpoint}}",
+    "notListening": "não está ouvindo",
+    "off": "off",
     "clientConfig": "Configuração do cliente",
-    "appBinary": "Arquivo binário do aplicativo",
+    "appBinary": "Binário do aplicativo",
     "copy": "Copiar",
     "copied": "Copiado",
-    "hint": "Adicione isso às configurações do seu cliente MCP: a entrada do aplicativo precisa que o Hey Listen esteja em execução; o heylisten-mcp funciona de forma independente.",
-    "follow": "Acompanhar as ações do agente",
-    "followHint": "Exibir as ações do agente nesta janela (desativado = uma sessão isolada, sem interface gráfica)",
+    "hint": "Adicione isto às configurações do seu cliente MCP: a entrada do aplicativo requer que o Hey Listen esteja em execução; o heylisten-mcp funciona de forma independente.",
+    "follow": "Siga as ações do agente",
+    "followHint": "Refletir as ações do agente nesta janela (desativado = uma sessão destacada e sem interface gráfica)",
     "hintBridge": "Acessa o aplicativo em execução; as ações do agente acompanham a janela (o botão “Seguir” acima).",
     "hintHeadless": "Um servidor sem interface gráfica (adicione --follow para obter um rastreamento no console).",
-    "installSkills": "Install skills",
-    "skillsInstalled": "Copied {{skills}} skills to {{destination}}.",
-    "skillsFailed": "Could not copy the skills: {{message}}"
+    "installSkills": "Instalar habilidades",
+    "skillsInstalled": "Copiei as habilidades de {{skills}} para {{destination}}.",
+    "skillsFailed": "Não foi possível copiar as habilidades: {{message}}"
   },
   "appearance": {
     "label": "Aparência",
     "title": "Escala e tema da interface do usuário",
     "uiScale": "Escala da interface do usuário",
     "textSize": "Tamanho do texto",
-    "decrease": "Diminuir o tamanho da fonte da interface do usuário",
-    "increase": "Aumentar o tamanho da fonte da interface do usuário",
+    "decrease": "Diminua o tamanho da fonte da interface do usuário",
+    "increase": "Aumente o tamanho da fonte da interface do usuário",
     "theme": "Tema",
     "mode": "Modo",
     "modeName": "Modo {{mode}}",
     "modes": {
       "auto": "Auto",
       "dark": "Escuro",
-      "light": "Luz"
+      "light": "Leve"
     },
     "darkTheme": "Tema escuro",
     "lightTheme": "Tema claro",
-    "darkSlotAria": "Tema de caça-níqueis sombrio",
-    "lightSlotAria": "Tema de caça-níqueis leve",
+    "darkSlotAria": "Tema escuro",
+    "lightSlotAria": "Tema “Light slot”",
     "themes": "Temas",
-    "importHint": "Importar um arquivo .heyltheme",
+    "importHint": "Importe um arquivo .heyltheme",
     "importAria": "Importar tema",
     "exportHint": "Exportar o tema atual",
     "exportAria": "Exportar tema",
     "deleteBuiltin": "Os temas integrados não podem ser excluídos",
-    "deleteHint": "Excluir o tema atual",
+    "deleteHint": "Exclua o tema atual",
     "deleteAria": "Excluir tema",
-    "revealHint": "Exibir a pasta “themes”",
+    "revealHint": "Revelar a pasta de temas",
     "revealAria": "Mostrar a pasta de temas",
     "imported": "Importado “{{name}}”.",
     "exported": "Exportado “{{name}}”.",

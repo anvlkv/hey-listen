@@ -1,18 +1,17 @@
 ---
-import { getCollection, render, type CollectionEntry } from "astro:content";
+import { render, type CollectionEntry } from "astro:content";
 
 import { locales, type AppLocale } from "../../../i18n/locales";
 import { tl } from "../../../i18n/ui";
 import DocsLayout from "../../../layouts/DocsLayout.astro";
-import { getDocNav, slugOf, titleFromBody } from "../../../lib/docs";
+import { getDocNav, getManualEntries, slugOf, titleFromBody } from "../../../lib/docs";
 
 export async function getStaticPaths() {
   const byLocale = await Promise.all(
     locales.map(async (locale) => {
       const nav = await getDocNav(locale);
-      const entries = await getCollection(
-        "docs",
-        (entry) => entry.id.startsWith(`${locale}/`) && slugOf(entry.id) !== "readme",
+      const entries = (await getManualEntries(locale)).filter(
+        (entry) => slugOf(entry.id) !== "readme",
       );
 
       return entries.map((entry) => {

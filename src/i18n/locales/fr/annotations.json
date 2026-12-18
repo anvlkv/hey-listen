@@ -3,39 +3,39 @@
     "title": "Annotations",
     "previous": "Annotation précédente",
     "next": "Annotation suivante",
-    "add": "Ajouter une annotation dans la fenêtre d'analyse",
+    "add": "Ajoutez une annotation dans la fenêtre d’analyse",
     "addAria": "Ajouter une annotation",
     "collapse": "Réduire le panneau des annotations",
     "collapseAria": "Réduire le panneau des annotations",
-    "empty": "Aucune annotation pour l'instant. Ajoutez-en une en cliquant sur le signe « + » dans la fenêtre d'analyse, faites glisser une sélection dans la piste d'annotation de la timeline pour marquer une plage, ou cliquez avec le bouton droit sur un graphique et sélectionnez « Ajouter une annotation ici »."
+    "empty": "Aucune annotation pour l’instant. Ajoutez-en une à l’aide du signe « + » dans la fenêtre d’analyse, faites glisser une sélection dans la bande d’annotation de la chronologie pour marquer une plage, ou cliquez avec le bouton droit sur un graphique et choisissez « Ajouter une annotation ici »."
   },
   "row": {
     "select": "Sélectionnez cette annotation",
-    "analyzeSpan": "Analyser cette période",
-    "analyzeMoment": "Analysez ce moment",
-    "analyzeAria": "Analyser cette annotation",
-    "openChart": "Ouvrez la carte {{tool}}",
-    "openChartAria": "Ouvrir le graphique",
+    "analyzeSpan": "Analysez cette portion",
+    "analyzeMoment": "Analysez cet instant",
+    "analyzeAria": "Analysez cette annotation",
+    "openChart": "Ouvrez le graphique {{tool}}",
+    "openChartAria": "Ouvrez le graphique",
     "edit": "Modifier",
-    "editAria": "Modifier l'annotation",
-    "popout": "Ouvrir l'annotation dans une fenêtre distincte",
-    "popoutAria": "Ouvrir l'annotation dans une fenêtre distincte",
+    "editAria": "Modifier l’annotation",
+    "popout": "Ouvrez l’annotation dans une fenêtre distincte",
+    "popoutAria": "Ouvrez l’annotation dans une fenêtre distincte",
     "delete": "Supprimer",
-    "deleteAria": "Supprimer l'annotation",
+    "deleteAria": "Supprimer l’annotation",
     "annotation": "Annotation",
     "timeline": "Timeline",
-    "collapse": "Masquer l'annotation",
-    "expand": "Développer l'annotation"
+    "collapse": "Réduire l’annotation",
+    "expand": "Développer l’annotation"
   },
   "editor": {
-    "placeholder": "Écrivez en Markdown — la première ligne correspond au titre",
-    "discard": "Annuler la modification",
+    "placeholder": "Rédigez en Markdown — la première ligne correspond au titre",
+    "discard": "Ignorer la modification",
     "discardTitle": "Annuler la modification (Esc)",
-    "save": "Enregistrer l'annotation",
-    "saveTitle": "Enregistrer l'annotation (⌘/Ctrl+Entrée)"
+    "save": "Enregistrer l’annotation",
+    "saveTitle": "Enregistrer l’annotation (⌘/Ctrl+Entrée)"
   },
   "window": {
-    "done": "C'est fait",
+    "done": "Terminé",
     "close": "Fermer",
     "deleted": "Cette annotation a été supprimée."
   },

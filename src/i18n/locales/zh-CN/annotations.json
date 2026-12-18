@@ -7,14 +7,14 @@
     "addAria": "添加注释",
     "collapse": "折叠注释面板",
     "collapseAria": "折叠注释面板",
-    "empty": "目前尚无注释。您可以在分析窗口中点击“+”添加注释，在时间轴的注释栏中拖动选区来标记一个范围，或者右键单击图表并选择“在此处添加注释”。"
+    "empty": "目前尚无注释。可在分析窗口中点击“+”添加注释，在时间轴的注释栏中拖动选区以标记范围，或右键单击图表并选择“在此处添加注释”。"
   },
   "row": {
     "select": "选择此注释",
-    "analyzeSpan": "分析这段内容",
-    "analyzeMoment": "分析这一刻",
+    "analyzeSpan": "分析此时间段",
+    "analyzeMoment": "分析这一时刻",
     "analyzeAria": "分析此注释",
-    "openChart": "打开{{tool}}图表",
+    "openChart": "打开 {{tool}} 图表",
     "openChartAria": "打开图表",
     "edit": "编辑",
     "editAria": "编辑注释",
@@ -28,8 +28,8 @@
     "expand": "展开注释"
   },
   "editor": {
-    "placeholder": "编写 Markdown —— 第一行是标题",
-    "discard": "撤销编辑",
+    "placeholder": "使用 Markdown 格式书写——第一行为标题",
+    "discard": "放弃编辑",
     "discardTitle": "取消编辑（Esc）",
     "save": "保存注释",
     "saveTitle": "保存注释（⌘/Ctrl+Enter）"

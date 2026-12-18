@@ -279,8 +279,11 @@ i18n: {
 
 ## Markdown
 
-- Mirror locale directories with **identical filenames and slugs**:
-  one directory per supported locale (`en/`, `ja/`, `de/`, `zh-CN/`, `es/`, `fr/`, `pt-BR/`, `ko/`, `ru/`).
+- The user manual is English-only by default: `docs/manual/en/` is the source, and
+  untranslated locales fall back to it under their own `/docs/` routes (landing and the
+  in-app Help window). Machine-translating the manual is opt-in
+  (`scripts/i18n/translate_docs.py --include-manual`); if a translated tree is added,
+  mirror English **identical filenames and slugs** under `docs/manual/{locale}/`.
 - Translate `title`, `description`, headings, prose, lists, image alt text.
 - Never translate commands, code, API names, JSON keys, HTTP headers, status
   codes, or product names without an approved localised brand name.
@@ -294,7 +297,7 @@ i18n: {
 ## Quality checks
 
 - Every UI key exists in every locale, with no extras.
-- Every Markdown slug exists in every locale directory.
+- The English manual exists and any translated manual tree mirrors its Markdown slugs.
 - Every route resolves for every locale; `html[lang]` matches.
 - Every Fluent message id exists in every `.ftl` file.
 - The saved locale survives restart and wins over OS detection.

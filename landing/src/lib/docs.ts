@@ -1,6 +1,6 @@
 import { getCollection } from "astro:content";
 
-import type { AppLocale } from "../i18n/locales";
+import { defaultLocale, type AppLocale } from "../i18n/locales";
 import { localeHref } from "./i18n";
 
 export interface DocNavItem {
@@ -50,9 +50,26 @@ export function readmeId(locale: AppLocale): string {
   return `${locale}/readme`;
 }
 
+/**
+ * The manual tree that supplies content for `locale`.
+ *
+ * The manual is English-only for now; a locale with no translated tree falls back to
+ * the English chapters while keeping its own `/docs/` routes and UI chrome.
+ */
+export async function manualSourceLocale(locale: AppLocale): Promise<AppLocale> {
+  if (locale === defaultLocale) return locale;
+  const entries = await getCollection("docs", (entry) => entry.id.startsWith(`${locale}/`));
+  return entries.length > 0 ? locale : defaultLocale;
+}
+
+/** All manual entries backing `locale`, falling back to English when untranslated. */
+export async function getManualEntries(locale: AppLocale) {
+  const source = await manualSourceLocale(locale);
+  return getCollection("docs", (entry) => entry.id.startsWith(`${source}/`));
+}
+
 export async function getDocNav(locale: AppLocale): Promise<DocNavItem[]> {
-  const prefix = `${locale}/`;
-  const entries = await getCollection("docs", (entry) => entry.id.startsWith(prefix));
+  const entries = await getManualEntries(locale);
   return entries
     .map((entry) => ({ entry, slug: slugOf(entry.id) }))
     .filter(({ slug }) => slug !== "readme")

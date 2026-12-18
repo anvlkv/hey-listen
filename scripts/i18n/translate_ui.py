@@ -4,9 +4,10 @@
 Usage:
     python3 scripts/i18n/translate_ui.py [--dry-run] <locale> [<locale> ...]
 
-The English sources are deduplicated into one JSON payload per run, protected for
-i18next/Fluent placeholders, translated once per target locale through the `deepl`
-CLI with the controlled glossary, and written back to:
+The English sources are grouped by surface (each frontend namespace, the landing copy,
+the Rust Fluent catalogue), deduplicated within the group, protected for i18next/Fluent
+placeholders, and translated through the DeepL Python SDK with per-surface context, a
+controlled glossary and a consistent formal register, then written back to:
 
 - `src/i18n/locales/<locale>/*.json` (i18next namespaces)
 - `landing/src/i18n/ui/<locale>.json` (Astro landing copy, flat dotted keys)
@@ -22,117 +23,25 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import tempfile
-from pathlib import Path
 
-from common import DEEPL_TARGET, DEFAULT_GLOSSARY, ROOT, run_deepl
+from common import (
+    DEEPL_TARGET,
+    DEFAULT_GLOSSARY,
+    ROOT,
+    make_client,
+    resolve_glossary,
+    translate_batch,
+)
+from ui_tables import (
+    INVARIANT,
+    PLURAL_CATEGORIES,
+    RU_PLURALS,
+    surface_context,
+)
 
 APP_EN = ROOT / "src" / "i18n" / "locales" / "en"
 LANDING_EN = ROOT / "landing" / "src" / "i18n" / "ui" / "en.json"
 FTL_EN = ROOT / "src-tauri" / "locales" / "en" / "app.ftl"
-
-PLURAL_CATEGORIES = {
-    "ja": ["other"],
-    "de": ["one", "other"],
-    "zh-CN": ["other"],
-    "es": ["one", "many", "other"],
-    "fr": ["one", "many", "other"],
-    "pt-BR": ["one", "many", "other"],
-    "ko": ["other"],
-    "ru": ["one", "few", "many", "other"],
-}
-
-# Russian needs separate few/many forms that DeepL cannot infer from the one/other pair.
-RU_PLURALS = {
-    "readout.frameCount": {
-        "one": "{{count}} кадр",
-        "few": "{{count}} кадра",
-        "many": "{{count}} кадров",
-        "other": "{{count}} кадра",
-    },
-    "readout.bucketCount": {
-        "one": "{{count}} ведро",
-        "few": "{{count}} ведра",
-        "many": "{{count}} вёдер",
-        "other": "{{count}} ведра",
-    },
-    "readout.binCount": {
-        "one": "{{count}} бин",
-        "few": "{{count}} бина",
-        "many": "{{count}} бинов",
-        "other": "{{count}} бина",
-    },
-    "legend.peaks": {
-        "one": "{{count}} пик",
-        "few": "{{count}} пика",
-        "many": "{{count}} пиков",
-        "other": "{{count}} пика",
-    },
-    "notices.mismatch": {
-        "one": "{{count}} параметр отличается — откройте, чтобы увидеть его",
-        "few": "{{count}} параметра отличаются — откройте, чтобы увидеть их",
-        "many": "{{count}} параметров отличаются — откройте, чтобы увидеть их",
-        "other": "{{count}} параметра отличаются — откройте, чтобы увидеть их",
-    },
-    "subsystem.nodeCount": {
-        "one": "{{count}} узел",
-        "few": "{{count}} узла",
-        "many": "{{count}} узлов",
-        "other": "{{count}} узла",
-    },
-    "subsystem.linkCount": {
-        "one": "{{count}} связь",
-        "few": "{{count}} связи",
-        "many": "{{count}} связей",
-        "other": "{{count}} связи",
-    },
-    "subsystem.open": {
-        "one": "{{count}} узел · Открыть",
-        "few": "{{count}} узла · Открыть",
-        "many": "{{count}} узлов · Открыть",
-        "other": "{{count}} узла · Открыть",
-    },
-    "table.rows": {
-        "one": "{{count}} строка",
-        "few": "{{count}} строки",
-        "many": "{{count}} строк",
-        "other": "{{count}} строки",
-    },
-    "table.open": {
-        "one": "{{count}} строка · Открыть",
-        "few": "{{count}} строки · Открыть",
-        "many": "{{count}} строк · Открыть",
-        "other": "{{count}} строки · Открыть",
-    },
-    "tabs.rowCount": {
-        "one": "{{count}} строка",
-        "few": "{{count}} строки",
-        "many": "{{count}} строк",
-        "other": "{{count}} строки",
-    },
-    "export.outputChannels": {
-        "one": "{{count}} выходной канал из графа",
-        "few": "{{count}} выходных канала из графа",
-        "many": "{{count}} выходных каналов из графа",
-        "other": "{{count}} выходных канала из графа",
-    },
-    "activity.matches": {
-        "one": "{{count}} совпадение",
-        "few": "{{count}} совпадения",
-        "many": "{{count}} совпадений",
-        "other": "{{count}} совпадения",
-    },
-}
-
-# Pure symbols and canonical identifiers that need no API call.
-INVARIANT = {
-    "RMS", "RMS (lin)", "Peak (lin)", "dBFS", "LUFS", "Hz", "kHz", "MHz", "dB",
-    "LU", "FFT", "STFT", "MFCC", "pYIN", "YIN", "BPM", "LRA", "ERB", "Bark",
-    "Mel", "sone", "phon", "SMR", "SNR", "SDR", "DC", "MCP", "CLI", "API",
-    "JSON", "CSV", "PNG", "WAV", "FLAC", "AIFF", "PCM", "DOT", "UI", "GitHub",
-    "Unlicense", "Hey Listen", "Timeline", "Workbench", "Synth", "Filter",
-    "macOS", "Windows", "Linux", "s", "ms", "%", "0", "—", "·",
-}
 
 PLACEHOLDER = re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_]*\}")
 # The product name must never be translated as ordinary speech ("Hey, listen").
@@ -205,50 +114,63 @@ def load_en():
     return app, landing, lines, ftl_entries
 
 
-def build_unique(app, landing, ftl_entries):
-    seen = {}
-
-    def add(text):
-        seen.setdefault(text, len(seen))
-
-    for cat in app.values():
-        for _, text in leaves(cat):
-            add(text)
-    for _, text in leaves(landing):
-        add(text)
-    for _, _, text in ftl_entries:
-        add(text)
-
-    payload = {}
-    originals = {}
-    for text, index in seen.items():
-        if needs_translation(text):
-            protected, tokens = protect(text)
-            key = f"s{index}"
-            payload[key] = protected
-            originals[key] = (text, tokens)
-    return payload, originals
-
-
-def translate_locale(locale, payload, originals, glossary, tmp):
-    src = Path(tmp) / "unique-en.json"
-    out = Path(tmp) / f"unique-{locale}.json"
-    src.write_text(json.dumps(payload, ensure_ascii=False, indent=2))
-    args = [
-        "translate", str(src), "--from", "en", "--to", DEEPL_TARGET[locale],
-        "--preserve-code", "--output", str(out),
+def build_groups(app, landing, ftl_entries):
+    """Collect translatable strings per surface so each batch has its own context."""
+    groups = {}
+    for namespace, category in app.items():
+        groups[f"app:{namespace}"] = [text for _, text in leaves(category)]
+    groups["landing"] = [text for _, text in leaves(landing)]
+    groups["ftl"] = [
+        text
+        for _, msg_id, text in ftl_entries
+        if not re.match(r"^analyzer-.*-title$", msg_id)
     ]
-    if glossary:
-        args += ["--glossary", glossary]
-    run_deepl(args)
-    translated = json.loads(out.read_text())
+    return groups
+
+
+def count_chars(groups):
+    """Return (unique string count, unique source character count) across groups."""
+    strings = 0
+    chars = 0
+    for texts in groups.values():
+        seen = {}
+        for text in texts:
+            if needs_translation(text):
+                protected, _tokens = protect(text)
+                seen.setdefault(text, len(protected))
+        strings += len(seen)
+        chars += sum(seen.values())
+    return strings, chars
+
+
+def translate_group(client, texts, target_lang, context, glossary_id):
+    seen = {}
+    for text in texts:
+        if needs_translation(text):
+            seen.setdefault(text, None)
+    originals = []
+    payload = []
+    for text in seen:
+        protected, tokens = protect(text)
+        originals.append((text, tokens))
+        payload.append(protected)
+    if not payload:
+        return {}
+    values = translate_batch(client, payload, target_lang, context, glossary_id)
     mapping = {}
-    for key, (original, tokens) in originals.items():
-        value = translated.get(key)
-        if value is None:
-            raise RuntimeError(f"DeepL dropped {key}: {original!r}")
+    for (original, tokens), value in zip(originals, values):
         mapping[original] = restore(value, tokens)
     return mapping
+
+
+def translate_locale(client, groups, locale, glossary_id):
+    target_lang = DEEPL_TARGET[locale]
+    mappings = {}
+    for name, texts in groups.items():
+        mappings[name] = translate_group(
+            client, texts, target_lang, surface_context(name), glossary_id
+        )
+    return mappings
 
 
 def translate_text(mapping, text):
@@ -313,32 +235,34 @@ def main():
         raise SystemExit(f"unsupported locale(s): {', '.join(unknown)}")
 
     app, landing, ftl_lines, ftl_entries = load_en()
-    payload, originals = build_unique(app, landing, ftl_entries)
+    groups = build_groups(app, landing, ftl_entries)
+    strings, chars = count_chars(groups)
     print(
-        f"{len(payload)} strings to translate, {sum(len(v) for v in payload.values())} chars"
-        f" per locale; {len(args.locales)} locale(s)",
+        f"{strings} unique strings, {chars} chars per locale; "
+        f"{len(args.locales)} locale(s) = {chars * len(args.locales)} chars total",
         flush=True,
     )
     if args.dry_run:
         return
 
-    with tempfile.TemporaryDirectory(prefix="heylisten-i18n-") as tmp:
-        for locale in args.locales:
-            mapping = translate_locale(locale, payload, originals, args.glossary, tmp)
-            out_app = ROOT / "src" / "i18n" / "locales" / locale
-            out_app.mkdir(parents=True, exist_ok=True)
-            for ns, source in app.items():
-                result = rebuild_locale_json(source, mapping, locale)
-                (out_app / f"{ns}.json").write_text(
-                    json.dumps(result, ensure_ascii=False, indent=2) + "\n"
-                )
-            out_landing = ROOT / "landing" / "src" / "i18n" / "ui" / f"{locale}.json"
-            result = rebuild_flat_json(landing, mapping)
-            out_landing.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
-            out_ftl = ROOT / "src-tauri" / "locales" / locale / "app.ftl"
-            out_ftl.parent.mkdir(parents=True, exist_ok=True)
-            out_ftl.write_text(rebuild_ftl(ftl_lines, ftl_entries, mapping))
-            print(f"wrote {locale} catalogues", flush=True)
+    client = make_client()
+    glossary_id = resolve_glossary(client, args.glossary)
+    for locale in args.locales:
+        mappings = translate_locale(client, groups, locale, glossary_id)
+        out_app = ROOT / "src" / "i18n" / "locales" / locale
+        out_app.mkdir(parents=True, exist_ok=True)
+        for ns, source in app.items():
+            result = rebuild_locale_json(source, mappings[f"app:{ns}"], locale)
+            (out_app / f"{ns}.json").write_text(
+                json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+            )
+        out_landing = ROOT / "landing" / "src" / "i18n" / "ui" / f"{locale}.json"
+        result = rebuild_flat_json(landing, mappings["landing"])
+        out_landing.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+        out_ftl = ROOT / "src-tauri" / "locales" / locale / "app.ftl"
+        out_ftl.parent.mkdir(parents=True, exist_ok=True)
+        out_ftl.write_text(rebuild_ftl(ftl_lines, ftl_entries, mappings["ftl"]))
+        print(f"wrote {locale} catalogues", flush=True)
 
 
 if __name__ == "__main__":

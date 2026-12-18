@@ -3,8 +3,9 @@
  *
  * The repository's `docs/manual/{locale}/*.md` is written to be read on GitHub: chapter
  * links end in `.md`, screenshots are `../assets/…`, and two links point back into
- * `docs/`. On the published site those paths need the deployment base, the locale prefix
- * and the `/docs/` / `/manual-assets/` routes.
+ * `docs/`. On the published site chapter links become relative routes (so English
+ * fallback content stays under the requested locale), while screenshots and repository
+ * links need the deployment base and the `/manual-assets/` route.
  *
  * The agent reference is English-only, so a translated chapter's `../en/audio-analysis/…`
  * link lands in the English tree whatever locale the page is published under.
@@ -51,12 +52,14 @@ function resolveChapter(stem, chapters) {
 function rewriteHref(href, options) {
   if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(href)) return href;
 
-  const { base, repo, chapters, locale } = options;
+  const { base, repo, chapters, relativeTo } = options;
   const { path, hash } = stripHash(href);
   const chapter = CHAPTER_LINK.exec(path);
   if (chapter) {
     const slug = resolveChapter(chapter[1].replace(/\.md$/i, ""), chapters);
-    return `${base}/${locale}/docs/${slug ? `${slug}/` : ""}${hash}`;
+    // Relative chapter links stay inside whichever locale route renders the page, so
+    // English fallback content has no locale baked into its navigation.
+    return `${relativeTo}${slug ? `${slug}/` : ""}${hash}`;
   }
 
   const dev = DEV_LINK.exec(path);
@@ -110,6 +113,8 @@ export function rehypeDocs(options = {}) {
 
   return (tree, file) => {
     const locale = localeOf(file);
+    const filePath = file?.path ?? file?.history?.[0] ?? "";
+    const relativeTo = /(?:^|[/\\])README\.md$/i.test(filePath) ? "./" : "../";
     let removedH1 = false;
 
     const walk = (parent) => {
@@ -127,7 +132,9 @@ export function rehypeDocs(options = {}) {
 
         if (node.type === "element" && node.tagName === "a") {
           const href = node.properties?.href;
-          if (typeof href === "string") node.properties.href = rewriteHref(href, { ...settings, locale });
+          if (typeof href === "string") {
+            node.properties.href = rewriteHref(href, { ...settings, locale, relativeTo });
+          }
         }
 
         if (node.type === "element" && node.tagName === "img") {

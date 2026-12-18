@@ -1,11 +1,11 @@
 {
   "tab": {
-    "emptyTitle": "다른 프로젝트와 비교해 보세요",
-    "emptyHint": "비교 기능을 사용하려면 두 개의 프로젝트가 필요하거나, 저장된 비교 항목이 있어야 합니다. 다른 창을 하나 더 열고(파일 → 새 창), 여기서 해당 창을 선택하세요.",
+    "emptyTitle": "다른 프로젝트와 비교하기",
+    "emptyHint": "비교를 수행하려면 두 개의 프로젝트 또는 저장된 비교 대상이 필요합니다. 새 창을 열고(파일 → 새 창), 여기서 해당 항목을 선택하십시오.",
     "choose": "프로젝트를 선택하세요…",
-    "waiting": "참조 프로젝트를 기다리고 있습니다…",
-    "retry": "다시 시도",
-    "comparing": "비교해 보면…",
+    "waiting": "참조 프로젝트를 불러오는 중…",
+    "retry": "재시도",
+    "comparing": "비교 중…",
     "comparingElapsed": "비교 중… {{seconds}} s",
     "title": "비교: {{tool}} — {{a}} ↔ {{b}}",
     "aFallback": "A",
@@ -14,16 +14,16 @@
   "header": {
     "compare": "비교: {{tool}}",
     "aligned": "정렬됨",
-    "gridsDiffer": "그리드마다 다릅니다",
-    "filtersDiffer": "필터마다 다릅니다",
-    "referenceClosed": "참조 항목이 닫혔습니다.",
+    "gridsDiffer": "그리드 간 차이",
+    "filtersDiffer": "필터는 서로 다릅니다",
+    "referenceClosed": "참조(종료됨)",
     "savedReference": "저장된 참조",
-    "referenceAria": "참고 프로젝트",
+    "referenceAria": "참조 프로젝트",
     "savedOption": "저장됨: {{name}}",
     "noSourceOption": "{{name}} (출처 없음)",
-    "closedOption": "{{name}} (폐쇄됨)",
+    "closedOption": "{{name}} (종료됨)",
     "showReference": "참조 표시",
-    "openReference": "참조 열기",
+    "openReference": "열린 참조",
     "showReferenceTitle": "참조 프로젝트의 창을 최전면으로 가져오기",
     "openReferenceTitle": "참조 프로젝트를 별도의 창에서 열기",
     "fineTune": "B 미세 조정",
@@ -35,60 +35,60 @@
     "channelNumber": "ch {{number}}"
   },
   "picker": {
-    "title": "…와 비교해 보세요.",
+    "title": "다음과 비교:…",
     "close": "닫기",
-    "hint": "열려 있는 다른 프로젝트를 선택하거나, 이 프로젝트에 저장된 비교 항목 중 하나를 선택하세요. 각 쪽은 각각의 소스, 필터, 분석 창 및 매개변수를 유지하며, 비교 항목은 읽기 전용입니다.",
+    "hint": "열려 있는 다른 프로젝트를 선택하거나, 이 프로젝트에 저장된 비교 항목 중 하나를 선택하세요. 각 쪽은 자체 소스, 필터, 분석 창 및 매개변수를 유지하며, 비교는 읽기 전용입니다.",
     "saved": "저장됨: {{name}}",
-    "savedHint": "“{{name}}”가 열려 있습니다. 위에서 이를 선택하면 실시간으로 다시 연결할 수 있습니다(저장된 스냅샷은 기존 상태 그대로 유지됩니다).",
+    "savedHint": "“{{name}}”는 열려 있습니다 — 위에서 이를 선택하여 실시간으로 다시 연결하세요(저장된 스냅샷은 기존 상태 그대로 유지됩니다).",
     "noSourceTitle": "이 프로젝트에는 아직 오디오 소스가 없습니다.",
-    "filtered": "필터링된",
-    "empty": "열려 있는 다른 프로젝트가 없으며, 이 프로젝트에는 저장된 비교 결과가 없습니다. ‘파일 → 새 창’을 선택한 다음 다시 비교해 보세요.",
-    "noSource": "출처 없음",
-    "noWindow": "창 —"
+    "filtered": "필터링됨",
+    "empty": "열려 있는 다른 프로젝트가 없으며, 이 프로젝트에는 저장된 비교 결과가 없습니다. ‘파일 → 새 창’을 선택한 후 다시 비교해 주십시오.",
+    "noSource": "소스 없음",
+    "noWindow": "window —"
   },
   "legend": {
     "a": "A · {{name}}",
     "b": "B · {{name}}",
     "delta": "Δ (B − A)",
     "thisProject": "이 프로젝트",
-    "reference": "참고"
+    "reference": "참조"
   },
   "notices": {
-    "saved": "저장된 참조 — 마지막으로 저장된 비교에서 가져온 참조입니다. 다시 연결할 진행 중인 프로젝트를 선택하세요.",
-    "closed": "참조 프로젝트가 종료되었습니다 — 마지막 결과가 표시됩니다. 실시간 업데이트는 중단되었습니다.",
-    "clipped": "창의 길이가 서로 다릅니다. 델타는 더 짧은 창에 맞춰 잘리고, 다른 엔벨로프는 이 쪽의 버킷 시간 간격으로 샘플링됩니다.",
-    "regridded": "기준 오디오는 비교 대상과 함께 저장되어 있으므로, 이 창의 격자에서 재분석되었습니다.",
+    "saved": "저장된 참조 — 마지막으로 저장된 비교 결과의 참조입니다. 다시 연결할 활성 프로젝트를 선택하세요.",
+    "closed": "참조 프로젝트가 종료되었습니다 — 마지막 결과가 표시됩니다. 실시간 업데이트가 중지되었습니다.",
+    "clipped": "창은 서로 다릅니다. 델타는 더 짧은 창으로 잘리고, 다른 엔벨로프는 이 쪽의 버킷 시간 간격으로 샘플링됩니다.",
+    "regridded": "참조 오디오는 비교 결과와 함께 저장되므로, 이 창의 그리드에서 재분석되었습니다.",
     "noFragment": "이 저장된 참조에는 오디오가 저장되어 있지 않으므로(v8 이전에 저장됨), 별도의 그리드에 표시됩니다.",
-    "update": "참조 프로젝트는 공개되어 있으므로, 이를 바탕으로 비교 내용을 새로 고칠 수 있습니다.",
-    "updateAction": "오픈 레퍼런스의 최신 소식",
-    "noMeeting": "어긋난 창들이 맞닿지 않습니다 — 미세 조정 오프셋을 조정하십시오",
-    "commonSpan": "공통 구간 {{span}} 위의 델타",
-    "mismatchAligned": "두 결과는 동일한 격자를 공유하므로 B − A가 계산됩니다.",
+    "update": "참조 프로젝트가 열려 있으므로, 이를 통해 비교 결과를 새로 고칠 수 있습니다.",
+    "updateAction": "열린 참조 자료로부터의 업데이트",
+    "noMeeting": "이동된 윈도우가 겹치지 않습니다 — 미세 조정 오프셋을 조정하십시오",
+    "commonSpan": "공통 범위 {{span}}에 대한 차이",
+    "mismatchAligned": "두 결과는 동일한 그리드를 공유하므로 B − A가 계산됩니다.",
     "mismatchLine": "{{key}}: {{a}} → {{b}}",
     "dismissAll": "모두 닫기",
     "dismiss": {
-      "saved": "저장된 참조 알림 닫기",
-      "closed": "참조 종료 알림 무시하기",
-      "error": "오류 알림 닫기",
-      "span": "공통 스팬 통지서 기각",
-      "clipped": "클리핑 알림 닫기",
-      "mismatch": "다른 설정 알림 무시하기",
-      "regridded": "재배치된 알림을 닫기",
-      "no-fragment": "‘저장된 오디오 없음’ 알림 닫기",
-      "update": "업데이트 참조 알림 닫기"
+      "saved": "저장된 참조 알림 무시하기",
+      "closed": "참조 폐쇄 알림 무시",
+      "error": "오류 알림 무시",
+      "span": "공통 범위 알림 무시",
+      "clipped": "클리핑 알림 무시",
+      "mismatch": "설정 차이 알림 무시",
+      "regridded": "재표시된 알림 무시",
+      "no-fragment": "오디오가 저장되지 않았다는 알림을 무시합니다.",
+      "update": "참조 업데이트 알림 무시"
     },
-    "mismatch_other": "{{count}} 설정이 다릅니다 — 열어서 확인해 보세요"
+    "mismatch_other": "{{count}} 설정이 다릅니다 — 열어서 확인하세요"
   },
   "readouts": {
-    "field": "분야",
-    "noComparable": "이 창에는 비교할 만한 값이 없습니다.",
+    "field": "필드",
+    "noComparable": "이 창에는 비교 가능한 값이 없습니다.",
     "noDelta": "델타 없음: {{reasons}}.",
     "fields": {
-      "peak": "피크",
+      "peak": "Peak",
       "rms": "RMS",
-      "peakDb": "피크 (dB)",
+      "peakDb": "피크(dB)",
       "rmsDb": "RMS (dB)",
-      "lufs": "통합형",
+      "lufs": "통합",
       "lra": "LRA"
     }
   },
@@ -98,45 +98,45 @@
     "pairs": "쌍",
     "correlation": "r",
     "correlationTitle": "일치하는 프레임에 대한 A와 B 간의 피어슨 상관계수",
-    "deltaLine": "Δ 선",
+    "deltaLine": "Δ 줄",
     "noResult": "이 프로젝트에는 해당 창에 대한 결과가 없습니다."
   },
   "spectrum": {
-    "bins": "쓰레기통",
-    "curve": "곡선",
-    "correlationTitle": "일치하는 구간을 기준으로 한 A와 B 간의 피어슨 상관계수",
-    "curveTitle": "차트와 Δ 선 그래프에 표시된 수량",
-    "noSpectrum": "이 프로젝트에는 해당 창에 대한 스펙트럼이 없습니다."
+    "bins": "빈",
+    "curve": "Curve",
+    "correlationTitle": "일치하는 빈(bin)에 대한 A와 B 간의 피어슨 상관계수",
+    "curveTitle": "차트 및 Δ 선 그래프의 수량",
+    "noSpectrum": "이 프로젝트에는 창에 대한 스펙트럼이 없습니다."
   },
   "waveform": {
-    "buckets": "양동이",
-    "peakA": "A봉우리",
-    "peakB": "피크 B",
-    "aPeak": "정점",
+    "buckets": "버킷",
+    "peakA": "피크 A",
+    "peakB": "Peak B",
+    "aPeak": "하이라이트",
     "bPeak": "B 피크",
-    "legendNote": "각 변은 해당 창의 시작점에 고정되며, δ는 기준점을 이동시킵니다.",
-    "noWaveform": "이 프로젝트에는 윈도우에 대한 파형이 없습니다."
+    "legendNote": "각 쪽은 자체 창 시작 지점에 고정되며, δ는 참조를 이동시킵니다.",
+    "noWaveform": "이 프로젝트에는 해당 창에 대한 파형이 없습니다."
   },
   "events": {
-    "legendNote": "위쪽은 A · 아래쪽은 B · 연결선 = 일치 · 점선 = 한쪽만",
-    "matched": "{{count}}와 일치함",
-    "onlyA": "{{count}} A만",
+    "legendNote": "위쪽 A · 아래쪽 B · 연결선 = 일치 · 점선 = 한쪽만",
+    "matched": "{{count}} 일치",
+    "onlyA": "{{count}} A만 해당",
     "onlyB": "{{count}} B만",
     "meanDt": "mean |Δt| {{value}}",
     "summary": "{{matched}} · {{onlyA}} · {{onlyB}}",
     "kinds": {
-      "onsets": "발생",
-      "beats": "비츠",
+      "onsets": "온셋",
+      "beats": "Beats",
       "downbeats": "다운비트"
     }
   },
   "matrix": {
     "grid": "그리드",
-    "legendNote": "A와 B는 하나의 색상 범위를 공유하며, Δ는 0을 중심으로 한다.",
-    "noDelta": "델타가 없습니다.",
-    "noValues": "값이 없습니다.",
-    "gridsDiffer": "격자 모양이 다릅니다 — A와 B는 따로 그려져 있으며, Δ는 없습니다.",
-    "noGrid": "이 프로젝트에는 창에 대한 격자선이 없습니다.",
+    "legendNote": "A와 B는 하나의 색상 범위를 공유하며, Δ는 0을 중심으로 표시됩니다.",
+    "noDelta": "델타 없음.",
+    "noValues": "값 없음.",
+    "gridsDiffer": "그리드는 서로 다릅니다 — A와 B는 별도로 그려지며, Δ는 표시되지 않습니다.",
+    "noGrid": "이 프로젝트에는 창용 그리드가 없습니다.",
     "bMinusA": "B − A"
   },
   "modulation": {
@@ -144,30 +144,30 @@
     "amMax": "Δ AM 최대값",
     "fmMean": "Δ FM 평균",
     "fmMax": "Δ FM 최대값",
-    "empty": "이 창에서는 최저값 이상으로 변조가 발생하지 않습니다. 창을 넓히거나, 레벨이나 피치가 변하는 재질을 선택하십시오.",
+    "empty": "이 창에서는 플로어 이상의 변조가 허용되지 않습니다. 창을 넓히거나 레벨이나 피치가 변하는 소재를 선택하십시오.",
     "noSpectrum": "이 프로젝트에는 변조 스펙트럼이 없습니다.",
-    "delta": "{{band}} Δ: {{mean}}의 평균 · |Δ|의 최대값 {{max}} · {{bins}} 구간"
+    "delta": "{{band}} Δ: 평균 {{mean}} · 최대 |Δ| {{max}} · {{bins}} 빈"
   },
   "notes": {
-    "matched": "일치됨 {{count}}",
-    "onlyA": "오직 A {{count}}",
-    "onlyB": "오직 B {{count}}",
+    "matched": "일치 항목 {{count}}",
+    "onlyA": "A {{count}}만 해당",
+    "onlyB": "B {{count}}만 해당",
     "meanDt": "mean |Δt| {{value}}",
-    "legendNote": "A: 위 · B: 아래 · 점선 = 한쪽만",
+    "legendNote": "위쪽 A · 아래쪽 B · 점선 = 한쪽만 표시",
     "rowA": "A만",
-    "rowB": "B만",
+    "rowB": "B 전용",
     "headers": {
-      "aStart": "시작",
+      "aStart": "시작하기",
       "bStart": "B 시작",
       "dt": "Δt",
       "aDuration": "기간",
       "bDuration": "B 기간",
-      "durationDelta": "Δ지속시간",
+      "durationDelta": "Δduration",
       "aRms": "A RMS",
       "bRms": "B RMS",
       "rmsDelta": "Δ RMS"
     },
-    "empty": "이 창에서 비교할 음표가 감지되지 않았습니다. 게이트 값을 낮추거나 창 폭을 넓히세요."
+    "empty": "이 창에서 비교할 노트가 감지되지 않았습니다. 게이트를 낮추거나 창을 넓히십시오."
   },
-  "referenceStrip": "참조 {{span}}"
+  "referenceStrip": "ref {{span}}"
 }
