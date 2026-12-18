@@ -70,7 +70,7 @@
     "@tauri-apps/plugin-store": "^2.5.0",
     "@tauri-apps/plugin-updater": "^2.14.1",
     "codemirror": "^6.0.2",
-    "color2k": "^2.0.4",
+    "color2k": "^2.2.0",
     "dockview": "^8.5.1",
     "dompurify": "^3.5.0",
     "i18next": "^25.10.10",
