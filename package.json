@@ -73,7 +73,7 @@
     "color2k": "^2.2.0",
     "dockview": "^8.5.1",
     "dompurify": "^3.5.0",
-    "i18next": "^25.10.10",
+    "i18next": "^27.2.15",
     "marked": "^18.1.1",
     "solid-i18next": "^0.0.5",
     "solid-js": "^1.9.17",
