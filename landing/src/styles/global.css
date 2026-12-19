@@ -717,9 +717,26 @@ h4 {
   background: #000;
 }
 
+.hero-film__poster,
 .hero-film__player {
   position: absolute;
   inset: 0;
+}
+
+.hero-film__poster {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.hero-film__frame.is-ready .hero-film__poster {
+  opacity: 0;
+}
+
+.hero-film__player {
   overflow: hidden;
 }
 
