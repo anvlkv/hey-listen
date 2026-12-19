@@ -10,6 +10,12 @@ import { rehypeDocs } from "./src/lib/rehype-docs.mjs";
 
 const REPO = "https://github.com/anvlkv/hey-listen";
 
+// The repo root `src/lib/images.ts` resolves the localized captures from. It is a build
+// define because `import.meta.url` inside a bundled SSR module points at the build
+// chunk, not at the source file, so the helpers could never see `public/images/{locale}`
+// or `docs/manual/assets/{locale}` at build time.
+const repoRootDir = fileURLToPath(new URL("..", import.meta.url));
+
 // The English tree is the source; every translated tree uses identical filenames.
 const manualDir = fileURLToPath(new URL("../docs/manual/en", import.meta.url));
 const manualAssetsDir = fileURLToPath(new URL("../docs/manual/assets", import.meta.url));
@@ -50,6 +56,9 @@ export default defineConfig({
     routing: { prefixDefaultLocale: true },
   },
   integrations: [solid()],
+  vite: {
+    define: { __HEY_LISTEN_REPO_ROOT__: JSON.stringify(repoRootDir) },
+  },
   markdown: {
     // Astro 7 defaults to Sätteri. The manual needs the unified pipeline so relative
     // chapter links and screenshot paths can be rewritten for the deployed site.
