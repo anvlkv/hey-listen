@@ -1,7 +1,7 @@
 ---
 slug: 014-analysis-graphs
 locale: fr
-sourceCommit: 58098e1
+sourceCommit: 12fc823
 status: machine-translated
 ---
 
@@ -13,7 +13,7 @@ status: machine-translated
 
 ## Construisez un graphe
 
-1. Ouvrez **Graphes** dans la barre d’activités et sélectionnez **Graphique d’analyse**. Un nouveau projet s’ouvre sur l’exemple par défaut : un nœud d’analyse *Spectrum* alimentant une transformation de gain Rhai qui alimente à son tour un collecteur *Spectrum chart*.
+1. Ouvrez **Graphes** dans la barre d’activités et sélectionnez **Graphique d’analyse**. Un nouveau projet s’ouvre sur l’exemple par défaut : un nœud d’analyse *Spectrum* alimentant une transformation de gain Rhai qui alimente à son tour un nœud de sortie *Spectrum chart*.
 2. Ajoutez un nœud à partir de l’une des palettes à onglets : **Analyseurs** (regroupés par sections de la barre latérale), **Code** (du type `rhai` ainsi que ses extraits, regroupés par catégorie) ou **Résultats** (tous les nœuds de sortie de graphique, puis le nœud de sortie *Exporter vers un fichier*). Cliquez sur une entrée ou faites-la glisser sur le canevas.
 3. Connectez les nœuds en faisant glisser un port de sortie vers un port d’entrée. Chaque port est identifié par sa **famille** (`spectrum`, `series`, `notes`, `scalar`, …) ; la légende en bas à gauche associe la famille à une couleur et l’axe à un motif de ligne. Un récepteur de graphique vérifie la famille et refuse tout port incompatible ; une entrée `rhai` ou `export` accepte n’importe quelle famille.
 4. Ouvrez les **Paramètres** d’un nœud sur sa fiche pour définir la fenêtre **Début** / **Fin** facultative, les paramètres d’analyse partagés, les options propres à l’outil et le formatage des résultats. Les valeurs d’un nœud remplacent les valeurs par défaut du projet pour ce nœud uniquement.
@@ -39,7 +39,7 @@ Un nœud `rhai` constitue la couche de transformation en bac à sable : il filtr
 
 ## Avancé — mise en forme, texte et enregistrement
 
-**Paramètres des nœuds d’analyse.** Chaque nœud d’analyse comporte, outre ses propres options d’outil : `start` / `end` (durée de la source en secondes ; si la valeur est vide, la fenêtre du projet est utilisée), les paramètres partagés (`fftSize`, `hop` sous forme de fraction de `fftSize`, `randomizedOverlap`, `windowFn`, `channel`, `resampleTo`, `freqMinHz`, `freqMaxHz`), ainsi que les paramètres de mise en forme qu’un appel MCP `run_analysis` requiert :
+**Paramètres des nœuds d’analyse.** Chaque nœud d’analyse comporte, outre ses propres options d’outil : `start` / `end` (durée de la source en secondes ; si ce champ est vide, la fenêtre du projet est utilisée), les paramètres partagés (`fftSize`, `hop` sous forme de fraction de `fftSize`, `randomizedOverlap`, `windowFn`, `channel`, `resampleTo`, `freqMinHz`, `freqMaxHz`), ainsi que les paramètres de mise en forme qu’un appel MCP `run_analysis` requiert :
 
 - **Résumé uniquement** (`summaryOnly`) alimente la carte de résumé canonique à la place des données.
 - **Inclure les données** (`includeData`) renvoie les tableaux de résultats bruts au lieu de l’aperçu condensé. Cette option est désactivée par défaut ; ainsi, un nœud Rhai alimenté par un analyseur voit les statistiques, et non les tableaux — activez-la (et définissez **Nombre maximal de points** pour alléger les données) avant qu’un script ne lise `magDb` ou `values`.
@@ -48,7 +48,7 @@ Un nœud `rhai` constitue la couche de transformation en bac à sable : il filtr
 
 **Valeurs Rhai.** Le résultat structuré d’un analyseur est fourni sous la forme d’une carte ou d’un tableau Rhai simple ; une entrée non connectée est fournie sous la forme de l’unité `()`. Une sortie renvoie la valeur directement ; plusieurs sorties renvoient une carte dont les clés correspondent aux noms de ports. La valeur renvoyée est vérifiée structurellement par rapport à la famille déclarée.
 
-**DOT et le fichier de projet.** Le graphe fait partie du contenu du projet : il est enregistré dans le fichier `.heyl` (`LAYOUT.graphs.analysis`) avec les positions de ses nœuds, ainsi que l’historique des actions d’annulation et de rétablissement correspondant à ses modifications, avec le reste du projet. Le format DOT est la forme textuelle canonique pour l’échange de données et pour un agent : `get_graph { graph: "analysis" }` le lit et `set_analysis_graph` envoie un graphe modifié. Contrairement à Filter et Synth, l’éditeur d’analyse ne dispose pas de bouton d’importation/exportation DOT propre. L'étiquette d'un nœud à plusieurs ports doit énumérer ses ports dans l'ordre « entrées puis sorties », et le nom d'un port commençant par une lettre cardinale doit être placé entre guillemets ; reprenez le modèle de `get_node` plutôt que de deviner l'un ou l'autre.
+**DOT et le fichier de projet.** Le graphe fait partie du contenu du projet : il est enregistré dans le fichier `.heyl` (`LAYOUT.graphs.analysis`) avec les positions de ses nœuds, ainsi que l’historique des actions « annuler/rétablir » correspondant à ses modifications, avec le reste du projet. Le format DOT est la forme textuelle canonique pour l’échange de données et pour un agent : `get_graph { graph: "analysis" }` le lit et `set_analysis_graph` envoie un graphe modifié. Contrairement à Filter et Synth, l’éditeur d’analyse ne dispose pas de son propre bouton d’importation/exportation au format DOT. L'étiquette d'un nœud à plusieurs ports doit énumérer ses ports dans l'ordre « entrées puis sorties », et le nom d'un port commençant par une lettre cardinale doit être placé entre guillemets ; reprenez le modèle de `get_node` plutôt que de deviner l'un ou l'autre.
 
 **Installez les compétences de l’agent.** Dans la fenêtre contextuelle **MCP** de la barre d’outils, l’option **Installer les compétences** copie les compétences `audio-analysis` et `rhai` fournies dans un dossier de votre choix, afin que votre agent dispose du même catalogue, des mêmes conventions DOT et du même contrat Rhai que ceux décrits dans ce chapitre.
 
@@ -63,10 +63,10 @@ run_analysis_graph { summaryOnly: true }                  # compute the installe
 run_analysis_graph { graphFile: "graph.dot", includeData: true, maxPoints: 256 }
 ```
 
-- `get_graph` renvoie DOT, `spec` la structure et `layout` l’éditeur (dans l’application). `set_analysis_graph` valide les types, les paramètres, les ports et les types d’arêtes lors de l’installation ; ainsi, un graphe non valide est rejeté avant tout calcul.
+- `get_graph` renvoie DOT, `spec` la structure et `layout` l’éditeur (dans l’application). `set_analysis_graph` valide les types, les paramètres, les ports et les types d’arêtes lors de l’installation ; ainsi, un graphe non valide est rejeté avant même que le calcul ne commence.
 - `run_analysis_graph` répond à `{ graph, window, params, nodes, rhai, visualizers, exports }`. `nodes` associe chaque identifiant d’analyseur à son résumé (et à son résultat sur demande), `rhai` associe chaque identifiant de nœud à ses ports et à la valeur `console` capturée, `visualizers` associe chaque identifiant de récepteur à sa valeur, et `exports` indique le chemin d’accès, le format et le nombre d’octets de chaque exportation.
 - Les indicateurs `summaryOnly` / `includeData` / `maxPoints` / `axis` de l’appel délimitent la réponse, indépendamment de la mise en forme propre à chaque nœud. Sur le pont, l’exécution d’un graphe installé affiche également ses graphiques dans la fenêtre ; un `graph` à exécution unique n’affecte aucun onglet.
-- Privilégiez le passage de `graphFile` pour un graphe DOT sur plusieurs lignes : un argument de type chaîne JSON peut perdre ses sauts de ligne avant que l’analyseur ne le traite.
+- Privilégiez le passage de `graphFile` pour un graphe DOT sur plusieurs lignes : un argument de type chaîne JSON peut perdre ses sauts de ligne avant que l’analyseur ne le détecte.
 
 L’ensemble des fonctionnalités — types de nœuds, règles relatives aux ports et aux étiquettes d’enregistrement, l’enveloppe et les pièges à éviter — est présenté dans la documentation de référence de l’agent : [Pilotage du moteur d’analyse](audio-analysis/SKILL.md), [Graphes d’analyse](audio-analysis/analysis-graphs.md), [Serveur MCP](audio-analysis/mcp.md) et [Graphes de filtrage et de synthèse](audio-analysis/graphs.md) pour les conventions DOT communes.
 
@@ -76,6 +76,6 @@ L’interface CLI en mode batch ne dispose pas encore de commande dédiée aux g
 
 ## Contexte
 
-Le graphe d’analyse réutilise les mêmes analyseurs, la même fenêtre et les mêmes paramètres partagés que le reste de l’application — voir [Mesurer le contenu de la fenêtre](005_analyzers.md) et [Effectuer une analyse de bout en bout](012_tutorial.md). Pour les graphes audio, voir [Façonner le son](004_graphs.md).
+Le graphe d’analyse réutilise les mêmes analyseurs, la même fenêtre et les mêmes paramètres partagés que le reste de l’application — voir [Mesurer le contenu de la fenêtre](005_analyzers.md), [Effectuer une analyse de bout en bout](012_tutorial.md) et [Analyse avancée : diviser les bandes et représenter l’appel sous forme de graphique](015_advanced_analysis.md) pour un exemple concret. Pour les graphiques audio, consultez [Façonner le son](004_graphs.md).
 
 Retour à [l’index du manuel](README.md)
