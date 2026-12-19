@@ -218,6 +218,7 @@ rather than a parallel one.
   overrides are the primary path. No tool is removed (the M21 hardening tests pin the
   surface); schemas are tightened, not dropped.
 - Counts stay prose-free: "every analyzer in `AnalyzerId`", never a numeral.
+- See `docs/development/agent-reports/002_bird_vocalization_analysis.md` for reference.
 
 ## M49.B — Three-backend dispatch
 

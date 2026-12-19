@@ -106,6 +106,17 @@ pub fn run() {
             // nothing but the GUI, so this process is always the GUI.
             cli::handle_help_and_version(app.handle());
 
+            // Agent API keys (M49.C): Stronghold, Argon2-derived vault password, salt
+            // beside the app's local data. The vault holds secrets only; the non-secret
+            // `AgentConfig` lives in the store plugin (`mcp-settings.json` family).
+            let salt_path = app
+                .path()
+                .app_local_data_dir()
+                .expect("could not resolve app local data path")
+                .join("salt.txt");
+            app.handle()
+                .plugin(tauri_plugin_stronghold::Builder::with_argon2(&salt_path).build())?;
+
             // Resolve the locale before anything user-facing is built, so the first menu
             // is already in the user's language (M44). The console binaries pin English
             // at start-up, so this process's output never depends on a stored preference.

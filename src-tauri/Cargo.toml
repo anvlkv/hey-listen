@@ -40,6 +40,10 @@ rhai = { version = "1", features = ["grain", "sync"] }
 # CSV file reads) stays off so a script cannot reach the filesystem through it.
 rhai-sci = { version = "0.4", default-features = false, features = ["nalgebra"] }
 rhai-rand = "0.2"
+# The built-in agent loop (M49.C): an in-process Rig agent over the reworked tool surface.
+# `audio` carries the `ToolResultContent::audio` block `listen` returns (M49.E).
+# rig 0.44 needs Rust 1.95+.
+rig = { version = "0.44.0", features = ["audio"] }
 
 [package]
 name = "hey-listen"
@@ -122,6 +126,8 @@ fluent = "0.17"
 unic-langid = "0.9"
 once_cell = "1"
 sys-locale = "0.3"
+rig.workspace = true
+tauri-plugin-stronghold = "2.4.0"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
@@ -172,6 +178,11 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.oxifft]
+opt-level = 3
+
+# Stronghold's Argon2 password derivation (M49.C): the `scrypt` crate under it is
+# unusably slow unoptimized, so the vault would stall the UI thread. Optimize it in dev.
+[profile.dev.package.scrypt]
 opt-level = 3
 
 # The graph DSP engine (`render_frames` / `SynthSession`): a serial per-sample
