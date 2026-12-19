@@ -278,3 +278,28 @@ WebdriverIO spec `e2e/specs/s5-analysis-graph.spec.ts` across the changed surfac
 Manual chapter `014_analysis-graphs.md` with its own chapter film, the advanced-analysis
 tutorial chapter and film (`015_advanced_analysis.md`, `tutorial-advanced`), plus
 README/agent-reference updates. English-only; localisation deferred.
+
+## M49 — Built-in agent (Rig) + reworked MCP surface (planned)
+An in-process Rig agent loop, a superoptimized tool surface, and an Off / MCP / Agent
+switch (design note `011_built-in-agent.md`).
+
+### M49.A — Reworked tool catalog (planned)
+One list, one place; schemas tightened from the Rust tables.
+
+### M49.B — Three-backend dispatch (planned)
+`live-visible` / `detached` / `silent-live` behind one entry; the view-following gate.
+
+### M49.C — Rig + Stronghold + `AgentConfig` (planned)
+Dependency, provider/model (fetched) + keys, audio-modality flags.
+
+### M49.D — The agent loop (planned)
+Tool shims, dynamic context, state-gated tools, streaming turns.
+
+### M49.E — Audio passthrough (planned)
+`listen` (audio in); generation adoption (audio out, secondary).
+
+### M49.F — UI: the switch + Chat/Sessions sidebars (planned)
+Off / MCP / Agent replaces the MCP button; follow folded in; sidebars in Agent mode.
+
+### M49.G — Docs + agent reference (planned)
+Manual chapter, skill `mcp.md`, security note; localisation deferred.
