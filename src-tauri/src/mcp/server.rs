@@ -29,6 +29,7 @@ use tauri::{AppHandle, Emitter, Manager, Runtime};
 
 use crate::mcp::dispatch::HeadlessSession;
 use crate::mcp::settings::McpController;
+use crate::mcp::tools::McpTool;
 use crate::state::WindowRegistry;
 
 use super::{Pending, ACK_TIMEOUT, REQUEST_EVENT, RESPONSE_TIMEOUT};
@@ -121,7 +122,7 @@ fn dispatch<R: Runtime>(
     mut arguments: Value,
 ) -> Result<Value, String> {
     // The server owns the window inventory, so it answers `list_projects` directly.
-    if tool == "list_projects" {
+    if tool == McpTool::ListProjects.as_ref() {
         return Ok(json!({ "projects": list_projects(app) }));
     }
 

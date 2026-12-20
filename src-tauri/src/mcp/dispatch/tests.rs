@@ -26,7 +26,12 @@ fn ui_only_tools_require_the_app() {
     for tool in [
         "set_synth_graph",
         "preview",
+        "stop_preview",
+        "set_output_gain",
+        "start_capture",
+        "stop_capture",
         "open_project_window",
+        "list_projects",
         "set_theme",
         "import_theme",
         "export_theme",

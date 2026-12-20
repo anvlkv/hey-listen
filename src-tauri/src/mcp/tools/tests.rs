@@ -5,6 +5,77 @@ use serde_json::{Map, Value};
 
 use crate::audio::analyzers;
 
+/// One list, one place: every `McpTool` variant has exactly one catalog entry, and the
+/// catalog has no entry the enum does not name.
+#[test]
+fn the_catalog_lists_every_tool_id_once() {
+    use strum::IntoEnumIterator;
+    let tools = super::list();
+    let names: Vec<&str> = tools
+        .iter()
+        .filter_map(|tool| tool["name"].as_str())
+        .collect();
+    for id in super::McpTool::iter() {
+        let hits = names.iter().filter(|name| **name == id.as_ref()).count();
+        assert_eq!(hits, 1, "{id}: expected one catalog entry, found {hits}");
+    }
+    assert_eq!(names.len(), super::McpTool::iter().count());
+}
+
+/// Visibility is fixed by the execution backend, never a tool parameter: no tool schema
+/// may expose `follow` or `visibility` (M49 invariant).
+#[test]
+fn no_schema_exposes_follow_or_visibility() {
+    for tool in super::list() {
+        let name = tool["name"].as_str().unwrap_or("");
+        for key in ["follow", "visibility"] {
+            let exposed = tool["inputSchema"]["properties"]
+                .as_object()
+                .is_some_and(|properties| properties.contains_key(key));
+            assert!(!exposed, "{name}: schema exposes `{key}`");
+        }
+    }
+}
+
+/// The enum- and range-carrying schemas are generated from the Rust tables, not restated.
+#[test]
+fn schemas_are_generated_from_the_rust_tables() {
+    use crate::audio::analyzers::AnalyzerId;
+    use strum::VariantNames;
+
+    let tools = super::list();
+    let find = |name: &str| tools.iter().find(|tool| tool["name"] == name).unwrap();
+    for (name, key) in [
+        ("run_analysis", "tool"),
+        ("get_analyzer", "id"),
+        ("set_tool_options", "tool"),
+        ("compare_analysis", "tool"),
+        ("export_analysis", "tool"),
+        ("export_chart", "tool"),
+    ] {
+        assert_eq!(
+            find(name)["inputSchema"]["properties"][key]["enum"],
+            serde_json::json!(AnalyzerId::VARIANTS),
+            "{name}.{key}"
+        );
+    }
+    // The shared-params schema carries every key from the analysis-graph table, with a
+    // range where the table declares one.
+    let shared = &find("set_shared_params")["inputSchema"]["properties"]["params"];
+    let defs = crate::audio::analysis_graph::shared_params();
+    assert_eq!(shared["properties"].as_object().unwrap().len(), defs.len());
+    for def in &defs {
+        assert!(
+            !shared["properties"][def.key].is_null(),
+            "{}: missing from the schema",
+            def.key
+        );
+        if let Some(min) = def.min {
+            assert_eq!(shared["properties"][def.key]["minimum"], min, "{}", def.key);
+        }
+    }
+}
+
 #[test]
 fn every_tool_has_a_title_and_annotations() {
     let tools = super::list();

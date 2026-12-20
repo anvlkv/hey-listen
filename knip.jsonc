@@ -99,6 +99,9 @@
     "@tauri-apps/plugin-updater",
     // Required at runtime by `@wdio/cli` (`runner: "local"`); resolved dynamically.
     "@wdio/local-runner",
+    // Kept for version alignment with the Rust `tauri-plugin-stronghold` (M49.C); the
+    // agent key vault client (M49.C/F) is the consumer — not yet imported.
+    "@tauri-apps/plugin-stronghold",
   ],
 
   "ignoreBinaries": [

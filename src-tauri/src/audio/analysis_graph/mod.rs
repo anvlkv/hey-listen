@@ -52,6 +52,7 @@ pub use nodes::{
     all, detail_json, list_json, node, record_label, record_ports, AnalysisNodeDef,
     AnalysisPortDef, OUT_PORT,
 };
+pub(crate) use params::shared_params;
 pub use params::{AnalysisParamDef, ParamKind};
 pub use run::{
     run, AnalysisGraphOutput, ExportOutput, NodeOutput, RhaiNodeOutput, RhaiPortOutput,

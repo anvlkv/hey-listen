@@ -129,8 +129,9 @@ fn window_params() -> Vec<AnalysisParamDef> {
 }
 
 /// The shared analysis params (mirrors `SharedParams` / `resetAnalysisParams` in the
-/// frontend). An analyzer node carries the same knobs `run_analysis` accepts.
-fn shared_params() -> Vec<AnalysisParamDef> {
+/// frontend). An analyzer node carries the same knobs `run_analysis` accepts; the MCP
+/// catalog's `set_shared_params` schema is generated from this same table.
+pub(crate) fn shared_params() -> Vec<AnalysisParamDef> {
     let window_default: &'static str = WindowKind::default().into();
     vec![
         param(

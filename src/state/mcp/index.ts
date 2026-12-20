@@ -8,7 +8,8 @@
  * agent action is reflected in the live window, and the window's state is what the
  * agent observes.
  *
- * The tool catalog (names + schemas) lives in `src-tauri/src/mcp/tools/`; the
- * handlers below must cover exactly those names.
+ * The tool catalog (names + schemas) lives in `src-tauri/src/mcp/tools/` and its ids
+ * are the generated `McpTool` union; `handlers.ts` is a `Record` over that union, so the
+ * two cannot drift (M49.A).
  */
 export { initMcp } from "./bridge";

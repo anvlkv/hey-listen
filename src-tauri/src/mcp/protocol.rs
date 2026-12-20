@@ -7,7 +7,7 @@
 
 use serde_json::{json, Value};
 
-use super::tools;
+use super::tools::{self, McpTool};
 use super::PROTOCOL_VERSION;
 
 // JSON-RPC 2.0 error codes.
@@ -197,11 +197,11 @@ fn call_result(tool: &str, value: Value, is_error: bool) -> Value {
 /// The object key an array-valued tool's payload is wrapped under, so `list_analyzers`
 /// and the device/process enumerations are readable via `structuredContent` too.
 fn structured_array_key(tool: &str) -> Option<&'static str> {
-    match tool {
-        "list_analyzers" => Some("analyzers"),
-        "list_nodes" => Some("nodes"),
-        "list_output_devices" | "list_input_devices" => Some("devices"),
-        "list_processes" => Some("processes"),
+    match tool.parse::<McpTool>().ok()? {
+        McpTool::ListAnalyzers => Some("analyzers"),
+        McpTool::ListNodes => Some("nodes"),
+        McpTool::ListOutputDevices | McpTool::ListInputDevices => Some("devices"),
+        McpTool::ListProcesses => Some("processes"),
         _ => None,
     }
 }

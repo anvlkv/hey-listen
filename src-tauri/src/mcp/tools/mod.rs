@@ -10,10 +10,12 @@
 //! The catalog is split by area — [`observe`] (read-only), [`source`] (source +
 //! analysis control), [`workbench`] (tabs, graphs, preview, capture), [`project`]
 //! (project files + annotations), and [`themes`] — assembled here. [`schema`] holds the
-//! shared constructors.
+//! shared constructors, and [`id`] owns the typed [`McpTool`] list every surface keys
+//! off (the catalog, the headless dispatcher, and the frontend handler table).
 
 mod compare;
 mod export;
+mod id;
 mod observe;
 mod project;
 mod schema;
@@ -26,6 +28,7 @@ mod tests;
 
 use serde_json::Value;
 
+pub use id::{unknown_tool, McpTool};
 use schema::add_target_property;
 
 /// The full tool list, in the shape `tools/list` returns.

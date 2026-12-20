@@ -283,8 +283,8 @@ README/agent-reference updates. English-only; localisation deferred.
 An in-process Rig agent loop, a superoptimized tool surface, and an Off / MCP / Agent
 switch (design note `011_built-in-agent.md`).
 
-### M49.A — Reworked tool catalog (planned)
-One list, one place; schemas tightened from the Rust tables.
+### M49.A — Reworked tool catalog ✅
+One list, one place (`McpTool`); schemas tightened from the Rust tables.
 
 ### M49.B — Three-backend dispatch (planned)
 `live-visible` / `detached` / `silent-live` behind one entry; the view-following gate.

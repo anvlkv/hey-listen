@@ -35,8 +35,20 @@ pub fn ensure_parent(path: &std::path::Path) -> Result<(), String> {
 }
 
 /// The data formats an analysis can be exported as.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize, Serialize, ts_rs::TS)]
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    Default,
+    PartialEq,
+    Eq,
+    Deserialize,
+    Serialize,
+    strum::VariantNames,
+    ts_rs::TS,
+)]
 #[serde(rename_all = "lowercase")]
+#[strum(serialize_all = "lowercase")]
 #[ts(export)]
 pub enum ExportFormat {
     /// The provenance envelope around the typed result.

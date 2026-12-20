@@ -3,14 +3,17 @@
 //! the rendered canvas.
 
 use serde_json::{json, Value};
+use strum::VariantNames;
 
-use super::schema::{tool, ToolClass};
+use super::id::McpTool;
+use super::schema::{analyzer_id, export_formats, tool, ToolClass};
+use crate::audio::export::{AudioExportChannels, AudioExportDepth, AudioExportFormat};
 
 /// The export tools.
 pub(super) fn tools() -> Vec<Value> {
     vec![
         tool(
-            "export_analysis",
+            McpTool::ExportAnalysis,
             "Export analysis data",
             ToolClass::SAVE,
             "Save one analyzer's result over the current window as a self-describing \
@@ -21,8 +24,8 @@ pub(super) fn tools() -> Vec<Value> {
             json!({
                 "type": "object",
                 "properties": {
-                    "tool": { "type": "string", "description": "An analyzer id from list_analyzers." },
-                    "format": { "type": "string", "enum": ["json", "csv"], "description": "Data format (default `json`)." },
+                    "tool": analyzer_id("An analyzer id from list_analyzers."),
+                    "format": { "type": "string", "enum": export_formats(), "description": "Data format (default `json`)." },
                     "path": { "type": "string", "description": "Destination file. Omit (headless) to only render the text; the app bridge requires it." },
                     "includeSidecar": { "type": "boolean", "description": "Write the CSV provenance sidecar (default true)." },
                     "start": { "type": "number", "description": "Window start (source seconds; defaults to the current window)." },
@@ -33,7 +36,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "export_chart",
+            McpTool::ExportChart,
             "Export analysis chart",
             ToolClass::SAVE,
             "Save an analyzer tab's chart as a PNG, exactly as rendered (theme and zoom \
@@ -41,7 +44,7 @@ pub(super) fn tools() -> Vec<Value> {
             json!({
                 "type": "object",
                 "properties": {
-                    "tool": { "type": "string", "description": "An analyzer id whose tab is open." },
+                    "tool": analyzer_id("An analyzer id whose tab is open."),
                     "path": { "type": "string", "description": "Destination .png file (required — the bridge never opens a save dialog)." },
                 },
                 "required": ["tool", "path"],
@@ -49,7 +52,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "export_all",
+            McpTool::ExportAll,
             "Export all open analyses",
             ToolClass::SAVE,
             "Write every open analyzer tab (or, headless, an explicit `tools` list) to a \
@@ -61,12 +64,12 @@ pub(super) fn tools() -> Vec<Value> {
                     "dir": { "type": "string", "description": "Destination folder (created when missing)." },
                     "formats": {
                         "type": "array",
-                        "items": { "type": "string", "enum": ["json", "csv"] },
+                        "items": { "type": "string", "enum": export_formats() },
                         "description": "Formats to write (default both).",
                     },
                     "tools": {
                         "type": "array",
-                        "items": { "type": "string" },
+                        "items": analyzer_id("An analyzer id to export."),
                         "description": "Headless only: the analyzer ids to export (there are no open tabs).",
                     },
                 },
@@ -75,7 +78,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "export_audio",
+            McpTool::ExportAudio,
             "Export audio",
             ToolClass::SAVE,
             "Write the analysis window of the source to a lossless WAV / FLAC / AIFF file, \
@@ -91,9 +94,9 @@ pub(super) fn tools() -> Vec<Value> {
                     "path": { "type": "string", "description": "Absolute destination file (parent folders are created)." },
                     "start": { "type": "number", "description": "Window start in source seconds (defaults to the analysis window)." },
                     "end": { "type": "number", "description": "Window end in source seconds (defaults to the analysis window)." },
-                    "format": { "type": "string", "enum": ["wav", "flac", "aiff"], "description": "Container (default `wav`)." },
-                    "depth": { "type": "string", "enum": ["f32", "i16", "i24", "i32"], "description": "Sample depth (default `f32`); FLAC / AIFF accept `i16` or `i24` only." },
-                    "channels": { "type": "string", "enum": ["all", "mono", "single"], "description": "Channel shaping (default `all`)." },
+                    "format": { "type": "string", "enum": AudioExportFormat::VARIANTS, "description": "Container (default `wav`)." },
+                    "depth": { "type": "string", "enum": AudioExportDepth::VARIANTS, "description": "Sample depth (default `f32`); FLAC / AIFF accept `i16` or `i24` only." },
+                    "channels": { "type": "string", "enum": AudioExportChannels::VARIANTS, "description": "Channel shaping (default `all`)." },
                     "channel": { "type": "integer", "minimum": 0, "description": "0-based lane for `channels: single`; ignored otherwise." },
                     "applyFilter": { "type": "boolean", "description": "Apply the filter graph (default false). Uses `filter` when given, else the installed filter graph." },
                     "filter": { "type": "object", "description": "The composed filter `GraphSpec` to apply; defaults to the installed filter graph when `applyFilter` is true." },

@@ -4,7 +4,8 @@
 use serde_json::{json, Value};
 use strum::VariantNames;
 
-use super::schema::{tool, ToolClass};
+use super::id::McpTool;
+use super::schema::{tool, tool_id, ToolClass};
 use crate::audio::analyzers::ToolId;
 use crate::audio::capture::CaptureKind;
 
@@ -12,7 +13,7 @@ use crate::audio::capture::CaptureKind;
 pub(super) fn tools() -> Vec<Value> {
     vec![
         tool(
-            "open_tool",
+            McpTool::OpenTool,
             "Open tool",
             ToolClass::SETTINGS,
             "Open (or focus) a Workbench tab: an analyzer id, or `filter` / `synth`. \
@@ -26,7 +27,7 @@ pub(super) fn tools() -> Vec<Value> {
             json!({
                 "type": "object",
                 "properties": {
-                    "tool": { "type": "string" },
+                    "tool": tool_id("An analyzer id, or `filter` / `synth` / `analysis`."),
                     "position": {
                         "type": "object",
                         "description": "App-only placement. Omitted = a tab in the main Workbench group.",
@@ -46,20 +47,20 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "close_tool",
+            McpTool::CloseTool,
             "Close tool",
             ToolClass::SETTINGS,
             "Close a Workbench tab by id. Headless, this removes it from the project's \
              `SETUP.openTools`.",
             json!({
                 "type": "object",
-                "properties": { "tool": { "type": "string" } },
+                "properties": { "tool": tool_id("A Workbench tab id (an analyzer, or `filter` / `synth` / `analysis`).") },
                 "required": ["tool"],
                 "additionalProperties": false,
             }),
         ),
         tool(
-            "get_graph",
+            McpTool::GetGraph,
             "Get graph",
             ToolClass::OBSERVE,
             "Read a graph editor (`filter`, `synth` or `analysis`) back as **DOT** — the \
@@ -85,7 +86,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "list_nodes",
+            McpTool::ListNodes,
             "List nodes",
             ToolClass::OBSERVE,
             "List a node catalog: kind, label, category, port names, param specs \
@@ -109,7 +110,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "get_node",
+            McpTool::GetNode,
             "Get node",
             ToolClass::OBSERVE,
             "Explain one node kind from `list_nodes`, with a **ready-to-paste DOT skeleton**: \
@@ -133,7 +134,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "set_filter_graph",
+            McpTool::SetFilterGraph,
             "Set filter graph",
             ToolClass::SETTINGS,
             "Replace the filter graph and/or toggle whether it is applied. The graph runs \
@@ -152,7 +153,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "set_analysis_graph",
+            McpTool::SetAnalysisGraph,
             "Set analysis graph",
             ToolClass::SETTINGS,
             "Install (or clear) the analysis graph. Send `graph` as a **DOT string** (the \
@@ -171,7 +172,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "run_analysis_graph",
+            McpTool::RunAnalysisGraph,
             "Run analysis graph",
             ToolClass::COMPUTE,
             "Compute an analysis graph over the current source + analysis window (no \
@@ -199,7 +200,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "set_synth_graph",
+            McpTool::SetSynthGraph,
             "Set synth graph",
             ToolClass::SETTINGS,
             "Replace the synth graph editor layout ({ nodes, edges }).",
@@ -211,7 +212,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "preview",
+            McpTool::Preview,
             "Preview",
             ToolClass::PREVIEW,
             "Preview playback of a region (defaults to the analysis window) through the core.",
@@ -230,14 +231,14 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "stop_preview",
+            McpTool::StopPreview,
             "Stop preview",
             ToolClass::STOP,
             "Stop preview playback.",
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
         tool(
-            "set_output_gain",
+            McpTool::SetOutputGain,
             "Set output gain",
             ToolClass::SETTINGS,
             "Set the preview output gain (linear, ≥ 0).",
@@ -249,28 +250,28 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "list_output_devices",
+            McpTool::ListOutputDevices,
             "List output devices",
             ToolClass::OBSERVE,
             "List the audio output devices preview can play through.",
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
         tool(
-            "list_input_devices",
+            McpTool::ListInputDevices,
             "List input devices",
             ToolClass::OBSERVE,
             "List the capture devices (microphones and system-output loopback).",
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
         tool(
-            "list_processes",
+            McpTool::ListProcesses,
             "List processes",
             ToolClass::OBSERVE,
             "List the processes available for per-process capture.",
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
         tool(
-            "start_capture",
+            McpTool::StartCapture,
             "Start capture",
             ToolClass::CAPTURE_START,
             "Start a live capture as the source: kind `mic` / `system` / `process` / `mix`.",
@@ -289,7 +290,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "stop_capture",
+            McpTool::StopCapture,
             "Stop capture",
             ToolClass::CAPTURE_STOP,
             "Stop the running capture.",

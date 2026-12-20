@@ -8,7 +8,7 @@
 
 use super::AnalyzerId;
 
-id_enum! {
+crate::id_enum! {
     [serde::Serialize, serde::Deserialize]
     [serde(rename_all = "camelCase")]
     /// How a tool's result is shaped on the wire.

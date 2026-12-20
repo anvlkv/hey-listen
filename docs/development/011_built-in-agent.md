@@ -220,6 +220,15 @@ rather than a parallel one.
 - Counts stay prose-free: "every analyzer in `AnalyzerId`", never a numeral.
 - See `docs/development/agent-reports/002_bird_vocalization_analysis.md` for reference.
 
+**Delivered.** `McpTool` (`src-tauri/src/mcp/tools/id.rs`, via `id_enum!` + `wire_id!`)
+is the one id list: catalog entries, the exhaustive headless dispatch match, and the
+ generated `src/bindings/McpTool.ts` union all key off it, and `src/state/mcp/handlers.ts`
+ is a `Record<McpTool, Handler>` the compiler checks for completeness. Schemas draw the
+ analyzer/tool/export/storage enums, `previewRecords` bounds and the shared-params object
+ from the Rust tables (`AnalyzerId`, `ToolId`, `SourceStorage`, `ExportFormat`,
+ `AnalysisParamDef`, `MAX_PREVIEW_RECORDS`), and a test guards that no schema exposes
+ `follow` or `visibility`.
+
 ## M49.B — Three-backend dispatch
 
 - A single `dispatch(tool, args, backend, target)` entry in `src-tauri/src/mcp/`; `backend`

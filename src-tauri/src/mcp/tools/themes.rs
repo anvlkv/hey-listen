@@ -4,6 +4,7 @@
 use serde_json::{json, Value};
 use strum::VariantNames;
 
+use super::id::McpTool;
 use super::schema::{tool, ToolClass};
 use crate::themes::ThemeMode;
 
@@ -11,7 +12,7 @@ use crate::themes::ThemeMode;
 pub(super) fn tools() -> Vec<Value> {
     vec![
         tool(
-            "list_themes",
+            McpTool::ListThemes,
             "List themes",
             ToolClass::OBSERVE,
             "List the available themes (id, name, description, base, builtin) and the active \
@@ -20,7 +21,7 @@ pub(super) fn tools() -> Vec<Value> {
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
         tool(
-            "get_theme",
+            McpTool::GetTheme,
             "Get theme",
             ToolClass::OBSERVE,
             "Read a theme's full definition (`id`), or the active theme when `id` is omitted. \
@@ -32,7 +33,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "set_theme",
+            McpTool::SetTheme,
             "Set theme",
             ToolClass::SETTINGS,
             "Set the theme preference: `mode` (`auto` / `dark` / `light`) and/or the `darkThemeId` \
@@ -49,7 +50,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "import_theme",
+            McpTool::ImportTheme,
             "Import theme",
             ToolClass::THEME_IMPORT,
             "Import a `.heyltheme` file into the themes store and return its summary (`path`).",
@@ -61,7 +62,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "export_theme",
+            McpTool::ExportTheme,
             "Export theme",
             ToolClass::THEME_EXPORT,
             "Write a theme (the active one, or `id`) to a `.heyltheme` file at `path`.",
