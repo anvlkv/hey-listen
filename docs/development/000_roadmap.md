@@ -289,7 +289,7 @@ One list, one place (`McpTool`); schemas tightened from the Rust tables.
 ### M49.B — Three-backend dispatch ✅
 One `Backend` enum + `route::dispatch`; the `silent-live` view-following gate.
 
-### M49.C — Rig + Stronghold + `AgentConfig` (planned)
+### M49.C — Rig + Stronghold + `AgentConfig` ✅
 Dependency, provider/model (fetched) + keys, audio-modality flags.
 
 ### M49.D — The agent loop (planned)

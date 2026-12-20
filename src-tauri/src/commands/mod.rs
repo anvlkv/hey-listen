@@ -4,6 +4,7 @@
 //! IPC boundary (argument/return types, `Channel`s) but keep the audio work in
 //! the engine modules. See for the planned inventory.
 
+pub mod agent;
 pub mod analysis;
 pub mod analysis_graph;
 pub mod app;
