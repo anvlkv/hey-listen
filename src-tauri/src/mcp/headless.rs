@@ -14,6 +14,8 @@ use serde_json::Value;
 
 use super::dispatch::HeadlessSession;
 use super::protocol;
+use super::route::{self, Host};
+use super::Backend;
 
 /// Run the headless server until stdin closes; `trace` adds a per-call stderr line.
 pub fn run(trace: bool) -> std::io::Result<()> {
@@ -35,7 +37,13 @@ pub fn run(trace: bool) -> std::io::Result<()> {
             continue;
         }
         let mut dispatch = |tool: &str, arguments: Value| {
-            let result = session.dispatch(tool, arguments);
+            let result = route::dispatch(
+                Host::Headless(&mut session),
+                tool,
+                arguments,
+                Backend::Detached,
+                None,
+            );
             if trace {
                 match &result {
                     Ok(_) => eprintln!("[mcp] {tool}"),

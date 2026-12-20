@@ -50,7 +50,7 @@ import {
 import { closeSource, openPath } from "../source";
 import { resolveStorage, setSourceStorage } from "../sourceStorage";
 import { renderSynth } from "../synth";
-import { setView, windowEnd, windowStart } from "../timeline";
+import { setView, viewEnd, viewStart, windowEnd, windowStart } from "../timeline";
 import {
   activeThemeId,
   exportThemeFile,
@@ -86,9 +86,10 @@ import { getState, annotationSummary, sourceSummary } from "./inspect";
 import { exportAudio, exportFormat, exportFormats, exportTools } from "./export";
 import { compareAnalysis } from "./compare";
 import { graphSpecArg } from "./graphArgs";
+import { followsView, type CallContext } from "./context";
 
 /** One window handler: runs a tool against the live stores and returns its result. */
-export type Handler = (args: Args, target?: string) => unknown;
+export type Handler = (args: Args, context: CallContext) => unknown;
 
 /**
  * Every tool the project window answers (the core server answers `list_projects`).
@@ -99,7 +100,7 @@ export type Handler = (args: Args, target?: string) => unknown;
  */
 export const HANDLERS = {
   // --- observe ---------------------------------------------------------------
-  get_state: (_args, target) => getState(target),
+  get_state: (_args, context) => getState(context.target),
   list_analyzers: () => invoke("analyzer_catalog"),
   get_analyzer: async (args) => {
     const id = str(args, "id");
@@ -130,7 +131,7 @@ export const HANDLERS = {
   },
 
   // --- analysis --------------------------------------------------------------
-  run_analysis: (args) => runAnalysis(args),
+  run_analysis: (args, context) => runAnalysis(args, context.backend),
   compare_analysis: (args) => compareAnalysis(args),
   export_analysis: async (args) => {
     const id = analyzerId(args);
@@ -164,7 +165,16 @@ export const HANDLERS = {
   set_analysis_window: (args) => ({
     window: setAnalysisWindow(num(args, "start"), num(args, "end")),
   }),
-  set_view: (args) => ({ view: clampSet(num(args, "start"), num(args, "end"), setView) }),
+  set_view: (args, context) => {
+    const start = num(args, "start");
+    const end = num(args, "end");
+    // The viewport is a view side effect (M49.B): silent-live leaves the user's zoom
+    // alone and reports the view that is still showing.
+    if (!followsView(context.backend)) {
+      return { view: { start: viewStart(), end: viewEnd() } };
+    }
+    return { view: clampSet(start, end, setView) };
+  },
   set_shared_params: (args) => {
     applySharedParams(asArgs(args.params) as Partial<SharedParamsDto>);
     return { params: sharedParams() };
@@ -177,8 +187,10 @@ export const HANDLERS = {
   },
 
   // --- workbench -------------------------------------------------------------
-  open_tool: async (args) => {
-    await openTool(toolId(str(args, "tool")), toolPosition(args));
+  open_tool: async (args, context) => {
+    await openTool(toolId(str(args, "tool")), toolPosition(args), {
+      focus: followsView(context.backend),
+    });
     return { openTools: openTools(), workbench: { groups: workbenchGroups() } };
   },
   close_tool: (args) => {
@@ -194,7 +206,7 @@ export const HANDLERS = {
   set_filter_graph: (args) => graphs.setFilterGraph(args),
   set_synth_graph: (args) => graphs.setSynthGraph(args),
   set_analysis_graph: (args) => graphs.setAnalysisGraph(args),
-  run_analysis_graph: (args) => graphs.runAnalysisGraph(args),
+  run_analysis_graph: (args, context) => graphs.runAnalysisGraph(args, context.backend),
 
   // --- playback --------------------------------------------------------------
   preview: (args) => {
@@ -265,12 +277,14 @@ export const HANDLERS = {
     await loadProject(str(args, "path"));
     return getState();
   },
-  open_project_window: (args) => {
+  open_project_window: (args, context) => {
     // A new window at a project file (M25.D); the core raises one already showing that
     // path, so the label can `target` it (or the caller's `compare_analysis` `with`).
+    // Silent-live (M49.B) opens or reuses it without raising it.
     const path = str(args, "path");
     return invoke<{ label: string; path: string; reused: boolean }>("open_project_window_at_path", {
       path,
+      focus: followsView(context.backend),
     });
   },
   new_project: async () => {

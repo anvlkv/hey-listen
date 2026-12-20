@@ -1,3 +1,4 @@
+import type { Backend } from "../../bindings/Backend";
 import { invoke } from "../../lib/ipc";
 import { listenThisWindow } from "../../lib/windowEvents";
 import { asArgs } from "./args";
@@ -10,6 +11,8 @@ interface McpRequest {
   arguments: unknown;
   /** The resolved project window label the call is routed to (multi-project). */
   target?: string;
+  /** The execution backend the core fixed for this call (M49.B). */
+  backend: Backend;
 }
 
 /** Subscribe to tool calls from the MCP server. Call once per project window. */
@@ -48,7 +51,12 @@ async function acknowledge(id: number): Promise<void> {
 /** Run one tool call and answer the core (never throw: always answer). */
 async function handle(request: McpRequest): Promise<void> {
   try {
-    const result = await run(request.tool, asArgs(request.arguments), request.target);
+    const result = await run(
+      request.tool,
+      asArgs(request.arguments),
+      request.backend,
+      request.target,
+    );
     await respond({ id: request.id, ok: true, result });
   } catch (err) {
     console.error(`MCP tool ${request.tool} failed`, err);

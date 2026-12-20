@@ -19,10 +19,10 @@
 /// Derive a typed id enum (`Section`, `Family`, `AnalyzerId`, `ToolId`, `McpTool`).
 ///
 /// The derive list and its wire spelling live here once instead of being cloned into
-/// each enum. A leading `snake_case` token selects snake_case ids (the MCP tools); the
-/// default spelling is `camelCase`. Two bracket slots tune it: the extra derives (a
-/// **catalog** id derives `serde`; a **wire** id hand-writes it with [`wire_id!`]) and
-/// any attribute that must accompany them.
+/// each enum. A leading spelling token selects `snake_case` (the MCP tools) or
+/// `kebab_case` (the execution backends); the default spelling is `camelCase`. Two
+/// bracket slots tune it: the extra derives (a **catalog** id derives `serde`; a **wire**
+/// id hand-writes it with [`wire_id!`]) and any attribute that must accompany them.
 #[macro_export]
 macro_rules! id_enum {
     (
@@ -62,6 +62,9 @@ macro_rules! id_enum {
     };
     (snake_case $($rest:tt)*) => {
         $crate::id_enum!(@spelling "snake_case" $($rest)*);
+    };
+    (kebab_case $($rest:tt)*) => {
+        $crate::id_enum!(@spelling "kebab-case" $($rest)*);
     };
     ($($rest:tt)*) => {
         $crate::id_enum!(@spelling "camelCase" $($rest)*);

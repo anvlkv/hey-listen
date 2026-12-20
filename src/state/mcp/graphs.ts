@@ -8,6 +8,7 @@ import {
   emitAnalysisGraphDot,
 } from "../../lib/analysisGraph";
 import type { AnalysisNodeDef } from "../../bindings/AnalysisNodeDef";
+import type { Backend } from "../../bindings/Backend";
 import {
   ANALYSIS_GRAPH,
   analysisGraphLayout,
@@ -29,6 +30,7 @@ import {
 import { resetSystems } from "../workbench";
 import { asArgs, bool, graphKind, optionalBool, optionalNum, str, type Args } from "./args";
 import { analysisSpecArg, graphSpecArg } from "./graphArgs";
+import { followsView } from "./context";
 
 /**
  * The live-app MCP handlers for the graph tools: the audio filter/synth editors plus the
@@ -108,7 +110,7 @@ export async function setAnalysisGraph(args: Args) {
   return { graph: "analysis", installed: ANALYSIS_GRAPH.nodes.length > 0 };
 }
 
-export async function runAnalysisGraph(args: Args) {
+export async function runAnalysisGraph(args: Args, backend: Backend) {
   const supplied = await analysisSpecArg(args);
   const oneShot = !!supplied && supplied.nodes.length > 0;
   const spec = oneShot ? supplied! : analysisGraphSpec();
@@ -143,11 +145,13 @@ export async function runAnalysisGraph(args: Args) {
   // need the arrays) and open the visualizer tabs, then return the bounded envelope the
   // agent asked for. `includeData` already carries the visualizer values, so one run
   // covers both.
+  // Visualizer tabs follow the UI only in a visible backend (M49.B).
+  const open = followsView(backend);
   if (includeData) {
     const envelope = await invokeAnalysisGraph(spec, options);
-    showVisualizerResults(envelope, { open: true });
+    showVisualizerResults(envelope, { open });
     return envelope;
   }
-  showVisualizerResults(await invokeAnalysisGraph(spec), { open: true });
+  showVisualizerResults(await invokeAnalysisGraph(spec), { open });
   return invokeAnalysisGraph(spec, options);
 }

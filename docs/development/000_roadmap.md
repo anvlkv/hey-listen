@@ -286,8 +286,8 @@ switch (design note `011_built-in-agent.md`).
 ### M49.A — Reworked tool catalog ✅
 One list, one place (`McpTool`); schemas tightened from the Rust tables.
 
-### M49.B — Three-backend dispatch (planned)
-`live-visible` / `detached` / `silent-live` behind one entry; the view-following gate.
+### M49.B — Three-backend dispatch ✅
+One `Backend` enum + `route::dispatch`; the `silent-live` view-following gate.
 
 ### M49.C — Rig + Stronghold + `AgentConfig` (planned)
 Dependency, provider/model (fetched) + keys, audio-modality flags.

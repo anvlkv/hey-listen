@@ -1,4 +1,5 @@
 import { Channel } from "@tauri-apps/api/core";
+import type { Backend } from "../../bindings/Backend";
 import { errorMessage, invoke } from "../../lib/ipc";
 import { hopWidenedNote, runSpanLabel, startRun } from "../../lib/runLog";
 import { applySharedParams, mergeParams, sharedParams, type SharedParamsDto } from "../analysis";
@@ -13,6 +14,7 @@ import { source } from "../source";
 import { setWindowEnd, setWindowStart, windowEnd, windowStart } from "../timeline";
 import { openTool } from "../workbench";
 import { asArgs, optionalBool, optionalNum, str, type Args } from "./args";
+import { followsView } from "./context";
 
 /** The `run_analysis` response: the canonical summary beside the shaped result. */
 interface AnalysisReply {
@@ -36,9 +38,10 @@ interface AnalysisReply {
  * `channels: [0, 1, 2]` runs the tool once per output channel and returns one envelope
  * each under `channels` — the way to compare a filter graph's bands in one call.
  */
-export async function runAnalysis(args: Args) {
+export async function runAnalysis(args: Args, backend: Backend) {
+  const follow = followsView(backend);
   const channels = channelSweep(args);
-  return channels ? sweepChannels(args, channels) : runOne(args);
+  return channels ? sweepChannels(args, channels, follow) : runOne(args, follow);
 }
 
 /** A `channels` argument (two or more), or null for a normal single-channel call. */
@@ -61,26 +64,29 @@ function channelSweep(args: Args): number[] | null {
  * otherwise leave its own channel behind as the project's setting, and the last one
  * would win. The analyzer tab still opens once when `display` allows it.
  */
-async function sweepChannels(args: Args, channels: number[]) {
+async function sweepChannels(args: Args, channels: number[], follow: boolean) {
   const tool = str(args, "tool");
   if (!isAnalyzerId(tool)) throw new Error(`unknown analyzer: ${tool}`);
   const patch = asArgs(args.params ?? {});
   const entries: unknown[] = [];
   for (const channel of channels) {
-    const envelope = await runOne({
-      ...args,
-      params: { ...patch, channel },
-      transient: true,
-      display: false,
-    });
+    const envelope = await runOne(
+      {
+        ...args,
+        params: { ...patch, channel },
+        transient: true,
+        display: false,
+      },
+      follow,
+    );
     entries.push({ channel, ...(envelope as Record<string, unknown>) });
   }
-  if (optionalBool(args, "display") ?? true) await openTool(tool);
+  if (follow && (optionalBool(args, "display") ?? true)) await openTool(tool);
   return { tool, channels: entries };
 }
 
 /** One analyzer run over one channel (the shape every `run_analysis` documented). */
-async function runOne(args: Args) {
+async function runOne(args: Args, follow: boolean) {
   const tool = str(args, "tool");
   if (!isAnalyzerId(tool)) throw new Error(`unknown analyzer: ${tool}`);
 
@@ -130,8 +136,9 @@ async function runOne(args: Args) {
   if (!source()) throw new Error("no source loaded — open a source first");
 
   // UI following: the tab opens (and, if popped out, its window is raised) unless the
-  // caller asked to compute without display.
-  if (optionalBool(args, "display") ?? true) await openTool(tool);
+  // caller asked to compute without display. The silent-live backend gates this off
+  // regardless of `display` (M49.B), so the user only gets the result.
+  if (follow && (optionalBool(args, "display") ?? true)) await openTool(tool);
 
   const shape = summaryOnly ? "summary" : includeData ? "full" : "compact";
   const maxPoints = optionalNum(args, "maxPoints");

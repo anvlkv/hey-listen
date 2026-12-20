@@ -1,3 +1,4 @@
+import type { Backend } from "../../bindings/Backend";
 import { didYouMean } from "../../lib/nearest";
 import type { Args } from "./args";
 import { HANDLERS, type Handler } from "./handlers";
@@ -20,11 +21,21 @@ import { HANDLERS, type Handler } from "./handlers";
 /** Lookup by the wire string (the table itself is typed by `McpTool`). */
 const TABLE: Partial<Record<string, Handler>> = HANDLERS;
 
-/** Dispatch one tool by name. Throws (bubbled to the agent) on failure. */
-export async function run(tool: string, args: Args, target?: string): Promise<unknown> {
+/**
+ * Dispatch one tool by name. Throws (bubbled to the agent) on failure.
+ *
+ * `backend` is the execution backend the core named when it emitted the request (M49.B);
+ * handlers gate their view-following side effects on it.
+ */
+export async function run(
+  tool: string,
+  args: Args,
+  backend: Backend,
+  target?: string,
+): Promise<unknown> {
   const handler = TABLE[tool];
   if (!handler) {
     throw new Error(`unknown tool: ${tool}${didYouMean(tool, Object.keys(HANDLERS))}`);
   }
-  return handler(args, target);
+  return handler(args, { backend, target });
 }

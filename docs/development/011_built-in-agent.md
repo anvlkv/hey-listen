@@ -238,6 +238,19 @@ is the one id list: catalog entries, the exhaustive headless dispatch match, and
   tools keep their state side effects and skip focus-and-reveal. `run_analysis` already has
   `display: false`; the gate generalizes it.
 
+**Delivered.** `Backend` (`src-tauri/src/mcp/backend.rs`, via `id_enum!` + `wire_id!`,
+`kebab-case`) and `route::dispatch(host, tool, args, backend, target)`
+(`src-tauri/src/mcp/route.rs`) are the single entry: `live-visible` and `silent-live`
+forward to the target window (the `mcp:request` payload carries the backend) and
+`detached` runs the connection's `HeadlessSession`. Both the loopback server and the
+headless `--mcp` server route through it, and `src/bindings/Backend.ts` is generated.
+On the frontend `src/state/mcp/context.ts` decides the gate (`followsView`): silently, tabs
+open inactive without raising a popout, `run_analysis` forces `display: false`,
+`run_analysis_graph` skips opening visualizer tabs, `set_view` leaves the viewport alone,
+and `open_project_window` passes `focus: false` so the core neither focuses a new window
+nor raises a reused one. `create_annotation` and `set_selected_annotation` already had no
+reveal side effects.
+
 ## M49.C — Rig + Stronghold + `AgentConfig`
 
 - `rig = "0.44.0"` with the `audio` feature; `tokio` (or Tauri's runtime) to drive the
