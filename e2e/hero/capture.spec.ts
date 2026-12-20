@@ -329,8 +329,9 @@ describe("Landing hero film capture", () => {
 
       // --- S10: MCP switching on -------------------------------------------------
       await invokeCore("set_mcp_config", { config: { enabled: false, port: 0 } });
-      await click(SEL.toolbarMcp);
-      await waitFor(async () => (await count(".pop-panel")) > 0, "the MCP popover did not open");
+      await click(SEL.toolbarSurface);
+      await waitFor(async () => (await count(".pop-panel")) > 0, "surface popover did not open");
+      await click(SEL.surfaceModeOff);
       await browser.pause(200);
       shots.push(
         await captureHeroBurst(ASSET_DIR, {
@@ -341,11 +342,11 @@ describe("Landing hero film capture", () => {
           frames: 3,
           intervalMs: 200,
           act: async (index) => {
-            const toggle = ".pop-panel .toolbar-switch-control";
-            if (index === 0) await heroHover(toggle, 0.5, 0.5, 0);
+            const mode = SEL.surfaceModeMcp;
+            if (index === 0) await heroHover(mode, 0.5, 0.5, 0);
             if (index === 1) {
-              await heroHover(toggle, 0.5, 0.5, 0);
-              await click(toggle);
+              await heroHover(mode, 0.5, 0.5, 0);
+              await click(mode);
             }
             if (index === 2) {
               await waitFor(

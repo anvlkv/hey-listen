@@ -106,10 +106,10 @@ const BASE_RECTS: Record<string, string> = {
   // The export rail's run button (M43), so the film can push into the action.
   "export.run": SEL.exportRun,
   "graph.canvas": SEL.graphCanvas,
-  "toolbar.mcp": SEL.toolbarMcp,
+  "toolbar.surface": SEL.toolbarSurface,
   "toolbar.appearance": SEL.toolbarView,
-  // The MCP popover's switch (visible only while the popover is open).
-  "mcp.switch": ".pop-panel .toolbar-switch-control",
+  // The surface popover's MCP mode button (visible only while the popover is open).
+  "surface.mcp": SEL.surfaceModeMcp,
 };
 
 /** The analyzer panel + its first canvas, as extra rects for one clip. */

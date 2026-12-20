@@ -329,6 +329,7 @@ pub fn run() {
             commands::agent::agent_new_session,
             commands::agent::agent_list_sessions,
             commands::agent::agent_delete_session,
+            commands::agent::agent_session_messages,
             commands::agent::agent_send,
             commands::agent::agent_cancel,
             commands::skills::copy_skills,

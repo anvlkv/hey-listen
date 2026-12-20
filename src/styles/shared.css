@@ -253,9 +253,7 @@
   color: var(--fg-muted);
   font-variant-numeric: tabular-nums;
 }
-
 /* --- Native scrollbars (one rule for every native scroll container) ------ */
-
 /* `ScrollArea` draws its own bar; the containers below scroll natively and share one
    themed bar instead of each sheet repeating the same block. `scrollbar-width` /
    `scrollbar-color` work on Windows and Linux (a no-op on macOS, whose overlay bar
@@ -263,8 +261,8 @@
 :root {
   --scrollbar-size: 12px;
 }
-
 .app-source,
+.agent-chat-scroll,
 .events-list,
 .pop-listbox,
 .log-list,
@@ -282,7 +280,6 @@
   scrollbar-width: thin;
   scrollbar-color: var(--scroll-thumb) var(--panel);
 }
-
 /* Reserve the gutter only where a bar appearing would reflow the content. */
 .log-list,
 .note-metrics-scroll,
@@ -298,6 +295,7 @@
 }
 
 .app-source::-webkit-scrollbar,
+.agent-chat-scroll::-webkit-scrollbar,
 .events-list::-webkit-scrollbar,
 .pop-listbox::-webkit-scrollbar,
 .log-list::-webkit-scrollbar,
@@ -315,9 +313,9 @@
   width: var(--scrollbar-size);
   height: var(--scrollbar-size);
 }
-
 /* The track and the corner share the panel colour. */
 .app-source::-webkit-scrollbar-track,
+.agent-chat-scroll::-webkit-scrollbar-track,
 .events-list::-webkit-scrollbar-track,
 .pop-listbox::-webkit-scrollbar-track,
 .log-list::-webkit-scrollbar-track,
@@ -333,6 +331,7 @@
 .mcp-snippet::-webkit-scrollbar-track,
 .tabs-menu-list::-webkit-scrollbar-track,
 .app-source::-webkit-scrollbar-corner,
+.agent-chat-scroll::-webkit-scrollbar-corner,
 .events-list::-webkit-scrollbar-corner,
 .pop-listbox::-webkit-scrollbar-corner,
 .log-list::-webkit-scrollbar-corner,
@@ -351,6 +350,7 @@
 }
 
 .app-source::-webkit-scrollbar-thumb,
+.agent-chat-scroll::-webkit-scrollbar-thumb,
 .events-list::-webkit-scrollbar-thumb,
 .pop-listbox::-webkit-scrollbar-thumb,
 .log-list::-webkit-scrollbar-thumb,
@@ -371,6 +371,7 @@
 }
 
 .app-source::-webkit-scrollbar-thumb:hover,
+.agent-chat-scroll::-webkit-scrollbar-thumb:hover,
 .events-list::-webkit-scrollbar-thumb:hover,
 .pop-listbox::-webkit-scrollbar-thumb:hover,
 .log-list::-webkit-scrollbar-thumb:hover,

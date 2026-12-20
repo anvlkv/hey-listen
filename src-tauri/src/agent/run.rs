@@ -12,7 +12,6 @@ use futures::channel::oneshot;
 use futures::future::Either;
 use futures::{pin_mut, StreamExt};
 use rig::agent::{Agent, AgentBuilder, MultiTurnStreamItem, PromptResponse, StreamingResult};
-use rig::message::ToolResultContent;
 use rig::operation::Completion;
 use rig::streaming::{Item, StreamEvent};
 use rig::DynModel;
@@ -31,6 +30,7 @@ use super::prompt;
 use super::sandbox::Sandbox;
 use super::secrets::AgentSecrets;
 use super::tools::{self, ToolGate};
+use super::transcript::content_text;
 use super::usage::AgentUsage;
 
 /// The total model-call budget for one prompt (initial call + tool turns).
@@ -291,25 +291,6 @@ fn final_usage(response: &PromptResponse, per_call: &AgentUsage) -> AgentUsage {
     total.tool_calls = per_call.tool_calls;
     total.requests = total.requests.max(per_call.requests);
     total
-}
-
-fn content_text(content: &[ToolResultContent]) -> String {
-    let mut parts = Vec::new();
-    for item in content {
-        match item {
-            ToolResultContent::Text(text) => parts.push(text.text.clone()),
-            ToolResultContent::Json { value } => parts.push(value.to_string()),
-            _ => {}
-        }
-    }
-    let joined = parts.join("\n");
-    if joined.chars().count() > 4000 {
-        let mut short: String = joined.chars().take(4000).collect();
-        short.push('…');
-        short
-    } else {
-        joined
-    }
 }
 
 fn emit<R: Runtime>(app: &AppHandle<R>, session_id: &str, event: AgentEventKind) {

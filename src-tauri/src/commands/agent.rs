@@ -13,6 +13,7 @@ use crate::agent::models::{self, AgentModels};
 use crate::agent::provider::AgentProvider;
 use crate::agent::run::{self, AgentController};
 use crate::agent::secrets::AgentSecrets;
+use crate::agent::transcript::{self, AgentTranscriptItem};
 
 /// The persisted agent configuration (with the audio flags derived from the model).
 #[tauri::command]
@@ -80,6 +81,16 @@ pub fn agent_list_sessions(app: AppHandle) -> Result<Vec<AgentSession>, String> 
 #[tauri::command]
 pub fn agent_delete_session(app: AppHandle, session_id: String) -> Result<(), String> {
     app.state::<FileMemory>().delete_session(&session_id)
+}
+
+/// Load one session's transcript for reopening it in the Chat sidebar.
+#[tauri::command]
+pub fn agent_session_messages(
+    app: AppHandle,
+    session_id: String,
+) -> Result<Vec<AgentTranscriptItem>, String> {
+    let messages = app.state::<FileMemory>().load_messages(&session_id)?;
+    Ok(transcript::items(&messages))
 }
 
 /// Send a user message to a session and stream the run on `agent:event`.

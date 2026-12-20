@@ -26,6 +26,7 @@ pub mod run;
 pub mod sandbox;
 pub mod secrets;
 pub mod tools;
+pub mod transcript;
 pub mod usage;
 
 #[cfg(test)]

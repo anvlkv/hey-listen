@@ -33,4 +33,6 @@
 @import "./styles/about.css";
 @import "./styles/palette.css";
 @import "./styles/annotations.css";
+@import "./styles/surface.css";
+@import "./styles/agent.css";
 @import "./styles/log.css";

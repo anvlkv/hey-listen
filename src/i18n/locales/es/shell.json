@@ -12,7 +12,9 @@
     "graphs": "Gráficos",
     "sources": "Fuentes",
     "export": "Exportar",
-    "matches": "Coincidencia con {{count}}"
+    "matches": "Coincidencia con {{count}}",
+    "chat": "Chat",
+    "sessions": "Sessions"
   },
   "sidebar": {
     "searchPlaceholder": "Analizadores de búsqueda…",

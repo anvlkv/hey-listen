@@ -1,10 +1,11 @@
 /**
- * L. MCP control surface (M9 follow-up) — the Toolbar **MCP** popover.
+ * L. AI surface + MCP control (M9 follow-up, M49.F) — the Toolbar **AI** popover.
  *
- * The popover is a view over the core-owned MCP settings (`get_mcp_status` /
- * `set_mcp_config`): an on/off toggle, a port, a live status line, and a copyable
- * config snippet. These tests drive the real UI and assert the resulting state; the
- * MCP protocol itself is covered by `k-mcp.spec.ts`.
+ * The three-state surface switch (Off / MCP / Agent) replaces the old MCP on/off
+ * popover. The popover is a view over the core-owned MCP settings
+ * (`get_mcp_status` / `set_mcp_config`) plus the Agent pane; these tests drive the
+ * real UI and assert the resulting state. The MCP protocol itself is covered by
+ * `k-mcp.spec.ts`.
  *
  * The clipboard *write* is exercised but not asserted beyond the button's own
  * confirmation (the OS clipboard is environment-dependent, especially headless CI).
@@ -22,24 +23,22 @@ import {
   waitForApp,
 } from "../support/helpers.ts";
 
-/** Open the MCP popover (and wait for its panel). */
-async function openMcp(): Promise<void> {
+/** Open the AI surface popover (and wait for its panel). */
+async function openSurface(): Promise<void> {
   await dismissPopovers();
-  await click(SEL.toolbarMcp);
-  await waitFor(async () => (await count(".pop-panel")) > 0, "the MCP popover did not open");
+  await click(SEL.toolbarSurface);
+  await waitFor(async () => (await count(".pop-panel")) > 0, "the surface popover did not open");
 }
 
-/** Whether the MCP toggle is on (reads the hidden switch input). */
-async function enabled(): Promise<boolean> {
-  return (await browser.execute((sel: string) => {
-    const input = document.querySelector(sel) as HTMLInputElement | null;
-    return input?.checked ?? false;
-  }, SEL.mcpEnabled)) as boolean;
+/** Select one surface mode (Off / MCP / Agent). */
+async function chooseMode(mode: "off" | "mcp" | "agent"): Promise<void> {
+  await click(`[data-testid="surface.mode.${mode}"]`);
 }
 
-/** Flip the MCP toggle via its visible control. */
-async function toggle(): Promise<void> {
-  await click(".pop-panel .toolbar-switch-control");
+/** Whether the core's MCP server is enabled (read through the real command). */
+async function mcpEnabled(): Promise<boolean> {
+  const status = await invokeCore<{ enabled: boolean }>("get_mcp_status");
+  return status.enabled;
 }
 
 /** Set the port field and commit it (Enter blurs, which applies the value). */
@@ -50,17 +49,20 @@ async function setPort(port: number): Promise<void> {
   await browser.keys("Enter");
 }
 
-describe("L. MCP control surface", () => {
+describe("L. AI surface and MCP control", () => {
   before(async () => {
     await waitForApp();
     await selectMainWindow();
-    // Deterministic starting point: start from a known config (any free port).
-    await invokeCore("set_mcp_config", { config: { enabled: true, port: 0 } });
+    // Deterministic starting point: surface Off and MCP off on a free port.
+    await invokeCore("set_mcp_config", { config: { enabled: false, port: 0 } });
+    await openSurface();
+    await chooseMode("off");
+    await dismissPopovers();
   });
 
-  it("L1 — the popover renders the controls and a client snippet", async () => {
-    await openMcp();
-    await (await $(SEL.mcpEnabled)).waitForExist();
+  it("L1 — the MCP mode renders the controls and a client snippet", async () => {
+    await openSurface();
+    await chooseMode("mcp");
     await (await $(SEL.mcpPort)).waitForExist();
 
     const snippet = await textOf(SEL.mcpSnippet);
@@ -78,27 +80,33 @@ describe("L. MCP control surface", () => {
     expect(cliSnippet).toContain("--mcp");
   });
 
-  it("L2 — the toggle drives the server, and the status line follows", async () => {
-    await openMcp();
-    // Force off, then on, asserting the live status each time.
-    if (await enabled()) await toggle();
-    await waitFor(async () => (await enabled()) === false, "MCP did not turn off");
-    await waitFor(
-      async () => (await textOf(SEL.mcpStatus)).includes("off"),
-      "the status did not read 'off'",
-    );
-
-    await toggle();
-    await waitFor(async () => (await enabled()) === true, "MCP did not turn on");
+  it("L2 — the surface switch drives the MCP server, and the status line follows", async () => {
+    await openSurface();
+    await chooseMode("mcp");
+    await waitFor(async () => mcpEnabled(), "MCP did not turn on");
     await waitFor(
       async () => (await textOf(SEL.mcpStatus)).includes("listening on 127.0.0.1:"),
       "the status did not show a listening endpoint",
     );
+
+    await chooseMode("off");
+    await waitFor(async () => !(await mcpEnabled()), "MCP did not turn off when switching Off");
+
+    await chooseMode("mcp");
+    await waitFor(async () => mcpEnabled(), "MCP did not turn back on");
+    await waitFor(
+      async () => (await textOf(SEL.mcpStatus)).includes("listening on 127.0.0.1:"),
+      "the status did not return to listening",
+    );
   });
 
   it("L3 — the port input reconfigures the endpoint", async () => {
-    await openMcp();
-    if (!(await enabled())) await toggle();
+    await openSurface();
+    await chooseMode("mcp");
+    await waitFor(
+      async () => (await count(SEL.mcpStatus)) > 0,
+      "the MCP status line did not appear",
+    );
     // A specific, likely-free high port; the endpoint should adopt it.
     await setPort(47219);
     await waitFor(
@@ -116,8 +124,12 @@ describe("L. MCP control surface", () => {
     });
 
     try {
-      await openMcp();
-      if (!(await enabled())) await toggle();
+      await openSurface();
+      await chooseMode("mcp");
+      await waitFor(
+        async () => (await count(SEL.mcpPort)) > 0,
+        "the MCP port input did not appear",
+      );
       await setPort(busy);
 
       await waitFor(async () => (await count(SEL.mcpWarning)) > 0, "no port-in-use note appeared");
@@ -131,7 +143,9 @@ describe("L. MCP control surface", () => {
   });
 
   it("L5 — Copy confirms without breaking the panel", async () => {
-    await openMcp();
+    await openSurface();
+    await chooseMode("mcp");
+    await waitFor(async () => (await count(SEL.mcpCopy)) > 0, "the copy button did not appear");
     await click(SEL.mcpCopy);
     // The button flips to "Copied" briefly; the panel stays open either way.
     await browser
@@ -143,6 +157,35 @@ describe("L. MCP control surface", () => {
         // The OS clipboard can be unavailable (headless CI); the write is best-effort.
       });
     expect(await count(".pop-panel")).toBeGreaterThan(0);
+  });
+
+  it("L6 — Agent mode opens the Chat/Sessions rails and agent settings", async () => {
+    await openSurface();
+    await chooseMode("agent");
+    await waitFor(
+      async () => (await count(SEL.activityChat)) > 0,
+      "the Chat activity tab did not appear in Agent mode",
+    );
+    expect(await count(SEL.activitySessions)).toBe(1);
+    await waitFor(
+      async () => (await count(SEL.agentChat)) > 0,
+      "the Chat rail did not open in Agent mode",
+    );
+    expect(await count(SEL.agentProvider)).toBeGreaterThan(0);
+    expect(await count(SEL.agentWorkspace)).toBeGreaterThan(0);
+
+    await click(SEL.activitySessions);
+    await waitFor(
+      async () => (await count(SEL.agentSessions)) > 0,
+      "the Sessions rail did not open",
+    );
+
+    await openSurface();
+    await chooseMode("off");
+    await waitFor(
+      async () => (await count(SEL.activityChat)) === 0,
+      "the Chat tab did not hide when leaving Agent mode",
+    );
 
     // Leave MCP enabled on a free port for any later spec.
     await invokeCore("set_mcp_config", { config: { enabled: true, port: 0 } });

@@ -1,6 +1,6 @@
 import { Slider } from "@kobalte/core/slider";
 import { Meter } from "@kobalte/core/meter";
-import { createEffect, on, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, on, onCleanup, Show } from "solid-js";
 import { useTranslation } from "solid-i18next";
 import Button from "./Button";
 import Combobox from "./Combobox";
@@ -10,7 +10,7 @@ import SegmentedMeter from "./SegmentedMeter";
 import Tooltip from "./Tooltip";
 import SharedParamsForm from "./analyzer/SharedParamsForm";
 import AppearancePopover from "./toolbar/AppearancePopover";
-import McpPopover from "./McpPopover";
+import SurfacePopover from "./SurfacePopover";
 import {
   applyOutputGain,
   initOutputMeter,
@@ -35,7 +35,6 @@ import { annotations } from "../state/annotations";
 import { annotationsPanelOpen, toggleAnnotationsPanel } from "../state/settings";
 import { error, status } from "../state/source";
 import { stepProject } from "../state/menu";
-import { refreshMcpStatus } from "../state/mcpSettings";
 import { meterDbLabel, meterPercent } from "../lib/format";
 
 const DEVICE_DEFAULT_SUFFIX = " (default)";
@@ -55,9 +54,6 @@ const DEVICE_DEFAULT_SUFFIX = " (default)";
  */
 export default function Toolbar() {
   const [t] = useTranslation();
-  onMount(() => {
-    void refreshMcpStatus();
-  });
   // The previous/next arrows follow the project's folder: a load, a save-as or a step
   // re-reads the neighbour list (unsaved projects have none).
   createEffect(on(projectPath, (path) => void refreshAdjacentProjects(path)));
@@ -196,7 +192,7 @@ export default function Toolbar() {
 
         <AppearancePopover />
 
-        <McpPopover />
+        <SurfacePopover />
 
         <span class="toolbar-divider" aria-hidden="true" />
         <Tooltip label={t("toolbar.annotations")}>

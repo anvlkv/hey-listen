@@ -298,7 +298,7 @@ Tool shims, dynamic context, state-gated tools, streaming turns.
 ### M49.E — Audio passthrough (planned)
 `listen` (audio in); generation adoption (audio out, secondary).
 
-### M49.F — UI: the switch + Chat/Sessions sidebars (planned)
+### M49.F — UI: the switch + Chat/Sessions sidebars ✅
 Off / MCP / Agent replaces the MCP button; follow folded in; sidebars in Agent mode.
 
 ### M49.G — Docs + agent reference (planned)

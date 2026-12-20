@@ -7,6 +7,8 @@ import ScrollArea from "./ScrollArea";
 import Tooltip from "./Tooltip";
 import AudioExportPanel from "./export/AudioExportPanel";
 import SourcePanel from "./SourcePanel";
+import ChatPanel from "./agent/ChatPanel";
+import SessionsPanel from "./agent/SessionsPanel";
 import { GRAPH_ICONS, VIEW_ICONS, type IconName } from "../lib/icons";
 import { markdownSummary } from "../lib/markdown";
 import {
@@ -147,6 +149,12 @@ export default function Sidebar(props: { style?: JSX.CSSProperties }) {
         </Match>
         <Match when={activeTab() === "export"}>
           <AudioExportPanel />
+        </Match>
+        <Match when={activeTab() === "chat"}>
+          <ChatPanel />
+        </Match>
+        <Match when={activeTab() === "sessions"}>
+          <SessionsPanel />
         </Match>
         <Match when={isGraphTab(activeTab()) || isAnalyzerTab(activeTab())}>
           <Show when={isAnalyzerTab(activeTab())}>

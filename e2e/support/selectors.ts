@@ -72,9 +72,19 @@ export const SEL = {
   annotationsCount: '[data-testid="annotations.count"]',
   timelineAnnotationHint: '[data-testid="timeline.annotation.hint"]',
 
-  // MCP popover.
-  toolbarMcp: '[data-testid="toolbar.mcp"]',
-  mcpEnabled: '[data-testid="mcp.enabled"]',
+  // AI surface popover + agent rails (M49.F).
+  toolbarSurface: '[data-testid="toolbar.surface"]',
+  surfaceModeOff: '[data-testid="surface.mode.off"]',
+  surfaceModeMcp: '[data-testid="surface.mode.mcp"]',
+  surfaceModeAgent: '[data-testid="surface.mode.agent"]',
+  activityChat: '[data-testid="activity.tab.chat"]',
+  activitySessions: '[data-testid="activity.tab.sessions"]',
+  agentChat: '[data-testid="agent.chat"]',
+  agentSessions: '[data-testid="agent.sessions"]',
+  agentChatInput: '[data-testid="agent.chat.input"]',
+  agentChatSend: '[data-testid="agent.chat.send"]',
+  agentProvider: '[data-testid="agent.provider"]',
+  agentWorkspace: '[data-testid="agent.workspace"]',
   mcpPort: '[data-testid="mcp.port"]',
   mcpStatus: '[data-testid="mcp.status"]',
   mcpWarning: '[data-testid="mcp.warning"]',

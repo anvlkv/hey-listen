@@ -12,6 +12,7 @@ import {
   type ActivityTab,
 } from "../state/activityBar";
 import { sectionMatchCounts } from "../state/sidebarSearch";
+import { surfaceMode } from "../state/mcpSettings";
 
 /**
  * Activity bar (fixed region, VSCode-style, on the far left): one tab per analyzer
@@ -90,6 +91,37 @@ export default function ActivityBar() {
           </button>
         </Tooltip>
       </div>
+
+      <Show when={surfaceMode() === "agent"}>
+        <div class="activitybar-group activitybar-agent">
+          <Tooltip label={t("activity.chat")} placement="right">
+            <button
+              type="button"
+              class="activitybar-item"
+              data-testid="activity.tab.chat"
+              classList={{ "activitybar-item-active": isActive("chat") }}
+              aria-label={t("activity.chat")}
+              aria-pressed={isActive("chat")}
+              onClick={() => selectTab("chat")}
+            >
+              <Icon name="comments" />
+            </button>
+          </Tooltip>
+          <Tooltip label={t("activity.sessions")} placement="right">
+            <button
+              type="button"
+              class="activitybar-item"
+              data-testid="activity.tab.sessions"
+              classList={{ "activitybar-item-active": isActive("sessions") }}
+              aria-label={t("activity.sessions")}
+              aria-pressed={isActive("sessions")}
+              onClick={() => selectTab("sessions")}
+            >
+              <Icon name="clock-rotate-left" />
+            </button>
+          </Tooltip>
+        </div>
+      </Show>
 
       {/* Pinned to the bottom: Sources above Export (Export is closest to the edge). */}
       <div class="activitybar-group activitybar-group-bottom">
