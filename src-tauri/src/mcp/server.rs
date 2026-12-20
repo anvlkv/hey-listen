@@ -230,7 +230,7 @@ fn with_server_info(tool: &str, result: Value) -> Value {
 /// The project window a tool call should drive by default: the focused window's
 /// **root** project window (a focused popout resolves to the project that owns it),
 /// else any live project window.
-fn target_label<R: Runtime>(app: &AppHandle<R>) -> Option<String> {
+pub(crate) fn target_label<R: Runtime>(app: &AppHandle<R>) -> Option<String> {
     let registry = app.state::<WindowRegistry>();
     let live: Vec<String> = app.webview_windows().keys().cloned().collect();
 

@@ -23,6 +23,7 @@ const KEY_BASE_URL: &str = "baseUrl";
 const KEY_AUDIO_INPUT: &str = "audioInput";
 const KEY_AUDIO_OUTPUT: &str = "audioOutput";
 const KEY_FOLLOW: &str = "follow";
+const KEY_WORKSPACE: &str = "workspace";
 
 /// The persisted agent configuration (everything that is not a secret).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ts_rs::TS)]
@@ -41,6 +42,9 @@ pub struct AgentConfig {
     pub audio_output: bool,
     /// Whether agent tool calls follow the focused window's live project.
     pub follow: bool,
+    /// The directory the built-in agent is sandboxed to: it may read and write files
+    /// only here (exports, saved projects, graph/script files). `None` = no file access.
+    pub workspace: Option<String>,
 }
 
 impl Default for AgentConfig {
@@ -52,6 +56,7 @@ impl Default for AgentConfig {
             audio_input: false,
             audio_output: false,
             follow: true,
+            workspace: None,
         }
     }
 }
@@ -64,6 +69,10 @@ impl AgentConfig {
             .base_url
             .map(|url| url.trim().to_string())
             .filter(|url| !url.is_empty());
+        self.workspace = self
+            .workspace
+            .map(|dir| dir.trim().to_string())
+            .filter(|dir| !dir.is_empty());
         let caps = capabilities(self.provider, &self.model);
         self.audio_input = caps.audio_input;
         self.audio_output = caps.audio_output;
@@ -97,6 +106,9 @@ pub fn read<R: Runtime>(app: &AppHandle<R>) -> AgentConfig {
         .get(KEY_FOLLOW)
         .and_then(|value| value.as_bool())
         .unwrap_or(default.follow);
+    let workspace = store
+        .get(KEY_WORKSPACE)
+        .and_then(|value| value.as_str().map(str::to_string));
     AgentConfig {
         provider,
         model,
@@ -104,6 +116,7 @@ pub fn read<R: Runtime>(app: &AppHandle<R>) -> AgentConfig {
         audio_input: false,
         audio_output: false,
         follow,
+        workspace,
     }
     .normalized()
 }
@@ -119,6 +132,7 @@ pub fn write<R: Runtime>(app: &AppHandle<R>, config: &AgentConfig) {
     store.set(KEY_AUDIO_INPUT, json!(config.audio_input));
     store.set(KEY_AUDIO_OUTPUT, json!(config.audio_output));
     store.set(KEY_FOLLOW, json!(config.follow));
+    store.set(KEY_WORKSPACE, json!(config.workspace));
     if let Err(err) = store.save() {
         log::warn!("could not persist the agent settings: {err}");
     }
@@ -137,6 +151,7 @@ mod tests {
         assert!(!config.audio_input);
         assert!(!config.audio_output);
         assert!(config.follow);
+        assert_eq!(config.workspace, None);
     }
 
     #[test]
@@ -148,10 +163,12 @@ mod tests {
             audio_input: false,
             audio_output: true,
             follow: false,
+            workspace: Some("  /tmp/agent-out  ".into()),
         }
         .normalized();
         assert_eq!(config.model, "gemini-2.5-flash");
         assert_eq!(config.base_url, None);
+        assert_eq!(config.workspace.as_deref(), Some("/tmp/agent-out"));
         assert!(config.audio_input, "derived from the catalog");
         assert!(!config.audio_output, "hand-set flags are replaced");
     }
@@ -165,6 +182,7 @@ mod tests {
             audio_input: true,
             audio_output: true,
             follow: false,
+            workspace: None,
         };
         let json = serde_json::to_string(&config).expect("serialize");
         assert!(

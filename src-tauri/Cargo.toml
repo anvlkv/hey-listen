@@ -44,6 +44,8 @@ rhai-rand = "0.2"
 # `audio` carries the `ToolResultContent::audio` block `listen` returns (M49.E).
 # rig 0.44 needs Rust 1.95+.
 rig = { version = "0.44.0", features = ["audio"] }
+# Async stream consumption + cancellation for the agent loop (M49.D).
+futures = "0.3"
 
 [package]
 name = "hey-listen"
@@ -127,7 +129,12 @@ unic-langid = "0.9"
 once_cell = "1"
 sys-locale = "0.3"
 rig.workspace = true
+futures.workspace = true
 tauri-plugin-stronghold = "2.4.0"
+
+[dev-dependencies]
+# Offline, deterministic agent-loop tests with MockCompletionModel (M49.D).
+rig = { workspace = true, features = ["test-utils"] }
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

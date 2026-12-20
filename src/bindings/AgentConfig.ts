@@ -28,4 +28,9 @@ audioOutput: boolean,
 /**
  * Whether agent tool calls follow the focused window's live project.
  */
-follow: boolean, };
+follow: boolean, 
+/**
+ * The directory the built-in agent is sandboxed to: it may read and write files
+ * only here (exports, saved projects, graph/script files). `None` = no file access.
+ */
+workspace: string | null, };

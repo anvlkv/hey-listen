@@ -8,13 +8,10 @@
 
 use rig::catalog::Catalog;
 use rig::model::{ModelInfo, ModelList};
-use rig::providers::anthropic::AnthropicConfig;
-use rig::providers::gemini::GeminiConfig;
-use rig::providers::ollama::OllamaConfig;
-use rig::providers::openai::OpenAIConfig;
 use rig::providers::registry::ProviderId;
 use serde::{Deserialize, Serialize};
 
+use super::model::{anthropic_client, gemini_client, ollama_client, openai_client};
 use super::provider::AgentProvider;
 
 /// A model the agent can be configured to use.
@@ -89,37 +86,10 @@ pub async fn list(
     }
     let base_url = base_url.map(str::trim).filter(|url| !url.is_empty());
     let listed = match provider {
-        AgentProvider::OpenAi => {
-            let mut config = OpenAIConfig::new(key);
-            if let Some(url) = base_url {
-                config = config.with_base_url(url);
-            }
-            config.client().list_models().await
-        }
-        AgentProvider::Anthropic => {
-            let mut config = AnthropicConfig::new(key);
-            if let Some(url) = base_url {
-                config = config.with_base_url(url);
-            }
-            config.client().list_models().await
-        }
-        AgentProvider::Gemini => {
-            let mut config = GeminiConfig::new(key);
-            if let Some(url) = base_url {
-                config = config.with_base_url(url);
-            }
-            config.client().list_models().await
-        }
-        AgentProvider::Ollama => {
-            let mut config = OllamaConfig::new();
-            if let Some(url) = base_url {
-                config = config.with_base_url(url);
-            }
-            if !key.is_empty() {
-                config = config.with_api_key(key.to_string());
-            }
-            config.client().list_models().await
-        }
+        AgentProvider::OpenAi => openai_client(base_url, key).list_models().await,
+        AgentProvider::Anthropic => anthropic_client(base_url, key).list_models().await,
+        AgentProvider::Gemini => gemini_client(base_url, key).list_models().await,
+        AgentProvider::Ollama => ollama_client(base_url, key).list_models().await,
         AgentProvider::OpenAiCompatible => unreachable!("handled by lists_models above"),
     }
     .map_err(|err| format!("could not list models for {provider}: {err}"))?;

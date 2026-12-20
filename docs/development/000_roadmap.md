@@ -292,7 +292,7 @@ One `Backend` enum + `route::dispatch`; the `silent-live` view-following gate.
 ### M49.C — Rig + Stronghold + `AgentConfig` ✅
 Dependency, provider/model (fetched) + keys, audio-modality flags.
 
-### M49.D — The agent loop (planned)
+### M49.D — The agent loop ✅
 Tool shims, dynamic context, state-gated tools, streaming turns.
 
 ### M49.E — Audio passthrough (planned)

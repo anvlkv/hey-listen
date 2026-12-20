@@ -119,7 +119,12 @@ pub fn run() {
                 .plugin(tauri_plugin_stronghold::Builder::with_argon2(&salt_path).build())?;
             // The Rust-side key vault the agent loop reads from (M49.C): a separate
             // Stronghold snapshot beside the plugin's salt (`agent-vault.hold`).
-            app.manage(agent::secrets::AgentSecrets::at(local_data_dir));
+            app.manage(agent::secrets::AgentSecrets::at(&local_data_dir));
+            // Durable global agent sessions (M49.D) + the one active-run controller.
+            app.manage(agent::memory::FileMemory::at(
+                local_data_dir.join("agent-sessions"),
+            ));
+            app.manage(agent::run::AgentController::default());
 
             // Resolve the locale before anything user-facing is built, so the first menu
             // is already in the user's language (M44). The console binaries pin English
@@ -321,6 +326,11 @@ pub fn run() {
             commands::agent::agent_has_key,
             commands::agent::set_agent_key,
             commands::agent::clear_agent_key,
+            commands::agent::agent_new_session,
+            commands::agent::agent_list_sessions,
+            commands::agent::agent_delete_session,
+            commands::agent::agent_send,
+            commands::agent::agent_cancel,
             commands::skills::copy_skills,
             commands::themes::theme_dir,
             commands::themes::list_themes,
