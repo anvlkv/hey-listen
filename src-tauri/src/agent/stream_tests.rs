@@ -99,6 +99,7 @@ fn streaming_emits_tool_and_delta_events_and_records_usage() {
     assert_eq!(done.1.tool_calls, 1);
     assert_eq!(done.1.requests, 2);
     assert_eq!(done.1.total_tokens, 27);
+    assert_eq!(done.1.context_tokens, 15, "the last call's context size");
 
     let usage = h.store.ensure_session(&h.session).expect("session").usage;
     assert_eq!(usage.total_tokens, 27);

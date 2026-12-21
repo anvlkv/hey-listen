@@ -155,19 +155,18 @@ describe("L. AI surface and MCP control", () => {
       async () => (await count(SEL.activityChat)) > 0,
       "the Chat activity tab did not appear in Agent mode",
     );
-    expect(await count(SEL.activitySessions)).toBe(1);
     await waitFor(
       async () => (await count(SEL.agentChat)) > 0,
       "the Chat rail did not open in Agent mode",
     );
     expect(await count(SEL.agentProvider)).toBeGreaterThan(0);
     expect(await count(SEL.agentWorkspace)).toBeGreaterThan(0);
-
-    await click(SEL.activitySessions);
-    await waitFor(
-      async () => (await count(SEL.agentSessions)) > 0,
-      "the Sessions rail did not open",
-    );
+    // History lives behind the back button before the chat title, not its own tab.
+    expect(await count(SEL.agentHistoryToggle)).toBe(1);
+    await click(SEL.agentHistoryToggle);
+    await waitFor(async () => (await count(SEL.agentHistory)) > 0, "history did not open");
+    await click(SEL.agentHistoryToggle);
+    await waitFor(async () => (await count(SEL.agentHistory)) === 0, "history did not close");
 
     await openSurface();
     await chooseSurfaceMode("off");

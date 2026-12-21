@@ -21,6 +21,9 @@ pub struct AgentUsage {
     pub requests: u32,
     /// Tool calls the model made.
     pub tool_calls: u32,
+    /// Tokens in the most recent completion call (the current context size).
+    #[serde(default)]
+    pub context_tokens: u64,
 }
 
 impl AgentUsage {
@@ -35,6 +38,7 @@ impl AgentUsage {
             total_tokens: total,
             requests: 1,
             tool_calls: 0,
+            context_tokens: total,
         }
     }
 
@@ -53,13 +57,17 @@ impl AgentUsage {
         self.merge(&one);
     }
 
-    /// Sum another accumulator into this one (requests and tool calls included).
+    /// Sum another accumulator into this one (requests and tool calls included). The
+    /// context size is the other side's latest call, not a sum.
     pub fn merge(&mut self, other: &Self) {
         self.input_tokens += other.input_tokens;
         self.output_tokens += other.output_tokens;
         self.total_tokens += other.total_tokens;
         self.requests += other.requests;
         self.tool_calls += other.tool_calls;
+        if other.context_tokens > 0 {
+            self.context_tokens = other.context_tokens;
+        }
     }
 }
 
@@ -76,6 +84,7 @@ mod tests {
         assert_eq!(agent.total_tokens, 15, "sum when the provider omits total");
         assert_eq!(agent.requests, 1);
         assert_eq!(agent.tool_calls, 0);
+        assert_eq!(agent.context_tokens, 15);
     }
 
     #[test]
@@ -101,5 +110,9 @@ mod tests {
         assert_eq!(total.total_tokens, 20);
         assert_eq!(total.requests, 2);
         assert_eq!(total.tool_calls, 2);
+        assert_eq!(
+            total.context_tokens, 5,
+            "the latest call's context, not a sum"
+        );
     }
 }

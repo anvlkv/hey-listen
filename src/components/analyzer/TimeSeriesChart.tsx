@@ -126,6 +126,8 @@ export interface TimeSeriesChartProps {
   plugins?: UplotPluginFactory<AnalyzerBus>[];
   /** A result drill-down: painted inside the plot, detailed under the cursor (M38). */
   drilldown?: SeriesDrilldown;
+  /** Render as a compact thumbnail: no axes, plugins or hover detail. */
+  thumbnail?: boolean;
 }
 
 /**
@@ -250,33 +252,38 @@ export default function TimeSeriesChart(props: TimeSeriesChartProps) {
         <SolidUplot
           autoResize
           pluginBus={analyzerBus}
-          plugins={[
-            cursor(),
-            // A drill-down chart's readout is the card, so the tooltip would be a second
-            // floating box beside it (one hover surface — M38).
-            ...(props.drilldown ? [] : [tooltip(Tooltip)]),
-            mirrorCursor("time"),
-            syncView("time"),
-            playheadRule(),
-            annotationMarkers(props.id),
-            ...referencePlugins(),
-            ...(props.semitoneGrid ? [semitoneGrid()] : []),
-            ...drilldownPlugins(),
-            ...(props.plugins ?? []),
-          ]}
+          plugins={
+            props.thumbnail
+              ? []
+              : [
+                  cursor(),
+                  // A drill-down chart's readout is the card, so the tooltip would be a second
+                  // floating box beside it (one hover surface — M38).
+                  ...(props.drilldown ? [] : [tooltip(Tooltip)]),
+                  mirrorCursor("time"),
+                  syncView("time"),
+                  playheadRule(),
+                  annotationMarkers(props.id),
+                  ...referencePlugins(),
+                  ...(props.semitoneGrid ? [semitoneGrid()] : []),
+                  ...drilldownPlugins(),
+                  ...(props.plugins ?? []),
+                ]
+          }
           onCreate={(u) => {
             setInstance(() => u);
             setHover(null);
             props.zoom.onReady(u);
           }}
-          onCursorMove={({ cursor }) =>
+          onCursorMove={({ cursor }) => {
+            if (props.thumbnail) return;
             setHover({
               left: cursor.position.left,
               top: cursor.position.top,
               idx: cursor.idx,
               time: cursor.xValue,
-            })
-          }
+            });
+          }}
           data={data()}
           series={[
             {},
@@ -321,38 +328,42 @@ export default function TimeSeriesChart(props: TimeSeriesChartProps) {
                 }
               : {}),
           }}
-          axes={[
-            {
-              ...chartAxisStyle(),
-              label: t("axis.time"),
-              size: X_AXIS_SIZE,
-              space: TIME_AXIS_SPACE,
-              values: timeAxisValues,
-            },
-            {
-              ...chartAxisStyle(),
-              label: props.yLabel,
-              size: props.yAxisSize ?? Y_AXIS_SIZE,
-              space: Y_AXIS_SPACE,
-              values: props.frequencyY ? frequencyAxisValues : undefined,
-            },
-            ...(props.secondary
-              ? [
+          axes={
+            props.thumbnail
+              ? []
+              : [
                   {
                     ...chartAxisStyle(),
-                    scale: "y2",
-                    side: 1 as const,
-                    label: props.secondary.yLabel,
-                    size: Y_AXIS_SIZE,
-                    space: Y_AXIS_SPACE,
-                    grid: { show: false },
+                    label: t("axis.time"),
+                    size: X_AXIS_SIZE,
+                    space: TIME_AXIS_SPACE,
+                    values: timeAxisValues,
                   },
+                  {
+                    ...chartAxisStyle(),
+                    label: props.yLabel,
+                    size: props.yAxisSize ?? Y_AXIS_SIZE,
+                    space: Y_AXIS_SPACE,
+                    values: props.frequencyY ? frequencyAxisValues : undefined,
+                  },
+                  ...(props.secondary
+                    ? [
+                        {
+                          ...chartAxisStyle(),
+                          scale: "y2",
+                          side: 1 as const,
+                          label: props.secondary.yLabel,
+                          size: Y_AXIS_SIZE,
+                          space: Y_AXIS_SPACE,
+                          grid: { show: false },
+                        },
+                      ]
+                    : []),
                 ]
-              : []),
-          ]}
+          }
         />
       </Show>
-      <Show when={props.drilldown && hover() && instance() && laneScale()}>
+      <Show when={!props.thumbnail && props.drilldown && hover() && instance() && laneScale()}>
         <DrilldownCard
           u={instance()!}
           cursor={hover()!}

@@ -6,13 +6,14 @@
 //! supplies audio input modalities, and a small id heuristic fills the gaps for models the
 //! catalog does not list.
 
-use rig::catalog::Catalog;
+use rig::catalog::{Catalog, ModelSpec};
 use rig::model::{ModelInfo, ModelList};
 use rig::providers::registry::ProviderId;
 use serde::{Deserialize, Serialize};
 
 use super::model::{anthropic_client, gemini_client, ollama_client, openai_client};
 use super::provider::AgentProvider;
+use super::thinking::{self, AgentThinking};
 
 /// A model the agent can be configured to use.
 #[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
@@ -35,32 +36,65 @@ pub struct AgentModels {
     pub manual: bool,
 }
 
-/// What one model id can do with audio, derived from Rig's catalog and a naming fallback.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct AudioCapabilities {
+/// What one model id supports, derived from Rig's catalog and a naming fallback.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ModelCapabilities {
     pub audio_input: bool,
     pub audio_output: bool,
+    /// The model's context window, when Rig's catalog knows it.
+    pub context_window: Option<u32>,
+    /// Reasoning efforts the picker offers (empty when the model does not reason).
+    pub thinking_options: Vec<AgentThinking>,
+    /// The effort selected by default for this model.
+    pub thinking_default: AgentThinking,
 }
 
 const INPUT_HINTS: &[&str] = &["omni", "audio", "realtime", "voxtral", "whisper", "chirp"];
 const OUTPUT_HINTS: &[&str] = &["tts", "speech", "voice", "omni", "audio"];
 
-/// Derive the audio modalities for `provider`'s `model`.
-pub fn capabilities(provider: AgentProvider, model: &str) -> AudioCapabilities {
-    let model = model.trim();
-    let spec = provider
+/// The Rig catalog entry for `provider`'s `model`, when one exists.
+pub fn catalog_spec(provider: AgentProvider, model: &str) -> Option<&'static ModelSpec> {
+    provider
         .catalog_vendor()
         .and_then(ProviderId::catalog)
-        .and_then(|id| Catalog::builtin().find(id, model));
+        .and_then(|id| Catalog::builtin().find(id, model.trim()))
+}
+
+/// Derive the audio, context-window and reasoning capabilities for `provider`'s `model`.
+pub fn capabilities(provider: AgentProvider, model: &str) -> ModelCapabilities {
+    let model = model.trim();
+    #[cfg(feature = "e2e")]
+    if model == super::model::MOCK_MODEL || model == super::model::MOCK_ERROR_MODEL {
+        return ModelCapabilities {
+            audio_input: false,
+            audio_output: false,
+            context_window: Some(100_000),
+            thinking_options: vec![
+                AgentThinking::Off,
+                AgentThinking::Low,
+                AgentThinking::Medium,
+                AgentThinking::High,
+            ],
+            thinking_default: AgentThinking::Off,
+        };
+    }
+    let spec = catalog_spec(provider, model);
     let id = model.to_ascii_lowercase();
     let display_name = spec
         .map(|spec| spec.display_name.to_ascii_lowercase())
         .unwrap_or_default();
     let audio_input = spec.is_some_and(|spec| spec.input.audio) || has_hint(&id, INPUT_HINTS);
     let audio_output = has_hint(&id, OUTPUT_HINTS) || has_hint(&display_name, OUTPUT_HINTS);
-    AudioCapabilities {
+    let thinking_options = spec.map(thinking::options).unwrap_or_default();
+    let thinking_default = spec
+        .map(|spec| thinking::default_for(spec, &thinking_options))
+        .unwrap_or_default();
+    ModelCapabilities {
         audio_input,
         audio_output,
+        context_window: spec.and_then(|spec| spec.context_window),
+        thinking_options,
+        thinking_default,
     }
 }
 
@@ -74,6 +108,21 @@ pub async fn list(
     base_url: Option<&str>,
     key: Option<&str>,
 ) -> Result<AgentModels, String> {
+    #[cfg(feature = "e2e")]
+    if provider == AgentProvider::Ollama {
+        return Ok(AgentModels {
+            models: [super::model::MOCK_MODEL, super::model::MOCK_ERROR_MODEL]
+                .into_iter()
+                .map(|id| AgentModel {
+                    id: id.to_string(),
+                    name: id.to_string(),
+                    audio_input: false,
+                    audio_output: false,
+                })
+                .collect(),
+            manual: false,
+        });
+    }
     if !provider.lists_models() {
         return Ok(AgentModels {
             models: Vec::new(),
@@ -126,6 +175,7 @@ mod tests {
         let gemini = capabilities(AgentProvider::Gemini, "gemini-2.5-flash");
         assert!(gemini.audio_input);
         assert!(!gemini.audio_output);
+        assert!(gemini.context_window.is_some());
 
         let tts = capabilities(AgentProvider::OpenAi, "tts-1");
         assert!(!tts.audio_input);
@@ -134,6 +184,15 @@ mod tests {
         let text = capabilities(AgentProvider::Anthropic, "claude-sonnet-4-5");
         assert!(!text.audio_input);
         assert!(!text.audio_output);
+        assert!(!text.thinking_options.is_empty());
+    }
+
+    #[test]
+    fn unknown_models_have_no_context_window_or_thinking_options() {
+        let unknown = capabilities(AgentProvider::OpenAiCompatible, "some-chat-model");
+        assert_eq!(unknown.context_window, None);
+        assert!(unknown.thinking_options.is_empty());
+        assert_eq!(unknown.thinking_default, AgentThinking::Off);
     }
 
     #[test]
@@ -143,7 +202,7 @@ mod tests {
         assert!(omni.audio_output);
 
         let plain = capabilities(AgentProvider::OpenAiCompatible, "some-chat-model");
-        assert_eq!(plain, AudioCapabilities::default());
+        assert_eq!(plain, ModelCapabilities::default());
     }
 
     #[test]
@@ -170,5 +229,21 @@ mod tests {
                 .expect("manual fallback");
         assert!(result.manual);
         assert!(result.models.is_empty());
+    }
+
+    #[cfg(feature = "e2e")]
+    #[test]
+    fn the_mock_sentinels_carry_context_and_thinking_capabilities() {
+        let caps = capabilities(AgentProvider::Ollama, super::super::model::MOCK_MODEL);
+        assert_eq!(caps.context_window, Some(100_000));
+        assert_eq!(
+            caps.thinking_options,
+            vec![
+                AgentThinking::Off,
+                AgentThinking::Low,
+                AgentThinking::Medium,
+                AgentThinking::High
+            ]
+        );
     }
 }

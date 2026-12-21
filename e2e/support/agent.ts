@@ -44,34 +44,6 @@ export async function setAgentConfig(config: AgentConfig): Promise<AgentConfig> 
   return invokeCore<AgentConfig>("set_agent_config", { config });
 }
 
-/** Persist a patch onto the current configuration. */
-async function patchAgentConfig(patch: Partial<AgentConfig>): Promise<AgentConfig> {
-  const current = await getAgentConfig();
-  return setAgentConfig({ ...current, ...patch });
-}
-
-/** Refresh the frontend settings from the core and read the model input's value. */
-async function agentModelInputValue(): Promise<string | null> {
-  return (await browser.execute((sel: string) => {
-    const el = document.querySelector(sel) as HTMLInputElement | null;
-    return el ? el.value : null;
-  }, SEL.agentModel)) as string | null;
-}
-
-/**
- * Change the configured model and wait for the AI popover to re-read it from the core.
- * Used by the agent spec to switch the E2E mock sentinel between its scripts.
- */
-export async function setAgentModel(model: string): Promise<void> {
-  await patchAgentConfig({ model });
-  await openSurface();
-  await waitFor(
-    async () => (await agentModelInputValue()) === model,
-    `the agent settings did not show the model ${model}`,
-  );
-  await dismissPopovers();
-}
-
 /** Every persisted agent session, newest activity first. */
 export async function listAgentSessions(): Promise<AgentSession[]> {
   return invokeCore<AgentSession[]>("agent_list_sessions");
@@ -87,18 +59,24 @@ export async function deleteAgentSession(sessionId: string): Promise<void> {
   await invokeCore("agent_delete_session", { sessionId });
 }
 
-/** Show the Chat rail without collapsing it. */
-async function showAgentChat(): Promise<void> {
-  if ((await count(SEL.agentChat)) > 0) return;
-  await click(SEL.activityChat);
-  await waitFor(async () => (await count(SEL.agentChat)) > 0, "the Chat rail did not open");
+/** Show the Chat rail without collapsing it, and leave history if it is open. */
+export async function showAgentChat(): Promise<void> {
+  if ((await count(SEL.agentChat)) === 0) {
+    await click(SEL.activityChat);
+    await waitFor(async () => (await count(SEL.agentChat)) > 0, "the Chat rail did not open");
+  }
+  if ((await count(SEL.agentHistory)) > 0) {
+    await click(SEL.agentHistoryToggle);
+    await waitFor(async () => (await count(SEL.agentHistory)) === 0, "history did not close");
+  }
 }
 
-/** Show the Sessions rail without collapsing it. */
-export async function showAgentSessions(): Promise<void> {
-  if ((await count(SEL.agentSessions)) > 0) return;
-  await click(SEL.activitySessions);
-  await waitFor(async () => (await count(SEL.agentSessions)) > 0, "the Sessions rail did not open");
+/** Open History from the back button in front of the Chat title. */
+export async function showAgentHistory(): Promise<void> {
+  if ((await count(SEL.agentHistory)) > 0) return;
+  await showAgentChat();
+  await click(SEL.agentHistoryToggle);
+  await waitFor(async () => (await count(SEL.agentHistory)) > 0, "history did not open");
 }
 
 /** The frontend's active session id (its persisted selection under `localStorage`). */

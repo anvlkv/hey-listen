@@ -13,8 +13,7 @@
     "sources": "Quellen",
     "export": "Export",
     "matches": "{{count}}-Abgleich",
-    "chat": "Chat",
-    "sessions": "Sessions"
+    "chat": "Chat"
   },
   "sidebar": {
     "searchPlaceholder": "Suchanalysatoren…",

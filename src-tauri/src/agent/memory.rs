@@ -32,6 +32,12 @@ pub struct AgentSession {
     pub updated_ms: u64,
     pub message_count: usize,
     pub usage: AgentUsage,
+    /// The focused project's name when the session last ran.
+    #[serde(default)]
+    pub project_name: Option<String>,
+    /// The focused project's file path, when it has been saved.
+    #[serde(default)]
+    pub project_path: Option<String>,
 }
 
 /// One session file: metadata plus Rig's serialized conversation messages.
@@ -73,6 +79,8 @@ impl FileMemory {
             updated_ms: now,
             message_count: 0,
             usage: AgentUsage::default(),
+            project_name: None,
+            project_path: None,
         };
         self.write_file(
             &id,
@@ -98,6 +106,8 @@ impl FileMemory {
                     updated_ms: now,
                     message_count: 0,
                     usage: AgentUsage::default(),
+                    project_name: None,
+                    project_path: None,
                 };
                 self.write_locked(
                     id,
@@ -160,6 +170,26 @@ impl FileMemory {
         Ok(meta)
     }
 
+    /// Record the focused project this session last ran against (shown in History).
+    pub fn set_project(
+        &self,
+        id: &str,
+        name: Option<&str>,
+        path: Option<&str>,
+    ) -> Result<AgentSession, String> {
+        let _guard = self.lock();
+        let mut file = self.read_or_create_locked(id)?;
+        file.meta.project_name = name
+            .map(str::to_string)
+            .filter(|value| !value.trim().is_empty());
+        file.meta.project_path = path
+            .map(str::to_string)
+            .filter(|value| !value.trim().is_empty());
+        let meta = file.meta.clone();
+        self.write_locked(id, &file)?;
+        Ok(meta)
+    }
+
     /// Load a session's stored messages (used for reopening a past chat).
     pub fn load_messages(&self, id: &str) -> Result<Vec<Message>, String> {
         let _guard = self.lock();
@@ -200,6 +230,8 @@ impl FileMemory {
                         updated_ms: now,
                         message_count: 0,
                         usage: AgentUsage::default(),
+                        project_name: None,
+                        project_path: None,
                     },
                     messages: Vec::new(),
                 })

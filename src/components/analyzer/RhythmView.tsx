@@ -149,6 +149,8 @@ const TempoTooltip = (props: TooltipProps) => (
 export default function RhythmView(props: {
   id: AnalyzerId;
   analysis: AnalysisHandle<AnyAnalysisResult>;
+  /** Render as a compact thumbnail: envelope only, no readouts, legend or chrome. */
+  thumbnail?: boolean;
 }) {
   const t = useAnalyzerT();
   const config = () => analyzerById(props.id).view as RhythmViewConfig;
@@ -206,28 +208,35 @@ export default function RhythmView(props: {
 
   return (
     <div class="analyzer-chart">
-      <div class="analyzer-readouts">
-        <Show when={result()} fallback={<Readout label={t("readout.tempo")} value="—" />}>
-          {(r) => (
-            <>
-              <Readout
-                label={t("readout.tempo")}
-                value={r().bpm > 0 ? `${r().bpm.toFixed(1)} BPM` : "—"}
-                title={t("rhythm.tempoTip")}
-              />
-              <Readout
-                label={t("readout.confidence")}
-                value={`${(r().confidence * 100).toFixed(0)}%`}
-                title={t("rhythm.confidenceTip")}
-              />
-              <Readout label={t("readout.onset")} value={`${r().onsetTimes.length}`} />
-              <Readout label={t("readout.beats")} value={`${r().beatTimes.length}`} />
-              <Readout label={t("readout.downbeats")} value={`${r().downbeatTimes.length}`} />
-            </>
-          )}
-        </Show>
-      </div>
-      <UplotChartPlot zoom={zoom} onWheel={zoom.wheel} onContextMenu={openMenu}>
+      <Show when={!props.thumbnail}>
+        <div class="analyzer-readouts">
+          <Show when={result()} fallback={<Readout label={t("readout.tempo")} value="—" />}>
+            {(r) => (
+              <>
+                <Readout
+                  label={t("readout.tempo")}
+                  value={r().bpm > 0 ? `${r().bpm.toFixed(1)} BPM` : "—"}
+                  title={t("rhythm.tempoTip")}
+                />
+                <Readout
+                  label={t("readout.confidence")}
+                  value={`${(r().confidence * 100).toFixed(0)}%`}
+                  title={t("rhythm.confidenceTip")}
+                />
+                <Readout label={t("readout.onset")} value={`${r().onsetTimes.length}`} />
+                <Readout label={t("readout.beats")} value={`${r().beatTimes.length}`} />
+                <Readout label={t("readout.downbeats")} value={`${r().downbeatTimes.length}`} />
+              </>
+            )}
+          </Show>
+        </div>
+      </Show>
+      <UplotChartPlot
+        zoom={zoom}
+        onWheel={zoom.wheel}
+        onContextMenu={openMenu}
+        thumbnail={props.thumbnail}
+      >
         <Show when={result()} fallback={<NoAudioState />}>
           <Show
             when={data()[0].length >= 2}
@@ -237,15 +246,19 @@ export default function RhythmView(props: {
               <SolidUplot
                 autoResize
                 pluginBus={analyzerBus}
-                plugins={[
-                  cursor(),
-                  tooltip(Tooltip),
-                  mirrorCursor("time"),
-                  syncView("time"),
-                  playheadRule(),
-                  annotationMarkers(props.id),
-                  rhythmMarkers(markers),
-                ]}
+                plugins={
+                  props.thumbnail
+                    ? []
+                    : [
+                        cursor(),
+                        tooltip(Tooltip),
+                        mirrorCursor("time"),
+                        syncView("time"),
+                        playheadRule(),
+                        annotationMarkers(props.id),
+                        rhythmMarkers(markers),
+                      ]
+                }
                 onCreate={zoom.onReady}
                 data={data()}
                 series={[
@@ -259,17 +272,23 @@ export default function RhythmView(props: {
                   },
                 ]}
                 scales={{ x: { time: false }, y: { range: paddedYRange } }}
-                axes={[
-                  { ...chartAxisStyle(), label: t("axis.time") },
-                  { ...chartAxisStyle(), label: t("rhythm.onsetStrengthAxis") },
-                ]}
+                axes={
+                  props.thumbnail
+                    ? []
+                    : [
+                        { ...chartAxisStyle(), label: t("axis.time") },
+                        { ...chartAxisStyle(), label: t("rhythm.onsetStrengthAxis") },
+                      ]
+                }
               />
             </Show>
           </Show>
         </Show>
       </UplotChartPlot>
-      <ChartLegend entries={legend()} note={markerNote()} />
-      <Show when={tempogram()}>
+      <Show when={!props.thumbnail}>
+        <ChartLegend entries={legend()} note={markerNote()} />
+      </Show>
+      <Show when={!props.thumbnail && tempogram()}>
         {(tempo) => (
           <>
             {/* The tempogram's own legend names the curve and the chosen rate (M36). */}
@@ -335,7 +354,9 @@ export default function RhythmView(props: {
           </>
         )}
       </Show>
-      <ReframeMenu target={menu()} onClose={() => setMenu(null)} tool={props.id} />
+      <Show when={!props.thumbnail}>
+        <ReframeMenu target={menu()} onClose={() => setMenu(null)} tool={props.id} />
+      </Show>
     </div>
   );
 }

@@ -11,4 +11,8 @@ requests: number,
 /**
  * Tool calls the model made.
  */
-toolCalls: number, };
+toolCalls: number, 
+/**
+ * Tokens in the most recent completion call (the current context size).
+ */
+contextTokens: number, };

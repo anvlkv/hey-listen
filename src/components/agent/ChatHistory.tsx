@@ -3,19 +3,18 @@ import Button from "../Button";
 import Icon from "../Icon";
 import ScrollArea from "../ScrollArea";
 import Tooltip from "../Tooltip";
+import { formatCompactCount } from "../../lib/format";
 import { useNsT } from "../../lib/i18nT";
-import { showTab } from "../../state/activityBar";
 import {
   agentActiveId,
   agentRunningId,
   agentSessions,
   agentSessionsError,
   deleteAgentSession,
-  newAgentSession,
   selectAgentSession,
 } from "../../state/agent";
 
-/** A compact timestamp for the session list. */
+/** A compact timestamp for a history row. */
 function formatUpdated(ms: number): string {
   if (!ms) return "";
   return new Intl.DateTimeFormat(undefined, {
@@ -27,41 +26,22 @@ function formatUpdated(ms: number): string {
 }
 
 /**
- * The **Sessions** sidebar (M49.F): the global conversation list, newest activity
- * first. Selecting a row opens its transcript in Chat; the row's delete action removes
- * the session and its history (disabled while that session is running).
+ * The Chat sidebar's **History** view (M49 follow-up): the global conversation list,
+ * newest activity first, reached by the back button in front of the chat title. Each
+ * row carries the focused Hey Listen project (name + path) it last ran against.
  */
-export default function SessionsPanel() {
+export default function ChatHistory(props: { onOpen: () => void }) {
   const t = useNsT("projects");
 
   async function open(id: string) {
     await selectAgentSession(id);
-    showTab("chat");
+    props.onOpen();
   }
 
   return (
-    <div class="agent-sessions" data-testid="agent.sessions">
-      <div class="agent-header">
-        <span class="agent-title">{t("agent.sessions")}</span>
-        <span class="annotations-count" data-testid="agent.sessions.count">
-          {agentSessions().length}
-        </span>
-        <div class="agent-header-actions">
-          <Tooltip label={t("agent.newSession")}>
-            <Button
-              class="annotation-icon"
-              data-testid="agent.sessions.new"
-              aria-label={t("agent.newSessionAria")}
-              onClick={() => void newAgentSession()}
-            >
-              <Icon name="plus" />
-            </Button>
-          </Tooltip>
-        </div>
-      </div>
-
+    <div class="agent-sessions" data-testid="agent.history">
       <Show when={agentSessionsError()}>
-        <div class="agent-error" data-testid="agent.sessions.error">
+        <div class="agent-error" data-testid="agent.history.error">
           {agentSessionsError()}
         </div>
       </Show>
@@ -69,7 +49,7 @@ export default function SessionsPanel() {
       <Show
         when={agentSessions().length > 0}
         fallback={
-          <div class="agent-empty" data-testid="agent.sessions.empty">
+          <div class="agent-empty" data-testid="agent.history.empty">
             {t("agent.noSessions")}
           </div>
         }
@@ -90,13 +70,29 @@ export default function SessionsPanel() {
                     onClick={() => void open(session.id)}
                   >
                     <span class="agent-session-title">{session.title || t("agent.untitled")}</span>
+                    <Show when={session.projectName || session.projectPath}>
+                      <span class="agent-session-project" data-testid="agent.session.project">
+                        <span class="agent-session-project-name">
+                          {session.projectName || t("agent.untitledProject")}
+                        </span>
+                        <Show when={session.projectPath}>
+                          <span class="agent-session-project-path" title={session.projectPath!}>
+                            {session.projectPath}
+                          </span>
+                        </Show>
+                      </span>
+                    </Show>
                     <span class="agent-session-meta">
                       <Show when={agentRunningId() === session.id}>
                         <span class="agent-session-running">{t("agent.working")}</span>
                       </Show>
                       <span>{formatUpdated(session.updatedMs)}</span>
                       <span>{t("agent.messageCount", { count: session.messageCount })}</span>
-                      <span>{t("agent.tokenCount", { count: session.usage.totalTokens })}</span>
+                      <span>
+                        {t("agent.tokenCount", {
+                          count: formatCompactCount(session.usage.totalTokens),
+                        })}
+                      </span>
                     </span>
                   </button>
                   <Tooltip label={t("agent.deleteSession")}>

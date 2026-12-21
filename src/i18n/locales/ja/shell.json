@@ -13,8 +13,7 @@
     "sources": "出典",
     "export": "エクスポート",
     "matches": "{{count}} の一致",
-    "chat": "Chat",
-    "sessions": "Sessions"
+    "chat": "Chat"
   },
   "sidebar": {
     "searchPlaceholder": "検索アナライザー…",

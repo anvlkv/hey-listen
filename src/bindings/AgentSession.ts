@@ -8,4 +8,12 @@ export type AgentSession = { id: string,
 /**
  * Derived from the first user message; empty until the first turn.
  */
-title: string, createdMs: number, updatedMs: number, messageCount: number, usage: AgentUsage, };
+title: string, createdMs: number, updatedMs: number, messageCount: number, usage: AgentUsage, 
+/**
+ * The focused project's name when the session last ran.
+ */
+projectName: string | null, 
+/**
+ * The focused project's file path, when it has been saved.
+ */
+projectPath: string | null, };

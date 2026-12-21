@@ -349,6 +349,18 @@ The `e2e` Cargo feature also enables Rig's `test-utils` feature and two e2e-only
 models (`e2e-mock`, `e2e-mock-error`) in `agent/model.rs`; `e2e/specs/v-agent.spec.ts`
 drives the real Chat/Sessions UI and agent loop over them without a key or network.
 
+The UI follow-up keeps the transcript borderless with left/right message alignment and
+collapsed reasoning/tool rows, shows context remaining and compact counts, moves history
+behind a back button (history rows name the focused project), adds the composer's model
+and thinking-effort pickers, and constrains the activity bar's minimum height. A
+`run_analysis` result with `includeData` renders through the **existing** analyzer charts
+via `VisualizerBody` rather than a bespoke plot: `parseAnalyzerChart` maps the result's
+tool id to its `VisualizerKind` (adapting loudness/masking to the series/spectrum guards)
+and the chart components take a `thumbnail` prop that hides axes, legends, readouts and
+zoom chrome while keeping the plot. `agent/thinking.rs` owns the effort vocabulary and
+per-model options (`AgentConfig.thinking`), and `AgentUsage.contextTokens` carries the
+latest context load for the remaining-token readout.
+
 ## M49.G — Docs
 
 - Agent reference (`docs/manual/…`/README) and the `audio-analysis` skill's `mcp.md` gain a

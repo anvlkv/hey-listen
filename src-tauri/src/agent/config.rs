@@ -12,6 +12,7 @@ use tauri_plugin_store::StoreExt;
 
 use super::models::capabilities;
 use super::provider::AgentProvider;
+use super::thinking::{self, AgentThinking};
 
 /// The store file holding the agent configuration (separate from the MCP settings and
 /// their runtime advertisement).
@@ -24,6 +25,7 @@ const KEY_AUDIO_INPUT: &str = "audioInput";
 const KEY_AUDIO_OUTPUT: &str = "audioOutput";
 const KEY_FOLLOW: &str = "follow";
 const KEY_WORKSPACE: &str = "workspace";
+const KEY_THINKING: &str = "thinking";
 
 /// The persisted agent configuration (everything that is not a secret).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ts_rs::TS)]
@@ -45,6 +47,12 @@ pub struct AgentConfig {
     /// The directory the built-in agent is sandboxed to: it may read and write files
     /// only here (exports, saved projects, graph/script files). `None` = no file access.
     pub workspace: Option<String>,
+    /// Selected reasoning effort, normalized to the model's supported options.
+    pub thinking: AgentThinking,
+    /// Derived: effort options the selected model supports (empty = no reasoning knob).
+    pub thinking_options: Vec<AgentThinking>,
+    /// Derived: the selected model's context window, when the catalog knows it.
+    pub context_window: Option<u32>,
 }
 
 impl Default for AgentConfig {
@@ -57,6 +65,9 @@ impl Default for AgentConfig {
             audio_output: false,
             follow: true,
             workspace: None,
+            thinking: AgentThinking::Off,
+            thinking_options: Vec::new(),
+            context_window: None,
         }
     }
 }
@@ -76,6 +87,10 @@ impl AgentConfig {
         let caps = capabilities(self.provider, &self.model);
         self.audio_input = caps.audio_input;
         self.audio_output = caps.audio_output;
+        self.context_window = caps.context_window;
+        self.thinking_options = caps.thinking_options;
+        self.thinking =
+            thinking::normalize(self.thinking, &self.thinking_options, caps.thinking_default);
         self
     }
 }
@@ -109,6 +124,14 @@ pub fn read<R: Runtime>(app: &AppHandle<R>) -> AgentConfig {
     let workspace = store
         .get(KEY_WORKSPACE)
         .and_then(|value| value.as_str().map(str::to_string));
+    let thinking = store
+        .get(KEY_THINKING)
+        .and_then(|value| {
+            value
+                .as_str()
+                .and_then(|id| id.parse::<AgentThinking>().ok())
+        })
+        .unwrap_or(default.thinking);
     AgentConfig {
         provider,
         model,
@@ -117,6 +140,9 @@ pub fn read<R: Runtime>(app: &AppHandle<R>) -> AgentConfig {
         audio_output: false,
         follow,
         workspace,
+        thinking,
+        thinking_options: Vec::new(),
+        context_window: None,
     }
     .normalized()
 }
@@ -133,6 +159,7 @@ pub fn write<R: Runtime>(app: &AppHandle<R>, config: &AgentConfig) {
     store.set(KEY_AUDIO_OUTPUT, json!(config.audio_output));
     store.set(KEY_FOLLOW, json!(config.follow));
     store.set(KEY_WORKSPACE, json!(config.workspace));
+    store.set(KEY_THINKING, json!(config.thinking));
     if let Err(err) = store.save() {
         log::warn!("could not persist the agent settings: {err}");
     }
@@ -152,6 +179,9 @@ mod tests {
         assert!(!config.audio_output);
         assert!(config.follow);
         assert_eq!(config.workspace, None);
+        assert_eq!(config.thinking, AgentThinking::Off);
+        assert!(config.thinking_options.is_empty());
+        assert_eq!(config.context_window, None);
     }
 
     #[test]
@@ -164,6 +194,9 @@ mod tests {
             audio_output: true,
             follow: false,
             workspace: Some("  /tmp/agent-out  ".into()),
+            thinking: AgentThinking::High,
+            thinking_options: Vec::new(),
+            context_window: None,
         }
         .normalized();
         assert_eq!(config.model, "gemini-2.5-flash");
@@ -171,6 +204,11 @@ mod tests {
         assert_eq!(config.workspace.as_deref(), Some("/tmp/agent-out"));
         assert!(config.audio_input, "derived from the catalog");
         assert!(!config.audio_output, "hand-set flags are replaced");
+        assert!(config.context_window.is_some());
+        assert!(
+            config.thinking_options.contains(&config.thinking),
+            "the selection is normalized to the model's options"
+        );
     }
 
     #[test]
@@ -183,6 +221,9 @@ mod tests {
             audio_output: true,
             follow: false,
             workspace: None,
+            thinking: AgentThinking::Off,
+            thinking_options: Vec::new(),
+            context_window: None,
         };
         let json = serde_json::to_string(&config).expect("serialize");
         assert!(

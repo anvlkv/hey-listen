@@ -519,7 +519,21 @@
     "requests": "Requests",
     "working": "Working…",
     "reasoning": "Reasoning",
-    "result": "Result",
-    "stopped": "Stopped."
+    "stopped": "Stopped.",
+    "history": "History",
+    "backToChat": "Back to chat",
+    "ok": "OK",
+    "failed": "Failed",
+    "untitledProject": "Untitled project",
+    "context": "Context",
+    "contextLeft": "{{value}} left",
+    "thinking": "Thinking",
+    "thinkingOff": "Off",
+    "thinkingMinimal": "Minimal",
+    "thinkingLow": "Low",
+    "thinkingMedium": "Medium",
+    "thinkingHigh": "High",
+    "thinkingXHigh": "Extra high",
+    "thinkingMax": "Max"
   }
 }

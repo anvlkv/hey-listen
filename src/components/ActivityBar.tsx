@@ -107,19 +107,6 @@ export default function ActivityBar() {
               <Icon name="comments" />
             </button>
           </Tooltip>
-          <Tooltip label={t("activity.sessions")} placement="right">
-            <button
-              type="button"
-              class="activitybar-item"
-              data-testid="activity.tab.sessions"
-              classList={{ "activitybar-item-active": isActive("sessions") }}
-              aria-label={t("activity.sessions")}
-              aria-pressed={isActive("sessions")}
-              onClick={() => selectTab("sessions")}
-            >
-              <Icon name="clock-rotate-left" />
-            </button>
-          </Tooltip>
         </div>
       </Show>
 

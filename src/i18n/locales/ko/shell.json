@@ -13,8 +13,7 @@
     "sources": "출처",
     "export": "내보내기",
     "matches": "{{count}} 매칭",
-    "chat": "Chat",
-    "sessions": "Sessions"
+    "chat": "Chat"
   },
   "sidebar": {
     "searchPlaceholder": "검색 분석기…",

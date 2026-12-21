@@ -9,10 +9,10 @@ import type { AnalyzerSection } from "./analyzer/types";
  *
  * Use the guards below to narrow the union; they are the one place it is interpreted.
  */
-export type ActivityTab = AnalyzerSection | "graph" | "sources" | "export" | "chat" | "sessions";
+export type ActivityTab = AnalyzerSection | "graph" | "sources" | "export" | "chat";
 
 /** The tabs that are not analyzer sections. */
-const UTILITY_TABS: readonly ActivityTab[] = ["graph", "sources", "export", "chat", "sessions"];
+const UTILITY_TABS: readonly ActivityTab[] = ["graph", "sources", "export", "chat"];
 
 /** Whether `tab` is an analyzer section (the only tabs the search box filters). */
 export function isAnalyzerTab(tab: ActivityTab): tab is AnalyzerSection {
@@ -29,9 +29,9 @@ export function isSourcesTab(tab: ActivityTab): tab is "sources" {
   return tab === "sources";
 }
 
-/** Whether `tab` is one of the agent-mode rails (Chat or Sessions). */
-export function isAgentTab(tab: ActivityTab): tab is "chat" | "sessions" {
-  return tab === "chat" || tab === "sessions";
+/** Whether `tab` is the agent-mode Chat rail. */
+export function isAgentTab(tab: ActivityTab): tab is "chat" {
+  return tab === "chat";
 }
 
 /**

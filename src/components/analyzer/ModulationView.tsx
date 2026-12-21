@@ -62,6 +62,8 @@ function peakMarksOf(peaks: { rateHz: number }[], color: string, dash: number[])
 export default function ModulationView(props: {
   id: AnalyzerId;
   analysis: AnalysisHandle<AnyAnalysisResult>;
+  /** Render as a compact thumbnail: spectra only, no readouts, legend or chrome. */
+  thumbnail?: boolean;
 }) {
   const t = useAnalyzerT();
   const result = () => props.analysis.result() as ModulationResult | null;
@@ -120,96 +122,105 @@ export default function ModulationView(props: {
     <Show when={result()} fallback={<NoAudioState />}>
       {(value) => (
         <div class="analyzer-chart" data-testid="modulation.chart">
-          <div class="analyzer-readouts">
-            <Readout
-              label={t("readout.amTopRate")}
-              value={topAm() == null ? "—" : formatRate(topAm()!)}
-              title="Strongest amplitude-modulation rate"
-            />
-            <Readout
-              label={t("readout.amDepth")}
-              value={percent(value().amDepth)}
-              title="(max − min) / (max + min) of the linear amplitude envelope"
-            />
-            <Readout
-              label={t("readout.amPeakTrough")}
-              value={readout(value().amPeakToTroughDb, "dB")}
-              title="Range of the frame-RMS envelope over the window"
-            />
-            <Readout
-              label={t("readout.fmTopRate")}
-              value={topFm() == null ? "—" : formatRate(topFm()!)}
-              title="Strongest pitch-modulation rate in the longest voiced run"
-            />
-            <Readout
-              label={t("readout.fmPeakPeak")}
-              value={readout(value().fmPeakToPeakCents, "¢", 0)}
-              title="Peak-to-peak depth of the detrended pitch track, in cents"
-            />
-            <Readout
-              label={t("readout.fmStd")}
-              value={readout(value().fmStdCents, "¢", 0)}
-              title="Standard deviation of the detrended pitch track, in cents"
-            />
-            <Readout
-              label={t("readout.fmRun")}
-              value={
-                value().fmRunStartSecs == null
-                  ? "—"
-                  : `${value().fmRunStartSecs!.toFixed(2)}–${value().fmRunEndSecs!.toFixed(2)} s`
-              }
-              title="The voiced run the FM spectrum was measured over (source seconds)"
-            />
-            <Readout
-              label={t("readout.voiced")}
-              value={`${(value().voicedFraction * 100).toFixed(0)}%`}
-              title="Share of the window's pitch frames the detector found voiced"
-            />
-            <Readout
-              label={t("readout.range")}
-              value={`${formatRate(value().effectiveModMinHz)} – ${formatRate(
-                value().effectiveModMaxHz,
-              )}`}
-              title="The modulation rates actually analysed after the anti-alias clamp"
-            />
-          </div>
+          <Show when={!props.thumbnail}>
+            <div class="analyzer-readouts">
+              <Readout
+                label={t("readout.amTopRate")}
+                value={topAm() == null ? "—" : formatRate(topAm()!)}
+                title="Strongest amplitude-modulation rate"
+              />
+              <Readout
+                label={t("readout.amDepth")}
+                value={percent(value().amDepth)}
+                title="(max − min) / (max + min) of the linear amplitude envelope"
+              />
+              <Readout
+                label={t("readout.amPeakTrough")}
+                value={readout(value().amPeakToTroughDb, "dB")}
+                title="Range of the frame-RMS envelope over the window"
+              />
+              <Readout
+                label={t("readout.fmTopRate")}
+                value={topFm() == null ? "—" : formatRate(topFm()!)}
+                title="Strongest pitch-modulation rate in the longest voiced run"
+              />
+              <Readout
+                label={t("readout.fmPeakPeak")}
+                value={readout(value().fmPeakToPeakCents, "¢", 0)}
+                title="Peak-to-peak depth of the detrended pitch track, in cents"
+              />
+              <Readout
+                label={t("readout.fmStd")}
+                value={readout(value().fmStdCents, "¢", 0)}
+                title="Standard deviation of the detrended pitch track, in cents"
+              />
+              <Readout
+                label={t("readout.fmRun")}
+                value={
+                  value().fmRunStartSecs == null
+                    ? "—"
+                    : `${value().fmRunStartSecs!.toFixed(2)}–${value().fmRunEndSecs!.toFixed(2)} s`
+                }
+                title="The voiced run the FM spectrum was measured over (source seconds)"
+              />
+              <Readout
+                label={t("readout.voiced")}
+                value={`${(value().voicedFraction * 100).toFixed(0)}%`}
+                title="Share of the window's pitch frames the detector found voiced"
+              />
+              <Readout
+                label={t("readout.range")}
+                value={`${formatRate(value().effectiveModMinHz)} – ${formatRate(
+                  value().effectiveModMaxHz,
+                )}`}
+                title="The modulation rates actually analysed after the anti-alias clamp"
+              />
+            </div>
+          </Show>
 
-          <Show when={value().notes.length > 0}>
+          <Show when={!props.thumbnail && value().notes.length > 0}>
             <ModulationNotes notes={value().notes} />
           </Show>
 
-          <ChartLegend
-            entries={[
-              { label: t("modulation.legendAm"), color: chartTheme().series },
-              { label: t("modulation.legendFm"), color: chartTheme().seriesMax },
-              ...(value().amPeaks.length
-                ? [
-                    {
-                      label: t("modulation.legendAmPeak"),
-                      color: chartTheme().series,
-                      kind: "dashed" as const,
-                    },
-                  ]
-                : []),
-              ...(value().fmPeaks.length
-                ? [
-                    {
-                      label: t("modulation.legendFmPeak"),
-                      color: chartTheme().seriesMax,
-                      kind: "dashed" as const,
-                    },
-                  ]
-                : []),
-              {
-                label: t("modulation.legendBand"),
-                color: chartTheme().grid,
-                kind: "fill" as const,
-              },
-            ]}
-            note={t("modulation.legendNote")}
-          />
+          <Show when={!props.thumbnail}>
+            <ChartLegend
+              entries={[
+                { label: t("modulation.legendAm"), color: chartTheme().series },
+                { label: t("modulation.legendFm"), color: chartTheme().seriesMax },
+                ...(value().amPeaks.length
+                  ? [
+                      {
+                        label: t("modulation.legendAmPeak"),
+                        color: chartTheme().series,
+                        kind: "dashed" as const,
+                      },
+                    ]
+                  : []),
+                ...(value().fmPeaks.length
+                  ? [
+                      {
+                        label: t("modulation.legendFmPeak"),
+                        color: chartTheme().seriesMax,
+                        kind: "dashed" as const,
+                      },
+                    ]
+                  : []),
+                {
+                  label: t("modulation.legendBand"),
+                  color: chartTheme().grid,
+                  kind: "fill" as const,
+                },
+              ]}
+              note={t("modulation.legendNote")}
+            />
+          </Show>
 
-          <UplotChartPlot zoom={zoom} label={rangeLabel()} onWheel={zoom.wheel}>
+          <UplotChartPlot
+            zoom={zoom}
+            label={rangeLabel()}
+            onWheel={zoom.wheel}
+            thumbnail={props.thumbnail}
+          >
             <Show
               when={plottable()}
               fallback={<div class="analyzer-empty">{t("modulation.empty")}</div>}
@@ -218,14 +229,18 @@ export default function ModulationView(props: {
                 <SolidUplot
                   autoResize
                   pluginBus={analyzerBus}
-                  plugins={[
-                    cursor(),
-                    tooltip(ModulationTooltip),
-                    mirrorCursor(MOD_GROUP),
-                    syncView(MOD_GROUP),
-                    verticalRegions(regions),
-                    verticalMarks(peakMarks),
-                  ]}
+                  plugins={
+                    props.thumbnail
+                      ? []
+                      : [
+                          cursor(),
+                          tooltip(ModulationTooltip),
+                          mirrorCursor(MOD_GROUP),
+                          syncView(MOD_GROUP),
+                          verticalRegions(regions),
+                          verticalMarks(peakMarks),
+                        ]
+                  }
                   onCreate={zoom.onReady}
                   data={data()}
                   series={[
@@ -249,27 +264,31 @@ export default function ModulationView(props: {
                     x: { time: false },
                     y: { range: () => MOD_Y_RANGE },
                   }}
-                  axes={[
-                    {
-                      ...chartAxisStyle(),
-                      label: t("modulation.rateAxis"),
-                      size: X_AXIS_SIZE,
-                      space: FREQ_AXIS_SPACE,
-                      values: rateAxisValues,
-                    },
-                    {
-                      ...chartAxisStyle(),
-                      label: t("modulation.levelAxis"),
-                      size: Y_AXIS_SIZE,
-                      space: Y_AXIS_SPACE,
-                    },
-                  ]}
+                  axes={
+                    props.thumbnail
+                      ? []
+                      : [
+                          {
+                            ...chartAxisStyle(),
+                            label: t("modulation.rateAxis"),
+                            size: X_AXIS_SIZE,
+                            space: FREQ_AXIS_SPACE,
+                            values: rateAxisValues,
+                          },
+                          {
+                            ...chartAxisStyle(),
+                            label: t("modulation.levelAxis"),
+                            size: Y_AXIS_SIZE,
+                            space: Y_AXIS_SPACE,
+                          },
+                        ]
+                  }
                 />
               </Show>
             </Show>
           </UplotChartPlot>
 
-          <Show when={value().fmDb.length === 0}>
+          <Show when={!props.thumbnail && value().fmDb.length === 0}>
             <div class="analyzer-hint">
               <Show
                 when={value().fmRunStartSecs == null}

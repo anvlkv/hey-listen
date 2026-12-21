@@ -12,6 +12,7 @@ use futures::channel::oneshot;
 use futures::future::Either;
 use futures::{pin_mut, StreamExt};
 use rig::agent::{Agent, AgentBuilder, MultiTurnStreamItem, PromptResponse, StreamingResult};
+use rig::completion::Reasoning;
 use rig::operation::Completion;
 use rig::streaming::{Item, StreamEvent};
 use rig::DynModel;
@@ -148,9 +149,17 @@ async fn execute(
         .ok_or_else(|| "no project window is open — open a project first".to_string())?;
     let dispatch: Arc<dyn ToolDispatch> = Arc::new(app.clone());
     let state = context::read_state(dispatch.as_ref(), backend, Some(&target))?;
+    if let Err(err) = store.set_project(
+        session_id,
+        state["project"].get("name").and_then(Value::as_str),
+        state["project"].get("path").and_then(Value::as_str),
+    ) {
+        log::warn!("could not record the project on the agent session: {err}");
+    }
     let gate = ToolGate::from_state(&state, backend);
     let sandbox = Sandbox::new(config.workspace.as_deref())?;
     let preamble = prompt::preamble(&config, sandbox.root());
+    let thinking = model::reasoning_for(&config);
     let agent = build_agent(
         model,
         preamble,
@@ -160,6 +169,7 @@ async fn execute(
         Some(target),
         sandbox,
         store.clone(),
+        thinking,
     );
     let stream = agent
         .prompt(message)
@@ -185,17 +195,21 @@ pub(crate) fn build_agent<M: Into<DynModel<Completion>>>(
     target: Option<String>,
     sandbox: Sandbox,
     memory: FileMemory,
+    reasoning: Option<Reasoning>,
 ) -> Agent {
     let hook_target = target.clone();
     let dynamic_tools = tools::build(gate, dispatch.clone(), backend, target, sandbox);
-    AgentBuilder::new(model)
+    let mut builder = AgentBuilder::new(model)
         .name("hey-listen")
         .description("Hey Listen's built-in audio-analysis agent")
         .preamble(preamble)
         .dynamic_tools(dynamic_tools)
         .memory(memory)
-        .add_hook(LiveStateHook::new(dispatch, backend, hook_target))
-        .build()
+        .add_hook(LiveStateHook::new(dispatch, backend, hook_target));
+    if let Some(reasoning) = reasoning {
+        builder = builder.reasoning(reasoning);
+    }
+    builder.build()
 }
 
 /// Consume a run's stream, emitting events and persisting usage. Testable without Tauri.
@@ -290,6 +304,7 @@ fn final_usage(response: &PromptResponse, per_call: &AgentUsage) -> AgentUsage {
     }
     total.tool_calls = per_call.tool_calls;
     total.requests = total.requests.max(per_call.requests);
+    total.context_tokens = per_call.context_tokens;
     total
 }
 

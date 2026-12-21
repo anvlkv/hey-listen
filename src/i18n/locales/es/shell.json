@@ -13,8 +13,7 @@
     "sources": "Fuentes",
     "export": "Exportar",
     "matches": "Coincidencia con {{count}}",
-    "chat": "Chat",
-    "sessions": "Sessions"
+    "chat": "Chat"
   },
   "sidebar": {
     "searchPlaceholder": "Analizadores de búsqueda…",

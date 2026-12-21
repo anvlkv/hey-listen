@@ -45,35 +45,40 @@ import type { SecondaryTrack } from "./TimeSeriesChart";
  * fixed representative id; chart-image registration under that id is the known side
  * effect.
  */
-export default function VisualizerBody(props: { value: JsonValue; kind: VisualizerKind }) {
+export default function VisualizerBody(props: {
+  value: JsonValue;
+  kind: VisualizerKind;
+  /** Render a compact thumbnail: no axes, legends, readouts or zoom chrome. */
+  thumbnail?: boolean;
+}) {
   return (
     <Switch fallback={<ChartUnavailable />}>
       <Match when={props.kind === "series"}>
-        <SeriesVisualizer value={props.value} />
+        <SeriesVisualizer value={props.value} thumbnail={props.thumbnail} />
       </Match>
       <Match when={props.kind === "spectrum"}>
-        <SpectrumVisualizer value={props.value} />
+        <SpectrumVisualizer value={props.value} thumbnail={props.thumbnail} />
       </Match>
       <Match when={props.kind === "spectrogram"}>
-        <SpectrogramVisualizer value={props.value} />
+        <SpectrogramVisualizer value={props.value} thumbnail={props.thumbnail} />
       </Match>
       <Match when={props.kind === "matrix"}>
-        <MatrixVisualizer value={props.value} />
+        <MatrixVisualizer value={props.value} thumbnail={props.thumbnail} />
       </Match>
       <Match when={props.kind === "events"}>
-        <EventsVisualizer value={props.value} />
+        <EventsVisualizer value={props.value} thumbnail={props.thumbnail} />
       </Match>
       <Match when={props.kind === "notes"}>
-        <NotesVisualizer value={props.value} />
+        <NotesVisualizer value={props.value} thumbnail={props.thumbnail} />
       </Match>
       <Match when={props.kind === "modulation"}>
-        <ModulationVisualizer value={props.value} />
+        <ModulationVisualizer value={props.value} thumbnail={props.thumbnail} />
       </Match>
       <Match when={props.kind === "waveform"}>
-        <WaveformVisualizer value={props.value} />
+        <WaveformVisualizer value={props.value} thumbnail={props.thumbnail} />
       </Match>
       <Match when={props.kind === "scalar"}>
-        <ReadoutVisualizer value={props.value} />
+        <ReadoutVisualizer value={props.value} thumbnail={props.thumbnail} />
       </Match>
     </Switch>
   );
@@ -87,10 +92,10 @@ function formatNumber(value: number): string {
 }
 
 /** The scalar view: labelled readout cards from any shaped value. */
-function ReadoutVisualizer(props: { value: JsonValue }) {
+function ReadoutVisualizer(props: { value: JsonValue; thumbnail?: boolean }) {
   const rows = () => readoutRows(props.value);
   return (
-    <div class="analyzer-chart">
+    <div class="analyzer-chart" classList={{ "is-thumbnail": props.thumbnail }}>
       <div class="readout-cards">
         <For each={rows()}>
           {(row) => (
@@ -105,11 +110,13 @@ function ReadoutVisualizer(props: { value: JsonValue }) {
   );
 }
 
-function SeriesVisualizer(props: { value: JsonValue }) {
+function SeriesVisualizer(props: { value: JsonValue; thumbnail?: boolean }) {
   const plot = () => seriesPlot(props.value);
   return (
     <Show when={plot()} fallback={<ChartUnavailable />}>
-      {(data) => <TimePlot data={data()} yLabel="value" formatY={formatNumber} />}
+      {(data) => (
+        <TimePlot data={data()} yLabel="value" formatY={formatNumber} thumbnail={props.thumbnail} />
+      )}
     </Show>
   );
 }
@@ -128,11 +135,12 @@ function TimePlot(props: {
   yLabel: string;
   formatY: (value: number) => string;
   secondary?: SecondaryTrack;
+  thumbnail?: boolean;
 }) {
   const zoom = createUplotZoom("time");
   return (
     <div class="analyzer-chart">
-      <UplotChartPlot zoom={zoom} onWheel={zoom.wheel}>
+      <UplotChartPlot zoom={zoom} onWheel={zoom.wheel} thumbnail={props.thumbnail}>
         <TimeSeriesChart
           id={"frameRms" as AnalyzerId}
           zoom={zoom}
@@ -140,25 +148,27 @@ function TimePlot(props: {
           yLabel={props.yLabel}
           formatY={props.formatY}
           secondary={props.secondary}
+          thumbnail={props.thumbnail}
         />
       </UplotChartPlot>
     </div>
   );
 }
 
-function SpectrumVisualizer(props: { value: JsonValue }) {
+function SpectrumVisualizer(props: { value: JsonValue; thumbnail?: boolean }) {
   const plot = () => spectrumPlot(props.value);
   const zoom = createUplotZoom("freq");
   return (
     <Show when={plot()} fallback={<ChartUnavailable />}>
       {(data) => (
         <div class="analyzer-chart">
-          <UplotChartPlot zoom={zoom} onWheel={zoom.wheel}>
+          <UplotChartPlot zoom={zoom} onWheel={zoom.wheel} thumbnail={props.thumbnail}>
             <FrequencyChart
               zoom={zoom}
               data={[data().freqs, data().magDb]}
               series={[{ label: "magnitude", stroke: chartTheme().series, width: 1 }]}
               yWindow={90}
+              thumbnail={props.thumbnail}
             />
           </UplotChartPlot>
         </div>
@@ -167,20 +177,20 @@ function SpectrumVisualizer(props: { value: JsonValue }) {
   );
 }
 
-function SpectrogramVisualizer(props: { value: JsonValue }) {
+function SpectrogramVisualizer(props: { value: JsonValue; thumbnail?: boolean }) {
   const matrix = () => spectrogramMatrix(props.value);
   return (
     <Show when={matrix()} fallback={<ChartUnavailable />}>
-      {(result) => <MatrixAdapter result={() => result()} />}
+      {(result) => <MatrixAdapter result={() => result()} thumbnail={props.thumbnail} />}
     </Show>
   );
 }
 
-function MatrixVisualizer(props: { value: JsonValue }) {
+function MatrixVisualizer(props: { value: JsonValue; thumbnail?: boolean }) {
   const matrix = () => matrixResult(props.value);
   return (
     <Show when={matrix()} fallback={<ChartUnavailable />}>
-      {(result) => <MatrixAdapter result={() => result()} />}
+      {(result) => <MatrixAdapter result={() => result()} thumbnail={props.thumbnail} />}
     </Show>
   );
 }
@@ -198,59 +208,100 @@ function staticHandle(result: () => unknown): AnalysisHandle<AnyAnalysisResult> 
 }
 
 /** `MatrixView` with a reactive synthetic handle over the sink value. */
-function MatrixAdapter(props: { result: () => NonNullable<ReturnType<typeof matrixResult>> }) {
-  return <MatrixView id={"melSpectrogram" as AnalyzerId} analysis={staticHandle(props.result)} />;
+function MatrixAdapter(props: {
+  result: () => NonNullable<ReturnType<typeof matrixResult>>;
+  thumbnail?: boolean;
+}) {
+  return (
+    <MatrixView
+      id={"melSpectrogram" as AnalyzerId}
+      analysis={staticHandle(props.result)}
+      thumbnail={props.thumbnail}
+    />
+  );
 }
 
-function EventsVisualizer(props: { value: JsonValue }) {
+function EventsVisualizer(props: { value: JsonValue; thumbnail?: boolean }) {
   const result = () => rhythmResult(props.value);
   return (
     <Show
       when={result()}
       fallback={
         <Show when={rhythmPlot(props.value)} fallback={<ChartUnavailable />}>
-          {(data) => <TimePlot data={data()} yLabel="onset strength" formatY={formatNumber} />}
+          {(data) => (
+            <TimePlot
+              data={data()}
+              yLabel="onset strength"
+              formatY={formatNumber}
+              thumbnail={props.thumbnail}
+            />
+          )}
         </Show>
       }
     >
-      {(value) => <RhythmAdapter result={() => value()} />}
+      {(value) => <RhythmAdapter result={() => value()} thumbnail={props.thumbnail} />}
     </Show>
   );
 }
 
-function RhythmAdapter(props: { result: () => NonNullable<ReturnType<typeof rhythmResult>> }) {
-  return <RhythmView id={"tempo" as AnalyzerId} analysis={staticHandle(props.result)} />;
+function RhythmAdapter(props: {
+  result: () => NonNullable<ReturnType<typeof rhythmResult>>;
+  thumbnail?: boolean;
+}) {
+  return (
+    <RhythmView
+      id={"tempo" as AnalyzerId}
+      analysis={staticHandle(props.result)}
+      thumbnail={props.thumbnail}
+    />
+  );
 }
 
-function NotesVisualizer(props: { value: JsonValue }) {
+function NotesVisualizer(props: { value: JsonValue; thumbnail?: boolean }) {
   const result = () => noteMetricsResult(props.value);
   return (
     <Show when={result()} fallback={<ChartUnavailable />}>
-      {(value) => <NotesAdapter result={() => value()} />}
+      {(value) => <NotesAdapter result={() => value()} thumbnail={props.thumbnail} />}
     </Show>
   );
 }
 
-function NotesAdapter(props: { result: () => NonNullable<ReturnType<typeof noteMetricsResult>> }) {
-  return <NoteMetricsView id={"noteMetrics" as AnalyzerId} analysis={staticHandle(props.result)} />;
+function NotesAdapter(props: {
+  result: () => NonNullable<ReturnType<typeof noteMetricsResult>>;
+  thumbnail?: boolean;
+}) {
+  return (
+    <NoteMetricsView
+      id={"noteMetrics" as AnalyzerId}
+      analysis={staticHandle(props.result)}
+      thumbnail={props.thumbnail}
+    />
+  );
 }
 
-function ModulationVisualizer(props: { value: JsonValue }) {
+function ModulationVisualizer(props: { value: JsonValue; thumbnail?: boolean }) {
   const result = () => modulationResult(props.value);
   return (
     <Show when={result()} fallback={<ChartUnavailable />}>
-      {(value) => <ModulationAdapter result={() => value()} />}
+      {(value) => <ModulationAdapter result={() => value()} thumbnail={props.thumbnail} />}
     </Show>
   );
 }
 
 function ModulationAdapter(props: {
   result: () => NonNullable<ReturnType<typeof modulationResult>>;
+  thumbnail?: boolean;
 }) {
-  return <ModulationView id={"modulation" as AnalyzerId} analysis={staticHandle(props.result)} />;
+  return (
+    <ModulationView
+      id={"modulation" as AnalyzerId}
+      analysis={staticHandle(props.result)}
+      thumbnail={props.thumbnail}
+    />
+  );
 }
 
-function WaveformVisualizer(props: { value: JsonValue }) {
+function WaveformVisualizer(props: { value: JsonValue; thumbnail?: boolean }) {
   const plot = () => waveformPlot(props.value);
   return (
     <Show when={plot()} fallback={<ChartUnavailable />}>
@@ -259,6 +310,7 @@ function WaveformVisualizer(props: { value: JsonValue }) {
           data={{ times: data().times, values: data().max }}
           yLabel="amplitude"
           formatY={formatNumber}
+          thumbnail={props.thumbnail}
           secondary={{
             label: "min",
             values: data().min,

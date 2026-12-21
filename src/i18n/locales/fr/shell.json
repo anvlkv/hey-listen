@@ -13,8 +13,7 @@
     "sources": "Sources",
     "export": "Exporter",
     "matches": "Correspondance {{count}}",
-    "chat": "Chat",
-    "sessions": "Sessions"
+    "chat": "Chat"
   },
   "sidebar": {
     "searchPlaceholder": "Analyseurs de recherche…",

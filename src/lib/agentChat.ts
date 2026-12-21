@@ -1,6 +1,27 @@
 import type { AgentEventKind } from "../bindings/AgentEventKind";
 import type { AgentTranscriptItem } from "../bindings/AgentTranscriptItem";
+import type { VisualizerKind } from "../bindings/VisualizerKind";
 import type { JsonValue } from "../bindings/serde_json/JsonValue";
+import { analyzerById, isAnalyzerId } from "../state/analyzer/lookup";
+import type { AnalyzerId, AnalyzerView } from "../state/analyzer/types";
+import {
+  matrixResult,
+  modulationResult,
+  noteMetricsResult,
+  rhythmResult,
+  seriesPlot,
+  spectrogramMatrix,
+  spectrumPlot,
+  waveformPlot,
+} from "./analysisGraph/visualizerValue";
+
+/** A `run_analysis` result rendered by the shared analyzer charts (M49.F follow-up). */
+export type AgentAnalyzerChart = {
+  tool: AnalyzerId;
+  kind: VisualizerKind;
+  value: JsonValue;
+  summary: string;
+};
 
 /**
  * The Chat sidebar's pure transcript model (M49.F).
@@ -137,4 +158,95 @@ export function titleFromMessage(message: string, max = 60): string {
   const collapsed = message.split(/\s+/).filter(Boolean).join(" ");
   if (collapsed.length <= max) return collapsed;
   return `${collapsed.slice(0, max)}…`;
+}
+
+/** Exhaustive over `AnalyzerView`, so a new view kind must map to a chart kind. */
+const VIEW_KIND: Record<AnalyzerView["kind"], VisualizerKind> = {
+  waveform: "waveform",
+  spectrum: "spectrum",
+  spectrogram: "spectrogram",
+  matrix: "matrix",
+  series: "series",
+  readouts: "scalar",
+  rhythm: "events",
+  noteMetrics: "notes",
+  modulation: "modulation",
+  loudness: "series",
+  masking: "spectrum",
+};
+
+function asRecord(value: unknown): Record<string, JsonValue> | null {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    ? (value as Record<string, JsonValue>)
+    : null;
+}
+
+/**
+ * Adapt a result whose field names differ from the visualizer guard's shape into one
+ * the shared chart understands (loudness → series, masking → spectrum).
+ */
+function chartValue(viewKind: AnalyzerView["kind"], result: Record<string, JsonValue>): JsonValue {
+  if (viewKind === "loudness") {
+    return { times: result.times ?? [], values: result.loudnessSone ?? [] };
+  }
+  if (viewKind === "masking") {
+    return { freqs: result.freqs ?? [], magDb: result.spectrumDb ?? [] };
+  }
+  return result;
+}
+
+function chartable(kind: VisualizerKind, value: JsonValue): boolean {
+  switch (kind) {
+    case "series":
+      return seriesPlot(value) !== null;
+    case "spectrum":
+      return spectrumPlot(value) !== null;
+    case "waveform":
+      return waveformPlot(value) !== null;
+    case "spectrogram":
+      return spectrogramMatrix(value) !== null;
+    case "matrix":
+      return matrixResult(value) !== null;
+    case "events":
+      return rhythmResult(value) !== null;
+    case "notes":
+      return noteMetricsResult(value) !== null;
+    case "modulation":
+      return modulationResult(value) !== null;
+    case "scalar":
+      return true;
+  }
+}
+
+/**
+ * Extract a chartable analyzer result from a `run_analysis` tool result's JSON text
+ * (`includeData` / full shape). Returns `null` for non-JSON, compact/summary results
+ * without arrays, and unknown tools, so callers can fall back to the raw result row.
+ */
+export function parseAnalyzerChart(resultText: string): AgentAnalyzerChart | null {
+  if (!resultText.trim().startsWith("{")) return null;
+  let envelope: unknown;
+  try {
+    envelope = JSON.parse(resultText);
+  } catch {
+    return null;
+  }
+  const record = asRecord(envelope);
+  if (!record) return null;
+  const result = asRecord(record.result ?? record);
+  if (!result) return null;
+  const tool = result.tool;
+  if (typeof tool !== "string" || !isAnalyzerId(tool)) return null;
+  const viewKind = analyzerById(tool).view.kind;
+  const kind = VIEW_KIND[viewKind];
+  const value = chartValue(viewKind, result);
+  if (!chartable(kind, value)) return null;
+  const summaryRecord = asRecord(record.summary);
+  const summary =
+    summaryRecord && typeof summaryRecord.text === "string"
+      ? summaryRecord.text
+      : typeof record.text === "string"
+        ? record.text
+        : "";
+  return { tool, kind, value, summary };
 }

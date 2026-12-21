@@ -69,6 +69,7 @@ fn usage_accumulates_across_runs() {
         total_tokens: 14,
         requests: 1,
         tool_calls: 1,
+        context_tokens: 14,
     };
     memory.add_usage("session-1", &first).expect("add");
     let updated = memory.ensure_session("session-1").expect("reload").usage;
@@ -80,6 +81,24 @@ fn usage_accumulates_across_runs() {
     let total = memory.ensure_session("session-1").expect("reload").usage;
     assert_eq!(total.total_tokens, 28);
     assert_eq!(total.requests, 2);
+    assert_eq!(total.context_tokens, 14, "latest context kept, not summed");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_session_records_its_focused_project() {
+    let dir = temp_dir();
+    let memory = FileMemory::at(&dir);
+    memory.ensure_session("session-project").expect("ensure");
+    let updated = memory
+        .set_project("session-project", Some("Bird call"), Some("/tmp/bird.heyl"))
+        .expect("set project");
+    assert_eq!(updated.project_name.as_deref(), Some("Bird call"));
+    assert_eq!(updated.project_path.as_deref(), Some("/tmp/bird.heyl"));
+    let reopened = FileMemory::at(&dir);
+    let listed = reopened.list_sessions().expect("list");
+    assert_eq!(listed[0].project_name.as_deref(), Some("Bird call"));
+    assert_eq!(listed[0].project_path.as_deref(), Some("/tmp/bird.heyl"));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

@@ -76,6 +76,8 @@ function clampView(next: View, result: MatrixResult): View {
 export default function MatrixView(props: {
   id: AnalyzerId;
   analysis: AnalysisHandle<AnyAnalysisResult>;
+  /** Render as a compact thumbnail: heatmap only, no readouts, labels or chrome. */
+  thumbnail?: boolean;
 }) {
   const t = useAnalyzerT();
   const config = () => analyzerById(props.id).view as MatrixViewConfig;
@@ -202,6 +204,7 @@ export default function MatrixView(props: {
     blitHeatmap(ctx, off, sx, 0, sw, value.bins, box);
 
     if (config().noteGrid) drawNoteGrid(ctx, value, box);
+    if (props.thumbnail) return;
     drawBands(ctx, value, box);
     drawTimeAxis(ctx, v, box);
     drawHoverCross(ctx, box, chart.hover());
@@ -284,58 +287,76 @@ export default function MatrixView(props: {
 
   return (
     <div class="analyzer-chart">
-      <div class="analyzer-readouts">
-        {/* Every entry is rendered upfront (with a placeholder) so the bar has a
+      <Show when={!props.thumbnail}>
+        <div class="analyzer-readouts">
+          {/* Every entry is rendered upfront (with a placeholder) so the bar has a
             stable, reserved height instead of changing as the cursor moves. */}
-        <Readout
-          label={t("readout.time")}
-          value={chart.hover() ? `${chart.hover()!.time.toFixed(3)} s` : "—"}
-        />
-        <Readout label={yLabel()} value={chart.hover() ? bandLabel(chart.hover()!.band) : "—"} />
-        <Readout
-          label={t("readout.value")}
-          value={chart.hover() ? config().formatValue(chart.hover()!.value) : "—"}
-          title={valueLabel()}
-        />
-        <Readout
-          label={t("readout.grid")}
-          value={result() ? `${result()!.frames} × ${result()!.bins}` : "—"}
-        />
-        <Readout
-          label={t("readout.scale")}
-          value={
-            heatmap()
-              ? `${heatmap()!.formatter(heatmap()!.min)} … ${heatmap()!.formatter(heatmap()!.max)}`
-              : "—"
-          }
-          title={t("matrix.scaleTitle")}
-        />
-        <Readout
-          label={t("readout.rate")}
-          value={result() ? formatHz(result()!.sampleRate) : "—"}
-        />
-        <Show when={modelLabel()}>
-          {(model) => (
-            <Readout label={t("readout.model")} value={model()} title={t("matrix.modelTitle")} />
-          )}
-        </Show>
-        <Show when={result()?.unit}>
           <Readout
-            label={t("readout.calibration")}
-            value={calibrationLabel()}
-            title={t("matrix.calibrationTitle")}
+            label={t("readout.time")}
+            value={chart.hover() ? `${chart.hover()!.time.toFixed(3)} s` : "—"}
           />
-        </Show>
-      </div>
-      <div class="spectrogram-canvas" ref={chart.attachWrap} {...reveal.attach}>
+          <Readout label={yLabel()} value={chart.hover() ? bandLabel(chart.hover()!.band) : "—"} />
+          <Readout
+            label={t("readout.value")}
+            value={chart.hover() ? config().formatValue(chart.hover()!.value) : "—"}
+            title={valueLabel()}
+          />
+          <Readout
+            label={t("readout.grid")}
+            value={result() ? `${result()!.frames} × ${result()!.bins}` : "—"}
+          />
+          <Readout
+            label={t("readout.scale")}
+            value={
+              heatmap()
+                ? `${heatmap()!.formatter(heatmap()!.min)} … ${heatmap()!.formatter(heatmap()!.max)}`
+                : "—"
+            }
+            title={t("matrix.scaleTitle")}
+          />
+          <Readout
+            label={t("readout.rate")}
+            value={result() ? formatHz(result()!.sampleRate) : "—"}
+          />
+          <Show when={modelLabel()}>
+            {(model) => (
+              <Readout label={t("readout.model")} value={model()} title={t("matrix.modelTitle")} />
+            )}
+          </Show>
+          <Show when={result()?.unit}>
+            <Readout
+              label={t("readout.calibration")}
+              value={calibrationLabel()}
+              title={t("matrix.calibrationTitle")}
+            />
+          </Show>
+        </div>
+      </Show>
+      <div
+        class="spectrogram-canvas"
+        ref={chart.attachWrap}
+        {...(props.thumbnail ? {} : reveal.attach)}
+      >
         <canvas
           ref={chart.attachCanvas}
-          onPointerDown={chart.onPointerDown}
-          onPointerMove={chart.onPointerMove}
-          onPointerUp={chart.onPointerUp}
-          onPointerCancel={chart.onPointerUp}
-          onPointerLeave={chart.onPointerLeave}
-          onContextMenu={chart.onContextMenu}
+          onPointerDown={(event) => {
+            if (!props.thumbnail) chart.onPointerDown(event);
+          }}
+          onPointerMove={(event) => {
+            if (!props.thumbnail) chart.onPointerMove(event);
+          }}
+          onPointerUp={(event) => {
+            if (!props.thumbnail) chart.onPointerUp(event);
+          }}
+          onPointerCancel={(event) => {
+            if (!props.thumbnail) chart.onPointerUp(event);
+          }}
+          onPointerLeave={() => {
+            if (!props.thumbnail) chart.onPointerLeave();
+          }}
+          onContextMenu={(event) => {
+            if (!props.thumbnail) chart.onContextMenu(event);
+          }}
         />
         <Show when={result()} fallback={<NoAudioState overlay />}>
           <Show
@@ -344,14 +365,18 @@ export default function MatrixView(props: {
               <div class="analyzer-empty analyzer-empty-overlay">{t("empty.emptyWindowFft")}</div>
             }
           >
-            <ZoomChrome zoom={zoomChrome()} revealed={reveal.revealed()} />
+            <Show when={!props.thumbnail}>
+              <ZoomChrome zoom={zoomChrome()} revealed={reveal.revealed()} />
+            </Show>
           </Show>
         </Show>
       </div>
-      <Show when={heatmap()}>
+      <Show when={!props.thumbnail && heatmap()}>
         {(scale) => <HeatmapColorScale scale={scale()} label={colorLabel()} />}
       </Show>
-      <ReframeMenu target={chart.menu()} onClose={() => chart.setMenu(null)} tool={props.id} />
+      <Show when={!props.thumbnail}>
+        <ReframeMenu target={chart.menu()} onClose={() => chart.setMenu(null)} tool={props.id} />
+      </Show>
     </div>
   );
 }

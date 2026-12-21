@@ -76,22 +76,44 @@ fn mock_turns(model_id: &str) -> Option<Vec<Vec<rig::test_utils::MockStreamEvent
     let turns = match model_id {
         MOCK_MODEL => vec![
             vec![
+                Event::reasoning("Inspecting the project state."),
                 Event::tool_call("call_e2e_state", "get_state", json!({})),
                 Event::final_response(
                     Usage::new()
-                        .input_tokens(10)
-                        .output_tokens(2)
-                        .total_tokens(12),
+                        .input_tokens(1000)
+                        .output_tokens(200)
+                        .total_tokens(1200),
+                ),
+            ],
+            vec![
+                Event::reasoning("Running a short spectrum analysis."),
+                Event::tool_call(
+                    "call_e2e_spectrum",
+                    "run_analysis",
+                    json!({
+                        "tool": "spectrum",
+                        "start": 0.0,
+                        "end": 1.5,
+                        "includeData": true,
+                        "maxPoints": 24,
+                        "display": false
+                    }),
+                ),
+                Event::final_response(
+                    Usage::new()
+                        .input_tokens(1500)
+                        .output_tokens(300)
+                        .total_tokens(1800),
                 ),
             ],
             vec![
                 Event::text("Mock agent reply: "),
-                Event::text("project state checked."),
+                Event::text("project state checked and spectrum analyzed."),
                 Event::final_response(
                     Usage::new()
-                        .input_tokens(12)
-                        .output_tokens(4)
-                        .total_tokens(16),
+                        .input_tokens(2000)
+                        .output_tokens(400)
+                        .total_tokens(2400),
                 ),
             ],
         ],
@@ -108,6 +130,12 @@ fn mock_model(model_id: &str) -> Option<DynModel<Completion>> {
 
     let turns = mock_turns(model_id)?;
     Some(MockCompletionModel::from_stream_turns(turns).erase())
+}
+
+/// The Rig reasoning option for a configured run (none when the model does not reason).
+pub fn reasoning_for(config: &AgentConfig) -> Option<rig::completion::Reasoning> {
+    let spec = super::models::catalog_spec(config.provider, &config.model);
+    super::thinking::to_reasoning(config.thinking, spec)
 }
 
 /// Build the completion model for a configured provider/model/key, erased so the
@@ -208,15 +236,23 @@ mod tests {
         assert!(build(&config(AgentProvider::Ollama, MOCK_ERROR_MODEL, None), None).is_ok());
 
         let turns = mock_turns(MOCK_MODEL).expect("mock script");
-        assert_eq!(turns.len(), 2, "a tool-call turn and a final text turn");
+        assert_eq!(turns.len(), 3, "state, analyzer and final text turns");
+        assert!(matches!(
+            &turns[0][0],
+            rig::test_utils::MockStreamEvent::Reasoning { text, .. } if !text.is_empty()
+        ));
         assert!(
-            matches!(&turns[0][0], rig::test_utils::MockStreamEvent::ToolCall { name, .. }
+            matches!(&turns[0][1], rig::test_utils::MockStreamEvent::ToolCall { name, .. }
                 if name == "get_state"),
             "{:?}",
-            turns[0][0]
+            turns[0][1]
         );
         assert!(matches!(
-            &turns[1][0],
+            &turns[1][1],
+            rig::test_utils::MockStreamEvent::ToolCall { name, .. } if name == "run_analysis"
+        ));
+        assert!(matches!(
+            &turns[2][0],
             rig::test_utils::MockStreamEvent::Text(text) if !text.is_empty()
         ));
         let error = mock_turns(MOCK_ERROR_MODEL).expect("error script");

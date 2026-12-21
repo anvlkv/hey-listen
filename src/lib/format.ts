@@ -55,3 +55,20 @@ export function formatClock(seconds: number): string {
   const secs = total % 60;
   return `${minutes}:${secs.toString().padStart(2, "0")}`;
 }
+
+/**
+ * A compact token/count readout: `950`, `1.5k`, `12k`, `1.5m`, `2b`. One decimal at
+ * most, with a trailing `.0` dropped so exact thousands stay `2k`.
+ */
+export function formatCompactCount(value: number): string {
+  if (!Number.isFinite(value)) return "0";
+  const abs = Math.abs(value);
+  const scaled = (amount: number, suffix: string) => {
+    const rounded = Math.round(amount * 10) / 10;
+    return `${rounded.toFixed(Number.isInteger(rounded) ? 0 : 1)}${suffix}`;
+  };
+  if (abs >= 1_000_000_000) return scaled(value / 1_000_000_000, "b");
+  if (abs >= 1_000_000) return scaled(value / 1_000_000, "m");
+  if (abs >= 1_000) return scaled(value / 1_000, "k");
+  return String(Math.round(value));
+}

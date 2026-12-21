@@ -2,13 +2,21 @@ import { describe, expect, it } from "vitest";
 import {
   chatFromTranscript,
   compactJson,
+  parseAnalyzerChart,
   reduceAgentEvent,
   titleFromMessage,
   type AgentChatItem,
 } from "../lib/agentChat";
 
 /** A minimal usage object for events that carry one. */
-const usage = { inputTokens: 1, outputTokens: 1, totalTokens: 2, requests: 1, toolCalls: 0 };
+const usage = {
+  inputTokens: 1,
+  outputTokens: 1,
+  totalTokens: 2,
+  requests: 1,
+  toolCalls: 0,
+  contextTokens: 2,
+};
 
 describe("agent chat reducer", () => {
   it("merges streamed text and reasoning chunks into one entry each", () => {
@@ -115,5 +123,48 @@ describe("persisted transcripts", () => {
     expect(compactJson(null)).toBe("");
     expect(titleFromMessage("  analyze\n the   window  ")).toBe("analyze the window");
     expect(titleFromMessage("a".repeat(70))).toHaveLength(61);
+  });
+
+  it("maps a run_analysis data envelope to the shared chart", () => {
+    const text = JSON.stringify({
+      summary: { tool: "spectrum", text: "peak 440 Hz" },
+      result: { tool: "spectrum", freqs: [100, 440, 1000], magDb: [-40, -6, -30] },
+    });
+    const chart = parseAnalyzerChart(text);
+    expect(chart).toMatchObject({ tool: "spectrum", kind: "spectrum", summary: "peak 440 Hz" });
+    expect(parseAnalyzerChart("not json")).toBeNull();
+    expect(
+      parseAnalyzerChart(JSON.stringify({ result: { tool: "spectrum", freqs: [100], magDb: [] } })),
+    ).toBeNull();
+    // A compact/summary result (no arrays) falls back to the raw row.
+    expect(
+      parseAnalyzerChart(
+        JSON.stringify({
+          result: { tool: "spectrum", freqs: { length: 3 }, magDb: { length: 3 } },
+        }),
+      ),
+    ).toBeNull();
+  });
+
+  it("adapts loudness and masking results to the series and spectrum guards", () => {
+    const loudness = parseAnalyzerChart(
+      JSON.stringify({
+        result: {
+          tool: "loudness",
+          times: [0, 0.1, 0.2],
+          loudnessSone: [1, 2, 3],
+          loudnessPhon: [40, 50, 60],
+        },
+      }),
+    );
+    expect(loudness).toMatchObject({ tool: "loudness", kind: "series" });
+    expect(loudness?.value).toEqual({ times: [0, 0.1, 0.2], values: [1, 2, 3] });
+    const masking = parseAnalyzerChart(
+      JSON.stringify({
+        result: { tool: "masking", freqs: [100, 200], spectrumDb: [-20, -30] },
+      }),
+    );
+    expect(masking).toMatchObject({ tool: "masking", kind: "spectrum" });
+    expect(masking?.value).toEqual({ freqs: [100, 200], magDb: [-20, -30] });
   });
 });

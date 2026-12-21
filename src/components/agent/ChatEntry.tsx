@@ -1,13 +1,18 @@
 import { Match, Show, Switch } from "solid-js";
 import Icon from "../Icon";
-import { compactJson, type AgentChatItem } from "../../lib/agentChat";
+import VisualizerBody from "../analyzer/VisualizerBody";
+import { compactJson, parseAnalyzerChart, type AgentChatItem } from "../../lib/agentChat";
 import { useNsT } from "../../lib/i18nT";
 
-/** One tool call row: name, compact arguments, and a collapsible result. */
+/** One compact tool-call row: name + inline arguments + status; result on expand. */
 function ToolEntry(props: { item: Extract<AgentChatItem, { kind: "tool" }> }) {
   const t = useNsT("projects");
   const args = () => compactJson(props.item.arguments);
   const result = () => props.item.result;
+  const chart = () => {
+    const text = result()?.text;
+    return props.item.tool === "run_analysis" && text ? parseAnalyzerChart(text) : null;
+  };
   return (
     <div
       class="agent-tool"
@@ -16,40 +21,59 @@ function ToolEntry(props: { item: Extract<AgentChatItem, { kind: "tool" }> }) {
         "agent-tool-error": result()?.ok === false,
       }}
     >
-      <div class="agent-tool-head">
-        <Icon name="plug" class="agent-tool-icon" />
-        <span class="agent-tool-name">{props.item.tool}</span>
-        <Show
-          when={result()}
-          fallback={
-            <span class="agent-tool-pending" aria-label={t("agent.working")}>
-              …
-            </span>
-          }
-        >
-          {(value) => (
-            <span class="agent-tool-status" data-ok={value().ok ? "true" : "false"}>
-              <Icon name={value().ok ? "check" : "xmark"} />
-            </span>
-          )}
+      <details class="agent-tool-details">
+        <summary class="agent-tool-row">
+          <Icon name="plug" class="agent-tool-icon" />
+          <span class="agent-tool-name">{props.item.tool}</span>
+          <Show when={args()}>
+            <span class="agent-tool-args">{args()}</span>
+          </Show>
+          <Show
+            when={result()}
+            fallback={
+              <span class="agent-tool-pending" aria-label={t("agent.working")}>
+                …
+              </span>
+            }
+          >
+            {(value) => (
+              <span
+                class="agent-tool-status"
+                data-ok={value().ok ? "true" : "false"}
+                aria-label={value().ok ? t("agent.ok") : t("agent.failed")}
+              >
+                <Icon name={value().ok ? "check" : "xmark"} />
+              </span>
+            )}
+          </Show>
+        </summary>
+        <Show when={result()?.text}>
+          <pre class="agent-tool-result">{result()!.text}</pre>
         </Show>
-      </div>
-      <Show when={args()}>
-        <div class="agent-tool-args">{args()}</div>
-      </Show>
-      <Show when={result()?.text}>
-        <details class="agent-tool-result">
-          <summary>{t("agent.result")}</summary>
-          <pre>{result()!.text}</pre>
-        </details>
+      </details>
+      <Show when={chart()}>
+        {(entry) => (
+          <div class="agent-analyzer" data-testid="agent.analyzer.viz" data-tool={entry().tool}>
+            <div
+              class="agent-analyzer-chart"
+              classList={{ "is-scalar": entry().kind === "scalar" }}
+            >
+              <VisualizerBody value={entry().value} kind={entry().kind} thumbnail />
+            </div>
+            <Show when={entry().summary}>
+              <span class="agent-analyzer-summary">{entry().summary}</span>
+            </Show>
+          </div>
+        )}
       </Show>
     </div>
   );
 }
 
 /**
- * One Chat sidebar entry (M49.F): user/assistant bubbles, reasoning, tool rows,
- * errors, and the cancellation notice.
+ * One Chat sidebar entry (M49.F): borderless left/right messages, compact collapsible
+ * reasoning, compact tool rows (with an inline spectrum plot when the tool returned
+ * data), errors, and the cancellation notice.
  */
 export default function ChatEntry(props: { item: AgentChatItem }) {
   const t = useNsT("projects");
