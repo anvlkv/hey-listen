@@ -1,7 +1,7 @@
 ---
 slug: readme
 locale: fr
-sourceCommit: 58098e1
+sourceCommit: 12fc823
 status: machine-translated
 ---
 
@@ -15,6 +15,7 @@ Hey Listen mesure un son et conserve ce que vous apprenez à côté. Ce manuel s
 | --- | --- |
 | Installez Hey Listen ou compilez-le à partir du code source | [000](000_install.md) |
 | Consultez une analyse complète, du début à la fin | [012](012_tutorial.md) |
+| Séparer les bandes à l’aide d’un filtre à sorties multiples et les représenter sous forme de graphique | [015](015_advanced_analysis.md) |
 | Identifier l’endroit où un événement se produit dans un enregistrement | [001](001_shell.md), puis [003](003_timeline.md) |
 | Découvrez à quoi ressemble un moment à travers les chiffres | [005](005_analyzers.md) |
 | Nettoyer ou isoler une partie du signal | [004](004_graphs.md) |
@@ -29,7 +30,7 @@ Hey Listen mesure un son et conserve ce que vous apprenez à côté. Ce manuel s
 
 ## Comment chaque chapitre est structuré
 
-Lisez l’introduction une première fois ; ensuite, passez directement à la partie qui vous intéresse. La section centrale porte le nom de la tâche qu’elle permet d’accomplir, et non celui d’une étape fixe.
+Lisez l’introduction une première fois ; ensuite, passez directement à la partie qui vous intéresse. La section centrale porte le nom de la tâche qu’elle accomplit, et non celui d’une étape fixe.
 
 | Couche | Ce que cela vous apporte |
 | --- | --- |
@@ -45,10 +46,10 @@ L’agent est un collaborateur externe facultatif, et non un élément intégré
 
 | Chapitre | Réponses |
 | --- | --- |
-| [000 — Installation et compilation à partir du code source](000_install.md) | Où se procurer l’application et comment la compiler soi-même |
+| [000 — Installation et compilation à partir du code source](000_install.md) | Où se procurer l’application et comment la créer soi-même |
 | [001 — Découvrir la fenêtre](001_shell.md) | Ce que contient chaque zone et comment fonctionnent les onglets |
 | [002 — Ouvrir, enregistrer ou synthétiser une source](002_sources.md) | D'où provient l'audio et où est-il stocké ? |
-| [003 — Cadrer la question sur la chronologie](003_timeline.md) | Qu’est-ce que la fenêtre d’analyse ? Zoom, canaux, alignement |
+| [003 — Formuler la question sur la chronologie](003_timeline.md) | Qu’est-ce que la fenêtre d’analyse ? Zoom, canaux, alignement |
 | [004 — Façonner le son](004_graphs.md) | Filtre, Synth, sous-systèmes et interchange DOT |
 | [005 — Mesurer le contenu de la fenêtre](005_analyzers.md) | Quel outil répond à quelle question, et comment l’interpréter |
 | [006 — Conservez ce que vous découvrez](006_annotations.md) | Annotations : la note, les valeurs figées, la trace |
@@ -60,12 +61,13 @@ L’agent est un collaborateur externe facultatif, et non un élément intégré
 | [012 — Effectuez une analyse de bout en bout](012_tutorial.md) | Les chapitres dans l’ordre : un enregistrement, une question, un passage |
 | [013 — Partagez vos idées, signalez des problèmes et contribuez au code](013_contributing.md) | Tickets, demandes de modification et collaboration avec un agent |
 | [014 — Créer des analyseurs, du code et des graphiques](014_analysis-graphs.md) | Un graphe typé : nœuds d’analyse, code Rhai, graphique et récepteurs d’exportation |
+| [015 — Analyse avancée : divisez les bandes et représentez l’appel sous forme de graphique](015_advanced_analysis.md) | Un cas concret : un filtre à sorties multiples et un graphique d’analyse sur un enregistrement d’oiseau |
 
 Le chapitre 012 constitue un aboutissement, et non une nouvelle section : il retrace un parcours d’analyse unique, de « quel est ce son » à « voici le fichier », et renvoie vers le chapitre correspondant à chaque étape.
 
 ## Un projet à suivre
 
-Les chapitres consacrés à la fenêtre sont également disponibles sous forme de guide vidéo commenté : chacun est reproduit en synchronisation avec l’application en cours d’exécution, avec des sous-titres, des raccourcis clavier et le curseur réel. L’enregistrement est réalisé à partir de l’application elle-même, il ne peut donc pas s’écarter de la page écrite. Il existe également une vidéo plus longue, [Effectuer une analyse de bout en bout](012_tutorial.md), qui présente les chapitres dans l’ordre ; elle est également transcrite, ce qui vous permet de la suivre sans le son.
+Les chapitres consacrés à la fenêtre sont également disponibles sous forme de guide vidéo commenté : chacun est reproduit en synchronisation avec l’application en cours d’exécution, avec des sous-titres, des raccourcis clavier et le curseur réel. L’enregistrement est réalisé à partir de l’application elle-même, il ne peut donc pas s’écarter de la page écrite. Il existe également deux vidéos plus longues : [Réaliser une analyse de bout en bout](012_tutorial.md), qui passe en revue les chapitres dans l’ordre, et [Séparer les bandes et représenter l’appel sous forme de graphique](015_advanced_analysis.md), un cas avancé portant sur un enregistrement d’oiseau ; les deux sont également transcrits, ce qui vous permet de les suivre sans le son.
 
 Les exemples proviennent d’un seul enregistrement : un prélude de Grieg avec une boucle de 31 secondes définissant la fenêtre d’analyse, ainsi que les annotations expliquant pourquoi cette boucle a été choisie. Lorsque vous ouvrez ce projet et suivez un chapitre, les numéros d’une image correspondent à ceux de la suivante. Le chapitre de comparaison ajoute un deuxième projet, plus court, afin de disposer d’un élément de comparaison.
 

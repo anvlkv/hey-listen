@@ -1,7 +1,7 @@
 ---
 slug: 012-tutorial
 locale: pt-BR
-sourceCommit: 58098e1
+sourceCommit: 12fc823
 status: machine-translated
 ---
 
@@ -9,7 +9,7 @@ status: machine-translated
 
 **Em resumo.** Cada capítulo aborda uma região da janela. Este capítulo os organiza em sequência: uma gravação, uma pergunta, uma etapa — identifique o som, delimite a parte relevante, caracterize-a, comprove o loop em mais de uma ferramenta, registre as evidências, ouça, compare e extraia os dados.
 
-Trata-se da versão escrita do vídeo acima, e todas as telas nele contidas foram gravadas a partir do aplicativo. Siga-o no projeto de exemplo e os números em uma imagem corresponderão aos da seguinte.
+Trata-se da versão escrita do vídeo de quatro minutos acima, e cada tela nele contida foi gravada a partir do aplicativo. Siga-o no projeto de exemplo e os números em uma imagem corresponderão aos da seguinte.
 
 ![A janela de análise do exemplo, medida pelo espectro](../assets/005-spectrum.png)
 
@@ -25,13 +25,13 @@ Cinco etapas, repetidas até que a pergunta seja respondida:
 | **Verificar** | Duas leituras independentes concordam entre si? | uma segunda ferramenta e, em seguida, seu ouvido |
 | **Mantenha** | O que eu desejo poder mostrar posteriormente? | anotações, o projeto, uma exportação |
 
-Uma análise não é um fluxo de trabalho: uma verificação que falha leva-o de volta a definir um enquadramento diferente, e um enquadramento que não consiga defender leva-o de volta a fazer uma pergunta mais específica.
+Uma análise não é um fluxo de trabalho: uma verificação que falha leva-o de volta a definir um enquadramento diferente, e um enquadramento que não consiga defender leva-o de volta a formular uma pergunta mais específica.
 
 ## 1. Descreva o que é o som
 
 Abra uma fonte — um arquivo, uma captura ou uma renderização de sintetizador ([002](002_sources.md)). Antes de medir qualquer coisa, verifique a barra “Fontes”: o nome do arquivo, a taxa de amostragem, o número de canais e como o áudio será mantido ao salvar (**incorporado** no arquivo `.heyl` ou **vinculado** ao caminho).
 
-Dois fatos determinam o que os demais números podem significar. A taxa de amostragem define a frequência mais alta que o senhor pode perceber. O número de canais determina se o senhor analisará uma faixa ou a mixagem final. Uma gravação que o senhor não consiga descrever em uma linha é uma gravação que o senhor interpretará erroneamente.
+Dois fatos determinam o que os demais números podem significar. A taxa de amostragem define a frequência mais alta que você pode perceber. O número de canais determina se você analisa uma faixa ou a mixagem final. Uma gravação que você não consegue descrever em uma linha é uma gravação que você interpretará incorretamente.
 
 ## 2. Defina a questão
 
@@ -41,7 +41,7 @@ A Linha do Tempo contém toda a gravação; a faixa sombreada é a **janela de a
 
 1. Arraste pela forma de onda para selecionar, da mesma forma que você seleciona texto; arraste uma borda para ajustar.
 2. Ou digite limites exatos: o lápis ao lado da leitura abre **Início**, **Fim** e **Duração**.
-3. As setas ao lado permitem avançar e retroceder pelas janelas recentes, de modo que as opções de enquadramento podem ser comparadas com facilidade.
+3. As setas ao lado permitem avançar e retroceder pelas janelas recentes, de modo que as opções de enquadramento possam ser comparadas com facilidade.
 
 O exemplo do filme abrange **1:00.00 → 1:31.20** — um loop de 31,2 segundos de um prelúdio de Grieg. Curto o suficiente para ser ouvido duas vezes, longo o suficiente para conter uma frase.
 
@@ -49,14 +49,14 @@ O exemplo do filme abrange **1:00.00 → 1:31.20** — um loop de 31,2 segundos 
 
 ## 3. Caracterize-o
 
-Comece de forma ampla e, em seguida, refine. Cada uma dessas respostas aborda uma questão diferente sobre a mesma janela, e todas elas compartilham uma única grade de configurações.
+Comece de forma ampla e, em seguida, aprofunde-se. Cada uma dessas respostas aborda uma questão diferente sobre a mesma janela, e todas elas compartilham uma única grade de configurações.
 
 | Ferramenta | Informa a você | Fique atento a |
 | --- | --- | --- |
 | *Espectro* | quais frequências transportam energia, ao longo de toda a janela | isso representa, em média, o tempo gasto |
 | *Espectrograma* | para onde essa energia se move e onde ela se mantém | brilho não é volume |
 | *Intensidade sonora (momentânea)* | O empurrar e puxar, em LUFS | não requer calibração para ser significativo |
-| *Tom (pYIN)* | o fundamental como uma linha | em acordes densos, na maioria das vezes não indica nenhuma altura |
+| *Tom (pYIN)* | o fundamental como uma linha | em acordes densos, na maioria das vezes não indica altura |
 | *Tempo* / *Inícios* | o pulso e onde estão os ataques | Leia o nível de confiança antes do número |
 
 Abra uma ferramenta da seção na barra de atividades ou pesquise na barra lateral por palavra-chave — “brilho” localiza *Centroide espectral*. Uma ferramenta é aberta uma vez: clicar nela novamente focaliza sua aba.
@@ -69,7 +69,7 @@ Abra uma ferramenta da seção na barra de atividades ou pesquise na barra later
 
 ## 4. Torne a pergunta específica
 
-Assim que souber, aproximadamente, onde o som muda, pare de navegar: digite na janela. Cada ferramenta aberta é executada novamente apenas nesse trecho, e seu gráfico se ajusta novamente, em vez de exibir uma visualização desatualizada.
+Assim que souber, aproximadamente, onde o som muda, pare de navegar: digite na janela. Cada ferramenta aberta é executada novamente apenas nesse intervalo, e seu gráfico se ajusta novamente, em vez de exibir uma visualização desatualizada.
 
 A Linha do Tempo também responde diretamente no local: clique com o botão direito do mouse na forma de onda para *Definir início da janela aqui*, *Definir fim da janela aqui*, *Adicionar uma anotação aqui*, *Janela: fonte completa*, *Ampliar para a janela*, *Ajustar tudo* e *Alinhar à grade e aos marcadores*.
 
@@ -95,8 +95,8 @@ Uma **anotação** é a sua nota anexada a um momento ou a um intervalo, com os 
 
 1. Pressione `N` para adicionar um no cursor de reprodução, ou use **+** na trilha, na barra de ferramentas da Linha do Tempo ou ao clicar com o botão direito do mouse em um gráfico.
 2. Escreva em Markdown; a primeira linha se tornará o título.
-3. Pressione `Cmd/Ctrl+Enter` para salvar. Escrever uma nota nunca move a janela nem o indicador de reprodução.
-4. Selecione-o para vê-lo representado na trilha, na faixa de anotações da Linha do Tempo e em todos os gráficos baseados no tempo ao mesmo tempo.
+3. Pressione `Cmd/Ctrl+Enter` para salvar. Escrever uma nota nunca move a janela nem o cursor de reprodução.
+4. Selecione-o para vê-lo representado na trilha, na faixa de anotações da Linha do Tempo e em todos os gráficos baseados no tempo simultaneamente.
 
 O instantâneo congelado é o ponto principal. Altere a FFT posteriormente ou execute a ferramenta novamente, e o cartão manterá o que você viu; quando a leitura em tempo real se desviar, ela será exibida riscada ao lado da versão congelada.
 
@@ -113,7 +113,7 @@ Se um loop passar pelas três verificações de continuidade e soar contínuo, t
 
 ## 7. Controle-o pelo teclado
 
-Cada comando possui um acorde. `?` abre **Atalhos de Teclado**, que lista cada comando por categoria com sua combinação atual; uma reatribuição de atalho entra em vigor imediatamente, e um acorde já utilizado em um escopo sobreposto é recusado, em vez de ser subtraído silenciosamente.
+Cada comando possui um acorde. `?` abre **Atalhos de Teclado**, que lista cada comando por categoria com sua combinação atual; uma reatribuição de atalho entra em vigor imediatamente, e um acorde já utilizado em um escopo sobreposto é recusado, em vez de ser sub-repticiamente substituído.
 
 `Cmd/Ctrl+K` abre a paleta de comandos: todos os comandos, incluindo ferramentas que você ainda não abriu, são executados a partir de uma única pesquisa.
 
@@ -125,17 +125,7 @@ Cada comando possui um acorde. `?` abre **Atalhos de Teclado**, que lista cada c
 
 **Exporte as evidências.** Cada guia do analisador exporta *JSON* (um envelope autodescritivo), *CSV* (uma matriz acompanhada de metadados), o gráfico como *PNG* ou **Exporta todas as análises abertas** para uma única pasta ([009](009_projects.md)). A guia de atividade **Exportar** grava a própria janela de análise — Formato, Profundidade, Canais, opcionalmente por meio do gráfico de filtro — e nunca altera a fonte, o seletor ou a janela.
 
-**Mantenha o projeto.** `Cmd/Ctrl+S` cria um arquivo `.heyl`: a fonte e seu modo de armazenamento, os gráficos, os parâmetros e as opções por ferramenta, a janela, as anotações, as abas abertas e quaisquer comparações salvas. Ao abri-lo posteriormente, a etapa estará exatamente onde a senhor(a) a deixou.
-
-## 9. Elabore a análise
-
-Quando uma questão exigir mais de uma leitura ao mesmo tempo, coloque as ferramentas em um **gráfico de análise** ([014](014_analysis-graphs.md)). Abra **Gráficos → Gráfico de análise**: o exemplo padrão é um analisador *Spectrum* alimentando uma transformação de Rhai, que, por sua vez, alimenta um *gráfico de espectro*.
-
-- A paleta com abas contém os tipos de nós: **Analisadores** (agrupados por seção), **Código** (o tipo `rhai` e seus trechos) e **Resultados** (destinadores de gráficos e **Exportar para arquivo**). Os nós são conectados porta a porta; cada porta transporta uma Família, e um destinador de gráfico rejeita uma Família incompatível.
-- O botão de lápis de um nó Rhai abre sua guia **Código Rhai**: edite o script, pressione o botão **Executar** e leia a saída `print` capturada no **Console** abaixo. No cartão, as portas são declaradas por nó, e um arquivo `.rhai` pode substituir o script embutido.
-- **Executar** calcula o gráfico, mas não abre os gráficos. Cada destino de gráfico é uma entrada nomeada na seção **Resultados** da barra lateral de gráficos — ou **Abrir gráfico** no nó — e é aberto quando solicitado.
-
-O gráfico é salvo no arquivo `.heyl` junto com o restante da passagem, e o DOT é o mesmo gráfico para um agente (`get_graph`, `set_analysis_graph`, `run_analysis_graph`).
+**Mantenha o projeto.** `Cmd/Ctrl+S` cria um arquivo `.heyl`: a fonte e seu modo de armazenamento, os gráficos, os parâmetros e as opções por ferramenta, a janela, as anotações, as abas abertas e quaisquer comparações salvas. Ao abri-lo posteriormente, a etapa estará exatamente onde a senhor a deixou.
 
 ## O filme, de Mark
 
@@ -149,7 +139,6 @@ O gráfico é salvo no arquivo `.heyl` junto com o restante da passagem, e o DOT
 | 2:15 | Comprove a transição em nível, brilho e tom |
 | 2:42 | Ouvir, transportar, atalhos, a paleta de comandos |
 | 3:17 | Compare, exporte os dados, exporte o áudio, salve o projeto |
-| 3:51 | Elabore o gráfico de análise: nós, a paleta com abas, a aba de código Rhai e um resultado |
 
 ## Avançado — as chaves utilizadas nesta etapa
 
@@ -159,7 +148,7 @@ O gráfico é salvo no arquivo `.heyl` junto com o restante da passagem, e o DOT
 | `[` / `]` | Defina o início e o fim da janela no cursor de reprodução |
 | `PageUp` / `PageDown` | Janela de análise anterior / seguinte |
 | `Space` / `Shift+Space` | Reproduzir ou pausar/parar |
-| `L` / `F` | Repita a janela / siga o indicador de reprodução |
+| `L` / `F` | Repita a janela / acompanhe o indicador de reprodução |
 | `N` / `E` | Adicione uma anotação no cursor de reprodução / edite a selecionada |
 | `Cmd/Ctrl+Enter` | Salve uma anotação ou analise a selecionada |
 | `?` / `Cmd/Ctrl+K` | Atalhos de teclado / paleta de comandos |
@@ -214,6 +203,5 @@ A reprodução e a imagem do gráfico permanecem no aplicativo: um lote não dev
 | O arquivo `.heyl`, desfazer, todas as exportações | [009](009_projects.md) |
 | Temas, atualizações, o registro | [010](010_appearance_and_log.md) |
 | Quando algo dá errado | [011](011_errors.md) |
-| Nós “Analyzer”, “Rhai” e “chart” em um grafo tipado | [014](014_analysis-graphs.md) |
 
 Voltar ao [índice do manual](README.md)

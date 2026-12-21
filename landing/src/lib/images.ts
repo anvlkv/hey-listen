@@ -1,6 +1,5 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 import { defaultLocale, type AppLocale } from "../i18n/locales";
 
@@ -11,11 +10,16 @@ import { defaultLocale, type AppLocale } from "../i18n/locales";
  * A locale's captures live beside it (`images/ja/analyzers/time.png`,
  * `manual-assets/ja/001-shell.png`); until a locale's capture exists the English image is
  * served, so a partial capture never leaves a broken image.
+ *
+ * The locations come from the build define in `astro.config.mjs`: a bundled SSR module's
+ * `import.meta.url` points at the build chunk, not this source file, so resolving the
+ * captures by `import.meta.url` always missed and served English.
  */
+declare const __HEY_LISTEN_REPO_ROOT__: string;
 
-const LANDING = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const LANDING = path.join(__HEY_LISTEN_REPO_ROOT__, "landing");
 const IMAGES_DIR = path.join(LANDING, "public", "images");
-const MANUAL_ASSETS_DIR = path.resolve(LANDING, "..", "docs", "manual", "assets");
+const MANUAL_ASSETS_DIR = path.join(__HEY_LISTEN_REPO_ROOT__, "docs", "manual", "assets");
 
 /** A landing screenshot under `images/`, localized when that locale captured one. */
 export function screenshotPath(locale: AppLocale, file: string): string {
