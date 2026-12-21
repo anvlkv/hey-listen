@@ -300,6 +300,7 @@ Tool shims, dynamic context, state-gated tools, streaming turns.
 
 ### M49.F — UI: the switch + Chat/Sessions sidebars ✅
 Off / MCP / Agent replaces the MCP button; follow folded in; sidebars in Agent mode.
+Follow-up: co-op mode (dedicated single-tool MCP delegation endpoint, toggle + live Chat observability).
 
 ### M49.G — Docs + agent reference (planned)
 Manual chapter, skill `mcp.md`, security note; localisation deferred.

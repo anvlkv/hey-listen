@@ -17,6 +17,7 @@ mod export;
 mod modulation;
 mod project;
 mod shaping;
+mod shaping_poi;
 mod suggest;
 mod validation;
 

@@ -12,6 +12,7 @@ import {
   type SurfaceMode,
 } from "../state/mcpSettings";
 import { refreshAgentConfig } from "../state/agent";
+import { refreshCoopStatus } from "../state/coop";
 
 const MODES: readonly SurfaceMode[] = ["off", "mcp", "agent"];
 
@@ -37,6 +38,7 @@ export default function SurfacePopover() {
 
   function open() {
     void refreshMcpStatus();
+    void refreshCoopStatus();
     void refreshAgentConfig();
   }
 

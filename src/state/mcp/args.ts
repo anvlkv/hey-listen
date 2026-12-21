@@ -1,5 +1,6 @@
 import type { AnalysisWindow } from "../../bindings/AnalysisWindow";
 import type { Annotation } from "../../bindings/Annotation";
+import type { PointSelection } from "../../bindings/PointSelection";
 import { didYouMean } from "../../lib/nearest";
 import { isAnalyzerId } from "../analyzer";
 import { annotationById } from "../annotations";
@@ -75,6 +76,20 @@ export function applyNullable(args: Args, key: string, set: (value: string | nul
 /** Set a nullable numeric field (a process id), but only when the agent supplied it. */
 export function applyPid(args: Args, key: string, set: (value: number | null) => void) {
   if (key in args) set(optionalNum(args, key) ?? null);
+}
+
+/** Read `maxPointsMode` (`poi` | `uniform`), requiring a `maxPoints` cap. */
+export function pointSelection(
+  args: Args,
+  maxPoints: number | undefined,
+): PointSelection | undefined {
+  const value = optionalStr(args, "maxPointsMode");
+  if (value == null) return undefined;
+  if (value !== "poi" && value !== "uniform") {
+    throw new Error(`unknown \`maxPointsMode\`: ${value} (expected poi, uniform)`);
+  }
+  if (maxPoints == null) throw new Error("`maxPointsMode` requires `maxPoints`");
+  return value;
 }
 
 export function analyzerId(args: Args) {

@@ -12,12 +12,30 @@ use super::usage::AgentUsage;
 /// The Tauri event name the agent loop emits.
 pub const EVENT_NAME: &str = "agent:event";
 
+crate::id_enum! {
+    [Default]
+    []
+    /// Who initiated an agent run.
+    pub enum AgentOrigin {
+        /// A user message in the Chat sidebar.
+        #[default]
+        User,
+        /// An external agent delegating a task over the co-op MCP endpoint.
+        Coop,
+    }
+}
+
+crate::wire_id!(AgentOrigin, "agent origin");
+
 /// One streamed event for a session.
 #[derive(Debug, Clone, Serialize, ts_rs::TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub struct AgentEvent {
     pub session_id: String,
+    /// Who initiated the run (the Chat UI, or a co-op delegation).
+    #[serde(default)]
+    pub origin: AgentOrigin,
     pub event: AgentEventKind,
 }
 

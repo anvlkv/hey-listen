@@ -536,6 +536,16 @@
     "thinkingMedium": "Medium",
     "thinkingHigh": "High",
     "thinkingXHigh": "Extra high",
-    "thinkingMax": "Max"
+    "thinkingMax": "Max",
+    "coop": "Co-op (MCP)",
+    "coopToggle": "Co-op mode",
+    "coopHint": "Expose a dedicated MCP endpoint with one tool, `delegate_task`, so an external agent can hand tasks to this built-in agent. Runs stream into Chat so you can watch.",
+    "coopOff": "Off",
+    "coopNotListening": "Enabled, not listening",
+    "coopListening": "Listening on {{endpoint}}",
+    "coopClientConfig": "Co-op client config",
+    "coopCopy": "Copy config",
+    "coopCopied": "Copied",
+    "coopBridgeHint": "Run heylisten-mcp with --coop to attach an external MCP client to this endpoint."
   }
 }

@@ -94,7 +94,11 @@ the effective `window`/`params`/`options`, and `result`:
   a 5-record preview. `noteMetrics` also returns **`bounds`** (every span) — segment without
   a full result.
 - `maxPoints: N` thins a full result family-aware (never drops `noteMetrics`/`onsets`
-  events); check `decimatable` first.
+  events); check `decimatable` first. The default is smart **POI** — it keeps the global
+  max/min, local peaks and valleys, abrupt transitions/edges, the richest **and** dullest
+  matrix/spectrogram frames (loud/quiet, varied/uniform), and the endpoints, plus coverage
+  of the axis; pass `maxPointsMode: "uniform"` for evenly spaced points. (Non-uniform
+  spectrogram cuts gain a `times` array so every kept frame stays locatable.)
 - `axis: "compact"` replaces a `times` array with `{ start, hop, length, end }`.
 
 ## Gotchas

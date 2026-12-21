@@ -90,7 +90,9 @@ Each analyzer node carries, in addition to its own per-tool options (the same me
   `windowFn`, `channel` (`null` = downmix), `resampleTo`, `freqMinHz`, `freqMaxHz`. A
   node's values override the project defaults for that node only.
 - **Shaping** — `summaryOnly` (default `false`), `includeData` (default `false`),
-  `maxPoints` (`null` = all), `axis` (`"array"` \| `"compact"`). This is what bounds
+  `maxPoints` (`null` = all), `maxPointsMode` (`"poi"` default = extremes, peaks/valleys,
+  transitions and richest/dullest frames plus coverage; `"uniform"` = even spacing),
+  `axis` (`"array"` \| `"compact"`). This is what bounds
   the data a **downstream** Rhai node or Rhai-fed sink receives: with the default
   compact mode a spectrum arrives as stats, not `{ freqs, magDb }` — set
   `includeData: true` (and `maxPoints` to thin) before a Rhai node needs the arrays.

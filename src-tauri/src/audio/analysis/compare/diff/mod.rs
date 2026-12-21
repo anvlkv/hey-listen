@@ -8,7 +8,7 @@
 
 use serde::Serialize;
 
-use crate::audio::analysis::AnalysisResult;
+use crate::audio::analysis::{AnalysisResult, PointSelection};
 
 use super::align::{Side, Span};
 use super::events;
@@ -55,12 +55,12 @@ impl ComparisonDiff {
     /// Stats, `summary` and the compared counts keep describing the **full** comparison
     /// (`sourceBuckets` records a thinned waveform's original count, mirroring
     /// `sourceFrames` on a decimated result).
-    pub fn thin(&mut self, max_points: usize) {
+    pub fn thin(&mut self, max_points: usize, selection: PointSelection) {
         let max = max_points.max(2);
         match self {
-            ComparisonDiff::Series(delta) => delta.thin(max),
-            ComparisonDiff::Matrix(delta) => delta.thin(max),
-            ComparisonDiff::Waveform(delta) => delta.thin(max),
+            ComparisonDiff::Series(delta) => delta.thin(max, selection),
+            ComparisonDiff::Matrix(delta) => delta.thin(max, selection),
+            ComparisonDiff::Waveform(delta) => delta.thin(max, selection),
             _ => {}
         }
     }

@@ -47,14 +47,14 @@ export default function ChatPanel() {
     return id ? (agentChats()[id] ?? []) : [];
   });
   const isRunning = () => agentRunningId() === agentActiveId() && agentRunningId() !== null;
-  const anyRunning = () => agentRunningId() !== null;
   const config = () => agentConfig();
   const configured = () => !!config()?.model;
   const usage = () => {
     const id = agentActiveId();
     return (id ? agentRunUsage()[id] : undefined) ?? activeSession()?.usage ?? null;
   };
-  const canSend = () => draft().trim().length > 0 && !anyRunning() && configured();
+  // Sending stays available while a run is in flight: the message is queued until it ends.
+  const canSend = () => draft().trim().length > 0 && configured();
 
   const modelOptions = createMemo(() => {
     const list = agentModels()?.models ?? [];
@@ -278,20 +278,7 @@ export default function ChatPanel() {
                 />
               </Show>
               <div class="agent-composer-spacer" />
-              <Show
-                when={isRunning()}
-                fallback={
-                  <Button
-                    class="agent-send"
-                    data-testid="agent.chat.send"
-                    aria-label={t("agent.sendAria")}
-                    disabled={!canSend()}
-                    onClick={() => void send()}
-                  >
-                    <Icon name="paper-plane" />
-                  </Button>
-                }
-              >
+              <Show when={isRunning()}>
                 <Button
                   class="agent-send agent-send-stop"
                   data-testid="agent.chat.cancel"
@@ -301,6 +288,15 @@ export default function ChatPanel() {
                   <Icon name="stop" />
                 </Button>
               </Show>
+              <Button
+                class="agent-send"
+                data-testid="agent.chat.send"
+                aria-label={t("agent.sendAria")}
+                disabled={!canSend()}
+                onClick={() => void send()}
+              >
+                <Icon name="paper-plane" />
+              </Button>
             </div>
           </div>
         </div>

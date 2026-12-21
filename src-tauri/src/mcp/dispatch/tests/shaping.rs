@@ -11,7 +11,11 @@ use crate::audio::analysis::{
 };
 
 /// The default `Axis::Array` spelling for the compact/full assertions below.
-fn shape(result: &AnalysisResult, shape: Shape, max: Option<usize>) -> Option<serde_json::Value> {
+pub(super) fn shape(
+    result: &AnalysisResult,
+    shape: Shape,
+    max: Option<usize>,
+) -> Option<serde_json::Value> {
     shape_result_with(result, shape, max, Axis::Array)
 }
 
@@ -167,15 +171,17 @@ fn full_shape_is_raw_and_decimates_a_series_by_keeping_first_and_last() {
 
 #[test]
 fn decimation_thins_a_matrix_by_frames_and_keeps_the_grid_valid() {
+    // The default POI selection keeps the frames around the richest cells plus the
+    // endpoints, so a two-point budget keeps frames 0 and 3.
     let value = shape(&AnalysisResult::Mfcc(matrix_4x2()), Shape::Full, Some(2))
         .expect("full returns a result");
     assert_eq!(value["frames"], 2);
     assert_eq!(value["sourceFrames"], 4);
     assert_eq!(value["bins"], 2);
-    assert_eq!(value["values"], json!([1.0, 2.0, 5.0, 6.0]));
+    assert_eq!(value["values"], json!([1.0, 2.0, 7.0, 8.0]));
     let times = value["times"].as_array().unwrap();
     assert_eq!(times[0], 0.0);
-    assert!((times[1].as_f64().unwrap() - 0.2).abs() < 1e-6);
+    assert!((times[1].as_f64().unwrap() - 0.3).abs() < 1e-6);
 }
 
 #[test]
@@ -366,7 +372,7 @@ fn decimation_thins_the_loudness_comparators_with_times() {
     assert_eq!(value["frameSplDb"].as_array().unwrap().len(), 2);
 }
 
-fn matrix_4x2() -> MatrixResult {
+pub(super) fn matrix_4x2() -> MatrixResult {
     MatrixResult {
         sample_rate: 48_000,
         hop_size: 480,

@@ -32,10 +32,11 @@ export async function run(
   args: Args,
   backend: Backend,
   target?: string,
+  signal?: AbortSignal,
 ): Promise<unknown> {
   const handler = TABLE[tool];
   if (!handler) {
     throw new Error(`unknown tool: ${tool}${didYouMean(tool, Object.keys(HANDLERS))}`);
   }
-  return handler(args, { backend, target });
+  return handler(args, { backend, target, signal });
 }

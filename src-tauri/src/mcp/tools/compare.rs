@@ -66,6 +66,11 @@ pub(super) fn tools() -> Vec<Value> {
                     "minimum": 2,
                     "description": "With includeData, thin series/matrix arrays to at most this many points.",
                 },
+                "maxPointsMode": {
+                    "type": "string",
+                    "enum": ["poi", "uniform"],
+                    "description": "How maxPoints picks kept points (default poi: global extremes, peaks, valleys, transitions and the richest/dullest frames with coverage; uniform: evenly spaced).",
+                },
                 "previewRecords": {
                     "type": "integer",
                     "minimum": 1,

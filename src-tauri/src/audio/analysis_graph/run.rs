@@ -12,7 +12,7 @@ use std::collections::HashMap;
 use rhai::{Array, Dynamic};
 use serde_json::{json, Map as JsonMap, Value};
 
-use crate::audio::analysis::{self, AnalysisResult, ResultSummary};
+use crate::audio::analysis::{self, AnalysisResult, Cancel, ResultSummary};
 use crate::audio::analyzers::{family_of, AnalyzerId};
 use crate::state::WindowState;
 
@@ -93,6 +93,15 @@ pub fn run(
     spec: &AnalysisGraphSpec,
     state: &WindowState,
 ) -> Result<AnalysisGraphOutput, AnalysisGraphError> {
+    run_with_cancel(spec, state, &Cancel::never())
+}
+
+/// [`run`] with a cancellation token checked between nodes and inside each analyzer run.
+pub fn run_with_cancel(
+    spec: &AnalysisGraphSpec,
+    state: &WindowState,
+    cancel: &Cancel,
+) -> Result<AnalysisGraphOutput, AnalysisGraphError> {
     let base_dir = project_dir(state);
     let compiled = compile_with(spec, base_dir.as_deref())?;
     let project = ProjectSetup::read(state);
@@ -121,26 +130,32 @@ pub fn run(
     let mut exports: HashMap<String, ExportOutput> = HashMap::new();
 
     for (position, entry) in compiled.iter().enumerate() {
+        cancel
+            .check()
+            .map_err(|error| AnalysisGraphError::Analysis(error.to_string()))?;
         match &entry.kind {
             NodeKind::Analyzer { tool, .. } => {
                 let node = resolved[position].as_ref().expect("analyzer node resolved");
-                let result = analysis::run_window(
+                let result = analysis::run_window_with(
                     state,
                     *tool,
                     node.start,
                     node.end,
                     &node.params,
                     &node.options,
+                    cancel,
+                    &|_, _| {},
                 )
                 .map_err(|error| {
                     AnalysisGraphError::Analysis(format!("node '{}': {error}", node.id))
                 })?;
                 let summary = analysis::summarize(&result);
-                let shaped = analysis::shape_result_with_preview(
+                let shaped = analysis::shape_result_with_selection(
                     &result,
                     node.output.shape,
                     node.output.max_points,
                     node.output.axis,
+                    node.output.point_selection,
                     node.output.preview_records,
                 );
                 nodes.insert(
@@ -254,14 +269,19 @@ fn visualizer_input_json(
         return input_json(source, from_port, nodes, rhai);
     }
     let node = &nodes[&source.node.id];
-    let max_points = resolved[source_position]
+    let output = resolved[source_position]
         .as_ref()
-        .and_then(|resolved| resolved.output.max_points);
-    let Some(full) = analysis::shape_result_with_preview(
+        .map(|resolved| &resolved.output);
+    let max_points = output.and_then(|output| output.max_points);
+    let selection = output
+        .map(|output| output.point_selection)
+        .unwrap_or_default();
+    let Some(full) = analysis::shape_result_with_selection(
         &node.result,
         analysis::Shape::Full,
         max_points,
         analysis::Axis::Array,
+        selection,
         0,
     ) else {
         return Value::Null;

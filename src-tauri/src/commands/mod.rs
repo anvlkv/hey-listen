@@ -12,6 +12,7 @@ pub mod audio_export;
 pub mod capture;
 pub mod cli_install;
 pub mod compare;
+pub mod coop;
 pub mod decode;
 pub mod dirty;
 pub mod export;

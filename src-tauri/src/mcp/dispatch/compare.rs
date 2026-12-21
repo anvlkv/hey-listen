@@ -177,10 +177,11 @@ fn comparison_value(
     output: &OutputMode,
     snapshot: &SavedComparison,
 ) -> Value {
-    let mut value = comparison.to_value_with_preview(
+    let mut value = comparison.to_value_with_options(
         output.shape,
         output.max_points,
         output.axis,
+        output.point_selection,
         output.preview_records,
     );
     value["id"] = Value::String(snapshot.id.clone());

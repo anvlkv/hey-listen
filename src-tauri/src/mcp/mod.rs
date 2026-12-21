@@ -42,8 +42,11 @@
 pub mod advertise;
 pub mod backend;
 pub mod bridge;
+pub mod coop;
 pub mod dispatch;
+mod endpoint;
 pub mod headless;
+mod instructions;
 pub mod protocol;
 pub mod route;
 pub mod server;

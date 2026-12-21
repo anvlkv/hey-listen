@@ -175,8 +175,8 @@ Generate one node kind per `AnalyzerId` — **derived** from the one analyzer ca
 (`ANALYZERS` / `family_of`), never a second hand-written list. An analyzer node's params are
 optional `start`/`end` (default the current window), the shared params and per-tool options
 (from `analyzer::list()` / the existing `get_analyzer` metadata), and the result shaping
-(`summaryOnly`/`includeData`/`maxPoints`/`axis`) — which is what bounds the data a
-downstream Rhai node sees. Its one output port is typed `family_of(id)`; the few analyzers
+(`summaryOnly`/`includeData`/`maxPoints`/`maxPointsMode`/`axis`) — which is what bounds the
+   data a downstream Rhai node sees. Its one output port is typed `family_of(id)`; the few analyzers
 that emit distinct sub-results (`noteMetrics` → `notes` + `gaps` + `syllables`, one port per
 `NoteMetricsResult` field) get one output port per sub-result. `display`/`transient` do not
 exist on a node.

@@ -163,6 +163,9 @@ pub fn run() {
             // MCP settings + server lifecycle: load the persisted config and, when it
             // is enabled, start the loopback endpoint the bridge connects to.
             app.manage(mcp::settings::McpController::load(app.handle()));
+            // Co-op mode: a dedicated single-tool endpoint for delegating tasks to the
+            // built-in agent, with its own persisted toggle and port.
+            app.manage(mcp::coop::CoopController::load(app.handle()));
             // The update the user was offered (M33.C), between check and install.
             #[cfg(desktop)]
             app.manage(commands::update::PendingUpdate::default());
@@ -320,6 +323,8 @@ pub fn run() {
             commands::mcp::mcp_ready,
             commands::mcp::get_mcp_status,
             commands::mcp::set_mcp_config,
+            commands::coop::get_coop_status,
+            commands::coop::set_coop_config,
             commands::agent::get_agent_config,
             commands::agent::set_agent_config,
             commands::agent::list_agent_models,
@@ -374,6 +379,9 @@ fn handle_run_event<R: tauri::Runtime>(app: &tauri::AppHandle<R>, event: tauri::
             // `Exit` can also be emitted when the app stops before `setup` ran.
             if let Some(mcp) = app.try_state::<mcp::settings::McpController>() {
                 mcp.stop(app);
+            }
+            if let Some(coop) = app.try_state::<mcp::coop::CoopController>() {
+                coop.stop(app);
             }
         }
         #[cfg(any(target_os = "macos", target_os = "ios", target_os = "android"))]

@@ -7,7 +7,6 @@
 
 use serde_json::{json, Map, Value};
 
-use super::decimate::indices;
 use crate::audio::analysis::CandidateGrid;
 
 /// The grid as stats: the column axis (one frequency per bin) stays readable while the
@@ -31,25 +30,25 @@ pub(super) fn compact_flags(flags: &[bool]) -> Value {
 /// Thin the cell array to the frame subset the pitch track keeps, so the grid stays
 /// aligned with the decimated `times` / `values`.
 ///
-/// `frames` is the track's frame count; the same [`indices`] subset `aligned` applies to
-/// the parallel arrays is used here. A grid that does not hold exactly `frames × bins`
-/// cells, or a result the decimation kept whole, is left untouched. `sourceFrames` records
-/// the original frame count for provenance, like the matrix decimation does.
+/// `keep` is the frame subset the parent track's parallel arrays kept, so the grid stays
+/// aligned with the decimated `times` / `values` under both uniform and POI selection.
+/// A grid that does not hold exactly `frames × bins` cells is left untouched.
+/// `sourceFrames` records the original frame count for provenance, like the matrix
+/// decimation does.
 pub(super) fn thin(
     object: &mut Map<String, Value>,
     frames: usize,
-    max: usize,
+    keep: &[usize],
     grid: &CandidateGrid,
 ) {
-    if grid.bins == 0 || frames <= max || grid.values.len() != frames * grid.bins {
+    if grid.bins == 0 || keep.len() >= frames || grid.values.len() != frames * grid.bins {
         return;
     }
-    let keep = indices(frames, max);
     let Some(Value::Object(candidates)) = object.get_mut("candidates") else {
         return;
     };
     let mut cells = Vec::with_capacity(keep.len() * grid.bins);
-    for &frame in &keep {
+    for &frame in keep {
         let start = frame * grid.bins;
         cells.extend_from_slice(&grid.values[start..start + grid.bins]);
     }

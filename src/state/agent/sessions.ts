@@ -1,6 +1,7 @@
 import { createSignal, untrack } from "solid-js";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { errorMessage, invoke } from "../../lib/ipc";
+import { cancelActiveToolCalls } from "../mcp/cancel";
 import {
   chatFromTranscript,
   reduceAgentEvent,
@@ -32,6 +33,9 @@ export const [agentRunningId, setAgentRunningId] = createSignal<string | null>(n
 /** Live token accounting for the run in flight, before it is persisted on `done`. */
 export const [agentRunUsage, setAgentRunUsage] = createSignal<Record<string, AgentUsage>>({});
 export const [agentSessionsError, setAgentSessionsError] = createSignal<string | null>(null);
+
+/** Messages typed while a run is in flight, sent once the active run finishes (FIFO). */
+const queuedSends: { sessionId: string; message: string }[] = [];
 
 function loadActiveId(): string | null {
   try {
@@ -125,6 +129,9 @@ export async function deleteAgentSession(id: string): Promise<void> {
       delete next[id];
       return next;
     });
+    for (let i = queuedSends.length - 1; i >= 0; i -= 1) {
+      if (queuedSends[i].sessionId === id) queuedSends.splice(i, 1);
+    }
     setAgentRunUsage((usage) => {
       const next = { ...usage };
       delete next[id];
@@ -140,7 +147,11 @@ export async function deleteAgentSession(id: string): Promise<void> {
   }
 }
 
-/** Send a user message to the active session (creating one on the first turn). */
+/** Send a user message to the active session (creating one on the first turn).
+ *
+ * A message sent while a run is in flight is recorded in the transcript right away and
+ * queued; it is sent once the active run finishes (the core allows one run at a time).
+ */
 export async function sendAgentMessage(raw: string): Promise<void> {
   const message = raw.trim();
   if (!message) return;
@@ -167,22 +178,43 @@ export async function sendAgentMessage(raw: string): Promise<void> {
     delete next[sessionId];
     return next;
   });
+  if (agentRunningId() !== null) {
+    queuedSends.push({ sessionId, message });
+    return;
+  }
+  await startAgentRun(sessionId, message);
+}
+
+/** Send one message to the core; the run itself streams back via `agent:event`. */
+async function startAgentRun(sessionId: string, message: string): Promise<void> {
   setAgentRunningId(sessionId);
   try {
     await invoke<void>("agent_send", { sessionId, message });
   } catch (err) {
     setAgentRunningId((current) => (current === sessionId ? null : current));
     updateChat(sessionId, (items) => [...items, { kind: "error", message: errorMessage(err) }]);
+    drainQueuedSends();
   }
 }
 
-/** Ask the active run to stop (the core still emits the terminal `done`). */
+/** Start the next queued message when no run is active. */
+function drainQueuedSends(): void {
+  if (agentRunningId() !== null) return;
+  const next = queuedSends.shift();
+  if (next) void startAgentRun(next.sessionId, next.message);
+}
+
+/** Stop the active run: abort the stream, the in-flight tool call, and its core compute. */
 export async function cancelAgentRun(): Promise<void> {
   const sessionId = agentRunningId();
   if (!sessionId) return;
+  cancelActiveToolCalls();
   try {
     const running = await invoke<boolean>("agent_cancel", { sessionId });
-    if (!running) setAgentRunningId((current) => (current === sessionId ? null : current));
+    if (!running) {
+      setAgentRunningId((current) => (current === sessionId ? null : current));
+      drainQueuedSends();
+    }
   } catch (err) {
     console.error("could not cancel the agent run", err);
   }
@@ -202,6 +234,13 @@ export function handleAgentEvent(event: AgentEvent): void {
   const kind = event.event;
   if (kind.type === "started") {
     setAgentRunningId(sessionId);
+    // A co-op delegation starts a new session in the core; load it into the cache and
+    // select it so the user can watch the delegated run stream in Chat.
+    if (event.origin === "coop" && !(sessionId in agentChats())) {
+      setAgentChatsSignal((chats) => (sessionId in chats ? chats : { ...chats, [sessionId]: [] }));
+      setActiveId(sessionId);
+      void refreshAgentSessions();
+    }
     return;
   }
   if (kind.type === "usage") {
@@ -211,7 +250,9 @@ export function handleAgentEvent(event: AgentEvent): void {
   updateChat(sessionId, (items) => reduceAgentEvent(items, kind));
   if (kind.type === "done" || kind.type === "error") {
     setAgentRunningId((current) => (current === sessionId ? null : current));
-    void refreshAgentSessions().finally(() => clearRunUsage(sessionId));
+    clearRunUsage(sessionId);
+    void refreshAgentSessions();
+    drainQueuedSends();
   }
 }
 

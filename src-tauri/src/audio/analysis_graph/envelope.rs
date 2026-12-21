@@ -12,7 +12,7 @@ use std::collections::HashMap;
 use serde_json::{json, Map, Value};
 
 use crate::audio::analysis::setup::OutputMode;
-use crate::audio::analysis::{shape_result_with_preview, Shape, SharedParams};
+use crate::audio::analysis::{shape_result_with_selection, Shape, SharedParams};
 
 use super::run::{AnalysisGraphOutput, ExportOutput, NodeOutput, RhaiNodeOutput, VisualizerOutput};
 use super::AnalysisGraphSpec;
@@ -26,11 +26,12 @@ fn node_envelope(kind: &str, node: &NodeOutput, mode: Option<&OutputMode>) -> Va
         "summary": &node.summary,
     });
     let shaped = match mode {
-        Some(mode) => shape_result_with_preview(
+        Some(mode) => shape_result_with_selection(
             &node.result,
             mode.shape,
             mode.max_points,
             mode.axis,
+            mode.point_selection,
             mode.preview_records,
         ),
         None => node.shaped.clone(),

@@ -6,7 +6,11 @@
 //! run's items to the frontend as [`AgentEvent`]s. Durable sessions come from
 //! [`FileMemory`]; usage is accumulated per call and persisted after the run.
 
-use std::sync::{Arc, Mutex, MutexGuard};
+mod controller;
+
+use std::sync::Arc;
+
+pub use controller::AgentController;
 
 use futures::channel::oneshot;
 use futures::future::Either;
@@ -23,7 +27,7 @@ use crate::mcp::backend::Backend;
 
 use super::config;
 use super::context::{self, LiveStateHook};
-use super::events::{AgentEvent, AgentEventKind, EVENT_NAME};
+use super::events::{AgentEvent, AgentEventKind, AgentOrigin, EVENT_NAME};
 use super::host::ToolDispatch;
 use super::memory::{valid_session_id, FileMemory};
 use super::model;
@@ -37,60 +41,24 @@ use super::usage::AgentUsage;
 /// The total model-call budget for one prompt (initial call + tool turns).
 const MAX_TURNS: usize = 24;
 
-/// Owns the one active agent run so two prompts cannot interleave.
-#[derive(Default)]
-pub struct AgentController {
-    running: Mutex<Option<ActiveRun>>,
+/// Per-run overrides supplied by a caller (the co-op endpoint's working directory and
+/// project selection, and who initiated the run).
+#[derive(Debug, Clone, Default)]
+pub struct RunOptions {
+    /// A resolved project window label; `None` = the focused window.
+    pub target: Option<String>,
+    /// A per-run workspace override; `None` = the configured workspace.
+    pub workspace: Option<String>,
+    /// Who initiated the run.
+    pub origin: AgentOrigin,
 }
 
-struct ActiveRun {
-    session_id: String,
-    cancel: Option<oneshot::Sender<()>>,
-}
-
-impl AgentController {
-    fn begin(&self, session_id: &str, cancel: oneshot::Sender<()>) -> Result<(), String> {
-        let mut guard = lock(&self.running);
-        if let Some(active) = guard.as_ref() {
-            return Err(format!(
-                "an agent run is already active for session {}",
-                active.session_id
-            ));
-        }
-        *guard = Some(ActiveRun {
-            session_id: session_id.to_string(),
-            cancel: Some(cancel),
-        });
-        Ok(())
-    }
-
-    /// Ask the active run for `session_id` to stop; returns whether one was running.
-    pub fn cancel(&self, session_id: &str) -> bool {
-        let mut guard = lock(&self.running);
-        let Some(active) = guard.as_mut() else {
-            return false;
-        };
-        if active.session_id != session_id {
-            return false;
-        }
-        match active.cancel.take() {
-            Some(cancel) => {
-                let _ = cancel.send(());
-                true
-            }
-            None => false,
-        }
-    }
-
-    fn finish(&self, session_id: &str) {
-        let mut guard = lock(&self.running);
-        if guard
-            .as_ref()
-            .is_some_and(|active| active.session_id == session_id)
-        {
-            *guard = None;
-        }
-    }
+/// The final answer of a run, for callers that need it (co-op delegation).
+#[derive(Debug, Clone)]
+pub struct RunOutcome {
+    pub output: String,
+    pub usage: AgentUsage,
+    pub cancelled: bool,
 }
 
 /// Start a run for `session_id` on the app's async runtime.
@@ -98,6 +66,38 @@ impl AgentController {
 /// The setup work (model, key, live state) happens inside the spawned task; a setup or
 /// provider failure surfaces as an `AgentEvent::Error` for the session.
 pub fn start(app: AppHandle, session_id: String, message: String) -> Result<(), String> {
+    start_with(app, session_id, message, RunOptions::default())
+}
+
+/// [`start`] with per-run options (co-op delegation).
+pub fn start_with(
+    app: AppHandle,
+    session_id: String,
+    message: String,
+    options: RunOptions,
+) -> Result<(), String> {
+    spawn_run(app, session_id, message, options, None)
+}
+
+/// Start a run and return a receiver that carries its final outcome when it ends.
+pub fn start_collect(
+    app: AppHandle,
+    session_id: String,
+    message: String,
+    options: RunOptions,
+) -> Result<std::sync::mpsc::Receiver<Result<RunOutcome, String>>, String> {
+    let (tx, rx) = std::sync::mpsc::channel();
+    spawn_run(app, session_id, message, options, Some(tx))?;
+    Ok(rx)
+}
+
+fn spawn_run(
+    app: AppHandle,
+    session_id: String,
+    message: String,
+    options: RunOptions,
+    result_tx: Option<std::sync::mpsc::Sender<Result<RunOutcome, String>>>,
+) -> Result<(), String> {
     if !valid_session_id(&session_id) {
         return Err(format!("invalid agent session id: {session_id}"));
     }
@@ -110,7 +110,10 @@ pub fn start(app: AppHandle, session_id: String, message: String) -> Result<(), 
     app.state::<AgentController>()
         .begin(&session_id, cancel_tx)?;
     tauri::async_runtime::spawn(async move {
-        run_session(app, session_id, message, cancel_rx, store).await;
+        run_session(
+            app, session_id, message, cancel_rx, store, options, result_tx,
+        )
+        .await;
     });
     Ok(())
 }
@@ -121,21 +124,66 @@ async fn run_session(
     message: String,
     cancel_rx: oneshot::Receiver<()>,
     store: FileMemory,
+    options: RunOptions,
+    result_tx: Option<std::sync::mpsc::Sender<Result<RunOutcome, String>>>,
 ) {
-    emit(&app, &session_id, AgentEventKind::Started);
-    let outcome = execute(&app, &session_id, &message, cancel_rx, &store).await;
+    let origin = options.origin;
+    emit(&app, &session_id, origin, AgentEventKind::Started);
+    let mut collected: Option<Result<RunOutcome, String>> = None;
+    let outcome = execute(
+        &app,
+        &session_id,
+        &message,
+        cancel_rx,
+        &store,
+        &options,
+        |event| {
+            // Release the controller before the terminal event reaches the frontend, so a
+            // queued user message can start the next run immediately without racing finish.
+            if let AgentEventKind::Done {
+                output,
+                usage,
+                cancelled,
+            } = &event
+            {
+                app.state::<AgentController>().finish(&session_id);
+                collected = Some(Ok(RunOutcome {
+                    output: output.clone(),
+                    usage: *usage,
+                    cancelled: *cancelled,
+                }));
+            }
+            emit(&app, &session_id, origin, event);
+        },
+    )
+    .await;
     if let Err(message) = outcome {
-        emit(&app, &session_id, AgentEventKind::Error { message });
+        app.state::<AgentController>().finish(&session_id);
+        emit(
+            &app,
+            &session_id,
+            origin,
+            AgentEventKind::Error {
+                message: message.clone(),
+            },
+        );
+        collected = Some(Err(message));
     }
     app.state::<AgentController>().finish(&session_id);
+    if let (Some(tx), Some(outcome)) = (result_tx, collected) {
+        let _ = tx.send(outcome);
+    }
 }
 
-async fn execute(
+#[allow(clippy::too_many_arguments)]
+async fn execute<F: FnMut(AgentEventKind)>(
     app: &AppHandle,
     session_id: &str,
     message: &str,
     cancel_rx: oneshot::Receiver<()>,
     store: &FileMemory,
+    options: &RunOptions,
+    sink: F,
 ) -> Result<(), String> {
     let config = config::read(app).normalized();
     let key = app.state::<AgentSecrets>().key(config.provider)?;
@@ -145,7 +193,10 @@ async fn execute(
     } else {
         Backend::SilentLive
     };
-    let target = crate::mcp::server::target_label(app)
+    let target = options
+        .target
+        .clone()
+        .or_else(|| crate::mcp::server::target_label(app))
         .ok_or_else(|| "no project window is open — open a project first".to_string())?;
     let dispatch: Arc<dyn ToolDispatch> = Arc::new(app.clone());
     let state = context::read_state(dispatch.as_ref(), backend, Some(&target))?;
@@ -157,7 +208,8 @@ async fn execute(
         log::warn!("could not record the project on the agent session: {err}");
     }
     let gate = ToolGate::from_state(&state, backend);
-    let sandbox = Sandbox::new(config.workspace.as_deref())?;
+    let workspace = options.workspace.as_deref().or(config.workspace.as_deref());
+    let sandbox = Sandbox::new(workspace)?;
     let preamble = prompt::preamble(&config, sandbox.root());
     let thinking = model::reasoning_for(&config);
     let agent = build_agent(
@@ -176,10 +228,7 @@ async fn execute(
         .conversation(session_id.to_string())
         .max_turns(MAX_TURNS)
         .stream();
-    drive_stream(stream, session_id, store, cancel_rx, |event| {
-        emit(app, session_id, event)
-    })
-    .await
+    drive_stream(stream, session_id, store, cancel_rx, sink).await
 }
 
 /// Construct the Rig agent for one run: preamble, state-gated dynamic tools, durable
@@ -308,16 +357,18 @@ fn final_usage(response: &PromptResponse, per_call: &AgentUsage) -> AgentUsage {
     total
 }
 
-fn emit<R: Runtime>(app: &AppHandle<R>, session_id: &str, event: AgentEventKind) {
+fn emit<R: Runtime>(
+    app: &AppHandle<R>,
+    session_id: &str,
+    origin: AgentOrigin,
+    event: AgentEventKind,
+) {
     let payload = AgentEvent {
         session_id: session_id.to_string(),
+        origin,
         event,
     };
     if let Err(err) = app.emit(EVENT_NAME, payload) {
         log::debug!("could not emit an agent event: {err}");
     }
-}
-
-fn lock<T>(mutex: &Mutex<T>) -> MutexGuard<'_, T> {
-    mutex.lock().unwrap_or_else(|poison| poison.into_inner())
 }

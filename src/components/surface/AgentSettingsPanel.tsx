@@ -4,6 +4,7 @@ import Button from "../Button";
 import Hint from "../Hint";
 import SelectField from "../SelectField";
 import Tooltip from "../Tooltip";
+import CopyButton from "./CopyButton";
 import { AGENT_PROVIDERS, providerLabel } from "../../lib/agent";
 import type { AgentProvider } from "../../bindings/AgentProvider";
 import { errorMessage, invoke } from "../../lib/ipc";
@@ -20,6 +21,7 @@ import {
   saveAgentKey,
   updateAgentConfig,
 } from "../../state/agent";
+import { coopBusy, coopEndpoint, coopSnippet, coopStatus, setCoopEnabled } from "../../state/coop";
 
 /**
  * The **Agent** pane of the AI surface popover (M49.F): provider, model, optional
@@ -273,6 +275,65 @@ export default function AgentSettingsPanel() {
           </Switch>
         </Tooltip>
       </div>
+
+      <div class="params-heading">{t("agent.coop")}</div>
+      <div class="params-field">
+        <span class="params-label">{t("agent.coopToggle")}</span>
+        <Tooltip label={t("agent.coopHint")}>
+          <Switch
+            class="toolbar-switch"
+            checked={coopStatus()?.enabled ?? false}
+            disabled={coopBusy()}
+            onChange={(enabled) => void setCoopEnabled(enabled)}
+          >
+            <Switch.Input class="toolbar-switch-input" data-testid="agent.coop" />
+            <Switch.Control class="toolbar-switch-control">
+              <Switch.Thumb class="toolbar-switch-thumb" />
+            </Switch.Control>
+          </Switch>
+        </Tooltip>
+      </div>
+      <Hint>{t("agent.coopHint")}</Hint>
+      <div class="mcp-status" data-testid="agent.coop.status">
+        <span
+          class="mcp-dot"
+          classList={{
+            "mcp-dot-on": coopStatus() != null && coopEndpoint(coopStatus()!) != null,
+          }}
+          aria-hidden="true"
+        />
+        <Show
+          when={coopStatus() ? coopEndpoint(coopStatus()!) : null}
+          fallback={
+            <span>{coopStatus()?.enabled ? t("agent.coopNotListening") : t("agent.coopOff")}</span>
+          }
+        >
+          {(value) => <span>{t("agent.coopListening", { endpoint: value() })}</span>}
+        </Show>
+      </div>
+      <Show when={coopStatus()?.warning}>
+        <div class="mcp-note" data-testid="agent.coop.warning">
+          {coopStatus()!.warning}
+        </div>
+      </Show>
+      <Show when={coopStatus()?.error}>
+        <div class="mcp-error" data-testid="agent.coop.error">
+          {coopStatus()!.error}
+        </div>
+      </Show>
+      <Show when={coopStatus()?.enabled && coopStatus()}>
+        <div class="params-heading">{t("agent.coopClientConfig")}</div>
+        <pre class="mcp-snippet" data-testid="agent.coop.snippet">
+          {coopSnippet(coopStatus()!)}
+        </pre>
+        <CopyButton
+          text={coopSnippet(coopStatus()!)}
+          label={t("agent.coopCopy")}
+          copiedLabel={t("agent.coopCopied")}
+          testId="agent.coop.copy"
+        />
+        <Hint>{t("agent.coopBridgeHint")}</Hint>
+      </Show>
 
       <div class="params-heading">{t("agent.workspace")}</div>
       <div class="agent-workspace-path" data-testid="agent.workspace">

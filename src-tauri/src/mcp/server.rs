@@ -17,7 +17,7 @@
 //! The per-session transport (handshake, bounded line reader, session cap) lives in
 //! [`session`].
 
-mod session;
+pub(crate) mod session;
 
 use std::net::{TcpListener, TcpStream};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -55,6 +55,21 @@ pub fn accept_loop<R: Runtime>(
     listener: TcpListener,
     shutdown: Arc<AtomicBool>,
 ) {
+    accept_loop_with(app, listener, shutdown, |app, stream| {
+        serve(app.clone(), stream)
+    });
+}
+
+/// [`accept_loop`] with an explicit per-connection handler, so both the main MCP
+/// endpoint and the co-op endpoint share the accept, readiness and session-cap logic.
+pub(crate) fn accept_loop_with<R: Runtime, F>(
+    app: AppHandle<R>,
+    listener: TcpListener,
+    shutdown: Arc<AtomicBool>,
+    serve_fn: F,
+) where
+    F: Fn(&AppHandle<R>, TcpStream) -> std::io::Result<()> + Copy + Send + 'static,
+{
     // Guard the assumption below: a non-blocking listener would turn this into a spin.
     if let Err(err) = listener.set_nonblocking(false) {
         log::warn!("MCP server unavailable (could not go blocking): {err}");
@@ -87,7 +102,7 @@ pub fn accept_loop<R: Runtime>(
             .name("mcp-conn".into())
             .spawn(move || {
                 let _permit = permit;
-                if let Err(err) = serve(app, stream) {
+                if let Err(err) = serve_fn(&app, stream) {
                     log::debug!("MCP connection ended: {err}");
                 }
             });
@@ -249,17 +264,29 @@ pub(crate) fn target_label<R: Runtime>(app: &AppHandle<R>) -> Option<String> {
 ///
 /// A popout label resolves to its owning project window (a tool call never lands in
 /// a single-tool popout). Unknown labels fail with a hint to call `list_projects`.
-fn resolve_target<R: Runtime>(app: &AppHandle<R>, requested: &str) -> Result<String, String> {
+pub(crate) fn resolve_target<R: Runtime>(
+    app: &AppHandle<R>,
+    requested: &str,
+) -> Result<String, String> {
     let registry = app.state::<WindowRegistry>();
     let live: Vec<String> = app.webview_windows().keys().cloned().collect();
     let root = registry.root_label(requested);
     if live.iter().any(|label| label == &root) {
-        Ok(root)
-    } else {
-        Err(format!(
-            "no project window '{requested}' — call list_projects for the labels"
-        ))
+        return Ok(root);
     }
+    // A display name is accepted too, so the co-op tool can name a project naturally.
+    for project in list_projects(app) {
+        let name = project.get("name").and_then(Value::as_str);
+        let label = project.get("label").and_then(Value::as_str);
+        if name == Some(requested) {
+            if let Some(label) = label {
+                return Ok(label.to_string());
+            }
+        }
+    }
+    Err(format!(
+        "no project window '{requested}' — call list_projects for the labels"
+    ))
 }
 
 /// Every project window in the process: one entry per **project** (a popout is a view

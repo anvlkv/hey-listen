@@ -55,8 +55,8 @@ pub use nodes::{
 pub(crate) use params::shared_params;
 pub use params::{AnalysisParamDef, ParamKind};
 pub use run::{
-    run, AnalysisGraphOutput, ExportOutput, NodeOutput, RhaiNodeOutput, RhaiPortOutput,
-    VisualizerOutput,
+    run, run_with_cancel, AnalysisGraphOutput, ExportOutput, NodeOutput, RhaiNodeOutput,
+    RhaiPortOutput, VisualizerOutput,
 };
 pub use sinks::{all as all_sinks, detail_json as sink_detail_json, sink, sink_for, IN_PORT};
 pub use spec::{AnalysisGraphSpec, AnalysisNode};
@@ -91,12 +91,14 @@ pub fn response_envelope_bounded_for_state(
     state: &crate::state::WindowState,
     shape: crate::audio::analysis::Shape,
     max_points: Option<usize>,
+    point_selection: crate::audio::analysis::PointSelection,
     axis: crate::audio::analysis::Axis,
 ) -> serde_json::Value {
     let setup = resolve::ProjectSetup::read(state);
     let mode = crate::audio::analysis::setup::OutputMode {
         shape,
         max_points,
+        point_selection,
         axis,
         preview_records: crate::audio::analysis::DEFAULT_PREVIEW_RECORDS,
     };

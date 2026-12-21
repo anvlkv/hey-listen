@@ -10,6 +10,8 @@ export interface CallContext {
   /** The resolved project window label the call is routed to. */
   target?: string;
   backend: Backend;
+  /** Aborted when the agent stop button abandons this call. */
+  signal?: AbortSignal;
 }
 
 /**

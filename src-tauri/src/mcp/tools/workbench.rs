@@ -194,6 +194,7 @@ pub(super) fn tools() -> Vec<Value> {
                     "summaryOnly": { "type": "boolean", "description": "Return only each node's summary, without `result` or visualizer values (default false)." },
                     "includeData": { "type": "boolean", "description": "Return raw arrays and visualizer values (default false; the compact result is the default)." },
                     "maxPoints": { "type": "integer", "description": "With includeData, thin series/matrix arrays to at most this many points." },
+                    "maxPointsMode": { "type": "string", "enum": ["poi", "uniform"], "description": "How maxPoints picks kept points (default poi: global extremes, peaks, valleys, transitions and the richest/dullest frames plus coverage; uniform: evenly spaced)." },
                     "axis": { "type": "string", "enum": ["array", "compact"], "description": "With includeData, spell a uniform time axis as `{ start, hop, length, end }` instead of an array (default array)." },
                 },
                 "additionalProperties": false,

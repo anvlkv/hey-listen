@@ -131,8 +131,8 @@ export const HANDLERS = {
   },
 
   // --- analysis --------------------------------------------------------------
-  run_analysis: (args, context) => runAnalysis(args, context.backend),
-  compare_analysis: (args) => compareAnalysis(args),
+  run_analysis: (args, context) => runAnalysis(args, context.backend, context.signal),
+  compare_analysis: (args, context) => compareAnalysis(args, context.signal),
   export_analysis: async (args) => {
     const id = analyzerId(args);
     const format = exportFormat(args);
@@ -206,7 +206,8 @@ export const HANDLERS = {
   set_filter_graph: (args) => graphs.setFilterGraph(args),
   set_synth_graph: (args) => graphs.setSynthGraph(args),
   set_analysis_graph: (args) => graphs.setAnalysisGraph(args),
-  run_analysis_graph: (args, context) => graphs.runAnalysisGraph(args, context.backend),
+  run_analysis_graph: (args, context) =>
+    graphs.runAnalysisGraph(args, context.backend, context.signal),
 
   // --- playback --------------------------------------------------------------
   preview: (args) => {

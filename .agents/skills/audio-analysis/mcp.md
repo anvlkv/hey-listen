@@ -11,6 +11,14 @@ Three processes, one job each — the GUI binary is **never** a stdio entry.
 - **`heylisten-mcp`** — a pure stdio ⇄ loopback **bridge** to the running app. Turn the
   server on in the Toolbar **MCP** popover first; the bridge errors with *"enable MCP in
   Hey Listen first"* when nothing is serving.
+- **`heylisten-mcp --coop`** — bridge to the **co-op endpoint** instead: a dedicated,
+  single-tool surface available when **Co-op mode** is toggled on in the Agent settings
+  pane (default port `47101`). Its only tool is `delegate_task { task, project, workingDirectory }`:
+  it hands a task to the built-in agent on a chosen project (label or display name;
+  default focused) sandboxed to an absolute working directory (default the configured
+  workspace). The run streams into the app's Chat so the user can watch; the caller gets
+  a compact `{ sessionId, status, output, truncated, usage, project, workingDirectory }`
+  (output capped at 6000 characters), never the whole thread.
 - **`hey-listen-cli --mcp`** — a **headless** stdio server with no GUI. Add `--follow` for a
   human-readable trace of each `tools/call` on **stderr** (stdout stays the JSON-RPC
   stream). It never launches, bridges to, or follows the app.
@@ -67,7 +75,8 @@ a filter graph's bands in one call; it overrides `params.channel` and is always 
 - `with` — a project label from `list_projects` (bridged), a project **file path** (`.heyl`,
   headless), or `saved: true` for the owner's stored snapshot.
 - `bOffset` (seconds) shifts the reference on the relative axis; `includeData` / `maxPoints`
-  / `axis` / `summaryOnly` shape the sides and delta like `run_analysis`. B is read-only.
+  / `maxPointsMode` / `axis` / `summaryOnly` shape the sides and delta like `run_analysis`.
+  B is read-only.
 - **B must be a different project.** A `with` that resolves to the owner's own window/file is
   refused (`… is this project`) rather than returning a perfect match. To compare against the
   owner's own stored baseline, use `saved: true` — that is the only valid self-pair.
@@ -75,7 +84,9 @@ a filter graph's bands in one call; it overrides `params.channel` and is always 
   vs a phrase has no meaningful frame pairing — compare per-band profiles (mean chroma /
   centroid over each window) instead of frame-paired matrices.
 - `includeData: true` on a matrix/spectrogram family returns every frame × band cell (thousands
-  of values). Prefer `summaryOnly` or `maxPoints`, and check `comparability` (`mismatches`,
+  of values). Prefer `summaryOnly` or `maxPoints` (default POI keeps extremes,
+  peaks/valleys, transitions and the richest/dullest frames; a spectrogram cut gains
+  `times` for the kept frames), and check `comparability` (`mismatches`,
   `filtersDiffer`) before trusting the delta.
 - The last successful comparison is stored in the owner; `save_project` writes it to
   `COMPARE` and the app reopens it as a compare tab.

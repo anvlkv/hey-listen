@@ -2,6 +2,7 @@ import type { Backend } from "../../bindings/Backend";
 import { invoke } from "../../lib/ipc";
 import { listenThisWindow } from "../../lib/windowEvents";
 import { asArgs } from "./args";
+import { beginToolCall, cancelledSince, endToolCall, toolCallEpoch } from "./cancel";
 import { run } from "./dispatch";
 
 /** The `mcp:request` payload the core sends. */
@@ -28,7 +29,11 @@ export async function initMcp(): Promise<void> {
       // knows the window is on it, so a cold-starting window fails the call fast instead
       // of leaving the agent waiting until its own request timeout kills the bridge.
       void acknowledge(event.payload.id);
-      queue = queue.then(() => handle(event.payload));
+      // Capture the cancellation epoch on receipt, so a stop abandons requests that were
+      // still queued behind the running tool too.
+      const epoch = toolCallEpoch();
+      const request = event.payload;
+      queue = queue.then(() => handle(request, epoch));
     });
     // Tell the core the listener is live, so forwarded calls are not attempted
     // before this window can answer them.
@@ -49,19 +54,43 @@ async function acknowledge(id: number): Promise<void> {
 }
 
 /** Run one tool call and answer the core (never throw: always answer). */
-async function handle(request: McpRequest): Promise<void> {
+async function handle(request: McpRequest, epoch: number): Promise<void> {
+  if (cancelledSince(epoch)) {
+    await respond({ id: request.id, ok: false, error: "cancelled" });
+    return;
+  }
+  const signal = beginToolCall();
   try {
-    const result = await run(
+    const running = run(
       request.tool,
       asArgs(request.arguments),
       request.backend,
       request.target,
+      signal,
     );
+    // The losing branch of the race below must not surface as an unhandled rejection.
+    void running.catch(() => undefined);
+    const result = await Promise.race([running, aborted(signal)]);
     await respond({ id: request.id, ok: true, result });
   } catch (err) {
-    console.error(`MCP tool ${request.tool} failed`, err);
-    await respond({ id: request.id, ok: false, error: String(err) });
+    if (!signal.aborted) console.error(`MCP tool ${request.tool} failed`, err);
+    await respond({
+      id: request.id,
+      ok: false,
+      error: signal.aborted ? "cancelled" : String(err),
+    });
+  } finally {
+    endToolCall(signal);
   }
+}
+
+/** Reject as soon as `signal` aborts, so the agent is freed without waiting on the tool. */
+function aborted(signal: AbortSignal): Promise<never> {
+  return new Promise((_, reject) => {
+    const rejectAborted = () => reject(new Error("cancelled"));
+    if (signal.aborted) rejectAborted();
+    else signal.addEventListener("abort", rejectAborted, { once: true });
+  });
 }
 
 async function respond(payload: {

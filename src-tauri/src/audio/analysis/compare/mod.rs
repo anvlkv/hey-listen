@@ -17,6 +17,7 @@ pub mod align;
 pub mod diff;
 pub mod events;
 pub mod fragment;
+mod prepare;
 pub mod saved;
 pub mod stats;
 mod wire;
@@ -24,6 +25,7 @@ mod wire;
 pub use align::{Comparability, Span};
 pub use diff::ComparisonDiff;
 pub use fragment::{ReferenceAudio, SavedFragment};
+use prepare::PreparedSide;
 pub use saved::{SavedComparison, SavedComparisonInfo};
 
 use serde::{Deserialize, Serialize};
@@ -117,6 +119,17 @@ pub fn compare(
     b: SideInput<'_>,
     b_offset: f64,
 ) -> Result<Comparison, AnalysisError> {
+    compare_with_cancel(tool, a, b, b_offset, &Cancel::never())
+}
+
+/// [`compare`] with a cancellation token checked around each side's analysis.
+pub fn compare_with_cancel(
+    tool: AnalyzerId,
+    a: SideInput<'_>,
+    b: SideInput<'_>,
+    b_offset: f64,
+    cancel: &Cancel,
+) -> Result<Comparison, AnalysisError> {
     let a_source = source_shape(a.state)?;
     let b_source = source_shape(b.state)?;
     let filters_differ = filter_fingerprint(a.state) != filter_fingerprint(b.state);
@@ -127,8 +140,9 @@ pub fn compare(
         b_source.sample_rate,
     );
 
-    let a_result = run(tool, a.state, &a.setup, "a")?;
-    let b_result = run(tool, b.state, &b_setup, "b")?;
+    let a_result = run(tool, a.state, &a.setup, "a", cancel)?;
+    cancel.check()?;
+    let b_result = run(tool, b.state, &b_setup, "b", cancel)?;
 
     Ok(assemble(
         tool,
@@ -151,11 +165,23 @@ pub fn compare_saved(
     saved: &SavedComparison,
     b_offset: f64,
 ) -> Result<Comparison, AnalysisError> {
+    compare_saved_with_cancel(tool, a, saved, b_offset, &Cancel::never())
+}
+
+/// [`compare_saved`] with a cancellation token checked around each analysis.
+pub fn compare_saved_with_cancel(
+    tool: AnalyzerId,
+    a: SideInput<'_>,
+    saved: &SavedComparison,
+    b_offset: f64,
+    cancel: &Cancel,
+) -> Result<Comparison, AnalysisError> {
     let a_source = source_shape(a.state)?;
     let filters_differ = filter_fingerprint(a.state) != saved.filter_fingerprint;
-    let a_result = run(tool, a.state, &a.setup, "a")?;
+    let a_result = run(tool, a.state, &a.setup, "a", cancel)?;
+    cancel.check()?;
 
-    match regrid_side(tool, &a.setup, saved)? {
+    match regrid_side(tool, &a.setup, saved, cancel)? {
         Some((b_setup, b_result)) => {
             let mut comparison = assemble(
                 tool,
@@ -198,6 +224,7 @@ fn regrid_side(
     tool: AnalyzerId,
     owner: &CompareSetup,
     saved: &SavedComparison,
+    cancel: &Cancel,
 ) -> Result<Option<(CompareSetup, AnalysisResult)>, AnalysisError> {
     let Some(fragment) = saved.fragment.as_ref() else {
         return Ok(None);
@@ -225,49 +252,11 @@ fn regrid_side(
         &setup.params,
         &setup.options,
         fragment.start_secs,
-        &Cancel::never(),
+        cancel,
         &|_, _| {},
     )
     .map_err(side_error("b"))?;
     Ok(Some((setup, result)))
-}
-
-/// One side ready to be compared: identity, shape, setup and the result.
-struct PreparedSide {
-    project: Option<String>,
-    source: SourceShape,
-    setup: CompareSetup,
-    result: AnalysisResult,
-}
-
-impl PreparedSide {
-    fn new(
-        project: Option<String>,
-        source: SourceShape,
-        setup: CompareSetup,
-        result: AnalysisResult,
-    ) -> Self {
-        Self {
-            project,
-            source,
-            setup,
-            result,
-        }
-    }
-
-    fn into_side(self, tool: AnalyzerId) -> ComparisonSide {
-        ComparisonSide {
-            project: self.project,
-            source: Some(self.source),
-            options: align::effective_options(tool, &self.setup.options)
-                .as_object()
-                .cloned()
-                .unwrap_or_default(),
-            summary: analysis::summarize(&self.result),
-            setup: self.setup,
-            result: self.result,
-        }
-    }
 }
 
 /// Build the comparison from two prepared sides (live or saved).
@@ -320,14 +309,17 @@ fn run(
     state: &WindowState,
     setup: &CompareSetup,
     name: &str,
+    cancel: &Cancel,
 ) -> Result<AnalysisResult, AnalysisError> {
-    analysis::run_window(
+    analysis::run_window_with(
         state,
         tool,
         setup.start,
         setup.end,
         &setup.params,
         &setup.options,
+        cancel,
+        &|_, _| {},
     )
     .map_err(side_error(name))
 }

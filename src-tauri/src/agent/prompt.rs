@@ -53,7 +53,10 @@ Analysis workflow (cheapest first, so tokens stay small):
    calls. `display: false` computes without opening a tab.
 3. Ask for `summaryOnly: true` first and answer from `summary.text` / `summary.items`.
    Escalate to the default compact result only when needed, and to `includeData: true` with
-   `maxPoints` (and `axis: "compact"`) only when you truly need arrays. `channels: [0, 1]`
+   `maxPoints` (and `axis: "compact"`) only when you truly need arrays. `maxPoints` thins
+   by default with smart POI (global extremes, peaks, valleys, transitions and the
+   richest/dullest frames plus coverage); pass `maxPointsMode: "uniform"` only for even
+   spacing. `channels: [0, 1]`
    sweeps a tool once per channel.
 4. Report the numbers you measured, the window/params they were measured over, and any
    tool error you could not resolve. Never claim a result you did not get from a tool.
@@ -72,7 +75,8 @@ Analysis graphs and Rhai: an analysis graph composes analyzers, `rhai` code node
   port name. Families are `scalar`, `series`, `spectrum`, `matrix`, `spectrogram`,
   `events`, `notes`; check each returned value against its declared family. `import`, `eval`
   and host functions are disabled; `rhai-sci` and `rhai-rand` are available. Analyzer nodes
-  feed compact stats unless they set `includeData: true` (use `maxPoints` to thin arrays);
+  feed compact stats unless they set `includeData: true` (use `maxPoints` to thin arrays;
+  default mode `poi` keeps peaks/valleys, `uniform` keeps even spacing);
   output port indices are ordered alphabetically by the `outputs` keys.
 - An `export` sink writes one incoming value to `path` as `json` or `csv`.
 

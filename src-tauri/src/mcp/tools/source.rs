@@ -86,7 +86,10 @@ pub(super) fn tools() -> Vec<Value> {
              how many records each event/note/object list keeps). `includeData: true` \
              returns the raw arrays (with `maxPoints` to thin them), and `summaryOnly: true` \
              returns just the summary. `maxPoints` only thins series/matrix families; it never \
-             removes events from `noteMetrics`/`onsets` lists. `axis: \"compact\"` replaces a \
+             removes events from `noteMetrics`/`onsets` lists. By default thinning is smart \
+             **POI** (global extremes, peaks, valleys, transitions and the richest/dullest \
+             frames plus axis coverage); `maxPointsMode: \"uniform\"` keeps evenly spaced \
+             points instead. `axis: \"compact\"` replaces a \
              `times` array with `{ start, hop, length, end }` (an overlap-add edge frame is \
              carried as `firstHop`/`lastHop`). By default the call also \
              opens (and focuses) the analyzer tab so the user's window follows; pass \
@@ -116,6 +119,7 @@ pub(super) fn tools() -> Vec<Value> {
                     "summaryOnly": { "type": "boolean", "description": "Return only the summary, without `result` (default false). Mutually exclusive with `includeData`." },
                     "includeData": { "type": "boolean", "description": "Return the full result arrays (default false, compacted). Mutually exclusive with `summaryOnly`." },
                     "maxPoints": { "type": "integer", "minimum": 2, "description": "With `includeData`, thin series/matrix arrays to at most this many points (keeping first/last). Event and note lists are never thinned; scalars are unchanged." },
+                    "maxPointsMode": { "type": "string", "enum": ["poi", "uniform"], "description": "How `maxPoints` picks kept points (default `poi`): `poi` keeps global extremes, peaks, valleys, transitions and the richest/dullest frames plus axis coverage; `uniform` keeps evenly spaced points." },
                     "previewRecords": { "type": "integer", "minimum": 1, "maximum": MAX_PREVIEW_RECORDS, "description": "Records kept in each compact event/note/object list preview (default 5)." },
                     "axis": { "type": "string", "enum": ["array", "compact"], "description": "With `includeData`, `compact` turns a `times` array into `{ start, hop, length, end }` (`firstHop`/`lastHop` carry a differing edge frame; default `array`)." },
                     "channels": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 15 }, "minItems": 2, "maxItems": 16, "description": "Run the tool once per output channel (in parallel) and return one envelope each under `channels`, with `channel` on each entry. Overrides `params.channel` and is always transient (it never writes a channel back)." },

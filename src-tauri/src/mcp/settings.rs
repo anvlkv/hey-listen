@@ -11,11 +11,7 @@
 //! listener behind: [`McpController::stop`] wakes the parked `accept()` with a loopback
 //! connection.
 
-use std::net::{SocketAddr, TcpListener, TcpStream};
-use std::sync::atomic::{AtomicBool, Ordering};
-use std::sync::{Arc, Mutex, MutexGuard};
-use std::thread::{self, JoinHandle};
-use std::time::Duration;
+use std::sync::{Mutex, MutexGuard};
 
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -23,6 +19,7 @@ use tauri::{AppHandle, Runtime};
 use tauri_plugin_store::StoreExt;
 
 use super::advertise::{self, STORE_FILE};
+use super::endpoint::{self, Running};
 use super::{server, DEFAULT_PORT};
 
 const KEY_ENABLED: &str = "enabled";
@@ -34,10 +31,6 @@ const KEY_FOLLOW: &str = "follow";
 fn default_follow() -> bool {
     true
 }
-
-/// How long [`McpController::stop`] waits for the wake connection it uses to interrupt
-/// the accept loop's parked `accept()`.
-const WAKE_TIMEOUT: Duration = Duration::from_millis(500);
 
 /// The persisted MCP configuration.
 #[derive(Debug, Clone, Serialize, Deserialize, ts_rs::TS)]
@@ -90,12 +83,6 @@ pub struct McpStatus {
     pub cli_binary: Option<String>,
 }
 
-struct Running {
-    port: u16,
-    shutdown: Arc<AtomicBool>,
-    thread: Option<JoinHandle<()>>,
-}
-
 /// Owns the MCP configuration and the server lifecycle (start / stop / rebind).
 ///
 /// Managed in Tauri state; the popover is a view over it.
@@ -123,11 +110,9 @@ impl McpController {
         let config = read_config(app);
         let controller = Self::default();
         *lock(&controller.config) = config.clone();
-        if config.enabled {
-            if let Err(err) = controller.start(app, &config) {
-                *lock(&controller.error) = Some(err);
-            }
-        }
+        endpoint::start_if_enabled(config.enabled, &controller.error, || {
+            controller.start(app, &config)
+        });
         controller
     }
 
@@ -166,35 +151,18 @@ impl McpController {
         *lock(&self.config) = config.clone();
         write_config(app, &config);
         self.stop(app);
-        if config.enabled {
-            if let Err(err) = self.start(app, &config) {
-                *lock(&self.error) = Some(err);
-            }
-        }
+        endpoint::start_if_enabled(config.enabled, &self.error, || self.start(app, &config));
         self.status(app)
     }
 
     /// Stop the server (and withdraw the advertisement). Safe to call when stopped.
     pub fn stop<R: Runtime>(&self, app: &AppHandle<R>) {
-        let running = lock(&self.running).take();
-        if let Some(mut running) = running {
-            running.shutdown.store(true, Ordering::SeqCst);
-            // The accept thread is parked in a **blocking** `accept()`, which no flag can
-            // interrupt — so wake it with a bare loopback connection: while `thread` is
-            // `Some` the listener is bound, so this connect succeeds. It carries no
-            // greeting, so `serve` reads EOF and exits, and the loop re-checks the flag
-            // before spawning a session.
-            let address = SocketAddr::from(([127, 0, 0, 1], running.port));
-            let _ = TcpStream::connect_timeout(&address, WAKE_TIMEOUT);
-            if let Some(thread) = running.thread.take() {
-                let _ = thread.join();
-            }
-        }
+        endpoint::stop(lock(&self.running).take());
         advertise::withdraw(app);
     }
 
     fn start<R: Runtime>(&self, app: &AppHandle<R>, config: &McpConfig) -> Result<(), String> {
-        let (listener, warning) = bind(config.port)?;
+        let (listener, warning) = endpoint::bind(config.port)?;
         let bound = listener
             .local_addr()
             .map(|address| address.port())
@@ -202,47 +170,15 @@ impl McpController {
         advertise::publish(app, bound)
             .map_err(|err| format!("could not advertise the MCP server: {err}"))?;
 
-        let shutdown = Arc::new(AtomicBool::new(false));
-        let thread = {
-            let app = app.clone();
-            let shutdown = shutdown.clone();
-            thread::Builder::new()
-                .name("mcp-server".into())
-                .spawn(move || server::accept_loop(app, listener, shutdown))
-                .map_err(|err| format!("could not start the MCP server thread: {err}"))?
-        };
-
-        *lock(&self.running) = Some(Running {
-            port: bound,
-            shutdown,
-            thread: Some(thread),
-        });
+        let app = app.clone();
+        let running = endpoint::start("mcp-server", bound, move |shutdown| {
+            server::accept_loop(app, listener, shutdown)
+        })?;
+        *lock(&self.running) = Some(running);
         *lock(&self.error) = None;
         *lock(&self.warning) = warning;
         log::info!("MCP server listening on 127.0.0.1:{bound}");
         Ok(())
-    }
-}
-
-/// Bind the preferred port, falling back to an ephemeral one when it is already
-/// taken (the status carries the note so the popover can show it inline).
-fn bind(port: u16) -> Result<(TcpListener, Option<String>), String> {
-    match TcpListener::bind(("127.0.0.1", port)) {
-        Ok(listener) => Ok((listener, None)),
-        Err(err) if port != 0 => match TcpListener::bind(("127.0.0.1", 0)) {
-            Ok(listener) => {
-                let bound = listener
-                    .local_addr()
-                    .map(|address| address.port())
-                    .unwrap_or(0);
-                Ok((
-                    listener,
-                    Some(format!("port {port} is in use ({err}); using {bound}")),
-                ))
-            }
-            Err(err) => Err(format!("could not bind a local port: {err}")),
-        },
-        Err(err) => Err(format!("could not bind port {port}: {err}")),
     }
 }
 

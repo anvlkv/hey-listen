@@ -361,6 +361,43 @@ zoom chrome while keeping the plot. `agent/thinking.rs` owns the effort vocabula
 per-model options (`AgentConfig.thinking`), and `AgentUsage.contextTokens` carries the
 latest context load for the remaining-token readout.
 
+Decimated tool responses now default to **POI** (point of interest) selection via
+`maxPointsMode` (`poi` default, `uniform` for legacy even spacing): the shared shaper
+(`shape/poi.rs`) keeps endpoints, each column's global minimum and maximum, local peaks
+and valleys ranked by normalised prominence, abrupt transitions, and both the richest and
+the dullest frames of a matrix/spectrogram (frame richness and level), then spends the
+rest of the budget on the largest gaps for axis coverage. Nested grids
+(contribution/candidate/rate matrices) reuse the parent's kept frames; a non-uniform
+spectrogram cut gains a `times` array so its frames stay locatable. The same strategy
+threads through `run_analysis`, `run_analysis_graph`, `compare_analysis`, graph analyzer
+nodes, the headless dispatcher and the live MCP bridge (`maxPointsMode` on the typed
+`AnalysisRequest` / graph / compare requests).
+
+The **stop button** aborts the whole run, not just the stream: `cancelAgentRun` sends
+`agent_cancel` (the loop's cancel token) and aborts the in-flight frontend tool call via
+`state/mcp/cancel.ts`, which makes the MCP bridge answer `cancelled` immediately so the
+loop ends without waiting for compute. Analysis, comparison and analysis-graph runs carry a
+`requestId` and issue `cancel_analysis` on abort, so the core computation stops too. While a
+run is in flight the composer stays editable and **Send queues** the message (the user entry
+is appended right away); `sessions.ts` drains the FIFO queue after the terminal `done`/
+`error` (the controller releases before the terminal event is emitted). Stopping does not
+discard queued messages — they are sent once the cancelled run ends.
+
+**Co-op mode** (MCP delegation) adds a dedicated loopback endpoint beside the main MCP
+server (`mcp::coop`, default port `47101`, persisted toggle + port in `mcp-settings.json`).
+It serves exactly one tool, `delegate_task { task, project?, workingDirectory? }`: `project`
+accepts a window label or display name (default focused), and `workingDirectory` is the
+per-run sandbox root (default the configured workspace). A call creates a fresh global
+session, runs the same built-in agent loop with a per-run `RunOptions` override and waits
+for its outcome; the external client gets a compact response (`sessionId`, `status`
+(`done` | `cancelled`), a final `output` truncated at 6000 characters with `truncated`, the
+`usage` counters, and the resolved project/working directory) instead of the whole thread.
+Observability is preserved: the run streams the usual `agent:event`s (now tagged with
+`origin: "coop"`), and the frontend loads and selects the new session on `started` so the
+delegated work is live in Chat and persisted in History; Stop cancels it like any other run.
+The bridge attaches with `heylisten-mcp --coop`, which reads the co-op advertisement keys
+in the same store file.
+
 ## M49.G — Docs
 
 - Agent reference (`docs/manual/…`/README) and the `audio-analysis` skill's `mcp.md` gain a

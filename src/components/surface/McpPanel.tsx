@@ -4,11 +4,11 @@ import Button from "../Button";
 import Hint from "../Hint";
 import Icon from "../Icon";
 import Tooltip from "../Tooltip";
+import CopyButton from "./CopyButton";
 import { errorMessage } from "../../lib/ipc";
 import { useNsT } from "../../lib/i18nT";
 import {
   DEFAULT_MCP_PORT,
-  copyText,
   installSkills,
   mcpBusy,
   mcpEffectivePort,
@@ -29,13 +29,11 @@ export default function McpPanel() {
   const t = useNsT("projects");
   const [portDraft, setPortDraft] = createSignal("");
   const [entry, setEntry] = createSignal<McpEntry>("bridge");
-  const [copied, setCopied] = createSignal(false);
   const [skillsBusy, setSkillsBusy] = createSignal(false);
   const [skillsDone, setSkillsDone] = createSignal<{ skills: number; destination: string } | null>(
     null,
   );
   const [skillsError, setSkillsError] = createSignal<string | null>(null);
-  let copiedTimer: number | undefined;
   let portInput!: HTMLInputElement;
 
   const status = () => mcpStatus();
@@ -63,19 +61,6 @@ export default function McpPanel() {
     }
     setPortDraft(String(parsed));
     if (parsed !== port()) await setMcpPort(parsed);
-  }
-
-  async function copy() {
-    const current = status();
-    if (!current) return;
-    try {
-      await copyText(mcpSnippet(current, entry()));
-      setCopied(true);
-      if (copiedTimer != null) clearTimeout(copiedTimer);
-      copiedTimer = window.setTimeout(() => setCopied(false), 1400);
-    } catch (err) {
-      console.error("could not copy the MCP config", err);
-    }
   }
 
   async function install() {
@@ -176,15 +161,13 @@ export default function McpPanel() {
       <pre class="mcp-snippet" data-testid="mcp.snippet">
         {status() ? mcpSnippet(status()!, entry()) : ""}
       </pre>
-      <Button
-        class="toolbar-btn icon-label"
+      <CopyButton
+        text={status() ? mcpSnippet(status()!, entry()) : ""}
+        label={t("mcp.copy")}
+        copiedLabel={t("mcp.copied")}
+        testId="mcp.copy"
         disabled={!status()}
-        onClick={() => void copy()}
-        data-testid="mcp.copy"
-      >
-        <Icon name={copied() ? "check" : "copy"} />
-        {copied() ? t("mcp.copied") : t("mcp.copy")}
-      </Button>
+      />
       <Button
         class="toolbar-btn icon-label"
         disabled={skillsBusy()}
