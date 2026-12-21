@@ -80,10 +80,18 @@ export const SEL = {
   activityChat: '[data-testid="activity.tab.chat"]',
   activitySessions: '[data-testid="activity.tab.sessions"]',
   agentChat: '[data-testid="agent.chat"]',
+  agentChatEntry: '[data-testid="agent.chat.entry"]',
   agentSessions: '[data-testid="agent.sessions"]',
+  agentChatEmpty: '[data-testid="agent.chat.empty"]',
+  agentChatTitle: '[data-testid="agent.chat.title"]',
+  agentChatRunning: '[data-testid="agent.chat.running"]',
+  agentChatCancel: '[data-testid="agent.chat.cancel"]',
+  agentChatUsage: '[data-testid="agent.chat.usage"]',
   agentChatInput: '[data-testid="agent.chat.input"]',
   agentChatSend: '[data-testid="agent.chat.send"]',
+  agentNewSession: '[data-testid="agent.newSession"]',
   agentProvider: '[data-testid="agent.provider"]',
+  agentModel: '[data-testid="agent.model"]',
   agentWorkspace: '[data-testid="agent.workspace"]',
   mcpPort: '[data-testid="mcp.port"]',
   mcpStatus: '[data-testid="mcp.status"]',
@@ -267,6 +275,21 @@ export const analysisPaletteTab = (id: string) => `[data-testid="analysis.palett
 /** An analysis-graph node of a given kind (each node carries `data-kind`). */
 export const analysisNodeKind = (kind: string) =>
   `[data-testid="analysis.node"][data-kind="${kind}"]`;
+
+/** A Chat sidebar transcript entry of a given kind (user, tool, assistant, error, …). */
+export const agentChatEntryKind = (kind: string) =>
+  `[data-testid="agent.chat.entry"][data-kind="${kind}"]`;
+
+/** A Sessions sidebar row for a session id. */
+export const agentSessionRow = (id: string) =>
+  `[data-testid="agent.session"][data-session-id="${id}"]`;
+
+/** The clickable main button of a Sessions sidebar row. */
+export const agentSessionOpen = (id: string) => `${agentSessionRow(id)} .agent-session-main`;
+
+/** The delete button of a Sessions sidebar row. */
+export const agentSessionDeleteRow = (id: string) =>
+  `${agentSessionRow(id)} [data-testid="agent.session.delete"]`;
 
 /** An activity-bar tab (an analyzer section, or `graph`). */
 export const activityTab = (id: string) => `[data-testid="activity.tab.${id}"]`;

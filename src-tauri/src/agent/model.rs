@@ -53,12 +53,70 @@ pub(crate) fn ollama_client(base_url: Option<&str>, key: &str) -> Ollama {
     config.client()
 }
 
+/// The E2E-only sentinel model that drives a scripted tool-call + answer run without a
+/// provider, API key, or network.
+///
+/// `npm run build:e2e` enables the `e2e` Cargo feature (and `rig/test-utils`); a normal
+/// build treats these ids as ordinary provider model names. Configure `provider: ollama`
+/// (no key required) with this model id in the E2E agent spec.
+#[cfg(feature = "e2e")]
+pub const MOCK_MODEL: &str = "e2e-mock";
+
+/// The E2E-only sentinel that streams a provider error, for the Chat error path.
+#[cfg(feature = "e2e")]
+pub const MOCK_ERROR_MODEL: &str = "e2e-mock-error";
+
+/// The scripted streaming turns for an E2E sentinel id, or `None` for a real model.
+#[cfg(feature = "e2e")]
+fn mock_turns(model_id: &str) -> Option<Vec<Vec<rig::test_utils::MockStreamEvent>>> {
+    use rig::completion::Usage;
+    use rig::test_utils::MockStreamEvent as Event;
+    use serde_json::json;
+
+    let turns = match model_id {
+        MOCK_MODEL => vec![
+            vec![
+                Event::tool_call("call_e2e_state", "get_state", json!({})),
+                Event::final_response(
+                    Usage::new()
+                        .input_tokens(10)
+                        .output_tokens(2)
+                        .total_tokens(12),
+                ),
+            ],
+            vec![
+                Event::text("Mock agent reply: "),
+                Event::text("project state checked."),
+                Event::final_response(
+                    Usage::new()
+                        .input_tokens(12)
+                        .output_tokens(4)
+                        .total_tokens(16),
+                ),
+            ],
+        ],
+        MOCK_ERROR_MODEL => vec![vec![Event::error("mock provider failure")]],
+        _ => return None,
+    };
+    Some(turns)
+}
+
+/// Build the scripted mock completion model for an E2E sentinel model id.
+#[cfg(feature = "e2e")]
+fn mock_model(model_id: &str) -> Option<DynModel<Completion>> {
+    use rig::test_utils::MockCompletionModel;
+
+    let turns = mock_turns(model_id)?;
+    Some(MockCompletionModel::from_stream_turns(turns).erase())
+}
+
 /// Build the completion model for a configured provider/model/key, erased so the
 /// agent run does not care which provider it talks to.
 ///
 /// The endpoint is a native Rig client for the hosted/local providers;
 /// `openai-compatible` uses the Chat Completions route of an
-/// [`OpenAIConfig`] endpoint (qwen, fish, higgs, a gateway, …).
+/// [`OpenAIConfig`] endpoint (qwen, fish, higgs, a gateway, …). The E2E build also
+/// serves [`MOCK_MODEL`] / [`MOCK_ERROR_MODEL`] with Rig's scripted mock model.
 pub fn build(config: &AgentConfig, key: Option<&str>) -> Result<DynModel<Completion>, String> {
     let model_id = config.model.trim();
     if model_id.is_empty() {
@@ -76,6 +134,10 @@ pub fn build(config: &AgentConfig, key: Option<&str>) -> Result<DynModel<Complet
         .filter(|url| !url.is_empty());
     if provider == AgentProvider::OpenAiCompatible && base_url.is_none() {
         return Err("an OpenAI-compatible provider needs a base URL".to_string());
+    }
+    #[cfg(feature = "e2e")]
+    if let Some(model) = mock_model(model_id) {
+        return Ok(model);
     }
     let model: DynModel<Completion> = match provider {
         AgentProvider::OpenAi => openai_client(base_url, key).completion(model_id).erase(),
@@ -136,5 +198,39 @@ mod tests {
             None,
         );
         assert!(built.is_ok());
+    }
+
+    #[cfg(feature = "e2e")]
+    #[test]
+    fn the_e2e_sentinels_build_without_a_key_and_script_the_expected_loop() {
+        // Ollama needs no key/dependency on network; both sentinels replace its model.
+        assert!(build(&config(AgentProvider::Ollama, MOCK_MODEL, None), None).is_ok());
+        assert!(build(&config(AgentProvider::Ollama, MOCK_ERROR_MODEL, None), None).is_ok());
+
+        let turns = mock_turns(MOCK_MODEL).expect("mock script");
+        assert_eq!(turns.len(), 2, "a tool-call turn and a final text turn");
+        assert!(
+            matches!(&turns[0][0], rig::test_utils::MockStreamEvent::ToolCall { name, .. }
+                if name == "get_state"),
+            "{:?}",
+            turns[0][0]
+        );
+        assert!(matches!(
+            &turns[1][0],
+            rig::test_utils::MockStreamEvent::Text(text) if !text.is_empty()
+        ));
+        let error = mock_turns(MOCK_ERROR_MODEL).expect("error script");
+        assert!(matches!(
+            &error[0][0],
+            rig::test_utils::MockStreamEvent::Error(_)
+        ));
+        assert!(
+            mock_turns("llama3.2").is_none(),
+            "a real model is not mocked"
+        );
+
+        // Provider validation still applies before the sentinel branch.
+        let keyed = build(&config(AgentProvider::Anthropic, MOCK_MODEL, None), None);
+        assert!(keyed.is_err(), "a keyed provider still requires its key");
     }
 }

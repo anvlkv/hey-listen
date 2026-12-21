@@ -345,6 +345,9 @@ is the pure transcript reducer shared by live `agent:event`s and reopened sessio
 display-ready `AgentTranscriptItem`s. Non-English catalogues carry the English copy for
 the new chrome until localisation; unit tests pin the reducer and transcript projection,
 and `e2e/specs/l-mcp-ui.spec.ts` covers the three-state switch plus Agent rails.
+The `e2e` Cargo feature also enables Rig's `test-utils` feature and two e2e-only sentinel
+models (`e2e-mock`, `e2e-mock-error`) in `agent/model.rs`; `e2e/specs/v-agent.spec.ts`
+drives the real Chat/Sessions UI and agent loop over them without a key or network.
 
 ## M49.G — Docs
 

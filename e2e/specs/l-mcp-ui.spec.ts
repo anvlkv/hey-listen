@@ -22,18 +22,7 @@ import {
   waitFor,
   waitForApp,
 } from "../support/helpers.ts";
-
-/** Open the AI surface popover (and wait for its panel). */
-async function openSurface(): Promise<void> {
-  await dismissPopovers();
-  await click(SEL.toolbarSurface);
-  await waitFor(async () => (await count(".pop-panel")) > 0, "the surface popover did not open");
-}
-
-/** Select one surface mode (Off / MCP / Agent). */
-async function chooseMode(mode: "off" | "mcp" | "agent"): Promise<void> {
-  await click(`[data-testid="surface.mode.${mode}"]`);
-}
+import { chooseSurfaceMode, openSurface } from "../support/agent.ts";
 
 /** Whether the core's MCP server is enabled (read through the real command). */
 async function mcpEnabled(): Promise<boolean> {
@@ -56,13 +45,13 @@ describe("L. AI surface and MCP control", () => {
     // Deterministic starting point: surface Off and MCP off on a free port.
     await invokeCore("set_mcp_config", { config: { enabled: false, port: 0 } });
     await openSurface();
-    await chooseMode("off");
+    await chooseSurfaceMode("off");
     await dismissPopovers();
   });
 
   it("L1 — the MCP mode renders the controls and a client snippet", async () => {
     await openSurface();
-    await chooseMode("mcp");
+    await chooseSurfaceMode("mcp");
     await (await $(SEL.mcpPort)).waitForExist();
 
     const snippet = await textOf(SEL.mcpSnippet);
@@ -82,17 +71,17 @@ describe("L. AI surface and MCP control", () => {
 
   it("L2 — the surface switch drives the MCP server, and the status line follows", async () => {
     await openSurface();
-    await chooseMode("mcp");
+    await chooseSurfaceMode("mcp");
     await waitFor(async () => mcpEnabled(), "MCP did not turn on");
     await waitFor(
       async () => (await textOf(SEL.mcpStatus)).includes("listening on 127.0.0.1:"),
       "the status did not show a listening endpoint",
     );
 
-    await chooseMode("off");
+    await chooseSurfaceMode("off");
     await waitFor(async () => !(await mcpEnabled()), "MCP did not turn off when switching Off");
 
-    await chooseMode("mcp");
+    await chooseSurfaceMode("mcp");
     await waitFor(async () => mcpEnabled(), "MCP did not turn back on");
     await waitFor(
       async () => (await textOf(SEL.mcpStatus)).includes("listening on 127.0.0.1:"),
@@ -102,7 +91,7 @@ describe("L. AI surface and MCP control", () => {
 
   it("L3 — the port input reconfigures the endpoint", async () => {
     await openSurface();
-    await chooseMode("mcp");
+    await chooseSurfaceMode("mcp");
     await waitFor(
       async () => (await count(SEL.mcpStatus)) > 0,
       "the MCP status line did not appear",
@@ -125,7 +114,7 @@ describe("L. AI surface and MCP control", () => {
 
     try {
       await openSurface();
-      await chooseMode("mcp");
+      await chooseSurfaceMode("mcp");
       await waitFor(
         async () => (await count(SEL.mcpPort)) > 0,
         "the MCP port input did not appear",
@@ -144,7 +133,7 @@ describe("L. AI surface and MCP control", () => {
 
   it("L5 — Copy confirms without breaking the panel", async () => {
     await openSurface();
-    await chooseMode("mcp");
+    await chooseSurfaceMode("mcp");
     await waitFor(async () => (await count(SEL.mcpCopy)) > 0, "the copy button did not appear");
     await click(SEL.mcpCopy);
     // The button flips to "Copied" briefly; the panel stays open either way.
@@ -161,7 +150,7 @@ describe("L. AI surface and MCP control", () => {
 
   it("L6 — Agent mode opens the Chat/Sessions rails and agent settings", async () => {
     await openSurface();
-    await chooseMode("agent");
+    await chooseSurfaceMode("agent");
     await waitFor(
       async () => (await count(SEL.activityChat)) > 0,
       "the Chat activity tab did not appear in Agent mode",
@@ -181,7 +170,7 @@ describe("L. AI surface and MCP control", () => {
     );
 
     await openSurface();
-    await chooseMode("off");
+    await chooseSurfaceMode("off");
     await waitFor(
       async () => (await count(SEL.activityChat)) === 0,
       "the Chat tab did not hide when leaving Agent mode",
