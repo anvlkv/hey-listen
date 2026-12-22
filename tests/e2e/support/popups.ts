@@ -3,7 +3,6 @@
  * popover dismissal. Kobalte portals panels to the body, so these read the DOM
  * in-page rather than through element handles.
  */
-import { SEL } from "./selectors.ts";
 import { click, count, waitForSelector } from "./dom.ts";
 
 /** Open a Kobalte Select/Combobox trigger, tolerating WebView click quirks. */
@@ -90,7 +89,16 @@ export async function openThenClosePopover(trigger: string): Promise<void> {
   await dismissPopovers();
 }
 
-/** Dismiss any open Kobalte popover/select (robust across WebView quirks). */
+/**
+ * Dismiss any open Kobalte popover/select (robust across WebView quirks).
+ *
+ * Three escalating dismissals, because each one can be swallowed in CI: the Escape
+ * keydown is dispatched on the body for Kobalte's document-level listener; a **real**
+ * `pointerdown` outside is what its outside-interaction layer watches (an in-page
+ * `el.click()` emits only `click`, never `pointerdown`); and if the layer stack still
+ * refuses, the open trigger's own toggle closes the controlled panel. U3 flaked on
+ * Ubuntu with the first two alone (a popover left open for the 15 s timeout).
+ */
 export async function dismissPopovers(): Promise<void> {
   if ((await count(".pop-panel")) === 0) return;
   await browser.execute(() => {
@@ -98,7 +106,33 @@ export async function dismissPopovers(): Promise<void> {
       new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
     );
   });
-  if ((await count(".pop-panel")) > 0) await click(SEL.toolbar);
+  if ((await count(".pop-panel")) > 0) {
+    await browser.execute(() => {
+      const target = (document.querySelector('[data-testid="region.toolbar"]') ??
+        document.body) as HTMLElement;
+      for (const type of ["pointerdown", "pointerup"]) {
+        target.dispatchEvent(
+          new PointerEvent(type, {
+            bubbles: true,
+            cancelable: true,
+            button: 0,
+            pointerId: 1,
+            pointerType: "mouse",
+            isPrimary: true,
+          }),
+        );
+      }
+      target.click();
+    });
+  }
+  if ((await count(".pop-panel")) > 0) {
+    await browser.execute(() => {
+      const open = document.querySelector(
+        '.pop-trigger[aria-expanded="true"], [aria-expanded="true"][aria-haspopup]',
+      ) as HTMLElement | null;
+      open?.click();
+    });
+  }
   await browser.waitUntil(async () => (await count(".pop-panel")) === 0, {
     timeoutMsg: "a popover did not close",
   });

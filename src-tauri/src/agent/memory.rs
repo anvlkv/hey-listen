@@ -201,7 +201,8 @@ impl FileMemory {
 
     fn path(&self, id: &str) -> Result<PathBuf, String> {
         if !valid_session_id(id) {
-            return Err(format!("invalid agent session id: {id}"));
+            // The id itself is never echoed: error strings can end up in logs.
+            return Err("invalid agent session id".to_string());
         }
         Ok(self.dir.join(format!("{id}.json")))
     }

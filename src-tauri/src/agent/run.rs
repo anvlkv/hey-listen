@@ -99,7 +99,7 @@ fn spawn_run(
     result_tx: Option<std::sync::mpsc::Sender<Result<RunOutcome, String>>>,
 ) -> Result<(), String> {
     if !valid_session_id(&session_id) {
-        return Err(format!("invalid agent session id: {session_id}"));
+        return Err("invalid agent session id".to_string());
     }
     if message.trim().is_empty() {
         return Err("the agent message is empty".to_string());
