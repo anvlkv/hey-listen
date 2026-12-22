@@ -1,4 +1,4 @@
-import { createMemo, createSignal, For, onCleanup, onMount } from "solid-js";
+import { createMemo, createSignal, For, onCleanup, onMount, Show } from "solid-js";
 
 import type { AppLocale } from "../i18n/locales";
 import { tl, type UiKey } from "../i18n/ui";
@@ -103,7 +103,15 @@ export default function RoadmapTimeline(props: Props) {
                     {tl(props.locale, STATUS_TEXT[item.status])}
                   </span>
                 </div>
-                {item.description && <p>{item.description}</p>}
+                <Show when={item.descriptionHtml}>
+                  <p class="milestone__desc" innerHTML={item.descriptionHtml} />
+                </Show>
+                <Show when={item.detailsHtml}>
+                  <details class="milestone__details">
+                    <summary>{tl(props.locale, "roadmap.details")}</summary>
+                    <div class="milestone__details-body" innerHTML={item.detailsHtml} />
+                  </details>
+                </Show>
               </div>
             </li>
           )}

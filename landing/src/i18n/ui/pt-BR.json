@@ -126,6 +126,7 @@
   "roadmap.report": "Relatar um problema",
   "roadmap.filter": "Filtrar marcos",
   "roadmap.showing": "Exibindo {shown} de {total}",
+  "roadmap.details": "Detalhes",
   "status.all": "Tudo",
   "status.done": "Concluído",
   "status.drafted": "Rascunho",

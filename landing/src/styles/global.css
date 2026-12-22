@@ -2227,11 +2227,71 @@ h4 {
   color: var(--planned);
 }
 
-.milestone p {
+.milestone__desc {
   max-width: 74ch;
   margin: 0.4rem 0 0;
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.milestone__desc a,
+.milestone__details-body a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+.milestone__details {
+  max-width: 74ch;
+  margin-top: 0.55rem;
+}
+
+.milestone__details summary {
+  width: max-content;
+  color: var(--body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.milestone__details summary:hover {
+  color: var(--text);
+}
+
+.milestone__details-body {
+  margin: 0.6rem 0 0;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-left: 1px solid var(--border-strong);
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.milestone__details-body h3 {
+  margin: 0.75rem 0 0;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.milestone__details-body h3:first-child {
+  margin-top: 0;
+}
+
+.milestone__details-body p,
+.milestone__details-body li {
+  max-width: 74ch;
+  margin: 0.25rem 0 0;
+}
+
+.milestone__details-body ul,
+.milestone__details-body ol {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.milestone__details-body code {
+  font-family: var(--mono);
+  font-size: 0.82em;
 }
 
 .roadmap-cta {

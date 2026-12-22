@@ -126,6 +126,7 @@
   "roadmap.report": "Сообщить о проблеме",
   "roadmap.filter": "Отфильтруйте основные этапы",
   "roadmap.showing": "Отображается {shown} из {total}",
+  "roadmap.details": "Подробности",
   "status.all": "Все",
   "status.done": "Готово",
   "status.drafted": "Черновой вариант",

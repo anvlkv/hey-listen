@@ -342,11 +342,11 @@ value; no tolerance was tuned from engine output and no engine numerics were cha
 
 ## E2E correctness mirror (M50.E)
 
-`e2e/specs/e-correctness.spec.ts` applies the same committed golden expectations and
+`tests/e2e/specs/e-correctness.spec.ts` applies the same committed golden expectations and
 manifest fixtures to the desktop UI, so frontend corruption of a request, readout or time
-axis fails loudly. `e2e/support/correctness.ts` and `e2e/support/goldenChecks.ts` evaluate
-golden checks against UI-visible values; `e2e/support/golden.ts` and
-`e2e/support/fixtures.ts` read `tests/reference/manifest.json` and the committed golden
+axis fails loudly. `tests/e2e/support/correctness.ts` and `tests/e2e/support/goldenChecks.ts` evaluate
+golden checks against UI-visible values; `tests/e2e/support/golden.ts` and
+`tests/e2e/support/fixtures.ts` read `tests/reference/manifest.json` and the committed golden
 JSON rather than restating parameters or constants. The spec asserts the captured
 `run_analysis` request (window, shared params, options, filter revision), compares readout
 cards and series-chart positions against golden, checks timeline consistency (displayed

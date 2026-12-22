@@ -24,6 +24,7 @@ every later suite consumes its windowed analyses and checks.
 | M50.D | Perception analyzers against phonometry and MoSQITo; calibration and the `benchmark` tier |
 | M50.E | E2E correctness mirror (`e-correctness.spec.ts`): golden-loaded UI checks, captured requests, **timeline consistency**, negative controls |
 | M50.F | Docs, findings, landing accuracy page, CI diff gates |
+| M50.G | Discrepancies mitigation; Resolving F-2 … F-14: fixing the implementation |
 
 ## Status
 
@@ -282,10 +283,10 @@ exists. Prefer an explicit tier or metadata:
 
 ---
 
-## M50.E — Extending `e2e/specs/e-correctness.spec.ts`
+## M50.E — Extending `tests/e2e/specs/e-correctness.spec.ts`
 
 Two distinct goals: proving the frontend did not corrupt the data, and proving
-correctness through the UI. Put shared helpers in `e2e/support/` (a new
+correctness through the UI. Put shared helpers in `tests/e2e/support/` (a new
 `correctness.ts` for the golden loader; the timeline helpers in existing timeline support)
 rather than growing the spec past the size ceiling or duplicating geometry.
 
@@ -318,13 +319,13 @@ be checked against it, not only against the backend result.
 - **Window readout == request == result:** set the window through the numeric fields
   (`SEL.windowStart` / `SEL.windowEnd` in the popover, using `setInputValue`) to zero and
   to a non-aligned non-zero start; read `.timeline-readout` (already exposed as
-  `timelineReadoutText()` in `e2e/support/source.ts`) and assert the captured
+  `timelineReadoutText()` in `tests/e2e/support/source.ts`) and assert the captured
   `run_analysis` request `start`/`end` equals the timeline's displayed window, and that
   the result's `windowStart` matches the independent first-sample rule. Tolerance is the
   readout's `m:ss.ss` display precision (10 ms); do not widen it to hide a rebase.
 - **Absolute time at a known pulse:** place the timeline playhead/pointer at the pulse's
   known source time `k / sr` (using the pointer geometry and window helpers in
-  `e2e/support/timelinePrecision.ts`; do not copy `PLOT_PAD` into the spec) and assert
+  `tests/e2e/support/timelinePrecision.ts`; do not copy `PLOT_PAD` into the spec) and assert
   the timeline position readout (`SEL.timelinePosition`) and the shared chart/timeline
   cursor resolve to that absolute source time. After selecting a non-zero window, both
   must still report absolute source seconds — not window-relative seconds — and the
@@ -338,7 +339,7 @@ be checked against it, not only against the backend result.
   below the timeline's 10 ms display formatting, use the timeline for origin/window
   consistency and take the fine-grained localisation from the chart cursor plus the
   captured result. State which tolerance source each assertion uses.
-- Reuse one shared timeline-readout/window parser in `e2e/support/`; the existing
+- Reuse one shared timeline-readout/window parser in `tests/e2e/support/`; the existing
   per-spec duplicates are not extended.
 
 ### B. Correctness through the UI
@@ -372,7 +373,7 @@ Add cases mirroring the new reference groups:
 
 E2E fixtures should be generated from the same committed fixture parameter definitions as
 the reference suite where practical. The committed `tests/reference/manifest.json` is the
-single parameter table: have `e2e/support/fixtures.ts` read the pulse/burst entries it
+single parameter table: have `tests/e2e/support/fixtures.ts` read the pulse/burst entries it
 needs and write those WAVs (both suites emit PCM_16), extending `FIXTURES` and
 `FIXTURE_SECONDS` accordingly, with a parity check that generated sample rate, duration,
 channel count, and impulse sample index match the manifest (and a byte-parity check
@@ -428,7 +429,7 @@ Acceptance criteria:
   `uv run --directory tests/reference --group golden python -m generators.golden`,
   `uv run --directory tests/reference pytest`,
   `npm run typecheck`,
-  `npm run test:e2e -- --spec e2e/specs/e-correctness.spec.ts`, plus
+  `npm run test:e2e -- --spec tests/e2e/specs/e-correctness.spec.ts`, plus
   `npm run check:landing` (and `npm run build:landing` if the accuracy page is affected).
   Run `npm run maid` once before handoff.
 

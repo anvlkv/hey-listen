@@ -83,7 +83,7 @@ Run the narrowest command that covers the change, then stop.
 | Rust logic | `cargo check` in `src-tauri/`; add a filtered `cargo test -p <crate> <filter>` for the touched tests |
 | A boundary type (IPC / project) | `cargo test` — it regenerates `src/bindings/`; commit the result |
 | UI, layout or CSS only | `npm run dev`, then `http://localhost:1420/preview.html`; no cargo |
-| Landing, manual pages, roadmap, acknowledgements | `npm run check:landing`; `npm run build:landing` |
+| Landing, manual pages, roadmap, acknowledgements | `npm run check:landing`; `npm run build:landing`; `npm run check:roadmap` for `000_roadmap.md` |
 | E2E-visible behaviour | `npm run test:e2e -- --spec tests/e2e/specs/<file>.spec.ts` |
 | Lint / format / dup / size | the matching `maid:*` script; full `npm run maid` once before handing off |
 
@@ -95,6 +95,12 @@ Run the narrowest command that covers the change, then stop.
 
 ## Hard rules (project etiquette)
 
+- **Keep the roadmap an index.** `docs/development/000_roadmap.md` must stay one-line
+  descriptions: every milestone heading (`##` or `###`) gets exactly one description
+  line of at most 120 characters, with no extra prose paragraphs. Links are allowed
+  only as valid relative `[links](...)` to existing design notes under
+  `docs/development/`. The `.husky/pre-push` hook runs `npm run check:roadmap`
+  (`scripts/checkRoadmap.mjs`) to enforce this; run it directly when editing the file.
 - **Keep the maid green.** Source files stay under 400 lines — the budget in
   `scripts/maid-baseline/fileSizes.json` only ratchets down, so split a file rather than
   raise it. No duplication, no dead code, both languages formatted.

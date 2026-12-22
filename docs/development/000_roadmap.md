@@ -1,8 +1,7 @@
 # Roadmap
 
-Every milestone in the order it was built, one line each. ✅ is delivered; `(planned)`
-and `(drafted)` are still ahead. The detailed scope, tests and delivery notes for a
-delivered milestone are archived; this file is the index.
+Hey Listen ships one focused improvement at a time. This is the full journey —
+what you can use today, what is being built now, and what is coming next.
 
 ## M0 — Shell ✅
 The window: fixed regions and Workbench tabs.
@@ -140,10 +139,10 @@ Acting on the audit's findings.
 Hardening, `hey-listen-cli`, signed updates.
 
 ## M34 — Improved documentation and help ✅
-Archive / development / manual split, and a user-facing manual rebuilt with shots and the agent reference.
+Manual split and a user-facing manual rebuilt with shots and the agent reference.
 
 ## M35 — Landing page rework ✅
-An Astro landing with Solid islands; the manual, roadmap and acknowledgements published beside it, plus the offline in-app manual (`F1`).
+Astro landing with Solid islands, published manual, roadmap and acknowledgements, plus offline help (`F1`).
 
 ## M35.A — Remotion workflow film ✅
 The 31.2 s landing hero: a captured session cut to the Grieg loop, with beat captions and a spotlight.
@@ -152,9 +151,7 @@ The 31.2 s landing hero: a captured session cut to the Grieg loop, with beat cap
 Every manual chapter replayed as its own narrated interaction film, embedded above the chapter text.
 
 ## M35.C — The end-to-end analysis tutorials ✅
-A four-minute end-to-end analysis film, tied to the capstone chapter, plus a second
-advanced-analysis tutorial (`tutorial-advanced`) on the bird recording: a multi-output
-filter and an analysis graph, tied to chapter `015`.
+A four-minute capstone film and an advanced bird-recording tutorial; see `015_advanced_analysis.md`.
 
 ## M36 — Informative, telling charts ✅
 Charts that are truthful, linked and legible.
@@ -175,53 +172,40 @@ Every node, nested systems, live taps.
 Per-channel graph outputs and table nodes.
 
 ## M42 — Source storage: embedded, linked, live link ✅
-Where the audio lives; saved references carry their own audio and re-grid (D-23).
+Where the audio lives; saved references carry their own audio and re-grid.
 
 ## M43 — Audio import/export ✅
 Sources move into the Sidebar; the analysis window exports as audio.
 
 ## M44 — Locale foundation ✅
-One locale list, OS detection, a quiet View → Language switch, and nine locales —
-English, Japanese, German, Simplified Chinese, Spanish, French, Brazilian Portuguese,
-Korean and Russian (design note `004_localisation.md`).
+One locale list, OS detection, a quiet View → Language switch, nine locales ([design note](004_localisation.md)).
 
 ### M44.A — Rust catalogue translation ✅
 Menu, analyzer, option and node labels through Fluent; agents stay English.
 
 ### M44.B — Analysis surfaces ✅
-Every analyzer view, chart and shared parameter in the active language. Analyzer
-`title`/`description`, section names and engine option `label`/`help` are read from the
-Rust catalogue over IPC (`analyzer_catalog` / `analyzer_detail`), not restated in the
-frontend; the frontend-owned prose (about copy, view-only params, chart and readout
-labels) lives in the `analyzers` namespace.
+Every analyzer view, chart and shared parameter in the active language; catalog text over IPC.
 
 ### M44.C — Graphs, compare, annotations, dialogs ✅
-The rest of the window, from the graph editors to the error surfaces: node labels and
-node parameter names from the Rust catalogue, the five remaining frontend namespaces
-(`graphs`, `compare`, `annotations`, `projects`, `errors`), locale-aware tab titles and
-command/shortcut names.
+Graph editors, compare, annotations and dialogs in the active language, including errors.
 
 ### M44.D — Landing and manual ✅
-Nine-language site and in-app manual, with matching slugs and hreflang. `docs/manual/`
-is now `{en,ja,de,zh-CN,es,fr,pt-BR,ko,ru}/` with front matter; the agent reference stays
-English under `en/`; the help window follows the active locale. All translations were
-reworked with DeepL CLI against the controlled glossary in
-`docs/development/translation-glossary.tsv`.
+Nine-language site and in-app manual with matching slugs and hreflang; glossary-checked translations.
 
 ## M45 — Graph guards, throughput, and agent-surface fixes (delivered, B partial)
-Compile-time graph input guards, analysis throughput, DOT round-trip and agent-surface fixes (design note `006_graph-guards-and-throughput.md`).
+Graph guards, analysis throughput, DOT round-trip and agent fixes ([design note](006_graph-guards-and-throughput.md)).
 
 ### M45.A — Compile-time graph input guards ✅
 Per-port input rules: required control inputs error, safe ones default, and dead branches warn.
 
 ### M45.B — Analysis throughput (partial)
-Dev-profile `fundsp` optimization, CLI `--jobs N`, and a thread-pooled channel sweep; window conditioning and shared STFT deferred.
+Dev-profile `fundsp` optimization, CLI `--jobs N`, and a thread-pooled channel sweep.
 
 ### M45.C — DOT round-trip and `synth` header bugs ✅
 Quote DOT edge ports, round-trip non-zero ports, and emit the source summary when `synth` analyzes.
 
 ### M45.D — MCP + CLI help text ✅
-Downmix default, render cost, port quoting and node gotchas stated in schemas, clap help and hints.
+Downmix default, render cost, port quoting and node gotchas stated in schemas, help and hints.
 
 ### M45.E — `audio-analysis` skill ✅
 Channel default and synth gotchas, stereo check and render cost documented in the skill.
@@ -242,7 +226,7 @@ Compose analyzers, code, and charts into one typed, saveable graph (design note 
 One node kind per `AnalyzerId`, derived — not restated — with `family_of` as its output type.
 
 ### M48.C — Rhai code node ✅
-A sandboxed transform with instance-declared ports; the code editor, the `rhai` skill, and the *Install skills* action.
+A sandboxed transform with instance-declared ports; the code editor, the `rhai` skill, and *Install skills*.
 
 ### M48.D — Visualizer sink nodes ✅
 One sink per chart renderer; map data to axes; render in a tab.
@@ -257,7 +241,7 @@ Folded into the final gated item M48.N.
 A `RawSamples` analyzer node exposing the raw PCM buffer as a `Series` input.
 
 ### M48.H — One tabbed palette: rename + tabs ✅
-Collapse the three side-by-side palettes into one panel with tabs (Analyzers | Code | Results); rename visualizers → results.
+One tabbed palette (Analyzers | Code | Results); visualizers renamed to results.
 
 ### M48.I — Results sidebar entries ✅
 Chart nodes as named, persistent sidebar entries under a divider; run no longer auto-opens tabs.
@@ -275,13 +259,10 @@ Theme retune, bundled `rhai-sci`/`rhai-rand`, categorized snippets and an empty 
 WebdriverIO spec `tests/e2e/specs/s5-analysis-graph.spec.ts` across the changed surfaces.
 
 ### M48.N — Docs + tutorial ✅
-Manual chapter `014_analysis-graphs.md` with its own chapter film, the advanced-analysis
-tutorial chapter and film (`015_advanced_analysis.md`, `tutorial-advanced`), plus
-README/agent-reference updates. English-only; localisation deferred.
+Manual chapters `014_analysis-graphs.md` and `015_advanced_analysis.md`, their films, and agent docs.
 
-## M49 — Built-in agent (Rig) + reworked MCP surface (planned)
-An in-process Rig agent loop, a superoptimized tool surface, and an Off / MCP / Agent
-switch (design note `011_built-in-agent.md`).
+## M49 — Built-in agent (Rig) + reworked MCP surface
+An in-process Rig agent loop, a superoptimized tool surface, and Off / MCP / Agent ([design](011_built-in-agent.md)).
 
 ### M49.A — Reworked tool catalog ✅
 One list, one place (`McpTool`); schemas tightened from the Rust tables.
@@ -299,41 +280,31 @@ Tool shims, dynamic context, state-gated tools, streaming turns.
 `listen` (audio in); generation adoption (audio out, secondary).
 
 ### M49.F — UI: the switch + Chat/Sessions sidebars ✅
-Off / MCP / Agent replaces the MCP button; follow folded in; sidebars in Agent mode.
-Follow-up: co-op mode (dedicated single-tool MCP delegation endpoint, toggle + live Chat observability); POI decimation default; stop/queue.
+Off / MCP / Agent replaces the MCP button; follow folded in; sidebars in Agent mode; follow-up: co-op delegation.
 
 ### M49.G — Docs + agent reference ✅
-Manual chapter `016_agent.md` (all locales), updated chapters for the reworked MCP/agent
-surface, skill `mcp.md` co-op entry, localised UI + landing copy via the incremental
-i18n scripts.
+Manual chapter `016_agent.md` (all locales), updated MCP/agent chapters, `mcp.md` co-op entry.
 
 ## M50 — Reference-suite extensions and discrepancy chase-down ✅
-Windowed reference analyses, a known-pulse/time-grid suite, conditioning/resampling/spatial
-coverage, perception benchmarks, and a golden-driven E2E mirror with timeline consistency
-(design note `012_reference-discrepancies.md`).
+Pulse, conditioning, perception and E2E reference suites ([design note](012_reference-discrepancies.md)).
 
 ### M50.A — Harness prerequisites ✅
-Windowed generated analyses, independent half-open window-slice reference, unique analysis
-ids, filter option, time-grid check kinds, and dependency/version plumbing.
+Windowed generated analyses, half-open slice reference, unique ids, time-grid checks, plumbing.
 
 ### M50.B — Known-pulse and time-grid suite ✅
-Single-sample pulse fixtures across offsets, windows, hop/FFT, and resampling; timestamp
-localisation and shift invariance for every analyzer family; findings F-2…F-7 recorded.
+Single-sample pulses across offsets, windows, hop/FFT and resampling; findings F-2…F-7.
 
 ### M50.C — Conditioning and spatial-exception suite ✅
-Filter graphs, channel selection/downmix, SciPy resampler cross-check, and the spatial
-duplicate-path exception.
+Filter graphs, channel selection/downmix, SciPy resampler cross-check, spatial exception.
 
 ### M50.D — Perception benchmarks ✅
-Pinned phonometry/MoSQITo references, calibration fixtures, the `benchmark` tier for the
-perception analyzers, and recorded findings F-8…F-14.
+Pinned phonometry/MoSQITo references, calibration fixtures, perception benchmarks, findings F-8…F-14.
 
 ### M50.E — E2E correctness mirror ✅
-Golden-loaded UI checks, captured request assertions, timeline consistency, window/
-resample/spatial/perception cases, and negative controls in
-`e2e/specs/e-correctness.spec.ts`.
+Golden-loaded UI checks, request assertions, timeline consistency and negative controls.
 
 ### M50.F — Docs, findings, landing, CI ✅
-Structured findings F-2…F-14 (all xfailed), updated reference design note and README, a
-landing accuracy page listing the open findings and `benchmark` tier, and CI golden-group
-regeneration gates.
+Structured findings F-2…F-14, reference docs, landing accuracy page and CI golden gates.
+
+## M50.G — Resolving F-2 … F-14: fixing the implementation
+Resolve F-2 … F-14 by fixing the engine to match the reference ([design note](013_discrepancies-mitigation_f2--f12.md)).

@@ -126,6 +126,7 @@
   "roadmap.report": "問題を報告する",
   "roadmap.filter": "マイルストーンの絞り込み",
   "roadmap.showing": "{total}のうち{shown}を表示中",
+  "roadmap.details": "詳細",
   "status.all": "すべて",
   "status.done": "完了",
   "status.drafted": "草案",

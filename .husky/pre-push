@@ -5,6 +5,7 @@
 # the gate (and CI runs it on the tag anyway), so tag-only pushes skip the maid.
 refs=$(cat)
 if printf '%s\n' "$refs" | grep -q '^refs/heads/'; then
+  npm run check:roadmap || exit 1
   npm run maid || exit 1
 fi
 

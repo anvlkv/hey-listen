@@ -126,6 +126,7 @@
   "roadmap.report": "문제 신고",
   "roadmap.filter": "마일스톤 필터링",
   "roadmap.showing": "{total} 중 {shown} 표시 중",
+  "roadmap.details": "세부 정보",
   "status.all": "전체",
   "status.done": "완료",
   "status.drafted": "초안 작성됨",

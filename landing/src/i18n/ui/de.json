@@ -126,6 +126,7 @@
   "roadmap.report": "Ein Problem melden",
   "roadmap.filter": "Meilensteine filtern",
   "roadmap.showing": "Es werden {shown} von {total} angezeigt",
+  "roadmap.details": "Details",
   "status.all": "Alle",
   "status.done": "Erledigt",
   "status.drafted": "Entwurf",

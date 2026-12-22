@@ -126,6 +126,7 @@
   "roadmap.report": "报告问题",
   "roadmap.filter": "筛选里程碑",
   "roadmap.showing": "显示 {shown} 共 {total}",
+  "roadmap.details": "详情",
   "status.all": "全部",
   "status.done": "完成",
   "status.drafted": "初稿",

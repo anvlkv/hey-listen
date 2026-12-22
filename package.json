@@ -22,6 +22,7 @@
     "build:landing": "npm run build -w landing",
     "preview:landing": "npm run preview -w landing",
     "check:landing": "npm run check -w landing",
+    "check:roadmap": "node scripts/checkRoadmap.mjs",
     "test:e2e": "wdio run tests/e2e/configs/wdio.conf.ts",
     "test:e2e:typecheck": "tsc -p tests/e2e/tsconfig.json",
     "build:e2e": "node scripts/buildE2e.mjs",
