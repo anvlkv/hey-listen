@@ -1725,6 +1725,26 @@
           }
         },
         {
+          "id": "levels_window_mid",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          }
+        },
+        {
           "id": "frameRms_unaligned",
           "tool": "frameRms",
           "tier": "cross-check",

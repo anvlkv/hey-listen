@@ -174,9 +174,11 @@ describe("E2. Timeline consistency and time grid/window (M50.E)", () => {
     });
     await waitForPanelResult("frameRms");
     await assertTimelineWindowMatchesRequest(request);
-    // WindowFields parseTime rounds to whole milliseconds: 0.12345 → 0.123 s and
-    // 0.87345 → 0.873 s. The request must carry exactly the committed values.
-    assertRequestWindow(request, 0.123, 0.873, 1e-9);
+    // The window fields display two decimals and the blur commit snaps the span to
+    // that 10 ms display precision (0.12345 → 0.12, 0.87345 → 0.87). The request
+    // equals the Timeline readout (asserted above) and stays within display precision
+    // of the requested values — never a wider tolerance hiding a rebase.
+    assertRequestWindow(request, 0.12345, 0.87345, TIMELINE_READOUT_PRECISION);
     const response = await directRunAnalysis<SeriesLike>(request);
     const sr = manifestFixture("pulse_interior").sampleRate;
     // Tolerance = the timeline readout's 10 ms display precision (F-2 records the
@@ -307,19 +309,19 @@ describe("E2. Timeline consistency and time grid/window (M50.E)", () => {
     await closeTool("levels");
 
     const windowRequest = await captureRunRequest("levels", async () => {
-      await setWindowThroughFields(0.125, 0.875);
+      await setWindowThroughFields(0.25, 0.75);
       await openTool("levels");
     });
     await waitForReadout("levels", "Peak");
     await assertTimelineWindowMatchesRequest(windowRequest);
-    assertRequestMatchesManifest("pulse_at_zero", "levels_window", windowRequest);
+    assertRequestMatchesManifest("pulse_at_zero", "levels_window_mid", windowRequest);
     const windowed = await directRunAnalysis<Record<string, unknown>>(windowRequest);
     assertGoldenAnalysis(
       "pulse_at_zero",
-      "levels_window",
+      "levels_window_mid",
       windowed as unknown as Record<string, unknown>,
     );
-    const windowChecks = goldenAnalysis("pulse_at_zero", "levels_window").checks;
+    const windowChecks = goldenAnalysis("pulse_at_zero", "levels_window_mid").checks;
     assertDisplayedMatchesCheck(
       checkBySummaryKey(windowChecks, "peakDb"),
       (await cardValue("levels", "Peak"))!,

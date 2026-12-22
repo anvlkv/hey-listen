@@ -5,13 +5,14 @@
  * Labels are read from the English catalogue (the locale root hook pins every spec to
  * English), so the selectors follow shipped copy rather than duplicating it.
  */
-import { readoutValue } from "./analyzers.ts";
+import { cardValue, readoutValue } from "./analyzers.ts";
+import { newEmptyProject } from "./app.ts";
 import type { AnalysisRequestLike } from "./correctness.ts";
 import { waitForRunRequest } from "./correctness.ts";
 import { click, count, textOf, waitFor } from "./dom.ts";
 import { startInvokeCounts } from "./ipc.ts";
 import { activeLocale, uiString } from "./locale.ts";
-import { openSelect, pickOption, dismissPopovers } from "./popups.ts";
+import { openSelect, pickOption, dismissPopovers, closeSelectPopup } from "./popups.ts";
 import { analyzerParams, SEL } from "./selectors.ts";
 import { setInputValue } from "./timelinePrecision.ts";
 
@@ -21,6 +22,7 @@ async function analyzersString(key: string): Promise<string> {
 
 /** Open the toolbar's shared Analysis params popover. */
 export async function openSharedParams(): Promise<void> {
+  await closeSelectPopup();
   if ((await count(".pop-panel")) > 0) await dismissPopovers();
   await click(SEL.toolbarParams);
   await waitFor(
@@ -119,6 +121,16 @@ export async function resetSharedParams(): Promise<void> {
   await setSharedHop("p25");
   await setSharedWindowFn("hann");
   await setSharedAnalysisRate("source");
+  // The "source" rate is a nullable option; verify it actually took. A build whose
+  // select drops a null-valued option leaves the previous rate behind, so fall back to
+  // New Project (which resets every shared param, per-tool option and the filter).
+  await openSharedParams();
+  const rate = (await textOf('[aria-label="Analysis sample rate"]')).trim();
+  await dismissPopovers();
+  if (!rate.startsWith("Source rate")) {
+    await newEmptyProject();
+    return;
+  }
   await openSharedParams();
   await commitNumericInput(`[aria-label="${await analyzersString("shared.minFreq")}"]`, "0");
   await commitNumericInput(`[aria-label="${await analyzersString("shared.maxFreq")}"]`, "0");
@@ -183,10 +195,10 @@ export async function waitForPanelResult(id: string, timeout = 60_000): Promise<
   );
 }
 
-/** Wait until a labeled readout in an analyzer panel shows a value. */
+/** Wait until a labeled readout (chart readout or summary card) shows a value. */
 export async function waitForReadout(id: string, label: string, timeout = 30_000): Promise<void> {
   await waitFor(
-    async () => (await readoutValue(id, label)) != null,
+    async () => ((await readoutValue(id, label)) ?? (await cardValue(id, label))) != null,
     `analyzer "${id}" never showed the "${label}" readout`,
     timeout,
   );

@@ -81,6 +81,9 @@ PULSE_AT_ZERO = _impulse_fixture(
         analysis("frameRms", "cross-check"),
         analysis("spectralCentroid", "cross-check"),
         analysis("levels", "exact", id="levels_window", window=ALIGNED),
+        # A window the Timeline's 2-decimal numeric fields can express exactly (0.125
+        # rounds to 0.13 in `m:ss.ss`), for the UI windowed-levels E2E case.
+        analysis("levels", "exact", id="levels_window_mid", window=MIDDLE),
         analysis("frameRms", "cross-check", id="frameRms_unaligned", window=UNALIGNED),
     ],
 )

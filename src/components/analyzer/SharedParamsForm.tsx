@@ -36,6 +36,9 @@ import {
 export default function SharedParamsForm() {
   const t = useAnalyzerT();
   const fftOptions = FFT_SIZES.map((size) => ({ value: size, label: `${size}` }));
+  // Kobalte's Select drops an option whose raw value is `null`, so the "source rate"
+  // option carries a string sentinel and maps back to `null` on change.
+  const sourceRate = "source";
   const hopOptions = () =>
     HOP_OPTIONS.map((option) => ({
       value: option.value,
@@ -48,9 +51,13 @@ export default function SharedParamsForm() {
     }));
   const rateOptions = () =>
     ANALYSIS_RATES.map((option) => ({
-      value: option.value,
+      value: option.value == null ? sourceRate : String(option.value),
       label: t(`shared.rates.${option.key}.label`),
     }));
+  const rateValue = () => {
+    const value = resampleTo();
+    return value == null ? sourceRate : String(value);
+  };
 
   // "When to use which" help for the current choice, surfaced as each field's
   // tooltip. The per-option copy lives in the `analyzers` catalogue.
@@ -129,8 +136,8 @@ export default function SharedParamsForm() {
           <span class="params-label">{t("shared.analysisRate")}</span>
           <SelectField
             options={rateOptions()}
-            value={resampleTo()}
-            onChange={setResampleTo}
+            value={rateValue()}
+            onChange={(value) => setResampleTo(value === sourceRate ? null : Number(value))}
             label={t("shared.analysisRateLabel")}
           />
         </label>

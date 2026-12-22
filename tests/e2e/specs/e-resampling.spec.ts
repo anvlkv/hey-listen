@@ -149,6 +149,12 @@ describe("E4. Resampling through the UI (M50.E)", () => {
     }, "the timeline position became target-rate seconds after resampling");
     await closeTool("levels");
     await setSharedAnalysisRate("source");
+    // Switching back to the source rate must reach run_analysis as `resampleTo: null`
+    // (the nullable rate option sits at the top of the list).
+    const backRequest = await captureRunRequest("levels", () => openTool("levels"));
+    expect(backRequest.params.resampleTo).toBeNull();
+    await waitForReadout("levels", "Peak");
+    await closeTool("levels");
   });
 
   it("R2 — 44.1 kHz levels: request + golden metadata and rendered cards", async () => {

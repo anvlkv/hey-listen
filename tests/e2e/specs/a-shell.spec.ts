@@ -7,7 +7,14 @@
  * preview output controls work. No audio is asserted (headless CI has none).
  */
 import { SEL } from "../support/selectors.ts";
-import { waitForApp, waitFor, openFixture, pointerDrag, mockReturn } from "../support/helpers.ts";
+import {
+  waitForApp,
+  waitFor,
+  openFixture,
+  pointerDrag,
+  mockReturn,
+  closeSelectPopup,
+} from "../support/helpers.ts";
 
 /** The rendered height (px) of an element matched by `selector`. */
 async function elementHeight(selector: string): Promise<number> {
@@ -101,5 +108,6 @@ describe("A. Shell & layout", () => {
       async () => (await $$(".pop-item").length) >= 1,
       "the output device list did not open",
     );
+    await closeSelectPopup();
   });
 });

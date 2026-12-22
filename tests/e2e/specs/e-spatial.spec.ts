@@ -12,6 +12,7 @@
  * the same golden checks (the one sanctioned non-UI path for unrendered fields).
  */
 import { REFERENCE_FILTERS } from "../support/fixtures.ts";
+import { expectLogErrors } from "../support/logs.ts";
 import { assertGoldenAnalysis } from "../support/goldenChecks.ts";
 import { assertRequestMatchesManifest, directRunAnalysis } from "../support/correctness.ts";
 import {
@@ -39,6 +40,9 @@ import {
   waitFor,
   waitForApp,
 } from "../support/helpers.ts";
+
+// S3 deliberately runs `spatial` on a mono source to prove the stereo-only error surfaces.
+expectLogErrors("run_analysis failed: analysis failed: spatial needs a stereo (2-channel) source");
 
 interface SpatialLike {
   midDb: number;
