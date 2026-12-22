@@ -37,11 +37,12 @@ a per-analyzer tree.
 ```text
  tests/reference/
    generators/        deterministic signal writers (NumPy, seeded)
+   filters/           committed filter-graph DOT fixtures
    golden/            committed reference values + tolerances (JSON)
    harness/           run the CLI, parse the envelope, compare
    tests/             pytest: one module per tier
    schemas/           envelope.schema.json (the stable contract)
-   pyproject.toml     uv-pinned Python 3.11+, BSD/MIT/ISC deps only
+   pyproject.toml     uv-pinned Python 3.12+, reference deps + golden group
    uv.lock
 ```
 
@@ -69,10 +70,18 @@ kept where they are and referenced by path.
 | M47.C | The comparison harness (CLI driver, envelope parse, tolerance check) |
 | M47.D | CI wiring: a `pytest` gate, a `maid` alias, golden regeneration + diff |
 
-The reference libraries are `numpy`/`scipy` (BSD), `librosa` (ISC), `pyloudnorm` (MIT),
-`soundfile` (BSD) and `jsonschema` (MIT). No GPL/LGPL dependency (Essentia, aubio) is
-needed: the tier-3 perceptual models have no validated reference anywhere, so there is
-nothing for those to license.
+The reference suite requires **Python >=3.12** (the floor of `phonometry`, planned for
+M50.D) and NumPy 2 / SciPy 1.14 — the versions the libraries below build against.
+`numba` is capped below 0.62 so `uv` resolves llvmlite 0.44, the last release with a
+macOS x86_64 wheel for the Intel reference machine.
+
+Licences, recorded per library rather than restated as a policy: `numpy`/`scipy` (BSD),
+`librosa` (ISC), `pyloudnorm` (MIT), `soundfile` (BSD), `jsonschema` (MIT), and for the
+**golden-generation dependency group** (M50.D) `phonometry` (MIT) and `MoSQITo`
+(Apache-2.0). The design note therefore no longer claims a
+BSD/MIT/ISC-only dependency set. No GPL/LGPL dependency (Essentia, aubio) is needed:
+the tier-3 perceptual models have no validated reference anywhere, so there is nothing
+for those to license.
 
 ## Analyzer tiers
 
@@ -110,7 +119,8 @@ partial amplitudes), a click/impulse train, a 4/4 click track (known BPM), and i
 out-of-phase stereo pairs. Every noise generator takes an explicit seed; nothing is
 hand-made.
 
-The manifest is the **one place** that ties `(fixture, analyzer, params)` to its expectation,
+The manifest is the **one place** that ties `(fixture, analyzer, params, options, window,
+filter)` to its expectation,
 so a reviewer can see what each number is supposed to be and why. It also records the shared
 params the CLI must be told to use (`fftSize`, `hop`, `windowFn`, `channel`), because
 matching Hey Listen's defaults is part of correctness — the harness never assumes a window
@@ -126,7 +136,8 @@ plus tolerance where a full matrix is too large); event results store the expect
 a hop-length jitter allowance. The alignment metadata the comparison needs — sample rate,
 hop, frame time origin — is already carried by the `AnalysisResult` shapes themselves
 (`sampleRate`, `hopSize`, `times`, `windowStart`), so the harness aligns by reading the
-result, not by re-deriving a frame grid.
+result, not by re-deriving a frame grid. Since M50.A the golden checks also assert
+`windowStart`, `sampleRate`, `hopSize`/`frameSize` and exact time arrays directly by path.
 
 ## M47.C — Comparison harness
 
@@ -138,6 +149,50 @@ A mismatch is a **finding**, not a silent fix: the harness reports the analyzer,
 the expected vs. actual value, and the tolerance, and the milestone's rule is that a
 disagreement is first checked for a *parameter* mismatch (window/hop/normalisation) before it
 is ever called a bug — we do not change engine numerics to make a test green.
+
+## Windowed analyses, conditioning and extended checks (M50.A)
+
+A manifest analysis may carry an optional source-seconds `window` (`{start, end}`) and an
+optional `filter` (a committed DOT graph path under `tests/reference/`, or an inline DOT
+string), and an explicit `id`. `id` defaults to the tool so existing golden keys do not
+move; an explicit id lets one fixture carry several window/resample/filter variants of
+one tool (`levels_window`, `frameRms_window`, `levels_gain_half`). `manifest.py` and
+`test_manifest.py` require unique ids per fixture, validate the window shape, and check
+that a non-DOT filter points at a committed file.
+
+**Independent window slice.** `generators/ref/common.py::Context` slices the fixture with
+the half-open source interval rule: include samples whose timestamps satisfy
+`start <= n / sr < end`, i.e. `first = ceil(start * sr)`, `last = ceil(end * sr)`, then
+`raw = raw[first:last]`. That is deliberately *not* the engine's
+`floor(start * sr)..ceil(end * sr)` rule: an unaligned window with a pulse at the
+boundary exposes a wrong inclusion rule as a finding. The context exposes the sliced
+`raw`, `mono`, `selected_mono()`, `start_sample`, `start_time = first / sr` and
+`full_frames`. Reference results keep **absolute source seconds**: a reference that
+computes frame/event times relative to the slice origin adds `ctx.start_time` (for
+example `frameRms`, `spectrogram` `peakTime`, and the rhythm event times).
+`windowStart` must equal the first-sample source time, `ceil(start * sr) / sr`, and is
+asserted wherever the result type carries it.
+
+**Conditioning.** A `filter` is applied to the source before slicing by an independent
+NumPy model in `generators/ref/conditioning.py` (currently a scalar `gain` graph, e.g.
+`filters/gain_half.dot` → multiply by `0.5`), never by calling the Rust engine. An
+unknown graph node fails loudly rather than being guessed. The harness passes
+`--filter <path-or-string>` to the CLI; the CLI echoes the window and shared params but
+not the filter, so envelope validation stays on the echoed params/options/window.
+
+**Comparison check kinds** (`harness/compare.py`):
+
+- `exactTimes`: a time array with zero tolerance by default (optional `atolSeconds`),
+  distinct from `times` + `jitterHops`; a mismatch reports expected, actual and tolerance.
+- `matchesPath`: asserts one result array equals another path in the same envelope after
+  a known `rebase` offset; `assert_cross_match` / `cross_match_failures` do the same
+  across two envelopes for M50.B shift-invariance tests.
+- `windowStart`, `sampleRate`, `hopSize` and `frameSize` are ordinary path/value checks
+  (`ck`); `window_start_check`, `grid_checks` and `exact_times` in `ref/common.py` are the
+  convenience constructors, and the new windowed/filtered goldens carry them.
+
+The deterministic-generator test sweeps every noise-bearing/seeded fixture, not only
+`noise_white`.
 
 ## M47.D — CI wiring
 

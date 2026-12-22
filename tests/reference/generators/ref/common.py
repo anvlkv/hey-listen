@@ -13,6 +13,8 @@ from typing import Any
 import numpy as np
 import soundfile as sf
 
+from .conditioning import apply_filter
+
 # Engine constants the reference must match to compare the same definition.
 DB_FLOOR = -120.0
 MAX_ENVELOPE = 2048
@@ -79,6 +81,48 @@ def tk(path: str, times: Any, jitter_hops: float = 1.0, atol_seconds: float = 0.
     return check
 
 
+def exact_times(path: str, times: Any, atol_seconds: float = 0.0) -> dict:
+    """An exact time array (no hop-jitter allowance unless requested)."""
+    check: dict[str, Any] = {"path": path, "exactTimes": _num(times)}
+    if atol_seconds:
+        check["atolSeconds"] = float(atol_seconds)
+    return check
+
+
+def cross_match(path: str, other: str, *, rebase: float = 0.0, atol: float = 0.0) -> dict:
+    """Assert `path[i] == other[i] + rebase` within `atol` inside one envelope."""
+    return {
+        "path": path,
+        "matchesPath": {"other": other, "rebase": float(rebase), "atol": float(atol)},
+    }
+
+
+def window_start_check(ctx: "Context", path: str = "result.windowStart", atol: float = 1e-6) -> list[dict]:
+    """The result's window origin must equal the independent slice's first-sample time."""
+    if ctx.window is None:
+        return []
+    return [ck(path, ctx.start_time, atol=atol)]
+
+
+def grid_checks(
+    ctx: "Context",
+    *,
+    hop: int | None = None,
+    frame: int | None = None,
+    sample_rate: bool = True,
+) -> list[dict]:
+    """Convenience assertions for the time-grid fields the harness checks by name."""
+    checks: list[dict] = []
+    if sample_rate:
+        checks.append(ck("result.sampleRate", ctx.sr, atol=0))
+    if hop is not None:
+        checks.append(ck("result.hopSize", hop, atol=0))
+    if frame is not None:
+        checks.append(ck("result.frameSize", frame, atol=0))
+    checks += window_start_check(ctx)
+    return checks
+
+
 def _round_half_away(value: float) -> int:
     return int(math.floor(value + 0.5)) if value >= 0 else int(math.ceil(value - 0.5))
 
@@ -90,17 +134,49 @@ def _db(value: float) -> float:
 
 
 class Context:
-    def __init__(self, fixture: dict, root: Path):
+    """The fixture samples a reference measures, sliced to the analysis window.
+
+    The window rule is the independent half-open source interval: include samples whose
+    timestamps satisfy `start <= n / sr < end`, i.e. `first = ceil(start * sr)`,
+    `last = ceil(end * sr)` and `raw = raw[first:last]`. That is deliberately not the
+    engine's slice rule; a disagreement at a boundary is a finding, not a copy.
+    """
+
+    def __init__(
+        self,
+        fixture: dict,
+        root: Path,
+        window: dict | None = None,
+        filter: str | None = None,
+    ):
         self.fixture = fixture
         self.params_spec = fixture["parameters"]
         self.sr = int(fixture["sampleRate"])
         self.path = root / fixture["file"]
+        self.window = window
+        self.filter = filter
         data, sr = sf.read(str(self.path), dtype="float32", always_2d=True)
         if int(sr) != self.sr:
             raise AssertionError(f"{fixture['name']}: sample rate {sr} != {self.sr}")
-        self.raw = data.astype(np.float64)
         self.sr = int(sr)
-        self.channels = int(data.shape[1])
+        raw = data.astype(np.float64)
+        if filter:
+            raw = apply_filter(raw, filter, root)
+        self.full_frames = int(raw.shape[0])
+        if window is None:
+            first, last = 0, self.full_frames
+        else:
+            start = float(window.get("start", 0.0))
+            end = float(window["end"]) if window.get("end") is not None else self.full_frames / self.sr
+            first = max(0, min(self.full_frames, math.ceil(start * self.sr)))
+            last = max(0, min(self.full_frames, math.ceil(end * self.sr)))
+            if last < first:
+                last = first
+        self.start_sample = first
+        self.end_sample = last
+        self.start_time = first / self.sr
+        self.raw = raw[first:last]
+        self.channels = int(self.raw.shape[1])
 
     @property
     def mono(self) -> np.ndarray:

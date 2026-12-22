@@ -1,0 +1,8 @@
+digraph {
+    node [shape=record];
+    in  [kind="input"];
+    g   [kind="gain", gain=0.5];
+    out [kind="output"];
+    in -> g;
+    g -> out;
+}

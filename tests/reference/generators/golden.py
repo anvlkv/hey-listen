@@ -71,6 +71,7 @@ def golden_for(fixture: dict, root: Path, cli=None) -> dict | None:
             analyses[0]["params"],
             analyses[0]["options"],
             window=analyses[0].get("window"),
+            filter=analyses[0].get("filter"),
         )
         for entry in analyses:
             entries[entry["id"]] = {

@@ -12,12 +12,30 @@ uv run --directory tests/reference python -m generators.golden
 
 # Run the suite (the CLI path can be overridden with HEY_LISTEN_CLI).
 uv run --directory tests/reference pytest
+
+# With a prepared virtualenv:
+#   cd tests/reference
+#   .venv/bin/python -m generators.build
+#   HEY_LISTEN_REFERENCE_FULL=0 .venv/bin/pytest -q
 ```
 
 The analyzers are tiered in `harness/tiers.py`: **exact** (analytic assertions),
 **cross-check** (reference implementations with a tolerance) and **sanity** (invariants
 promised by a deliberately unvalidated custom model's `about()` text). The manifest is
-the one place that ties a fixture, analyzer, shared params and options together.
+the one place that ties a fixture, analyzer, shared params, options, an optional
+source-seconds `window`, an optional `filter` graph and a unique analysis `id` together.
+
+Windowed analyses are sliced independently with the half-open rule
+`ceil(start * sr) .. ceil(end * sr)`; reference times stay in absolute source seconds
+and `windowStart` is checked against `ceil(start * sr) / sr`. A `filter` is a committed
+DOT graph (e.g. `filters/gain_half.dot`), applied by an independent NumPy model before
+the slice, never by the Rust engine. Golden checks use `exactTimes` for zero-tolerance
+time arrays, `matchesPath` for cross-result equality after a rebase, and ordinary
+path/value checks for `windowStart` / `sampleRate` / `hopSize` / `frameSize`.
+
+`pyproject.toml` requires Python >=3.12; the heavy perception references used only to
+regenerate golden data (`phonometry`, `mosqito`) live in the `golden` dependency group:
+`uv sync --group golden --group dev`.
 
 The hand-supplied recordings in `recordings/` are included as **regression** fixtures:
 their golden entries are snapshots of the engine's current summary numbers over a short

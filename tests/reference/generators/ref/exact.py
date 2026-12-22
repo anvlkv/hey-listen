@@ -20,6 +20,7 @@ from .common import (
     ck,
     lk,
     sk,
+    window_start_check,
 )
 
 
@@ -68,6 +69,7 @@ def ref_waveform(ctx: Context, entry: dict) -> list[dict]:
         lk("result.max", count),
         lk("result.bucketRms", count),
     ]
+    checks += window_start_check(ctx)
     return checks
 
 
@@ -91,7 +93,7 @@ def ref_zero_crossing_rate(ctx: Context, entry: dict) -> list[dict]:
         ck("result.hopSize", hop, atol=0),
         ak("result.values", values, atol=1e-6),
         sk("frames", frames, atol=0),
-    ]
+    ] + window_start_check(ctx)
 
 
 def ref_spectrum(ctx: Context, entry: dict) -> list[dict]:
@@ -183,4 +185,4 @@ def ref_spatial(ctx: Context, entry: dict) -> list[dict]:
         sk("sideDb", side_db, atol=0.02),
         sk("min", minimum, atol=1e-4),
         sk("max", maximum, atol=1e-4),
-    ]
+    ] + window_start_check(ctx)

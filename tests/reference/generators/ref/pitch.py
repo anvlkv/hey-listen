@@ -14,6 +14,7 @@ from .common import (
     ak,
     ck,
     sk,
+    window_start_check,
 )
 
 
@@ -41,7 +42,7 @@ def _voiced_summary_checks(
         sk("f0Reliable", 1.0 if reliable else 0.0, atol=0),
         sk("effectiveMinF0Hz", f_range[0], atol=1e-3),
         sk("effectiveMaxF0Hz", f_range[1], atol=1e-3),
-    ]
+    ] + window_start_check(ctx)
     if reliable and median is not None:
         checks += [
             sk("medianF0Hz", median, rtol=0.03, atol=2.0),

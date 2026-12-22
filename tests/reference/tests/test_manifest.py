@@ -6,6 +6,7 @@ import numpy as np
 
 from generators import build, signals
 from generators.manifest import DEFAULT_PARAMS
+from generators.spec import analysis
 
 
 def test_manifest_records_creation_params_and_analyses(
@@ -54,6 +55,20 @@ def test_manifest_records_creation_params_and_analyses(
             assert entry["tier"] in {"exact", "cross-check"}
             assert set(entry["params"]) == set(DEFAULT_PARAMS)
             assert isinstance(entry["options"], dict)
+            assert isinstance(entry["id"], str) and entry["id"]
+            window = entry.get("window")
+            if window is not None:
+                assert isinstance(window, dict)
+                assert isinstance(window.get("start"), (int, float))
+                assert isinstance(window.get("end"), (int, float))
+                assert 0.0 <= window["start"] < window["end"] <= fixture["duration"] + 1e-3
+            filter_spec = entry.get("filter")
+            if filter_spec is not None:
+                assert isinstance(filter_spec, str) and filter_spec.strip()
+                if "digraph" not in filter_spec:
+                    path = (reference_root / filter_spec).resolve()
+                    assert path.is_file(), f"filter fixture missing: {filter_spec}"
+                    assert reference_root.resolve() in path.parents
             ids.append(entry["id"])
             manifest_tools.add(entry["tool"])
         assert len(ids) == len(set(ids))
@@ -83,8 +98,38 @@ def test_every_tiered_analysis_has_a_golden_entry(manifest_data: dict, reference
 
 
 def test_generators_are_deterministic(manifest_data: dict):
-    fixture = next(item for item in manifest_data["fixtures"] if item["name"] == "noise_white")
-    spec = build.fixture_spec(fixture)
-    first = signals.generate(spec)
-    second = signals.generate(spec)
-    assert np.array_equal(first, second)
+    seeded = [
+        fixture
+        for fixture in manifest_data["fixtures"]
+        if fixture.get("kind") != "recording"
+        and (fixture.get("seed") is not None or "noise" in fixture["generator"])
+    ]
+    assert seeded, "expected at least one noise-bearing fixture"
+    for fixture in seeded:
+        spec = build.fixture_spec(fixture)
+        assert np.array_equal(signals.generate(spec), signals.generate(spec)), (
+            f"{fixture['name']}: generator is not deterministic"
+        )
+
+
+def test_analysis_helper_defaults_and_variants():
+    base = analysis("levels", "exact")
+    assert base["id"] == "levels"
+    assert "window" not in base and "filter" not in base
+    variant = analysis(
+        "levels",
+        "exact",
+        {"some": 1},
+        id="levels_window",
+        window={"start": 0.25, "end": 0.75},
+        resampleTo=24000,
+        windowFn="rectangular",
+    )
+    assert variant["id"] == "levels_window"
+    assert variant["tool"] == "levels"
+    assert variant["options"] == {"some": 1}
+    assert variant["window"] == {"start": 0.25, "end": 0.75}
+    assert variant["params"]["resampleTo"] == 24000
+    assert variant["params"]["windowFn"] == "rectangular"
+    filtered = analysis("levels", "exact", id="g", filter="filters/gain_half.dot")
+    assert filtered["filter"] == "filters/gain_half.dot"

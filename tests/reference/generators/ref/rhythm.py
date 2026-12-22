@@ -17,6 +17,7 @@ from .common import (
     lk,
     sk,
     tk,
+    window_start_check,
 )
 
 
@@ -75,9 +76,11 @@ def ref_onsets(ctx: Context, entry: dict) -> list[dict]:
     x, fft, hop, env_hop = _rhythm_grid(ctx, entry)
     strength = _onset_strength_l1(x, fft, hop)
     peaks = _pick_onset_peaks(strength, 11, 8, 0.05)
-    times = [peak * hop / ctx.sr for peak in peaks]
+    times = [ctx.start_time + peak * hop / ctx.sr for peak in peaks]
     env = _onset_envelope_l2(x, fft, env_hop, ctx.sr)
-    summary_peak = float(np.argmax(env)) * env_hop / ctx.sr if env else 0.0
+    summary_peak = (
+        ctx.start_time + float(np.argmax(env)) * env_hop / ctx.sr if env else 0.0
+    )
     return [
         tk("result.onsetTimes", times, jitter_hops=1.0, atol_seconds=0.02),
         sk("onsetCount", len(times), atol=0),
@@ -86,7 +89,7 @@ def ref_onsets(ctx: Context, entry: dict) -> list[dict]:
         ck("result.hopSize", env_hop, atol=0),
         ck("result.bpm", 0.0, atol=0),
         ck("result.confidence", 0.0, atol=0),
-    ]
+    ] + window_start_check(ctx)
 
 
 def ref_tempo(ctx: Context, entry: dict) -> list[dict]:
@@ -137,7 +140,9 @@ def ref_tempo(ctx: Context, entry: dict) -> list[dict]:
                 total_dur = n_frames * hop_secs
                 k = 0
                 while (best_phase + k * period_frames) * hop_secs < total_dur:
-                    beat_times.append((best_phase + k * period_frames) * hop_secs)
+                    beat_times.append(
+                        ctx.start_time + (best_phase + k * period_frames) * hop_secs
+                    )
                     k += 1
     # Independent cross-check of the tempo value with librosa's beat tracker.
     librosa_tempo, _ = librosa.beat.beat_track(y=x, sr=ctx.sr, hop_length=hop)
@@ -155,7 +160,7 @@ def ref_tempo(ctx: Context, entry: dict) -> list[dict]:
         tk("result.beatTimes", beat_times, jitter_hops=1.5),
         ck("result.hopSize", env_hop, atol=0),
         lk("result.onsetStrength", len(_onset_envelope_l2(x, fft, env_hop, ctx.sr))),
-    ]
+    ] + window_start_check(ctx)
 
 
 def ref_downbeats(ctx: Context, entry: dict) -> list[dict]:
@@ -234,6 +239,6 @@ def ref_downbeats(ctx: Context, entry: dict) -> list[dict]:
         sk("bpm", bpm, atol=2.0),
         ck("result.bpm", bpm, atol=2.0),
         sk("beatCount", len(beat_times), atol=0),
-        tk("result.beatTimes", beat_times, jitter_hops=1.5),
-        tk("result.downbeatTimes", selected, jitter_hops=1.5),
-    ]
+        tk("result.beatTimes", [t + ctx.start_time for t in beat_times], jitter_hops=1.5),
+        tk("result.downbeatTimes", [t + ctx.start_time for t in selected], jitter_hops=1.5),
+    ] + window_start_check(ctx)

@@ -90,5 +90,10 @@ def build_checks(fixture: dict, entry: dict, root: Path) -> list[dict]:
     tool = entry["tool"]
     if tool not in REFERENCES:
         raise KeyError(f"no reference implementation for {tool}")
-    ctx = Context(fixture, root)
+    ctx = Context(
+        fixture,
+        root,
+        window=entry.get("window"),
+        filter=entry.get("filter"),
+    )
     return REFERENCES[tool](ctx, entry)

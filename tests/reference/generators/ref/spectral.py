@@ -16,7 +16,10 @@ from .common import (
     _stft_rfft,
     ak,
     ck,
+    exact_times,
+    grid_checks,
     sk,
+    window_start_check,
 )
 
 
@@ -37,7 +40,7 @@ def ref_frame_rms(ctx: Context, entry: dict) -> list[dict]:
         chunk = x[start:end]
         rms = float(np.sqrt(np.mean(chunk * chunk))) if len(chunk) else 0.0
         values.append(_db(rms))
-        times.append((start + (end - start) / 2.0) / ctx.sr)
+        times.append(ctx.start_time + (start + (end - start) / 2.0) / ctx.sr)
         if end >= len(x):
             break
         start += hop
@@ -45,8 +48,7 @@ def ref_frame_rms(ctx: Context, entry: dict) -> list[dict]:
     mean = float(np.mean(present)) if present else 0.0
     return [
         ck("result.frames", len(values), atol=0),
-        ck("result.frameSize", frame, atol=0),
-        ck("result.hopSize", hop, atol=0),
+        *grid_checks(ctx, hop=hop, frame=frame),
         ak("result.values", values, atol=0.02),
         sk("frames", len(values), atol=0),
         sk("frameSize", frame, atol=0),
@@ -54,6 +56,7 @@ def ref_frame_rms(ctx: Context, entry: dict) -> list[dict]:
         sk("minDb", min(present) if present else 0.0, atol=0.02),
         sk("maxDb", max(present) if present else 0.0, atol=0.02),
         sk("meanDb", mean, atol=0.02),
+        exact_times("result.times", times, atol_seconds=1e-4),
     ]
 
 
@@ -72,7 +75,7 @@ def _spectral_series_checks(
     return [
         ak("result.values", values, atol=atol, rtol=rtol),
         sk("frames", len(values), atol=0),
-    ]
+    ] + window_start_check(ctx)
 
 
 def ref_spectral_centroid(ctx: Context, entry: dict) -> list[dict]:

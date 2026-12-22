@@ -28,14 +28,35 @@ def params(**overrides) -> dict:
     return merged
 
 
-def analysis(tool: str, tier: str, options: dict | None = None, **param_overrides) -> dict:
-    return {
-        "id": tool,
+def analysis(
+    tool: str,
+    tier: str,
+    options: dict | None = None,
+    *,
+    id: str | None = None,
+    window: dict | None = None,
+    filter: str | None = None,
+    **param_overrides,
+) -> dict:
+    """One manifest analysis entry.
+
+    `id` defaults to the tool so existing golden keys do not move; an explicit id lets
+    one fixture carry several window/resample/filter variants of the same tool.
+    `window` is a source-seconds `{start, end}` interval; `filter` is either a committed
+    graph path (relative to `tests/reference/`) or an inline DOT string.
+    """
+    entry = {
+        "id": id or tool,
         "tool": tool,
         "tier": tier,
         "params": params(**param_overrides),
         "options": options or {},
     }
+    if window is not None:
+        entry["window"] = dict(window)
+    if filter is not None:
+        entry["filter"] = filter
+    return entry
 
 
 HARMONIC_PARTIALS = [

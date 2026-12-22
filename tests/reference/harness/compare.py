@@ -111,6 +111,65 @@ def evaluate_checks(
                 )
             continue
 
+        if "exactTimes" in check:
+            expected_times = check["exactTimes"]
+            atol = float(check.get("atolSeconds", 0.0))
+            if not isinstance(actual, list):
+                failures.append(
+                    f"{fixture}/{tool} {path}: expected time array, got "
+                    f"{type(actual).__name__}"
+                )
+                continue
+            if len(actual) != len(expected_times):
+                failures.append(
+                    f"{fixture}/{tool} {path}: expected {len(expected_times)} times "
+                    f"{expected_times!r}, got {len(actual)} {actual!r} "
+                    f"(tolerance {atol:g} s)"
+                )
+                continue
+            for index, (got, want) in enumerate(zip(actual, expected_times)):
+                if got is None or abs(float(got) - float(want)) > atol:
+                    failures.append(
+                        f"{fixture}/{tool} {path}[{index}]: expected {want!r}, got "
+                        f"{got!r} (tolerance {atol:g} s)"
+                    )
+            continue
+
+        if "matchesPath" in check:
+            spec = check["matchesPath"]
+            other_path = spec["other"]
+            rebase = float(spec.get("rebase", 0.0))
+            atol = float(spec.get("atol", 0.0))
+            try:
+                other = resolve_path(envelope, other_path)
+            except (KeyError, IndexError, TypeError):
+                failures.append(
+                    f"{fixture}/{tool} {path}: comparison path `{other_path}` absent"
+                )
+                continue
+            if not isinstance(actual, list) or not isinstance(other, list):
+                failures.append(
+                    f"{fixture}/{tool} {path}: cross-result equality needs two arrays "
+                    f"(got {type(actual).__name__} and {type(other).__name__})"
+                )
+                continue
+            if len(actual) != len(other):
+                failures.append(
+                    f"{fixture}/{tool} {path}: expected {len(other)} values matching "
+                    f"{other_path} + {rebase:g} s, got {len(actual)} "
+                    f"(tolerance {atol:g} s)"
+                )
+                continue
+            for index, (got, source) in enumerate(zip(actual, other)):
+                want = None if source is None else float(source) + rebase
+                if got is None or want is None or abs(float(got) - want) > atol:
+                    failures.append(
+                        f"{fixture}/{tool} {path}[{index}]: expected {want!r} "
+                        f"(={other_path}[{index}] + {rebase:g} s), got {got!r} "
+                        f"(tolerance {atol:g} s)"
+                    )
+            continue
+
         if "times" in check:
             expected_times = check["times"]
             atol = float(check.get("atolSeconds", 0.0))
@@ -205,3 +264,68 @@ def assert_matches(
             "reference mismatch:\n  " + "\n  ".join(failures[:40]) +
             (f"\n  … and {len(failures) - 40} more" if len(failures) > 40 else "")
         )
+
+
+def cross_match_failures(
+    first: dict,
+    second: dict,
+    *,
+    path: str = "result.times",
+    other_path: str | None = None,
+    rebase: float = 0.0,
+    atol: float = 0.0,
+    fixture: str = "",
+    tool: str = "",
+) -> list[str]:
+    """Compare a time array in one envelope with another's, re-based by `rebase`."""
+    other_path = other_path or path
+    try:
+        actual = resolve_path(first, path)
+        other = resolve_path(second, other_path)
+    except (KeyError, IndexError, TypeError) as exc:
+        return [f"{fixture}/{tool} {path}: comparison path absent ({exc})"]
+    if not isinstance(actual, list) or not isinstance(other, list):
+        return [
+            f"{fixture}/{tool} {path}: cross-envelope equality needs two arrays "
+            f"(got {type(actual).__name__} and {type(other).__name__})"
+        ]
+    failures: list[str] = []
+    if len(actual) != len(other):
+        return [
+            f"{fixture}/{tool} {path}: expected {len(other)} values matching "
+            f"{other_path} + {rebase:g} s, got {len(actual)} (tolerance {atol:g} s)"
+        ]
+    for index, (got, source) in enumerate(zip(actual, other)):
+        want = None if source is None else float(source) + rebase
+        if got is None or want is None or abs(float(got) - want) > atol:
+            failures.append(
+                f"{fixture}/{tool} {path}[{index}]: expected {want!r} "
+                f"(={other_path}[{index}] + {rebase:g} s), got {got!r} "
+                f"(tolerance {atol:g} s)"
+            )
+    return failures
+
+
+def assert_cross_match(
+    first: dict,
+    second: dict,
+    *,
+    path: str = "result.times",
+    other_path: str | None = None,
+    rebase: float = 0.0,
+    atol: float = 0.0,
+    fixture: str = "",
+    tool: str = "",
+) -> None:
+    failures = cross_match_failures(
+        first,
+        second,
+        path=path,
+        other_path=other_path,
+        rebase=rebase,
+        atol=atol,
+        fixture=fixture,
+        tool=tool,
+    )
+    if failures:
+        raise AssertionError("cross-result mismatch:\n  " + "\n  ".join(failures[:40]))

@@ -33,6 +33,30 @@ FIXTURES = [
             analysis("pitchAutocorr", "cross-check"),
             analysis("loudnessIntegrated", "cross-check"),
             analysis("loudnessMomentary", "cross-check"),
+            analysis(
+                "levels",
+                "exact",
+                id="levels_window",
+                window={"start": 0.25, "end": 0.75},
+            ),
+            analysis(
+                "waveform",
+                "exact",
+                id="waveform_window",
+                window={"start": 0.25, "end": 0.75},
+            ),
+            analysis(
+                "frameRms",
+                "cross-check",
+                id="frameRms_window",
+                window={"start": 0.25, "end": 0.75},
+            ),
+            analysis(
+                "levels",
+                "exact",
+                id="levels_gain_half",
+                filter="filters/gain_half.dot",
+            ),
         ],
     },
     {

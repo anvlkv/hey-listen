@@ -18,6 +18,8 @@ def run_case(analyze, fixture_map, case):
         entry["tool"],
         params=entry["params"],
         options=entry["options"],
+        window=entry.get("window"),
+        filter=entry.get("filter"),
     )
     assert_matches(
         checks,

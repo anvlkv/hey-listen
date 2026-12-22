@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from .common import Context, ak, ck, sk
+from .common import Context, ak, ck, sk, window_start_check
 
 
 def _k_weight(x: np.ndarray, sr: int) -> np.ndarray:
@@ -55,7 +55,7 @@ def ref_loudness_integrated(ctx: Context, entry: dict) -> list[dict]:
     return [
         sk("lufs", lufs, atol=0.25),
         ck("result.lufs", lufs, atol=0.25),
-    ]
+    ] + window_start_check(ctx)
 
 
 def ref_loudness_momentary(ctx: Context, entry: dict) -> list[dict]:
@@ -66,7 +66,7 @@ def ref_loudness_momentary(ctx: Context, entry: dict) -> list[dict]:
         ak("result.values", values, atol=0.25),
         ck("result.hopSize", max(1, ctx.sr // 10), atol=0),
         sk("frames", len(values), atol=0),
-    ]
+    ] + window_start_check(ctx)
 
 
 def ref_loudness_range(ctx: Context, entry: dict) -> list[dict]:
@@ -88,4 +88,4 @@ def ref_loudness_range(ctx: Context, entry: dict) -> list[dict]:
     return [
         sk("lra", lra, atol=0.25),
         ck("result.lra", lra, atol=0.25),
-    ]
+    ] + window_start_check(ctx)

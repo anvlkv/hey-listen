@@ -27,7 +27,7 @@ every later suite consumes its windowed analyses and checks.
 
 ## Status
 
-Planned. This note is the design; no code has been written for M50 yet.
+M50.A (harness prerequisites) implemented. M50.B–M50.F are still planned.
 
 ## Guiding rules
 
