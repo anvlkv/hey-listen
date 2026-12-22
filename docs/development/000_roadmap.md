@@ -306,3 +306,32 @@ Follow-up: co-op mode (dedicated single-tool MCP delegation endpoint, toggle + l
 Manual chapter `016_agent.md` (all locales), updated chapters for the reworked MCP/agent
 surface, skill `mcp.md` co-op entry, localised UI + landing copy via the incremental
 i18n scripts.
+
+## M50 — Reference-suite extensions and discrepancy chase-down (planned)
+Windowed reference analyses, a known-pulse/time-grid suite, conditioning/resampling/spatial
+coverage, perception benchmarks, and a golden-driven E2E mirror with timeline consistency
+(design note `012_reference-discrepancies.md`).
+
+### M50.A — Harness prerequisites (planned)
+Windowed generated analyses, independent window-slice reference, unique analysis ids,
+filter option, time-grid checks, and dependency/version plumbing.
+
+### M50.B — Known-pulse and time-grid suite (planned)
+Single-sample pulse fixtures across offsets, windows, hop/FFT, and resampling; timestamp
+localisation and shift invariance for every analyzer family.
+
+### M50.C — Conditioning and spatial-exception suite (planned)
+Filter graphs, channel selection/downmix, SciPy resampler cross-check, and the spatial
+duplicate-path exception.
+
+### M50.D — Perception benchmarks (planned)
+Pinned phonometry/MoSQITo references, calibration fixtures, model-benchmark tier and
+recorded calibration findings.
+
+### M50.E — E2E correctness mirror (planned)
+Golden-loaded UI checks, captured request assertions, timeline consistency, window/
+resample/spatial/perception cases, and negative controls.
+
+### M50.F — Docs, findings, landing, CI (planned)
+Structured findings, updated reference design note, landing accuracy data, and golden
+regeneration gates.
