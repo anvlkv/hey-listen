@@ -4,6 +4,13 @@
     "spatial": {
       "tool": "spatial",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (mid/side, correlation)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (mid/side, correlation)"
+      },
       "checks": [
         {
           "path": "result.sampleRate",
@@ -279,6 +286,13 @@
     "spatial_gain_half": {
       "tool": "spatial",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (mid/side, correlation)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (mid/side, correlation)"
+      },
       "checks": [
         {
           "path": "result.sampleRate",
@@ -554,6 +568,13 @@
     "levels": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -610,6 +631,13 @@
     "levels_ch0": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -666,6 +694,13 @@
     "levels_ch1": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",

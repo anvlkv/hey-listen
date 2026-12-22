@@ -20,8 +20,11 @@ uv run --directory tests/reference pytest
 ```
 
 The analyzers are tiered in `harness/tiers.py`: **exact** (analytic assertions),
-**cross-check** (reference implementations with a tolerance) and **sanity** (invariants
-promised by a deliberately unvalidated custom model's `about()` text). The manifest is
+**cross-check** (reference implementations with a tolerance), **benchmark** (third-party
+perceptual models where the engine's `about()` text disclaims conformance; every golden
+entry records `referenceKind`, `reference` and `referenceSource` library/version/function)
+and **sanity** (invariants promised by a deliberately unvalidated custom model's `about()`
+text). The manifest is
 the one place that ties a fixture, analyzer, shared params, options, an optional
 source-seconds `window`, an optional `filter` graph and a unique analysis `id` together.
 
@@ -61,9 +64,28 @@ zero and non-zero windows with exact frame times against the known L/R delay, an
 rejection in the CLI path. `generators/ref/conditioning.py` holds the independent graph
 interpreter and one-pole model.
 
+M50.D adds the perception benchmark suite: deterministic fixtures in
+`generators/perception_fixtures.py` (the calibration pair `perception_cal_documented` /
+`perception_cal_rms`, 250/500/4/8 kHz tones, 4/30/70/8 Hz AM tones, a two-tone masking
+pair, white/band noise, a harmonic mixture and a tone burst with zero/non-zero windows)
+and independent references in `generators/ref/perception_*.py`. `criticalBands` is a
+standard cross-check (NumPy Parseval Bark/ERB band-power integration); `loudness`,
+`specificLoudness`, `sharpness`, `roughness`, `fluctuationStrength`, `tonality` and
+`masking` are benchmark-tier model comparisons against `phonometry==4.1.0`,
+`mosqito==1.2.1` and small independent NumPy models. Physical reference signals use
+standard RMS dB SPL (`20e-6 * 10^(calibrationDbSpl/20)`), not the engine's
+`20 log10(amplitude)+calibrationDbSpl`, which exposes the 3.01 dB calibration finding
+(F-8) plus per-model findings F-9..F-14 in `FINDINGS.md` (xfailed via
+`harness/findings.py`). `tests/test_benchmark.py` mirrors the cross-check suite;
+`tests/test_perception.py` checks the pure-tone/band-sum/calibration/ordering invariants.
+
 `pyproject.toml` requires Python >=3.12; the heavy perception references used only to
-regenerate golden data (`phonometry`, `mosqito`) live in the `golden` dependency group:
-`uv sync --group golden --group dev`.
+regenerate golden data live in the `golden` dependency group and are pinned exactly:
+`phonometry==4.1.0`, `mosqito==1.2.1` and `matplotlib==3.10.7` (MoSQITo imports
+matplotlib in `roughness_ecma` without declaring it). Licences: phonometry
+`MIT AND LicenseRef-EASA-ANP`, MoSQITo Apache-2.0, matplotlib its own licence. Install
+with `uv sync --group golden --group dev`; the normal `pytest` run compares against the
+committed golden JSON and does not import the libraries.
 
 The hand-supplied recordings in `recordings/` are included as **regression** fixtures:
 their golden entries are snapshots of the engine's current summary numbers over a short

@@ -4,6 +4,13 @@
     "melSpectrogram": {
       "tool": "melSpectrogram",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (Mel filterbank + log)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (Mel filterbank + log)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -75,6 +82,13 @@
     "mfcc": {
       "tool": "mfcc",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (DCT of log-Mel energies)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (DCT of log-Mel energies)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1322,6 +1336,13 @@
     "chromagram": {
       "tool": "chromagram",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (pitch-class folding)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (pitch-class folding)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -2483,6 +2504,13 @@
     "spectralContrast": {
       "tool": "spectralContrast",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (band peak/valley contrast)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (band peak/valley contrast)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -3100,6 +3128,13 @@
     "pitchYin": {
       "tool": "pitchYin",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "librosa.yin",
+      "referenceSource": {
+        "library": "librosa",
+        "version": "librosa 0.11.0",
+        "function": "librosa.yin"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -3270,6 +3305,13 @@
     "pitchPyin": {
       "tool": "pitchPyin",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "librosa.pyin",
+      "referenceSource": {
+        "library": "librosa",
+        "version": "librosa 0.11.0",
+        "function": "librosa.pyin"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -3343,6 +3385,13 @@
     "pitchAutocorr": {
       "tool": "pitchAutocorr",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy autocorrelation tracker",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy autocorrelation tracker"
+      },
       "checks": [
         {
           "path": "result.frames",

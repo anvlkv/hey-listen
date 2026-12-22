@@ -270,12 +270,12 @@ jobs:
             cargo build --release -p hey-listen-cli --manifest-path src-tauri/Cargo.toml
 
       - name: Sync the reference environment
-        run: uv sync --frozen --directory tests/reference
+        run: uv sync --frozen --directory tests/reference --group golden
 
       - name: Golden data is in sync
         run: |
-          uv run --directory tests/reference --frozen python -m generators.build
-          uv run --directory tests/reference --frozen python -m generators.golden
+          uv run --directory tests/reference --frozen --group golden python -m generators.build
+          uv run --directory tests/reference --frozen --group golden python -m generators.golden
           git --no-pager diff --exit-code -- tests/reference/golden tests/reference/manifest.json
 
       - name: Run the reference suite

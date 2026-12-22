@@ -107,6 +107,66 @@ _register(
     ["fluctuationStrength@warm-up"],
 )
 
+# F-8: calibration convention. The engine applies `20 log10(component amplitude) +
+# calibrationDbSpl` on its coherent-gain amplitude STFT (a full-scale sine's RMS is
+# 1/sqrt(2) FS), while the standard RMS reference maps digital RMS 1.0 to the
+# calibration level; the result's own frameSplDb is standard RMS (60.0 dB SPL) while
+# the loudness model reads ~63.0 dB SPL, and the masking spectrum is ~4.77 dB high
+# (3.01 dB calibration + 1.76 dB Hann amplitude-vs-power bin normalization).
+_register(
+    "F-8",
+    "perception_cal_documented",
+    ["loudness", "specificLoudness", "masking"],
+)
+_register(
+    "F-8",
+    "perception_cal_rms",
+    ["loudness", "loudness_window", "specificLoudness", "masking"],
+)
+
+# F-9: loudness / specificLoudness Moore-Glasberg stationary approximation diverges
+# from phonometry MG/Zwicker and MoSQITo Zwicker (beyond the calibration offset).
+_register("F-9", "perception_tone_250", ["loudness"])
+_register("F-9", "perception_tone_500", ["loudness"])
+_register("F-9", "perception_tone_4k", ["loudness"])
+_register("F-9", "perception_tone_8k", ["loudness"])
+_register("F-9", "perception_noise_white", ["loudness"])
+_register("F-9", "perception_noise_band", ["loudness"])
+_register("F-9", "perception_harmonic", ["loudness"])
+_register("F-9", "perception_burst", ["loudness_burst"])
+
+# F-10: sharpness custom Bark weighting / k diverges from DIN 45692 at 250/500/4k/8k Hz.
+for _fixture_name in (
+    "perception_tone_250",
+    "perception_tone_500",
+    "perception_tone_4k",
+    "perception_tone_8k",
+):
+    _register("F-10", _fixture_name, ["sharpness"])
+
+# F-11: roughness custom band-envelope model disagrees with ECMA-418-2/Daniel-Weber
+# on depth and modulation-rate response.
+_register("F-11", "perception_am_70hz_d50", ["roughness"])
+_register("F-11", "perception_am_30hz", ["roughness"])
+
+# F-12: fluctuationStrength custom model disagrees with ECMA-418-2/Osses on rate and
+# nonzero-window response.
+_register("F-12", "perception_am_4hz", ["fluctuationStrength_window"])
+_register("F-12", "perception_am_8hz", ["fluctuationStrength"])
+
+# F-13: masking spectrum/masker model diverges from the independent ISO/IEC 11172-3
+# model beyond calibration (spectrum bin normalization and masker detection/spreading).
+_register("F-13", "perception_two_tone", ["masking"])
+_register("F-13", "perception_noise_white", ["masking"])
+_register("F-13", "perception_noise_band", ["masking"])
+_register("F-13", "perception_burst", ["masking_burst"])
+
+# F-14: tonality tonal-power share differs on marginal/transient frames: the engine's
+# main-lobe sum claims +-2 bins but its prominence neighbourhood excludes only +-1 bin,
+# so a partial-burst/noise frame loses tonal peaks the independent +-2 main-lobe test keeps.
+_register("F-14", "perception_noise_band", ["tonality"])
+_register("F-14", "perception_burst", ["tonality_context"])
+
 
 def known_finding(fixture: str, tool: str) -> str | None:
     return KNOWN_FINDINGS.get((fixture, tool))

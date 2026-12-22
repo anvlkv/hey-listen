@@ -1948,6 +1948,11 @@ h4 {
   color: var(--accent);
 }
 
+.accuracy-tier.is-benchmark {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fbbf24;
+}
+
 .accuracy-tier.is-sanity {
   background: rgba(147, 164, 255, 0.14);
   color: var(--planned);

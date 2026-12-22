@@ -4,6 +4,13 @@
     "levels": {
       "tool": "levels",
       "tier": "regression",
+      "referenceKind": "regression-snapshot",
+      "reference": "Engine summary snapshot (regression fixture)",
+      "referenceSource": {
+        "library": "hey-listen-cli",
+        "version": "current build",
+        "function": "analyze --summary snapshot"
+      },
       "checks": [
         {
           "summaryKey": "peakDb",
@@ -25,6 +32,13 @@
     "spectralCentroid": {
       "tool": "spectralCentroid",
       "tier": "regression",
+      "referenceKind": "regression-snapshot",
+      "reference": "Engine summary snapshot (regression fixture)",
+      "referenceSource": {
+        "library": "hey-listen-cli",
+        "version": "current build",
+        "function": "analyze --summary snapshot"
+      },
       "checks": [
         {
           "summaryKey": "frames",
@@ -56,6 +70,13 @@
     "pitchYin": {
       "tool": "pitchYin",
       "tier": "regression",
+      "referenceKind": "regression-snapshot",
+      "reference": "Engine summary snapshot (regression fixture)",
+      "referenceSource": {
+        "library": "hey-listen-cli",
+        "version": "current build",
+        "function": "analyze --summary snapshot"
+      },
       "checks": [
         {
           "summaryKey": "frames",
@@ -92,6 +113,13 @@
     "loudnessIntegrated": {
       "tool": "loudnessIntegrated",
       "tier": "regression",
+      "referenceKind": "regression-snapshot",
+      "reference": "Engine summary snapshot (regression fixture)",
+      "referenceSource": {
+        "library": "hey-listen-cli",
+        "version": "current build",
+        "function": "analyze --summary snapshot"
+      },
       "checks": [
         {
           "summaryKey": "lufs",

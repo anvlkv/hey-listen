@@ -4,6 +4,13 @@
     "spatial": {
       "tool": "spatial",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (mid/side, correlation)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (mid/side, correlation)"
+      },
       "checks": [
         {
           "path": "result.sampleRate",
@@ -279,6 +286,13 @@
     "spatial_gain_half": {
       "tool": "spatial",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (mid/side, correlation)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (mid/side, correlation)"
+      },
       "checks": [
         {
           "path": "result.sampleRate",
@@ -554,6 +568,13 @@
     "spatial_window": {
       "tool": "spatial",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (mid/side, correlation)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (mid/side, correlation)"
+      },
       "checks": [
         {
           "path": "result.sampleRate",
@@ -734,6 +755,13 @@
     "spatial_lowpole_window": {
       "tool": "spatial",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (mid/side, correlation)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (mid/side, correlation)"
+      },
       "checks": [
         {
           "path": "result.sampleRate",

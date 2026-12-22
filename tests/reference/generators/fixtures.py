@@ -7,6 +7,7 @@ appends the recording fixtures) so each module stays under the source-size ceili
 from __future__ import annotations
 
 from .conditioning_fixtures import CONDITIONING_FIXTURES, SINE_440_FILTER_ANALYSES
+from .perception_fixtures import PERCEPTION_FIXTURES
 from .pulse_fixtures import PULSE_FIXTURES
 from .spec import FILTER_GAIN_HALF, HARMONIC_PARTIALS, QUIET_AMPLITUDE, analysis
 
@@ -354,4 +355,5 @@ FIXTURES = [
     },
     *PULSE_FIXTURES,
     *CONDITIONING_FIXTURES,
+    *PERCEPTION_FIXTURES,
 ]

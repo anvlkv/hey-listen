@@ -52,7 +52,7 @@ def test_manifest_records_creation_params_and_analyses(
         for entry in fixture["analyses"]:
             assert entry["tool"] in inventory
             assert entry["tier"] == tier_map[entry["tool"]]
-            assert entry["tier"] in {"exact", "cross-check"}
+            assert entry["tier"] in {"exact", "cross-check", "benchmark"}
             assert set(entry["params"]) == set(DEFAULT_PARAMS)
             assert isinstance(entry["options"], dict)
             assert isinstance(entry["id"], str) and entry["id"]
@@ -73,7 +73,9 @@ def test_manifest_records_creation_params_and_analyses(
             manifest_tools.add(entry["tool"])
         assert len(ids) == len(set(ids))
     tiered_tools = {
-        tool for tool, tier in tier_map.items() if tier in {"exact", "cross-check"}
+        tool
+        for tool, tier in tier_map.items()
+        if tier in {"exact", "cross-check", "benchmark"}
     }
     assert tiered_tools <= manifest_tools, (
         f"tiered analyzers without a manifest analysis: {sorted(tiered_tools - manifest_tools)}"

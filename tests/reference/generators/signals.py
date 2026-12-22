@@ -273,6 +273,33 @@ def am_burst(spec: dict) -> np.ndarray:
     return np.where((t >= start) & (t < end), tone, 0.0)
 
 
+def tone_burst(spec: dict) -> np.ndarray:
+    """A steady tone inside a source-seconds interval, silence outside."""
+    sr = int(spec["sampleRate"])
+    duration = float(spec["duration"])
+    frames = int(round(sr * duration))
+    t = np.arange(frames, dtype=np.float64) / sr
+    carrier = float(spec["carrierHz"])
+    amplitude = float(spec["amplitude"])
+    start = float(spec["startSecs"])
+    end = float(spec["endSecs"])
+    tone = amplitude * np.sin(2.0 * np.pi * carrier * t)
+    return np.where((t >= start) & (t < end), tone, 0.0)
+
+
+def two_tone(spec: dict) -> np.ndarray:
+    """Sum of explicit sinusoidal components (frequency/amplitude/phase)."""
+    sr = int(spec["sampleRate"])
+    t = _time(sr, float(spec["duration"]))
+    out = np.zeros_like(t)
+    for tone in spec["tones"]:
+        frequency = float(tone["frequencyHz"])
+        amplitude = float(tone["amplitude"])
+        phase = float(tone.get("phaseRad", 0.0))
+        out += amplitude * np.sin(2.0 * np.pi * frequency * t + phase)
+    return out
+
+
 def stereo_pair(spec: dict) -> np.ndarray:
     sr = int(spec["sampleRate"])
     t = _time(sr, float(spec["duration"]))
@@ -321,6 +348,8 @@ GENERATORS = {
     "stereo_channels": stereo_channels,
     "impulse": impulse,
     "am_burst": am_burst,
+    "tone_burst": tone_burst,
+    "two_tone": two_tone,
 }
 
 

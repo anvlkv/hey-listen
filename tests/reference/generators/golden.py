@@ -13,10 +13,19 @@ import argparse
 import json
 from pathlib import Path
 
+from .provenance import provenance_for
 from .ref import build_checks
+from .spec import REFERENCE_SOURCE
 
 ROOT = Path(__file__).resolve().parents[1]
-TIERED = {"exact", "cross-check"}
+TIERED = {"exact", "cross-check", "benchmark"}
+
+
+def _entry(fixture_name: str, entry: dict, checks: list[dict]) -> dict:
+    provenance = provenance_for(
+        entry["tool"], entry["tier"], REFERENCE_SOURCE.get(entry["tool"])
+    )
+    return {"tool": entry["tool"], "tier": entry["tier"], **provenance, "checks": checks}
 
 
 def _rounded(value):
@@ -74,21 +83,14 @@ def golden_for(fixture: dict, root: Path, cli=None) -> dict | None:
             filter=analyses[0].get("filter"),
         )
         for entry in analyses:
-            entries[entry["id"]] = {
-                "tool": entry["tool"],
-                "tier": entry["tier"],
-                "checks": _snapshot_checks(fixture["name"], entry, envelopes[entry["tool"]]),
-            }
+            checks = _snapshot_checks(fixture["name"], entry, envelopes[entry["tool"]])
+            entries[entry["id"]] = _entry(fixture["name"], entry, checks)
     else:
         for entry in fixture["analyses"]:
             if entry["tier"] not in TIERED:
                 continue
             checks = _rounded(build_checks(fixture, entry, root))
-            entries[entry["id"]] = {
-                "tool": entry["tool"],
-                "tier": entry["tier"],
-                "checks": checks,
-            }
+            entries[entry["id"]] = _entry(fixture["name"], entry, checks)
     if not entries:
         return None
     return {"fixture": fixture["name"], "analyses": entries}

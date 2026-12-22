@@ -4,6 +4,13 @@
     "frameRms": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -470,6 +477,13 @@
     "spectralCentroid": {
       "tool": "spectralCentroid",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (magnitude-weighted centroid)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (magnitude-weighted centroid)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -577,6 +591,13 @@
     "spectralFlux": {
       "tool": "spectralFlux",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (half-wave spectral flux)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (half-wave spectral flux)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -685,6 +706,13 @@
     "spectralFlatness": {
       "tool": "spectralFlatness",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (geometric/arithmetic mean)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (geometric/arithmetic mean)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -792,6 +820,13 @@
     "spectralBandwidth": {
       "tool": "spectralBandwidth",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (power-weighted std dev)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (power-weighted std dev)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -899,6 +934,13 @@
     "spectralEntropy": {
       "tool": "spectralEntropy",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (Shannon entropy)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (Shannon entropy)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -1006,6 +1048,13 @@
     "spectralCrest": {
       "tool": "spectralCrest",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (peak-to-mean power)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (peak-to-mean power)"
+      },
       "checks": [
         {
           "path": "result.values",

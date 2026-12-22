@@ -25,9 +25,13 @@ dev = [
 ]
 # Heavy independent perception references used only to regenerate golden data
 # (M50.D); the normal pytest run compares against the committed golden JSON.
+# Versions are pinned exactly so a golden regeneration is reproducible. MoSQITo
+# imports matplotlib in its roughness_ecma module at import time, so matplotlib is
+# required alongside it (mosqito 1.2.1 does not list it in its own metadata).
 golden = [
-  "phonometry>=4.1,<5",
-  "mosqito>=1.2,<2",
+  "phonometry==4.1.0",
+  "mosqito==1.2.1",
+  "matplotlib==3.10.7",
 ]
 
 [tool.pytest.ini_options]

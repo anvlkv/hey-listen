@@ -4,6 +4,13 @@
     "levels": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -60,6 +67,13 @@
     "levels_ch0": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -116,6 +130,13 @@
     "levels_ch1": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -172,6 +193,13 @@
     "levels_ch9": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -228,6 +256,13 @@
     "waveform_ch0": {
       "tool": "waveform",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -321,6 +356,13 @@
     "waveform_ch1": {
       "tool": "waveform",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -414,6 +456,13 @@
     "frameRms_ch0": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -880,6 +929,13 @@
     "frameRms_ch1": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1346,6 +1402,13 @@
     "spectrum_ch0": {
       "tool": "spectrum",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (FFT bins)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (FFT bins)"
+      },
       "checks": [
         {
           "path": "result.fftSize",
@@ -1420,6 +1483,13 @@
     "spectrum_ch1": {
       "tool": "spectrum",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (FFT bins)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (FFT bins)"
+      },
       "checks": [
         {
           "path": "result.fftSize",
@@ -1494,6 +1564,13 @@
     "levels_gain_half": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1550,6 +1627,13 @@
     "levels_gain_half_ch0": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1606,6 +1690,13 @@
     "levels_split_o0": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1662,6 +1753,13 @@
     "levels_split_o1": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1718,6 +1816,13 @@
     "levels_split_o2": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1774,6 +1879,13 @@
     "levels_split_avg": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1830,6 +1942,13 @@
     "levels_split_o9": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1886,6 +2005,13 @@
     "frameRms_split_o0": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -2352,6 +2478,13 @@
     "frameRms_split_o1": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -2818,6 +2951,13 @@
     "spectrum_split_o0": {
       "tool": "spectrum",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (FFT bins)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (FFT bins)"
+      },
       "checks": [
         {
           "path": "result.fftSize",
@@ -2892,6 +3032,13 @@
     "spectrum_split_o1": {
       "tool": "spectrum",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (FFT bins)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (FFT bins)"
+      },
       "checks": [
         {
           "path": "result.fftSize",
@@ -2966,6 +3113,13 @@
     "spatial": {
       "tool": "spatial",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (mid/side, correlation)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (mid/side, correlation)"
+      },
       "checks": [
         {
           "path": "result.sampleRate",
@@ -3241,6 +3395,13 @@
     "spatial_ch0": {
       "tool": "spatial",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (mid/side, correlation)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (mid/side, correlation)"
+      },
       "checks": [
         {
           "path": "result.sampleRate",
@@ -3516,6 +3677,13 @@
     "spatial_ch9": {
       "tool": "spatial",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (mid/side, correlation)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (mid/side, correlation)"
+      },
       "checks": [
         {
           "path": "result.sampleRate",

@@ -4,6 +4,13 @@
     "levels": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -60,6 +67,13 @@
     "waveform": {
       "tool": "waveform",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -153,6 +167,13 @@
     "zeroCrossingRate": {
       "tool": "zeroCrossingRate",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (sign changes)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (sign changes)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -364,6 +385,13 @@
     "spectrum": {
       "tool": "spectrum",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (FFT bins)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (FFT bins)"
+      },
       "checks": [
         {
           "path": "result.fftSize",
@@ -438,6 +466,13 @@
     "frameRms": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1304,6 +1339,13 @@
     "frameRms_window": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1775,6 +1817,13 @@
     "frameRms_unaligned": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -2546,6 +2595,13 @@
     "spectrogram": {
       "tool": "spectrogram",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (STFT magnitude, dB)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (STFT magnitude, dB)"
+      },
       "checks": [
         {
           "path": "result.fftSize",
@@ -2635,6 +2691,13 @@
     "spectralCentroid": {
       "tool": "spectralCentroid",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (magnitude-weighted centroid)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (magnitude-weighted centroid)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -2836,6 +2899,13 @@
     "spectralFlux": {
       "tool": "spectralFlux",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (half-wave spectral flux)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (half-wave spectral flux)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -3038,6 +3108,13 @@
     "spectralRolloff": {
       "tool": "spectralRolloff",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (cumulative-energy rolloff)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (cumulative-energy rolloff)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -3239,6 +3316,13 @@
     "spectralFlatness": {
       "tool": "spectralFlatness",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (geometric/arithmetic mean)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (geometric/arithmetic mean)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -3440,6 +3524,13 @@
     "spectralBandwidth": {
       "tool": "spectralBandwidth",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (power-weighted std dev)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (power-weighted std dev)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -3641,6 +3732,13 @@
     "spectralEntropy": {
       "tool": "spectralEntropy",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (Shannon entropy)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (Shannon entropy)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -3842,6 +3940,13 @@
     "spectralCrest": {
       "tool": "spectralCrest",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (peak-to-mean power)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (peak-to-mean power)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -4044,6 +4149,13 @@
     "pitchYin": {
       "tool": "pitchYin",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "librosa.yin",
+      "referenceSource": {
+        "library": "librosa",
+        "version": "librosa 0.11.0",
+        "function": "librosa.yin"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -4308,6 +4420,13 @@
     "pitchPyin": {
       "tool": "pitchPyin",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "librosa.pyin",
+      "referenceSource": {
+        "library": "librosa",
+        "version": "librosa 0.11.0",
+        "function": "librosa.pyin"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -4381,6 +4500,13 @@
     "pitchAutocorr": {
       "tool": "pitchAutocorr",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy autocorrelation tracker",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy autocorrelation tracker"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -4644,6 +4770,13 @@
     "loudnessIntegrated": {
       "tool": "loudnessIntegrated",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "pyloudnorm DeMan (ITU-R BS.1770-4)",
+      "referenceSource": {
+        "library": "pyloudnorm",
+        "version": "pyloudnorm 0.2.0",
+        "function": "pyloudnorm DeMan (ITU-R BS.1770-4)"
+      },
       "checks": [
         {
           "summaryKey": "lufs",
@@ -4660,6 +4793,13 @@
     "loudnessMomentary": {
       "tool": "loudnessMomentary",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "SciPy K-weighted 400 ms blocks",
+      "referenceSource": {
+        "library": "SciPy",
+        "version": "scipy 1.18.1",
+        "function": "SciPy K-weighted 400 ms blocks"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -4699,6 +4839,13 @@
     "loudnessRange": {
       "tool": "loudnessRange",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "SciPy K-weighted blocks + EBU R128 LRA",
+      "referenceSource": {
+        "library": "SciPy",
+        "version": "scipy 1.18.1",
+        "function": "SciPy K-weighted blocks + EBU R128 LRA"
+      },
       "checks": [
         {
           "summaryKey": "lra",

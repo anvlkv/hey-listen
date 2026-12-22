@@ -4,6 +4,13 @@
     "tempo": {
       "tool": "tempo",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "librosa.beat.beat_track",
+      "referenceSource": {
+        "library": "librosa",
+        "version": "librosa 0.11.0",
+        "function": "librosa.beat.beat_track"
+      },
       "checks": [
         {
           "summaryKey": "bpm",
@@ -52,6 +59,13 @@
     "onsets": {
       "tool": "onsets",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy onset strength + peak picking",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy onset strength + peak picking"
+      },
       "checks": [
         {
           "path": "result.onsetTimes",
@@ -101,6 +115,13 @@
     "loudnessRange": {
       "tool": "loudnessRange",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "SciPy K-weighted blocks + EBU R128 LRA",
+      "referenceSource": {
+        "library": "SciPy",
+        "version": "scipy 1.18.1",
+        "function": "SciPy K-weighted blocks + EBU R128 LRA"
+      },
       "checks": [
         {
           "summaryKey": "lra",
@@ -117,6 +138,13 @@
     "onsets_window": {
       "tool": "onsets",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy onset strength + peak picking",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy onset strength + peak picking"
+      },
       "checks": [
         {
           "path": "result.onsetTimes",
@@ -169,6 +197,13 @@
     "tempo_window": {
       "tool": "tempo",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "librosa.beat.beat_track",
+      "referenceSource": {
+        "library": "librosa",
+        "version": "librosa 0.11.0",
+        "function": "librosa.beat.beat_track"
+      },
       "checks": [
         {
           "summaryKey": "bpm",

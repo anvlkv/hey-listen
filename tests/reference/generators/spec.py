@@ -108,4 +108,31 @@ REFERENCE_SOURCE = {
     "loudnessIntegrated": "pyloudnorm DeMan (ITU-R BS.1770-4)",
     "loudnessMomentary": "SciPy K-weighted 400 ms blocks",
     "loudnessRange": "SciPy K-weighted blocks + EBU R128 LRA",
+    # M50.D perception references. Standard cross-checks assert a definition; model
+    # benchmarks compare their documented model against a third-party library whose
+    # model the engine's `about()` text does not claim conformance to.
+    "criticalBands": (
+        "NumPy Parseval STFT band-power integration over Zwicker Bark / "
+        "Moore-Glasberg ERB scales"
+    ),
+    "loudness": (
+        "phonometry 4.1.0 loudness_moore_glasberg / loudness_zwicker; "
+        "MoSQITo 1.2.1 loudness_zwst"
+    ),
+    "specificLoudness": (
+        "phonometry 4.1.0 loudness_moore_glasberg specific distribution (sone/Cam)"
+    ),
+    "sharpness": "phonometry 4.1.0 sharpness_din; MoSQITo 1.2.1 sharpness_din_st",
+    "roughness": "phonometry 4.1.0 roughness_ecma; MoSQITo 1.2.1 roughness_dw",
+    "fluctuationStrength": (
+        "phonometry 4.1.0 fluctuation_strength_ecma / Osses fluctuation_strength"
+    ),
+    "tonality": (
+        "NumPy tonal-power share; phonometry 4.1.0 tone prominence / tonality_ecma; "
+        "MoSQITo 1.2.1 tnr_ecma_st / pr_ecma_st"
+    ),
+    "masking": (
+        "phonometry 4.1.0 ISO 226 hearing_threshold / prominence_ratio / "
+        "tone_to_noise_ratio; NumPy ISO/IEC 11172-3-style masking model"
+    ),
 }

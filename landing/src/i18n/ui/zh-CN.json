@@ -256,7 +256,7 @@
   "accuracy.metaDescription": "所有 Hey Listen 分析器的数据均以此为基准进行核对，以及当前版本的验证方式。",
   "accuracy.eyebrow": "准确性",
   "accuracy.title": "用于核对这些数字的标准。",
-  "accuracy.introBefore": "每个分析器均由代码库中的独立参考测试套件进行测试。生成确定性信号，使用 NumPy、SciPy、libosa 和 pyloudnorm 计算预期值，并通过 CLI 运行实际引擎，将其结果与存储的容差范围进行比较。此表格由该测试套件针对版本",
+  "accuracy.introBefore": "每个分析器均由代码库中的独立参考测试套件进行测试。生成确定性信号，使用 NumPy、SciPy、libosa 和 pyloudnorm、phonometry 和 MoSQITo 计算预期值，并通过 CLI 运行实际引擎，将其结果与存储的容差范围进行比较。此表格由该测试套件针对版本",
   "accuracy.introAfter": ".",
   "accuracy.coverageAria": "参考报道",
   "accuracy.summaryAnalyzers": "分析器",
@@ -302,5 +302,9 @@
   "accuracy.recordingsNoteBefore": "{count} 手动提供的录音也会以2秒为时间窗口被快照保存为回归测试用例；它们用于锁定漂移情况，而非与参考值进行比较。源数据存储在",
   "accuracy.recordingsNoteAfter": ".",
   "features.agents.imgAlt": "内置客服的“聊天栏”：包含用户请求、紧凑的工具栏以及客服的回复，下方显示上下文和模型控制选项。",
-  "features.agents.caption": "代理模式：在窗口内进行聊天，使用MCP服务器提供的相同工具。"
+  "features.agents.caption": "代理模式：在窗口内进行聊天，使用MCP服务器提供的相同工具。",
+  "accuracy.tierBenchmark": "模型基准",
+  "accuracy.legendBenchmark": "与第三方感知模型（phonometry/MoSQITo）比较；引擎文档不声称符合标准，因此差异记录为模型发现。",
+  "accuracy.summaryBenchmarked": "模型基准",
+  "accuracy.statusBenchmark": "模型基准"
 }

@@ -256,7 +256,7 @@
   "accuracy.metaDescription": "すべてのHey Listenアナライザーの数値がどのような基準と照合されているか、および現在のリリースがどのように検証されているかについて。",
   "accuracy.eyebrow": "正確性",
   "accuracy.title": "数値がどの基準と照合されるか。",
-  "accuracy.introBefore": "すべてのアナライザーは、リポジトリ内の独立したリファレンススイートによってテストされています。決定論的なシグナルが生成され、期待値はNumPy、SciPy、libosa、pyloudnormを用いて計算されます。その後、実際のエンジンがCLIを通じて実行され、保存された許容範囲内で比較されます。この表は、そのスイートからバージョン",
+  "accuracy.introBefore": "すべてのアナライザーは、リポジトリ内の独立したリファレンススイートによってテストされています。決定論的なシグナルが生成され、期待値はNumPy、SciPy、libosa、pyloudnorm、phonometry、MoSQIToを用いて計算されます。その後、実際のエンジンがCLIを通じて実行され、保存された許容範囲内で比較されます。この表は、そのスイートからバージョン",
   "accuracy.introAfter": ".",
   "accuracy.coverageAria": "メディア掲載情報",
   "accuracy.summaryAnalyzers": "アナライザー",
@@ -302,5 +302,9 @@
   "accuracy.recordingsNoteBefore": "{count} 手動で提供された録音データも、2秒間のウィンドウ単位で回帰テスト用フィクスチャとしてスナップショット化されます。これらは、参照値との比較ではなく、ドリフトを固定する役割を果たします。ソースデータは",
   "accuracy.recordingsNoteAfter": ".",
   "features.agents.imgAlt": "組み込みエージェントの「チャットレール」：ユーザーのリクエスト、コンパクトなツールバー、エージェントの回答、その下にコンテキストとモデルコントロールが表示されます。",
-  "features.agents.caption": "エージェントモード：ウィンドウ内でのチャット。MCPサーバーが提供するのと同じツールを使用します。"
+  "features.agents.caption": "エージェントモード：ウィンドウ内でのチャット。MCPサーバーが提供するのと同じツールを使用します。",
+  "accuracy.tierBenchmark": "モデルベンチマーク",
+  "accuracy.legendBenchmark": "サードパーティの知覚モデル（phonometry/MoSQITo）と比較。エンジンの文書は適合を主張しないため、不一致はモデルの所見として記録されます。",
+  "accuracy.summaryBenchmarked": "モデルベンチマーク",
+  "accuracy.statusBenchmark": "モデルベンチマーク"
 }

@@ -4,6 +4,13 @@
     "frameRms": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -470,6 +477,13 @@
     "loudnessIntegrated": {
       "tool": "loudnessIntegrated",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "pyloudnorm DeMan (ITU-R BS.1770-4)",
+      "referenceSource": {
+        "library": "pyloudnorm",
+        "version": "pyloudnorm 0.2.0",
+        "function": "pyloudnorm DeMan (ITU-R BS.1770-4)"
+      },
       "checks": [
         {
           "summaryKey": "lufs",
@@ -486,6 +500,13 @@
     "loudnessMomentary": {
       "tool": "loudnessMomentary",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "SciPy K-weighted 400 ms blocks",
+      "referenceSource": {
+        "library": "SciPy",
+        "version": "scipy 1.18.1",
+        "function": "SciPy K-weighted 400 ms blocks"
+      },
       "checks": [
         {
           "path": "result.values",

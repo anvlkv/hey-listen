@@ -4,6 +4,13 @@
     "levels_pre_window": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -60,6 +67,13 @@
     "waveform_pre_window": {
       "tool": "waveform",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -158,6 +172,13 @@
     "frameRms_pre_window": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -529,6 +550,13 @@
     "spectralCentroid_pre_window": {
       "tool": "spectralCentroid",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (magnitude-weighted centroid)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (magnitude-weighted centroid)"
+      },
       "checks": [
         {
           "path": "result.values",

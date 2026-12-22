@@ -256,7 +256,7 @@
   "accuracy.metaDescription": "Con qué se comparan las cifras de cada analizador Hey Listen y cómo se verifica la versión actual.",
   "accuracy.eyebrow": "Precisión",
   "accuracy.title": "Con qué se comparan las cifras.",
-  "accuracy.introBefore": "Cada analizador se somete a pruebas mediante un conjunto de pruebas de referencia independiente incluido en el repositorio. Se generan señales determinísticas, se calculan los valores esperados con NumPy, SciPy, librosa y pyloudnorm, y el motor real se ejecuta a través de la CLI y se compara dentro de una tolerancia preestablecida. Esta tabla se genera a partir de dicho conjunto de pruebas para la versión ",
+  "accuracy.introBefore": "Cada analizador se somete a pruebas mediante un conjunto de pruebas de referencia independiente incluido en el repositorio. Se generan señales determinísticas, se calculan los valores esperados con NumPy, SciPy, librosa y pyloudnorm, phonometry y MoSQITo, y el motor real se ejecuta a través de la CLI y se compara dentro de una tolerancia preestablecida. Esta tabla se genera a partir de dicho conjunto de pruebas para la versión ",
   "accuracy.introAfter": ".",
   "accuracy.coverageAria": "Cobertura mediática",
   "accuracy.summaryAnalyzers": "Analizadores",
@@ -302,5 +302,9 @@
   "accuracy.recordingsNoteBefore": "Las grabaciones introducidas manualmente {count} también se capturan como pruebas de regresión en intervalos de 2 segundos; estas fijan la deriva en lugar de compararse con una referencia. Los datos de origen se encuentran en ",
   "accuracy.recordingsNoteAfter": ".",
   "features.agents.imgAlt": "La barra de chat integrada del agente: una solicitud del usuario, una fila compacta de herramientas y la respuesta del agente, con el contexto y los controles del modelo debajo.",
-  "features.agents.caption": "Modo de agente: chat dentro de la ventana, con las mismas herramientas que ofrece el servidor MCP."
+  "features.agents.caption": "Modo de agente: chat dentro de la ventana, con las mismas herramientas que ofrece el servidor MCP.",
+  "accuracy.tierBenchmark": "Referencia de modelo",
+  "accuracy.legendBenchmark": "Comparado con un modelo perceptivo de terceros (phonometry/MoSQITo); la documentación del motor no afirma conformidad, por lo que las discrepancias se registran como hallazgos del modelo.",
+  "accuracy.summaryBenchmarked": "Referencias de modelo",
+  "accuracy.statusBenchmark": "Referencia de modelo"
 }

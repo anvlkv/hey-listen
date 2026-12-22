@@ -1,6 +1,6 @@
 import { readPackageVersion, readRepoDir, readRepoFile } from "./repo";
 
-export type Tier = "exact" | "cross-check" | "sanity";
+export type Tier = "exact" | "cross-check" | "benchmark" | "sanity";
 
 export interface Tolerance {
   /** Largest absolute tolerance stored on a value check (in the value's own unit). */
@@ -45,6 +45,7 @@ export interface AccuracyReport {
     analyzers: number;
     exact: number;
     crossCheck: number;
+    benchmark: number;
     sanity: number;
     generatedFixtures: number;
     recordingFixtures: number;
@@ -133,7 +134,12 @@ function readFindings(): Finding[] {
   return findings;
 }
 
-const TIER_ORDER: Record<Tier, number> = { exact: 0, "cross-check": 1, sanity: 2 };
+const TIER_ORDER: Record<Tier, number> = {
+  exact: 0,
+  "cross-check": 1,
+  benchmark: 2,
+  sanity: 3,
+};
 
 /**
  * One representative invariant per sanity-tier analyzer, quoted from
@@ -142,30 +148,14 @@ const TIER_ORDER: Record<Tier, number> = { exact: 0, "cross-check": 1, sanity: 2
  * an illustration of what its tests promise.
  */
 const INVARIANT_EXAMPLES: Record<string, string> = {
-  criticalBands:
-    "Band centres strictly increase on both the Bark and ERB scales; values are finite and minValue ≤ maxValue.",
-  fluctuationStrength:
-    "The calibrated vacil grid matches its declared frame and band counts; an AM tone yields at least one positive value.",
   harmonicRatio:
     "Every frame lies in [0, 1], one per frame; a steady 440 Hz sine has a median above 0.7.",
-  loudness:
-    "Calibrated: finite sone/phon, median sone > 0, and n5Sone / meanSone ≤ maxSone; uncalibrated: no SPL frames.",
-  masking:
-    "smrDb equals spectrumDb − globalMaskDb within 1e-3; tonal maskers are listed before residual bands.",
   modulation:
     "An AM 10 Hz tone gives an AM peak within ±2 Hz and depth 0.5 ± 0.15; a steady sine has an empty AM spectrum.",
   noteMetrics:
     "Notes and gaps match their counts; 0 ≤ start ≤ end, durations are positive, and rmsDbRelLoudest ≤ 0.",
-  roughness:
-    "The calibrated asper grid has its declared frame × bin shape and non-negative finite values.",
   rawSamples:
     "One frame per source sample: hopSize 1, times one sample period apart, values finite and bounded by the signal's amplitude.",
-  sharpness:
-    "A 1 kHz reference reads 0.8–1.2 acum; a 4 kHz tone is sharper than a 500 Hz tone.",
-  specificLoudness:
-    "Unit sone/Cam, values length frames × bins, band edges bins + 1, and a positive finite maximum.",
-  tonality:
-    "Values lie in [0, 1]; a sine median > 0.5, white noise < 0.5, and a 94 dB calibration offset cancels within 0.05.",
 };
 
 function emptyTolerance(): Tolerance {
@@ -214,12 +204,19 @@ export function readAccuracy(): AccuracyReport {
   const tiersSource = readRepoFile("tests/reference/harness/tiers.py");
   const exact = parseTierSet(tiersSource, "EXACT");
   const crossCheck = parseTierSet(tiersSource, "CROSS_CHECK");
+  const benchmark = parseTierSet(tiersSource, "BENCHMARK");
   const known = new Set(analyzerIds);
-  for (const id of [...exact, ...crossCheck]) {
-    if (!known.has(id)) throw new Error(`accuracy: tiered id ${id} is not an AnalyzerId`);
-    if (exact.has(id) && crossCheck.has(id)) throw new Error(`accuracy: ${id} is in two tiers`);
+  const explicitSets = [exact, crossCheck, benchmark];
+  for (const set of explicitSets) {
+    for (const id of set) {
+      if (!known.has(id)) throw new Error(`accuracy: tiered id ${id} is not an AnalyzerId`);
+      const memberships = explicitSets.filter((other) => other.has(id)).length;
+      if (memberships > 1) throw new Error(`accuracy: ${id} is in two tiers`);
+    }
   }
-  const sanityIds = analyzerIds.filter((id) => !exact.has(id) && !crossCheck.has(id));
+  const sanityIds = analyzerIds.filter(
+    (id) => !exact.has(id) && !crossCheck.has(id) && !benchmark.has(id),
+  );
   for (const id of sanityIds) {
     if (!(id in INVARIANT_EXAMPLES)) {
       throw new Error(`accuracy: sanity analyzer ${id} has no invariant example`);
@@ -237,9 +234,10 @@ export function readAccuracy(): AccuracyReport {
   const recordings = manifest.fixtures.filter((fixture) => fixture.kind === "recording");
 
   const fixturesByTool = new Map<string, Set<string>>();
+  const checkedTiers = new Set(["exact", "cross-check", "benchmark"]);
   for (const fixture of generated) {
     for (const entry of fixture.analyses) {
-      if (entry.tier !== "exact" && entry.tier !== "cross-check") continue;
+      if (!checkedTiers.has(entry.tier)) continue;
       const set = fixturesByTool.get(entry.tool) ?? new Set<string>();
       set.add(fixture.name);
       fixturesByTool.set(entry.tool, set);
@@ -254,7 +252,7 @@ export function readAccuracy(): AccuracyReport {
       readRepoFile(`tests/reference/golden/${file}`),
     ) as Golden;
     for (const entry of Object.values(golden.analyses)) {
-      if (entry.tier !== "exact" && entry.tier !== "cross-check") continue;
+      if (!checkedTiers.has(entry.tier)) continue;
       checksByTool.set(entry.tool, (checksByTool.get(entry.tool) ?? 0) + entry.checks.length);
       const tolerance = toleranceByTool.get(entry.tool) ?? emptyTolerance();
       for (const check of entry.checks) growTolerance(tolerance, check);
@@ -272,7 +270,13 @@ export function readAccuracy(): AccuracyReport {
   }
 
   const analyzers: AnalyzerRow[] = analyzerIds.map((id) => {
-    const tier: Tier = exact.has(id) ? "exact" : crossCheck.has(id) ? "cross-check" : "sanity";
+    const tier: Tier = exact.has(id)
+      ? "exact"
+      : crossCheck.has(id)
+        ? "cross-check"
+        : benchmark.has(id)
+          ? "benchmark"
+          : "sanity";
     const sanity = tier === "sanity";
     return {
       id,
@@ -297,6 +301,7 @@ export function readAccuracy(): AccuracyReport {
       analyzers: analyzers.length,
       exact: analyzers.filter((row) => row.tier === "exact").length,
       crossCheck: analyzers.filter((row) => row.tier === "cross-check").length,
+      benchmark: analyzers.filter((row) => row.tier === "benchmark").length,
       sanity: analyzers.filter((row) => row.tier === "sanity").length,
       generatedFixtures: generated.length,
       recordingFixtures: recordings.length,

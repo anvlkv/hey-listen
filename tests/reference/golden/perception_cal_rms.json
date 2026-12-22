@@ -1,0 +1,1090 @@
+{
+  "fixture": "perception_cal_rms",
+  "analyses": {
+    "loudness": {
+      "tool": "loudness",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "phonometry 4.1.0 loudness_moore_glasberg / loudness_zwicker; MoSQITo 1.2.1 loudness_zwst",
+      "referenceSource": {
+        "library": "phonometry; MoSQITo",
+        "version": "phonometry 4.1.0; mosqito 1.2.1",
+        "function": "phonometry.psychoacoustics.loudness.loudness_moore_glasberg; phonometry.psychoacoustics.loudness.loudness_zwicker; mosqito.sq_metrics.loudness_zwst"
+      },
+      "checks": [
+        {
+          "summaryKey": "meanSone",
+          "value": 4.141525,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 69.030899,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "maxSone",
+          "value": 4.038699,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "summaryKey": "n5Sone",
+          "value": 4.067,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "summaryKey": "n5Phon",
+          "value": 60.005547,
+          "atol": 1.0,
+          "rtol": 0.03
+        }
+      ]
+    },
+    "loudness_window": {
+      "tool": "loudness",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "phonometry 4.1.0 loudness_moore_glasberg / loudness_zwicker; MoSQITo 1.2.1 loudness_zwst",
+      "referenceSource": {
+        "library": "phonometry; MoSQITo",
+        "version": "phonometry 4.1.0; mosqito 1.2.1",
+        "function": "phonometry.psychoacoustics.loudness.loudness_moore_glasberg; phonometry.psychoacoustics.loudness.loudness_zwicker; mosqito.sq_metrics.loudness_zwst"
+      },
+      "checks": [
+        {
+          "summaryKey": "meanSone",
+          "value": 4.141213,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 69.030899,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "maxSone",
+          "value": 4.112448,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "summaryKey": "n5Sone",
+          "value": 4.136,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "summaryKey": "n5Phon",
+          "value": 60.004411,
+          "atol": 1.0,
+          "rtol": 0.03
+        },
+        {
+          "path": "result.windowStart",
+          "value": 0.25,
+          "atol": 1e-06
+        }
+      ]
+    },
+    "specificLoudness": {
+      "tool": "specificLoudness",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "phonometry 4.1.0 loudness_moore_glasberg specific distribution (sone/Cam)",
+      "referenceSource": {
+        "library": "phonometry",
+        "version": "phonometry 4.1.0",
+        "function": "phonometry.psychoacoustics.loudness.loudness_moore_glasberg (specific distribution, sone/Cam)"
+      },
+      "checks": [
+        {
+          "path": "result.bandEdges",
+          "values": [
+            0.0,
+            28.288855,
+            60.074843,
+            95.790288,
+            135.920958,
+            181.012674,
+            231.678731,
+            288.608243,
+            352.575512,
+            424.450561,
+            505.210969,
+            595.955164,
+            697.917364,
+            812.484366,
+            941.214404,
+            1085.858344,
+            1248.383501,
+            1431.000391,
+            1636.192799,
+            1866.751565,
+            2125.812534,
+            2416.899216,
+            2743.970701,
+            3111.475514,
+            3524.412116,
+            3988.396889,
+            4509.740525,
+            5095.533858,
+            5753.744308,
+            6493.324245,
+            7324.332752,
+            8258.072439,
+            9307.243169,
+            10486.114794,
+            11810.721236,
+            13299.078568,
+            14971.430051,
+            16850.521463,
+            18961.910471,
+            21334.314235,
+            24000.0
+          ],
+          "atol": 0.5
+        },
+        {
+          "path": "result.bands",
+          "values": [
+            14.144427,
+            44.181849,
+            77.932566,
+            115.855623,
+            158.466816,
+            206.345703,
+            260.143487,
+            320.591877,
+            388.513036,
+            464.830765,
+            550.583066,
+            646.936264,
+            755.200865,
+            876.849385,
+            1013.536374,
+            1167.120923,
+            1339.691946,
+            1533.596595,
+            1751.472182,
+            1996.28205,
+            2271.355875,
+            2580.434958,
+            2927.723108,
+            3317.943815,
+            3756.404503,
+            4249.068707,
+            4802.637192,
+            5424.639083,
+            6123.534277,
+            6908.828499,
+            7791.202595,
+            8782.657804,
+            9896.678982,
+            11148.418015,
+            12554.899902,
+            14135.25431,
+            15910.975757,
+            17906.215967,
+            20148.112353,
+            22667.157118
+          ],
+          "atol": 0.5
+        },
+        {
+          "path": "result.bins",
+          "value": 40,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frames",
+          "value": 184,
+          "atol": 0.0
+        },
+        {
+          "path": "result.unit",
+          "value": "sone/Cam",
+          "atol": 0.0
+        },
+        {
+          "path": "result.model",
+          "value": "specificLoudness",
+          "atol": 0.0
+        },
+        {
+          "path": "result.normalized",
+          "value": 0,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 69.030899,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "path": "result.values[3680]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3681]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3682]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3683]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3684]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3685]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3686]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3687]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3688]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3689]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3690]",
+          "value": 1e-05,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3691]",
+          "value": 0.021356,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3692]",
+          "value": 0.17428,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3693]",
+          "value": 0.523674,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3694]",
+          "value": 0.826387,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3695]",
+          "value": 0.528525,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3696]",
+          "value": 0.273006,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3697]",
+          "value": 0.130624,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3698]",
+          "value": 0.053262,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3699]",
+          "value": 0.015683,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3700]",
+          "value": 0.001868,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3701]",
+          "value": 4.6e-05,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3702]",
+          "value": 1e-06,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3703]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3704]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3705]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3706]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3707]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3708]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3709]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3710]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3711]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3712]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3713]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3714]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3715]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3716]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3717]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3718]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        },
+        {
+          "path": "result.values[3719]",
+          "value": 0.0,
+          "atol": 0.15,
+          "rtol": 0.2
+        }
+      ]
+    },
+    "sharpness": {
+      "tool": "sharpness",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "phonometry 4.1.0 sharpness_din; MoSQITo 1.2.1 sharpness_din_st",
+      "referenceSource": {
+        "library": "phonometry; MoSQITo",
+        "version": "phonometry 4.1.0; mosqito 1.2.1",
+        "function": "phonometry.psychoacoustics.quality.sharpness_din; mosqito.sq_metrics.sharpness_din_st"
+      },
+      "checks": [
+        {
+          "summaryKey": "max",
+          "value": 1.007343,
+          "atol": 0.05,
+          "rtol": 0.05
+        },
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 69.030899,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "min",
+          "value": 1.009263,
+          "atol": 0.05,
+          "rtol": 0.05
+        }
+      ]
+    },
+    "sharpness_window": {
+      "tool": "sharpness",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "phonometry 4.1.0 sharpness_din; MoSQITo 1.2.1 sharpness_din_st",
+      "referenceSource": {
+        "library": "phonometry; MoSQITo",
+        "version": "phonometry 4.1.0; mosqito 1.2.1",
+        "function": "phonometry.psychoacoustics.quality.sharpness_din; mosqito.sq_metrics.sharpness_din_st"
+      },
+      "checks": [
+        {
+          "summaryKey": "max",
+          "value": 1.000205,
+          "atol": 0.05,
+          "rtol": 0.05
+        },
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 69.030899,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "min",
+          "value": 1.003025,
+          "atol": 0.05,
+          "rtol": 0.05
+        },
+        {
+          "path": "result.windowStart",
+          "value": 0.25,
+          "atol": 1e-06
+        }
+      ]
+    },
+    "tonality": {
+      "tool": "tonality",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "NumPy tonal-power share; phonometry 4.1.0 tone prominence / tonality_ecma; MoSQITo 1.2.1 tnr_ecma_st / pr_ecma_st",
+      "referenceSource": {
+        "library": "NumPy; phonometry; MoSQITo",
+        "version": "numpy 2.2.6; scipy 1.18.1; phonometry 4.1.0; mosqito 1.2.1",
+        "function": "NumPy MPEG-style tonal-power share; phonometry.psychoacoustics.quality.tone_to_noise_ratio; phonometry.psychoacoustics.quality.prominence_ratio; phonometry.psychoacoustics.quality.tonality_ecma; mosqito.sq_metrics.tnr_ecma_st; mosqito.sq_metrics.pr_ecma_st"
+      },
+      "checks": [
+        {
+          "path": "result.values",
+          "values": [
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718,
+            0.999718
+          ],
+          "atol": 0.2
+        },
+        {
+          "summaryKey": "max",
+          "value": 1.0,
+          "atol": 0.5
+        },
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 69.030899,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        }
+      ]
+    },
+    "masking": {
+      "tool": "masking",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "phonometry 4.1.0 ISO 226 hearing_threshold / prominence_ratio / tone_to_noise_ratio; NumPy ISO/IEC 11172-3-style masking model",
+      "referenceSource": {
+        "library": "NumPy; phonometry",
+        "version": "numpy 2.2.6; scipy 1.18.1; phonometry 4.1.0",
+        "function": "phonometry.psychoacoustics.loudness.hearing_threshold (ISO 226 contour); phonometry.psychoacoustics.quality.prominence_ratio; phonometry.psychoacoustics.quality.tone_to_noise_ratio; NumPy ISO/IEC 11172-3-style tonal/residual masking threshold"
+      },
+      "checks": [
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 69.030899,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.frames",
+          "value": 184,
+          "atol": 0.0
+        },
+        {
+          "path": "result.fftSize",
+          "value": 2048,
+          "atol": 0.0
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.spectrumDb[21]",
+          "value": -32.903121,
+          "atol": 0.5
+        },
+        {
+          "path": "result.thresholdQuietDb[21]",
+          "value": 4.527035,
+          "atol": 3.0
+        },
+        {
+          "path": "result.globalMaskDb[21]",
+          "value": 4.542032,
+          "atol": 5.0
+        },
+        {
+          "path": "result.smrDb[21]",
+          "value": -37.445153,
+          "atol": 5.0
+        },
+        {
+          "path": "result.spectrumDb[43]",
+          "value": 57.610554,
+          "atol": 0.5
+        },
+        {
+          "path": "result.thresholdQuietDb[43]",
+          "value": 2.438363,
+          "atol": 3.0
+        },
+        {
+          "path": "result.globalMaskDb[43]",
+          "value": 51.620295,
+          "atol": 5.0
+        },
+        {
+          "path": "result.smrDb[43]",
+          "value": 5.990259,
+          "atol": 5.0
+        },
+        {
+          "path": "result.spectrumDb[85]",
+          "value": -49.261038,
+          "atol": 0.5
+        },
+        {
+          "path": "result.thresholdQuietDb[85]",
+          "value": -1.247381,
+          "atol": 3.0
+        },
+        {
+          "path": "result.globalMaskDb[85]",
+          "value": 7.149898,
+          "atol": 5.0
+        },
+        {
+          "path": "result.smrDb[85]",
+          "value": -56.410937,
+          "atol": 5.0
+        },
+        {
+          "path": "result.spectrumDb[171]",
+          "value": -54.353381,
+          "atol": 0.5
+        },
+        {
+          "path": "result.thresholdQuietDb[171]",
+          "value": -5.365897,
+          "atol": 3.0
+        },
+        {
+          "path": "result.globalMaskDb[171]",
+          "value": -5.365659,
+          "atol": 5.0
+        },
+        {
+          "path": "result.smrDb[171]",
+          "value": -48.987722,
+          "atol": 5.0
+        },
+        {
+          "path": "result.maskers[0].tonal",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.maskers[0].hz",
+          "value": 1000.0,
+          "atol": 100.0
+        }
+      ]
+    },
+    "criticalBands_tone_bark": {
+      "tool": "criticalBands",
+      "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy Parseval STFT band-power integration over Zwicker Bark / Moore-Glasberg ERB scales",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Parseval-normalized STFT power integrated over Zwicker Bark / Moore-Glasberg ERB edges"
+      },
+      "checks": [
+        {
+          "path": "result.bandEdges",
+          "values": [
+            0.0,
+            105.016958,
+            211.234669,
+            320.044307,
+            432.959888,
+            551.70218,
+            678.303443,
+            815.245362,
+            965.647423,
+            1133.530069,
+            1324.18558,
+            1544.695763,
+            1804.623739,
+            2116.830963,
+            2498.11831,
+            2968.803886,
+            3549.682316,
+            4256.154683,
+            5095.781902,
+            6080.500536,
+            7255.578162,
+            8745.27737,
+            10860.487099,
+            14513.065845,
+            24000.0
+          ],
+          "atol": 0.5
+        },
+        {
+          "path": "result.bands",
+          "values": [
+            52.508479,
+            158.125813,
+            265.639488,
+            376.502098,
+            492.331034,
+            615.002811,
+            746.774402,
+            890.446392,
+            1049.588746,
+            1228.857824,
+            1434.440671,
+            1674.659751,
+            1960.727351,
+            2307.474637,
+            2733.461098,
+            3259.243101,
+            3902.9185,
+            4675.968293,
+            5588.141219,
+            6668.039349,
+            8000.427766,
+            9802.882234,
+            12686.776472,
+            19256.532923
+          ],
+          "atol": 0.5
+        },
+        {
+          "path": "result.bins",
+          "value": 24,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frames",
+          "value": 184,
+          "atol": 0.0
+        },
+        {
+          "path": "result.unit",
+          "value": "dBFS",
+          "atol": 0.0
+        },
+        {
+          "path": "result.model",
+          "value": "criticalBands",
+          "atol": 0.0
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "path": "result.values[2214]",
+          "value": -74.756893,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[2215]",
+          "value": -31.225793,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[2216]",
+          "value": -9.057306,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[2217]",
+          "value": -67.351145,
+          "atol": 0.25
+        }
+      ]
+    }
+  }
+}

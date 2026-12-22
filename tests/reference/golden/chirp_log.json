@@ -4,6 +4,13 @@
     "spectralCentroid": {
       "tool": "spectralCentroid",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (magnitude-weighted centroid)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (magnitude-weighted centroid)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -111,6 +118,13 @@
     "spectralRolloff": {
       "tool": "spectralRolloff",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (cumulative-energy rolloff)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (cumulative-energy rolloff)"
+      },
       "checks": [
         {
           "path": "result.values",

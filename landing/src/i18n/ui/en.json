@@ -256,7 +256,7 @@
   "accuracy.metaDescription": "What every Hey Listen analyzer's numbers are checked against, and how the current release is verified.",
   "accuracy.eyebrow": "Accuracy",
   "accuracy.title": "What the numbers are checked against.",
-  "accuracy.introBefore": "Every analyzer is exercised by an independent reference suite in the repository. Deterministic signals are generated, expected values are computed with NumPy, SciPy, librosa and pyloudnorm, and the real engine is run through the CLI and compared within a stored tolerance. This table is generated from that suite for version ",
+  "accuracy.introBefore": "Every analyzer is exercised by an independent reference suite in the repository. Deterministic signals are generated, expected values are computed with NumPy, SciPy, librosa and pyloudnorm, phonometry and MoSQITo, and the real engine is run through the CLI and compared within a stored tolerance. This table is generated from that suite for version ",
   "accuracy.introAfter": ".",
   "accuracy.coverageAria": "Reference coverage",
   "accuracy.summaryAnalyzers": "Analyzers",
@@ -302,5 +302,9 @@
   "accuracy.recordingsNoteBefore": "{count} hand-supplied recordings are also snapshotted as regression fixtures over 2-second windows; they pin drift rather than compare against a reference. Source data lives in ",
   "accuracy.recordingsNoteAfter": ".",
   "features.agents.imgAlt": "The built-in agent's Chat rail: a user request, a compact tool row, and the agent's answer, with the context and model controls beneath.",
-  "features.agents.caption": "Agent mode: chat inside the window, with the same tools the MCP server exposes."
+  "features.agents.caption": "Agent mode: chat inside the window, with the same tools the MCP server exposes.",
+  "accuracy.tierBenchmark": "Model benchmark",
+  "accuracy.legendBenchmark": "Compared with a third-party perceptual model (phonometry/MoSQITo); the engine's documentation disclaims conformance, so mismatches are recorded model findings.",
+  "accuracy.summaryBenchmarked": "Model benchmarks",
+  "accuracy.statusBenchmark": "Model benchmark"
 }

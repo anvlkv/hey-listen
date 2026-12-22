@@ -38,7 +38,15 @@
     "downbeats": "NumPy bar-energy heuristic",
     "loudnessIntegrated": "pyloudnorm DeMan (ITU-R BS.1770-4)",
     "loudnessMomentary": "SciPy K-weighted 400 ms blocks",
-    "loudnessRange": "SciPy K-weighted blocks + EBU R128 LRA"
+    "loudnessRange": "SciPy K-weighted blocks + EBU R128 LRA",
+    "criticalBands": "NumPy Parseval STFT band-power integration over Zwicker Bark / Moore-Glasberg ERB scales",
+    "loudness": "phonometry 4.1.0 loudness_moore_glasberg / loudness_zwicker; MoSQITo 1.2.1 loudness_zwst",
+    "specificLoudness": "phonometry 4.1.0 loudness_moore_glasberg specific distribution (sone/Cam)",
+    "sharpness": "phonometry 4.1.0 sharpness_din; MoSQITo 1.2.1 sharpness_din_st",
+    "roughness": "phonometry 4.1.0 roughness_ecma; MoSQITo 1.2.1 roughness_dw",
+    "fluctuationStrength": "phonometry 4.1.0 fluctuation_strength_ecma / Osses fluctuation_strength",
+    "tonality": "NumPy tonal-power share; phonometry 4.1.0 tone prominence / tonality_ecma; MoSQITo 1.2.1 tnr_ecma_st / pr_ecma_st",
+    "masking": "phonometry 4.1.0 ISO 226 hearing_threshold / prominence_ratio / tone_to_noise_ratio; NumPy ISO/IEC 11172-3-style masking model"
   },
   "fixtures": [
     {
@@ -4572,6 +4580,1180 @@
       ],
       "kind": "generated",
       "file": "fixtures/pulse_stereo_antiphase.wav"
+    },
+    {
+      "name": "perception_cal_documented",
+      "generator": "pure_sine",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "frequencyHz": 1000.0,
+        "amplitude": 0.5,
+        "phaseRad": 0.0,
+        "calibrationDbSpl": 66.02059936523438,
+        "targetRmsDbspl": 60.0,
+        "calibrationConvention": "documented-full-scale-sine"
+      },
+      "analyses": [
+        {
+          "id": "loudness",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 66.02059936523438
+          }
+        },
+        {
+          "id": "specificLoudness",
+          "tool": "specificLoudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 66.02059936523438
+          }
+        },
+        {
+          "id": "sharpness",
+          "tool": "sharpness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 66.02059936523438
+          }
+        },
+        {
+          "id": "tonality",
+          "tool": "tonality",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 66.02059936523438
+          }
+        },
+        {
+          "id": "masking",
+          "tool": "masking",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 66.02059936523438
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_cal_documented.wav"
+    },
+    {
+      "name": "perception_cal_rms",
+      "generator": "pure_sine",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "frequencyHz": 1000.0,
+        "amplitude": 0.5,
+        "phaseRad": 0.0,
+        "calibrationDbSpl": 69.03089904785156,
+        "targetRmsDbspl": 60.0,
+        "calibrationConvention": "standard-rms"
+      },
+      "analyses": [
+        {
+          "id": "loudness",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "loudness_window",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          },
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          }
+        },
+        {
+          "id": "specificLoudness",
+          "tool": "specificLoudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "sharpness",
+          "tool": "sharpness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "sharpness_window",
+          "tool": "sharpness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          },
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          }
+        },
+        {
+          "id": "tonality",
+          "tool": "tonality",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "masking",
+          "tool": "masking",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "criticalBands_tone_bark",
+          "tool": "criticalBands",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "scale": 0.0
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_cal_rms.wav"
+    },
+    {
+      "name": "perception_tone_250",
+      "generator": "pure_sine",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "frequencyHz": 250.0,
+        "amplitude": 0.5,
+        "phaseRad": 0.0,
+        "calibrationDbSpl": 69.03089904785156,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "loudness",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "sharpness",
+          "tool": "sharpness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_tone_250.wav"
+    },
+    {
+      "name": "perception_tone_500",
+      "generator": "pure_sine",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "frequencyHz": 500.0,
+        "amplitude": 0.5,
+        "phaseRad": 0.0,
+        "calibrationDbSpl": 69.03089904785156,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "loudness",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "sharpness",
+          "tool": "sharpness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_tone_500.wav"
+    },
+    {
+      "name": "perception_tone_4k",
+      "generator": "pure_sine",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "frequencyHz": 4000.0,
+        "amplitude": 0.5,
+        "phaseRad": 0.0,
+        "calibrationDbSpl": 69.03089904785156,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "loudness",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "sharpness",
+          "tool": "sharpness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_tone_4k.wav"
+    },
+    {
+      "name": "perception_tone_8k",
+      "generator": "pure_sine",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "frequencyHz": 8000.0,
+        "amplitude": 0.5,
+        "phaseRad": 0.0,
+        "calibrationDbSpl": 69.03089904785156,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "loudness",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "sharpness",
+          "tool": "sharpness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_tone_8k.wav"
+    },
+    {
+      "name": "perception_am_70hz",
+      "generator": "am_tone",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "carrierHz": 1000.0,
+        "modRateHz": 70.0,
+        "depth": 1.0,
+        "amplitude": 0.5,
+        "calibrationDbSpl": 67.26998901367188,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "roughness",
+          "tool": "roughness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 67.26998901367188
+          }
+        },
+        {
+          "id": "roughness_window",
+          "tool": "roughness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 67.26998901367188
+          },
+          "window": {
+            "start": 0.5,
+            "end": 1.5
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_am_70hz.wav"
+    },
+    {
+      "name": "perception_am_70hz_d50",
+      "generator": "am_tone",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "carrierHz": 1000.0,
+        "modRateHz": 70.0,
+        "depth": 0.5,
+        "amplitude": 0.5,
+        "calibrationDbSpl": 68.51937103271484,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "roughness",
+          "tool": "roughness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 68.51937103271484
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_am_70hz_d50.wav"
+    },
+    {
+      "name": "perception_am_30hz",
+      "generator": "am_tone",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "carrierHz": 1000.0,
+        "modRateHz": 30.0,
+        "depth": 1.0,
+        "amplitude": 0.5,
+        "calibrationDbSpl": 67.26998901367188,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "roughness",
+          "tool": "roughness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 67.26998901367188
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_am_30hz.wav"
+    },
+    {
+      "name": "perception_am_4hz",
+      "generator": "am_tone",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "carrierHz": 1000.0,
+        "modRateHz": 4.0,
+        "depth": 1.0,
+        "amplitude": 0.5,
+        "calibrationDbSpl": 67.26998901367188,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "fluctuationStrength",
+          "tool": "fluctuationStrength",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 67.26998901367188
+          }
+        },
+        {
+          "id": "fluctuationStrength_window",
+          "tool": "fluctuationStrength",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 67.26998901367188
+          },
+          "window": {
+            "start": 0.5,
+            "end": 1.5
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_am_4hz.wav"
+    },
+    {
+      "name": "perception_am_8hz",
+      "generator": "am_tone",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "carrierHz": 1000.0,
+        "modRateHz": 8.0,
+        "depth": 1.0,
+        "amplitude": 0.5,
+        "calibrationDbSpl": 67.26998901367188,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "fluctuationStrength",
+          "tool": "fluctuationStrength",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 67.26998901367188
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_am_8hz.wav"
+    },
+    {
+      "name": "perception_two_tone",
+      "generator": "two_tone",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 1.0,
+      "parameters": {
+        "tones": [
+          {
+            "frequencyHz": 1000.0,
+            "amplitude": 0.5,
+            "phaseRad": 0.0
+          },
+          {
+            "frequencyHz": 1200.0,
+            "amplitude": 0.005,
+            "phaseRad": 0.0
+          }
+        ],
+        "calibrationDbSpl": 69.03089904785156,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "masking",
+          "tool": "masking",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "tonality",
+          "tool": "tonality",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_two_tone.wav"
+    },
+    {
+      "name": "perception_noise_white",
+      "generator": "white_noise",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 1.0,
+      "seed": 1234,
+      "parameters": {
+        "seed": 1234,
+        "amplitude": 0.3,
+        "calibrationDbSpl": 73.4678726196289,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "masking",
+          "tool": "masking",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 73.4678726196289
+          }
+        },
+        {
+          "id": "tonality",
+          "tool": "tonality",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 73.4678726196289
+          }
+        },
+        {
+          "id": "loudness",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 73.4678726196289
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_noise_white.wav"
+    },
+    {
+      "name": "perception_noise_band",
+      "generator": "band_noise",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 1.0,
+      "seed": 4321,
+      "parameters": {
+        "seed": 4321,
+        "lowHz": 300.0,
+        "highHz": 3000.0,
+        "amplitude": 0.3,
+        "calibrationDbSpl": 73.4678726196289,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "masking",
+          "tool": "masking",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 73.4678726196289
+          }
+        },
+        {
+          "id": "tonality",
+          "tool": "tonality",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 73.4678726196289
+          }
+        },
+        {
+          "id": "loudness",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 73.4678726196289
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_noise_band.wav"
+    },
+    {
+      "name": "perception_harmonic",
+      "generator": "harmonic_mixture",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 1.0,
+      "parameters": {
+        "fundamentalHz": 220.0,
+        "amplitude": 0.4,
+        "partials": [
+          {
+            "harmonic": 1,
+            "amplitudeRatio": 1.0
+          },
+          {
+            "harmonic": 2,
+            "amplitudeRatio": 0.5
+          },
+          {
+            "harmonic": 3,
+            "amplitudeRatio": 0.25
+          },
+          {
+            "harmonic": 4,
+            "amplitudeRatio": 0.125
+          },
+          {
+            "harmonic": 5,
+            "amplitudeRatio": 0.0625
+          }
+        ],
+        "calibrationDbSpl": 69.03089904785156,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "criticalBands_bark",
+          "tool": "criticalBands",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "scale": 0.0
+          }
+        },
+        {
+          "id": "criticalBands_erb",
+          "tool": "criticalBands",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "scale": 1.0
+          }
+        },
+        {
+          "id": "tonality",
+          "tool": "tonality",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "loudness",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_harmonic.wav"
+    },
+    {
+      "name": "perception_burst",
+      "generator": "tone_burst",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "carrierHz": 1000.0,
+        "amplitude": 0.5,
+        "startSecs": 0.5,
+        "endSecs": 1.5,
+        "calibrationDbSpl": 69.03089904785156,
+        "targetRmsDbspl": 60.0
+      },
+      "analyses": [
+        {
+          "id": "loudness_burst",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          },
+          "window": {
+            "start": 0.5,
+            "end": 1.5
+          }
+        },
+        {
+          "id": "sharpness_burst",
+          "tool": "sharpness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          },
+          "window": {
+            "start": 0.5,
+            "end": 1.5
+          }
+        },
+        {
+          "id": "tonality_burst",
+          "tool": "tonality",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          },
+          "window": {
+            "start": 0.5,
+            "end": 1.5
+          }
+        },
+        {
+          "id": "masking_burst",
+          "tool": "masking",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          },
+          "window": {
+            "start": 0.5,
+            "end": 1.5
+          }
+        },
+        {
+          "id": "tonality_context",
+          "tool": "tonality",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156
+          },
+          "window": {
+            "start": 0.25,
+            "end": 1.75
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/perception_burst.wav"
     },
     {
       "name": "recording_bird",

@@ -70,44 +70,56 @@ kept where they are and referenced by path.
 | M47.C | The comparison harness (CLI driver, envelope parse, tolerance check) |
 | M47.D | CI wiring: a `pytest` gate, a `maid` alias, golden regeneration + diff |
 
-The reference suite requires **Python >=3.12** (the floor of `phonometry`, planned for
-M50.D) and NumPy 2 / SciPy 1.14 — the versions the libraries below build against.
+The reference suite requires **Python >=3.12** (the floor of `phonometry`) and
+NumPy 2 / SciPy 1.14 — the versions the libraries below build against.
 `numba` is capped below 0.62 so `uv` resolves llvmlite 0.44, the last release with a
 macOS x86_64 wheel for the Intel reference machine.
 
 Licences, recorded per library rather than restated as a policy: `numpy`/`scipy` (BSD),
 `librosa` (ISC), `pyloudnorm` (MIT), `soundfile` (BSD), `jsonschema` (MIT), and for the
-**golden-generation dependency group** (M50.D) `phonometry` (MIT) and `MoSQITo`
-(Apache-2.0). The design note therefore no longer claims a
-BSD/MIT/ISC-only dependency set. No GPL/LGPL dependency (Essentia, aubio) is needed:
-the tier-3 perceptual models have no validated reference anywhere, so there is nothing
-for those to license.
+**golden-generation dependency group** (M50.D) `phonometry` (MIT **AND**
+LicenseRef-EASA-ANP — phonometry 4.1.0 declares `MIT AND LicenseRef-EASA-ANP` and ships
+the EASA notice beside LICENSE), `MoSQITo` (Apache-2.0), and `matplotlib` (Matplotlib
+licence; pinned because MoSQITo 1.2.1 imports matplotlib unconditionally in its
+`roughness_ecma` module although it does not declare it as a dependency). The design
+note therefore no longer claims a BSD/MIT/ISC-only dependency set. No GPL/LGPL dependency
+(Essentia, aubio) is needed. The golden group pins `phonometry==4.1.0`,
+`mosqito==1.2.1`, and `matplotlib==3.10.7`; the normal pytest run still compares against
+the committed golden JSON.
 
 ## Analyzer tiers
 
 Every analyzer in `AnalyzerId` is assigned exactly one tier. The assignment lives in a
-single Python module (`tests/reference/harness/tiers.py`) as two explicit sets — **exact** and
-**cross-check** — with everything else defaulting to **sanity**; a test reads the live
-inventory (`hey-listen-cli analyzers`) and fails unless every id is covered by exactly one
-tier, so a new tool that no one tiered is caught rather than silently left untested.
+single Python module (`tests/reference/harness/tiers.py`) as three disjoint explicit sets
+— **exact**, **cross-check** and **benchmark** — with everything else defaulting to
+**sanity**; a test reads the live inventory (`hey-listen-cli analyzers`) and fails unless
+every id is covered by exactly one tier, so a new tool that no one tiered is caught
+rather than silently left untested.
 
 - **Exact** (analytic; assert equality within a small numeric epsilon):
   `waveform`, `levels` (peak/rms from the samples), `spectrum` (peak bin, the DC bin's
   0 dBFS), `zeroCrossingRate` (an exact count), `spatial` (mid/side/correlation are
   computable from `(L,R)` directly).
-- **Cross-check** (same params into `librosa`/`pyloudnorm`; tolerant comparison):
+- **Cross-check** (same params into `librosa`/`pyloudnorm`/NumPy; tolerant comparison):
   the spectral series (`frameRms`, `spectralCentroid`/`flux`/`rolloff`/`flatness`/
   `bandwidth`/`entropy`/`crest`), the matrices (`melSpectrogram`, `mfcc`, `chromagram`,
   `spectralContrast`), the pitch detectors (`pitchPyin`/`pitchYin`/`pitchAutocorr`), the
-  rhythm tools (`tempo`, `onsets`, `downbeats`), and the loudness tools
-  (`loudnessIntegrated`/`momentary`/`range`).
+  rhythm tools (`tempo`, `onsets`, `downbeats`), the loudness tools
+  (`loudnessIntegrated`/`momentary`/`range`), and (M50.D) `criticalBands` (independent
+  NumPy Parseval STFT band-power integration on standard Bark/ERB scales).
+- **Benchmark** (third-party perceptual models; `referenceKind` =
+  `"model-benchmark"` in the golden entry): `loudness`, `specificLoudness`, `sharpness`,
+  `roughness`, `fluctuationStrength`, `tonality`, `masking`. Their `about()` texts
+  explicitly disclaim conformance (ISO 532-2/DIN 45692/ECMA-418-2/Osses/MPEG-style), so
+  the golden compares their numbers against phonometry/MoSQITo/independent models with a
+  predeclared tolerance and records divergence as a structured finding — never relabels a
+  custom model as conformant because a library exists. `tests/test_benchmark.py` mirrors
+  `test_cross_check.py` and xfails `KNOWN_FINDINGS` keys; `tests/test_perception.py`
+  carries the pure-tone/band-sum/calibration/ordering invariants.
 - **Sanity** (custom models; assert invariants, never a number): `harmonicRatio`,
-  `modulation`, `noteMetrics`, `criticalBands`, `loudness`, `specificLoudness`,
-  `sharpness`, `roughness`, `fluctuationStrength`, `masking`, `tonality`. These are the
-  tools whose `about()` text explicitly labels them "not validated" — inventing a
-  reference for them would contradict the product's own honesty. Their tests assert
-  finiteness, ordering (e.g. a high-frequency tone scores sharper than a low one), and
-  that a pure tone vs. noise moves the value in the documented direction.
+  `modulation`, `noteMetrics`, `rawSamples`. These are the tools whose `about()` text
+  explicitly labels them "not validated"; their tests assert finiteness, ordering, and
+  direction in the documented sense.
 
 ## M47.A — Fixture generation
 
@@ -278,6 +290,55 @@ fixture, compares its duplicated per-channel filter/resample path with the norma
 conditioning path on dual-mono signals, checks frame times and the known L/R delay at
 zero/non-zero windows and target rates, and asserts mono rejection in the CLI path. No
 new engine discrepancies were found; F-2…F-7 remain open and xfailed.
+
+## Perception benchmark suite (M50.D)
+
+Dependencies and provenance. `phonometry==4.1.0`, `mosqito==1.2.1` and
+`matplotlib==3.10.7` live in the `golden` dependency group (normal `pytest` never
+imports them; the CI golden-regeneration job syncs `--group golden`). Every golden
+entry carries `referenceKind` (`standard-cross-check`, `model-benchmark` or
+`regression-snapshot`), `reference` (the manifest's `REFERENCE_SOURCE` string) and
+`referenceSource` (`library`, `version`, `function`), emitted from
+`generators/provenance.py`; no third-party WAVs are vendored — the libraries run on our
+own deterministic fixtures. `phonometry` declares `MIT AND LicenseRef-EASA-ANP`,
+MoSQITo Apache-2.0, matplotlib its own licence, and `tests/reference/README.md` records
+the same set.
+
+Reference mapping. `criticalBands` uses independent NumPy Parseval power integrated over
+Zwicker Bark / Moore-Glasberg ERB edges (the documented partition with the 24/40 cap)
+plus containing-band and band-sum invariants. `loudness` compares phonometry Moore–
+Glasberg (`loudness_moore_glasberg`, ISO 532-2), Zwicker (`loudness_zwicker`, ISO 532-1)
+and MoSQITo `loudness_zwst` on sone/phon; `specificLoudness` integrates phonometry MG
+`specific` (sone/Cam) over the ERB bands; `sharpness` compares phonometry `sharpness_din`
+(DIN 45692) and MoSQITo `sharpness_din_st`; `roughness` compares phonometry
+`roughness_ecma` (ECMA-418-2) and MoSQITo `roughness_dw` (Daniel–Weber);
+`fluctuationStrength` compares phonometry `fluctuation_strength_ecma` and its Osses
+`fluctuation_strength` (MoSQITo 1.2.1 ships no fluctuation-strength model); `tonality`
+uses an independent MPEG-style tonal-power share plus phonometry tone
+prominence/`tonality_ecma` and MoSQITo `tnr_ecma_st`/`pr_ecma_st` for the tonal-vs-noise
+classification; `masking` compares the phonometry ISO 226 threshold-in-quiet contour and
+an independent NumPy ISO/IEC 11172-3-style tonal/residual masking model.
+
+Calibration and fixtures. `generators/perception_fixtures.py` starts with the deliberate
+calibration pair `perception_cal_documented` (calibration set as the documented "dB SPL
+of a full-scale sine") and `perception_cal_rms` (calibration set under the standard RMS
+reading, digital RMS 1.0 = calibration), both 1 kHz amp 0.5 at nominal 60 dB SPL. The
+physical reference uses standard RMS dB SPL (`standard_pa` multiplies by
+`20e-6 * 10^(cal/20)`), never the engine's `20 log10(amplitude) + calibration`. Fixtures
+add 250/500/4/8 kHz tones at equal level, AM tones at 70 Hz (depth 1.0/0.5), 30 Hz, 4 Hz
+and 8 Hz, a 1 kHz+1.2 kHz two-tone masking pair, white and band-limited noise, a harmonic
+mixture, and a tone burst with silence before/after; zero and non-zero windows
+(`0.25–0.75`, `0.5–1.5`, `0.25–1.75`) exercise rebasing. Every fixture records its
+`calibrationDbSpl`, target RMS level and signal parameters in `manifest.json`.
+
+Findings. `FINDINGS.md` records the calibration convention (F-8: 3.01 dB — the engine's
+model level is `20 log10(component amplitude)+calibration` while `frameSplDb` is standard
+RMS; masking's amplitude path adds a further 1.76 dB Hann bin difference), loudness /
+specific-loudness model divergence (F-9), sharpness custom weighting (F-10), roughness
+rate/depth response (F-11), fluctuation-strength rate/window response (F-12), masking
+spectrum/masker model (F-13), and tonality's main-lobe prominence off-by-one on
+transient/noise frames (F-14). Every mismatch stays xfailed with the independent expected
+value; no tolerance was tuned from engine output and no engine numerics were changed.
 
 ## M47.D — CI wiring
 

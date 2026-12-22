@@ -1,0 +1,566 @@
+{
+  "fixture": "perception_harmonic",
+  "analyses": {
+    "criticalBands_bark": {
+      "tool": "criticalBands",
+      "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy Parseval STFT band-power integration over Zwicker Bark / Moore-Glasberg ERB scales",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Parseval-normalized STFT power integrated over Zwicker Bark / Moore-Glasberg ERB edges"
+      },
+      "checks": [
+        {
+          "path": "result.bandEdges",
+          "values": [
+            0.0,
+            105.016958,
+            211.234669,
+            320.044307,
+            432.959888,
+            551.70218,
+            678.303443,
+            815.245362,
+            965.647423,
+            1133.530069,
+            1324.18558,
+            1544.695763,
+            1804.623739,
+            2116.830963,
+            2498.11831,
+            2968.803886,
+            3549.682316,
+            4256.154683,
+            5095.781902,
+            6080.500536,
+            7255.578162,
+            8745.27737,
+            10860.487099,
+            14513.065845,
+            24000.0
+          ],
+          "atol": 0.5
+        },
+        {
+          "path": "result.bands",
+          "values": [
+            52.508479,
+            158.125813,
+            265.639488,
+            376.502098,
+            492.331034,
+            615.002811,
+            746.774402,
+            890.446392,
+            1049.588746,
+            1228.857824,
+            1434.440671,
+            1674.659751,
+            1960.727351,
+            2307.474637,
+            2733.461098,
+            3259.243101,
+            3902.9185,
+            4675.968293,
+            5588.141219,
+            6668.039349,
+            8000.427766,
+            9802.882234,
+            12686.776472,
+            19256.532923
+          ],
+          "atol": 0.5
+        },
+        {
+          "path": "result.bins",
+          "value": 24,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "path": "result.unit",
+          "value": "dBFS",
+          "atol": 0.0
+        },
+        {
+          "path": "result.model",
+          "value": "criticalBands",
+          "atol": 0.0
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "path": "result.values[1080]",
+          "value": -63.718737,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1081]",
+          "value": -13.29495,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1082]",
+          "value": -14.792379,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1083]",
+          "value": -22.205648,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1084]",
+          "value": -18.543964,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1085]",
+          "value": -24.302434,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1086]",
+          "value": -28.904573,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1087]",
+          "value": -29.031132,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1088]",
+          "value": -35.051382,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1089]",
+          "value": -76.686418,
+          "atol": 0.25
+        }
+      ]
+    },
+    "criticalBands_erb": {
+      "tool": "criticalBands",
+      "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy Parseval STFT band-power integration over Zwicker Bark / Moore-Glasberg ERB scales",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Parseval-normalized STFT power integrated over Zwicker Bark / Moore-Glasberg ERB edges"
+      },
+      "checks": [
+        {
+          "path": "result.bandEdges",
+          "values": [
+            0.0,
+            28.288855,
+            60.074843,
+            95.790288,
+            135.920958,
+            181.012674,
+            231.678731,
+            288.608243,
+            352.575512,
+            424.450561,
+            505.210969,
+            595.955164,
+            697.917364,
+            812.484366,
+            941.214404,
+            1085.858344,
+            1248.383501,
+            1431.000391,
+            1636.192799,
+            1866.751565,
+            2125.812534,
+            2416.899216,
+            2743.970701,
+            3111.475514,
+            3524.412116,
+            3988.396889,
+            4509.740525,
+            5095.533858,
+            5753.744308,
+            6493.324245,
+            7324.332752,
+            8258.072439,
+            9307.243169,
+            10486.114794,
+            11810.721236,
+            13299.078568,
+            14971.430051,
+            16850.521463,
+            18961.910471,
+            21334.314235,
+            24000.0
+          ],
+          "atol": 0.5
+        },
+        {
+          "path": "result.bands",
+          "values": [
+            14.144427,
+            44.181849,
+            77.932566,
+            115.855623,
+            158.466816,
+            206.345703,
+            260.143487,
+            320.591877,
+            388.513036,
+            464.830765,
+            550.583066,
+            646.936264,
+            755.200865,
+            876.849385,
+            1013.536374,
+            1167.120923,
+            1339.691946,
+            1533.596595,
+            1751.472182,
+            1996.28205,
+            2271.355875,
+            2580.434958,
+            2927.723108,
+            3317.943815,
+            3756.404503,
+            4249.068707,
+            4802.637192,
+            5424.639083,
+            6123.534277,
+            6908.828499,
+            7791.202595,
+            8782.657804,
+            9896.678982,
+            11148.418015,
+            12554.899902,
+            14135.25431,
+            15910.975757,
+            17906.215967,
+            20148.112353,
+            22667.157118
+          ],
+          "atol": 0.5
+        },
+        {
+          "path": "result.bins",
+          "value": 40,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "path": "result.unit",
+          "value": "dBFS",
+          "atol": 0.0
+        },
+        {
+          "path": "result.model",
+          "value": "criticalBands",
+          "atol": 0.0
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "path": "result.values[1800]",
+          "value": -73.338391,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1801]",
+          "value": -73.151499,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1802]",
+          "value": -64.815115,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1803]",
+          "value": -61.061802,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1804]",
+          "value": -43.778803,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1805]",
+          "value": -13.298909,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1806]",
+          "value": -14.792694,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1807]",
+          "value": -54.947887,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1808]",
+          "value": -22.206223,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1809]",
+          "value": -18.544204,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1810]",
+          "value": -60.273198,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1811]",
+          "value": -23.014111,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1812]",
+          "value": -53.583127,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1813]",
+          "value": -29.031338,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1814]",
+          "value": -41.989014,
+          "atol": 0.25
+        },
+        {
+          "path": "result.values[1815]",
+          "value": -36.03219,
+          "atol": 0.25
+        }
+      ]
+    },
+    "tonality": {
+      "tool": "tonality",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "NumPy tonal-power share; phonometry 4.1.0 tone prominence / tonality_ecma; MoSQITo 1.2.1 tnr_ecma_st / pr_ecma_st",
+      "referenceSource": {
+        "library": "NumPy; phonometry; MoSQITo",
+        "version": "numpy 2.2.6; scipy 1.18.1; phonometry 4.1.0; mosqito 1.2.1",
+        "function": "NumPy MPEG-style tonal-power share; phonometry.psychoacoustics.quality.tone_to_noise_ratio; phonometry.psychoacoustics.quality.prominence_ratio; phonometry.psychoacoustics.quality.tonality_ecma; mosqito.sq_metrics.tnr_ecma_st; mosqito.sq_metrics.pr_ecma_st"
+      },
+      "checks": [
+        {
+          "path": "result.values",
+          "values": [
+            0.999703,
+            0.999675,
+            0.999712,
+            0.999698,
+            0.999677,
+            0.999715,
+            0.999693,
+            0.99968,
+            0.999717,
+            0.999687,
+            0.999684,
+            0.999718,
+            0.999683,
+            0.999689,
+            0.999717,
+            0.999679,
+            0.999694,
+            0.999715,
+            0.999676,
+            0.999699,
+            0.999711,
+            0.999675,
+            0.999704,
+            0.999707,
+            0.999675,
+            0.999709,
+            0.999702,
+            0.999676,
+            0.999713,
+            0.999696,
+            0.999678,
+            0.999716,
+            0.999691,
+            0.999681,
+            0.999718,
+            0.999686,
+            0.999685,
+            0.999718,
+            0.999682,
+            0.99969,
+            0.999716,
+            0.999678,
+            0.999696,
+            0.999714,
+            0.999676,
+            0.999701,
+            0.99971,
+            0.999675,
+            0.999706,
+            0.999705,
+            0.999675,
+            0.999711,
+            0.9997,
+            0.999676,
+            0.999714,
+            0.999694,
+            0.999679,
+            0.999717,
+            0.999689,
+            0.999682,
+            0.999718,
+            0.999684,
+            0.999687,
+            0.999717,
+            0.99968,
+            0.999692,
+            0.999715,
+            0.999677,
+            0.999697,
+            0.999712,
+            0.999675,
+            0.999703,
+            0.999708,
+            0.999675,
+            0.999708,
+            0.999703,
+            0.999675,
+            0.999712,
+            0.999698,
+            0.999677,
+            0.999715,
+            0.999693,
+            0.99968,
+            0.999717,
+            0.999687,
+            0.999684,
+            0.999718,
+            0.999683,
+            0.999689,
+            0.999717
+          ],
+          "atol": 0.2
+        },
+        {
+          "summaryKey": "max",
+          "value": 1.0,
+          "atol": 0.5
+        },
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 69.030899,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        }
+      ]
+    },
+    "loudness": {
+      "tool": "loudness",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "phonometry 4.1.0 loudness_moore_glasberg / loudness_zwicker; MoSQITo 1.2.1 loudness_zwst",
+      "referenceSource": {
+        "library": "phonometry; MoSQITo",
+        "version": "phonometry 4.1.0; mosqito 1.2.1",
+        "function": "phonometry.psychoacoustics.loudness.loudness_moore_glasberg; phonometry.psychoacoustics.loudness.loudness_zwicker; mosqito.sq_metrics.loudness_zwst"
+      },
+      "checks": [
+        {
+          "summaryKey": "meanSone",
+          "value": 5.635383,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 69.030899,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "maxSone",
+          "value": 4.951462,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "summaryKey": "n5Sone",
+          "value": 4.887,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "summaryKey": "n5Phon",
+          "value": 64.644448,
+          "atol": 1.0,
+          "rtol": 0.03
+        }
+      ]
+    }
+  }
+}

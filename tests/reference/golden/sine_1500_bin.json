@@ -4,6 +4,13 @@
     "spectrum": {
       "tool": "spectrum",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (FFT bins)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (FFT bins)"
+      },
       "checks": [
         {
           "path": "result.fftSize",
@@ -78,6 +85,13 @@
     "spectrogram": {
       "tool": "spectrogram",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (STFT magnitude, dB)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (STFT magnitude, dB)"
+      },
       "checks": [
         {
           "path": "result.fftSize",

@@ -4,6 +4,13 @@
     "downbeats": {
       "tool": "downbeats",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy bar-energy heuristic",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy bar-energy heuristic"
+      },
       "checks": [
         {
           "summaryKey": "bpm",
@@ -52,6 +59,13 @@
     "downbeats_window": {
       "tool": "downbeats",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy bar-energy heuristic",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy bar-energy heuristic"
+      },
       "checks": [
         {
           "summaryKey": "bpm",

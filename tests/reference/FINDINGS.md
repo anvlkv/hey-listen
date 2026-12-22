@@ -80,6 +80,92 @@ the landing Accuracy page only lists open findings.
 | Predeclared tolerance | 25 % relative + 0.05 absolute |
 | Suspected area | The 4 Hz modulation envelope/filter warm-up state starts at the slice origin; the shifted window starts mid-silence with a silent envelope rather than the full-window pre-roll |
 
+### F-8 — Perception calibration adds 3.01 dB (component amplitude instead of standard RMS dB SPL)
+
+| | |
+| --- | --- |
+| Analyzer | `loudness` |
+| Also affects | `specificLoudness`, `masking`; the same calibration convention reaches `sharpness`, `roughness`, `fluctuationStrength` |
+| Fixture & window | `perception_cal_documented` and `perception_cal_rms`, full window (and `loudness_window` on `perception_cal_rms`) |
+| Reference library + version | phonometry 4.1.0 (`loudness_moore_glasberg`, `loudness_zwicker`, `sharpness_din`, `roughness_ecma`, `fluctuation_strength_ecma`, `hearing_threshold`); MoSQITo 1.2.1 (`loudness_zwst`, `sharpness_din_st`, `roughness_dw`); NumPy Parseval STFT |
+| Expected | Standard RMS dB SPL (digital RMS 1.0 maps to `calibrationDbSpl`): 1 kHz amp 0.5 with calibration 69.0309 is 60.005 dB SPL; `perception_cal_rms` `loudness` meanSone 4.1415, n5Phon 60.006; `masking` 1 kHz bin 57.611 dB SPL; `specificLoudness` band 3694 = 0.826 sone/Cam; `perception_cal_documented` meanSone 3.3838, n5Phon 56.994 |
+| Actual | Model levels are `20 log10(component amplitude) + calibration` (a full-scale sine's RMS is `1/sqrt(2)` FS): `loudness` meanSone 5.7347, n5Phon 65.197 (while the result's own `frameSplDb` median is 59.994 dB SPL, the correct standard RMS); `masking` 1 kHz bin 62.384 dB SPL (+4.773 dB = 3.01 dB calibration + 1.76 dB Hann amplitude-vs-power bin normalization); `specificLoudness` band 3694 = 1.579 sone/Cam; `perception_cal_documented` meanSone 4.6985, n5Phon 62.322 |
+| Predeclared tolerance | loudness atol 0.25 sone / rtol 15 %, phon atol 1.0 / rtol 3 %; masking spectrum atol 0.5 dB; specific atol 0.15 / rtol 20 % |
+| Suspected area | `audio/analysis/tools/loudness.rs::frame_levels` (`20·log10(magnitude) + calibration` on the coherent-gain amplitude STFT), `tools/masking.rs` spectrum power from the amplitude path (10·log10(mean magnitude²) + calibration), and the same `calibrationDbSpl` option feeding `sharpness`/`roughness`/`fluctuationStrength`; the documented option is "dB SPL of a full-scale sine", so the peak-vs-RMS convention (3.01 dB) is ambiguous and `frameSplDb` already uses standard RMS. `tonality`'s dimensionless `H` cancels a common offset as its `about()` says (the transient/floor prominence issue is F-14); `sharpness` at 1 kHz also stays inside tolerance while its level-dependent weighting inherits the convention. |
+
+### F-9 — Loudness and specific loudness diverge from Moore–Glasberg/Zwicker models
+
+| | |
+| --- | --- |
+| Analyzer | `loudness` |
+| Also affects | `specificLoudness` on the calibration fixtures |
+| Fixture & window | `perception_tone_250`/`_500`/`_4k`/`_8k`, `perception_noise_white`/`_band`, `perception_harmonic`, `perception_burst` (`loudness_burst`); `perception_cal_rms` `specificLoudness` |
+| Reference library + version | phonometry 4.1.0 `loudness_moore_glasberg` (ISO 532-2), `loudness_zwicker` (ISO 532-1); MoSQITo 1.2.1 `loudness_zwst` |
+| Expected | e.g. 250 Hz meanSone 2.401, 500 Hz 3.565, 4 kHz 6.857, 8 kHz mean 2.034 (max 3.371), white noise 8.132, band noise 9.566, harmonic 5.635; specific band 3694 = 0.826 sone/Cam |
+| Actual | 250 Hz 3.540, 500 Hz 5.014, 4 kHz 9.442, 8 kHz mean 2.846 (max 2.846), white noise 11.089, band noise 12.723, harmonic 7.808; specific band 3694 = 1.579 sone/Cam |
+| Predeclared tolerance | sone atol 0.25 / rtol 15 %; phon atol 1.0 / rtol 3 %; specific atol 0.15 / rtol 20 % |
+| Suspected area | Engine's stationary Moore–Glasberg approximation (`psychoacoustics/loudness.rs`, its own excitation/compression/binaural sum) vs phonometry's MG/Zwicker; the `about()` text already disclaims ISO 532-2 conformance, so this is recorded as a model benchmark, not excused |
+
+### F-10 — Sharpness custom weighting diverges from DIN 45692 across frequency
+
+| | |
+| --- | --- |
+| Analyzer | `sharpness` |
+| Fixture & window | `perception_tone_250`, `_500`, `_4k`, `_8k` full window |
+| Reference library + version | phonometry 4.1.0 `sharpness_din` (DIN 45692); MoSQITo 1.2.1 `sharpness_din_st` |
+| Expected | 250 Hz 0.3697, 500 Hz 0.6340, 4 kHz 2.819, 8 kHz 6.463 acum |
+| Actual | 250 Hz 0.3042, 500 Hz 0.5719, 4 kHz 2.631, 8 kHz 6.041 acum (1 kHz calibration fixture passes near 1 acum) |
+| Predeclared tolerance | atol 0.05 acum / rtol 5 % |
+| Suspected area | `tools/sharpness.rs`: `K_ACUM = 0.11`, Bark weighting `g(z)` with knee 15.8 Bark and the engine's own specific-loudness distribution; the `about()` text disclaims DIN 45692 conformance |
+
+### F-11 — Roughness custom band-envelope model disagrees on depth and modulation-rate response
+
+| | |
+| --- | --- |
+| Analyzer | `roughness` |
+| Fixture & window | `perception_am_70hz_d50` (50 % depth) and `perception_am_30hz` full window (70 Hz 100 % depth passes) |
+| Reference library + version | phonometry 4.1.0 `roughness_ecma` (ECMA-418-2); MoSQITo 1.2.1 `roughness_dw` (Daniel–Weber) |
+| Expected | 50 % depth max 0.4785 asper; 30 Hz max 0.4557 asper |
+| Actual | 50 % depth 0.6676 asper; 30 Hz 0.2092 asper |
+| Predeclared tolerance | atol 0.15 asper / rtol 25 % (covers ECMA vs Daniel–Weber agreement) |
+| Suspected area | `psychoacoustics/modulation` roughness weighting/level taper (`g(z)`, 70 Hz modulation filter, adjacent-band discount); the `about()` text disclaims ECMA-418-2 and Daniel–Weber conformance |
+
+### F-12 — Fluctuation strength custom model disagrees on rate and nonzero-window response
+
+| | |
+| --- | --- |
+| Analyzer | `fluctuationStrength` |
+| Fixture & window | `perception_am_4hz` `fluctuationStrength_window` (0.5–1.5 s) and `perception_am_8hz` full window (4 Hz full passes) |
+| Reference library + version | phonometry 4.1.0 `fluctuation_strength_ecma` (ECMA-418-2) and `fluctuation_strength` (Osses) |
+| Expected | 4 Hz window max 0.6851 vacil; 8 Hz max 0.7878 vacil |
+| Actual | 4 Hz window max 1.4158 vacil; 8 Hz max 0.1685 vacil |
+| Predeclared tolerance | atol 0.15 vacil / rtol 40 % (covers ECMA vs Osses ~35 % disagreement) |
+| Suspected area | Same custom band-envelope pipeline with 4 Hz weighting; window-dependent settling/decimation (F-7 shares the warm-up root) and rate response; `about()` disclaims Osses–García–Kohlrausch output |
+
+### F-13 — Masking spectrum normalization and masker model diverge from ISO/IEC 11172-3 reference
+
+| | |
+| --- | --- |
+| Analyzer | `masking` |
+| Fixture & window | `perception_two_tone`, `perception_noise_white`, `perception_noise_band` full; `perception_burst` `masking_burst` (0.5–1.5 s) |
+| Reference library + version | phonometry 4.1.0 `hearing_threshold` (ISO 226 contour); independent NumPy ISO/IEC 11172-3-style tonal/residual masking model |
+| Expected | two-tone `globalMaskDb[85]` 7.150 dB SPL, `smrDb[171]` −53.572; white-noise `spectrumDb[43]` 20.360 dB SPL; band-noise `spectrumDb[43]` 31.136; burst `spectrumDb[43]` 57.611 |
+| Actual | two-tone `globalMaskDb[85]` 13.935, `smrDb[171]` −47.619 (6.8 / 6.0 dB high); white-noise `spectrumDb[43]` 25.134; band-noise 35.909; burst 62.384 (all ≈ +4.77 dB: F-8 calibration + Hann bin normalization) |
+| Predeclared tolerance | spectrum atol 0.5 dB; global mask/SMR atol 5 dB; threshold in quiet atol 3 dB (passes) |
+| Suspected area | `tools/masking.rs` amplitude-path averaged power (10·log10(mean component magnitude²) + calibration) and `psychoacoustics/masking.rs` tonal/residual detection, masking index and spreading; the engine's model is codec-style and disclaims universal detection |
+
+### F-14 — Tonality tonal-power share differs on transient/marginal frames
+
+| | |
+| --- | --- |
+| Analyzer | `tonality` |
+| Fixture & window | `perception_burst` `tonality_context` (0.25–1.75 s, frames straddling the burst edges) and `perception_noise_band` full window (frame 76) |
+| Reference library + version | independent NumPy MPEG-style tonal-power share; phonometry 4.1.0 `tone_to_noise_ratio`/`prominence_ratio`/`tonality_ecma` and MoSQITo 1.2.1 `tnr_ecma_st`/`pr_ecma_st` for the tonal classification |
+| Expected | burst context frames 21/115 = 0.797/0.913; band-noise frame 76 = 0.208 |
+| Actual | burst context frames 21/115 = 0.0/0.0; band-noise frame 76 = 0.0 (full steady-tone/noise frames pass) |
+| Predeclared tolerance | atol 0.20 on the 0–1 share |
+| Suspected area | `psychoacoustics/masking.rs`: the main-lobe sum claims ±2 bins (`MAIN_LOBE_BINS`) but the prominence neighbourhood excludes only `abs_diff < 2` (±1 bin), so a partial-burst frame's own ±2-bin leakage blocks tonal peak detection; the engine's `H` is a documented custom 0–1 ratio, not a standard tonality |
+
 ## Resolved
 
 ### F-1 — `loudnessIntegrated` applies the −0.691 LU offset twice
