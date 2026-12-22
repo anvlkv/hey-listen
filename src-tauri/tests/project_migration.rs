@@ -1,6 +1,6 @@
 //! A **real** version-1 project file migrates on load, and a save writes version 2.
 //!
-//! `e2e/fixtures/v1.heyl` was written by a 0.5.x build (header version 1, one embedded
+//! `tests/e2e/fixtures/v1.heyl` was written by a 0.5.x build (header version 1, one embedded
 //! stereo source, a saved setup/layout, an empty `RESULTS`). It is the fixture the
 //! migration chain exists for: the loader must bring it forward unchanged, and the app
 //! must be able to save it as `VERSION`.
@@ -12,10 +12,10 @@ use hey_listen_lib::project::{
     read_project, write_project, DroppedSection, LoadedProject, SaveProject, VERSION,
 };
 
-/// The committed version-1 fixture (`e2e/fixtures/v1.heyl`).
+/// The committed version-1 fixture (`tests/e2e/fixtures/v1.heyl`).
 const FIXTURE: &[u8] = include_bytes!(concat!(
     env!("CARGO_MANIFEST_DIR"),
-    "/../e2e/fixtures/v1.heyl"
+    "/../tests/e2e/fixtures/v1.heyl"
 ));
 
 fn load() -> LoadedProject {

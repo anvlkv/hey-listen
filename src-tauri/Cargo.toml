@@ -40,6 +40,12 @@ rhai = { version = "1", features = ["grain", "sync"] }
 # CSV file reads) stays off so a script cannot reach the filesystem through it.
 rhai-sci = { version = "0.4", default-features = false, features = ["nalgebra"] }
 rhai-rand = "0.2"
+# The built-in agent loop (M49.C): an in-process Rig agent over the reworked tool surface.
+# `audio` carries the `ToolResultContent::audio` block `listen` returns (M49.E).
+# rig 0.44 needs Rust 1.95+.
+rig = { version = "0.44.0", features = ["audio"] }
+# Async stream consumption + cancellation for the agent loop (M49.D).
+futures = "0.3"
 
 [package]
 name = "hey-listen"
@@ -70,10 +76,12 @@ crate-type = ["rlib"]
 # every byte, so `test_support` is compiled on request as well as under `cfg(test)`.
 [features]
 test-support = []
-# E2E build only: the embedded WebDriver server (`tauri-plugin-wdio-webdriver`) and IPC
-# mocking (`tauri-plugin-wdio`). Never in a shipped build — `npm run build:e2e` passes this
-# feature together with `tauri.e2e.conf.json`, whose inline capability enables the plugins.
-e2e = ["dep:tauri-plugin-wdio", "dep:tauri-plugin-wdio-webdriver"]
+# E2E build only: the embedded WebDriver server (`tauri-plugin-wdio-webdriver`), IPC
+# mocking (`tauri-plugin-wdio`), and Rig's scripted mock completion model
+# (`rig/test-utils`, driven by the `e2e-mock` sentinel in `agent/model_mock.rs`). Never in a
+# shipped build — `npm run build:e2e` passes this feature together with
+# `tauri.e2e.conf.json`, whose inline capability enables the plugins.
+e2e = ["dep:tauri-plugin-wdio", "dep:tauri-plugin-wdio-webdriver", "rig/test-utils"]
 
 [dependencies]
 tauri = { version = "2", features = [] }
@@ -122,6 +130,13 @@ fluent = "0.17"
 unic-langid = "0.9"
 once_cell = "1"
 sys-locale = "0.3"
+rig.workspace = true
+futures.workspace = true
+tauri-plugin-stronghold = "2.4.0"
+
+[dev-dependencies]
+# Offline, deterministic agent-loop tests with MockCompletionModel (M49.D).
+rig = { workspace = true, features = ["test-utils"] }
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
@@ -172,6 +187,11 @@ opt-level = 3
 opt-level = 3
 
 [profile.dev.package.oxifft]
+opt-level = 3
+
+# Stronghold's Argon2 password derivation (M49.C): the `scrypt` crate under it is
+# unusably slow unoptimized, so the vault would stall the UI thread. Optimize it in dev.
+[profile.dev.package.scrypt]
 opt-level = 3
 
 # The graph DSP engine (`render_frames` / `SynthSession`): a serial per-sample

@@ -33,7 +33,7 @@ Behaviour changes and bug fixes must add or update the automated tests that cove
 - vitest suites in `src/tests/` for frontend logic and pure helpers;
 - Rust tests in `src-tauri/` for the core;
 - the reference suite in `tests/reference/` for audio analysis maths;
-- an E2E spec in `e2e/specs/` for behaviour visible in the UI.
+- an E2E spec in `tests/e2e/specs/` for behaviour visible in the UI.
 
 See the [manual's contributing chapter](docs/manual/en/013_contributing.md) for the exact
 command to run for each kind of change. CI runs all of these suites on every pull

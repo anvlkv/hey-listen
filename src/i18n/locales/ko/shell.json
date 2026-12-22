@@ -12,7 +12,8 @@
     "graphs": "그래프",
     "sources": "출처",
     "export": "내보내기",
-    "matches": "{{count}} 매칭"
+    "matches": "{{count}} 매칭",
+    "chat": "채팅"
   },
   "sidebar": {
     "searchPlaceholder": "검색 분석기…",

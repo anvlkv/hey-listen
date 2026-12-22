@@ -17,8 +17,8 @@ use tauri::ipc::Channel;
 use tauri::WebviewWindow;
 
 use crate::audio::analysis::{
-    self, AnalysisError, AnalysisPhase, AnalysisProgress, ResultSummary, Shape, SharedParams,
-    ToolOptions,
+    self, AnalysisError, AnalysisPhase, AnalysisProgress, PointSelection, ResultSummary, Shape,
+    SharedParams, ToolOptions,
 };
 use crate::audio::analyzers::AnalyzerId;
 use crate::state::window_state;
@@ -42,6 +42,10 @@ pub struct AnalysisRequest {
     #[serde(default)]
     #[ts(optional)]
     pub max_points: Option<usize>,
+    /// How `max_points` picks kept points (default `poi`).
+    #[serde(default)]
+    #[ts(optional)]
+    pub max_points_mode: Option<PointSelection>,
     /// Spell a uniform `times` axis as `{ start, hop, length }` instead of an array.
     /// The analyzer tabs leave this false (they read the arrays); MCP/CLI callers can
     /// opt in to cut a full result's payload.
@@ -112,6 +116,7 @@ pub async fn run_analysis(
         options,
         shape,
         max_points,
+        max_points_mode,
         compact_axis,
         request_id,
     } = request;
@@ -143,7 +148,14 @@ pub async fn run_analysis(
         } else {
             analysis::Axis::Array
         };
-        let result = analysis::shape_result_with(&result, shape, max_points, axis);
+        let result = analysis::shape_result_with_selection(
+            &result,
+            shape,
+            max_points,
+            axis,
+            max_points_mode.unwrap_or_default(),
+            analysis::DEFAULT_PREVIEW_RECORDS,
+        );
         Ok(AnalysisResponse {
             summary,
             result,
@@ -165,9 +177,9 @@ pub fn cancel_analysis(window: WebviewWindow, request_id: u64) {
 
 /// Removes the run's cancel token when the blocking task ends, so the registry cannot
 /// leak an entry (success, error, cancellation, or a panic inside the tool).
-struct FinishOnDrop<'a> {
-    state: &'a crate::state::WindowState,
-    request_id: u64,
+pub(crate) struct FinishOnDrop<'a> {
+    pub(crate) state: &'a crate::state::WindowState,
+    pub(crate) request_id: u64,
 }
 
 impl Drop for FinishOnDrop<'_> {

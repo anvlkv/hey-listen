@@ -17,7 +17,7 @@
 //! The per-session transport (handshake, bounded line reader, session cap) lives in
 //! [`session`].
 
-mod session;
+pub(crate) mod session;
 
 use std::net::{TcpListener, TcpStream};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -28,7 +28,10 @@ use serde_json::{json, Value};
 use tauri::{AppHandle, Emitter, Manager, Runtime};
 
 use crate::mcp::dispatch::HeadlessSession;
+use crate::mcp::route::{self, Host};
 use crate::mcp::settings::McpController;
+use crate::mcp::tools::McpTool;
+use crate::mcp::Backend;
 use crate::state::WindowRegistry;
 
 use super::{Pending, ACK_TIMEOUT, REQUEST_EVENT, RESPONSE_TIMEOUT};
@@ -52,6 +55,21 @@ pub fn accept_loop<R: Runtime>(
     listener: TcpListener,
     shutdown: Arc<AtomicBool>,
 ) {
+    accept_loop_with(app, listener, shutdown, |app, stream| {
+        serve(app.clone(), stream)
+    });
+}
+
+/// [`accept_loop`] with an explicit per-connection handler, so both the main MCP
+/// endpoint and the co-op endpoint share the accept, readiness and session-cap logic.
+pub(crate) fn accept_loop_with<R: Runtime, F>(
+    app: AppHandle<R>,
+    listener: TcpListener,
+    shutdown: Arc<AtomicBool>,
+    serve_fn: F,
+) where
+    F: Fn(&AppHandle<R>, TcpStream) -> std::io::Result<()> + Copy + Send + 'static,
+{
     // Guard the assumption below: a non-blocking listener would turn this into a spin.
     if let Err(err) = listener.set_nonblocking(false) {
         log::warn!("MCP server unavailable (could not go blocking): {err}");
@@ -84,7 +102,7 @@ pub fn accept_loop<R: Runtime>(
             .name("mcp-conn".into())
             .spawn(move || {
                 let _permit = permit;
-                if let Err(err) = serve(app, stream) {
+                if let Err(err) = serve_fn(&app, stream) {
                     log::debug!("MCP connection ended: {err}");
                 }
             });
@@ -97,11 +115,21 @@ fn serve<R: Runtime>(app: AppHandle<R>, stream: TcpStream) -> std::io::Result<()
     // it drives a private headless copy and never touches the user's loaded project.
     // Follow ON keeps the current behaviour: forward each call to the focused window.
     if app.state::<McpController>().follow() {
-        let mut dispatch = |tool: &str, arguments: Value| dispatch(&app, tool, arguments);
+        let mut dispatch = |tool: &str, arguments: Value| {
+            route::dispatch(Host::App(&app), tool, arguments, Backend::LiveVisible, None)
+        };
         session::serve(&stream, &mut dispatch)
     } else {
         let mut headless = HeadlessSession::default();
-        let mut dispatch = |tool: &str, arguments: Value| headless.dispatch(tool, arguments);
+        let mut dispatch = |tool: &str, arguments: Value| {
+            route::dispatch(
+                Host::Headless(&mut headless),
+                tool,
+                arguments,
+                Backend::Detached,
+                None,
+            )
+        };
         session::serve(&stream, &mut dispatch)
     }
 }
@@ -115,21 +143,27 @@ const NOT_READY: &str = "the project window is still starting up — try again i
 /// optional `target` (a label from `list_projects`) selecting which project window
 /// to drive. The target is stripped from the arguments before forwarding (the
 /// frontend handlers do not know about it) and passed alongside as `target`.
-fn dispatch<R: Runtime>(
+pub(super) fn forward<R: Runtime>(
     app: &AppHandle<R>,
     tool: &str,
     mut arguments: Value,
+    backend: Backend,
+    target: Option<&str>,
 ) -> Result<Value, String> {
     // The server owns the window inventory, so it answers `list_projects` directly.
-    if tool == "list_projects" {
+    if tool == McpTool::ListProjects.as_ref() {
         return Ok(json!({ "projects": list_projects(app) }));
     }
 
-    // An optional `target` picks a project window other than the focused one.
-    let requested = arguments
-        .get("target")
-        .and_then(Value::as_str)
-        .map(str::to_string);
+    // An explicit target (the agent's "this" project) wins; otherwise the optional
+    // `target` argument picks a project window other than the focused one.
+    let requested = match target {
+        Some(label) => Some(label.to_string()),
+        None => arguments
+            .get("target")
+            .and_then(Value::as_str)
+            .map(str::to_string),
+    };
     if let Some(object) = arguments.as_object_mut() {
         object.remove("target");
     }
@@ -148,7 +182,13 @@ fn dispatch<R: Runtime>(
     // Clean the waiter up on every early return: a failed emit or a timeout must not
     // leave an entry behind until a late reply arrives (audit P2 #8).
     let _waiter = pending.waiter(call.id);
-    let payload = json!({ "id": call.id, "tool": tool, "arguments": arguments, "target": label });
+    let payload = json!({
+        "id": call.id,
+        "tool": tool,
+        "arguments": arguments,
+        "target": label,
+        "backend": backend,
+    });
     app.emit_to(&label, REQUEST_EVENT, payload)
         .map_err(|err| format!("could not reach the project window: {err}"))?;
 
@@ -205,7 +245,7 @@ fn with_server_info(tool: &str, result: Value) -> Value {
 /// The project window a tool call should drive by default: the focused window's
 /// **root** project window (a focused popout resolves to the project that owns it),
 /// else any live project window.
-fn target_label<R: Runtime>(app: &AppHandle<R>) -> Option<String> {
+pub(crate) fn target_label<R: Runtime>(app: &AppHandle<R>) -> Option<String> {
     let registry = app.state::<WindowRegistry>();
     let live: Vec<String> = app.webview_windows().keys().cloned().collect();
 
@@ -224,17 +264,29 @@ fn target_label<R: Runtime>(app: &AppHandle<R>) -> Option<String> {
 ///
 /// A popout label resolves to its owning project window (a tool call never lands in
 /// a single-tool popout). Unknown labels fail with a hint to call `list_projects`.
-fn resolve_target<R: Runtime>(app: &AppHandle<R>, requested: &str) -> Result<String, String> {
+pub(crate) fn resolve_target<R: Runtime>(
+    app: &AppHandle<R>,
+    requested: &str,
+) -> Result<String, String> {
     let registry = app.state::<WindowRegistry>();
     let live: Vec<String> = app.webview_windows().keys().cloned().collect();
     let root = registry.root_label(requested);
     if live.iter().any(|label| label == &root) {
-        Ok(root)
-    } else {
-        Err(format!(
-            "no project window '{requested}' — call list_projects for the labels"
-        ))
+        return Ok(root);
     }
+    // A display name is accepted too, so the co-op tool can name a project naturally.
+    for project in list_projects(app) {
+        let name = project.get("name").and_then(Value::as_str);
+        let label = project.get("label").and_then(Value::as_str);
+        if name == Some(requested) {
+            if let Some(label) = label {
+                return Ok(label.to_string());
+            }
+        }
+    }
+    Err(format!(
+        "no project window '{requested}' — call list_projects for the labels"
+    ))
 }
 
 /// Every project window in the process: one entry per **project** (a popout is a view

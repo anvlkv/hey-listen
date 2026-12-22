@@ -4,13 +4,14 @@
 
 use serde_json::{json, Value};
 
-use super::schema::{tool, ToolClass};
+use super::id::McpTool;
+use super::schema::{analyzer_id, nullable_analyzer_id, storage_modes, tool, ToolClass};
 
 /// The project-file and annotation tools.
 pub(super) fn tools() -> Vec<Value> {
     vec![
         tool(
-            "save_project",
+            McpTool::SaveProject,
             "Save project",
             ToolClass::SAVE,
             "Save the project. With `path`, saves there (creating its parent folders); \
@@ -44,7 +45,7 @@ pub(super) fn tools() -> Vec<Value> {
                     },
                     "storage": {
                         "type": "string",
-                        "enum": ["embedded", "linked", "liveLink"],
+                        "enum": storage_modes(),
                         "description": "How the file persists the audio. `linked` keeps the source path and the loader decodes it again; a synth or capture cannot be linked.",
                     },
                 },
@@ -52,7 +53,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "open_project",
+            McpTool::OpenProject,
             "Open project",
             ToolClass::REPLACE,
             "Open a .heyl project file, replacing the current project. Works headless too \
@@ -66,7 +67,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "open_project_window",
+            McpTool::OpenProjectWindow,
             "Open project window",
             ToolClass::WINDOW,
             "Open a **new project window** at a project file (`.heyl`), leaving the current \
@@ -85,7 +86,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "new_project",
+            McpTool::NewProject,
             "New project",
             ToolClass::REPLACE,
             "Start a fresh project (drops the source, graphs, setup, and Workbench tabs). \
@@ -93,7 +94,7 @@ pub(super) fn tools() -> Vec<Value> {
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
         tool(
-            "list_projects",
+            McpTool::ListProjects,
             "List projects",
             ToolClass::OBSERVE,
             "List every open project window (label, display name, focused) so you can pass a \
@@ -102,7 +103,7 @@ pub(super) fn tools() -> Vec<Value> {
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
         tool(
-            "list_annotations",
+            McpTool::ListAnnotations,
             "List annotations",
             ToolClass::OBSERVE,
             "List every annotation in the project (stored as `Annotation`). By default each is a \
@@ -120,7 +121,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "get_annotation",
+            McpTool::GetAnnotation,
             "Get annotation",
             ToolClass::OBSERVE,
             "Read one annotation by `id`.",
@@ -132,7 +133,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "create_annotation",
+            McpTool::CreateAnnotation,
             "Create annotation",
             ToolClass::ANNOTATION_WRITE,
             "Create an annotation anchored at `time` (source seconds), optionally a `range` \
@@ -149,7 +150,7 @@ pub(super) fn tools() -> Vec<Value> {
                         "properties": { "startSecs": { "type": "number" }, "endSecs": { "type": "number" } },
                         "additionalProperties": false,
                     },
-                    "tool": { "type": "string", "description": "An analyzer id the annotation hangs off (default: a Timeline annotation)." },
+                    "tool": analyzer_id("An analyzer id the annotation hangs off (default: a Timeline annotation)."),
                     "title": { "type": "string" },
                     "body": { "type": "string", "description": "Markdown body." },
                 },
@@ -158,7 +159,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "update_annotation",
+            McpTool::UpdateAnnotation,
             "Update annotation",
             ToolClass::ANNOTATION_WRITE,
             "Patch an annotation by `id`: `title` / `body` / `time` / `range` / `tool`. Pass \
@@ -172,7 +173,7 @@ pub(super) fn tools() -> Vec<Value> {
                     "body": { "type": "string" },
                     "time": { "type": "number" },
                     "range": { "type": ["object", "null"] },
-                    "tool": { "type": ["string", "null"] },
+                    "tool": nullable_analyzer_id("An analyzer id the annotation hangs off, or null for a Timeline annotation."),
                     "recomputeValues": { "type": "boolean" },
                 },
                 "required": ["id"],
@@ -180,7 +181,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "delete_annotation",
+            McpTool::DeleteAnnotation,
             "Delete annotation",
             ToolClass::ANNOTATION_DELETE,
             "Remove an annotation by `id`. App-only.",
@@ -192,7 +193,7 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "set_selected_annotation",
+            McpTool::SetSelectedAnnotation,
             "Select annotation",
             ToolClass::SETTINGS,
             "Select one annotation (`id`) or clear the selection (`null`). The wire name keeps \

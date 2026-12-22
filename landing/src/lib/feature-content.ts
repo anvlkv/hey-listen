@@ -67,7 +67,11 @@ function cards(
 }
 
 export function sourceCards(locale: AppLocale): DeckCard[] {
-  return cards(locale, "cards", SOURCE_CARDS);
+  // The rail's own background, so the contained capture shows no frame edge.
+  return cards(locale, "cards", SOURCE_CARDS).map((card) => ({
+    ...card,
+    background: "#241338",
+  }));
 }
 
 /** The two export surfaces: the window's audio and the analysis result. */

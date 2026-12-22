@@ -2,7 +2,7 @@ import type { DockviewApi } from "dockview";
 
 /**
  * Stamp `data-testid="tab.<panelId>"` on each dockview tab, so the E2E suite can address
- * an individual Workbench tab (`e2e/support/selectors.ts` → `tab(id)`).
+ * an individual Workbench tab (`tests/e2e/support/selectors.ts` → `tab(id)`).
  *
  * Dockview gives tabs no stable hook of their own, so each `.dv-tab` is matched to its
  * panel by title. A panel whose title changes at runtime (a compare tab gains its two

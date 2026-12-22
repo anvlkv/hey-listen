@@ -53,13 +53,21 @@ pub fn take_window_open_path(window: WebviewWindow) -> Option<String> {
 }
 
 /// Create a project window that opens `path` once its frontend is ready; returns its label.
-pub(crate) fn open_project_window_at(app: &AppHandle, path: String) -> Result<String, String> {
+///
+/// `focus` is the view-following gate (M49.B): a silent-live call opens the window
+/// without stealing focus.
+pub(crate) fn open_project_window_at(
+    app: &AppHandle,
+    path: String,
+    focus: bool,
+) -> Result<String, String> {
     let label = next_label("project");
     app.state::<PendingWindowPaths>().put(&label, path);
     let built = WebviewWindowBuilder::new(app, &label, WebviewUrl::App("index.html".into()))
         .title("Hey Listen")
         .inner_size(1280.0, 800.0)
         .min_inner_size(960.0, 600.0)
+        .focused(focus)
         .build();
     if let Err(err) = built {
         app.state::<PendingWindowPaths>().remove(&label);
@@ -72,11 +80,16 @@ pub(crate) fn open_project_window_at(app: &AppHandle, path: String) -> Result<St
 ///
 /// A window that already shows the file is raised instead of duplicated, and the
 /// label is returned so an MCP caller can `target` it (or pass it as `with` to
-/// `compare_analysis`).
+/// `compare_analysis`). `focus: false` (the silent-live gate, M49.B) opens or reuses
+/// the window **without** raising it or taking focus.
 #[tauri::command]
-pub async fn open_project_window_at_path(app: AppHandle, path: String) -> Result<Value, String> {
+pub async fn open_project_window_at_path(
+    app: AppHandle,
+    path: String,
+    focus: Option<bool>,
+) -> Result<Value, String> {
     validate_project_file(&path)?;
-    let (label, reused) = open_file_window(&app, &path)?;
+    let (label, reused) = open_file_window_with(&app, &path, focus.unwrap_or(true))?;
     Ok(json!({ "label": label, "path": path, "reused": reused }))
 }
 
@@ -85,11 +98,23 @@ pub async fn open_project_window_at_path(app: AppHandle, path: String) -> Result
 /// Returns the window label and whether an existing window was reused. Callers that
 /// accept an arbitrary path validate it first.
 pub(crate) fn open_file_window(app: &AppHandle, path: &str) -> Result<(String, bool), String> {
+    open_file_window_with(app, path, true)
+}
+
+/// [`open_file_window`] with the view-following gate: `focus: false` reuses an existing
+/// window without raising it and creates a new one without taking focus.
+pub(crate) fn open_file_window_with(
+    app: &AppHandle,
+    path: &str,
+    focus: bool,
+) -> Result<(String, bool), String> {
     if let Some(existing) = project_window_showing(app, path) {
-        raise(&existing);
+        if focus {
+            raise(&existing);
+        }
         return Ok((existing.label().to_string(), true));
     }
-    open_project_window_at(app, path.to_string()).map(|label| (label, false))
+    open_project_window_at(app, path.to_string(), focus).map(|label| (label, false))
 }
 
 /// A project window opens only an existing `.heyl` file (case-insensitive extension).

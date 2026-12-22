@@ -1,7 +1,7 @@
 ---
 slug: 005-analyzers
 locale: ko
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -69,6 +69,7 @@ run_analysis   { tool: "spectrum", includeData: true, maxPoints: 256 }
 - `display: false`은 새 탭을 열지 않고 계산합니다; `transient: true`은 호출의 창, 매개변수 및 옵션이 프로젝트에 영향을 미치지 않음을 의미합니다.
 - `channels: [0, 1]`은 출력 채널당 한 번씩 동일한 도구를 실행하며, 이를 통해 단일 호출로 다중 출력 필터의 각 대역을 비교할 수 있습니다.
 - `noteMetrics.bounds`은 간결한 응답에서도 감지된 모든 음표 구간을 제공하므로, 세그먼트 분할 시 전체 배열이 필요하지 않습니다.
+- 생략된 응답의 기본값은 `maxPointsMode: "poi"`입니다(주목할 점): 종단점, 각 열의 최소값과 최대값, 두드러진 피크와 골, 급격한 전환, 그리고 행렬이나 스펙트로그램에서 가장 풍부한 프레임과 가장 단조로운 프레임은 유지되며, 나머지 할당량은 가장 큰 간격에 분배됩니다. 균일한 간격을 원할 경우 `"uniform"`을 지정하십시오.
 
 ## 명령줄에서
 

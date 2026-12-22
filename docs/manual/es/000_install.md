@@ -1,7 +1,7 @@
 ---
 slug: 000-install
 locale: es
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -65,4 +65,4 @@ La aplicación de escritorio es uno de los tres binarios; los otros dos se inclu
 
 ## Con un agente
 
-La instalación no requiere ninguna llamada a MCP, pero una vez abierta la aplicación, un agente se encarga de gestionarla. Active MCP en la ventana emergente del agente y, a continuación, asigne el agente a la aplicación; [Cómo gestionar el motor de análisis](audio-analysis/SKILL.md) aborda los dos entornos (aplicación en tiempo real o sin interfaz gráfica) y explica por dónde empezar.
+La instalación no requiere ninguna llamada a MCP, pero, una vez abierta la aplicación, un agente se encarga de su funcionamiento. Abra **AI** en la barra de herramientas y seleccione **MCP** para asignar un agente externo a la aplicación, o seleccione **Agent** para chatear con el agente integrado ([016](016_agent.md)); en [Cómo manejar el motor de análisis](audio-analysis/SKILL.md) se describen las dos modalidades de uso (aplicación en tiempo real o sin interfaz gráfica) y por dónde empezar.

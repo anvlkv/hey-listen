@@ -11,8 +11,11 @@ use hey_listen_lib::project::{
     VERSION,
 };
 
-/// The committed **version-1** project (`e2e/fixtures/v1.heyl`), written by a 0.5.x build.
-const LEGACY_V1: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../e2e/fixtures/v1.heyl");
+/// The committed **version-1** project (`tests/e2e/fixtures/v1.heyl`), written by a 0.5.x build.
+const LEGACY_V1: &str = concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/../../tests/e2e/fixtures/v1.heyl"
+);
 
 fn temp(name: &str) -> String {
     std::env::temp_dir()

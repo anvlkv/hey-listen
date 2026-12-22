@@ -1,0 +1,321 @@
+/* --- Chat rail (Sidebar content, M49.F follow-up) ------------------------- */
+
+.agent-chat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.agent-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.agent-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-running {
+  flex: none;
+  font-size: 0.625rem;
+  color: var(--accent);
+}
+
+.agent-header-actions {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+.agent-error {
+  flex: none;
+  margin: 6px 10px;
+  padding: 6px 8px;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--danger);
+  overflow-wrap: anywhere;
+  background: var(--panel-3);
+  border: 1px solid var(--border-2);
+  border-radius: 4px;
+}
+
+.agent-chat-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.agent-chat-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.agent-entry {
+  min-width: 0;
+}
+
+/* Messages: no box, larger type, side alignment says who is speaking. */
+.agent-msg {
+  max-width: 88%;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--fg);
+  background: transparent;
+  border: none;
+}
+
+.agent-msg-user {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.agent-msg-assistant {
+  align-self: flex-start;
+  text-align: left;
+}
+
+.agent-msg-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.agent-msg-error {
+  padding: 5px 7px;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: var(--danger);
+  overflow-wrap: anywhere;
+  background: var(--panel-3);
+  border: 1px solid var(--border-2);
+  border-radius: 4px;
+}
+
+.agent-notice {
+  font-size: 0.6875rem;
+  font-style: italic;
+  color: var(--fg-muted);
+}
+
+/* Collapsed, compact reasoning block. */
+.agent-reasoning {
+  padding: 2px 6px;
+  font-size: 0.625rem;
+  line-height: 1.35;
+  color: var(--fg-muted);
+  background: var(--panel-3);
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+}
+
+.agent-reasoning summary {
+  cursor: pointer;
+}
+
+.agent-reasoning-body {
+  margin-top: 3px;
+  color: var(--fg-dim);
+  white-space: pre-wrap;
+}
+
+/* Tool calls: one dense row with the raw result on expand. */
+.agent-tool {
+  min-width: 0;
+  font-size: 0.625rem;
+  background: var(--panel-3);
+  border: 1px solid var(--border-soft);
+  border-radius: 4px;
+}
+
+.agent-tool-error {
+  border-color: var(--border-2);
+}
+
+.agent-tool-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px 6px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.agent-tool-row::-webkit-details-marker {
+  display: none;
+}
+
+.agent-tool-row::before {
+  content: "▸";
+  flex: none;
+  font-size: 0.5rem;
+  color: var(--fg-faint);
+}
+
+.agent-tool-details[open] > .agent-tool-row::before {
+  content: "▾";
+}
+
+.agent-tool-icon {
+  flex: none;
+  font-size: 0.5625rem;
+  color: var(--fg-faint);
+}
+
+.agent-tool-name {
+  flex: none;
+  max-width: 42%;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 600;
+  color: var(--fg);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-tool-args {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.5625rem;
+  color: var(--fg-faint);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-tool-pending,
+.agent-tool-status {
+  flex: none;
+  margin-left: auto;
+  font-size: 0.5625rem;
+  color: var(--fg-faint);
+}
+
+.agent-tool-status {
+  color: var(--accent-2);
+}
+
+.agent-tool-status[data-ok="false"] {
+  color: var(--danger);
+}
+
+.agent-tool-result {
+  max-height: 160px;
+  margin: 0;
+  padding: 4px 6px 5px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.5625rem;
+  line-height: 1.4;
+  color: var(--fg-dim);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--border-soft);
+}
+
+.agent-analyzer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 4px 4px;
+  padding: 4px 5px;
+  background: var(--panel-2);
+  border-radius: 3px;
+}
+
+/* Compact chart thumbnail rendered by the shared analyzer charts. */
+.agent-analyzer-chart {
+  height: 96px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.agent-analyzer-chart.is-scalar {
+  height: auto;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+.agent-analyzer-chart > *,
+.agent-analyzer-chart .analyzer-chart {
+  height: 100%;
+  min-height: 0;
+}
+
+.agent-analyzer-chart.is-scalar > *,
+.agent-analyzer-chart.is-scalar .analyzer-chart {
+  height: auto;
+}
+
+.agent-analyzer-chart .analyzer-plot {
+  padding: 0;
+}
+
+.agent-analyzer-chart .readout-cards {
+  gap: 4px;
+  padding: 4px;
+}
+
+.agent-analyzer-chart .readout-card {
+  padding: 2px 4px;
+  font-size: 0.625rem;
+}
+
+.agent-analyzer-summary {
+  overflow: hidden;
+  font-size: 0.625rem;
+  color: var(--fg-dim);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.agent-empty {
+  padding: 14px 6px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.agent-empty p {
+  margin: 0 0 6px;
+}
+
+.agent-empty p:last-child {
+  margin-bottom: 0;
+}
+
+.agent-empty-title {
+  margin-bottom: 4px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.agent-usage {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 4px 10px;
+  font-size: 0.625rem;
+  color: var(--fg-faint);
+  font-variant-numeric: tabular-nums;
+  border-top: 1px solid var(--border-soft);
+}

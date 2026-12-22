@@ -54,6 +54,11 @@ const DEBOUNCE_MS = 200;
  */
 let nextRequestId = 1;
 
+/** Allocate the next transient run token (`cancel_analysis` matches it). */
+export function nextAnalysisRequestId(): number {
+  return nextRequestId++;
+}
+
 /** One in-flight run's streamed stage (D-21): the phase and how far it has got, 0…1. */
 interface RunProgress {
   phase: AnalysisPhase;
@@ -173,7 +178,7 @@ export function createAnalysis<T>(tool: AnalyzerId): AnalysisHandle<T> {
     }
 
     const token = ++generation;
-    const requestId = nextRequestId++;
+    const requestId = nextAnalysisRequestId();
     inFlight = requestId;
     const log = startRun(
       "analysis",

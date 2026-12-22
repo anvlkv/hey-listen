@@ -1,13 +1,13 @@
 ---
 slug: 012-tutorial
 locale: es
-sourceCommit: 323fbd2
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
 # 012 — Realice un análisis de principio a fin
 
-**En resumen.** Cada uno de los capítulos aborda una zona de la ventana. Este capítulo los ordena: una grabación, una pregunta, una pasada —describa de qué se trata el sonido, delimite la parte relevante, caracterícela, compruebe el bucle con más de una herramienta, anote las pruebas, escuche, compare y extraiga los datos—.
+**En resumen.** Cada uno de los capítulos aborda una zona de la ventana. Este capítulo los ordena de la siguiente manera: una grabación, una pregunta, una pasada —describa de qué se trata el sonido, delimite la parte relevante, caracterícela, compruebe el bucle con más de una herramienta, anote las pruebas, escuche, compare y extraiga los datos—.
 
 Se trata de la versión escrita del vídeo de cuatro minutos anterior, y cada pantalla que aparece en él se ha grabado desde la aplicación. Siga estos pasos en el proyecto de ejemplo y los números de una imagen coincidirán con los de la siguiente.
 
@@ -25,7 +25,7 @@ Cinco pasos, que se repiten hasta que se responda a la pregunta:
 | **Comprobar** | ¿Coinciden dos lecturas independientes? | una segunda herramienta y, a continuación, su oído |
 | **Mantenga** | ¿Qué quiero poder mostrar más adelante? | anotaciones, el proyecto, una exportación |
 
-Un análisis no es un proceso lineal: una comprobación que falla le devuelve a definir una ventana diferente, y una definición que no puede defender le devuelve a plantear una pregunta más concreta.
+Un análisis no es un proceso lineal: una comprobación que falla le hace volver atrás para enmarcar una ventana diferente, y un encuadre que no puede defender le hace volver atrás para plantear una pregunta más concreta.
 
 ## 1. Describa de qué sonido se trata
 
@@ -35,7 +35,7 @@ Dos factores determinan el significado del resto de los números. La frecuencia 
 
 ## 2. Plantee la pregunta
 
-La línea de tiempo contiene la grabación completa; la franja sombreada es la **ventana de análisis**, y es la única parte que cualquier herramienta puede medir ([003](003_timeline.md)).
+La línea de tiempo contiene la grabación completa; la banda sombreada es la **ventana de análisis**, y es la única parte que cualquier herramienta puede medir ([003](003_timeline.md)).
 
 ![La línea de tiempo, la ventana y la barra de canales](../assets/003-timeline.png)
 
@@ -45,7 +45,7 @@ La línea de tiempo contiene la grabación completa; la franja sombreada es la *
 
 El ejemplo de la película abarca **1:00.00 → 1:31.20**: un bucle de 31,2 segundos de un preludio de Grieg. Lo suficientemente breve como para escucharlo dos veces, lo suficientemente largo como para contener una frase.
 
-**El zoom no equivale a un encuadre.** Desplácese para hacer zoom, pulse `0` para ajustar la fuente y `Z` para hacer zoom a la ventana. El zoom cambia lo que ve, nunca lo que se mide.
+**El zoom no equivale a un encuadre.** Desplácese para hacer zoom, pulse `0` para ajustar la fuente y `Z` para ajustar el zoom a la ventana. El zoom cambia lo que ve, nunca lo que se mide.
 
 ## 3. Caracterícelo
 
@@ -59,7 +59,7 @@ Empiece por lo general y luego vaya concretando. Cada una de estas respuestas ab
 | *Tono (pYIN)* | Lo fundamental en una sola línea | En el caso de los acordes densos, en su mayoría no indica ningún tono |
 | *Tempo* / *Inicios* | el pulso y dónde se producen los ataques | Lea el nivel de confianza antes del número |
 
-Abra una herramienta de la sección en la barra de actividades o busque en la barra lateral por palabra clave: «brillo» encuentra *centroide espectral*. Una herramienta se abre una sola vez: al hacer clic en ella de nuevo, se activa su pestaña.
+Abra una herramienta de la sección en la barra de actividades o busque en la barra lateral por palabra clave —«brillo» encuentra *centroide espectral*. Una herramienta se abre una sola vez: al hacer clic en ella de nuevo, se activa su pestaña.
 
 **Lea primero la línea que aparece debajo del título del gráfico.** En ella se indican el pico, los ajustes realmente utilizados y el recuento de fotogramas. Si estos datos no se corresponden con lo que esperaba, el gráfico aún no responde a su pregunta.
 
@@ -109,11 +109,11 @@ Los números reducen el número de candidatos; el oído decide ([008](008_previe
 - Reduzca la velocidad en la ventana emergente de velocidad: la escala es logarítmica, y la velocidad cambia lo que se oye, nunca lo que se mide.
 - El indicador de reproducción compartido se dibuja en cada gráfico basado en el tiempo, de modo que un momento que se escucha es un momento que se puede leer.
 
-Si un bucle supera las tres comprobaciones de continuidad y suena continuo, se trata de un bucle. Si se oye un chasquido, vuelva al paso 4 con una ventana más estrecha.
+Si un bucle supera las tres comprobaciones de continuidad y suena ininterrumpido, se trata de un bucle. Si se detecta un clic, vuelva al paso 4 con una ventana más estrecha.
 
-## 7. Controlo con el teclado
+## 7. Controle el proceso mediante el teclado
 
-Cada comando tiene una combinación de teclas. `?` abre **Atajos de teclado**, que enumera cada comando por categoría con su asignación actual; una reasignación surte efecto de inmediato, y una combinación de teclas ya utilizada en un ámbito superpuesto se rechaza en lugar de ser «robada» en silencio.
+Cada comando tiene una combinación de teclas. `?` abre **Atajos de teclado**, que enumera cada comando por categoría con su asignación actual; una nueva asignación surte efecto de inmediato, y una combinación de teclas ya utilizada en un ámbito que se solapa se rechaza en lugar de ser «robada» en silencio.
 
 `Cmd/Ctrl+K` abre la paleta de comandos: todos los comandos, incluidas las herramientas que aún no haya abierto, se ejecutan desde una sola búsqueda.
 
@@ -125,7 +125,7 @@ Cada comando tiene una combinación de teclas. `?` abre **Atajos de teclado**, q
 
 **Exporte la evidencia.** Cada pestaña del analizador exporta *JSON* (una envoltura autodescriptiva), *CSV* (una matriz más un archivo adjunto de metadatos), el gráfico como *PNG* o **Exportar todos los análisis abiertos** a una sola carpeta ([009](009_projects.md)). La pestaña de actividad **Exportar** guarda la propia ventana de análisis —Formato, Profundidad, Canales, opcionalmente a través del gráfico de filtros— y nunca modifica la fuente, el conmutador ni la ventana.
 
-**Conserve el proyecto.** `Cmd/Ctrl+S` genera un archivo `.heyl`: la fuente y su modo de almacenamiento, los gráficos, los parámetros y las opciones específicas de cada herramienta, la ventana, las anotaciones, las pestañas abiertas y cualquier comparación guardada. Ábralo más tarde y la sesión estará tal y como la dejó.
+**Conserve el proyecto.** `Cmd/Ctrl+S` genera un archivo `.heyl`: la fuente y su modo de almacenamiento, los gráficos, los parámetros y las opciones por herramienta, la ventana, las anotaciones, las pestañas abiertas y cualquier comparación guardada. Ábralo más tarde y la pasada estará tal y como la dejó.
 
 ## La película, de Mark
 
@@ -147,8 +147,8 @@ Cada comando tiene una combinación de teclas. `?` abre **Atajos de teclado**, q
 | `0` / `Z` / `=` / `-` | Ajustar el contenido / ajustar a la ventana / acercar / alejar |
 | `[` / `]` | Establezca el inicio y el final de la ventana en el indicador de reproducción |
 | `PageUp` / `PageDown` | Ventana de análisis anterior / siguiente |
-| `Space` / `Shift+Space` | Reproducir o pausar / detener |
-| `L` / `F` | Repita la ventana / siga el indicador de reproducción |
+| `Space` / `Shift+Space` | Reproducir o pausar/detener |
+| `L` / `F` | Repita la ventana en bucle / siga el indicador de reproducción |
 | `N` / `E` | Añada una anotación en el indicador de reproducción / edite la seleccionada |
 | `Cmd/Ctrl+Enter` | Guarde una anotación o analice la seleccionada |
 | `?` / `Cmd/Ctrl+K` | Atajos de teclado / paleta de comandos |
@@ -172,7 +172,7 @@ export_analysis    { tool: "spectrum", format: "json", path: "out/spectrum.json"
 save_project       { path: "pass.heyl" }
 ```
 
-Un agente obtiene la misma ventana, los mismos ajustes y los mismos números —y debe informar de la ventana que ha medido, ya que una lectura sin su ventana no constituye una prueba—. La referencia para toda la superficie es [la habilidad del agente](audio-analysis/SKILL.md).
+Un agente obtiene la misma ventana, los mismos ajustes y los mismos números —y debe informar de la ventana que ha medido, ya que una lectura sin su ventana no constituye una prueba—. El agente integrado ejecuta las mismas llamadas desde la barra de chat —véase [016](016_agent.md)— y la referencia para toda la superficie es [la habilidad del agente](audio-analysis/SKILL.md).
 
 ## Desde la línea de comandos
 

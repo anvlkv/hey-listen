@@ -12,7 +12,8 @@
     "graphs": "Gráficos",
     "sources": "Fontes",
     "export": "Exportar",
-    "matches": "Correspondência {{count}}"
+    "matches": "Correspondência {{count}}",
+    "chat": "Bate-papo"
   },
   "sidebar": {
     "searchPlaceholder": "Analisadores de pesquisa…",

@@ -27,7 +27,12 @@ import {
   X_AXIS_SIZE,
   Y_AXIS_SPACE,
 } from "./axisFormat";
-import { chartAxisStyle, createUplotReframeHandler, UplotChartPlot } from "./chartCommon";
+import {
+  chartAxisStyle,
+  thumbnailAxisStyle,
+  createUplotReframeHandler,
+  UplotChartPlot,
+} from "./chartCommon";
 import ChartLegend, { type ChartLegendEntry } from "./chartLegend";
 import { gapAt, noteAt, segmentEnvelope } from "../../lib/noteSegments";
 import { analyzerBus } from "../../state/chartSync";
@@ -60,6 +65,8 @@ export default function NoteSegmentChart(props: {
   result: () => NoteMetricsResult | null;
   /** Told which note is under the pointer so the table can highlight its row. */
   onHover?: (index: number | null) => void;
+  /** Render as a compact thumbnail: level lane only, no legend or chrome. */
+  thumbnail?: boolean;
 }) {
   const t = useAnalyzerT();
   const zoom = createUplotZoom("time");
@@ -227,38 +234,45 @@ export default function NoteSegmentChart(props: {
 
   return (
     <div class="note-segments-chart" data-testid="noteMetrics.chart">
-      <ChartLegend
-        entries={legend()}
-        note={t("notes.gateLegend", { value: props.result()?.thresholdDb.toFixed(1) })}
-      />
+      <Show when={!props.thumbnail}>
+        <ChartLegend
+          entries={legend()}
+          note={t("notes.gateLegend", { value: props.result()?.thresholdDb.toFixed(1) })}
+        />
+      </Show>
       <div class="note-segments-plots">
         <UplotChartPlot
           class="note-level-plot"
           zoom={zoom}
           onWheel={zoom.wheel}
           onContextMenu={openMenu}
+          thumbnail={props.thumbnail}
         >
           <Show when={chartKey()} keyed>
             <SolidUplot
               autoResize
               pluginBus={analyzerBus}
-              plugins={[
-                cursor(),
-                tooltip(Tooltip),
-                mirrorCursor("time"),
-                syncView("time"),
-                playheadRule(),
-                annotationMarkers(props.id),
-                noteSegments(
-                  () => ({
-                    windowStart: props.result()?.windowStart ?? 0,
-                    notes: notes(),
-                    reference: props.result()?.referenceNoteIndex ?? null,
-                    threshold: props.result()?.thresholdDb ?? 0,
-                  }),
-                  props.onHover,
-                ),
-              ]}
+              plugins={
+                props.thumbnail
+                  ? []
+                  : [
+                      cursor(),
+                      tooltip(Tooltip),
+                      mirrorCursor("time"),
+                      syncView("time"),
+                      playheadRule(),
+                      annotationMarkers(props.id),
+                      noteSegments(
+                        () => ({
+                          windowStart: props.result()?.windowStart ?? 0,
+                          notes: notes(),
+                          reference: props.result()?.referenceNoteIndex ?? null,
+                          threshold: props.result()?.thresholdDb ?? 0,
+                        }),
+                        props.onHover,
+                      ),
+                    ]
+              }
               onCreate={zoom.onReady}
               data={[data().xs, data().levels]}
               series={[
@@ -271,28 +285,35 @@ export default function NoteSegmentChart(props: {
                 },
               ]}
               scales={{ x: { time: false }, y: { range: levelRange } }}
-              axes={[
-                {
-                  ...chartAxisStyle(),
-                  label: t("axis.time"),
-                  size: X_AXIS_SIZE,
-                  space: TIME_AXIS_SPACE,
-                  values: timeAxisValues,
-                },
-                {
-                  ...chartAxisStyle(),
-                  label: t("notes.levelAxis"),
-                  // Both lanes keep the same left margin, so their time axes align.
-                  size: NOTE_AXIS_SIZE,
-                  space: Y_AXIS_SPACE,
-                },
-              ]}
+              axes={
+                props.thumbnail
+                  ? [
+                      { ...thumbnailAxisStyle(), values: timeAxisValues },
+                      { ...thumbnailAxisStyle() },
+                    ]
+                  : [
+                      {
+                        ...chartAxisStyle(),
+                        label: t("axis.time"),
+                        size: X_AXIS_SIZE,
+                        space: TIME_AXIS_SPACE,
+                        values: timeAxisValues,
+                      },
+                      {
+                        ...chartAxisStyle(),
+                        label: t("notes.levelAxis"),
+                        // Both lanes keep the same left margin, so their time axes align.
+                        size: NOTE_AXIS_SIZE,
+                        space: Y_AXIS_SPACE,
+                      },
+                    ]
+              }
             />
           </Show>
         </UplotChartPlot>
         {/* The median f0 lane: a flat per-note summary on a log pitch axis with
             semitone rules, aligned to the level plot above (M36, item 10). */}
-        <Show when={hasF0()}>
+        <Show when={!props.thumbnail && hasF0()}>
           <div class="note-pitch-lane">
             <Show when={chartKey()} keyed>
               <SolidUplot
@@ -334,7 +355,9 @@ export default function NoteSegmentChart(props: {
           </div>
         </Show>
       </div>
-      <ReframeMenu target={menu()} onClose={() => setMenu(null)} tool={props.id} />
+      <Show when={!props.thumbnail}>
+        <ReframeMenu target={menu()} onClose={() => setMenu(null)} tool={props.id} />
+      </Show>
     </div>
   );
 }

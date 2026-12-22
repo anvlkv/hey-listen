@@ -1,7 +1,7 @@
 ---
 slug: 000-install
 locale: de
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -65,4 +65,4 @@ Die Desktop-App ist eine von drei Binärdateien; die beiden anderen werden zusä
 
 ## Mit einem Agenten
 
-Für die Installation ist kein MCP-Aufruf erforderlich – sobald die App jedoch geöffnet ist, wird sie von einem Agenten gesteuert. Aktivieren Sie MCP im Popover des Agenten und weisen Sie den Agenten anschließend auf die App hin; unter [Steuerung der Analyse-Engine](audio-analysis/SKILL.md) werden die beiden Betriebsmodi (Live-App oder Headless) sowie die ersten Schritte erläutert.
+Die Installation erfordert keinen MCP-Aufruf – sobald die App jedoch geöffnet ist, wird sie von einem Agenten gesteuert. Öffnen Sie **AI** in der Symbolleiste und wählen Sie **MCP**, um einen externen Agenten auf die App zu verweisen, oder wählen Sie **Agent**, um mit dem integrierten Agenten zu chatten ([016](016_agent.md)); unter [Steuerung der Analyse-Engine](audio-analysis/SKILL.md) werden die beiden externen Schnittstellen (Live-App oder Headless) sowie die ersten Schritte erläutert.

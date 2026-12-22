@@ -8,9 +8,17 @@ one.
 
 Three processes, one job each — the GUI binary is **never** a stdio entry.
 
-- **`heylisten-mcp`** — a pure stdio ⇄ loopback **bridge** to the running app. Turn the
-  server on in the Toolbar **MCP** popover first; the bridge errors with *"enable MCP in
-  Hey Listen first"* when nothing is serving.
+- **`heylisten-mcp`** — a pure stdio ⇄ loopback **bridge** to the running app. Pick **MCP**
+  in the Toolbar's **AI** switch first; the bridge errors with *"enable MCP in Hey Listen
+  first"* when nothing is serving.
+- **`heylisten-mcp --coop`** — bridge to the **co-op endpoint** instead: a dedicated,
+  single-tool surface available when **Co-op mode** is toggled on in the Agent settings
+  pane (default port `47101`). Its only tool is `delegate_task { task, project, workingDirectory }`:
+  it hands a task to the built-in agent on a chosen project (label or display name;
+  default focused) sandboxed to an absolute working directory (default the configured
+  workspace). The run streams into the app's Chat so the user can watch; the caller gets
+  a compact `{ sessionId, status, output, truncated, usage, project, workingDirectory }`
+  (output capped at 6000 characters), never the whole thread.
 - **`hey-listen-cli --mcp`** — a **headless** stdio server with no GUI. Add `--follow` for a
   human-readable trace of each `tools/call` on **stderr** (stdout stays the JSON-RPC
   stream). It never launches, bridges to, or follows the app.
@@ -19,17 +27,9 @@ The popover's **Client config** segment switches between the two snippets, and i
 button writes the matching `mcpServers` JSON (with the absolute binary path) to the
 clipboard.
 
-## Follow or detached (the app)
+## Bridge and headless (the app)
 
-- **Follow agent actions ON** (default) → each `tools/call` runs through the same
-  stores/commands the UI uses; the UI follows (`open_tool` opens a tab — its optional
-  `position` splits the Workbench into a grid — `open_audio_file` replaces the timeline).
-- **Follow OFF** → the session is **detached**: a per-connection headless engine that never
-  touches the loaded project or window. The compute and project-file tools work; app-only
-  tools (live preview, annotations, chart export, Workbench layout) answer *"requires the
-  app"*, and the window never reacts.
-
-`get_state.server.mode` reports `bridge` (the app, either follow setting) or `headless`
+`get_state.server.mode` reports `bridge` (running inside the app) or `headless`
 (`hey-listen-cli --mcp`).
 
 ## Tool inventory
@@ -67,7 +67,8 @@ a filter graph's bands in one call; it overrides `params.channel` and is always 
 - `with` — a project label from `list_projects` (bridged), a project **file path** (`.heyl`,
   headless), or `saved: true` for the owner's stored snapshot.
 - `bOffset` (seconds) shifts the reference on the relative axis; `includeData` / `maxPoints`
-  / `axis` / `summaryOnly` shape the sides and delta like `run_analysis`. B is read-only.
+  / `maxPointsMode` / `axis` / `summaryOnly` shape the sides and delta like `run_analysis`.
+  B is read-only.
 - **B must be a different project.** A `with` that resolves to the owner's own window/file is
   refused (`… is this project`) rather than returning a perfect match. To compare against the
   owner's own stored baseline, use `saved: true` — that is the only valid self-pair.
@@ -75,7 +76,9 @@ a filter graph's bands in one call; it overrides `params.channel` and is always 
   vs a phrase has no meaningful frame pairing — compare per-band profiles (mean chroma /
   centroid over each window) instead of frame-paired matrices.
 - `includeData: true` on a matrix/spectrogram family returns every frame × band cell (thousands
-  of values). Prefer `summaryOnly` or `maxPoints`, and check `comparability` (`mismatches`,
+  of values). Prefer `summaryOnly` or `maxPoints` (default POI keeps extremes,
+  peaks/valleys, transitions and the richest/dullest frames; a spectrogram cut gains
+  `times` for the kept frames), and check `comparability` (`mismatches`,
   `filtersDiffer`) before trusting the delta.
 - The last successful comparison is stored in the owner; `save_project` writes it to
   `COMPARE` and the app reopens it as a compare tab.
@@ -152,7 +155,7 @@ open_tool { tool: "mfcc", position: { referenceGroup: "spectrogram", direction: 
 ```text
 open_project_window { path: "/abs/reference.heyl" }   # → { label, path, reused }
 list_projects                                          # wait until that label is ready
-compare_analysis { tool, with: "<label>" }             # live A/B, UI follows
+compare_analysis { tool, with: "<label>" }             # live A/B
 save_project { path }                                  # saves the live tabs + comparison
 ```
 

@@ -12,7 +12,8 @@
     "graphs": "图表",
     "sources": "来源",
     "export": "导出",
-    "matches": "{{count}} 匹配"
+    "matches": "{{count}} 匹配",
+    "chat": "聊天"
   },
   "sidebar": {
     "searchPlaceholder": "搜索分析器……",

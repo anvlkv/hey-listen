@@ -1,7 +1,7 @@
 ---
 slug: 015-advanced-analysis
 locale: de
-sourceCommit: 323fbd2
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -17,13 +17,13 @@ Bei der Aufnahme handelt es sich um 25,2 Sekunden Mono-Audio mit 22,05 kHz (ein 
 - Bei welcher Frequenz erreicht der Ruf seinen Höchstwert, gemessen an den lautesten Rufen?
 - Welche Tonhöhe weist der Ruf auf – und wo nimmt der Tracker nichts wahr?
 
-Markieren Sie **10,0 → 16,0 Sekunden** auf der Zeitachse: Dort sind die Rufe am deutlichsten. Alle nachfolgenden Angaben beziehen sich ausschließlich auf dieses Zeitfenster; geben Sie die Grenzen über den Bleistift-Symbol neben der Zeitanzeige ein, damit Start, Ende und Dauer gemeinsam übernommen werden.
+Markieren Sie **10,0 → 16,0 Sekunden** auf der Zeitachse: Dort sind die Rufe am deutlichsten. Alle folgenden Angaben beziehen sich ausschließlich auf dieses Zeitfenster; geben Sie die Grenzen über den Bleistift neben der Zeitanzeige ein, damit Start, Ende und Dauer gemeinsam übernommen werden.
 
 ## 1. Teilen Sie die Aufnahme in Frequenzbänder auf
 
 Öffnen Sie **Diagramme → Filterdiagramm**. Das Filterdiagramm besteht aus einem Eingang, der auf **mehrere `output`-Knoten** verteilt wird, wobei jeder Knoten auf einem eigenen Kanal liegt:
 
-```dot
+```text
 digraph {
     node [shape=record];
     in   [kind="input"];
@@ -42,7 +42,7 @@ digraph {
 
 Die drei Ausgänge sind **Bänder**: Kanal 0 ist das Rumpeln unterhalb von 800 Hz, Kanal 1 ist das Rufband (2,5–8 kHz), Kanal 2 ist der Bereich oberhalb von 9 kHz. Importieren Sie das Diagramm über die Ordner-Schaltfläche aus einer `.dot`-Datei oder verbinden Sie die Anschlüsse manuell – die Anschlüsse sind typisiert, und eine inkompatible Verbindung wird abgelehnt. Informationen zum Diagrammeditor und zum Knotenkatalog finden Sie unter [Den Klang gestalten](004_graphs.md).
 
-**Aktivieren Sie den Filter** in der Symbolleiste der Zeitleiste, damit alle Analysatoren, die Vorschau und die Wellenform die Ausgabe des Diagramms lesen. Da das Diagramm mehr als einen Ausgang deklariert, bietet die Registerkarte „Filter“ eine Auswahlmöglichkeit für den **Ausgang**; diese legt die gemeinsame Analyse `channel` fest:
+**Aktivieren Sie den Filter** in der Symbolleiste der Zeitleiste, damit alle Analysatoren, die Vorschau und die Wellenform die Ausgabe des Diagramms lesen. Da das Diagramm mehr als einen Ausgang deklariert, bietet die Registerkarte „Filter“ eine Auswahl für den **Ausgang**; diese legt die gemeinsame Analyse `channel` fest:
 
 | Ausgabe | Band | Was ein Spektrum zeigt |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Analysieren Sie jeweils ein Band, indem Sie dessen Ausgangssignal auswählen: Di
 
 Öffnen Sie **Diagramme → Analysediagramm**. Das gespeicherte Diagramm durchläuft denselben Ablauf wie ein manuell eingegebener Datenfluss ([Analysatoren, Code und Diagramme zusammenstellen](014_analysis-graphs.md)):
 
-```dot
+```text
 digraph {
     node [shape=record];
     spectrum [kind="spectrum", channel=1, includeData=true, maxPoints=512];
@@ -78,7 +78,7 @@ Das Skript des Knotens `rhai` ist das Beispiel *Spitzenfrequenz* aus der Code-Pa
 
 - **Analysator-Knoten sind an ihren eigenen Kanal gebunden.** Sowohl `spectrum` als auch `pitchYin` übertragen `channel: 1` (das Rufband), sodass der Graph nicht davon abhängt, welcher Ausgang auf der Registerkarte „Filter“ gerade angezeigt wird. Die gemeinsamen Parameter eines Knotens überschreiben die Projektparameter ausschließlich für diesen Knoten.
 - **Die Formung ist ein Knotenparameter.** `spectrum` setzt `includeData: true` (und `maxPoints` auf „thin“), da der Rhai-Knoten seine Arrays `magDb` und `freqs` ausliest; `pitchYin` speist seinen Chart-Sink direkt, sodass der Sink unabhängig von der Formung das vollständige Ergebnis erhält.
-- **Rhai ist die Verbindungsschicht.** Sein Skript gibt die Frequenz des stärksten Bins als typisiertes `scalar` zurück; die Ausgabe `print` erscheint in der **Konsole** der Code-Registerkarte und auf der Knoten-Karte. Die genaue Spezifikation finden Sie in der `rhai`-Funktion (`skills/rhai/SKILL.md`).
+- **Rhai ist die Verbindungsschicht.** Sein Skript gibt die Frequenz des stärksten Bins als typisiertes `scalar` zurück; die Ausgabe `print` erscheint in der **Konsole** der Code-Registerkarte und auf der Knoten-Karte. Der genaue Vertrag ist in der `rhai`-Fähigkeit (`skills/rhai/SKILL.md`) enthalten.
 - **Sinks sind benannte Ergebnisse.** Doppelklicken Sie auf den Titel eines Sinks, um ihm einen Namen zu geben; der Name ist der Eintrag **Ergebnisse** in der Seitenleiste „Diagramme“ sowie der Diagrammtitel. Durch das Ausführen des Diagramms werden keine Diagramme geöffnet – öffnen Sie ein Ergebnis über die Seitenleiste oder mit **Diagramm öffnen** auf dem Knoten.
 
 Klicken Sie in der Diagramm-Symbolleiste auf **Ausführen** (oder auf der Registerkarte „Rhai-Code“ – beide Optionen führen das gesamte Diagramm aus). Die drei Messwerte entsprechen einem Durchlauf über ein Fenster:
@@ -91,12 +91,12 @@ Klicken Sie in der Diagramm-Symbolleiste auf **Ausführen** (oder auf der Regist
 
 Die Lücken im Tonhöhenverlauf sind Teil der Antwort: Bei einer polyphonen oder verrauschten Quelle ist ein Stimmanteil deutlich unter 100 % ein zutreffendes Ergebnis und kein Fehler. Überprüfen Sie das Fenster und den Kanal, bevor Sie den Zahlen Glauben schenken – das Diagramm zeigt beides an.
 
-## Fortgeschrittene – was zu beachten ist
+## Fortgeschrittene – worauf Sie achten sollten
 
-- **Die Kanalregel.** Der Bereich **Ausgang** auf der Registerkarte „Filter“ legt das gemeinsame `channel` fest; das eigene `channel` eines Analysator-Knotens überschreibt dieses für diesen Knoten. Ein Diagramm, dessen Kanäle fixiert sind, liefert auch dann noch dasselbe Ergebnis, wenn sich der Ausgang auf der Registerkarte „Filter“ ändert – und genau das ist der Grund, warum sie fixiert werden.
-- **`includeData` steht für Rhai, nicht für Senken.** Eine direkt an einen Analysator angeschlossene Diagramm-Senke erhält immer das vollständige Ergebnis; ein Rhai-Knoten sieht die kompakte Vorschau (Statistiken, keine Arrays), sofern `includeData` nicht aktiviert ist.
-- **Ein Filter, drei Ansichten.** Das Filterdiagramm wird vor der Vorschau und allen Analysatoren ausgeführt; die Zeitleisten-Spuren zeigen jeweils eine Spur pro Ausgangskanal an, sodass Sie die vom Diagramm erzeugten Frequenzbänder erkennen können.
-- **Speichern Sie die Datei.** Sowohl das Filterdiagramm als auch das Analysediagramm befinden sich zusammen mit dem Fenster, den Parametern und den Anmerkungen in der Datei `.heyl` – öffnen Sie das Projekt erneut, und der Durchlauf befindet sich genau dort, wo Sie ihn verlassen haben.
+- **Die Kanalregel.** Der Bereich **Ausgang** auf der Registerkarte „Filter“ legt das gemeinsame `channel` fest; das eigene `channel` eines Analysator-Knotens überschreibt dieses für diesen Knoten. Ein Diagramm, dessen Kanäle festgepinnt sind, liefert auch dann noch dasselbe Ergebnis, wenn sich der Ausgang auf der Registerkarte „Filter“ ändert – und genau das ist der Grund, warum man sie festpinnen sollte.
+- **`includeData` steht für Rhai, nicht für Senken.** Eine Diagramm-Senke, die direkt mit einem Analysator verbunden ist, erhält immer das vollständige Ergebnis; ein Rhai-Knoten sieht die kompakte Vorschau (Statistiken, keine Arrays), es sei denn, `includeData` ist aktiviert.
+- **Ein Filter, drei Ansichten.** Das Filterdiagramm wird vor der Vorschau und allen Analysatoren ausgeführt; die Zeitachsen-Spuren zeigen jeweils eine Spur pro Ausgangskanal an, sodass Sie die vom Diagramm erzeugten Frequenzbänder erkennen können.
+- **Speichern Sie die Datei.** Sowohl das Filterdiagramm als auch das Analysediagramm befinden sich in der `.heyl`-Datei zusammen mit dem Fenster, den Parametern und den Anmerkungen – öffnen Sie das Projekt erneut, und der Durchlauf befindet sich genau dort, wo Sie ihn verlassen haben.
 
 ## Der Film von Mark
 
@@ -122,8 +122,8 @@ Derselbe Fall, ein Aufruf pro Schritt:
 ```text
 open_audio_file     { path: "tests/reference/recordings/bird.wav" }
 set_analysis_window { start: 10.0, end: 16.0 }
-set_filter_graph    { graphFile: "e2e/fixtures/bird-bands.dot", enabled: true }
-set_analysis_graph  { graphFile: "e2e/fixtures/bird-analysis.dot" }
+set_filter_graph    { graphFile: "tests/e2e/fixtures/bird-bands.dot", enabled: true }
+set_analysis_graph  { graphFile: "tests/e2e/fixtures/bird-analysis.dot" }
 run_analysis_graph  { summaryOnly: true }
 run_analysis        { tool: "spectrum", params: { channel: 1 }, summaryOnly: true }
 run_analysis        { tool: "pitchYin", params: { channel: 1 }, summaryOnly: true }
@@ -137,7 +137,7 @@ Die Batch-CLI führt denselben Durchlauf im Headless-Modus durch:
 
 ```sh
 hey-listen-cli analyze tests/reference/recordings/bird.wav \
-  --start 10 --end 16 --filter e2e/fixtures/bird-bands.dot \
+  --start 10 --end 16 --filter tests/e2e/fixtures/bird-bands.dot \
   -p channel=1 -t spectrum -t pitchYin --summary
 ```
 

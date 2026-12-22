@@ -17,8 +17,8 @@ src-tauri/target
 src-tauri/gen
 
 # E2E run artifacts (generated)
-e2e/artifacts
-e2e/.fixtures
+tests/e2e/artifacts
+tests/e2e/.fixtures
 
 # Lighthouse harness (M32): the preview build and the generated report
 .lighthouse

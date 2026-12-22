@@ -11,25 +11,89 @@
 //! silently changing the file format. `strum` supplies the matching `FromStr` /
 //! `Display` / `AsRefStr` spelling (`camelCase`), and `ts-rs` exports the union so the
 //! frontend imports the same ids instead of re-declaring them.
+//!
+//! The two macros live here so every wire id domain (`AnalyzerId`, `ToolId`, `McpTool`)
+//! is generated the same way: [`id_enum!`] derives the strum + ts-rs plumbing, and
+//! [`wire_id!`] hand-writes the string `serde` impls.
 
-use serde::de::{self, Deserialize, Deserializer};
-use serde::ser::{Serialize, Serializer};
+/// Derive a typed id enum (`Section`, `Family`, `AnalyzerId`, `ToolId`, `McpTool`).
+///
+/// The derive list and its wire spelling live here once instead of being cloned into
+/// each enum. A leading spelling token selects `snake_case` (the MCP tools) or
+/// `kebab_case` (the execution backends); the default spelling is `camelCase`. Two
+/// bracket slots tune it: the extra derives (a **catalog** id derives `serde`; a **wire**
+/// id hand-writes it with [`wire_id!`]) and any attribute that must accompany them.
+#[macro_export]
+macro_rules! id_enum {
+    (
+        @spelling $spelling:literal
+        [$($extra_derive:path),*]
+        [$($extra_attr:meta),*]
+        $(#[$meta:meta])*
+        $vis:vis enum $name:ident {
+            $($(#[$variant_meta:meta])* $variant:ident),* $(,)?
+        }
+    ) => {
+        $(#[$meta])*
+        #[derive(
+            Debug,
+            Clone,
+            Copy,
+            PartialEq,
+            Eq,
+            PartialOrd,
+            Ord,
+            Hash,
+            $($extra_derive,)*
+            strum::EnumString,
+            strum::Display,
+            strum::AsRefStr,
+            strum::IntoStaticStr,
+            strum::EnumIter,
+            strum::VariantNames,
+            ts_rs::TS,
+        )]
+        $(#[$extra_attr])*
+        #[strum(serialize_all = $spelling)]
+        #[ts(export, rename_all = $spelling)]
+        $vis enum $name {
+            $($(#[$variant_meta])* $variant),*
+        }
+    };
+    (snake_case $($rest:tt)*) => {
+        $crate::id_enum!(@spelling "snake_case" $($rest)*);
+    };
+    (kebab_case $($rest:tt)*) => {
+        $crate::id_enum!(@spelling "kebab-case" $($rest)*);
+    };
+    ($($rest:tt)*) => {
+        $crate::id_enum!(@spelling "camelCase" $($rest)*);
+    };
+}
 
-/// Implement string serde for an id enum (see the module note).
+/// Implement string serde for an id enum (see the module note). Every path is fully
+/// qualified so the macro can be invoked from any module.
+#[macro_export]
 macro_rules! wire_id {
     ($ty:ty, $kind:literal) => {
-        impl Serialize for $ty {
-            fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        impl serde::Serialize for $ty {
+            fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+            where
+                S: serde::Serializer,
+            {
                 let value: &'static str = self.into();
                 serializer.serialize_str(value)
             }
         }
 
-        impl<'de> Deserialize<'de> for $ty {
-            fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-                let value = String::deserialize(deserializer)?;
+        impl<'de> serde::Deserialize<'de> for $ty {
+            fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+            where
+                D: serde::Deserializer<'de>,
+            {
+                let value = <String as serde::Deserialize>::deserialize(deserializer)?;
                 value.parse().map_err(|_| {
-                    de::Error::custom(format!(
+                    <D::Error as serde::de::Error>::custom(format!(
                         "unknown {} id: {value} (expected one of {})",
                         $kind,
                         <$ty as strum::VariantNames>::VARIANTS.join(", ")
@@ -44,7 +108,7 @@ macro_rules! wire_id {
 /// `serde` is hand-written by [`wire_id!`], so `id_enum!` gets no extra derives.
 macro_rules! workbench_ids {
     ($($variant:ident),* $(,)?) => {
-        id_enum! {
+        crate::id_enum! {
             []
             []
             /// The analyzer tool ids.
@@ -53,7 +117,7 @@ macro_rules! workbench_ids {
             }
         }
 
-        id_enum! {
+        crate::id_enum! {
             []
             []
             /// A Workbench tab id: an analyzer, or one of the graph editors.

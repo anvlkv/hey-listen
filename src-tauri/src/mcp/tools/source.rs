@@ -3,13 +3,17 @@
 
 use serde_json::{json, Value};
 
-use super::schema::{tool, ToolClass};
+use super::id::McpTool;
+use super::schema::{
+    analyzer_id, options_schema, shared_params_schema, storage_modes, tool, ToolClass,
+};
+use crate::audio::analysis::MAX_PREVIEW_RECORDS;
 
 /// The source and analysis-control tools.
 pub(super) fn tools() -> Vec<Value> {
     vec![
         tool(
-            "open_audio_file",
+            McpTool::OpenAudioFile,
             "Open audio file",
             ToolClass::REPLACE,
             "Open an audio file as the project source (replaces the whole timeline). \
@@ -23,7 +27,7 @@ pub(super) fn tools() -> Vec<Value> {
                     "replace": { "type": "boolean", "description": "Replace the current source without prompting." },
                     "storage": {
                         "type": "string",
-                        "enum": ["embedded", "linked", "liveLink"],
+                        "enum": storage_modes(),
                         "description": "How a later save persists this source (default: embedded).",
                     },
                 },
@@ -32,14 +36,14 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "close_source",
+            McpTool::CloseSource,
             "Close source",
             ToolClass::REPLACE,
             "Drop the current source (the timeline becomes empty).",
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
         tool(
-            "render_synth",
+            McpTool::RenderSynth,
             "Render synth",
             ToolClass::REPLACE,
             "Render the Synth graph to audio and adopt it as the source (**replaces** the \
@@ -69,10 +73,12 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "run_analysis",
+            McpTool::RunAnalysis,
             "Run analysis",
             ToolClass::COMPUTE,
-            "Run an analyzer over the analysis window. The envelope always carries a \
+            "**Primary path for analysis**: pass `start`/`end`, `params` and `options` inline \
+             instead of calling the stateful `set_*` verbs first. Run an analyzer over the analysis \
+             window. The envelope always carries a \
              canonical `summary` (a `text` line plus labelled, unit-bearing items). The \
              result is **compact by default** — structured stats, dimensions, and bounded \
              previews rather than raw arrays (including `noteMetrics.bounds`, every detected \
@@ -80,7 +86,10 @@ pub(super) fn tools() -> Vec<Value> {
              how many records each event/note/object list keeps). `includeData: true` \
              returns the raw arrays (with `maxPoints` to thin them), and `summaryOnly: true` \
              returns just the summary. `maxPoints` only thins series/matrix families; it never \
-             removes events from `noteMetrics`/`onsets` lists. `axis: \"compact\"` replaces a \
+             removes events from `noteMetrics`/`onsets` lists. By default thinning is smart \
+             **POI** (global extremes, peaks, valleys, transitions and the richest/dullest \
+             frames plus axis coverage); `maxPointsMode: \"uniform\"` keeps evenly spaced \
+             points instead. `axis: \"compact\"` replaces a \
              `times` array with `{ start, hop, length, end }` (an overlap-add edge frame is \
              carried as `firstHop`/`lastHop`). By default the call also \
              opens (and focuses) the analyzer tab so the user's window follows; pass \
@@ -100,17 +109,18 @@ pub(super) fn tools() -> Vec<Value> {
             json!({
                 "type": "object",
                 "properties": {
-                    "tool": { "type": "string", "description": "An analyzer id from list_analyzers." },
+                    "tool": analyzer_id("An analyzer id from list_analyzers."),
                     "start": { "type": "number", "description": "Analysis window start (source seconds)." },
                     "end": { "type": "number", "description": "Analysis window end (source seconds)." },
-                    "params": { "type": "object", "description": "Partial shared params to apply first (written back unless `transient`). `channel` defaults to null = downmix, not channel 0." },
-                    "options": { "type": "object", "description": "Per-tool option overrides (written back unless `transient`). Keys are canonical camelCase; snake_case aliases are accepted, and an unknown key fails. `get_analyzer` reports each tool's option metadata." },
+                    "params": shared_params_schema("Partial shared params to apply first (written back unless `transient`). `channel` defaults to null = downmix, not channel 0."),
+                    "options": options_schema("Per-tool option overrides (written back unless `transient`). Keys are canonical camelCase; snake_case aliases are accepted, and an unknown key fails. `get_analyzer` reports each tool's option metadata."),
                     "display": { "type": "boolean", "description": "Open/focus the analyzer tab (default true). Set false to compute without touching the Workbench." },
                     "transient": { "type": "boolean", "description": "Apply `start`/`end`/`params`/`options` to this call only, without writing them back to the project (default false)." },
                     "summaryOnly": { "type": "boolean", "description": "Return only the summary, without `result` (default false). Mutually exclusive with `includeData`." },
                     "includeData": { "type": "boolean", "description": "Return the full result arrays (default false, compacted). Mutually exclusive with `summaryOnly`." },
                     "maxPoints": { "type": "integer", "minimum": 2, "description": "With `includeData`, thin series/matrix arrays to at most this many points (keeping first/last). Event and note lists are never thinned; scalars are unchanged." },
-                    "previewRecords": { "type": "integer", "minimum": 1, "maximum": 50, "description": "Records kept in each compact event/note/object list preview (default 5)." },
+                    "maxPointsMode": { "type": "string", "enum": ["poi", "uniform"], "description": "How `maxPoints` picks kept points (default `poi`): `poi` keeps global extremes, peaks, valleys, transitions and the richest/dullest frames plus axis coverage; `uniform` keeps evenly spaced points." },
+                    "previewRecords": { "type": "integer", "minimum": 1, "maximum": MAX_PREVIEW_RECORDS, "description": "Records kept in each compact event/note/object list preview (default 5)." },
                     "axis": { "type": "string", "enum": ["array", "compact"], "description": "With `includeData`, `compact` turns a `times` array into `{ start, hop, length, end }` (`firstHop`/`lastHop` carry a differing edge frame; default `array`)." },
                     "channels": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 15 }, "minItems": 2, "maxItems": 16, "description": "Run the tool once per output channel (in parallel) and return one envelope each under `channels`, with `channel` on each entry. Overrides `params.channel` and is always transient (it never writes a channel back)." },
                 },
@@ -119,10 +129,12 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "set_analysis_window",
+            McpTool::SetAnalysisWindow,
             "Set analysis window",
             ToolClass::SETTINGS,
-            "Set the analysis window (the region every analyzer runs over), in source seconds.",
+            "Stateful verb — keep this analysis window for later calls. For one-shot work pass \
+             `start`/`end` to `run_analysis` instead. Set the analysis window (the region every \
+             analyzer runs over), in source seconds.",
             json!({
                 "type": "object",
                 "properties": {
@@ -134,10 +146,11 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "set_view",
+            McpTool::SetView,
             "Set timeline view",
             ToolClass::SETTINGS,
-            "Set the timeline's visible range (zoom/pan), in source seconds.",
+            "Stateful verb — set the timeline's visible range (zoom/pan), in source seconds. \
+             View-only: analysis is unaffected.",
             json!({
                 "type": "object",
                 "properties": {
@@ -149,39 +162,40 @@ pub(super) fn tools() -> Vec<Value> {
             }),
         ),
         tool(
-            "set_shared_params",
+            McpTool::SetSharedParams,
             "Set shared params",
             ToolClass::SETTINGS,
-            "Update the shared analysis params (fftSize, hop, randomizedOverlap, windowFn, \
-             channel, resampleTo, freqMinHz, freqMaxHz). Only the supplied keys change. \
+            "Stateful verb — keep these shared params for later calls. For a one-shot override \
+             pass `params` to `run_analysis` instead. Update the shared analysis params \
+             (fftSize, hop, randomizedOverlap, windowFn, channel, resampleTo, freqMinHz, \
+             freqMaxHz). Only the supplied keys change. \
              `channel` defaults to null = the **downmix** of all channels, **not channel 0**. \
              `hop` is the hop as a fraction of `fftSize` (`0.25` = 75% overlap, `1` = no \
              overlap), not a sample count.",
             json!({
                 "type": "object",
                 "properties": {
-                    "params": {
-                        "type": "object",
-                        "description": "Partial shared params; `hop` is a fraction of `fftSize` (0.25 = 75% overlap).",
-                    },
+                    "params": shared_params_schema("Partial shared params; `hop` is a fraction of `fftSize` (0.25 = 75% overlap)."),
                 },
                 "required": ["params"],
                 "additionalProperties": false,
             }),
         ),
         tool(
-            "set_tool_options",
+            McpTool::SetToolOptions,
             "Set tool options",
             ToolClass::SETTINGS,
-            "Set one analyzer's own option values. Keys are canonical camelCase (e.g. \
+            "Stateful verb — keep one analyzer's option values for later calls. For a \
+             one-shot override pass `options` to `run_analysis` or `compare_analysis` instead. \
+             Set one analyzer's own option values. Keys are canonical camelCase (e.g. \
              `nMels`, `yinThreshold`, `minF0Hz` / `maxF0Hz`, `barLength`); snake_case \
              aliases such as `n_mels` also work. Values must be numbers; an unknown key is \
              an error. Call `get_analyzer` for the keys, defaults, ranges, and units.",
             json!({
                 "type": "object",
                 "properties": {
-                    "tool": { "type": "string" },
-                    "options": { "type": "object" },
+                    "tool": analyzer_id("An analyzer id from list_analyzers."),
+                    "options": options_schema("Option values keyed by canonical camelCase name (snake_case aliases accepted)."),
                 },
                 "required": ["tool", "options"],
                 "additionalProperties": false,

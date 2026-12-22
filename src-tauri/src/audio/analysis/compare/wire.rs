@@ -7,7 +7,7 @@
 
 use serde_json::Value;
 
-use crate::audio::analysis::{self, Axis, Shape, DEFAULT_PREVIEW_RECORDS};
+use crate::audio::analysis::{self, Axis, PointSelection, Shape, DEFAULT_PREVIEW_RECORDS};
 
 use super::{Comparison, ComparisonDiff, ComparisonSide};
 
@@ -30,8 +30,27 @@ impl Comparison {
         axis: Axis,
         preview_records: usize,
     ) -> Value {
-        let a = self.side_value(&self.a, shape, max_points, axis, preview_records);
-        let b = self.side_value(&self.b, shape, max_points, axis, preview_records);
+        self.to_value_with_options(
+            shape,
+            max_points,
+            axis,
+            PointSelection::default(),
+            preview_records,
+        )
+    }
+
+    /// [`Self::to_value`] with an explicit compact preview length and `maxPoints`
+    /// selection strategy (default [`PointSelection::Poi`]).
+    pub fn to_value_with_options(
+        &self,
+        shape: Shape,
+        max_points: Option<usize>,
+        axis: Axis,
+        selection: PointSelection,
+        preview_records: usize,
+    ) -> Value {
+        let a = self.side_value(&self.a, shape, max_points, axis, selection, preview_records);
+        let b = self.side_value(&self.b, shape, max_points, axis, selection, preview_records);
         let mut value = serde_json::json!({
             "tool": self.tool,
             "a": a,
@@ -39,7 +58,7 @@ impl Comparison {
             "comparability": self.comparability,
         });
         if let Some(diff) = &self.diff {
-            value["diff"] = delta_value(diff, shape, max_points, axis);
+            value["diff"] = delta_value(diff, shape, max_points, axis, selection);
         }
         value
     }
@@ -50,6 +69,7 @@ impl Comparison {
         shape: Shape,
         max_points: Option<usize>,
         axis: Axis,
+        selection: PointSelection,
         preview_records: usize,
     ) -> Value {
         let mut value = serde_json::json!({
@@ -60,11 +80,12 @@ impl Comparison {
             "options": side.options,
             "summary": side.summary,
         });
-        if let Some(result) = analysis::shape_result_with_preview(
+        if let Some(result) = analysis::shape_result_with_selection(
             &side.result,
             shape,
             max_points,
             axis,
+            selection,
             preview_records,
         ) {
             value["result"] = result;
@@ -80,11 +101,12 @@ fn delta_value(
     shape: Shape,
     max_points: Option<usize>,
     axis: Axis,
+    selection: PointSelection,
 ) -> Value {
     if shape == Shape::Full {
         let mut full = diff.clone();
         if let Some(points) = max_points {
-            full.thin(points);
+            full.thin(points, selection);
         }
         let value = serde_json::to_value(&full).unwrap_or(Value::Null);
         match axis {

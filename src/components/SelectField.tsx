@@ -20,6 +20,10 @@ export default function SelectField<T>(props: {
   disabled?: boolean;
   /** Match the popup width to the trigger (default true); a narrow trigger can opt out. */
   sameWidth?: boolean;
+  /** Extra class(es) for the trigger (e.g. a compact borderless composer picker). */
+  triggerClass?: string;
+  /** Called when the listbox opens (e.g. to lazily fetch the model list). */
+  onOpen?: () => void;
 }) {
   // A memo, not a plain function, so the lookup (and the option the `Select` receives as
   // its value) keeps its identity between unrelated re-renders.
@@ -38,6 +42,8 @@ export default function SelectField<T>(props: {
       testId={props.testId}
       disabled={props.disabled}
       sameWidth={props.sameWidth}
+      triggerClass={props.triggerClass}
+      onOpen={props.onOpen}
     />
   );
 }

@@ -1,7 +1,7 @@
 ---
 slug: 011-errors
 locale: es
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -31,6 +31,7 @@ La regla es un mensaje por superficie: una fuente con error no atenúa también 
 | Un banner sobre el dispositivo de salida | El dispositivo ha desaparecido o está ocupado. El mensaje desaparece cuando el dispositivo vuelve a estar disponible. |
 | Una vista previa que no se inicia | La barra de herramientas lo indica; al volver a intentarlo, el mensaje desaparece una vez que la reproducción funciona. |
 | Un proyecto que no se abre | La barra de herramientas lo indica. Un *enlace perdido* es diferente: el proyecto se abre sin el audio. |
+| Una fila de herramientas marcada como fallida en el chat | La llamada del agente ha fallado; la fila muestra el error y la ejecución puede continuar o detenerse con **Detener**. |
 
 El registro de la aplicación recoge los mismos fallos con marcas de tiempo. *Ayuda → Mostrar registro…* lo abre; *Abrir carpeta de registro* muestra el archivo. Allí también aparece un análisis lento, con repeticiones mientras sigue ejecutándose, lo que permite distinguir entre «sigue funcionando» y «se ha bloqueado».
 
@@ -42,7 +43,7 @@ Una llamada fallida se devuelve como un error, no como un resultado vacío, por 
 - Una herramienta o clave de opción desconocida provoca el fallo de la llamada en lugar de ser ignorada (las claves de opción se validan con respecto al catálogo).
 - `compare_analysis` devuelve los datos comparativos incluso cuando la diferencia es mínima; lea `mismatches` y `alignment.common` antes de afirmar que existe una diferencia.
 
-En modo «headless» no hay barra de herramientas: el error es la respuesta. En el «bridge», la ventana también lo muestra, de modo que puede ver lo mismo que ve el agente.
+En modo «headless» no hay barra de herramientas: el error es la respuesta. En el «bridge», la ventana también lo muestra, de modo que puede ver lo que ve el agente. En la barra de chat del agente integrado, una llamada fallida aparece en su fila de herramientas, y **Detener** pone fin a la ejecución y a cualquier cálculo que aún esté en curso; los mensajes en cola se envían una vez que finaliza la ejecución cancelada.
 
 ## Desde la línea de comandos
 

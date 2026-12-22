@@ -89,7 +89,7 @@ not re-run the same gate.
 | A boundary type (IPC / project) | `cargo test` — it regenerates `src/bindings/`; commit the result |
 | UI, layout, or CSS only | `npm run dev`, then `http://localhost:1420/preview.html` |
 | Landing, manual pages, roadmap, acknowledgements | `npm run check:landing`; `npm run build:landing` |
-| E2E-visible behaviour | `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts` |
+| E2E-visible behaviour | `npm run test:e2e -- --spec tests/tests/e2e/specs/<file>.spec.ts` |
 | Lint / format / dup / size | the matching `maid:*` script; full `npm run maid` once before handing off |
 
 Run `npm run build` only when the bundle itself matters; a missing `dist/` blocks

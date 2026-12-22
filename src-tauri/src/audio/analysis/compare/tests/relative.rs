@@ -289,7 +289,7 @@ fn thinning_a_matrix_delta_keeps_whole_frames() {
     let ComparisonDiff::Matrix(mut delta) = diff_at(&a_result, &b_result, 0.4) else {
         panic!("expected a matrix delta");
     };
-    delta.thin(2);
+    delta.thin(2, crate::audio::analysis::PointSelection::Uniform);
     // Stride 2 keeps frames 0 and 2, with one value each (one band).
     assert_eq!(delta.times, vec![0.0, 0.2]);
     assert_eq!(delta.columns, vec![true, true]);
@@ -303,7 +303,7 @@ fn thinning_a_waveform_delta_keeps_times_and_values_aligned() {
     let ComparisonDiff::Waveform(mut delta) = diff_at(&a_result, &b_result, 1.0) else {
         panic!("expected a waveform delta");
     };
-    delta.thin(4);
+    delta.thin(4, crate::audio::analysis::PointSelection::Uniform);
     assert_eq!(delta.times.len(), 4);
     assert_eq!(delta.values.len(), 4);
     assert_eq!(delta.buckets, 4);

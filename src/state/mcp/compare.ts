@@ -13,7 +13,16 @@ import type { CompareSetupDto, ComparisonDto, PeerSetupDto } from "../compare/ty
 import { openCompare, openCompareSaved } from "../compare/views";
 import { source } from "../source";
 import { windowEnd, windowStart } from "../timeline";
-import { asArgs, optionalBool, optionalNum, optionalStr, str, type Args } from "./args";
+import {
+  asArgs,
+  optionalBool,
+  optionalNum,
+  optionalStr,
+  pointSelection,
+  str,
+  type Args,
+} from "./args";
+import { beginAnalysisRequest } from "./cancel";
 
 /**
  * `compare_analysis` (M25; saved references in M25.C): diff the same analyzer across
@@ -25,7 +34,8 @@ import { asArgs, optionalBool, optionalNum, optionalStr, str, type Args } from "
  * `{ tool, a, b, comparability, diff }`, shaped like `run_analysis` (`summaryOnly` /
  * `includeData` / `maxPoints` / `axis`). B is never changed.
  */
-export async function compareAnalysis(args: Args) {
+export async function compareAnalysis(args: Args, signal?: AbortSignal) {
+  if (signal?.aborted) throw new Error("cancelled");
   const tool = str(args, "tool");
   if (!isAnalyzerId(tool)) throw new Error(`unknown analyzer: ${tool}`);
   const saved = optionalBool(args, "saved") ?? false;
@@ -73,6 +83,7 @@ export async function compareAnalysis(args: Args) {
 
   const shape = summaryOnly ? "summary" : includeData ? "full" : "compact";
   const maxPoints = optionalNum(args, "maxPoints");
+  const maxPointsMode = pointSelection(args, maxPoints);
   const compactAxis = args.axis === "compact";
   // For a saved reference an omitted offset means "use the snapshot's offset".
   const bOffset = optionalNum(args, "bOffset");
@@ -86,22 +97,35 @@ export async function compareAnalysis(args: Args) {
   const against = saved ? "saved reference" : reference;
   const log = startRun("comparison", `${tool} vs ${against} (mcp)`);
   log.start();
-  const reply = await invoke<ComparisonDto>("run_comparison", {
-    request: {
-      tool,
-      ...(saved
-        ? { saved: true, ...(requestedId ? { id: requestedId } : {}) }
-        : { id: liveId, reference, b }),
-      a,
-      ...(bOffset != null ? { bOffset } : {}),
-      shape,
-      ...(maxPoints != null ? { maxPoints } : {}),
-      ...(compactAxis ? { compactAxis: true } : {}),
-    },
-  }).catch((err: unknown) => {
-    log.finish("failed", errorMessage(err));
+  if (signal?.aborted) {
+    log.finish("cancelled");
+    throw new Error("cancelled");
+  }
+  const { requestId, release } = beginAnalysisRequest(signal);
+  let reply: ComparisonDto;
+  try {
+    reply = await invoke<ComparisonDto>("run_comparison", {
+      request: {
+        tool,
+        ...(saved
+          ? { saved: true, ...(requestedId ? { id: requestedId } : {}) }
+          : { id: liveId, reference, b }),
+        a,
+        ...(bOffset != null ? { bOffset } : {}),
+        shape,
+        ...(maxPoints != null ? { maxPoints } : {}),
+        ...(maxPointsMode ? { maxPointsMode } : {}),
+        ...(compactAxis ? { compactAxis: true } : {}),
+        requestId,
+      },
+    });
+  } catch (err) {
+    if (signal?.aborted) log.finish("cancelled");
+    else log.finish("failed", errorMessage(err));
     throw err;
-  });
+  } finally {
+    release();
+  }
   const warning = comparabilityNote(
     reply.comparability.mismatches.length,
     reply.comparability.filtersDiffer,

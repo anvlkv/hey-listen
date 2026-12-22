@@ -1,7 +1,7 @@
 ---
 slug: 011-errors
 locale: pt-BR
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -31,6 +31,7 @@ A regra é uma mensagem por área: uma fonte com falha não escurece também um 
 | Um banner sobre o dispositivo de saída | O dispositivo desapareceu ou está ocupado. A mensagem desaparece quando o dispositivo estiver disponível novamente. |
 | Uma pré-visualização que não inicia | A barra de ferramentas informa a falha; ao tentar novamente, a mensagem é removida assim que a reprodução funcionar. |
 | Um projeto que não abre | A barra de ferramentas informa isso. Um *link ausente* é diferente: o projeto abre sem o áudio. |
+| Uma linha de ferramentas marcada como com falha no Chat | A chamada do agente falhou; a linha mostra o erro e a execução pode continuar ou ser interrompida com **Parar**. |
 
 O log do aplicativo registra as mesmas falhas com carimbos de data e hora. *Ajuda → Mostrar Log…* o abre; *Abrir Pasta de Log* revela o arquivo. Uma análise lenta também aparece ali, com repetições enquanto ainda estiver em execução, o que permite distinguir entre “ainda em funcionamento” e “travado”.
 
@@ -42,7 +43,7 @@ Uma chamada com falha retorna como um erro, não como um resultado vazio; portan
 - Uma ferramenta ou tecla de opção desconhecida faz com que a chamada falhe, em vez de ser ignorada (as teclas de opção são validadas em relação ao catálogo).
 - `compare_analysis` retorna os fatos de comparabilidade mesmo quando a diferença é limitada; leia `mismatches` e `alignment.common` antes de alegar uma diferença.
 
-No modo headless, não há barra de ferramentas: o erro é a resposta. Na ponte, a janela também o exibe, para que o senhor possa ver o que o agente vê.
+No modo headless, não há barra de ferramentas: o erro é a resposta. Na ponte, a janela também o exibe, para que você possa ver o que o agente vê. Na barra de bate-papo do agente integrado, uma chamada com falha aparece na linha de ferramentas, e **Parar** encerra a execução e qualquer cálculo ainda em andamento; as mensagens na fila são enviadas assim que a execução cancelada terminar.
 
 ## A partir da linha de comando
 

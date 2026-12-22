@@ -72,6 +72,14 @@ pub fn attach() -> std::io::Result<TcpStream> {
     )
 }
 
+/// Connect to the running app's **co-op** endpoint (`--coop`).
+pub fn attach_coop() -> std::io::Result<TcpStream> {
+    attach_from(
+        Instant::now() + ATTACH_TIMEOUT,
+        endpoint::read_coop_advertisement,
+    )
+}
+
 /// [`attach`] with an explicit deadline and advertisement source (the latter is the test
 /// seam for [`endpoint::read_advertisement_at`]).
 fn attach_from(
@@ -197,6 +205,12 @@ pub fn pump_stdio(stream: TcpStream) -> std::io::Result<()> {
 /// Connect to the running app and pump stdio ⇄ its socket until either side closes.
 pub fn run() -> std::io::Result<()> {
     let stream = attach()?;
+    pump_stdio(stream)
+}
+
+/// [`run`] against the dedicated co-op endpoint (the single delegation tool).
+pub fn run_coop() -> std::io::Result<()> {
+    let stream = attach_coop()?;
     pump_stdio(stream)
 }
 

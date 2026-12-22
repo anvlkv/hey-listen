@@ -6,7 +6,7 @@
 
 use serde::Serialize;
 
-use crate::audio::analysis::shape::indices;
+use crate::audio::analysis::shape::{frame_indices, indices, series_indices, PointSelection};
 
 use super::super::stats::{DeltaHeader, DeltaStats};
 
@@ -25,13 +25,31 @@ pub struct SeriesDelta {
     pub b: Vec<Option<f32>>,
 }
 
+/// Kept indices for a per-frame delta, driven by its delta values for POI.
+fn series_keep(
+    values: impl Iterator<Item = Option<f64>>,
+    length: usize,
+    max: usize,
+    selection: PointSelection,
+) -> Vec<usize> {
+    match selection {
+        PointSelection::Uniform => indices(length, max),
+        PointSelection::Poi => series_indices(length, max, &[values.collect()]),
+    }
+}
+
 impl SeriesDelta {
-    /// Thin every parallel array by the same evenly spaced indices.
-    pub(crate) fn thin(&mut self, max: usize) {
+    /// Thin every parallel array by the same kept indices.
+    pub(crate) fn thin(&mut self, max: usize, selection: PointSelection) {
         if self.times.len() <= max {
             return;
         }
-        let keep = indices(self.times.len(), max);
+        let keep = series_keep(
+            self.values.iter().map(|value| value.map(f64::from)),
+            self.times.len(),
+            max,
+            selection,
+        );
         self.times = keep.iter().map(|&index| self.times[index]).collect();
         self.values = keep.iter().map(|&index| self.values[index]).collect();
         self.a = keep.iter().map(|&index| self.a[index]).collect();
@@ -71,13 +89,21 @@ pub struct MatrixDelta {
 
 impl MatrixDelta {
     /// Thin by whole frames, keeping `times`, `columns` and `values` in step.
-    pub(crate) fn thin(&mut self, max: usize) {
+    pub(crate) fn thin(&mut self, max: usize, selection: PointSelection) {
         let frames = self.times.len();
         if self.bins == 0 || frames <= max || self.values.len() != frames * self.bins {
             return;
         }
-        let stride = frames.div_ceil(max);
-        let keep: Vec<usize> = (0..frames).step_by(stride).collect();
+        let keep: Vec<usize> = match selection {
+            PointSelection::Uniform => {
+                let stride = frames.div_ceil(max);
+                (0..frames).step_by(stride).collect()
+            }
+            PointSelection::Poi => {
+                let values: Vec<f64> = self.values.iter().map(|&value| f64::from(value)).collect();
+                frame_indices(frames, self.bins, &values, max)
+            }
+        };
         self.times = keep.iter().map(|&frame| self.times[frame]).collect();
         self.columns = keep.iter().map(|&frame| self.columns[frame]).collect();
         let mut values = Vec::with_capacity(keep.len() * self.bins);
@@ -130,11 +156,16 @@ pub struct WaveformDelta {
 
 impl WaveformDelta {
     /// Thin `times` and `values` together; `buckets` follows the kept array.
-    pub(crate) fn thin(&mut self, max: usize) {
+    pub(crate) fn thin(&mut self, max: usize, selection: PointSelection) {
         if self.times.len() <= max {
             return;
         }
-        let keep = indices(self.times.len(), max);
+        let keep = series_keep(
+            self.values.iter().map(|value| Some(f64::from(*value))),
+            self.times.len(),
+            max,
+            selection,
+        );
         self.source_buckets = Some(self.buckets);
         self.times = keep.iter().map(|&index| self.times[index]).collect();
         self.values = keep.iter().map(|&index| self.values[index]).collect();

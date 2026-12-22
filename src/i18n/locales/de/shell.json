@@ -12,7 +12,8 @@
     "graphs": "Diagramme",
     "sources": "Quellen",
     "export": "Export",
-    "matches": "{{count}}-Abgleich"
+    "matches": "{{count}}-Abgleich",
+    "chat": "Chat"
   },
   "sidebar": {
     "searchPlaceholder": "Suchanalysatoren…",

@@ -12,7 +12,7 @@ use serde_json::{Map, Value};
 use crate::audio::analyzers::{nearest, AnalyzerId};
 
 use super::{
-    canonical_option_key, Axis, Shape, SharedParams, ToolOptions, WindowKind,
+    canonical_option_key, Axis, PointSelection, Shape, SharedParams, ToolOptions, WindowKind,
     DEFAULT_PREVIEW_RECORDS, MAX_PREVIEW_RECORDS,
 };
 
@@ -246,6 +246,7 @@ pub(crate) fn effective_window(
 pub(crate) struct OutputMode {
     pub shape: Shape,
     pub max_points: Option<usize>,
+    pub point_selection: PointSelection,
     pub axis: Axis,
     pub preview_records: usize,
 }
@@ -283,6 +284,25 @@ pub(crate) fn output_mode(args: &Value) -> Result<OutputMode, String> {
         Some(_) => return Err("`maxPoints` requires `includeData: true`".to_string()),
         None => None,
     };
+    // The selection strategy only matters when a point cap is actually thinning. A node
+    // carries its catalog defaults, so the default mode beside a null `maxPoints` is a
+    // harmless no-op; only a non-default mode asks for a cap that is not set.
+    let point_selection = match args.get("maxPointsMode").filter(|value| !value.is_null()) {
+        Some(value) => {
+            let text = value.as_str().ok_or("`maxPointsMode` must be a string")?;
+            let selection = text.parse::<PointSelection>().map_err(|_| {
+                format!(
+                    "unknown `maxPointsMode`: {text} (expected one of {})",
+                    <PointSelection as strum::VariantNames>::VARIANTS.join(", ")
+                )
+            })?;
+            if max_points.is_none() && selection != PointSelection::default() {
+                return Err("`maxPointsMode` requires `maxPoints`".to_string());
+            }
+            selection
+        }
+        None => PointSelection::default(),
+    };
     // The preview length bounds the compact object lists only, so it is meaningless in
     // the two modes that carry no compact result — rejected rather than silently dropped.
     let preview_records = match args.get("previewRecords").filter(|value| !value.is_null()) {
@@ -309,6 +329,7 @@ pub(crate) fn output_mode(args: &Value) -> Result<OutputMode, String> {
     Ok(OutputMode {
         shape,
         max_points,
+        point_selection,
         axis,
         preview_records,
     })

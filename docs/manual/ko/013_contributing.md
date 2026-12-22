@@ -1,7 +1,7 @@
 ---
 slug: 013-contributing
 locale: ko
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -59,7 +59,7 @@ status: machine-translated
 | 경계 유형 (IPC / 프로젝트) | `cargo test` — `src/bindings/`로 재생성됩니다; 결과를 커밋하세요 |
 | UI, 레이아웃 또는 CSS만 | `npm run dev`, 그다음 `http://localhost:1420/preview.html` |
 | 랜딩 페이지, 매뉴얼 페이지, 로드맵, 감사의 말 | `npm run check:landing`; `npm run build:landing` |
-| E2E에서 가시적인 동작 | `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts` |
+| E2E에서 가시적인 동작 | `npm run test:e2e -- --spec tests/tests/e2e/specs/<file>.spec.ts` |
 | 린트 / 서식 / 중복 / 크기 | 일치하는 `maid:*` 스크립트; 작업을 넘기기 전에 `npm run maid`을 한 번 완전히 실행하세요 |
 
 번들 자체가 중요한 경우에만 `npm run build`을 실행하십시오. `dist/`이 누락되면 `cargo check`가 차단됩니다.

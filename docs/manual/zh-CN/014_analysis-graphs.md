@@ -1,7 +1,7 @@
 ---
 slug: 014-analysis-graphs
 locale: zh-CN
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -50,7 +50,7 @@ status: machine-translated
 
 **DOT 与项目文件。** 该图是项目内容：它连同节点位置一起保存在 `.heyl` 文件（`LAYOUT.graphs.analysis`）中，其编辑过程中的撤销/重做步骤也与项目的其余部分一同保存。 DOT 是用于数据交换和代理处理的标准文本形式：`get_graph { graph: "analysis" }` 会读取该文件，而 `set_analysis_graph` 会将编辑后的图发送进去。与 Filter 和 Synth 不同，分析编辑器本身没有 DOT 导入/导出按钮。 多端口节点的记录标签必须按“输入-输出”顺序列出其端口，且以方位字母开头的端口名称必须加引号；请直接采用 `get_node` 中的模板，切勿自行猜测。
 
-**安装代理技能。**在工具栏的 **MCP** 弹出窗口中，**安装技能** 会将打包的 `audio-analysis` 和 `rhai` 技能复制到您选择的文件夹中，这样您的代理就能拥有本章所述的相同技能库、DOT 规范和 Rhai 契约。
+**安装代理技能。**在工具栏的 **AI** 弹出窗口中（选中 **MCP** 后），点击 **安装技能** 会将捆绑的 `audio-analysis` 和 `rhai` 技能复制到您指定的文件夹中，这样您的代理就能拥有本章所述的相同技能库、DOT 规范和 Rhai 契约。 内置代理已预装这些技能——在 **Agent** 模式下，它会构建、验证并运行来自 [Chat](016_agent.md) 的相同图。
 
 ## 使用代理
 
@@ -67,6 +67,7 @@ run_analysis_graph { graphFile: "graph.dot", includeData: true, maxPoints: 256 }
 - `run_analysis_graph` 回答了 `{ graph, window, params, nodes, rhai, visualizers, exports }`。 `nodes` 将每个分析器 ID 映射到其摘要（以及在被询问时映射到其结果），`rhai` 将每个节点 ID 映射到其端口和捕获的 `console`，`visualizers` 将每个接收器 ID 映射到其值，而 `exports` 报告每个导出项的路径、格式和字节数。
 - 该调用的 `summaryOnly` / `includeData` / `maxPoints` / `axis` 对响应进行了限定，与各节点自身的整形操作无关。在桥接环境中，运行已安装的图时，其图表也会显示在窗口中；而单次执行的 `graph` 不会触发任何标签页。
 - 对于多行 DOT 图，建议传递 `graphFile`：JSON 字符串参数在解析器处理前可能会丢失换行符。
+- 内置代理驱动与 Chat rail 相同的调用——分析器节点、`rhai` 转换、`viz:*` 和 `export` 接收器——详见 [016](016_agent.md)。
 
 完整的说明——包括节点类型、端口和记录标签规则、封装以及注意事项——请参阅代理参考文档： [驱动分析引擎](audio-analysis/SKILL.md)、[分析图](audio-analysis/analysis-graphs.md)、[MCP 服务器](audio-analysis/mcp.md) 以及 [过滤器和合成图](audio-analysis/graphs.md)，其中均遵循通用的 DOT 规范。
 

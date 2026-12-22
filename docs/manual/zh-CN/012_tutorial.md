@@ -1,7 +1,7 @@
 ---
 slug: 012-tutorial
 locale: zh-CN
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -172,7 +172,7 @@ export_analysis    { tool: "spectrum", format: "json", path: "out/spectrum.json"
 save_project       { path: "pass.heyl" }
 ```
 
-每个代理获得相同的窗口、相同的设置和相同的数值——并且应报告其测量的窗口，因为脱离窗口的读数不构成证据。整个表面的参考标准是 [代理技能](audio-analysis/SKILL.md)。
+每个代理获得相同的窗口、相同的设置和相同的数值——并且它应报告其测量的窗口，因为脱离窗口的读数不构成证据。内置代理从“聊天”栏执行相同的调用——参见 [016](016_agent.md)——而整个表面的参考文档是 [代理技能](audio-analysis/SKILL.md)。
 
 ## 从命令行
 

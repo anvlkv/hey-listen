@@ -31,7 +31,7 @@ jobs:
               - 'src/**'
               - 'src-tauri/**'
               - 'tests/reference/**'
-              - 'e2e/**'
+              - 'tests/e2e/**'
               - 'scripts/**'
               - 'public/**'
               - 'package.json'
@@ -41,7 +41,7 @@ jobs:
               - 'vite.config.ts'
               - 'index.html'
               - 'preview.html'
-              - 'e2e/configs/**'
+              - 'tests/e2e/configs/**'
               - 'eslint.config.js'
               - 'lint-staged.config.mjs'
               - '.prettierrc.json'
@@ -360,7 +360,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: e2e-report-${{ matrix.os }}
-          path: e2e/artifacts
+          path: tests/e2e/artifacts
           if-no-files-found: ignore
           retention-days: 7
         # Diagnostic only. When the artifact service answers with an HTML error page,

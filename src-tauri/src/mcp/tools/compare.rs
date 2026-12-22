@@ -5,12 +5,14 @@
 
 use serde_json::{json, Value};
 
-use super::schema::{tool, ToolClass};
+use super::id::McpTool;
+use super::schema::{analyzer_id, tool, ToolClass};
+use crate::audio::analysis::MAX_PREVIEW_RECORDS;
 
 /// The comparison tool entry.
 pub(super) fn tools() -> Vec<Value> {
     vec![tool(
-        "compare_analysis",
+        McpTool::CompareAnalysis,
         "Compare analysis",
         ToolClass::OBSERVE,
         "Diff **the same analyzer** across two independently open projects, or against \
@@ -36,10 +38,9 @@ pub(super) fn tools() -> Vec<Value> {
         json!({
             "type": "object",
             "properties": {
-                "tool": {
-                    "type": "string",
-                    "description": "An analyzer id from list_analyzers (the same tool on both sides).",
-                },
+                "tool": analyzer_id(
+                    "An analyzer id from list_analyzers (the same tool on both sides).",
+                ),
                 "id": {
                     "type": "string",
                     "description": "The comparison's id. With `saved`, names the saved pair to use (default: the newest for `tool`; a project may hold several). A live comparison stores its snapshot under this id.",
@@ -65,10 +66,15 @@ pub(super) fn tools() -> Vec<Value> {
                     "minimum": 2,
                     "description": "With includeData, thin series/matrix arrays to at most this many points.",
                 },
+                "maxPointsMode": {
+                    "type": "string",
+                    "enum": ["poi", "uniform"],
+                    "description": "How maxPoints picks kept points (default poi: global extremes, peaks, valleys, transitions and the richest/dullest frames with coverage; uniform: evenly spaced).",
+                },
                 "previewRecords": {
                     "type": "integer",
                     "minimum": 1,
-                    "maximum": 50,
+                    "maximum": MAX_PREVIEW_RECORDS,
                     "description": "Records kept in each compact event/note/object list preview (default 5).",
                 },
                 "axis": {

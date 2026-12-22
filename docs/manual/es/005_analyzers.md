@@ -1,7 +1,7 @@
 ---
 slug: 005-analyzers
 locale: es
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -69,6 +69,7 @@ run_analysis   { tool: "spectrum", includeData: true, maxPoints: 256 }
 - `display: false` realiza el cálculo sin abrir una pestaña; `transient: true` significa que la ventana, los parámetros y las opciones de la llamada no modifican el proyecto.
 - `channels: [0, 1]` ejecuta la misma herramienta una vez por canal de salida, lo que permite comparar las bandas de un filtro de salidas múltiples en una sola llamada.
 - `noteMetrics.bounds` proporciona cada intervalo de nota detectado, incluso en la respuesta compacta, por lo que la segmentación no requiere las matrices completas.
+- Las respuestas decimadas adoptan por defecto el valor `maxPointsMode: "poi"` (punto de interés): se conservan los extremos, los valores mínimo y máximo de cada columna, los picos y valles más destacados, las transiciones abruptas y los fotogramas más ricos y más apagados de una matriz o un espectrograma; el resto del presupuesto se distribuye entre los huecos más grandes. Indique `"uniform"` para un espaciado uniforme.
 
 ## Desde la línea de comandos
 

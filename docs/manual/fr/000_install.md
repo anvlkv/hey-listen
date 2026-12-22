@@ -1,7 +1,7 @@
 ---
 slug: 000-install
 locale: fr
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -65,4 +65,4 @@ La [note de développement 007](../development/007_cli-gui-mcp-separation.md) ex
 
 ## Avec un agent
 
-L’installation ne nécessite aucun appel MCP — mais une fois l’application ouverte, un agent la pilote. Activez MCP dans la fenêtre contextuelle de l’agent, puis associez l’agent à l’application ; la section [Pilotage du moteur d’analyse](audio-analysis/SKILL.md) couvre les deux cas de figure (application en direct ou en mode headless) et explique par où commencer.
+L'installation ne nécessite aucun appel MCP — mais une fois l'application ouverte, un agent la pilote. Ouvrez **AI** dans la barre d’outils et sélectionnez **MCP** pour associer un agent externe à l’application, ou sélectionnez **Agent** pour discuter avec l’agent intégré ([016](016_agent.md)) ; la section [Pilotage du moteur d’analyse](audio-analysis/SKILL.md) traite des deux interfaces externes (application en direct ou en mode headless) et explique par où commencer.

@@ -1,7 +1,7 @@
 ---
 slug: 012-tutorial
 locale: pt-BR
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -172,7 +172,7 @@ export_analysis    { tool: "spectrum", format: "json", path: "out/spectrum.json"
 save_project       { path: "pass.heyl" }
 ```
 
-Um agente recebe a mesma janela, as mesmas configurações e os mesmos números — e deve relatar a janela que mediu, pois uma leitura sem sua janela não constitui evidência. A referência para toda a superfície é [a habilidade do agente](audio-analysis/SKILL.md).
+Um agente recebe a mesma janela, as mesmas configurações e os mesmos números — e deve relatar a janela que mediu, pois uma leitura sem sua janela não constitui evidência. O agente integrado executa as mesmas chamadas a partir da barra de bate-papo — consulte [016](016_agent.md) — e a referência para toda a superfície é [a habilidade do agente](audio-analysis/SKILL.md).
 
 ## A partir da linha de comando
 

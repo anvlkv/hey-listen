@@ -60,12 +60,15 @@ choosing one.
 
 ## With an agent
 
-An agent connects over the Model Context Protocol. Open **MCP** in the Toolbar and switch
-it **Enabled**; the popover shows the live endpoint and prints the `mcpServers` JSON.
-Point your client at `heylisten-mcp` (the bridge into the running app) or at
-`hey-listen-cli --mcp` (a headless server with no window). **Follow agent actions** decides
-whether a bridged session drives this window: on, the UI tracks every call; off, the
-session runs detached and never touches the loaded project.
+An agent connects over the Model Context Protocol, or works from the Chat rail inside the
+app. Open **AI** in the Toolbar and pick one of three states: **Off**, **MCP**, or
+**Agent**. **MCP** shows the live endpoint and the copyable `mcpServers` JSON; point your
+client at `heylisten-mcp` (the bridge into the running app) or at `hey-listen-cli --mcp`
+(a headless server with no window). **Follow this window** decides whether a bridged
+session drives this window: on, the UI tracks every call; off, the session runs detached
+and never touches the loaded project. **Agent** turns on the built-in agent — its
+settings, **Chat** and **History** rails, and workspace sandbox — covered in
+[016](016_agent.md).
 
 An agent sees the same project, not a copy of it. `get_state` reports the source, the
 analysis window, the shared parameters, the open tools, and the project's name and path,

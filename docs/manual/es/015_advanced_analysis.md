@@ -1,7 +1,7 @@
 ---
 slug: 015-advanced-analysis
 locale: es
-sourceCommit: 323fbd2
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -17,13 +17,13 @@ La grabación es de 25,2 segundos de audio mono a 22,05 kHz (el canto de un páj
 - ¿A qué frecuencia alcanza su punto máximo el canto, entre los cantos más fuertes?
 - ¿Qué tono tiene el canto? ¿Y en qué punto el rastreador no capta nada?
 
-Seleccione el intervalo de **10,0 a 16,0 segundos** en la línea de tiempo: ahí es donde los cantos se escuchan con mayor claridad. Todo lo que se indique a continuación se refiere únicamente a esa ventana; introduzca los límites con el lápiz situado junto a la lectura de la ventana para que el inicio, el final y la duración se registren conjuntamente.
+Seleccione el intervalo de **10,0 a 16,0 segundos** en la línea de tiempo: ahí es donde los cantos se oyen con mayor claridad. Todo lo que se indique a continuación se refiere únicamente a esa ventana; introduzca los límites con el lápiz situado junto a la lectura de la ventana para que el inicio, el final y la duración se registren conjuntamente.
 
 ## 1. Divida la grabación en bandas
 
 Abra **Gráficos → Gráfico de filtro**. El gráfico de filtro consiste en una entrada que se dirige a **varios nodos `output`**, cada uno en su propio canal:
 
-```dot
+```text
 digraph {
     node [shape=record];
     in   [kind="input"];
@@ -40,15 +40,15 @@ digraph {
 }
 ```
 
-Las tres salidas son **bandas**: el canal 0 corresponde al ruido de fondo por debajo de 800 Hz, el canal 1 a la banda de llamadas (2,5–8 kHz) y el canal 2 a los agudos por encima de 9 kHz. Importe el gráfico desde un archivo `.dot` mediante el botón de carpeta, o conecte los puertos manualmente; los puertos son de tipo específico y se rechaza cualquier enlace incompatible. Consulte [Modificar el sonido](004_graphs.md) para ver el editor de gráficos y el catálogo de nodos.
+Las tres salidas son **bandas**: el canal 0 corresponde al ruido de fondo por debajo de 800 Hz, el canal 1 a la banda de llamadas (2,5–8 kHz) y el canal 2 a los agudos por encima de 9 kHz. Importe el gráfico desde un archivo `.dot` mediante el botón de carpeta, o conecte los puertos manualmente; los puertos tienen un tipo definido y se rechaza cualquier enlace incompatible. Consulte [Modificar el sonido](004_graphs.md) para ver el editor de gráficos y el catálogo de nodos.
 
 **Active el filtro** en la barra de herramientas de la línea de tiempo para que todos los analizadores, la vista previa y la forma de onda lean la salida del gráfico. Dado que el gráfico declara más de una salida, la pestaña del filtro ofrece un selector de **Salida**; este establece el análisis compartido `channel`:
 
 | Resultado | Banda | Lo que muestra un espectro |
 | --- | --- | --- |
-| Salida 1 (canal 0) | ruido sordo, por debajo de 800 Hz | un pico bajo cerca de los 86 Hz, con una atenuación de unos 32 dB |
+| Salida 1 (canal 0) | ruido sordo, por debajo de los 800 Hz | un pico bajo cerca de los 86 Hz, con una atenuación de unos 32 dB |
 | Salida 2 (canal 1) | banda de llamada, 2,5–8 kHz | El canto del pájaro: un pico cercano a los 5,37 kHz |
-| Salida 3 (canal 2) | aire, por encima de los 9 kHz | casi nada |
+| Salida 3 (canal 2) | aire, por encima de 9 kHz | casi nada |
 
 Analice una banda cada vez seleccionando su salida: la misma pestaña «Espectro» se vuelve a ejecutar en otro canal sin cambiar la fuente, la ventana ni el gráfico. Este es el objetivo de un filtro de salidas múltiples: una separación que se puede medir, no una mezcla que haya que adivinar.
 
@@ -56,7 +56,7 @@ Analice una banda cada vez seleccionando su salida: la misma pestaña «Espectro
 
 Abra **Gráficos → Gráfico de análisis**. El gráfico guardado recorre el mismo proceso que un flujo de datos escrito ([Componer analizadores, código y gráficos](014_analysis-graphs.md)):
 
-```dot
+```text
 digraph {
     node [shape=record];
     spectrum [kind="spectrum", channel=1, includeData=true, maxPoints=512];
@@ -79,7 +79,7 @@ El script del nodo `rhai` es el ejemplo *Frecuencia máxima* de la paleta de có
 - **Los nodos analizadores se asocian a su propio canal.** Tanto `spectrum` como `pitchYin` transportan `channel: 1` (la banda de llamada), por lo que el gráfico no depende de la salida que muestre en cada momento la pestaña del filtro. Los parámetros compartidos de un nodo prevalecen sobre los del proyecto únicamente para ese nodo.
 - **El modelado es un parámetro del nodo.** `spectrum` establece `includeData: true` (y `maxPoints` en «thin») porque el nodo Rhai lee sus matrices `magDb` y `freqs`; `pitchYin` alimenta directamente a su receptor de gráficos, por lo que este recibe el resultado completo independientemente del modelado.
 - **Rhai es la capa de integración.** Su script devuelve la frecuencia del bin más intenso como un `scalar` tipado; la salida `print` aparece en la **Consola** de la pestaña de código y en la ficha del nodo. El contrato exacto se encuentra en la habilidad `rhai` (`skills/rhai/SKILL.md`).
-- **Los sumideros son resultados con nombre.** Haga doble clic en el título de un sumidero para asignarle un nombre; el nombre es la entrada **Resultados** de la barra lateral de gráficos y el título del gráfico. Al ejecutar el gráfico no se abren los gráficos: abra un resultado desde la barra lateral o mediante **Abrir gráfico** en el nodo.
+- **Los sumideros son resultados con nombre.** Haga doble clic en el título de un sumidero para asignarle un nombre; el nombre es la entrada **Resultados** de la barra lateral de gráficos y el título del gráfico. Al ejecutar el gráfico no se abren los gráficos; abra un resultado desde la barra lateral o mediante **Abrir gráfico** en el nodo.
 
 Pulse **Ejecutar** en la barra de herramientas del gráfico (o en la pestaña de código Rhai; ambas opciones ejecutan el gráfico completo). Las tres lecturas corresponden a una pasada por una ventana:
 
@@ -95,7 +95,7 @@ Las lagunas en la pista de tono forman parte de la respuesta: en una fuente poli
 
 - **La regla de los canales.** La pestaña **Salida** del filtro establece el `channel` compartido; el `channel` propio de un nodo analizador lo anula para ese nodo. Un gráfico que fija sus canales sigue dando la misma respuesta cuando cambia la salida de la pestaña del filtro, y esa es la razón para fijarlos.
 - **`includeData` es para Rhai, no para los receptores.** Un receptor de gráficos conectado directamente a un analizador siempre recibe el resultado completo; un nodo Rhai ve la vista previa compacta (estadísticas, sin matrices) a menos que `includeData` esté activado.
-- **Un filtro, tres vistas.** El gráfico del filtro se ejecuta antes de la vista previa y de todos los analizadores; las pistas de la línea de tiempo muestran una pista por canal de salida, de modo que pueda ver las bandas que genera el gráfico.
+- **Un filtro, tres vistas.** El gráfico del filtro se ejecuta antes de la vista previa y de todos los analizadores; las pistas de la línea de tiempo muestran una pista por canal de salida, de modo que puede ver las bandas que genera el gráfico.
 - **Guárdelo.** Tanto el gráfico del filtro como el gráfico de análisis se encuentran en el archivo `.heyl` junto con la ventana, los parámetros y las anotaciones; vuelva a abrir el proyecto y la pasada estará tal y como la dejó.
 
 ## La película, de Mark
@@ -122,8 +122,8 @@ El mismo caso, una llamada por movimiento:
 ```text
 open_audio_file     { path: "tests/reference/recordings/bird.wav" }
 set_analysis_window { start: 10.0, end: 16.0 }
-set_filter_graph    { graphFile: "e2e/fixtures/bird-bands.dot", enabled: true }
-set_analysis_graph  { graphFile: "e2e/fixtures/bird-analysis.dot" }
+set_filter_graph    { graphFile: "tests/e2e/fixtures/bird-bands.dot", enabled: true }
+set_analysis_graph  { graphFile: "tests/e2e/fixtures/bird-analysis.dot" }
 run_analysis_graph  { summaryOnly: true }
 run_analysis        { tool: "spectrum", params: { channel: 1 }, summaryOnly: true }
 run_analysis        { tool: "pitchYin", params: { channel: 1 }, summaryOnly: true }
@@ -137,7 +137,7 @@ La CLI por lotes realiza el mismo proceso en modo sin interfaz gráfica:
 
 ```sh
 hey-listen-cli analyze tests/reference/recordings/bird.wav \
-  --start 10 --end 16 --filter e2e/fixtures/bird-bands.dot \
+  --start 10 --end 16 --filter tests/e2e/fixtures/bird-bands.dot \
   -p channel=1 -t spectrum -t pitchYin --summary
 ```
 

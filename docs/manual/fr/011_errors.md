@@ -1,7 +1,7 @@
 ---
 slug: 011-errors
 locale: fr
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -31,6 +31,7 @@ La règle est la suivante : un seul message par interface. Une source défaillan
 | Une bannière concernant le périphérique de sortie | L’appareil a disparu ou est occupé. Ce message disparaît dès qu’un appareil est à nouveau disponible. |
 | Un aperçu qui ne démarre pas | La barre d’outils signale le problème ; une nouvelle tentative efface le message dès que la lecture fonctionne à nouveau. |
 | Un projet qui ne s'ouvre pas | La barre d’outils le signale. Un *lien manquant* est différent : le projet s’ouvre sans l’audio. |
+| Une barre d’outils marquée comme « en échec » dans le chat | L'appel de l'agent a échoué ; la ligne affiche l'erreur et l'exécution peut se poursuivre ou être interrompue à l'aide de **Stop**. |
 
 Le journal de l’application enregistre ces mêmes erreurs avec des horodatages. *Aide → Afficher le journal…* permet de l’ouvrir ; *Ouvrir le dossier du journal* affiche le fichier. Une analyse lente y apparaît également, avec des répétitions tant qu’elle est en cours d’exécution, ce qui vous permet de distinguer « toujours en cours » de « bloqué ».
 
@@ -42,7 +43,7 @@ Un appel ayant échoué renvoie une erreur, et non un résultat vide ; un agent 
 - Un outil ou une touche d’option inconnu(e) entraîne l’échec de l’appel au lieu d’être ignoré(e) (les touches d’option sont validées par rapport au catalogue).
 - `compare_analysis` renvoie les faits de comparabilité même lorsque le delta est limité ; veuillez lire les sections `mismatches` et `alignment.common` avant de signaler une différence.
 
-En mode « headless », il n’y a pas de barre d’outils : l’erreur est la réponse. Sur le « bridge », la fenêtre l’affiche également, ce qui vous permet de voir ce que l’agent voit.
+En mode « headless », il n’y a pas de barre d’outils : l’erreur est la réponse. Sur le « bridge », la fenêtre l’affiche également, ce qui vous permet de voir ce que l’agent voit. Dans la barre de discussion intégrée de l’agent, un appel ayant échoué apparaît dans sa ligne d’outils, et le bouton **Stop** met fin à l’exécution et à tout calcul encore en cours ; les messages en file d’attente sont envoyés une fois l’exécution annulée terminée.
 
 ## Depuis la ligne de commande
 

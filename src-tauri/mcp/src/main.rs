@@ -7,6 +7,9 @@
 //! the running app. When the app's MCP server is not enabled it errors — decision (a):
 //! no headless fallback and no auto-start (that machinery is deleted).
 //!
+//! With `--coop` it attaches to the dedicated co-op endpoint instead (the app's
+//! delegation surface for external agents), reading the co-op advertisement.
+//!
 //! It is its own crate (`src-tauri/mcp/`, package `heylisten-mcp`) that links the app
 //! crate as a library: the app package therefore has no `heylisten-mcp` bin target, so
 //! the rpm/msi/deb bundles do not install a client binary the app never spawns.
@@ -16,7 +19,13 @@
 //! `tauri.conf.json` (`plugins.cli`).
 
 fn main() {
-    if let Err(err) = hey_listen_lib::mcp::bridge::run() {
+    let coop = std::env::args().skip(1).any(|arg| arg == "--coop");
+    let result = if coop {
+        hey_listen_lib::mcp::bridge::run_coop()
+    } else {
+        hey_listen_lib::mcp::bridge::run()
+    };
+    if let Err(err) = result {
         eprintln!("heylisten-mcp: {err}");
         std::process::exit(1);
     }

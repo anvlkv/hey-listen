@@ -1,7 +1,7 @@
 ---
 slug: 012-tutorial
 locale: ja
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -172,7 +172,7 @@ export_analysis    { tool: "spectrum", format: "json", path: "out/spectrum.json"
 save_project       { path: "pass.heyl" }
 ```
 
-エージェントは、同じウィンドウ、同じ設定、同じ数値を受け取ります。そして、測定したウィンドウを報告する必要があります。なぜなら、ウィンドウを伴わない測定値は証拠とはならないからです。表面全体に関する参照は [エージェントスキル](audio-analysis/SKILL.md) です。
+エージェントは、同じウィンドウ、同じ設定、同じ数値を取得します。また、測定したウィンドウを報告する必要があります。なぜなら、ウィンドウを伴わない測定値は証拠とはならないからです。組み込みのエージェントは、チャットレールから同じ呼び出しを実行します（[016](016_agent.md)を参照）。また、表面全体に関するリファレンスは[エージェントスキル](audio-analysis/SKILL.md)です。
 
 ## コマンドラインから
 

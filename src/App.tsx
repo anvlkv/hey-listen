@@ -1,4 +1,4 @@
-import { createSignal, onCleanup, onMount, Show } from "solid-js";
+import { createEffect, createSignal, on, onCleanup, onMount, Show } from "solid-js";
 import { useTranslation } from "solid-i18next";
 import "./App.css";
 import AboutDialog from "./components/AboutDialog";
@@ -19,6 +19,8 @@ import { sidebarOpen } from "./state/activityBar";
 import { dragActive, initDragDrop } from "./state/dragdrop";
 import { initMenu, aboutOpen, cliToolOpen, setAboutOpen, setCliToolOpen } from "./state/menu";
 import { initMcp } from "./state/mcp";
+import { initAgent } from "./state/agent";
+import { initSurface, surfaceMode } from "./state/mcpSettings";
 import { initDispatcher } from "./state/keybindings/dispatcher";
 import { initLiveLink } from "./state/liveLink";
 import { initProjectHistory } from "./state/project/push";
@@ -42,6 +44,8 @@ const TOP_MIN = 200;
 const SIDEBAR_DEFAULT = 260;
 const SIDEBAR_MIN = 160;
 const SIDEBAR_MAX = 520;
+/** Minimum width the Sidebar widens to when Agent mode opens its chat rail. */
+const AGENT_SIDEBAR_WIDTH = 360;
 
 /**
  * Hey Listen shell.
@@ -63,6 +67,26 @@ export default function App() {
   let disposeDispatcher: (() => void) | undefined;
   let disposeSynthLive: (() => void) | undefined;
   let disposeLiveLink: (() => void) | undefined;
+  let disposeAgent: (() => void) | undefined;
+  let disposed = false;
+
+  // Agent mode is a chat rail: widen the Sidebar on entering, and give the room back
+  // when leaving, unless the user resized it while in Agent mode.
+  let beforeAgentWidth: number | null = null;
+  createEffect(
+    on(surfaceMode, (mode) => {
+      if (mode === "agent") {
+        const current = sidebarWidth();
+        if (current < AGENT_SIDEBAR_WIDTH) {
+          beforeAgentWidth = current;
+          setSidebarWidth(AGENT_SIDEBAR_WIDTH);
+        }
+      } else if (beforeAgentWidth !== null) {
+        if (sidebarWidth() === AGENT_SIDEBAR_WIDTH) setSidebarWidth(beforeAgentWidth);
+        beforeAgentWidth = null;
+      }
+    }),
+  );
 
   const clamp = (height: number) => {
     const max = Math.max(BOTTOM_MIN, (main?.clientHeight ?? 0) - TOP_MIN);
@@ -108,6 +132,11 @@ export default function App() {
     void initCapture();
     void initMenu();
     void initMcp();
+    void initSurface();
+    void initAgent().then((unlisten) => {
+      if (disposed) unlisten();
+      else disposeAgent = unlisten;
+    });
     // Load any installed (user) themes; built-ins already applied at module load.
     void refreshThemes();
     disposeDragDrop = initDragDrop();
@@ -117,7 +146,9 @@ export default function App() {
     window.addEventListener("resize", handleResize);
   });
   onCleanup(() => {
+    disposed = true;
     window.removeEventListener("resize", handleResize);
+    disposeAgent?.();
     disposeCapture();
     disposeDragDrop?.();
     disposeDispatcher?.();

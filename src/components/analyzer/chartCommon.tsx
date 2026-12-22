@@ -1,4 +1,5 @@
-import { createSignal, type JSX, type Setter } from "solid-js";
+import { Show, createSignal, type JSX, type Setter } from "solid-js";
+import type uPlot from "uplot";
 import { useAnalyzerT } from "../../lib/analyzerText";
 import type { TooltipProps } from "@dschz/solid-uplot/plugins";
 import ChartTooltip from "./ChartTooltip";
@@ -28,6 +29,23 @@ export function chartAxisStyle() {
     grid: { stroke: t.gridFaint },
     ticks: { stroke: t.ticks },
     font: t.font,
+  };
+}
+
+/**
+ * Axis style for a compact chart thumbnail: theme-coloured tick labels, no grid and no
+ * axis titles. uPlot expands an empty `axes: []` into its default black x/y axes, so a
+ * thumbnail must name its axes with this style instead of passing none.
+ */
+export function thumbnailAxisStyle(): Partial<uPlot.Axis> {
+  const t = chartTheme();
+  return {
+    stroke: t.axis,
+    ticks: { stroke: t.ticks },
+    grid: { show: false },
+    font: t.font,
+    size: 18,
+    space: 32,
   };
 }
 
@@ -91,19 +109,31 @@ export function ChartPlot(props: {
   onContextMenu?: (event: MouseEvent) => void;
   /** Extra classes for a layout variant (e.g. a stacked lane). */
   class?: string;
+  /** Render as a chart thumbnail: no zoom chrome or pointer interaction. */
+  thumbnail?: boolean;
   children: JSX.Element;
 }) {
   const reveal = createZoomReveal(() => props.zoom.zoomed ?? false);
-  const className = () => ["analyzer-plot", "chart-plot", props.class].filter(Boolean).join(" ");
+  const className = () =>
+    ["analyzer-plot", "chart-plot", props.thumbnail ? "is-thumbnail" : null, props.class]
+      .filter(Boolean)
+      .join(" ");
   return (
     <div
       class={className()}
-      {...reveal.attach}
-      onWheel={(event) => props.onWheel?.(event)}
-      onContextMenu={(event) => props.onContextMenu?.(event)}
+      {...(props.thumbnail ? {} : reveal.attach)}
+      onWheel={(event) => {
+        if (!props.thumbnail) props.onWheel?.(event);
+      }}
+      onContextMenu={(event) => {
+        if (props.thumbnail) return;
+        props.onContextMenu?.(event);
+      }}
     >
       {props.children}
-      <ZoomChrome zoom={props.zoom} revealed={reveal.revealed()} />
+      <Show when={!props.thumbnail}>
+        <ZoomChrome zoom={props.zoom} revealed={reveal.revealed()} />
+      </Show>
     </div>
   );
 }
@@ -120,11 +150,13 @@ export function UplotChartPlot(props: {
   onWheel?: (event: WheelEvent) => void;
   onContextMenu?: (event: MouseEvent) => void;
   class?: string;
+  thumbnail?: boolean;
   children: JSX.Element;
 }) {
   return (
     <ChartPlot
       class={props.class}
+      thumbnail={props.thumbnail}
       zoom={{
         zoomIn: props.zoom.zoomIn,
         zoomOut: props.zoom.zoomOut,

@@ -1,7 +1,7 @@
 import { createSignal } from "solid-js";
 import { invoke } from "../lib/ipc";
 import { sanitizeLayout } from "../lib/dockviewLayout";
-import type { DockviewApi, DockviewGroupPanel, SerializedDockview } from "dockview";
+import type { DockviewApi, SerializedDockview } from "dockview";
 import { isAnalyzerId } from "./analyzer/lookup";
 import type { AnalyzerId } from "./analyzer/types";
 import { isCompareId } from "./compare/id";
@@ -22,6 +22,7 @@ import { languageRevision, translate } from "../lib/i18nT";
 import { analyzerCatalogEntries } from "./analyzer/catalog";
 import { rowCount, rowsOf } from "../lib/graph/table";
 import { dockApi } from "./dockApi";
+import { addToMainGrid } from "./openTool";
 import { isSystemPanel, poppedViews, popoutView, systemTitle } from "./popout";
 import { toolById, type ToolId } from "./tools";
 
@@ -39,6 +40,7 @@ import { toolById, type ToolId } from "./tools";
 
 export { dockApi, setDockApi } from "./dockApi";
 export { TOOLS, toolById, type ToolDef, type ToolId } from "./tools";
+export { isToolDirection, openTool, TOOL_DIRECTIONS, type ToolPosition } from "./openTool";
 export {
   isGraphView,
   isPopoutView,
@@ -99,88 +101,6 @@ export function cycleWorkbenchTab(direction: 1 | -1): void {
   const index = group.panels.indexOf(active);
   const next = group.panels[(index + direction + group.panels.length) % group.panels.length];
   next.api.setActive();
-}
-
-/**
- * Where a new tab goes: dockview's directions. `within` adds a tab to the group (the
- * default); the other four split that group and put the tab on that side of it.
- */
-export const TOOL_DIRECTIONS = ["within", "left", "right", "above", "below"] as const;
-export type ToolDirection = (typeof TOOL_DIRECTIONS)[number];
-
-export function isToolDirection(value: unknown): value is ToolDirection {
-  return typeof value === "string" && (TOOL_DIRECTIONS as readonly string[]).includes(value);
-}
-
-/** `open_tool`'s optional placement: dockview's `position`, addressed from the Workbench. */
-export interface ToolPosition {
-  /** A group id (`get_state.workbench.groups`), or a tool id open in that group. */
-  referenceGroup?: string;
-  /** `within` (default) adds a tab; the others split the group and place the tab there. */
-  direction?: ToolDirection;
-}
-
-/** Open a tool's tab, or focus it if it is already open (no duplicate tabs). */
-export async function openTool(id: ToolId, position?: ToolPosition) {
-  const api = dockApi();
-  if (!api) return;
-  const existing = api.getPanel(id);
-  if (existing) {
-    existing.api.setActive();
-    return;
-  }
-  // A popped-out tool lives in its own window: selecting it must raise that window
-  // instead of opening a duplicate tab here (no duplicate analyzer tabs).
-  const raised = await invoke<boolean>("focus_popout", { view: id }).catch(() => false);
-  if (raised) return;
-  // New tools always open in the **main** window, even when a popout is focused.
-  addToMainGrid(api, id, toolById(id).title, position);
-}
-
-/** Add a tool to the main window's grid — never into a popped-out group. */
-function addToMainGrid(api: DockviewApi, id: string, title: string, position?: ToolPosition) {
-  const reference = position?.referenceGroup
-    ? requireGroup(api, position.referenceGroup)
-    : mainGridGroup(api);
-  if (reference) {
-    api.addPanel({
-      id,
-      component: id,
-      title,
-      position: { referenceGroup: reference, direction: position?.direction ?? "within" },
-    });
-  } else {
-    // Every group is popped out (or the grid is empty): create a fresh one.
-    const group = api.addGroup();
-    api.addPanel({
-      id,
-      component: id,
-      title,
-      position: { referenceGroup: group, direction: "within" },
-    });
-  }
-}
-
-/** The group a tab joins when the caller names none: the first one in the grid. */
-function mainGridGroup(api: DockviewApi): DockviewGroupPanel | undefined {
-  return api.groups.find((group) => group.api.location.type === "grid");
-}
-
-/**
- * Resolve a placement's `referenceGroup`: a group id, or the id of a tool open in that
- * group (agents know tools, not dockview's generated group ids). An unknown value is an
- * error — falling back would put the tab somewhere the caller did not ask for.
- */
-function requireGroup(api: DockviewApi, referenceGroup: string): DockviewGroupPanel {
-  const group =
-    api.groups.find((candidate) => candidate.id === referenceGroup) ??
-    api.getPanel(referenceGroup)?.group;
-  if (!group) {
-    throw new Error(
-      `unknown referenceGroup: ${referenceGroup} (a group id from get_state.workbench.groups, or an open tool id)`,
-    );
-  }
-  return group;
 }
 
 /** The Workbench's groups, for `get_state`: the ids `open_tool.position` accepts. */

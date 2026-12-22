@@ -169,3 +169,57 @@ fn run_analysis_rejects_a_mis_scoped_max_points() {
     // The well-scoped form still decimates.
     assert_spectrum_max_points_decimates(&mut session);
 }
+
+#[test]
+fn max_points_mode_is_validated_and_defaults_to_poi() {
+    let mut session = HeadlessSession::default();
+    session
+        .dispatch(
+            "render_synth",
+            json!({ "graph": sine_graph_value(), "seconds": 0.5 }),
+        )
+        .unwrap();
+
+    // The mode only applies when a cap is actually thinning.
+    let error = session
+        .dispatch(
+            "run_analysis",
+            json!({ "tool": "spectrum", "includeData": true, "maxPointsMode": "uniform" }),
+        )
+        .unwrap_err();
+    assert!(error.contains("requires `maxPoints`"), "{error}");
+
+    // Unknown modes name the allowed values.
+    let error = session
+        .dispatch(
+            "run_analysis",
+            json!({
+                "tool": "spectrum",
+                "includeData": true,
+                "maxPoints": 8,
+                "maxPointsMode": "even"
+            }),
+        )
+        .unwrap_err();
+    assert!(error.contains("unknown `maxPointsMode`"), "{error}");
+    assert!(
+        error.contains("poi") && error.contains("uniform"),
+        "{error}"
+    );
+
+    // Both declared modes are accepted.
+    for mode in ["poi", "uniform"] {
+        let value = session
+            .dispatch(
+                "run_analysis",
+                json!({
+                    "tool": "spectrum",
+                    "includeData": true,
+                    "maxPoints": 8,
+                    "maxPointsMode": mode
+                }),
+            )
+            .unwrap();
+        assert_eq!(value["result"]["magDb"].as_array().unwrap().len(), 8);
+    }
+}

@@ -8,16 +8,16 @@ manual's screenshots are. **One video per chapter**, rendered to
 ## Shape
 
 ```
-e2e/manual/guide/001_shell.spec.ts … 014_analysis_graphs.spec.ts  one spec per chapter (frames)
-e2e/manual/tutorial/tutorial.spec.ts                     the capstone tutorial film (`tutorial`)
-e2e/manual/advanced/tutorial.spec.ts                     the advanced-analysis tutorial (`tutorial-advanced`)
-e2e/manual/audio/manual_audio.spec.ts                    one data-driven spec: every film's soundtrack
-e2e/support/guideCapture.ts                              steps, bursts, timetable, chapter manifest
-e2e/support/guideSession.ts                              shell prep + runChapter
-e2e/support/manualAudio.ts                               render_synth -> export_audio
-e2e/configs/manual-video.wdio.conf.ts                    npm run capture:manual-video
-e2e/configs/manual-tutorial.wdio.conf.ts                 npm run capture:tutorial
-e2e/configs/manual-audio.wdio.conf.ts                    npm run capture:manual-audio
+tests/e2e/manual/guide/001_shell.spec.ts … 014_analysis_graphs.spec.ts  one spec per chapter (frames)
+tests/e2e/manual/tutorial/tutorial.spec.ts                     the capstone tutorial film (`tutorial`)
+tests/e2e/manual/advanced/tutorial.spec.ts                     the advanced-analysis tutorial (`tutorial-advanced`)
+tests/e2e/manual/audio/manual_audio.spec.ts                    one data-driven spec: every film's soundtrack
+tests/e2e/support/guideCapture.ts                              steps, bursts, timetable, chapter manifest
+tests/e2e/support/guideSession.ts                              shell prep + runChapter
+tests/e2e/support/manualAudio.ts                               render_synth -> export_audio
+tests/e2e/configs/manual-video.wdio.conf.ts                    npm run capture:manual-video
+tests/e2e/configs/manual-tutorial.wdio.conf.ts                 npm run capture:tutorial
+tests/e2e/configs/manual-audio.wdio.conf.ts                    npm run capture:manual-audio
 video/story-assets/manual/<id>/{music,click,ding}.dot     agent-composed synth graphs (committed)
 video/src/manual/                                        Remotion ManualChapter compositions
 video/src/tutorial/                                      Remotion Tutorial compositions (one per tutorial)
@@ -35,8 +35,8 @@ bird recording ([chapter `015`](../../docs/manual/en/015_advanced_analysis.md)).
 
 - `video/story-assets/advanced-example.heyl` — the advanced tutorial's project: the
   `tests/reference/recordings/bird.wav` source, the 10–16 s window, the three-band filter
-  graph (`e2e/fixtures/bird-bands.dot`) and the call-band analysis graph
-  (`e2e/fixtures/bird-analysis.dot`). It was saved by the headless MCP (`open_audio_file`
+  graph (`tests/e2e/fixtures/bird-bands.dot`) and the call-band analysis graph
+  (`tests/e2e/fixtures/bird-analysis.dot`). It was saved by the headless MCP (`open_audio_file`
   → `set_filter_graph` → `set_analysis_graph` → `save_project`); the app opens the same
   `LAYOUT.graphs.analysis` layout the GUI writes.
 - Compositions are derived from the manifest: `tutorial` → `AudioAnalysisTutorial`,
@@ -113,7 +113,7 @@ skill, checked in beside the shots:
 `render_synth` and writes it with `export_audio` (32-bit float WAV). The bed is rendered
 longer than the chapter; the accents are placed from the timetable, and the film **fades
 the bed out over its last ~2.4 s** so it never stops on a hard cut. One data-driven spec
-(`e2e/manual/audio/manual_audio.spec.ts`) renders every chapter directory that carries a
+(`tests/e2e/manual/audio/manual_audio.spec.ts`) renders every chapter directory that carries a
 `music.dot`, so a new chapter is a folder drop rather than another near-duplicate spec.
 
 If a chapter has no capture, `ManualGuide` renders an empty state naming

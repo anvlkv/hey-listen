@@ -40,10 +40,15 @@
 //!
 
 pub mod advertise;
+pub mod backend;
 pub mod bridge;
+pub mod coop;
 pub mod dispatch;
+mod endpoint;
 pub mod headless;
+mod instructions;
 pub mod protocol;
+pub mod route;
 pub mod server;
 pub mod settings;
 pub mod tools;
@@ -55,6 +60,8 @@ use std::sync::Mutex;
 use std::time::Duration;
 
 use serde_json::Value;
+
+pub use backend::Backend;
 
 /// Event the core emits to a project window's frontend to run one MCP tool.
 pub const REQUEST_EVENT: &str = "mcp:request";

@@ -93,6 +93,23 @@ fn serve_session<D: FnMut(&str, Value) -> Result<Value, String>>(
     limits: Limits,
     dispatch: &mut D,
 ) -> std::io::Result<()> {
+    serve_session_with(stream, limits, dispatch, |line, dispatch| {
+        protocol::handle_message(line, dispatch)
+    })
+}
+
+/// [`serve_session`] with an explicit protocol handler (the co-op endpoint serves a
+/// different tool surface through the same transport).
+fn serve_session_with<D, H>(
+    stream: &TcpStream,
+    limits: Limits,
+    dispatch: &mut D,
+    mut handle: H,
+) -> std::io::Result<()>
+where
+    D: FnMut(&str, Value) -> Result<Value, String>,
+    H: FnMut(&str, &mut D) -> Option<Value>,
+{
     // The listener is blocking, so this normally already holds — say it explicitly so a
     // future change to the listener's mode cannot turn `read` into `WouldBlock`.
     stream.set_nonblocking(false)?;
@@ -125,7 +142,7 @@ fn serve_session<D: FnMut(&str, Value) -> Result<Value, String>>(
         if trimmed.is_empty() {
             continue;
         }
-        if let Some(response) = protocol::handle_message(trimmed, dispatch) {
+        if let Some(response) = handle(trimmed, dispatch) {
             let mut bytes = serde_json::to_vec(&response)?;
             bytes.push(b'\n');
             writer.write_all(&bytes)?;
@@ -174,6 +191,19 @@ pub(super) fn serve<D: FnMut(&str, Value) -> Result<Value, String>>(
     dispatch: &mut D,
 ) -> std::io::Result<()> {
     serve_session(stream, Limits::default(), dispatch)
+}
+
+/// Serve one session over a custom protocol surface (the co-op endpoint).
+pub(crate) fn serve_with<D, H>(
+    stream: &TcpStream,
+    dispatch: &mut D,
+    handle: H,
+) -> std::io::Result<()>
+where
+    D: FnMut(&str, Value) -> Result<Value, String>,
+    H: FnMut(&str, &mut D) -> Option<Value>,
+{
+    serve_session_with(stream, Limits::default(), dispatch, handle)
 }
 
 #[cfg(test)]

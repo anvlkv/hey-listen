@@ -7,7 +7,9 @@ import {
   analysisNodeKind,
   emitAnalysisGraphDot,
 } from "../../lib/analysisGraph";
+import type { AnalysisGraphSpec } from "../../bindings/AnalysisGraphSpec";
 import type { AnalysisNodeDef } from "../../bindings/AnalysisNodeDef";
+import type { Backend } from "../../bindings/Backend";
 import {
   ANALYSIS_GRAPH,
   analysisGraphLayout,
@@ -15,7 +17,11 @@ import {
   clearAnalysisGraph,
   loadAnalysisSpec,
 } from "../analysisGraph";
-import { invokeAnalysisGraph, showVisualizerResults } from "../analysisViz";
+import {
+  invokeAnalysisGraph,
+  showVisualizerResults,
+  type AnalysisGraphRunOptions,
+} from "../analysisViz";
 import {
   filterEnabled,
   filterError,
@@ -27,8 +33,19 @@ import {
   type GraphLayout,
 } from "../graph";
 import { resetSystems } from "../workbench";
-import { asArgs, bool, graphKind, optionalBool, optionalNum, str, type Args } from "./args";
+import {
+  asArgs,
+  bool,
+  graphKind,
+  optionalBool,
+  optionalNum,
+  pointSelection,
+  str,
+  type Args,
+} from "./args";
 import { analysisSpecArg, graphSpecArg } from "./graphArgs";
+import { beginAnalysisRequest } from "./cancel";
+import { followsView } from "./context";
 
 /**
  * The live-app MCP handlers for the graph tools: the audio filter/synth editors plus the
@@ -108,7 +125,22 @@ export async function setAnalysisGraph(args: Args) {
   return { graph: "analysis", installed: ANALYSIS_GRAPH.nodes.length > 0 };
 }
 
-export async function runAnalysisGraph(args: Args) {
+/** Invoke the graph command with its own cancel token, aborting the core compute on stop. */
+async function runGraph(
+  spec: AnalysisGraphSpec,
+  options: AnalysisGraphRunOptions | undefined,
+  signal?: AbortSignal,
+) {
+  if (signal?.aborted) throw new Error("cancelled");
+  const { requestId, release } = beginAnalysisRequest(signal);
+  try {
+    return await invokeAnalysisGraph(spec, { ...options, requestId });
+  } finally {
+    release();
+  }
+}
+
+export async function runAnalysisGraph(args: Args, backend: Backend, signal?: AbortSignal) {
   const supplied = await analysisSpecArg(args);
   const oneShot = !!supplied && supplied.nodes.length > 0;
   const spec = oneShot ? supplied! : analysisGraphSpec();
@@ -128,26 +160,30 @@ export async function runAnalysisGraph(args: Args) {
       ? "full"
       : "compact";
   const maxPoints = optionalNum(args, "maxPoints");
+  const maxPointsMode = pointSelection(args, maxPoints);
   const compactAxis = args.axis === "compact";
   const options = {
     shape,
     ...(maxPoints != null ? { maxPoints } : {}),
+    ...(maxPointsMode ? { maxPointsMode } : {}),
     ...(compactAxis ? { compactAxis } : {}),
   };
 
   // A one-shot graph is not in the editor, so there are no sink tabs to populate; return
   // the bounded envelope directly.
-  if (oneShot) return invokeAnalysisGraph(spec, options);
+  if (oneShot) return runGraph(spec, options, signal);
 
   // Installed graph: populate the window with the full node-shaped values (the charts
   // need the arrays) and open the visualizer tabs, then return the bounded envelope the
   // agent asked for. `includeData` already carries the visualizer values, so one run
   // covers both.
+  // Visualizer tabs follow the UI only in a visible backend (M49.B).
+  const open = followsView(backend);
   if (includeData) {
-    const envelope = await invokeAnalysisGraph(spec, options);
-    showVisualizerResults(envelope, { open: true });
+    const envelope = await runGraph(spec, options, signal);
+    showVisualizerResults(envelope, { open });
     return envelope;
   }
-  showVisualizerResults(await invokeAnalysisGraph(spec), { open: true });
-  return invokeAnalysisGraph(spec, options);
+  showVisualizerResults(await runGraph(spec, undefined, signal), { open });
+  return runGraph(spec, options, signal);
 }

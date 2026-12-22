@@ -10,6 +10,7 @@ import { mirrorCursor, syncView } from "./syncPlugins";
 import { FREQ_AXIS_SPACE, X_AXIS_SIZE, Y_AXIS_SIZE, Y_AXIS_SPACE } from "./axisFormat";
 import {
   chartAxisStyle,
+  thumbnailAxisStyle,
   frequencyDbTooltip,
   frequencyRangeLabel,
   UplotChartPlot,
@@ -83,6 +84,8 @@ export interface FrequencyChartProps {
   legendNote?: string;
   /** Reports the frequency under the cursor, in Hz, or `null` when it leaves the plot. */
   onCursorMove?: (frequency: number | null) => void;
+  /** Render as a compact thumbnail: no axes, legend, cursor or zoom chrome. */
+  thumbnail?: boolean;
 }
 
 /**
@@ -171,6 +174,15 @@ export default function FrequencyChart(props: FrequencyChartProps) {
   });
 
   const axes = (): uPlot.Axis[] => {
+    if (props.thumbnail) {
+      const list: uPlot.Axis[] = [
+        { ...thumbnailAxisStyle(), values: frequencyScaleAxisValues(scale()) },
+        { ...thumbnailAxisStyle() },
+      ];
+      if (props.reference)
+        list.push({ ...thumbnailAxisStyle(), scale: "y2", side: 1, show: false });
+      return list;
+    }
     const list: uPlot.Axis[] = [
       {
         ...chartAxisStyle(),
@@ -214,26 +226,32 @@ export default function FrequencyChart(props: FrequencyChartProps) {
         zoom={props.zoom}
         label={rangeLabel()}
         onWheel={props.zoom.wheel}
+        thumbnail={props.thumbnail}
       >
         <Show when={`${activeThemeId()}|${props.remountKey ?? ""}`} keyed>
           <SolidUplot
             autoResize
             pluginBus={analyzerBus}
-            plugins={[
-              cursor(),
-              tooltip(
-                frequencyDbTooltip(scale, {
-                  hideScales: props.reference?.inTooltip ? [] : ["y2"],
-                }),
-              ),
-              mirrorCursor("freq", transform()),
-              syncView("freq", transform()),
-              ...(props.plugins ?? []),
-            ]}
-            onCreate={props.zoom.onReady}
-            onCursorMove={(params) =>
-              props.onCursorMove?.(params.cursor.visible ? toHz(params.cursor.xValue) : null)
+            plugins={
+              props.thumbnail
+                ? []
+                : [
+                    cursor(),
+                    tooltip(
+                      frequencyDbTooltip(scale, {
+                        hideScales: props.reference?.inTooltip ? [] : ["y2"],
+                      }),
+                    ),
+                    mirrorCursor("freq", transform()),
+                    syncView("freq", transform()),
+                    ...(props.plugins ?? []),
+                  ]
             }
+            onCreate={props.zoom.onReady}
+            onCursorMove={(params) => {
+              if (props.thumbnail) return;
+              props.onCursorMove?.(params.cursor.visible ? toHz(params.cursor.xValue) : null);
+            }}
             data={data()}
             series={series()}
             bands={props.bands}
@@ -242,7 +260,7 @@ export default function FrequencyChart(props: FrequencyChartProps) {
           />
         </Show>
       </UplotChartPlot>
-      <Show when={(props.legend?.length ?? 0) > 0}>
+      <Show when={!props.thumbnail && (props.legend?.length ?? 0) > 0}>
         <ChartLegend entries={props.legend!} note={props.legendNote} />
       </Show>
     </div>

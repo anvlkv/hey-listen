@@ -90,7 +90,9 @@ Each analyzer node carries, in addition to its own per-tool options (the same me
   `windowFn`, `channel` (`null` = downmix), `resampleTo`, `freqMinHz`, `freqMaxHz`. A
   node's values override the project defaults for that node only.
 - **Shaping** — `summaryOnly` (default `false`), `includeData` (default `false`),
-  `maxPoints` (`null` = all), `axis` (`"array"` \| `"compact"`). This is what bounds
+  `maxPoints` (`null` = all), `maxPointsMode` (`"poi"` default = extremes, peaks/valleys,
+  transitions and richest/dullest frames plus coverage; `"uniform"` = even spacing),
+  `axis` (`"array"` \| `"compact"`). This is what bounds
   the data a **downstream** Rhai node or Rhai-fed sink receives: with the default
   compact mode a spectrum arrives as stats, not `{ freqs, magDb }` — set
   `includeData: true` (and `maxPoints` to thin) before a Rhai node needs the arrays.
@@ -147,8 +149,8 @@ packages. Facts that matter at graph level:
   **response** (compact by default), independent of each analyzer node's `includeData`
   (which bounds what downstream nodes see). `summaryOnly: true` omits visualizer
   `value`s; `includeData: true` includes them.
-- In the app, running an installed graph also populates and opens its visualizer tabs
-  (they follow the run); a **one-shot** `run_analysis_graph { graph }` touches no tabs.
+- In the app, running an installed graph also populates and opens its visualizer tabs, showing
+  its charts in the window; a **one-shot** `run_analysis_graph { graph }` touches no tabs.
   Visualizer tabs are transient — they do not appear in `get_state.openTools`.
 - The analysis graph is persisted as `LAYOUT.graphs.analysis` by `save_project` and
   restored by `open_project`; `list_projects` reports whether a project has one.

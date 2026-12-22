@@ -1,7 +1,7 @@
 ---
 slug: 000-install
 locale: ko
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -65,4 +65,4 @@ npm run tauri build    # write a release bundle
 
 ## 에이전트 사용 시
 
-설치 과정에는 MCP 호출이 필요하지 않지만, 앱이 실행되면 에이전트가 이를 제어합니다. 에이전트 팝오버에서 MCP를 활성화한 다음, 에이전트를 해당 앱으로 지정하세요. [분석 엔진 구동](audio-analysis/SKILL.md)에서는 두 가지 방식(실시간 앱 또는 헤드리스)과 시작 방법을 다룹니다.
+설치 시에는 MCP 호출이 필요하지 않지만, 앱이 실행되면 에이전트가 앱을 제어합니다. 툴바에서 **AI**를 열고 **MCP**를 선택하여 외부 에이전트를 앱에 연결하거나, **Agent**를 선택하여 내장 에이전트([016](016_agent.md))와 대화할 수 있습니다. [분석 엔진 구동](audio-analysis/SKILL.md)에서는 두 가지 외부 인터페이스(실시간 앱 또는 헤드리스)와 시작 방법에 대해 설명합니다.

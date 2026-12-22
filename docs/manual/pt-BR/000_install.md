@@ -1,7 +1,7 @@
 ---
 slug: 000-install
 locale: pt-BR
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -65,4 +65,4 @@ O aplicativo para desktop é um dos três binários; os outros dois são forneci
 
 ## Com um agente
 
-A instalação não requer nenhuma chamada ao MCP — mas, uma vez que o aplicativo esteja aberto, um agente o controla. Habilite o MCP no popover do agente e, em seguida, direcione o agente para o aplicativo; [Como operar o mecanismo de análise](audio-analysis/SKILL.md) aborda as duas modalidades (aplicativo em execução ou headless) e por onde começar.
+A instalação não requer nenhuma chamada ao MCP — mas, uma vez aberto o aplicativo, um agente o controla. Abra **AI** na barra de ferramentas e selecione **MCP** para direcionar um agente externo ao aplicativo, ou selecione **Agent** para conversar com o agente integrado ([016](016_agent.md)); [Como operar o mecanismo de análise](audio-analysis/SKILL.md) aborda as duas interfaces externas (aplicativo em tempo real ou headless) e por onde começar.

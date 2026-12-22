@@ -1,7 +1,7 @@
 ---
 slug: 011-errors
 locale: de
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -31,6 +31,7 @@ Die Regel lautet: eine Meldung pro Oberfläche. Eine fehlerhafte Quelle führt n
 | Ein Banner zum Ausgabegerät | Das Gerät ist nicht erreichbar oder beschäftigt. Die Meldung verschwindet, sobald ein Gerät wieder verfügbar ist. |
 | Eine Vorschau, die nicht startet | Die Symbolleiste meldet den Fehler; ein erneuter Versuch löscht die Meldung, sobald die Wiedergabe funktioniert. |
 | Ein Projekt, das sich nicht öffnen lässt | Die Symbolleiste meldet dies. Ein *fehlender Link* ist etwas anderes: Das Projekt öffnet sich, wobei der Ton fehlt. |
+| Eine im Chat als „fehlgeschlagen“ markierte Werkzeugleiste | Der Aufruf des Agenten ist fehlgeschlagen; die Zeile zeigt den Fehler an, und der Lauf kann fortgesetzt oder mit **Stopp** beendet werden. |
 
 Das App-Protokoll zeichnet dieselben Fehler mit Zeitstempeln auf. Über *Hilfe → Protokoll anzeigen…* können Sie es öffnen; *Protokollordner öffnen* zeigt die Datei an. Dort erscheint auch eine langsame Analyse, deren Wiederholungen angezeigt werden, solange sie noch läuft – so können Sie „noch in Bearbeitung“ von „gefroren“ unterscheiden.
 
@@ -42,7 +43,7 @@ Ein fehlgeschlagener Aufruf wird als Fehler zurückgegeben, nicht als leeres Erg
 - Ein unbekanntes Tool oder eine unbekannte Optionstaste führt zum Fehlschlagen des Aufrufs, anstatt ignoriert zu werden (Optionstasten werden anhand des Katalogs überprüft).
 - `compare_analysis` gibt die Vergleichbarkeitsdaten auch dann zurück, wenn das Delta begrenzt ist; lesen Sie `mismatches` und `alignment.common`, bevor Sie einen Unterschied geltend machen.
 
-Im Headless-Modus gibt es keine Symbolleiste: Der Fehler ist die Antwort. Auf der Bridge wird dies ebenfalls im Fenster angezeigt, sodass Sie sehen können, was der Agent sieht.
+Im Headless-Modus gibt es keine Symbolleiste: Der Fehler ist die Antwort. Auf der Bridge wird er ebenfalls im Fenster angezeigt, sodass Sie sehen können, was der Agent sieht. In der Chat-Leiste des integrierten Agenten erscheint ein fehlgeschlagener Aufruf in der Werkzeugleiste, und **Stopp** beendet den Lauf sowie alle noch laufenden Berechnungen; Nachrichten in der Warteschlange werden versendet, sobald der abgebrochene Lauf beendet ist.
 
 ## Über die Befehlszeile
 

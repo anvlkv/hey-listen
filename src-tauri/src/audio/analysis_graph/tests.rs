@@ -114,8 +114,12 @@ fn null_default_params_do_not_reject_a_node() {
         nodes: vec![node(
             "spectrum",
             "spectrum",
-            serde_json::from_value(json!({ "maxPoints": null, "includeData": false }))
-                .expect("params"),
+            serde_json::from_value(json!({
+                "maxPoints": null,
+                "maxPointsMode": "poi",
+                "includeData": false
+            }))
+            .expect("params"),
         )],
         edges: Vec::new(),
     };

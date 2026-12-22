@@ -1,7 +1,7 @@
 ---
 slug: 002-sources
 locale: ru
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 

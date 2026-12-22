@@ -1,7 +1,7 @@
 ---
 slug: 013-contributing
 locale: de
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -59,7 +59,7 @@ Führen Sie den engstmöglichen Befehl aus, der die Änderung abdeckt, und höre
 | Ein Grenztyp (IPC / Projekt) | `cargo test` – daraus wird `src/bindings/` generiert; committen Sie das Ergebnis |
 | Nur UI, Layout oder CSS | `npm run dev`, dann `http://localhost:1420/preview.html` |
 | Startseite, Handbuchseiten, Roadmap, Danksagungen | `npm run check:landing`; `npm run build:landing` |
-| E2E-sichtbares Verhalten | `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts` |
+| E2E-sichtbares Verhalten | `npm run test:e2e -- --spec tests/tests/e2e/specs/<file>.spec.ts` |
 | Lint / Format / Duplikate / Größe | das passende `maid:*`-Skript; einmal vollständig `npm run maid`, bevor Sie die Arbeit übergeben |
 
 Führen Sie `npm run build` nur aus, wenn das Bundle selbst von Bedeutung ist; ein fehlendes `dist/` blockiert `cargo check`.

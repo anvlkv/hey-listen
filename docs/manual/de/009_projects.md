@@ -1,7 +1,7 @@
 ---
 slug: 009-projects
 locale: de
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 

@@ -16,8 +16,9 @@ use tauri::{Manager, WebviewWindow};
 use crate::audio::analysis::compare::{
     self, CompareSetup, SavedComparison, SavedComparisonInfo, SideInput,
 };
-use crate::audio::analysis::{Axis, Shape};
+use crate::audio::analysis::{Axis, PointSelection, Shape, DEFAULT_PREVIEW_RECORDS};
 use crate::audio::analyzers::AnalyzerId;
+use crate::commands::analysis::FinishOnDrop;
 use crate::state::{window_state, WindowState};
 
 pub mod peer;
@@ -75,9 +76,15 @@ pub struct CompareRequest {
     pub shape: Shape,
     #[serde(default)]
     pub max_points: Option<usize>,
+    /// How `max_points` picks kept points (default `poi`).
+    #[serde(default)]
+    pub max_points_mode: Option<PointSelection>,
     /// Spell a uniform `times` axis compactly (MCP/CLI callers).
     #[serde(default)]
     pub compact_axis: Option<bool>,
+    /// Transient run token for `cancel_analysis` (`0` = no cancellation).
+    #[serde(default)]
+    pub request_id: u64,
 }
 
 /// Run `tool` over both projects and return `{ a, b, comparability, diff }`.
@@ -95,6 +102,7 @@ pub async fn run_comparison(
     let app = window.app_handle().clone();
     let a_state = window_state(&window);
     let a_project = project_name(&a_state);
+    let cancel = a_state.analysis_cancels.begin(request.request_id);
 
     tauri::async_runtime::spawn_blocking(move || {
         let CompareRequest {
@@ -107,8 +115,14 @@ pub async fn run_comparison(
             b_offset,
             shape,
             max_points,
+            max_points_mode,
             compact_axis,
+            request_id,
         } = request;
+        let _finished = FinishOnDrop {
+            state: a_state.as_ref(),
+            request_id,
+        };
         let owner = a;
         let a = SideInput {
             project: a_project,
@@ -119,8 +133,9 @@ pub async fn run_comparison(
         let (comparison, mut snapshot) = if saved {
             let stored = selected_snapshot(&a_state, tool, Some(&id))?;
             let b_offset = b_offset.unwrap_or(stored.b_offset);
-            let comparison = compare::compare_saved(tool, a, &stored, b_offset)
-                .map_err(|err| err.to_string())?;
+            let comparison =
+                compare::compare_saved_with_cancel(tool, a, &stored, b_offset, &cancel)
+                    .map_err(|err| err.to_string())?;
             // The stored result is untouched; only the display offset may have moved.
             let mut snapshot = stored;
             snapshot.b_offset = b_offset;
@@ -141,7 +156,7 @@ pub async fn run_comparison(
             let b_filter = compare::filter_fingerprint(&b_state);
             // Capture the reference's window audio before `b_setup` moves into `SideInput`.
             let audio = compare::ReferenceAudio::from_state(&b_state, b_setup.span());
-            let comparison = compare::compare(
+            let comparison = compare::compare_with_cancel(
                 tool,
                 a,
                 SideInput {
@@ -150,6 +165,7 @@ pub async fn run_comparison(
                     setup: b_setup,
                 },
                 b_offset,
+                &cancel,
             )
             .map_err(|err| err.to_string())?;
             let snapshot = compare::SavedComparison::from_side(
@@ -177,7 +193,13 @@ pub async fn run_comparison(
         } else {
             Axis::Array
         };
-        let mut value = comparison.to_value(shape, max_points, axis);
+        let mut value = comparison.to_value_with_options(
+            shape,
+            max_points,
+            axis,
+            max_points_mode.unwrap_or_default(),
+            DEFAULT_PREVIEW_RECORDS,
+        );
         value["id"] = Value::String(snapshot.id.clone());
         value["savedFingerprint"] = Value::String(snapshot.fingerprint());
         Ok(value)

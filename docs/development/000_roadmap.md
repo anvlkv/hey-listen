@@ -232,7 +232,7 @@ GUI, headless MCP server and stdio bridge as separate processes, with a *Follow 
 ## M47 — Python reference suite ✅
 A Python suite cross-checking engine numbers, with per-analyzer tiers and finding F-1 xfailed.
 
-## M48 — Analysis graphs (A–N delivered)
+## M48 — Analysis graphs ✅
 Compose analyzers, code, and charts into one typed, saveable graph (design note `009_analysis-graphs.md`).
 
 ### M48.A — Edge type lattice ✅
@@ -272,9 +272,37 @@ A dedicated code tab, port management, project-relative `scriptFile`, and print/
 Theme retune, bundled `rhai-sci`/`rhai-rand`, categorized snippets and an empty default node.
 
 ### M48.M — E2E + polish ✅
-WebdriverIO spec `e2e/specs/s5-analysis-graph.spec.ts` across the changed surfaces.
+WebdriverIO spec `tests/e2e/specs/s5-analysis-graph.spec.ts` across the changed surfaces.
 
 ### M48.N — Docs + tutorial ✅
 Manual chapter `014_analysis-graphs.md` with its own chapter film, the advanced-analysis
 tutorial chapter and film (`015_advanced_analysis.md`, `tutorial-advanced`), plus
 README/agent-reference updates. English-only; localisation deferred.
+
+## M49 — Built-in agent (Rig) + reworked MCP surface (planned)
+An in-process Rig agent loop, a superoptimized tool surface, and an Off / MCP / Agent
+switch (design note `011_built-in-agent.md`).
+
+### M49.A — Reworked tool catalog ✅
+One list, one place (`McpTool`); schemas tightened from the Rust tables.
+
+### M49.B — Three-backend dispatch ✅
+One `Backend` enum + `route::dispatch`; the `silent-live` view-following gate.
+
+### M49.C — Rig + Stronghold + `AgentConfig` ✅
+Dependency, provider/model (fetched) + keys, audio-modality flags.
+
+### M49.D — The agent loop ✅
+Tool shims, dynamic context, state-gated tools, streaming turns.
+
+### M49.E — Audio passthrough (planned)
+`listen` (audio in); generation adoption (audio out, secondary).
+
+### M49.F — UI: the switch + Chat/Sessions sidebars ✅
+Off / MCP / Agent replaces the MCP button; follow folded in; sidebars in Agent mode.
+Follow-up: co-op mode (dedicated single-tool MCP delegation endpoint, toggle + live Chat observability); POI decimation default; stop/queue.
+
+### M49.G — Docs + agent reference ✅
+Manual chapter `016_agent.md` (all locales), updated chapters for the reworked MCP/agent
+surface, skill `mcp.md` co-op entry, localised UI + landing copy via the incremental
+i18n scripts.

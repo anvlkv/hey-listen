@@ -1,7 +1,7 @@
 ---
 slug: 008-preview
 locale: ko
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 

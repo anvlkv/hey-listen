@@ -46,6 +46,7 @@ use crate::audio::graph::GraphSpec;
 use crate::project::{SourceKind, SourceStorage, StoredResult};
 use crate::state::WindowState;
 
+use super::tools::{unknown_tool, McpTool};
 use args::{analyzer, clamp_span, default_params, merge_options, merge_params, number};
 
 /// One headless project: the engine state plus the analysis setup the GUI keeps in
@@ -108,16 +109,21 @@ impl Default for HeadlessSession {
 
 impl HeadlessSession {
     /// Run one tool and return its result (or an error string for the agent).
+    ///
+    /// The tool name is parsed into [`McpTool`] once, here at the boundary, so the match
+    /// below is exhaustive: a new tool id cannot be added without the headless session
+    /// either implementing it or explicitly reporting that it needs the app.
     pub fn dispatch(&mut self, tool: &str, args: Value) -> Result<Value, String> {
-        match tool {
-            "get_state" => Ok(self.get_state()),
-            "list_analyzers" => Ok(Value::Array(analyzers::list())),
-            "get_analyzer" => {
+        let id: McpTool = tool.parse().map_err(|_| unknown_tool(tool))?;
+        match id {
+            McpTool::GetState => Ok(self.get_state()),
+            McpTool::ListAnalyzers => Ok(Value::Array(analyzers::list())),
+            McpTool::GetAnalyzer => {
                 let id = analyzer(&args, "id")?;
                 analyzers::detail(id).ok_or_else(|| analyzers::unknown_analyzer(id.as_ref()))
             }
-            "open_audio_file" => self.open_audio_file(&args),
-            "close_source" => {
+            McpTool::OpenAudioFile => self.open_audio_file(&args),
+            McpTool::CloseSource => {
                 self.state.audio.clear();
                 self.name.clear();
                 self.source_path = None;
@@ -129,48 +135,48 @@ impl HeadlessSession {
                 self.view = (0.0, 0.0);
                 Ok(json!({ "source": null }))
             }
-            "render_synth" => self.render_synth(&args),
-            "get_graph" => self.get_graph(&args),
-            "list_nodes" => self.list_nodes(&args),
-            "get_node" => self.get_node(&args),
-            "set_analysis_graph" => self.set_analysis_graph(&args),
-            "run_analysis_graph" => self.run_analysis_graph(&args),
-            "save_project" => self.save_project(&args),
-            "open_project" => self.open_project(&args),
-            "new_project" => self.new_project(),
-            "set_filter_graph" => self.set_filter_graph(&args),
-            "open_tool" => self.open_tool(&args),
-            "close_tool" => self.close_tool(&args),
-            "run_analysis" => self.run_analysis(&args),
-            "compare_analysis" => self.compare_analysis(&args),
-            "export_analysis" => self.export_analysis(&args),
-            "export_all" => self.export_all(&args),
-            "export_audio" => self.export_audio(&args),
-            "export_chart" => Err(
+            McpTool::RenderSynth => self.render_synth(&args),
+            McpTool::GetGraph => self.get_graph(&args),
+            McpTool::ListNodes => self.list_nodes(&args),
+            McpTool::GetNode => self.get_node(&args),
+            McpTool::SetAnalysisGraph => self.set_analysis_graph(&args),
+            McpTool::RunAnalysisGraph => self.run_analysis_graph(&args),
+            McpTool::SaveProject => self.save_project(&args),
+            McpTool::OpenProject => self.open_project(&args),
+            McpTool::NewProject => self.new_project(),
+            McpTool::SetFilterGraph => self.set_filter_graph(&args),
+            McpTool::OpenTool => self.open_tool(&args),
+            McpTool::CloseTool => self.close_tool(&args),
+            McpTool::RunAnalysis => self.run_analysis(&args),
+            McpTool::CompareAnalysis => self.compare_analysis(&args),
+            McpTool::ExportAnalysis => self.export_analysis(&args),
+            McpTool::ExportAll => self.export_all(&args),
+            McpTool::ExportAudio => self.export_audio(&args),
+            McpTool::ExportChart => Err(
                 "`export_chart` needs the rendered canvas — start Hey Listen and point the \
                  bridge at it, or use `export_analysis` for the data"
                     .to_string(),
             ),
-            "set_analysis_window" => {
+            McpTool::SetAnalysisWindow => {
                 let start = number(&args, "start")?;
                 let end = number(&args, "end")?;
                 let (a, b) = clamp_span(start, end, self.duration());
                 self.window = (a, b);
                 Ok(json!({ "window": { "start": a, "end": b } }))
             }
-            "set_view" => {
+            McpTool::SetView => {
                 let start = number(&args, "start")?;
                 let end = number(&args, "end")?;
                 let (a, b) = clamp_span(start, end, self.duration());
                 self.view = (a, b);
                 Ok(json!({ "view": { "start": a, "end": b } }))
             }
-            "set_shared_params" => {
+            McpTool::SetSharedParams => {
                 let params = args.get("params").ok_or("`params` is required")?;
                 merge_params(&mut self.params, params)?;
                 Ok(json!({ "params": serde_json::to_value(&self.params).unwrap_or(Value::Null) }))
             }
-            "set_tool_options" => {
+            McpTool::SetToolOptions => {
                 let tool = analyzer(&args, "tool")?;
                 let options = args
                     .get("options")
@@ -183,16 +189,16 @@ impl HeadlessSession {
                     "options": self.options_for(tool),
                 }))
             }
-            "list_output_devices" => Ok(serde_json::to_value(
+            McpTool::ListOutputDevices => Ok(serde_json::to_value(
                 crate::audio::playback::list_output_devices(),
             )
             .unwrap_or(Value::Null)),
-            "list_input_devices" => {
+            McpTool::ListInputDevices => {
                 let devices =
                     crate::audio::capture::list_devices().map_err(|err| err.to_string())?;
                 Ok(serde_json::to_value(devices).unwrap_or(Value::Null))
             }
-            "list_processes" => {
+            McpTool::ListProcesses => {
                 let processes =
                     crate::audio::capture::list_processes().map_err(|err| err.to_string())?;
                 Ok(serde_json::to_value(processes).unwrap_or(Value::Null))
@@ -200,13 +206,13 @@ impl HeadlessSession {
             // Themes are chrome (app-level); headless has no webview to run the registry,
             // so it reports the bundled themes from `crate::themes`. Reading/writing the
             // active theme (and installed files) needs the app.
-            "list_themes" => Ok(json!({
+            McpTool::ListThemes => Ok(json!({
                 "themes": crate::themes::builtin_summaries(),
                 "installed": false,
                 "active": Value::Null,
                 "note": "headless lists the bundled themes; installed themes and the active mode need the app",
             })),
-            "get_theme" => match args.get("id").and_then(Value::as_str) {
+            McpTool::GetTheme => match args.get("id").and_then(Value::as_str) {
                 Some(id) => crate::themes::builtin_summary(id)
                     .map(|theme| json!({ "theme": theme }))
                     .ok_or_else(|| format!("unknown bundled theme: {id}")),
@@ -214,8 +220,26 @@ impl HeadlessSession {
                     "reading the active theme needs the app — pass an explicit `id`".to_string(),
                 ),
             },
-            other => Err(format!(
-                "`{other}` requires the app — headless mode runs the compute + project \
+            // Every remaining tool is app-only (the webview, a rendered canvas, or live
+            // device I/O); listed explicitly so the match stays exhaustive.
+            McpTool::SetSynthGraph
+            | McpTool::Preview
+            | McpTool::StopPreview
+            | McpTool::SetOutputGain
+            | McpTool::StartCapture
+            | McpTool::StopCapture
+            | McpTool::OpenProjectWindow
+            | McpTool::ListProjects
+            | McpTool::ListAnnotations
+            | McpTool::GetAnnotation
+            | McpTool::CreateAnnotation
+            | McpTool::UpdateAnnotation
+            | McpTool::DeleteAnnotation
+            | McpTool::SetSelectedAnnotation
+            | McpTool::SetTheme
+            | McpTool::ImportTheme
+            | McpTool::ExportTheme => Err(format!(
+                "`{id}` requires the app — headless mode runs the compute + project \
                  tools (open a source, run analyzers, compare against a project file, \
                  save/load projects). Start Hey Listen and point the bridge at it for the \
                  full surface."

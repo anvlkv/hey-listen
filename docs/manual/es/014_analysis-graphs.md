@@ -1,7 +1,7 @@
 ---
 slug: 014-analysis-graphs
 locale: es
-sourceCommit: 323fbd2
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -50,7 +50,7 @@ Un nodo `rhai` constituye el nivel de transformación en entorno aislado: filtra
 
 **DOT y el archivo del proyecto.** El gráfico forma parte del contenido del proyecto: se guarda en el archivo `.heyl` (`LAYOUT.graphs.analysis`) con las posiciones de sus nodos, y los pasos de deshacer/rehacer de sus ediciones se conservan junto con el resto del proyecto. DOT es el formato de texto canónico para el intercambio de datos y para un agente: `get_graph { graph: "analysis" }` lo lee y `set_analysis_graph` envía un gráfico editado. A diferencia de Filter y Synth, el editor de análisis no dispone de un botón propio de importación/exportación de DOT. La etiqueta de registro de un nodo multipuerto debe enumerar sus puertos en el orden de entradas y, a continuación, salidas, y el nombre de un puerto que comience con una letra cardinal debe ir entre comillas; utilice el esqueleto de `get_node` en lugar de intentar adivinarlo.
 
-**Instale las habilidades del agente.** En la ventana emergente **MCP** de la barra de herramientas, la opción **Instalar habilidades** copia las habilidades `audio-analysis` y `rhai` incluidas en un paquete a la carpeta que usted elija, de modo que su agente disponga del mismo catálogo, las mismas convenciones de DOT y el mismo contrato de Rhai que se describen en este capítulo.
+**Instale las habilidades del agente.** En el menú emergente **IA** de la barra de herramientas (con **MCP** seleccionado), la opción **Instalar habilidades** copia las habilidades `audio-analysis` y `rhai` incluidas en el paquete a una carpeta que usted elija, de modo que su agente disponga del mismo catálogo, las mismas convenciones de DOT y el mismo contrato Rhai que se describen en este capítulo. El agente integrado ya las incluye: en el modo **Agente**, compila, valida y ejecuta el mismo grafo de [Chat](016_agent.md).
 
 ## Con un agente
 
@@ -67,6 +67,7 @@ run_analysis_graph { graphFile: "graph.dot", includeData: true, maxPoints: 256 }
 - `run_analysis_graph` responde a `{ graph, window, params, nodes, rhai, visualizers, exports }`. `nodes` asigna cada identificador de analizador a su resumen (y a su resultado cuando se le solicita), `rhai` asigna cada identificador de nodo a sus puertos y al `console` capturado, `visualizers` asigna cada identificador de receptor a su valor, y `exports` informa de la ruta, el formato y los bytes de cada exportación.
 - Los valores `summaryOnly` / `includeData` / `maxPoints` / `axis` de la llamada delimitan la respuesta, independientemente de la configuración propia de cada nodo. En el puente, al ejecutar un gráfico instalado también se muestran sus gráficos en la ventana; un `graph` de una sola ejecución no afecta a ninguna pestaña.
 - Es preferible pasar `graphFile` para un gráfico DOT de varias líneas: un argumento de cadena JSON puede perder sus saltos de línea antes de que el analizador lo detecte.
+- El agente integrado ejecuta las mismas llamadas —nodos analizadores, transformaciones `rhai`, sumideros `viz:*` y `export`— desde el canal «Chat»; véase [016](016_agent.md).
 
 La descripción completa —tipos de nodos, reglas de puertos y etiquetas de registros, la envolvente y los aspectos a tener en cuenta— se encuentra en la referencia del agente: [Cómo manejar el motor de análisis](audio-analysis/SKILL.md), [Gráficos de análisis](audio-analysis/analysis-graphs.md), [Servidor MCP](audio-analysis/mcp.md) y [Gráficos de filtro y síntesis](audio-analysis/graphs.md) para las convenciones DOT compartidas.
 

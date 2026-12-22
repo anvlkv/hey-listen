@@ -1,7 +1,7 @@
 ---
 slug: 012-tutorial
 locale: ko
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -172,7 +172,7 @@ export_analysis    { tool: "spectrum", format: "json", path: "out/spectrum.json"
 save_project       { path: "pass.heyl" }
 ```
 
-에이전트는 동일한 창, 동일한 설정, 동일한 수치를 얻게 되며, 창 정보가 없는 측정값은 증거가 될 수 없으므로 측정된 창을 보고해야 합니다. 전체 영역에 대한 참조는 [에이전트 스킬](audio-analysis/SKILL.md)입니다.
+에이전트는 동일한 창, 동일한 설정, 동일한 수치를 얻게 되며, 창 정보가 없는 측정값은 증거가 될 수 없으므로 측정된 창을 보고해야 합니다. 내장 에이전트는 채팅 레일에서 동일한 호출을 실행하며 — [016](016_agent.md) 참조 — 전체 표면에 대한 참조는 [에이전트 스킬](audio-analysis/SKILL.md)입니다.
 
 ## 명령줄에서
 

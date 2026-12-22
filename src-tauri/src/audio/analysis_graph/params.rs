@@ -10,6 +10,8 @@ use serde::Serialize;
 use serde_json::{json, Value};
 use strum::VariantNames;
 
+use crate::audio::analysis::PointSelection;
+
 use crate::audio::analysis::WindowKind;
 use crate::audio::analyzers::{option_step, option_unit, options_for, AnalyzerId};
 
@@ -129,8 +131,9 @@ fn window_params() -> Vec<AnalysisParamDef> {
 }
 
 /// The shared analysis params (mirrors `SharedParams` / `resetAnalysisParams` in the
-/// frontend). An analyzer node carries the same knobs `run_analysis` accepts.
-fn shared_params() -> Vec<AnalysisParamDef> {
+/// frontend). An analyzer node carries the same knobs `run_analysis` accepts; the MCP
+/// catalog's `set_shared_params` schema is generated from this same table.
+pub(crate) fn shared_params() -> Vec<AnalysisParamDef> {
     let window_default: &'static str = WindowKind::default().into();
     vec![
         param(
@@ -214,6 +217,13 @@ fn shaping_params() -> Vec<AnalysisParamDef> {
             "With `includeData`, thin series/matrix arrays to at most this many points; null keeps them all.",
         )
         .range(2.0, None, 1.0, None),
+        param(
+            "maxPointsMode",
+            "Max points mode",
+            json!("poi"),
+            "How `maxPoints` picks kept points: `poi` (default) keeps peaks, valleys and the richest frames plus coverage; `uniform` keeps evenly spaced points.",
+        )
+        .with_choices(PointSelection::VARIANTS),
         param(
             "axis",
             "Axis",

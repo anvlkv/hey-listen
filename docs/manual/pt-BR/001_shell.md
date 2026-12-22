@@ -1,7 +1,7 @@
 ---
 slug: 001-shell
 locale: pt-BR
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -43,7 +43,7 @@ Se tiver que lembrar apenas uma coisa: a **janela de análise** na Linha do Temp
 
 ## Com um agente
 
-Um agente se conecta por meio do Model Context Protocol. Abra **MCP** na barra de ferramentas e ative-o **Enabled**; o popover exibe o endpoint ativo e imprime o JSON `mcpServers`. Direcione seu cliente para `heylisten-mcp` (a ponte para o aplicativo em execução) ou para `hey-listen-cli --mcp` (um servidor sem interface gráfica, sem janela). A opção **Seguir ações do agente** determina se uma sessão conectada por ponte controla esta janela: quando ativada, a interface do usuário rastreia todas as chamadas; quando desativada, a sessão é executada de forma independente e nunca interage com o projeto carregado.
+Um agente se conecta por meio do Model Context Protocol (MCP) ou opera a partir da barra de bate-papo dentro do aplicativo. Abra **AI** na barra de ferramentas e escolha um dos três estados: **Desativado**, **MCP** ou **Agente**. **MCP** exibe o endpoint ativo e o JSON `mcpServers` copiável; direcione seu cliente para `heylisten-mcp` (a ponte para o aplicativo em execução) ou para `hey-listen-cli --mcp` (um servidor sem interface gráfica, sem janela). **Siga esta janela** determina se uma sessão conectada por ponte controla esta janela: quando ativada, a interface do usuário rastreia todas as chamadas; quando desativada, a sessão é executada de forma independente e nunca interage com o projeto carregado. **Agente** ativa o agente integrado — suas configurações, as barras **Chat** e **Histórico** e a área de teste do espaço de trabalho — conforme abordado em [016](016_agent.md).
 
 Um agente visualiza o mesmo projeto, não uma cópia dele. `get_state` informa a fonte, a janela de análise, os parâmetros compartilhados, as ferramentas abertas, bem como o nome e o caminho do projeto, para que ele possa se orientar antes de alterar qualquer coisa.
 

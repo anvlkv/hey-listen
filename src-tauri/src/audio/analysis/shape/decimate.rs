@@ -14,11 +14,16 @@
 
 use serde_json::{json, Map, Value};
 
-use super::candidates;
+use super::frames::{thin_frames, thin_grid};
+use super::{candidates, poi, PointSelection};
 use crate::audio::analysis::AnalysisResult;
 
 /// Decimate a full result to at most `max_points`, respecting the result family.
-pub(super) fn decimate_result(result: &AnalysisResult, max_points: usize) -> Value {
+pub(super) fn decimate_result(
+    result: &AnalysisResult,
+    max_points: usize,
+    selection: PointSelection,
+) -> Value {
     let max = max_points.max(2);
     let mut value = serde_json::to_value(result).unwrap_or(Value::Null);
     let Some(object) = value.as_object_mut() else {
@@ -26,24 +31,47 @@ pub(super) fn decimate_result(result: &AnalysisResult, max_points: usize) -> Val
     };
     match result {
         // The waveform envelope is a set of equal-length arrays (min/max/bucketRms).
-        AnalysisResult::Waveform(_) => aligned(object, max, &["min", "max", "bucketRms"]),
+        AnalysisResult::Waveform(_) => {
+            aligned(
+                object,
+                max,
+                selection,
+                &["min", "max", "bucketRms"],
+                &["max", "min"],
+            );
+        }
         // Spectrum bins: all four arrays share one frequency axis.
-        AnalysisResult::Spectrum(_) => aligned(object, max, &["freqs", "magDb", "minDb", "maxDb"]),
+        AnalysisResult::Spectrum(_) => {
+            aligned(
+                object,
+                max,
+                selection,
+                &["freqs", "magDb", "minDb", "maxDb"],
+                &["magDb", "maxDb"],
+            );
+        }
         // Masking curves share the frequency axis.
-        AnalysisResult::Masking(_) => aligned(
-            object,
-            max,
-            &[
-                "freqs",
-                "spectrumDb",
-                "thresholdQuietDb",
-                "globalMaskDb",
-                "smrDb",
-            ],
-        ),
-        // Spectrogram: flat `frames * bins`, no `times` array; scale the hop instead.
+        AnalysisResult::Masking(_) => {
+            aligned(
+                object,
+                max,
+                selection,
+                &[
+                    "freqs",
+                    "spectrumDb",
+                    "thresholdQuietDb",
+                    "globalMaskDb",
+                    "smrDb",
+                ],
+                &["spectrumDb", "globalMaskDb"],
+            );
+        }
+        // Spectrogram: flat `frames * bins`, no `times` array; POI adds kept frame times.
         AnalysisResult::Spectrogram(r) => {
-            thin_frames(object, max, r.frames, r.bins, "magDb", true);
+            let values: Vec<f64> = r.mag_db.iter().map(|&value| f64::from(value)).collect();
+            thin_frames(
+                object, max, selection, r.frames, r.bins, "magDb", &values, true,
+            );
         }
         // Matrices: flat `frames * bins`, with a `times` array.
         AnalysisResult::MelSpectrogram(r)
@@ -52,7 +80,10 @@ pub(super) fn decimate_result(result: &AnalysisResult, max_points: usize) -> Val
         | AnalysisResult::SpectralContrast(r)
         | AnalysisResult::CriticalBands(r)
         | AnalysisResult::SpecificLoudness(r) => {
-            thin_frames(object, max, r.frames, r.bins, "values", false);
+            let values: Vec<f64> = r.values.iter().map(|&value| f64::from(value)).collect();
+            thin_frames(
+                object, max, selection, r.frames, r.bins, "values", &values, false,
+            );
         }
         // Scalar-per-frame series.
         AnalysisResult::SpectralCentroid(_)
@@ -67,68 +98,91 @@ pub(super) fn decimate_result(result: &AnalysisResult, max_points: usize) -> Val
         | AnalysisResult::FrameRms(_)
         | AnalysisResult::LoudnessMomentary(_)
         | AnalysisResult::Spatial(_)
-        | AnalysisResult::RawSamples(_) => aligned(object, max, &["times", "values"]),
+        | AnalysisResult::RawSamples(_) => {
+            aligned(object, max, selection, &["times", "values"], &["values"]);
+        }
         // The calibrated perceptual tracks also carry a `frames × bands` contribution
         // grid and, for roughness / fluctuation, a `frames × bands × rates` rate matrix.
-        // Both are thinned with them so a compact result keeps every cell aligned, with
-        // the band × rate stride preserved.
+        // Both are thinned with the same kept frames so every cell stays aligned.
         AnalysisResult::Sharpness(r)
         | AnalysisResult::Roughness(r)
         | AnalysisResult::FluctuationStrength(r)
         | AnalysisResult::Tonality(r) => {
-            aligned(object, max, &["times", "values"]);
-            if let Some(contribution) = &r.contribution {
-                thin_grid(
-                    object,
-                    max,
-                    "contribution",
-                    contribution.frames,
-                    contribution.bins,
-                );
-            }
-            if let Some(rates) = &r.rate_contribution {
-                thin_grid(
-                    object,
-                    max,
-                    "rateContribution",
-                    rates.frames,
-                    rates.bands * rates.rates,
-                );
+            if let Some(keep) = aligned(object, max, selection, &["times", "values"], &["values"]) {
+                if let Some(contribution) = &r.contribution {
+                    thin_grid(
+                        object,
+                        "contribution",
+                        contribution.frames,
+                        contribution.bins,
+                        &keep,
+                    );
+                }
+                if let Some(rates) = &r.rate_contribution {
+                    thin_grid(
+                        object,
+                        "rateContribution",
+                        rates.frames,
+                        rates.bands * rates.rates,
+                        &keep,
+                    );
+                }
             }
         }
         // Loudness carries two gapped tracks over one time axis, plus the RMS/SPL
         // comparator on the same frame grid.
-        AnalysisResult::Loudness(_) => aligned(
-            object,
-            max,
-            &[
-                "times",
-                "loudnessSone",
-                "loudnessPhon",
-                "frameRmsDb",
-                "frameSplDb",
-            ],
-        ),
+        AnalysisResult::Loudness(_) => {
+            aligned(
+                object,
+                max,
+                selection,
+                &[
+                    "times",
+                    "loudnessSone",
+                    "loudnessPhon",
+                    "frameRmsDb",
+                    "frameSplDb",
+                ],
+                &["loudnessSone", "frameRmsDb"],
+            );
+        }
         // Pitch tracks are series with gapped values; `confidence` and the octave flags
         // are parallel to them, and the candidate grid thins by whole frames.
         AnalysisResult::PitchPyin(r)
         | AnalysisResult::PitchYin(r)
         | AnalysisResult::PitchAutocorr(r) => {
-            aligned(
+            if let Some(keep) = aligned(
                 object,
                 max,
+                selection,
                 &["times", "values", "confidence", "octaveAmbiguous"],
-            );
-            if let Some(grid) = &r.candidates {
-                candidates::thin(object, r.times.len(), max, grid);
+                &["values"],
+            ) {
+                if let Some(grid) = &r.candidates {
+                    candidates::thin(object, r.times.len(), &keep, grid);
+                }
             }
         }
         // Rhythm: thin the envelope, but keep the detected event lists whole.
         AnalysisResult::Tempo(_) | AnalysisResult::Onsets(_) | AnalysisResult::Downbeats(_) => {
-            aligned(object, max, &["times", "onsetStrength"]);
+            aligned(
+                object,
+                max,
+                selection,
+                &["times", "onsetStrength"],
+                &["onsetStrength"],
+            );
         }
         // Modulation spectra share `modFreqs`; both spectra thin together.
-        AnalysisResult::Modulation(_) => aligned(object, max, &["modFreqs", "amDb", "fmDb"]),
+        AnalysisResult::Modulation(_) => {
+            aligned(
+                object,
+                max,
+                selection,
+                &["modFreqs", "amDb", "fmDb"],
+                &["amDb", "fmDb"],
+            );
+        }
         // Event/note lists and scalar readouts have nothing safe to thin.
         AnalysisResult::NoteMetrics(_)
         | AnalysisResult::Levels(_)
@@ -165,18 +219,32 @@ pub(crate) fn compact_time_axes(value: Value) -> Value {
     }
 }
 
-/// Thin a set of equal-length arrays by the same indices, keeping the first and last.
-fn aligned(object: &mut Map<String, Value>, max: usize, keys: &[&str]) {
-    let Some(length) = keys
+/// Thin a set of equal-length arrays by the same indices. `drivers` name the value
+/// arrays that score interest for POI (axes are never drivers). Returns the kept
+/// indices when thinning happened, so nested grids can share them.
+fn aligned(
+    object: &mut Map<String, Value>,
+    max: usize,
+    selection: PointSelection,
+    keys: &[&str],
+    drivers: &[&str],
+) -> Option<Vec<usize>> {
+    let length = keys
         .iter()
-        .find_map(|key| object.get(*key).and_then(Value::as_array).map(Vec::len))
-    else {
-        return;
-    };
+        .find_map(|key| object.get(*key).and_then(Value::as_array).map(Vec::len))?;
     if length <= max {
-        return;
+        return None;
     }
-    let indices = indices(length, max);
+    let keep = match selection {
+        PointSelection::Uniform => indices(length, max),
+        PointSelection::Poi => {
+            let columns: Vec<Vec<Option<f64>>> = drivers
+                .iter()
+                .filter_map(|key| number_column(object.get(*key), length))
+                .collect();
+            poi::series_indices(length, max, &columns)
+        }
+    };
     for key in keys {
         let Some(Value::Array(items)) = object.get(*key) else {
             continue;
@@ -184,87 +252,26 @@ fn aligned(object: &mut Map<String, Value>, max: usize, keys: &[&str]) {
         if items.len() != length {
             continue;
         }
-        let out: Vec<Value> = indices.iter().map(|&index| items[index].clone()).collect();
+        let out: Vec<Value> = keep.iter().map(|&index| items[index].clone()).collect();
         object.insert((*key).to_string(), Value::Array(out));
     }
+    Some(keep)
 }
 
-/// Thin a frame × band matrix by whole frames, so `values` still has `frames * bins`
-/// entries. `times` is copied for the kept frames; a spectrogram (no `times`) has its
-/// `hopSize` scaled instead. `frames` becomes the kept count; `sourceFrames` keeps the
-/// original for provenance.
-fn thin_frames(
-    object: &mut Map<String, Value>,
-    max: usize,
-    frames: usize,
-    bins: usize,
-    key: &str,
-    scale_hop: bool,
-) {
-    if bins == 0 || frames <= max {
-        return;
-    }
-    let stride = frames.div_ceil(max);
-    let keep: Vec<usize> = (0..frames).step_by(stride).collect();
-    if let Some(Value::Array(values)) = object.get(key) {
-        if values.len() == frames * bins {
-            let mut out = Vec::with_capacity(keep.len() * bins);
-            for &frame in &keep {
-                let start = frame * bins;
-                out.extend_from_slice(&values[start..start + bins]);
-            }
-            object.insert(key.to_string(), Value::Array(out));
-        }
-    }
-    if let Some(Value::Array(times)) = object.get("times") {
-        if times.len() == frames {
-            let out: Vec<Value> = keep
-                .iter()
-                .filter_map(|&frame| times.get(frame).cloned())
-                .collect();
-            object.insert("times".to_string(), Value::Array(out));
-        }
-    }
-    object.insert("frames".to_string(), json!(keep.len()));
-    object.insert("sourceFrames".to_string(), json!(frames));
-    if scale_hop {
-        if let Some(hop) = object.get("hopSize").and_then(Value::as_u64) {
-            object.insert("hopSize".to_string(), json!(hop * stride as u64));
-            object.insert("sourceHopSize".to_string(), json!(hop));
-        }
-    }
-}
-
-/// Thin a nested frame × cell grid (a contribution grid or the band × rate matrix) to
-/// the same evenly spaced frame indices as its parent track, so its `times`, axes and
-/// `values` stay a valid grid. `stride` is the cells per frame (`bins`, or
-/// `bands * rates`), which is preserved.
-fn thin_grid(object: &mut Map<String, Value>, max: usize, key: &str, frames: usize, stride: usize) {
-    let Some(Value::Object(grid)) = object.get_mut(key) else {
-        return;
+/// A JSON numeric array as `Option<f64>` per index, when it matches `length`.
+fn number_column(value: Option<&Value>, length: usize) -> Option<Vec<Option<f64>>> {
+    let Value::Array(items) = value? else {
+        return None;
     };
-    if stride == 0 || frames <= max {
-        return;
+    if items.len() != length {
+        return None;
     }
-    let keep = indices(frames, max);
-    if let Some(Value::Array(times)) = grid.get("times") {
-        if times.len() == frames {
-            let out: Vec<Value> = keep.iter().map(|&frame| times[frame].clone()).collect();
-            grid.insert("times".to_string(), Value::Array(out));
-        }
-    }
-    if let Some(Value::Array(values)) = grid.get("values") {
-        if values.len() == frames * stride {
-            let mut out = Vec::with_capacity(keep.len() * stride);
-            for &frame in &keep {
-                let start = frame * stride;
-                out.extend_from_slice(&values[start..start + stride]);
-            }
-            grid.insert("values".to_string(), Value::Array(out));
-        }
-    }
-    grid.insert("frames".to_string(), json!(keep.len()));
-    grid.insert("sourceFrames".to_string(), json!(frames));
+    Some(
+        items
+            .iter()
+            .map(|item| item.as_f64().filter(|value| value.is_finite()))
+            .collect(),
+    )
 }
 
 /// `max` evenly spaced indices over `length`, keeping the first and last.

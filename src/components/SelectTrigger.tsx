@@ -38,6 +38,8 @@ export interface SelectTriggerProps<T> {
   disabled?: boolean;
   /** Match the popup width to the trigger (default true); a narrow trigger can opt out. */
   sameWidth?: boolean;
+  /** Called when the listbox opens (e.g. to lazily fetch model options). */
+  onOpen?: () => void;
 }
 
 export default function SelectTrigger<T>(props: SelectTriggerProps<T>) {
@@ -60,7 +62,10 @@ export default function SelectTrigger<T>(props: SelectTriggerProps<T>) {
       }}
       onOpenChange={(isOpen) => {
         setOpen(isOpen);
-        if (isOpen) portal.refresh();
+        if (isOpen) {
+          portal.refresh();
+          props.onOpen?.();
+        }
       }}
       sameWidth={props.sameWidth ?? true}
       itemComponent={(item) => (

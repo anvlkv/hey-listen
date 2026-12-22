@@ -1,7 +1,7 @@
 ---
 slug: 001-shell
 locale: fr
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -43,7 +43,7 @@ Si vous ne devez retenir qu’une seule chose : la **fenêtre d’analyse** sur 
 
 ## Avec un agent
 
-Un agent se connecte via le Model Context Protocol. Ouvrez **MCP** dans la barre d’outils et activez-le **Enabled** ; la fenêtre contextuelle affiche le point de terminaison en direct et affiche le JSON `mcpServers`. Dirigez votre client vers `heylisten-mcp` (la passerelle vers l’application en cours d’exécution) ou vers `hey-listen-cli --mcp` (un serveur sans interface graphique, sans fenêtre). L’option **Suivre les actions de l’agent** détermine si une session reliée pilote cette fenêtre : lorsqu’elle est activée, l’interface utilisateur suit chaque appel ; lorsqu’elle est désactivée, la session s’exécute de manière détachée et n’interagit jamais avec le projet chargé.
+Un agent se connecte via le MCP ou fonctionne à partir de la barre de chat intégrée à l’application. Ouvrez **AI** dans la barre d’outils et choisissez l’un des trois états suivants : **Désactivé**, **MCP** ou **Agent**. **MCP** affiche le point de terminaison en temps réel et le JSON `mcpServers` copiable ; dirigez votre client vers `heylisten-mcp` (la passerelle vers l’application en cours d’exécution) ou vers `hey-listen-cli --mcp` (un serveur sans interface graphique). **Suivre cette fenêtre** détermine si une session pontée pilote cette fenêtre : activé, l’interface utilisateur suit chaque appel ; désactivé, la session s’exécute de manière détachée et n’interagit jamais avec le projet chargé. **Agent** active l’agent intégré — ses paramètres, les volets **Chat** et **Historique**, ainsi que le bac à sable de l’espace de travail — décrits dans [016](016_agent.md).
 
 Un agent voit le même projet, et non une copie de celui-ci. `get_state` indique la source, la fenêtre d’analyse, les paramètres partagés, les outils ouverts, ainsi que le nom et le chemin d’accès du projet, ce qui lui permet de s’orienter avant d’effectuer la moindre modification.
 

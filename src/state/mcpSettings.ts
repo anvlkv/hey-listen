@@ -3,15 +3,20 @@ import { writeText } from "@tauri-apps/plugin-clipboard-manager";
 import { createSignal } from "solid-js";
 import type { McpStatus } from "../bindings/McpStatus";
 import type { CopiedSkills } from "../bindings/CopiedSkills";
+import { activeTab, isAgentTab, showTab, sidebarOpen } from "./activityBar";
 
 /**
- * MCP control surface (M9 follow-up).
+ * MCP / AI-surface control (M9 follow-up, M49.F).
  *
  * The Rust core owns the MCP server, its port, and the persisted settings; this
  * module is a thin view over the `get_mcp_status` / `set_mcp_config` commands (which
  * are the only writer), plus a `writeText` helper for the copyable config snippet.
  * The plugin store has no cross-instance sync, so keeping the core authoritative —
  * and the popover a view — avoids diverging copies.
+ *
+ * The surface switch (Off / MCP / Agent) lives here as UI chrome: it is persisted in
+ * localStorage, keeps the MCP server enabled exactly in MCP mode, and opens/leaves the
+ * agent rails in Agent mode (the follow bit stays in each mode's own settings).
  */
 
 /** The default port shown when nothing is configured (mirrors `mcp::DEFAULT_PORT`). */
@@ -20,9 +25,34 @@ export const DEFAULT_MCP_PORT = 47100;
 /** Which console entry a config snippet points at. */
 export type McpEntry = "bridge" | "cli";
 
-export const [mcpStatus, setMcpStatus] = createSignal<McpStatus | null>(null);
+/** Which AI surface the app is currently exposing. */
+export type SurfaceMode = "off" | "mcp" | "agent";
+
+const SURFACE_STORAGE_KEY = "hey-listen:surface";
+
+function loadSurfaceMode(): SurfaceMode | null {
+  try {
+    const raw = localStorage.getItem(SURFACE_STORAGE_KEY);
+    return raw === "off" || raw === "mcp" || raw === "agent" ? raw : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveSurfaceMode(mode: SurfaceMode) {
+  try {
+    localStorage.setItem(SURFACE_STORAGE_KEY, mode);
+  } catch {
+    // Not persisting is fine; the switch still works for this session.
+  }
+}
+
+const [surfaceMode, setSurfaceModeSignal] = createSignal<SurfaceMode>(loadSurfaceMode() ?? "off");
+const [mcpStatus, setMcpStatus] = createSignal<McpStatus | null>(null);
 /** True while a `set_mcp_config` round-trip is in flight (disables the controls). */
-export const [mcpBusy, setMcpBusy] = createSignal(false);
+const [mcpBusy, setMcpBusy] = createSignal(false);
+
+export { mcpBusy, mcpStatus, surfaceMode };
 
 /** Pull the current MCP status from the core. */
 export async function refreshMcpStatus(): Promise<void> {
@@ -34,7 +64,7 @@ export async function refreshMcpStatus(): Promise<void> {
 }
 
 /** Toggle the server on/off, keeping the configured port and follow state. */
-export async function setMcpEnabled(enabled: boolean): Promise<void> {
+async function setMcpEnabled(enabled: boolean): Promise<void> {
   await applyMcpConfig({
     enabled,
     port: mcpStatus()?.port ?? DEFAULT_MCP_PORT,
@@ -76,6 +106,44 @@ async function applyMcpConfig(config: {
   } finally {
     setMcpBusy(false);
   }
+}
+
+/** Apply the server side of a surface mode (MCP on only in MCP mode). */
+async function reconcileSurface(mode: SurfaceMode): Promise<void> {
+  const enabled = mcpStatus()?.enabled ?? false;
+  const wantEnabled = mode === "mcp";
+  if (enabled !== wantEnabled) await setMcpEnabled(wantEnabled);
+}
+
+function enterAgentRails() {
+  if (!isAgentTab(activeTab()) || !sidebarOpen()) showTab("chat");
+}
+
+/**
+ * Restore the saved surface on startup. Without a saved choice, derive it from the
+ * core's MCP state so an existing MCP user keeps their server running.
+ */
+export async function initSurface(): Promise<void> {
+  await refreshMcpStatus();
+  const stored = loadSurfaceMode();
+  if (!stored) {
+    const derived: SurfaceMode = mcpStatus()?.enabled ? "mcp" : "off";
+    setSurfaceModeSignal(derived);
+    saveSurfaceMode(derived);
+    return;
+  }
+  setSurfaceModeSignal(stored);
+  await reconcileSurface(stored);
+  if (stored === "agent") enterAgentRails();
+}
+
+/** Switch the AI surface (Off / MCP / Agent), applying the server + sidebar state. */
+export async function setSurfaceMode(mode: SurfaceMode): Promise<void> {
+  setSurfaceModeSignal(mode);
+  saveSurfaceMode(mode);
+  if (mode === "agent") enterAgentRails();
+  else if (isAgentTab(activeTab())) showTab("sources");
+  await reconcileSurface(mode);
 }
 
 /** Write text to the system clipboard (via the plugin, not WKWebView's flaky API). */

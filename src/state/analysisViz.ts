@@ -1,6 +1,7 @@
 import { createSignal } from "solid-js";
 import type { AnalysisGraphSpec } from "../bindings/AnalysisGraphSpec";
 import type { EdgeType } from "../bindings/EdgeType";
+import type { PointSelection } from "../bindings/PointSelection";
 import type { ResultSummary } from "../bindings/ResultSummary";
 import type { JsonValue } from "../bindings/serde_json/JsonValue";
 import type { VisualizerKind } from "../bindings/VisualizerKind";
@@ -61,7 +62,10 @@ export interface AnalysisGraphEnvelope {
 export interface AnalysisGraphRunOptions {
   shape?: "summary" | "compact" | "full";
   maxPoints?: number;
+  maxPointsMode?: PointSelection;
   compactAxis?: boolean;
+  /** Cancellation token for the core run (`cancel_analysis`), used by the agent stop button. */
+  requestId?: number;
 }
 
 /**

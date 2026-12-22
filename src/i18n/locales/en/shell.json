@@ -12,7 +12,8 @@
     "graphs": "Graphs",
     "sources": "Sources",
     "export": "Export",
-    "matches": "{{count}} matching"
+    "matches": "{{count}} matching",
+    "chat": "Chat"
   },
   "sidebar": {
     "searchPlaceholder": "Search analyzers…",

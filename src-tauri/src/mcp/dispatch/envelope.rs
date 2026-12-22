@@ -29,11 +29,12 @@ pub(super) fn analysis_envelope(
     // The summary is computed from the full result, before any shaping, so it is the
     // same in all three modes.
     let summary = analysis::summarize(result);
-    let shaped = analysis::shape_result_with_preview(
+    let shaped = analysis::shape_result_with_selection(
         result,
         output.shape,
         output.max_points,
         output.axis,
+        output.point_selection,
         output.preview_records,
     );
 

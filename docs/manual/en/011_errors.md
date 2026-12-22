@@ -37,6 +37,7 @@ that needs fixing.
 | A banner about the output device | The device disappeared or is busy. It clears when a device is available again. |
 | A preview that will not start | The Toolbar reports it; retrying clears the message once playback works. |
 | A project that will not open | The Toolbar reports it. A *missing link* is different: the project opens with the audio gone. |
+| A tool row marked failed in Chat | The agent's call failed; the row shows the error and the run can continue or be stopped with **Stop**. |
 
 The app log records the same failures with timestamps. *Help → Show Log…* opens it;
 *Open Log Folder* reveals the file. A slow analysis also appears there, with repeats while
@@ -54,7 +55,9 @@ the failure rather than reason about zeroes:
   `mismatches` and `alignment.common` before claiming a difference.
 
 Headless there is no Toolbar: the error is the answer. On the bridge the window also shows
-it, so you can see what the agent sees.
+it, so you can see what the agent sees. In the built-in agent's Chat rail a failed call
+appears in its tool row, and **Stop** ends the run and any computation still in flight;
+queued messages are sent once the cancelled run ends.
 
 ## From the command line
 

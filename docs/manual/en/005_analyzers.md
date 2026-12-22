@@ -94,6 +94,10 @@ run_analysis   { tool: "spectrum", includeData: true, maxPoints: 256 }
   a multi-output filter's bands in one call.
 - `noteMetrics.bounds` gives every detected note span even in the compact reply, so
   segmenting does not need the full arrays.
+- Decimated responses default to `maxPointsMode: "poi"` (point of interest): endpoints,
+  each column's minimum and maximum, prominent peaks and valleys, abrupt transitions, and
+  the richest and dullest frames of a matrix or spectrogram survive; the rest of the
+  budget spreads over the largest gaps. Pass `"uniform"` for even spacing.
 
 ## From the command line
 

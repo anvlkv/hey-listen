@@ -230,6 +230,7 @@ save_project       { path: "pass.heyl" }
 
 An agent gets the same window, the same settings and the same numbers — and it should
 report the window it measured, because a reading without its window is not evidence. The
+built-in agent runs the same calls from the Chat rail — see [016](016_agent.md) — and the
 reference for the whole surface is [the agent skill](audio-analysis/SKILL.md).
 
 ## From the command line

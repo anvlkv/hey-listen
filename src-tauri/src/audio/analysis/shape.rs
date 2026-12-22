@@ -19,9 +19,12 @@ use super::{AnalysisResult, MatrixResult, SpectrogramResult};
 mod candidates;
 mod compact;
 mod decimate;
+mod frames;
 mod grid;
+mod poi;
 
 pub(crate) use decimate::{compact_time_axes, indices};
+pub(crate) use poi::{frame_indices, series_indices};
 
 /// Records kept in a bounded preview of an object/event list when the caller does not
 /// ask for another length.
@@ -54,6 +57,34 @@ pub enum Axis {
     Compact,
 }
 
+/// How `maxPoints` chooses which points of a long result to keep.
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    Default,
+    PartialEq,
+    Eq,
+    Deserialize,
+    Serialize,
+    strum::EnumString,
+    strum::Display,
+    strum::AsRefStr,
+    strum::IntoStaticStr,
+    strum::VariantNames,
+    ts_rs::TS,
+)]
+#[serde(rename_all = "lowercase")]
+#[strum(serialize_all = "lowercase")]
+#[ts(export)]
+pub enum PointSelection {
+    /// Keep peaks, valleys and the richest frames, plus enough coverage of the axis.
+    #[default]
+    Poi,
+    /// Keep evenly spaced points, including the first and last.
+    Uniform,
+}
+
 /// Shape a result for the wire, or `None` when only the summary is wanted.
 ///
 /// `axis` picks how a `full` result spells its time axes: as arrays (the GUI charts)
@@ -66,7 +97,14 @@ pub fn shape_result_with(
     max_points: Option<usize>,
     axis: Axis,
 ) -> Option<Value> {
-    shape_result_with_preview(result, shape, max_points, axis, DEFAULT_PREVIEW_RECORDS)
+    shape_result_with_selection(
+        result,
+        shape,
+        max_points,
+        axis,
+        PointSelection::default(),
+        DEFAULT_PREVIEW_RECORDS,
+    )
 }
 
 /// [`shape_result_with`], with an explicit compact preview length.
@@ -81,11 +119,31 @@ pub fn shape_result_with_preview(
     axis: Axis,
     preview_records: usize,
 ) -> Option<Value> {
+    shape_result_with_selection(
+        result,
+        shape,
+        max_points,
+        axis,
+        PointSelection::default(),
+        preview_records,
+    )
+}
+
+/// [`shape_result_with`] with the full request: compact preview length and `maxPoints`
+/// point selection (default [`PointSelection::Poi`]).
+pub fn shape_result_with_selection(
+    result: &AnalysisResult,
+    shape: Shape,
+    max_points: Option<usize>,
+    axis: Axis,
+    selection: PointSelection,
+    preview_records: usize,
+) -> Option<Value> {
     match shape {
         Shape::Summary => None,
         Shape::Full => {
             let value = match max_points {
-                Some(points) => decimate::decimate_result(result, points),
+                Some(points) => decimate::decimate_result(result, points, selection),
                 None => serde_json::to_value(result).ok()?,
             };
             Some(match axis {
@@ -211,4 +269,25 @@ pub(super) fn spectrogram_peak(r: &SpectrogramResult) -> Option<(usize, usize, f
     let bin = index % bins;
     let time = r.window_start + frame as f64 * r.hop_size as f64 / f64::from(r.sample_rate.max(1));
     Some((frame, bin, time, level))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::PointSelection;
+    use strum::VariantNames;
+
+    #[test]
+    fn point_selection_round_trips_through_serde_and_strum() {
+        for value in [PointSelection::Poi, PointSelection::Uniform] {
+            let wire = serde_json::to_string(&value).expect("serde");
+            assert_eq!(wire, format!("\"{value}\""), "serde/strum spelling");
+            let parsed: PointSelection = serde_json::from_str(&wire).expect("deserialize");
+            assert_eq!(parsed, value);
+            let from_str: PointSelection = value.to_string().parse().expect("strum parse");
+            assert_eq!(from_str, value);
+            let name: &'static str = value.into();
+            assert!(PointSelection::VARIANTS.contains(&name));
+        }
+        assert_eq!(PointSelection::default(), PointSelection::Poi);
+    }
 }

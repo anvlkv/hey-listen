@@ -2,13 +2,14 @@
 
 use serde_json::{json, Value};
 
-use super::schema::{tool, ToolClass};
+use super::id::McpTool;
+use super::schema::{analyzer_id, tool, ToolClass};
 
 /// The read-only observation tools.
 pub(super) fn tools() -> Vec<Value> {
     vec![
         tool(
-            "get_state",
+            McpTool::GetState,
             "Get state",
             ToolClass::OBSERVE,
             "Observe the current project: the source (name, rate, channels, duration), \
@@ -21,7 +22,7 @@ pub(super) fn tools() -> Vec<Value> {
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
         tool(
-            "list_analyzers",
+            McpTool::ListAnalyzers,
             "List analyzers",
             ToolClass::OBSERVE,
             "List every analyzer tool (id, title, description, section, family, keywords) \
@@ -32,7 +33,7 @@ pub(super) fn tools() -> Vec<Value> {
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
         tool(
-            "get_analyzer",
+            McpTool::GetAnalyzer,
             "Get analyzer",
             ToolClass::OBSERVE,
             "One analyzer's detail: description, about copy, section, family, keywords, \
@@ -43,7 +44,7 @@ pub(super) fn tools() -> Vec<Value> {
             json!({
                 "type": "object",
                 "properties": {
-                    "id": { "type": "string", "description": "An analyzer id from list_analyzers." },
+                    "id": analyzer_id("An analyzer id from list_analyzers."),
                 },
                 "required": ["id"],
                 "additionalProperties": false,

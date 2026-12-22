@@ -1,5 +1,11 @@
 import { expect, it } from "vitest";
-import { METER_FLOOR_DB, METER_FLOOR_LINEAR, meterDbLabel, meterPercent } from "../lib/format";
+import {
+  METER_FLOOR_DB,
+  METER_FLOOR_LINEAR,
+  formatCompactCount,
+  meterDbLabel,
+  meterPercent,
+} from "../lib/format";
 
 /**
  * Unit checks for the shared meter math (`src/lib/format.ts`): the fill and the
@@ -43,4 +49,15 @@ it("non-finite amplitudes fall back to silence", () => {
 
 it('levels just under 0 dBFS do not render as "-0 dB"', () => {
   expect(meterDbLabel(0.99)).toBe("0 dB");
+});
+
+it("formats token counts compactly", () => {
+  expect(formatCompactCount(0)).toBe("0");
+  expect(formatCompactCount(950)).toBe("950");
+  expect(formatCompactCount(1000)).toBe("1k");
+  expect(formatCompactCount(1500)).toBe("1.5k");
+  expect(formatCompactCount(12_300)).toBe("12.3k");
+  expect(formatCompactCount(1_500_000)).toBe("1.5m");
+  expect(formatCompactCount(2_000_000_000)).toBe("2b");
+  expect(formatCompactCount(Number.NaN)).toBe("0");
 });

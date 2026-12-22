@@ -1,7 +1,7 @@
 ---
 slug: 005-analyzers
 locale: zh-CN
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -69,6 +69,7 @@ run_analysis   { tool: "spectrum", includeData: true, maxPoints: 256 }
 - `display: false` 可在不打开新标签页的情况下进行计算；`transient: true` 表示该调用的窗口、参数和选项不会更改项目。
 - `channels: [0, 1]` 会针对每个输出通道运行一次相同的工具，这就是如何通过一次调用比较多输出滤波器的各频段。
 - 即使在紧凑回复中，`noteMetrics.bounds` 也会为每个检测到的音符跨度提供标记，因此分段操作无需完整的数组。
+- 截断响应的默认值为 `maxPointsMode: "poi"`（关注点）：端点、各列的最小值和最大值、显著的峰值和谷值、突变点，以及矩阵或频谱图中信号最丰富和最平淡的帧将被保留；剩余的预算将分配到最大的间隙中。若需均匀间隔，请传入 `"uniform"`。
 
 ## 从命令行开始
 

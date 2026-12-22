@@ -1,4 +1,5 @@
 import { Channel } from "@tauri-apps/api/core";
+import type { Backend } from "../../bindings/Backend";
 import { errorMessage, invoke } from "../../lib/ipc";
 import { hopWidenedNote, runSpanLabel, startRun } from "../../lib/runLog";
 import { applySharedParams, mergeParams, sharedParams, type SharedParamsDto } from "../analysis";
@@ -12,7 +13,9 @@ import {
 import { source } from "../source";
 import { setWindowEnd, setWindowStart, windowEnd, windowStart } from "../timeline";
 import { openTool } from "../workbench";
-import { asArgs, optionalBool, optionalNum, str, type Args } from "./args";
+import { asArgs, optionalBool, optionalNum, pointSelection, str, type Args } from "./args";
+import { beginAnalysisRequest } from "./cancel";
+import { followsView } from "./context";
 
 /** The `run_analysis` response: the canonical summary beside the shaped result. */
 interface AnalysisReply {
@@ -36,9 +39,10 @@ interface AnalysisReply {
  * `channels: [0, 1, 2]` runs the tool once per output channel and returns one envelope
  * each under `channels` — the way to compare a filter graph's bands in one call.
  */
-export async function runAnalysis(args: Args) {
+export async function runAnalysis(args: Args, backend: Backend, signal?: AbortSignal) {
+  const follow = followsView(backend);
   const channels = channelSweep(args);
-  return channels ? sweepChannels(args, channels) : runOne(args);
+  return channels ? sweepChannels(args, channels, follow, signal) : runOne(args, follow, signal);
 }
 
 /** A `channels` argument (two or more), or null for a normal single-channel call. */
@@ -61,26 +65,37 @@ function channelSweep(args: Args): number[] | null {
  * otherwise leave its own channel behind as the project's setting, and the last one
  * would win. The analyzer tab still opens once when `display` allows it.
  */
-async function sweepChannels(args: Args, channels: number[]) {
+async function sweepChannels(
+  args: Args,
+  channels: number[],
+  follow: boolean,
+  signal?: AbortSignal,
+) {
   const tool = str(args, "tool");
   if (!isAnalyzerId(tool)) throw new Error(`unknown analyzer: ${tool}`);
   const patch = asArgs(args.params ?? {});
   const entries: unknown[] = [];
   for (const channel of channels) {
-    const envelope = await runOne({
-      ...args,
-      params: { ...patch, channel },
-      transient: true,
-      display: false,
-    });
+    if (signal?.aborted) throw new Error("cancelled");
+    const envelope = await runOne(
+      {
+        ...args,
+        params: { ...patch, channel },
+        transient: true,
+        display: false,
+      },
+      follow,
+      signal,
+    );
     entries.push({ channel, ...(envelope as Record<string, unknown>) });
   }
-  if (optionalBool(args, "display") ?? true) await openTool(tool);
+  if (follow && (optionalBool(args, "display") ?? true)) await openTool(tool);
   return { tool, channels: entries };
 }
 
 /** One analyzer run over one channel (the shape every `run_analysis` documented). */
-async function runOne(args: Args) {
+async function runOne(args: Args, follow: boolean, signal?: AbortSignal) {
+  if (signal?.aborted) throw new Error("cancelled");
   const tool = str(args, "tool");
   if (!isAnalyzerId(tool)) throw new Error(`unknown analyzer: ${tool}`);
 
@@ -130,34 +145,49 @@ async function runOne(args: Args) {
   if (!source()) throw new Error("no source loaded — open a source first");
 
   // UI following: the tab opens (and, if popped out, its window is raised) unless the
-  // caller asked to compute without display.
-  if (optionalBool(args, "display") ?? true) await openTool(tool);
+  // caller asked to compute without display. The silent-live backend gates this off
+  // regardless of `display` (M49.B), so the user only gets the result.
+  if (follow && (optionalBool(args, "display") ?? true)) await openTool(tool);
 
   const shape = summaryOnly ? "summary" : includeData ? "full" : "compact";
   const maxPoints = optionalNum(args, "maxPoints");
+  const maxPointsMode = pointSelection(args, maxPoints);
   // A uniform time axis can be echoed as `{ start, hop, length }` instead of an array.
   // Only meaningful with `includeData`; the default keeps arrays for compatibility.
   const compactAxis = args.axis === "compact";
   const log = startRun("analysis", `${tool} ${runSpanLabel(span.start, span.end)} (mcp)`);
   log.start();
-  const response = await invoke<AnalysisReply>("run_analysis", {
-    request: {
-      tool,
-      start: span.start,
-      end: span.end,
-      params,
-      options: requestOptions,
-      shape,
-      ...(maxPoints != null ? { maxPoints } : {}),
-      ...(compactAxis ? { compactAxis: true } : {}),
-    },
-    // The command's stage progress is required as a `Channel` (D-21). An agent call has
-    // no view to drive, so the messages go to a channel nobody listens on.
-    onProgress: new Channel(),
-  }).catch((err: unknown) => {
-    log.finish("failed", errorMessage(err));
+  if (signal?.aborted) {
+    log.finish("cancelled");
+    throw new Error("cancelled");
+  }
+  const { requestId, release } = beginAnalysisRequest(signal);
+  let response: AnalysisReply;
+  try {
+    response = await invoke<AnalysisReply>("run_analysis", {
+      request: {
+        tool,
+        start: span.start,
+        end: span.end,
+        params,
+        options: requestOptions,
+        shape,
+        ...(maxPoints != null ? { maxPoints } : {}),
+        ...(maxPointsMode ? { maxPointsMode } : {}),
+        ...(compactAxis ? { compactAxis: true } : {}),
+        requestId,
+      },
+      // The command's stage progress is required as a `Channel` (D-21). An agent call has
+      // no view to drive, so the messages go to a channel nobody listens on.
+      onProgress: new Channel(),
+    });
+  } catch (err) {
+    if (signal?.aborted) log.finish("cancelled");
+    else log.finish("failed", errorMessage(err));
     throw err;
-  });
+  } finally {
+    release();
+  }
   if (response.hopWidenedFromSamples != null) {
     log.warn(hopWidenedNote(response.hopWidenedFromSamples));
   }

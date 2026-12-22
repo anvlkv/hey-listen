@@ -1,7 +1,7 @@
 ---
 slug: 014-analysis-graphs
 locale: de
-sourceCommit: 323fbd2
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -50,7 +50,7 @@ Ein `rhai`-Knoten ist die isolierte Transformationsschicht: Er filtert, formt um
 
 **DOT und die Projektdatei.** Der Graph ist Teil des Projektinhalts: Er wird in der `.heyl`-Datei (`LAYOUT.graphs.analysis`) zusammen mit seinen Knotenpositionen gespeichert, ebenso wie die Schritte zum Rückgängigmachen und Wiederherstellen der Bearbeitungen, zusammen mit dem Rest des Projekts. DOT ist die kanonische Textform für den Austausch und für einen Agenten: `get_graph { graph: "analysis" }` liest sie ein und `set_analysis_graph` sendet einen bearbeiteten Graphen zurück. Im Gegensatz zu „Filter“ und „Synth“ verfügt der Analyse-Editor über keine eigene Schaltfläche zum Importieren bzw. Exportieren von DOT. Die Beschriftung eines Knotens mit mehreren Anschlüssen muss dessen Anschlüsse in der Reihenfolge „Eingänge, dann Ausgänge“ auflisten, und ein mit einem Himmelsrichtungsbuchstaben beginnender Anschlussname muss in Anführungszeichen gesetzt werden; übernehmen Sie das Grundgerüst aus `get_node`, anstatt zu raten.
 
-**Installieren Sie die Agent-Skills.** Im Popover **MCP** der Symbolleiste kopiert die Option **Skills installieren** die gebündelten Skills `audio-analysis` und `rhai` in einen von Ihnen ausgewählten Ordner, sodass Ihr Agent über denselben Katalog, dieselben DOT-Konventionen und denselben Rhai-Vertrag verfügt, wie in diesem Kapitel beschrieben.
+**Installieren Sie die Agent-Skills.** Im Popover **AI** der Symbolleiste (bei ausgewählter Option **MCP**) kopiert die Funktion **Skills installieren** die gebündelten Skills `audio-analysis` und `rhai` in einen von Ihnen ausgewählten Ordner, sodass Ihr Agent über denselben Katalog, dieselben DOT-Konventionen und denselben Rhai-Vertrag verfügt, wie in diesem Kapitel beschrieben. Der integrierte Agent verfügt bereits über diese Skills – im **Agent**-Modus erstellt, validiert und führt er denselben Graphen aus [Chat](016_agent.md) aus.
 
 ## Mit einem Agenten
 
@@ -67,6 +67,7 @@ run_analysis_graph { graphFile: "graph.dot", includeData: true, maxPoints: 256 }
 - `run_analysis_graph` beantwortet `{ graph, window, params, nodes, rhai, visualizers, exports }`. `nodes` ordnet jede Analysator-ID ihrer Zusammenfassung (und, auf Anfrage, ihrem Ergebnis) zu, `rhai` ordnet jede Knoten-ID ihren Ports und dem erfassten `console` zu, `visualizers` ordnet jede Senken-ID ihrem Wert zu und `exports` meldet den Pfad, das Format und die Byte jedes Exports.
 - Die Aufrufparameter `summaryOnly` / `includeData` / `maxPoints` / `axis` begrenzen die Antwort, unabhängig von der jeweiligen Formgebung der einzelnen Knoten. Auf der Bridge werden beim Ausführen eines installierten Graphen dessen Diagramme ebenfalls im Fenster angezeigt; ein einmaliger `graph`-Aufruf berührt keine Registerkarten.
 - Verwenden Sie für einen mehrzeiligen DOT-Graphen vorzugsweise `graphFile`: Bei einem JSON-String-Argument können die Zeilenumbrüche verloren gehen, bevor der Parser es verarbeitet.
+- Der integrierte Agent führt dieselben Aufrufe aus – Analysator-Knoten, `rhai`-Transformationen, `viz:*`- und `export`-Senken – wie im Chat-Rail; siehe [016](016_agent.md).
 
 Der vollständige Überblick – Knotentypen, Regeln für Ports und Datensatzbezeichnungen, die Hüllkurve und die Fallstricke – finden Sie in der Agent-Referenz: [Steuerung der Analyse-Engine](audio-analysis/SKILL.md), [Analysegraphen](audio-analysis/analysis-graphs.md), [MCP-Server](audio-analysis/mcp.md) und [Filter- und Synth-Graphen](audio-analysis/graphs.md) für die gemeinsamen DOT-Konventionen.
 

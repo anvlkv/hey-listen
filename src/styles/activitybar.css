@@ -7,24 +7,41 @@
   width: 44px;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-height: 160px;
+  overflow: hidden;
   background: var(--panel-2);
   border-right: 1px solid var(--border);
 }
 
 .activitybar-group {
   display: flex;
+  flex: none;
   flex-direction: column;
   width: 100%;
 }
 
+/* The top group scrolls within the available height so it can never overlap the
+   pinned bottom rails or paint over the Timeline. */
+.activitybar-group:first-child {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.activitybar-group:first-child::-webkit-scrollbar {
+  display: none;
+}
+
 /* The source rails sit at the bottom, below a divider-less gap (VSCode's layout). */
 .activitybar-group-bottom {
+  flex: none;
   margin-top: auto;
 }
 
 .activitybar-item {
   position: relative;
+  flex: none;
   width: 100%;
   height: 44px;
   display: flex;

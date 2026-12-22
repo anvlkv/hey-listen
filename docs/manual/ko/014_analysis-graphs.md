@@ -1,7 +1,7 @@
 ---
 slug: 014-analysis-graphs
 locale: ko
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -50,7 +50,7 @@ status: machine-translated
 
 **DOT와 프로젝트 파일.** 그래프는 프로젝트의 일부입니다. 그래프는 노드 위치 정보와 함께 `.heyl` 파일(`LAYOUT.graphs.analysis`)에 저장되며, 편집 과정의 실행 취소/다시 실행 단계 정보는 프로젝트의 나머지 부분과 함께 저장됩니다. DOT는 데이터 교환 및 에이전트를 위한 표준 텍스트 형식입니다. `get_graph { graph: "analysis" }`는 이를 다시 읽어들이고, `set_analysis_graph`는 편집된 그래프를 전송합니다. Filter 및 Synth와 달리, 분석 편집기에는 자체적인 DOT 가져오기/내보내기 버튼이 없습니다. 다중 포트 노드의 레코드 레이블에는 포트가 입력 순서대로 나열되어야 하며, 방위 문자(A, B, C, D, E, F)로 시작하는 포트 이름은 따옴표로 묶어야 합니다. 이를 추측하기보다는 `get_node`의 기본 형식을 참고하십시오.
 
-**에이전트 스킬을 설치하세요.** 툴바의 **MCP** 팝오버에서 **스킬 설치**를 선택하면 번들로 제공되는 `audio-analysis` 및 `rhai` 스킬이 사용자가 지정한 폴더로 복사되므로, 에이전트가 이 장에서 설명하는 것과 동일한 카탈로그, DOT 규칙 및 Rhai 계약을 갖게 됩니다.
+**에이전트 스킬을 설치하세요.** 툴바의 **AI** 팝오버에서(**MCP**가 선택된 상태에서) **스킬 설치**를 선택하면 번들로 제공되는 `audio-analysis` 및 `rhai` 스킬이 사용자가 지정한 폴더로 복사됩니다. 이를 통해 에이전트가 이 장에서 설명하는 것과 동일한 카탈로그, DOT 규칙 및 Rhai 계약을 갖게 됩니다. 내장 에이전트는 이미 이러한 스킬을 갖추고 있습니다. **에이전트** 모드에서는 [채팅](016_agent.md)의 그래프를 빌드하고, 유효성을 검사하며, 실행합니다.
 
 ## 에이전트를 사용하여
 
@@ -67,6 +67,7 @@ run_analysis_graph { graphFile: "graph.dot", includeData: true, maxPoints: 256 }
 - `run_analysis_graph`은 `{ graph, window, params, nodes, rhai, visualizers, exports }`에 대한 답변입니다. `nodes`는 각 분석기 ID를 해당 요약(요청 시 결과 포함)에 매핑하고, `rhai`는 각 노드 ID를 해당 포트와 캡처된 `console`에 매핑하며, `visualizers`는 각 싱크 ID를 해당 값에 매핑하고, `exports`는 각 내보내기의 경로, 형식 및 바이트 수를 보고합니다.
 - 호출의 `summaryOnly` / `includeData` / `maxPoints` / `axis`은 각 노드 고유의 형상화와는 별개로 응답의 범위를 제한합니다. 브리지에서 설치된 그래프를 실행하면 창에 해당 차트가 표시되며, 원샷 `graph`는 탭을 열지 않습니다.
 - 여러 줄로 구성된 DOT 그래프의 경우 `graphFile`을 전달하는 것을 권장합니다. JSON 문자열 인수는 파서가 이를 인식하기 전에 줄바꿈이 사라질 수 있습니다.
+- 내장 에이전트는 Chat 레일에서와 동일한 호출(분석기 노드, `rhai` 변환, `viz:*` 및 `export` 싱크)을 실행합니다. [016](016_agent.md)을 참조하십시오.
 
 노드 종류, 포트 및 레코드 레이블 규칙, 엔벨로프, 주의사항 등 전체 내용은 에이전트 참조 문서를 참조하십시오: [분석 엔진 구동](audio-analysis/SKILL.md), [분석 그래프](audio-analysis/analysis-graphs.md), [MCP 서버](audio-analysis/mcp.md), 그리고 공유되는 DOT 규칙에 대한 [필터 및 합성 그래프](audio-analysis/graphs.md).
 

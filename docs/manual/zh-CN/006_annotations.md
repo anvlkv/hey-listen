@@ -1,7 +1,7 @@
 ---
 slug: 006-annotations
 locale: zh-CN
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 

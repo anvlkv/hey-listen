@@ -12,6 +12,7 @@
     "graphs": "Графики",
     "sources": "Источники",
     "export": "Экспорт",
+    "chat": "Чат",
     "matches_one": "{{count}} совпадение",
     "matches_few": "{{count}} совпадения",
     "matches_many": "{{count}} совпадений",

@@ -1,7 +1,7 @@
 ---
 slug: 014-analysis-graphs
 locale: fr
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -50,7 +50,7 @@ Un nœud `rhai` constitue la couche de transformation en bac à sable : il filtr
 
 **DOT et le fichier de projet.** Le graphe fait partie du contenu du projet : il est enregistré dans le fichier `.heyl` (`LAYOUT.graphs.analysis`) avec les positions de ses nœuds, ainsi que l’historique des actions « annuler/rétablir » correspondant à ses modifications, avec le reste du projet. Le format DOT est la forme textuelle canonique pour l’échange de données et pour un agent : `get_graph { graph: "analysis" }` le lit et `set_analysis_graph` envoie un graphe modifié. Contrairement à Filter et Synth, l’éditeur d’analyse ne dispose pas de son propre bouton d’importation/exportation au format DOT. L'étiquette d'un nœud à plusieurs ports doit énumérer ses ports dans l'ordre « entrées puis sorties », et le nom d'un port commençant par une lettre cardinale doit être placé entre guillemets ; reprenez le modèle de `get_node` plutôt que de deviner l'un ou l'autre.
 
-**Installez les compétences de l’agent.** Dans la fenêtre contextuelle **MCP** de la barre d’outils, l’option **Installer les compétences** copie les compétences `audio-analysis` et `rhai` fournies dans un dossier de votre choix, afin que votre agent dispose du même catalogue, des mêmes conventions DOT et du même contrat Rhai que ceux décrits dans ce chapitre.
+**Installez les compétences de l’agent.** Dans la fenêtre contextuelle **AI** de la barre d’outils (avec **MCP** sélectionné), l’option **Installer les compétences** copie les compétences `audio-analysis` et `rhai` fournies dans un dossier de votre choix, afin que votre agent dispose du même catalogue, des mêmes conventions DOT et du même contrat Rhai que ceux décrits dans ce chapitre. L’agent intégré les contient déjà : en mode **Agent**, il construit, valide et exécute le même graphe que celui de [Chat](016_agent.md).
 
 ## Avec un agent
 
@@ -67,6 +67,7 @@ run_analysis_graph { graphFile: "graph.dot", includeData: true, maxPoints: 256 }
 - `run_analysis_graph` répond à `{ graph, window, params, nodes, rhai, visualizers, exports }`. `nodes` associe chaque identifiant d’analyseur à son résumé (et à son résultat sur demande), `rhai` associe chaque identifiant de nœud à ses ports et à la valeur `console` capturée, `visualizers` associe chaque identifiant de récepteur à sa valeur, et `exports` indique le chemin d’accès, le format et le nombre d’octets de chaque exportation.
 - Les indicateurs `summaryOnly` / `includeData` / `maxPoints` / `axis` de l’appel délimitent la réponse, indépendamment de la mise en forme propre à chaque nœud. Sur le pont, l’exécution d’un graphe installé affiche également ses graphiques dans la fenêtre ; un `graph` à exécution unique n’affecte aucun onglet.
 - Privilégiez le passage de `graphFile` pour un graphe DOT sur plusieurs lignes : un argument de type chaîne JSON peut perdre ses sauts de ligne avant que l’analyseur ne le détecte.
+- L’agent intégré exécute les mêmes appels — nœuds d’analyse, transformations `rhai`, récepteurs `viz:*` et `export` — à partir du rail Chat ; voir [016](016_agent.md).
 
 L’ensemble des fonctionnalités — types de nœuds, règles relatives aux ports et aux étiquettes d’enregistrement, l’enveloppe et les pièges à éviter — est présenté dans la documentation de référence de l’agent : [Pilotage du moteur d’analyse](audio-analysis/SKILL.md), [Graphes d’analyse](audio-analysis/analysis-graphs.md), [Serveur MCP](audio-analysis/mcp.md) et [Graphes de filtrage et de synthèse](audio-analysis/graphs.md) pour les conventions DOT communes.
 

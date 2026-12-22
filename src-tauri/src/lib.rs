@@ -31,6 +31,7 @@ mod themes;
 // (`hey-listen-cli`, `heylisten-mcp`) can link it: they call the same decode, analysis,
 // project store and headless session the app commands do (ADR-29). App-only modules
 // (`cli`, `commands`, `logging`, `menu`, `app_activity`, `themes`) stay private.
+pub mod agent;
 pub mod audio;
 pub mod export;
 pub mod mcp;
@@ -106,6 +107,25 @@ pub fn run() {
             // nothing but the GUI, so this process is always the GUI.
             cli::handle_help_and_version(app.handle());
 
+            // Agent API keys (M49.C): Stronghold, Argon2-derived vault password, salt
+            // beside the app's local data. The vault holds secrets only; the non-secret
+            // `AgentConfig` lives in the store plugin (`agent-settings.json`).
+            let local_data_dir = app
+                .path()
+                .app_local_data_dir()
+                .expect("could not resolve app local data path");
+            let salt_path = local_data_dir.join("salt.txt");
+            app.handle()
+                .plugin(tauri_plugin_stronghold::Builder::with_argon2(&salt_path).build())?;
+            // The Rust-side key vault the agent loop reads from (M49.C): a separate
+            // Stronghold snapshot beside the plugin's salt (`agent-vault.hold`).
+            app.manage(agent::secrets::AgentSecrets::at(&local_data_dir));
+            // Durable global agent sessions (M49.D) + the one active-run controller.
+            app.manage(agent::memory::FileMemory::at(
+                local_data_dir.join("agent-sessions"),
+            ));
+            app.manage(agent::run::AgentController::default());
+
             // Resolve the locale before anything user-facing is built, so the first menu
             // is already in the user's language (M44). The console binaries pin English
             // at start-up, so this process's output never depends on a stored preference.
@@ -143,6 +163,9 @@ pub fn run() {
             // MCP settings + server lifecycle: load the persisted config and, when it
             // is enabled, start the loopback endpoint the bridge connects to.
             app.manage(mcp::settings::McpController::load(app.handle()));
+            // Co-op mode: a dedicated single-tool endpoint for delegating tasks to the
+            // built-in agent, with its own persisted toggle and port.
+            app.manage(mcp::coop::CoopController::load(app.handle()));
             // The update the user was offered (M33.C), between check and install.
             #[cfg(desktop)]
             app.manage(commands::update::PendingUpdate::default());
@@ -300,6 +323,20 @@ pub fn run() {
             commands::mcp::mcp_ready,
             commands::mcp::get_mcp_status,
             commands::mcp::set_mcp_config,
+            commands::coop::get_coop_status,
+            commands::coop::set_coop_config,
+            commands::agent::get_agent_config,
+            commands::agent::set_agent_config,
+            commands::agent::list_agent_models,
+            commands::agent::agent_has_key,
+            commands::agent::set_agent_key,
+            commands::agent::clear_agent_key,
+            commands::agent::agent_new_session,
+            commands::agent::agent_list_sessions,
+            commands::agent::agent_delete_session,
+            commands::agent::agent_session_messages,
+            commands::agent::agent_send,
+            commands::agent::agent_cancel,
             commands::skills::copy_skills,
             commands::themes::theme_dir,
             commands::themes::list_themes,
@@ -342,6 +379,9 @@ fn handle_run_event<R: tauri::Runtime>(app: &tauri::AppHandle<R>, event: tauri::
             // `Exit` can also be emitted when the app stops before `setup` ran.
             if let Some(mcp) = app.try_state::<mcp::settings::McpController>() {
                 mcp.stop(app);
+            }
+            if let Some(coop) = app.try_state::<mcp::coop::CoopController>() {
+                coop.stop(app);
             }
         }
         #[cfg(any(target_os = "macos", target_os = "ios", target_os = "android"))]

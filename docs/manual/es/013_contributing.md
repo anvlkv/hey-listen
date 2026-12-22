@@ -1,7 +1,7 @@
 ---
 slug: 013-contributing
 locale: es
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -59,7 +59,7 @@ Ejecute el comando más específico que cubra el cambio y, a continuación, det�
 | Un tipo de límite (IPC / proyecto) | `cargo test` — se regenera como `src/bindings/`; envíe el resultado |
 | Solo interfaz de usuario, maquetación o CSS | `npm run dev`, luego `http://localhost:1420/preview.html` |
 | Página de inicio, páginas de manual, hoja de ruta, agradecimientos | `npm run check:landing`; `npm run build:landing` |
-| Comportamiento visible de extremo a extremo | `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts` |
+| Comportamiento visible de extremo a extremo | `npm run test:e2e -- --spec tests/tests/e2e/specs/<file>.spec.ts` |
 | Lint / formato / duplicados / tamaño | el script `maid:*` correspondiente; `npm run maid` completo una vez antes de pasar el relevo |
 
 Ejecute `npm run build` únicamente cuando el propio paquete sea relevante; la ausencia de `dist/` bloquea `cargo check`.

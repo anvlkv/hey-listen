@@ -7,7 +7,8 @@
 
 use serde_json::{json, Value};
 
-use super::tools;
+use super::instructions;
+use super::tools::{self, McpTool};
 use super::PROTOCOL_VERSION;
 
 // JSON-RPC 2.0 error codes.
@@ -16,12 +17,45 @@ const INVALID_REQUEST: i64 = -32600;
 const METHOD_NOT_FOUND: i64 = -32601;
 const INVALID_PARAMS: i64 = -32602;
 
-/// Handle one newline-delimited JSON-RPC message.
+/// A tool surface served by one MCP endpoint: its `tools/list` catalog and `initialize`
+/// instructions. The main server uses the full catalog; the co-op endpoint uses a
+/// single-tool catalog.
+#[derive(Clone, Copy)]
+pub struct Surface {
+    pub list: fn() -> Vec<Value>,
+    pub instructions: &'static str,
+}
+
+/// Handle one newline-delimited JSON-RPC message on the main MCP surface.
 ///
 /// Returns the response object to write back, or `None` when the message is a
 /// notification (which must not be answered).
 pub fn handle_message(
     line: &str,
+    dispatch: &mut dyn FnMut(&str, Value) -> Result<Value, String>,
+) -> Option<Value> {
+    handle_with(
+        line,
+        Surface {
+            list: tools::list,
+            instructions: instructions::MAIN,
+        },
+        dispatch,
+    )
+}
+
+/// [`handle_message`] for an explicit tool surface (e.g. the co-op endpoint).
+pub fn handle_with(
+    line: &str,
+    surface: Surface,
+    dispatch: &mut dyn FnMut(&str, Value) -> Result<Value, String>,
+) -> Option<Value> {
+    handle_message_on(line, &surface, dispatch)
+}
+
+fn handle_message_on(
+    line: &str,
+    surface: &Surface,
     dispatch: &mut dyn FnMut(&str, Value) -> Result<Value, String>,
 ) -> Option<Value> {
     let message: Value = match serde_json::from_str(line) {
@@ -53,7 +87,7 @@ pub fn handle_message(
     let id = object.get("id").cloned().unwrap_or(Value::Null);
     let params = object.get("params").cloned().unwrap_or(Value::Null);
 
-    match dispatch_method(method, &params, dispatch) {
+    match dispatch_method(method, &params, surface, dispatch) {
         Ok(result) => Some(success_response(id, result)),
         Err((code, message)) => Some(error_response(id, code, &message)),
     }
@@ -63,12 +97,13 @@ pub fn handle_message(
 fn dispatch_method(
     method: &str,
     params: &Value,
+    surface: &Surface,
     dispatch: &mut dyn FnMut(&str, Value) -> Result<Value, String>,
 ) -> Result<Value, (i64, String)> {
     match method {
-        "initialize" => Ok(initialize_result(params)),
+        "initialize" => Ok(initialize_result(params, surface.instructions)),
         "ping" => Ok(json!({})),
-        "tools/list" => Ok(json!({ "tools": tools::list() })),
+        "tools/list" => Ok(json!({ "tools": (surface.list)() })),
         "tools/call" => call_tool(params, dispatch),
         // We advertise neither resources nor prompts; answer emptily for clients
         // that probe them anyway.
@@ -80,7 +115,7 @@ fn dispatch_method(
 }
 
 /// The `initialize` result: echo the client's protocol revision and advertise tools.
-fn initialize_result(params: &Value) -> Value {
+fn initialize_result(params: &Value, instructions: &str) -> Value {
     let requested = params
         .get("protocolVersion")
         .and_then(Value::as_str)
@@ -94,50 +129,7 @@ fn initialize_result(params: &Value) -> Value {
             "title": "Hey Listen",
             "version": env!("CARGO_PKG_VERSION"),
         },
-        "instructions": "Drive the running Hey Listen project: open a source, run analysis \
-                         tools, edit the filter/synth graphs, preview playback, and save/load \
-                         projects. Start with `get_state` (source, analysis window, params, open \
-                         tabs, project, and the server mode/version). Use `list_projects` with the \
-                         optional `target` argument to address a specific project window. Call \
-                         `list_analyzers` for \
-                         the ids and `get_analyzer` before guessing option keys, ranges, or \
-                         summary keys. For a quick answer run `run_analysis` with \
-                         `summaryOnly: true`; the default result is compact (its previews keep \
-                         `previewRecords` records, default 5, at most 50), and `includeData` \
-                         returns raw arrays (`maxPoints` requires `includeData: true` and thins \
-                         series **and matrix** arrays, \
-                         keeping first/last points; it never thins event or note lists, so it is \
-                         safe — just useless — for `noteMetrics`/`onsets`; `axis: \"compact\"` \
-                         replaces a `times` array with `{ start, hop, length, end }`). Set \
-                         `display: false` and `transient: true` for sweeps that must not move the \
-                         user's window or persist overrides. To find sound events use \
-                         `frameRms` plus `noteMetrics` (gated spans), not `onsets` / \
-                         `spectralFlux` (ungated spectral-flux peaks). Gate a series with \
-                         `gateDb` (0 = off) to exclude background frames; `noteMetrics` can \
-                         group spans into `syllables` with `syllableGapMs`. Trust measured \
-                         rates only when `voicedFrames` / `f0Reliable` (pitch) or `fmReliable` \
-                         (FM modulation) say so, and remember `harmonicRatio` is max \
-                         autocorrelation, not HNR in dB. Tool calls are serialized \
-                         per window, but shared params/window still persist unless transient. \
-                         Comparisons: call `compare_analysis` with the same `tool` on both \
-                         sides — with the app, `with` is another project's label from \
-                         `list_projects`; headless, `with` is the reference project's `.heyl` \
-                         path (the session's project is A, the file's saved setup is B). \
-                         In the app, `open_project_window { path }` opens the reference as a \
-                         second window and returns the label to pass as `with`. \
-                         `saved: true` reuses the last stored reference. The comparison is \
-                         stored in the owner, so `save_project` writes it (the app reopens it \
-                         as a compare tab) — no need to fetch the Hey Listen sources or to \
-                         shell out to the CLI. `save_project` also restores `openTools` as \
-                         analyzer tabs. \
-                         For many files use the app binary's batch CLI (`hey-listen analyze \
-                         FILE -t ID`, JSONL on stdout); for many windows in one file use one \
-                         headless session or `analyze --windows FILE`. When no app is running \
-                         this server runs \
-                         headless: it also supports `save_project` / `open_project` / \
-                         `new_project` (source + setup + annotations + openTools; no Workbench layout) \
-                         plus the compute tools, including `compare_analysis` against a project \
-                         file.",
+        "instructions": instructions,
     })
 }
 
@@ -197,11 +189,11 @@ fn call_result(tool: &str, value: Value, is_error: bool) -> Value {
 /// The object key an array-valued tool's payload is wrapped under, so `list_analyzers`
 /// and the device/process enumerations are readable via `structuredContent` too.
 fn structured_array_key(tool: &str) -> Option<&'static str> {
-    match tool {
-        "list_analyzers" => Some("analyzers"),
-        "list_nodes" => Some("nodes"),
-        "list_output_devices" | "list_input_devices" => Some("devices"),
-        "list_processes" => Some("processes"),
+    match tool.parse::<McpTool>().ok()? {
+        McpTool::ListAnalyzers => Some("analyzers"),
+        McpTool::ListNodes => Some("nodes"),
+        McpTool::ListOutputDevices | McpTool::ListInputDevices => Some("devices"),
+        McpTool::ListProcesses => Some("processes"),
         _ => None,
     }
 }
@@ -366,14 +358,17 @@ mod tests {
     /// (audit P3).
     #[test]
     fn instructions_describe_the_max_points_contract() {
-        let instructions = initialize_result(&json!({}))["instructions"]
+        let instructions = initialize_result(&json!({}), crate::mcp::instructions::MAIN)
+            ["instructions"]
             .as_str()
             .expect("instructions")
             .to_string();
         assert!(
             instructions.contains("never thins")
                 && instructions.contains("matrix")
-                && instructions.contains("`maxPoints` requires `includeData: true`"),
+                && instructions.contains("`maxPoints` requires `includeData: true`")
+                && instructions.contains("maxPointsMode")
+                && instructions.contains("peaks"),
             "stale maxPoints guidance: {instructions}"
         );
         assert!(!instructions.contains("thins series only"));

@@ -1,7 +1,7 @@
 ---
 slug: readme
 locale: pt-BR
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -25,7 +25,7 @@ Hey Listen mede um som e mantém o que você aprende junto com ele. Este manual 
 | Ouça a janela e trabalhe sem o mouse | [008](008_preview.md) |
 | Salve o projeto ou transfira os dados para outro local | [009](009_projects.md) |
 | Incorpore o áudio ou crie-o | [002](002_sources.md) |
-| Deixe que um agente faça a primeira revisão | a camada *Com um agente* em qualquer capítulo, em seguida [a referência ao agente](audio-analysis/SKILL.md) |
+| Deixe que um agente faça a primeira revisão | [o agente integrado](016_agent.md), a seção *Com um agente* em qualquer capítulo e, em seguida, [a referência do agente](audio-analysis/SKILL.md) |
 | Relate um bug, sugira um recurso ou envie um patch | [013](013_contributing.md) |
 
 ## Como cada capítulo está organizado
@@ -37,10 +37,10 @@ Leia o início uma vez; depois, vá diretamente para a seção de que precisar. 
 | **Em resumo** | A pergunta que o capítulo responde, em poucas frases. |
 | **A tarefa** (com o nome do capítulo) | As etapas necessárias para concluir a tarefa, na ordem em que devem ser realizadas. |
 | **Avançado — opções e teclas** | Todos os controles nessa área e apenas os atalhos que pertencem a ela. |
-| **Com um agente** | As ferramentas do Model Context Protocol (MCP) que realizam o mesmo trabalho. |
+| **Com um agente** | O agente integrado e as ferramentas do Model Context Protocol (MCP) que realizam o mesmo trabalho. |
 | **A partir da linha de comando** | O comando `hey-listen-cli` para um lote, um script ou CI. |
 
-O agente é um colaborador externo opcional, não algo dentro do aplicativo que conheça a resposta. O uso manual da janela e da CLI é completo por si só. Quando um modelo está envolvido — os analisadores psicoacústicos —, o manual indica isso e explica de que o número depende.
+O agente é opcional: um cliente MCP externo pode controlar o aplicativo, ou o **agente integrado** pode conversar com você na janela dentro de um espaço de trabalho de sua escolha ([016](016_agent.md)). O uso manual da janela e da CLI é completo por si só. Quando um modelo está envolvido — os analisadores psicoacústicos —, o manual indica isso e explica de que o número depende.
 
 ## Capítulos
 
@@ -62,6 +62,7 @@ O agente é um colaborador externo opcional, não algo dentro do aplicativo que 
 | [013 — Contribua com ideias, problemas e código](013_contributing.md) | Issues, pull requests e como trabalhar com um agente |
 | [014 — Crie analisadores, código e gráficos](014_analysis-graphs.md) | Um gráfico tipado: nós do analisador, código Rhai, gráfico e destinos de exportação |
 | [015 — Análise avançada: divida as faixas e represente graficamente a chamada](015_advanced_analysis.md) | Um caso real: um filtro de múltiplas saídas e um gráfico de análise em uma gravação de pássaro |
+| [016 — Trabalhar com o agente integrado](016_agent.md) | Modo de agente: provedor, modelo, área de trabalho, bate-papo e histórico, modo cooperativo |
 
 O 012 é um capítulo de conclusão, não uma nova seção: ele percorre uma única análise, desde “o que é esse som” até “aqui está o arquivo”, e remete de volta ao capítulo responsável por cada etapa.
 
@@ -83,5 +84,6 @@ Um agente aciona o mesmo mecanismo por meio do Model Context Protocol (MCP) ou d
 | [Analisadores](audio-analysis/analyzers.md) | Para que serve cada ferramenta e em que situações ela não é a mais adequada |
 | [Gráficos de filtro e sintetizador](audio-analysis/graphs.md) | Catálogo de nós, DOT, subsistemas, design de som |
 | [Gráficos de análise](audio-analysis/analysis-graphs.md) | Analisador → Rhai → nós `viz:*` / `export`, DOT, `get_graph` / `set_analysis_graph` / `run_analysis_graph` |
+| [Agente integrado](016_agent.md) | O agente no aplicativo: configurações, Bate-papo/Histórico, sandbox, delegação cooperativa |
 
 Cada capítulo abaixo termina com uma ou duas chamadas que executam sua função, de modo que a camada de agente nunca fica longe do local onde você aprendeu a tarefa.

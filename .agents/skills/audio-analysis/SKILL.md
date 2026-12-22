@@ -1,11 +1,12 @@
 ---
 name: audio-analysis
-description: Drive Hey Listen programmatically — via the MCP server (live app + UI following, or headless) or the batch CLI. Covers discovering and running analyzers (summary/compact/full result modes), segmenting events, comparing projects, building/opening/saving project files, and authoring filter + synth graphs (node catalog, GraphSpec/DOT, subsystems, snoop, sound design). Load when a task needs to analyze audio, find events or loop points, compare projects, write a .heyl project, synthesize a sound, or filter audio.
+description: Drive Hey Listen programmatically — via the MCP server (in the app or headless), the app's built-in agent (Agent mode, or its co-op `delegate_task` endpoint), or the batch CLI. Covers discovering and running analyzers (summary/compact/full result modes), segmenting events, comparing projects, building/opening/saving project files, and authoring filter + synth graphs (node catalog, GraphSpec/DOT, subsystems, snoop, sound design). Load when a task needs to analyze audio, find events or loop points, compare projects, write a .heyl project, synthesize a sound, or filter audio.
 ---
 
 # Driving Hey Listen's analysis engine
 
-One engine, two programmatic surfaces — the **MCP server** and the **batch CLI**. Analyzers
+One engine, three programmatic surfaces — the **MCP server**, the app's **built-in agent**,
+and the **batch CLI**. Analyzers
 (and the CLI `analyze` / `compare` / `synth`) return the same envelope: effective
 `window` / `params` / `options`, a canonical `summary`, and a `result` shaped by the
 requested mode. The filter + synth graphs have their own `GraphSpec`/DOT form — see
@@ -42,14 +43,15 @@ project — if a project is open in the app, use the MCP tools.
 
 | Need | Use |
 | --- | --- |
-| Drive the live window; tabs/UI follow | MCP **bridge**, *Follow agent actions* on |
-| Compute without touching the open project | MCP **bridge**, *Follow agent actions* off (detached) |
+| Address the project open in the app | MCP **bridge** (or the built-in agent) |
+| Chat with the built-in agent inside the app | **Agent** mode (Chat rail) |
 | Lay analyzers out as a grid (not just tabs) | MCP **bridge** — `open_tool { position }`, app-only |
 | Analyze files with no app | MCP **headless** — `hey-listen-cli --mcp` |
 | Build a `.heyl` (source, setup, tabs, annotations) | MCP headless `save_project`, or CLI `project` |
 | Compare two projects | MCP `compare_analysis`, or CLI `compare` |
 | Bulk-analyze files (shell/CI) | **Batch CLI** (run in a terminal) |
 | Read/edit annotations in a saved `.heyl` | CLI `annotations` (run in a terminal) |
+| Hand a task to the app's built-in agent | Co-op endpoint (`heylisten-mcp --coop`), one tool: `delegate_task` |
 
 ## Cheapest-first rule
 
@@ -94,7 +96,11 @@ the effective `window`/`params`/`options`, and `result`:
   a 5-record preview. `noteMetrics` also returns **`bounds`** (every span) — segment without
   a full result.
 - `maxPoints: N` thins a full result family-aware (never drops `noteMetrics`/`onsets`
-  events); check `decimatable` first.
+  events); check `decimatable` first. The default is smart **POI** — it keeps the global
+  max/min, local peaks and valleys, abrupt transitions/edges, the richest **and** dullest
+  matrix/spectrogram frames (loud/quiet, varied/uniform), and the endpoints, plus coverage
+  of the axis; pass `maxPointsMode: "uniform"` for evenly spaced points. (Non-uniform
+  spectrogram cuts gain a `times` array so every kept frame stays locatable.)
 - `axis: "compact"` replaces a `times` array with `{ start, hop, length, end }`.
 
 ## Gotchas

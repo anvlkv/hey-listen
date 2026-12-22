@@ -14,8 +14,9 @@ OS and changeable from a quiet corner. English is the source of truth and the fa
 a missing translation renders the English string, never a raw key.
 
 Out of scope: translating stored data (project names, annotation bodies), analyzer
-results and exports, MCP/CLI responses, log lines, and add-on theme files. The agent
-surface is deliberately English (see *Who owns which string*).
+results and exports, MCP/CLI responses, log lines, and add-on theme files. The built-in
+agent's chat chrome is localised like the rest of the frontend; MCP/CLI output stays
+English (see *Who owns which string*).
 
 ## Locale policy and the one list
 
@@ -212,16 +213,16 @@ Rust metadata), and D is independent of B/C.
   `AnalyzerId` / `Section` / node kind has metadata in every locale; `SUPPORTED` matches
   `src/lib/locales.ts`; `set_app_locale` persists and rejects unsupported ids; MCP and CLI
   report English regardless of a stored preference.
-- **E2E** (`e2e/specs/u-locale.spec.ts`): one file, one surface per assertion — a
+- **E2E** (`tests/e2e/specs/u-locale.spec.ts`): one file, one surface per assertion — a
   language switch re-renders the Solid shell (`html[lang]`/`dir`, the Sidebar's search box
   and the Workbench watermark), the Rust catalogue lands over IPC (sidebar analyzer title,
   section label, engine option label from `analyzer_detail`) and the open tabs re-title,
   the saved preference wins over the webview's languages (via `initial_locale`, the boot
   query) and an unsupported id normalises to English, and the bundled manual ships every
   locale route with matching chapter slugs, falling back to English when untranslated.
-  Expected strings are read from the shipped catalogues (`e2e/support/locale.ts`), so an
+  Expected strings are read from the shipped catalogues (`tests/e2e/support/locale.ts`), so an
   assertion says "the app shows what we ship" instead of restating a translation.
-  `e2e/support/localeHook.ts` pins **every** spec file to English first: the locale is
+  `tests/e2e/support/localeHook.ts` pins **every** spec file to English first: the locale is
   persisted, process-global state, so a file must not inherit the previous file's — or the
   developer's own — preference.
   The native **View → Language** item and the Help window's menu entry are OS/app chrome
@@ -238,7 +239,9 @@ Rust metadata), and D is independent of B/C.
 Translations are generated with the DeepL Python SDK (`deepl`) from English, in the order
 the product surfaces matter. The maintained pipeline lives in `scripts/i18n/` — see
 `scripts/i18n/README.md` for commands; both scripts support `--dry-run`, the controlled
-glossary, placeholder protection and per-tier execution. Every request carries a shared
+glossary, placeholder protection and per-tier execution. Both are incremental: unchanged
+keys (`translate_ui.py`) and unchanged manual segments aligned with each chapter's
+`sourceCommit` (`translate_docs.py`) are reused, so a run only bills the diff. Every request carries a shared
 style brief plus per-surface or per-chapter context, uses `formality: prefer_more` for a
 consistent formal/polite register, and requests the quality-optimized model.
 
