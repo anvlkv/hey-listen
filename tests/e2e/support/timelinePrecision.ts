@@ -161,21 +161,29 @@ export async function pressOnTimeline(key: string, shift = false): Promise<void>
  * written on the DOM node and announced with a bubbling `input` first — the app's own
  * handlers then run, exactly as they do while typing.
  */
-export async function setInputValue(selector: string, value: string): Promise<void> {
+export async function setInputValue(
+  selector: string,
+  value: string,
+  extra: { change?: boolean; blur?: boolean } = {},
+): Promise<void> {
   const found = (await browser.execute(
-    (sel: string, text: string) => {
+    (sel: string, text: string, change: boolean, blur: boolean) => {
       const input = document.querySelector(sel) as HTMLInputElement | null;
       if (!input) return false;
       input.focus();
       input.value = text;
       input.dispatchEvent(new Event("input", { bubbles: true, composed: true }));
+      if (change) input.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
       input.dispatchEvent(
         new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }),
       );
+      if (blur) input.blur();
       return true;
     },
     selector,
     value,
+    extra.change ?? false,
+    extra.blur ?? false,
   )) as boolean;
   if (!found) throw new Error(`setInputValue: no input for ${selector}`);
 }

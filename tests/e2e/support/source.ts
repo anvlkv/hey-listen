@@ -4,7 +4,7 @@
  */
 import type { AppLocale } from "../../../src/lib/locales.ts";
 import { SEL, activityTab } from "./selectors.ts";
-import { FIXTURES } from "./fixtures.ts";
+import { FIXTURES, FIXTURE_SECONDS } from "./fixtures.ts";
 import { click, count, waitForSelector } from "./dom.ts";
 import { mockReturn } from "./ipc.ts";
 import { activeLocale, uiString } from "./locale.ts";
@@ -81,14 +81,8 @@ export async function waitForSourceLoaded(timeout = 30_000): Promise<void> {
   });
 }
 
-/** The known duration (seconds) of each fixture — used to confirm a source swapped. */
-const FIXTURE_SECONDS: Record<keyof typeof FIXTURES, number> = {
-  sine440: 2,
-  chirpNoise: 3,
-  stereo: 2.5,
-  corrupt: 0,
-  synthGraph: 0,
-};
+/** The fixture currently loaded through `openFixture` (the suite shares one app). */
+let lastOpenedFixture: keyof typeof FIXTURES | null = null;
 
 /**
  * Show the Sources rail and choose the **Synth** kind, so its render controls exist.
@@ -117,13 +111,18 @@ export async function openFixture(name: keyof typeof FIXTURES): Promise<void> {
   const before = await timelineReadoutText();
   // Only an **active** timeline means a source is loaded: a failed open clears the source
   // but leaves the last window in the readout, so the readout alone would skip the reload.
+  // Two fixtures can share a duration (the pulse files are all 1 s), so identity matters:
+  // skip only when the same fixture is already the loaded source.
   const active = (await count(SEL.timelineEmpty)) === 0;
-  if (active && before && seconds > 0 && before.includes(clock)) return; // already loaded
+  if (active && lastOpenedFixture === name && before && seconds > 0 && before.includes(clock)) {
+    return;
+  }
 
   await ensureSourcePanel();
   await mockReturn("confirm", true);
   await openFileFixture(FIXTURES[name]);
   await waitForSourceLoaded();
+  lastOpenedFixture = name;
   if (seconds > 0) {
     await browser.waitUntil(async () => (await timelineReadoutText()).includes(clock), {
       timeoutMsg: `the timeline never showed the ${name} duration (${clock})`,

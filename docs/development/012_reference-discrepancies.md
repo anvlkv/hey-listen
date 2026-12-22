@@ -28,9 +28,10 @@ every later suite consumes its windowed analyses and checks.
 ## Status
 
 M50.A (harness prerequisites), M50.B (known-pulse and time-grid suite), M50.C
-(conditioning and spatial-exception suite) and M50.D (perception analyzers against
-phonometry/MoSQITo, calibration and the `benchmark` tier) implemented. M50.E–M50.F are
-still planned.
+(conditioning and spatial-exception suite), M50.D (perception analyzers against
+phonometry/MoSQITo, calibration and the `benchmark` tier) and M50.E (E2E correctness
+mirror: golden-loaded UI checks, captured requests, timeline consistency and negative
+controls) are implemented. M50.F is still planned.
 
 ## Guiding rules
 

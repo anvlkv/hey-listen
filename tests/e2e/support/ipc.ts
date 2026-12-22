@@ -136,6 +136,23 @@ export async function lastInvokeArgs(command: string): Promise<Record<string, un
   }, command)) as Record<string, unknown> | null;
 }
 
+/**
+ * The `request` field of the most recent invoke of `command` (e.g. `run_analysis`),
+ * or `null` if it has not been called.
+ *
+ * `run_analysis` also carries a live progress `Channel`, which is not serializable back
+ * through WebDriver; reading only the request keeps the capture usable.
+ */
+export async function lastInvokeRequest(command: string): Promise<Record<string, unknown> | null> {
+  return (await browser.tauri.execute((_tauri, c) => {
+    const g = globalThis as unknown as {
+      __e2e_last_args__?: Record<string, { request?: unknown }>;
+    };
+    const args = g.__e2e_last_args__?.[c as string];
+    return (args?.request as Record<string, unknown> | undefined) ?? null;
+  }, command)) as Record<string, unknown> | null;
+}
+
 /** Mock a backend command to always resolve with `value`. */
 export async function mockReturn(command: string, value: unknown): Promise<void> {
   await setMock(command, { reject: false, value });

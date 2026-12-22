@@ -1,43 +1,59 @@
 /**
- * E. Analyzer correctness spot-checks (E1–E5).
+ * E. Analyzer correctness spot-checks (E1–E5) plus the M50.E E2E correctness mirror
+ * (E6–E9): golden-loaded UI checks, captured requests, chart-axis localisation, fixture
+ * parity and negative controls.
  *
- * The `sine440` fixture (a −12 dBFS, 440 Hz tone) gives most checks a known value;
- * `tempo` uses `chirp_noise` because a steady tone has no rhythm. Where a value has
- * no UI readout we read it straight from `run_analysis` via `invokeCore` (the one
- * sanctioned non-UI path.
+ * The `sine440` fixture (a −12 dBFS, 440 Hz tone) gives most legacy checks a known value;
+ * `tempo` uses `chirp_noise` because a steady tone has no rhythm. M50.E uses the
+ * manifest-defined reference fixtures and the committed golden files as the one source
+ * of expected numbers; where a value has no UI readout we read it straight from
+ * `run_analysis` via `invokeCore` (the one sanctioned non-UI path), while the fixture is
+ * loaded in the UI (the core analyses the project's current source).
  */
-
-import { analyzerPanel } from "../support/selectors.ts";
+import { verifyManifestFixtureParity } from "../support/fixtures.ts";
+import { assertChartHoverAtTime } from "../support/chartCursor.ts";
+import {
+  captureRunRequest,
+  waitForPanelResult,
+  waitForReadout,
+  resetSharedParams,
+  setSharedFftSize,
+  setSharedFrequencyRange,
+  setSharedHop,
+  setSharedWindowFn,
+} from "../support/analysisUi.ts";
+import {
+  assertDisplayedMatchesCheck,
+  assertGoldenAnalysis,
+  checkByPath,
+  checkBySummaryKey,
+  evaluateChecks,
+} from "../support/goldenChecks.ts";
+import {
+  MANIFEST,
+  goldenAnalysis,
+  manifestFixture,
+  manifestRequest,
+  type GoldenCheck,
+} from "../support/golden.ts";
+import { assertRequestMatchesManifest, directRunAnalysis } from "../support/correctness.ts";
+import { expectReadout } from "../support/readoutCheck.ts";
 import {
   openFixture,
   openTool,
   cardValue,
   invokeCore,
+  readoutValue,
   waitForApp,
+  waitForReadouts,
   closeAllTabs,
+  closeTool,
+  mockReturn,
 } from "../support/helpers.ts";
 
-/**
- * Default shared params (`src/state/analysis.ts`): the values every analyzer runs
- * with until the user changes them.
- */
-const DEFAULT_PARAMS = {
-  fftSize: 2048,
-  hop: 0.25,
-  randomizedOverlap: false,
-  windowFn: "hann",
-  channel: null as number | null,
-  resampleTo: null as number | null,
-  freqMinHz: 0,
-  freqMaxHz: 0,
-};
+/** The manifest's one shared-params table (also what the reference suite sends). */
+const DEFAULT_PARAMS = MANIFEST.sharedParams as Record<string, unknown>;
 
-/**
- * Call the real backend `run_analysis`. The Rust command takes `request`
- * (`{ request: AnalysisRequest }`) plus the required progress channel (attached by
- * `invokeCore`), and answers `{ summary, result }`; the specs read the raw result, so
- * unwrap `result` here.
- */
 async function runAnalysis<T>(tool: string, start: number, end: number): Promise<T> {
   const response = await invokeCore<{ result?: T }>(
     "run_analysis",
@@ -54,19 +70,6 @@ function median(values: number[]): number {
   const sorted = [...values].sort((a, b) => a - b);
   const mid = Math.floor(sorted.length / 2);
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-}
-
-/** As in the D spec: wait for a readout-card result (`.readout-value` is chart-only). */
-async function waitForReadouts(id: string): Promise<void> {
-  await browser.waitUntil(
-    async () => {
-      const panel = await $(analyzerPanel(id));
-      if (!(await panel.isExisting())) return false;
-      if (await panel.$('[data-testid="analyzer.busy"]').isExisting()) return false;
-      return (await panel.$$(".readout-card-value").length) > 0;
-    },
-    { timeout: 60_000, timeoutMsg: `analyzer "${id}" never rendered its readouts` },
-  );
 }
 
 /** Poll until the loaded source is ~`expected` seconds long (a source swap is async). */
@@ -98,7 +101,7 @@ describe("E. Analyzer correctness spot-checks", () => {
       1.9,
     );
     const oneBin = res.sampleRate / res.fftSize; // 48000 / 2048 ≈ 23.4 Hz
-    const tolerance = Math.max(10, oneBin); // one bin, floored at a generous ±10 Hz
+    const tolerance = Math.max(10, oneBin);
     expect(Math.abs(res.peakHz - 440)).toBeLessThanOrEqual(tolerance);
   });
 
@@ -129,27 +132,205 @@ describe("E. Analyzer correctness spot-checks", () => {
     expect(text).toBeTruthy();
     const lufs = Number.parseFloat(text as string);
     expect(Number.isFinite(lufs)).toBe(true);
-    // EBU R128: L_K ≈ −0.691 + 10·log10(mean square) for the K-weighted signal. A
-    // −12 dBFS-peak sine has amplitude A = 10^(−12/20) and mean square A²/2; the
-    // K-weighting gain is ~0 dB at 440 Hz, so expected ≈ −15.7 LUFS.
     const amp = 10 ** (-12 / 20);
     const expected = -0.691 + 10 * Math.log10((amp * amp) / 2);
     expect(Math.abs(lufs - expected)).toBeLessThanOrEqual(2);
   });
 
   it("E5 tempo on chirp_noise is finite (and plausible when detected)", async () => {
-    // This test runs last: swapping the source replaces the whole timeline.
+    // This test runs last in this legacy block: swapping the source replaces the timeline.
     await openFixture("chirpNoise");
     await waitForSourceDuration(3);
 
     const result = await runAnalysis<{ bpm: number; confidence: number }>("tempo", 0, 3);
     expect(Number.isFinite(result.bpm)).toBe(true);
-    // A log sweep + noise burst is not a rhythmic signal, so a stable tempo may not
-    // be found (bpm 0). When one is, require a musically plausible 40–240 BPM —
-    // a deliberately wide tolerance rather than a fixture-specific expectation.
     if (result.bpm > 0) {
       expect(result.bpm).toBeGreaterThanOrEqual(40);
       expect(result.bpm).toBeLessThanOrEqual(240);
     }
+  });
+});
+
+describe("E-M50.E. Golden parity, captured requests and negative controls", () => {
+  before(async () => {
+    await waitForApp();
+    await closeAllTabs();
+    await mockReturn("confirm", true);
+    await resetSharedParams();
+  });
+
+  after(async () => {
+    await closeAllTabs();
+    await resetSharedParams();
+  });
+
+  it("E6 — manifest-driven fixtures match the committed reference WAVs", async () => {
+    const reports = verifyManifestFixtureParity();
+    expect(reports.length).toBeGreaterThan(0);
+    const problems = reports.flatMap((report) =>
+      report.problems.map((problem) => `${report.name}: ${problem}`),
+    );
+    expect(problems).toEqual([]);
+    for (const report of reports) {
+      const fixture = manifestFixture(report.name);
+      expect(report.sampleRate).toBe(fixture.sampleRate);
+      expect(report.channels).toBe(fixture.channels);
+      expect(report.frames).toBe(Math.round(fixture.sampleRate * fixture.duration));
+      expect(report.maxPcmDiff).toBeLessThanOrEqual(1);
+    }
+    // Impulse fixtures (the time-grid pulses) are byte-identical to soundfile's output;
+    // the formulaic tone fixtures agree within 1 LSB at half-LSB rounding boundaries.
+    const impulses = reports.filter((report) => report.impulseIndices != null);
+    expect(impulses.length).toBeGreaterThanOrEqual(5);
+    for (const report of impulses) {
+      expect(report.exactBytes).toBe(true);
+    }
+  });
+
+  it("E7 — captured levels request matches the manifest and cards match golden", async () => {
+    await closeAllTabs();
+    await openFixture("pulseAm70");
+    const request = await captureRunRequest("levels", () => openTool("levels"));
+    await waitForReadouts("levels");
+    assertRequestMatchesManifest("pulse_am_70hz", "levels", request);
+
+    const response = await directRunAnalysis<Record<string, unknown>>(request);
+    assertGoldenAnalysis("pulse_am_70hz", "levels", response as Record<string, unknown>);
+
+    const checks = goldenAnalysis("pulse_am_70hz", "levels").checks;
+    assertDisplayedMatchesCheck(
+      checkBySummaryKey(checks, "peakDb"),
+      (await cardValue("levels", "Peak"))!,
+      1,
+      "levels Peak",
+    );
+    assertDisplayedMatchesCheck(
+      checkBySummaryKey(checks, "rmsDb"),
+      (await cardValue("levels", "RMS"))!,
+      1,
+      "levels RMS",
+    );
+    assertDisplayedMatchesCheck(
+      checkBySummaryKey(checks, "duration"),
+      (await cardValue("levels", "Duration"))!,
+      3,
+      "levels Duration",
+    );
+    await closeTool("levels");
+  });
+
+  it("E8 — readout cards and the series chart axis agree with golden/time", async () => {
+    await closeAllTabs();
+    await openFixture("pulseAm4");
+    const loudnessRequest = await captureRunRequest("loudnessIntegrated", () =>
+      openTool("loudnessIntegrated"),
+    );
+    await waitForReadouts("loudnessIntegrated");
+    assertRequestMatchesManifest("pulse_am_4hz", "loudnessIntegrated", loudnessRequest);
+    const loudnessResponse = await directRunAnalysis(loudnessRequest);
+    assertGoldenAnalysis("pulse_am_4hz", "loudnessIntegrated", loudnessResponse);
+    const loudChecks = goldenAnalysis("pulse_am_4hz", "loudnessIntegrated").checks;
+    assertDisplayedMatchesCheck(
+      checkBySummaryKey(loudChecks, "lufs"),
+      (await cardValue("loudnessIntegrated", "Integrated"))!,
+      1,
+      "loudnessIntegrated Integrated",
+    );
+    await closeTool("loudnessIntegrated");
+
+    // A known impulse at sample k is placed at k / sr on the chart's source-seconds axis.
+    await closeAllTabs();
+    await openFixture("pulseInterior");
+    const request = await captureRunRequest("frameRms", () => openTool("frameRms"));
+    await waitForPanelResult("frameRms");
+    const response = await directRunAnalysis<{ times: number[]; values: number[] }>(request);
+    assertGoldenAnalysis("pulse_interior", "frameRms", response);
+    const fixture = manifestFixture("pulse_interior");
+    const pulseSample = (fixture.parameters!.samples as number[])[0];
+    const pulseSeconds = pulseSample / fixture.sampleRate;
+    // Tolerance source: the chart's pixel resolution over the time axis (two pixels)
+    // plus the tooltip's 3-decimal formatting.
+    await assertChartHoverAtTime("frameRms", pulseSeconds, response.result.times);
+    await closeTool("frameRms");
+  });
+
+  it("E9 — negative controls fail loudly (broken golden and shifted request)", async () => {
+    await closeAllTabs();
+    await openFixture("pulseAm70");
+    const request = manifestRequest("pulse_am_70hz", "spectrum");
+    const response = await directRunAnalysis<Record<string, unknown>>(request);
+    const golden = goldenAnalysis("pulse_am_70hz", "spectrum");
+    const meta = {
+      fixture: "pulse_am_70hz",
+      tool: "spectrum",
+      sampleRate: manifestFixture("pulse_am_70hz").sampleRate,
+    };
+    // The intact golden passes first, so the control below is the only cause of failure.
+    expect(evaluateChecks(golden.checks, response as Record<string, unknown>, meta)).toEqual([]);
+
+    const broken: GoldenCheck[] = structuredClone(golden.checks);
+    const target = checkByPath(broken, "result.peakHz");
+    target.value = (target.value as number) + 1;
+    const failures = evaluateChecks(broken, response as Record<string, unknown>, meta);
+    expect(failures.length).toBeGreaterThan(0);
+    expect(
+      failures.some(
+        (failure) =>
+          failure.includes("pulse_am_70hz/spectrum") &&
+          failure.includes("result.peakHz") &&
+          failure.includes("expected") &&
+          failure.includes("got") &&
+          failure.includes("tolerance"),
+      ),
+    ).toBe(true);
+
+    // Shift a frontend param: capture the real UI spectrum request, then alter fftSize to
+    // another valid UI choice (1024) so the core accepts it and the shifted golden fails.
+    const uiRequest = await captureRunRequest("spectrum", () => openTool("spectrum"));
+    await waitForPanelResult("spectrum");
+    assertRequestMatchesManifest("pulse_am_70hz", "spectrum", uiRequest);
+    const shifted = structuredClone(uiRequest);
+    shifted.params.fftSize = 1024;
+    expect(() => assertRequestMatchesManifest("pulse_am_70hz", "spectrum", shifted)).toThrow(
+      /params\.fftSize/,
+    );
+    const shiftedResponse = await directRunAnalysis<Record<string, unknown>>(shifted);
+    const shiftedFailures = evaluateChecks(
+      golden.checks,
+      shiftedResponse as Record<string, unknown>,
+      meta,
+    );
+    expect(shiftedFailures.some((failure) => failure.includes("result.fftSize"))).toBe(true);
+    await closeTool("spectrum");
+  });
+
+  it("E10 — shared params controls reach run_analysis exactly", async () => {
+    await closeAllTabs();
+    await openFixture("pulseAm70");
+    const request = await captureRunRequest("spectrum", async () => {
+      await setSharedFftSize(1024);
+      await setSharedHop("p50");
+      await setSharedWindowFn("hamming");
+      await setSharedFrequencyRange(200, 2000);
+      await openTool("spectrum");
+    });
+    await waitForPanelResult("spectrum");
+    expect(request.params.fftSize).toBe(1024);
+    expect(request.params.hop).toBe(0.5);
+    expect(request.params.windowFn).toBe("hamming");
+    expect(request.params.freqMinHz).toBe(200);
+    expect(request.params.freqMaxHz).toBe(2000);
+    // The selected fftSize/hop are what the direct result reports back (fft*hop = 512).
+    const response = await directRunAnalysis<{ fftSize: number; hopSize: number }>(request);
+    expect(response.result.fftSize).toBe(1024);
+    expect(response.result.hopSize).toBe(512);
+    await waitForReadout("spectrum", "FFT");
+    expectReadout(
+      await readoutValue("spectrum", "FFT"),
+      `${response.result.fftSize} · hop ${response.result.hopSize}`,
+      "spectrum FFT (shared params)",
+    );
+    await closeTool("spectrum");
+    await resetSharedParams();
   });
 });
