@@ -4,47 +4,65 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 
 ## Thank you 🙏
 
-- **[dtolnay](https://github.com/dtolnay)** for their contributions to: `clap`, `json`, `log`, `postcard`, `serde`, `thiserror`
+- **[dtolnay](https://github.com/dtolnay)** for their contributions to: `clap`, `futures-rs`, `json`, `log`, `postcard`, `serde`, `thiserror`
 - **[Manishearth](https://github.com/Manishearth)** for their contributions to: `fluent-rs`, `postcard`, `serde`, `unic-locale`
+- **[atouchet](https://github.com/atouchet)** for their contributions to: `futures-rs`, `log`, `rust-base64`, `serde`
 - **[claude](https://github.com/claude)** for their contributions to: `dockview`, `json`, `rhai`, `solid`
+- **[erickt](https://github.com/erickt)** for their contributions to: `clap`, `futures-rs`, `json`, `serde`
+- **[frewsxcv](https://github.com/frewsxcv)** for their contributions to: `clap`, `futures-rs`, `json`, `log`
+- **[killercup](https://github.com/killercup)** for their contributions to: `clap`, `futures-rs`, `json`, `serde`
 - **[GuillaumeGomez](https://github.com/GuillaumeGomez)** for their contributions to: `clap`, `log`, `rust-base64`
-- **[atouchet](https://github.com/atouchet)** for their contributions to: `log`, `rust-base64`, `serde`
-- **[erickt](https://github.com/erickt)** for their contributions to: `clap`, `json`, `serde`
-- **[frewsxcv](https://github.com/frewsxcv)** for their contributions to: `clap`, `json`, `log`
+- **[Ralith](https://github.com/Ralith)** for their contributions to: `cpal`, `fundsp`, `futures-rs`
+- **[Thomasdezeeuw](https://github.com/Thomasdezeeuw)** for their contributions to: `futures-rs`, `log`, `serde`
+- **[alexcrichton](https://github.com/alexcrichton)** for their contributions to: `futures-rs`, `log`, `serde`
+- **[casey](https://github.com/casey)** for their contributions to: `clap`, `fundsp`, `futures-rs`
 - **[homu](https://github.com/homu)** for their contributions to: `clap`, `json`, `serde`
 - **[jplatte](https://github.com/jplatte)** for their contributions to: `json`, `serde`, `strum`
-- **[killercup](https://github.com/killercup)** for their contributions to: `clap`, `json`, `serde`
 - **[madsmtm](https://github.com/madsmtm)** for their contributions to: `cpal`, `plugins-workspace`, `tauri`
 - **[nox](https://github.com/nox)** for their contributions to: `json`, `rust-base64`, `serde`
 - **[nyurik](https://github.com/nyurik)** for their contributions to: `clap`, `log`, `thiserror`
+- **[shepmaster](https://github.com/shepmaster)** for their contributions to: `clap`, `futures-rs`, `serde`
 - **[spokodev](https://github.com/spokodev)** for their contributions to: `i18next`, `marked`, `tauri`
+- **[sugar700](https://github.com/sugar700)** for their contributions to: `futures-rs`, `postcard`, `serde`
+- **[taiki-e](https://github.com/taiki-e)** for their contributions to: `futures-rs`, `once_cell`, `serde`
+- **[tmccombs](https://github.com/tmccombs)** for their contributions to: `clap`, `futures-rs`, `log`
+- **[vorot93](https://github.com/vorot93)** for their contributions to: `clap`, `futures-rs`, `serde`
 - **[3lpsy](https://github.com/3lpsy)** for their contributions to: `plugins-workspace`, `tauri`
+- **[46bit](https://github.com/46bit)** for their contributions to: `futures-rs`, `serde`
 - **[Beanow](https://github.com/Beanow)** for their contributions to: `plugins-workspace`, `tauri`
 - **[Brendonovich](https://github.com/Brendonovich)** for their contributions to: `kobalte`, `tauri`
 - **[Byron](https://github.com/Byron)** for their contributions to: `clap`, `serde`
+- **[Diggsey](https://github.com/Diggsey)** for their contributions to: `futures-rs`, `json`
+- **[EFanZh](https://github.com/EFanZh)** for their contributions to: `futures-rs`, `log`
 - **[FabianLars](https://github.com/FabianLars)** for their contributions to: `plugins-workspace`, `tauri`
 - **[JohnHeitmann](https://github.com/JohnHeitmann)** for their contributions to: `fluent-rs`, `serde`
 - **[JohnTitor](https://github.com/JohnTitor)** for their contributions to: `clap`, `log`
 - **[JonasKruckenberg](https://github.com/JonasKruckenberg)** for their contributions to: `plugins-workspace`, `tauri`
 - **[Kestrer](https://github.com/Kestrer)** for their contributions to: `once_cell`, `solid`
+- **[Kroisse](https://github.com/Kroisse)** for their contributions to: `futures-rs`, `json`
 - **[LadyBluenotes](https://github.com/LadyBluenotes)** for their contributions to: `kobalte`, `solid`
 - **[Legend-Master](https://github.com/Legend-Master)** for their contributions to: `plugins-workspace`, `tauri`
+- **[Lucretiel](https://github.com/Lucretiel)** for their contributions to: `futures-rs`, `json`
+- **[Marwes](https://github.com/Marwes)** for their contributions to: `futures-rs`, `serde`
+- **[Nemo157](https://github.com/Nemo157)** for their contributions to: `clap`, `futures-rs`
 - **[NgoQuocViet2001](https://github.com/NgoQuocViet2001)** for their contributions to: `marked`, `solid`
 - **[O1sumitkumar](https://github.com/O1sumitkumar)** for their contributions to: `marked`, `solid`
-- **[Ralith](https://github.com/Ralith)** for their contributions to: `cpal`, `fundsp`
-- **[Thomasdezeeuw](https://github.com/Thomasdezeeuw)** for their contributions to: `log`, `serde`
+- **[SimonSapin](https://github.com/SimonSapin)** for their contributions to: `futures-rs`, `serde`
+- **[Stebalien](https://github.com/Stebalien)** for their contributions to: `futures-rs`, `rust-base64`
 - **[Tunglies](https://github.com/Tunglies)** for their contributions to: `plugins-workspace`, `tauri`
+- **[Xaeroxe](https://github.com/Xaeroxe)** for their contributions to: `futures-rs`, `serde`
 - **[a1phyr](https://github.com/a1phyr)** for their contributions to: `Symphonia`, `once_cell`
 - **[ahqsoftwares](https://github.com/ahqsoftwares)** for their contributions to: `plugins-workspace`, `tauri`
-- **[alexcrichton](https://github.com/alexcrichton)** for their contributions to: `log`, `serde`
 - **[amrbashir](https://github.com/amrbashir)** for their contributions to: `plugins-workspace`, `tauri`
+- **[arcnmx](https://github.com/arcnmx)** for their contributions to: `futures-rs`, `json`
 - **[aslanmuradov](https://github.com/aslanmuradov)** for their contributions to: `marked`, `solid`
 - **[b84330808](https://github.com/b84330808)** for their contributions to: `marked`, `tauri`
 - **[benmccann](https://github.com/benmccann)** for their contributions to: `marked`, `uPlot`
 - **[betamos](https://github.com/betamos)** for their contributions to: `plugins-workspace`, `tauri`
-- **[casey](https://github.com/casey)** for their contributions to: `clap`, `fundsp`
+- **[brody2consult](https://github.com/brody2consult)** for their contributions to: `futures-rs`, `once_cell`
 - **[chris-morgan](https://github.com/chris-morgan)** for their contributions to: `DOMPurify`, `codemirror5`
 - **[cijiugechu](https://github.com/cijiugechu)** for their contributions to: `plugins-workspace`, `tauri`
+- **[cstyles](https://github.com/cstyles)** for their contributions to: `clap`, `futures-rs`
 - **[danieleades](https://github.com/danieleades)** for their contributions to: `clap`, `rust-base64`
 - **[davedbase](https://github.com/davedbase)** for their contributions to: `kobalte`, `solid`
 - **[dennev](https://github.com/dennev)** for their contributions to: `kobalte`, `solid`
@@ -53,15 +71,22 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[durka](https://github.com/durka)** for their contributions to: `clap`, `strum`
 - **[farisbasha](https://github.com/farisbasha)** for their contributions to: `marked`, `solid`
 - **[gibson042](https://github.com/gibson042)** for their contributions to: `DOMPurify`, `marked`
+- **[hcpl](https://github.com/hcpl)** for their contributions to: `futures-rs`, `serde`
 - **[huonw](https://github.com/huonw)** for their contributions to: `clap`, `log`
 - **[i-c-b](https://github.com/i-c-b)** for their contributions to: `plugins-workspace`, `tauri`
 - **[igor-raits](https://github.com/igor-raits)** for their contributions to: `clap`, `once_cell`
+- **[imp](https://github.com/imp)** for their contributions to: `futures-rs`, `json`
+- **[isSerge](https://github.com/isSerge)** for their contributions to: `rhai`, `rig`
+- **[ishitatsuyuki](https://github.com/ishitatsuyuki)** for their contributions to: `cpal`, `futures-rs`
 - **[itisrmk](https://github.com/itisrmk)** for their contributions to: `marked`, `solid`
 - **[jbolda](https://github.com/jbolda)** for their contributions to: `plugins-workspace`, `tauri`
 - **[jesnor](https://github.com/jesnor)** for their contributions to: `Symphonia`, `cpal`
+- **[jonhoo](https://github.com/jonhoo)** for their contributions to: `futures-rs`, `serde`
+- **[jrobsonchase](https://github.com/jrobsonchase)** for their contributions to: `futures-rs`, `serde`
 - **[justjavac](https://github.com/justjavac)** for their contributions to: `clap`, `tauri`
 - **[jwilm](https://github.com/jwilm)** for their contributions to: `json`, `serde`
 - **[kandrelczyk](https://github.com/kandrelczyk)** for their contributions to: `plugins-workspace`, `tauri`
+- **[khuey](https://github.com/khuey)** for their contributions to: `futures-rs`, `once_cell`
 - **[kornelski](https://github.com/kornelski)** for their contributions to: `clap`, `tauri`
 - **[kpreid](https://github.com/kpreid)** for their contributions to: `clap`, `rust-base64`
 - **[ldm0](https://github.com/ldm0)** for their contributions to: `clap`, `postcard`
@@ -71,11 +96,15 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[lucasfernog](https://github.com/lucasfernog)** for their contributions to: `plugins-workspace`, `tauri`
 - **[lucasfernog-crabnebula](https://github.com/lucasfernog-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
 - **[marijnh](https://github.com/marijnh)** for their contributions to: `codemirror5`, `lang-javascript`
+- **[mathstuf](https://github.com/mathstuf)** for their contributions to: `futures-rs`, `thiserror`
+- **[matklad](https://github.com/matklad)** for their contributions to: `futures-rs`, `once_cell`
+- **[nabijaczleweli](https://github.com/nabijaczleweli)** for their contributions to: `clap`, `futures-rs`
 - **[naman-crabnebula](https://github.com/naman-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
 - **[oli-obk](https://github.com/oli-obk)** for their contributions to: `json`, `serde`
 - **[olivierlemasle](https://github.com/olivierlemasle)** for their contributions to: `plugins-workspace`, `tauri`
 - **[onehumandev](https://github.com/onehumandev)** for their contributions to: `plugins-workspace`, `tauri`
 - **[osiewicz](https://github.com/osiewicz)** for their contributions to: `json`, `serde`
+- **[paolobarbolini](https://github.com/paolobarbolini)** for their contributions to: `futures-rs`, `strum`
 - **[pewsheen](https://github.com/pewsheen)** for their contributions to: `plugins-workspace`, `tauri`
 - **[renovate-bot](https://github.com/renovate-bot)** for their contributions to: `color2k`, `plugins-workspace`
 - **[rex4539](https://github.com/rex4539)** for their contributions to: `cpal`, `tauri`
@@ -84,28 +113,30 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[saethlin](https://github.com/saethlin)** for their contributions to: `once_cell`, `serde`
 - **[schungx](https://github.com/schungx)** for their contributions to: `rhai`, `rhai-sci`
 - **[sfackler](https://github.com/sfackler)** for their contributions to: `log`, `serde`
-- **[shepmaster](https://github.com/shepmaster)** for their contributions to: `clap`, `serde`
+- **[sgrif](https://github.com/sgrif)** for their contributions to: `futures-rs`, `serde`
 - **[silverwind](https://github.com/silverwind)** for their contributions to: `codemirror5`, `uPlot`
 - **[simonhyll](https://github.com/simonhyll)** for their contributions to: `plugins-workspace`, `tauri`
+- **[spinda](https://github.com/spinda)** for their contributions to: `futures-rs`, `serde`
+- **[srijs](https://github.com/srijs)** for their contributions to: `futures-rs`, `json`
 - **[styfle](https://github.com/styfle)** for their contributions to: `DOMPurify`, `marked`
-- **[sugar700](https://github.com/sugar700)** for their contributions to: `postcard`, `serde`
-- **[taiki-e](https://github.com/taiki-e)** for their contributions to: `once_cell`, `serde`
 - **[tbu-](https://github.com/tbu-)** for their contributions to: `clap`, `serde`
 - **[thedanchez](https://github.com/thedanchez)** for their contributions to: `solid-flow`, `solid-uplot`
 - **[therealprof](https://github.com/therealprof)** for their contributions to: `clap`, `postcard`
 - **[thetarnav](https://github.com/thetarnav)** for their contributions to: `kobalte`, `solid`
 - **[thewh1teagle](https://github.com/thewh1teagle)** for their contributions to: `plugins-workspace`, `tauri`
 - **[tillmann-crabnebula](https://github.com/tillmann-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
-- **[tmccombs](https://github.com/tmccombs)** for their contributions to: `clap`, `log`
+- **[tisonkun](https://github.com/tisonkun)** for their contributions to: `futures-rs`, `log`
 - **[tomaionescu](https://github.com/tomaionescu)** for their contributions to: `marked`, `rhai`
+- **[tomaka](https://github.com/tomaka)** for their contributions to: `cpal`, `futures-rs`
 - **[tonycoder-hub](https://github.com/tonycoder-hub)** for their contributions to: `marked`, `rhai`
+- **[tshepang](https://github.com/tshepang)** for their contributions to: `clap`, `futures-rs`
 - **[tweidinger](https://github.com/tweidinger)** for their contributions to: `plugins-workspace`, `tauri`
+- **[tyranron](https://github.com/tyranron)** for their contributions to: `futures-rs`, `once_cell`
 - **[udoprog](https://github.com/udoprog)** for their contributions to: `Symphonia`, `rhai`
 - **[untitaker](https://github.com/untitaker)** for their contributions to: `clap`, `rust-base64`
 - **[vasfvitor](https://github.com/vasfvitor)** for their contributions to: `plugins-workspace`, `tauri`
 - **[vdang-crabnebula](https://github.com/vdang-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
 - **[velocitysystems](https://github.com/velocitysystems)** for their contributions to: `plugins-workspace`, `tauri`
-- **[vorot93](https://github.com/vorot93)** for their contributions to: `clap`, `serde`
 - **[waywardmonkeys](https://github.com/waywardmonkeys)** for their contributions to: `codemirror5`, `fluent-rs`
 - **[xu-cheng](https://github.com/xu-cheng)** for their contributions to: `once_cell`, `postcard`
 - **[zbraniecki](https://github.com/zbraniecki)** for their contributions to: `fluent-rs`, `unic-locale`
@@ -114,13 +145,16 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[0b10011](https://github.com/0b10011)** for their contributions to: `codemirror5`
 - **[0nkery](https://github.com/0nkery)** for their contributions to: `serde`
 - **[0x241F31](https://github.com/0x241F31)** for their contributions to: `solid`
+- **[0x7CFE](https://github.com/0x7CFE)** for their contributions to: `futures-rs`
 - **[0xAdk](https://github.com/0xAdk)** for their contributions to: `clap`
+- **[0xMochan](https://github.com/0xMochan)** for their contributions to: `rig`
+- **[0xPoe](https://github.com/0xPoe)** for their contributions to: `futures-rs`
 - **[0xSobky](https://github.com/0xSobky)** for their contributions to: `DOMPurify`
 - **[0xdw](https://github.com/0xdw)** for their contributions to: `codemirror5`
 - **[0xedward](https://github.com/0xedward)** for their contributions to: `DOMPurify`
 - **[2wheeh](https://github.com/2wheeh)** for their contributions to: `solid`
 - **[39zde](https://github.com/39zde)** for their contributions to: `tauri`
-- **[46bit](https://github.com/46bit)** for their contributions to: `serde`
+- **[414owen](https://github.com/414owen)** for their contributions to: `futures-rs`
 - **[8LWXpg](https://github.com/8LWXpg)** for their contributions to: `clap`
 - **[963s](https://github.com/963s)** for their contributions to: `plugins-workspace`
 - **[9renpoto](https://github.com/9renpoto)** for their contributions to: `dagre`
@@ -158,7 +192,9 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[Benjas333](https://github.com/Benjas333)** for their contributions to: `clap`
 - **[BenoitRanque](https://github.com/BenoitRanque)** for their contributions to: `tauri`
 - **[BigBlueHat](https://github.com/BigBlueHat)** for their contributions to: `codemirror5`
+- **[BigtoC](https://github.com/BigtoC)** for their contributions to: `rig`
 - **[BillGoldenWater](https://github.com/BillGoldenWater)** for their contributions to: `tauri`
+- **[BillionClaw](https://github.com/BillionClaw)** for their contributions to: `rig`
 - **[Binero](https://github.com/Binero)** for their contributions to: `serde`
 - **[BlackHoleFox](https://github.com/BlackHoleFox)** for their contributions to: `Symphonia`
 - **[Br1ght0ne](https://github.com/Br1ght0ne)** for their contributions to: `clap`
@@ -175,6 +211,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[ChaseKnowlden](https://github.com/ChaseKnowlden)** for their contributions to: `tauri`
 - **[ChocolateLoverRaj](https://github.com/ChocolateLoverRaj)** for their contributions to: `postcard`
 - **[ChrisWren](https://github.com/ChrisWren)** for their contributions to: `marked`
+- **[ChristophWurst](https://github.com/ChristophWurst)** for their contributions to: `futures-rs`
 - **[Clashsoft](https://github.com/Clashsoft)** for their contributions to: `codemirror5`
 - **[CoderStefan](https://github.com/CoderStefan)** for their contributions to: `i18next`
 - **[ConradIrwin](https://github.com/ConradIrwin)** for their contributions to: `DOMPurify`
@@ -189,8 +226,8 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[DeTeam](https://github.com/DeTeam)** for their contributions to: `tauri`
 - **[Decodetalkers](https://github.com/Decodetalkers)** for their contributions to: `cpal`
 - **[Deedasmi](https://github.com/Deedasmi)** for their contributions to: `clap`
+- **[Dev79844](https://github.com/Dev79844)** for their contributions to: `rig`
 - **[Dicklessgreat](https://github.com/Dicklessgreat)** for their contributions to: `cpal`
-- **[Diggsey](https://github.com/Diggsey)** for their contributions to: `json`
 - **[Dominator008](https://github.com/Dominator008)** for their contributions to: `codemirror5`
 - **[Dr-Emann](https://github.com/Dr-Emann)** for their contributions to: `codemirror5`
 - **[DrSensor](https://github.com/DrSensor)** for their contributions to: `tauri`
@@ -198,10 +235,11 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[DreierF](https://github.com/DreierF)** for their contributions to: `marked`
 - **[Dushistov](https://github.com/Dushistov)** for their contributions to: `strum`
 - **[Dylan-DPC](https://github.com/Dylan-DPC)** for their contributions to: `clap`
-- **[EFanZh](https://github.com/EFanZh)** for their contributions to: `log`
 - **[EdJoPaTo](https://github.com/EdJoPaTo)** for their contributions to: `clap`
 - **[EduardF1](https://github.com/EduardF1)** for their contributions to: `kobalte`
 - **[Eijebong](https://github.com/Eijebong)** for their contributions to: `clap`
+- **[EinarasGar](https://github.com/EinarasGar)** for their contributions to: `rig`
+- **[EkardNT](https://github.com/EkardNT)** for their contributions to: `futures-rs`
 - **[Eliah-Lakhin](https://github.com/Eliah-Lakhin)** for their contributions to: `rhai`
 - **[Elindorath](https://github.com/Elindorath)** for their contributions to: `i18next`
 - **[EmiPhil](https://github.com/EmiPhil)** for their contributions to: `uPlot`
@@ -210,11 +248,13 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[ErikWDev](https://github.com/ErikWDev)** for their contributions to: `log`
 - **[ErwanLegrand](https://github.com/ErwanLegrand)** for their contributions to: `cpal`
 - **[Exelord](https://github.com/Exelord)** for their contributions to: `solid`
+- **[FayCarsons](https://github.com/FayCarsons)** for their contributions to: `rig`
 - **[Feder1co5oave](https://github.com/Feder1co5oave)** for their contributions to: `marked`
 - **[FelixMcFelix](https://github.com/FelixMcFelix)** for their contributions to: `Symphonia`
 - **[Flaise](https://github.com/Flaise)** for their contributions to: `serde`
 - **[ForbesLindesay](https://github.com/ForbesLindesay)** for their contributions to: `codemirror5`
 - **[FordLawnmower](https://github.com/FordLawnmower)** for their contributions to: `codemirror5`
+- **[ForeverAngry](https://github.com/ForeverAngry)** for their contributions to: `rig`
 - **[Fractal-Tess](https://github.com/Fractal-Tess)** for their contributions to: `tauri`
 - **[Freax13](https://github.com/Freax13)** for their contributions to: `json`
 - **[FrodoLuo](https://github.com/FrodoLuo)** for their contributions to: `uPlot`
@@ -248,6 +288,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[Imberflur](https://github.com/Imberflur)** for their contributions to: `once_cell`
 - **[ImgBotApp](https://github.com/ImgBotApp)** for their contributions to: `dockview`
 - **[IsaacMarovitz](https://github.com/IsaacMarovitz)** for their contributions to: `fundsp`
+- **[JOE1994](https://github.com/JOE1994)** for their contributions to: `futures-rs`
 - **[JafarAkhondali](https://github.com/JafarAkhondali)** for their contributions to: `dockview`
 - **[Jake-Shadle](https://github.com/Jake-Shadle)** for their contributions to: `cpal`
 - **[JanTrotnow](https://github.com/JanTrotnow)** for their contributions to: `i18next`
@@ -274,7 +315,6 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[KodrAus](https://github.com/KodrAus)** for their contributions to: `log`
 - **[Kokoro2336](https://github.com/Kokoro2336)** for their contributions to: `tauri`
 - **[KostyaTretyak](https://github.com/KostyaTretyak)** for their contributions to: `marked`
-- **[Kroisse](https://github.com/Kroisse)** for their contributions to: `json`
 - **[Krout0n](https://github.com/Krout0n)** for their contributions to: `json`
 - **[KushalMeghani1644](https://github.com/KushalMeghani1644)** for their contributions to: `tauri`
 - **[KwanEsq](https://github.com/KwanEsq)** for their contributions to: `codemirror5`
@@ -288,11 +328,13 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[Leonya](https://github.com/Leonya)** for their contributions to: `codemirror5`
 - **[LiQuidProQuo](https://github.com/LiQuidProQuo)** for their contributions to: `solid`
 - **[Lorkydey](https://github.com/Lorkydey)** for their contributions to: `plugins-workspace`
-- **[Lucretiel](https://github.com/Lucretiel)** for their contributions to: `json`
+- **[LucioFranco](https://github.com/LucioFranco)** for their contributions to: `futures-rs`
 - **[Lukazoid](https://github.com/Lukazoid)** for their contributions to: `log`
 - **[Luni-4](https://github.com/Luni-4)** for their contributions to: `cpal`
 - **[Lymia](https://github.com/Lymia)** for their contributions to: `serde`
+- **[M4n5ter](https://github.com/M4n5ter)** for their contributions to: `rig`
 - **[MaddyGuthridge](https://github.com/MaddyGuthridge)** for their contributions to: `marked`
+- **[MajorBreakfast](https://github.com/MajorBreakfast)** for their contributions to: `futures-rs`
 - **[Malvoz](https://github.com/Malvoz)** for their contributions to: `DOMPurify`
 - **[Marco-Farruggio](https://github.com/Marco-Farruggio)** for their contributions to: `cpal`
 - **[MarcoPolo](https://github.com/MarcoPolo)** for their contributions to: `solid`
@@ -301,12 +343,12 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[MarkusBordihn](https://github.com/MarkusBordihn)** for their contributions to: `codemirror5`
 - **[Martii](https://github.com/Martii)** for their contributions to: `marked`
 - **[Marve10s](https://github.com/Marve10s)** for their contributions to: `solid`
-- **[Marwes](https://github.com/Marwes)** for their contributions to: `serde`
 - **[MasseGuillaume](https://github.com/MasseGuillaume)** for their contributions to: `codemirror5`
 - **[MathiasKoch](https://github.com/MathiasKoch)** for their contributions to: `serde`
 - **[Mathieu-Lala](https://github.com/Mathieu-Lala)** for their contributions to: `rhai`
 - **[MathieuTricoire](https://github.com/MathieuTricoire)** for their contributions to: `fluent-rs`
 - **[MatsSchrader](https://github.com/MatsSchrader)** for their contributions to: `dagre`
+- **[Matthias247](https://github.com/Matthias247)** for their contributions to: `futures-rs`
 - **[MavethGH](https://github.com/MavethGH)** for their contributions to: `rhai`
 - **[Me1000](https://github.com/Me1000)** for their contributions to: `codemirror5`
 - **[MendyBerger](https://github.com/MendyBerger)** for their contributions to: `strum`
@@ -320,24 +362,31 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[NaNgets](https://github.com/NaNgets)** for their contributions to: `dockview`
 - **[NateScarlet](https://github.com/NateScarlet)** for their contributions to: `DOMPurify`
 - **[Nathan-Fenner](https://github.com/Nathan-Fenner)** for their contributions to: `dagre`
-- **[Nemo157](https://github.com/Nemo157)** for their contributions to: `clap`
+- **[NeoLegends](https://github.com/NeoLegends)** for their contributions to: `futures-rs`
 - **[NickHackman](https://github.com/NickHackman)** for their contributions to: `clap`
 - **[Niedzwiedzw](https://github.com/Niedzwiedzw)** for their contributions to: `ts-rs`
+- **[NikVolf](https://github.com/NikVolf)** for their contributions to: `futures-rs`
 - **[Norbiros](https://github.com/Norbiros)** for their contributions to: `tauri`
 - **[Nukesor](https://github.com/Nukesor)** for their contributions to: `clap`
+- **[Numeration](https://github.com/Numeration)** for their contributions to: `rig`
 - **[NyxCode](https://github.com/NyxCode)** for their contributions to: `ts-rs`
+- **[OldKrab](https://github.com/OldKrab)** for their contributions to: `futures-rs`
 - **[Osspial](https://github.com/Osspial)** for their contributions to: `serde`
+- **[P-E-Meunier](https://github.com/P-E-Meunier)** for their contributions to: `futures-rs`
 - **[Page-](https://github.com/Page-)** for their contributions to: `codemirror5`
 - **[PeterDaveHello](https://github.com/PeterDaveHello)** for their contributions to: `i18next`
 - **[Peternator7](https://github.com/Peternator7)** for their contributions to: `strum`
 - **[Pharex38](https://github.com/Pharex38)** for their contributions to: `i18next`
+- **[Phoenix500526](https://github.com/Phoenix500526)** for their contributions to: `rig`
 - **[Pierstoval](https://github.com/Pierstoval)** for their contributions to: `tauri`
+- **[PixelPil0t1](https://github.com/PixelPil0t1)** for their contributions to: `rig`
 - **[PokeJofeJr4th](https://github.com/PokeJofeJr4th)** for their contributions to: `strum`
 - **[Pomierski](https://github.com/Pomierski)** for their contributions to: `DOMPurify`
 - **[Pratyush](https://github.com/Pratyush)** for their contributions to: `serde`
 - **[Primigenus](https://github.com/Primigenus)** for their contributions to: `codemirror5`
 - **[ProtectedMode](https://github.com/ProtectedMode)** for their contributions to: `serde`
 - **[Puxhkar](https://github.com/Puxhkar)** for their contributions to: `marked`
+- **[QwF8PatkuU](https://github.com/QwF8PatkuU)** for their contributions to: `rig`
 - **[RPangrle](https://github.com/RPangrle)** for their contributions to: `codemirror5`
 - **[RalfJung](https://github.com/RalfJung)** for their contributions to: `once_cell`
 - **[Raphiiko](https://github.com/Raphiiko)** for their contributions to: `tauri`
@@ -366,21 +415,22 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[SergioBenitez](https://github.com/SergioBenitez)** for their contributions to: `clap`
 - **[Serock3](https://github.com/Serock3)** for their contributions to: `clap`
 - **[ShaunSHamilton](https://github.com/ShaunSHamilton)** for their contributions to: `tauri`
+- **[Shaurya-Sethi](https://github.com/Shaurya-Sethi)** for their contributions to: `rig`
 - **[Shir0kamii](https://github.com/Shir0kamii)** for their contributions to: `clap`
 - **[Shnatsel](https://github.com/Shnatsel)** for their contributions to: `clap`
 - **[Shubhdeep12](https://github.com/Shubhdeep12)** for their contributions to: `kobalte`
 - **[Simon-Laux](https://github.com/Simon-Laux)** for their contributions to: `tauri`
-- **[SimonSapin](https://github.com/SimonSapin)** for their contributions to: `serde`
 - **[Sin-tel](https://github.com/Sin-tel)** for their contributions to: `cpal`
 - **[SkeletonGamer](https://github.com/SkeletonGamer)** for their contributions to: `cpal`
 - **[Sky-walkerX](https://github.com/Sky-walkerX)** for their contributions to: `tauri`
 - **[Smona](https://github.com/Smona)** for their contributions to: `fundsp`
 - **[SnirBroshi](https://github.com/SnirBroshi)** for their contributions to: `dockview`
+- **[Soroushsrd](https://github.com/Soroushsrd)** for their contributions to: `rig`
 - **[SpencerWhitehead7](https://github.com/SpencerWhitehead7)** for their contributions to: `marked`
 - **[SpikeHD](https://github.com/SpikeHD)** for their contributions to: `tauri`
 - **[SplittyDev](https://github.com/SplittyDev)** for their contributions to: `ts-rs`
 - **[SpriteOvO](https://github.com/SpriteOvO)** for their contributions to: `log`
-- **[Stebalien](https://github.com/Stebalien)** for their contributions to: `rust-base64`
+- **[SrTobi](https://github.com/SrTobi)** for their contributions to: `futures-rs`
 - **[Stiven-Gjekaj](https://github.com/Stiven-Gjekaj)** for their contributions to: `tauri`
 - **[Strajk](https://github.com/Strajk)** for their contributions to: `i18next`
 - **[SudeepGowda55](https://github.com/SudeepGowda55)** for their contributions to: `i18next`
@@ -389,13 +439,17 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[SuprDewd](https://github.com/SuprDewd)** for their contributions to: `codemirror5`
 - **[SyedAbuTalib](https://github.com/SyedAbuTalib)** for their contributions to: `Symphonia`
 - **[Syndelis](https://github.com/Syndelis)** for their contributions to: `strum`
+- **[Sytten](https://github.com/Sytten)** for their contributions to: `rig`
 - **[TDaglis](https://github.com/TDaglis)** for their contributions to: `codemirror5`
+- **[Tachikoma000](https://github.com/Tachikoma000)** for their contributions to: `rig`
 - **[TannerRogalsky](https://github.com/TannerRogalsky)** for their contributions to: `serde`
 - **[TeXitoi](https://github.com/TeXitoi)** for their contributions to: `clap`
 - **[TedDriggs](https://github.com/TedDriggs)** for their contributions to: `serde`
+- **[TennyZhuang](https://github.com/TennyZhuang)** for their contributions to: `futures-rs`
 - **[TethysSvensson](https://github.com/TethysSvensson)** for their contributions to: `log`
 - **[TheeCoderAhmed](https://github.com/TheeCoderAhmed)** for their contributions to: `rhai`
 - **[ThomasBraun1979](https://github.com/ThomasBraun1979)** for their contributions to: `tauri`
+- **[ThomasMarches](https://github.com/ThomasMarches)** for their contributions to: `rig`
 - **[TimothyGu](https://github.com/TimothyGu)** for their contributions to: `codemirror5`
 - **[Tomas-A](https://github.com/Tomas-A)** for their contributions to: `codemirror5`
 - **[Trott](https://github.com/Trott)** for their contributions to: `marked`
@@ -424,10 +478,11 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[WizardMeow](https://github.com/WizardMeow)** for their contributions to: `marked`
 - **[WofWca](https://github.com/WofWca)** for their contributions to: `tauri`
 - **[WonderLawrence](https://github.com/WonderLawrence)** for their contributions to: `json`
-- **[Xaeroxe](https://github.com/Xaeroxe)** for their contributions to: `serde`
 - **[Xanewok](https://github.com/Xanewok)** for their contributions to: `json`
 - **[Xiretza](https://github.com/Xiretza)** for their contributions to: `fluent-rs`
 - **[Yash-Singh1](https://github.com/Yash-Singh1)** for their contributions to: `codemirror5`
+- **[YetAnotherMinion](https://github.com/YetAnotherMinion)** for their contributions to: `futures-rs`
+- **[ZhennanWu](https://github.com/ZhennanWu)** for their contributions to: `futures-rs`
 - **[ZuBB](https://github.com/ZuBB)** for their contributions to: `i18next`
 - **[a-kenji](https://github.com/a-kenji)** for their contributions to: `clap`
 - **[aaronrosenthal](https://github.com/aaronrosenthal)** for their contributions to: `i18next`
@@ -436,9 +491,11 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[abelbeck](https://github.com/abelbeck)** for their contributions to: `codemirror5`
 - **[abepark01](https://github.com/abepark01)** for their contributions to: `i18next`
 - **[abhi06032005](https://github.com/abhi06032005)** for their contributions to: `marked`
+- **[abhicris](https://github.com/abhicris)** for their contributions to: `rig`
 - **[abique](https://github.com/abique)** for their contributions to: `cpal`
 - **[abram](https://github.com/abram)** for their contributions to: `codemirror5`
 - **[abrooks](https://github.com/abrooks)** for their contributions to: `codemirror5`
+- **[acgxv](https://github.com/acgxv)** for their contributions to: `rig`
 - **[achur](https://github.com/achur)** for their contributions to: `codemirror5`
 - **[acieslewicz](https://github.com/acieslewicz)** for their contributions to: `Symphonia`
 - **[acx0](https://github.com/acx0)** for their contributions to: `tauri`
@@ -447,20 +504,25 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[adityatoshniwal](https://github.com/adityatoshniwal)** for their contributions to: `codemirror5`
 - **[adrai](https://github.com/adrai)** for their contributions to: `i18next`
 - **[adrianheine](https://github.com/adrianheine)** for their contributions to: `codemirror5`
+- **[adrianncovaci](https://github.com/adrianncovaci)** for their contributions to: `rig`
 - **[adriantombu](https://github.com/adriantombu)** for their contributions to: `fluent-rs`
 - **[adrieljss](https://github.com/adrieljss)** for their contributions to: `plugins-workspace`
 - **[aduh95](https://github.com/aduh95)** for their contributions to: `marked`
 - **[aemino](https://github.com/aemino)** for their contributions to: `i18next`
 - **[aeosynth](https://github.com/aeosynth)** for their contributions to: `codemirror5`
 - **[aergonaut](https://github.com/aergonaut)** for their contributions to: `log`
+- **[affaan-m](https://github.com/affaan-m)** for their contributions to: `rig`
 - **[afonsojramos](https://github.com/afonsojramos)** for their contributions to: `solid`
 - **[ahkohd](https://github.com/ahkohd)** for their contributions to: `plugins-workspace`
 - **[ahl](https://github.com/ahl)** for their contributions to: `serde`
+- **[ahmedcharles](https://github.com/ahmedcharles)** for their contributions to: `futures-rs`
 - **[ahrjarrett](https://github.com/ahrjarrett)** for their contributions to: `i18next`
+- **[aidanhs](https://github.com/aidanhs)** for their contributions to: `futures-rs`
 - **[ajeetdsouza](https://github.com/ajeetdsouza)** for their contributions to: `clap`
 - **[ajoslin](https://github.com/ajoslin)** for their contributions to: `codemirror5`
 - **[aking](https://github.com/aking)** for their contributions to: `codemirror5`
 - **[aladram](https://github.com/aladram)** for their contributions to: `marked`
+- **[aleksmeshr](https://github.com/aleksmeshr)** for their contributions to: `rig`
 - **[alerque](https://github.com/alerque)** for their contributions to: `fluent-rs`
 - **[alessandrorodi](https://github.com/alessandrorodi)** for their contributions to: `tauri`
 - **[alexey-k](https://github.com/alexey-k)** for their contributions to: `codemirror5`
@@ -472,8 +534,10 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[alirussell](https://github.com/alirussell)** for their contributions to: `dagre`
 - **[alismith-dev](https://github.com/alismith-dev)** for their contributions to: `codemirror5`
 - **[alistair23](https://github.com/alistair23)** for their contributions to: `log`
+- **[alteous](https://github.com/alteous)** for their contributions to: `futures-rs`
 - **[alur](https://github.com/alur)** for their contributions to: `codemirror5`
 - **[alvinhochun](https://github.com/alvinhochun)** for their contributions to: `rhai`
+- **[alwayys-afk](https://github.com/alwayys-afk)** for their contributions to: `rig`
 - **[amanjhacodes55](https://github.com/amanjhacodes55)** for their contributions to: `marked`
 - **[ameknite](https://github.com/ameknite)** for their contributions to: `cpal`
 - **[aminya](https://github.com/aminya)** for their contributions to: `solid`
@@ -484,6 +548,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[anaran](https://github.com/anaran)** for their contributions to: `codemirror5`
 - **[anatawa12](https://github.com/anatawa12)** for their contributions to: `tauri`
 - **[anderslemke](https://github.com/anderslemke)** for their contributions to: `i18next`
+- **[andreasots](https://github.com/andreasots)** for their contributions to: `futures-rs`
 - **[andrewmiller1](https://github.com/andrewmiller1)** for their contributions to: `clap`
 - **[andrewstellman](https://github.com/andrewstellman)** for their contributions to: `marked`
 - **[andrisak](https://github.com/andrisak)** for their contributions to: `json`
@@ -493,13 +558,15 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[anlonely](https://github.com/anlonely)** for their contributions to: `marked`
 - **[anthonygego](https://github.com/anthonygego)** for their contributions to: `codemirror5`
 - **[antrik](https://github.com/antrik)** for their contributions to: `serde`
+- **[anush008](https://github.com/anush008)** for their contributions to: `rig`
 - **[anzal1](https://github.com/anzal1)** for their contributions to: `DOMPurify`
 - **[aomarks](https://github.com/aomarks)** for their contributions to: `codemirror5`
+- **[apasel422](https://github.com/apasel422)** for their contributions to: `futures-rs`
 - **[aprotim](https://github.com/aprotim)** for their contributions to: `marked`
 - **[arba-octo](https://github.com/arba-octo)** for their contributions to: `i18next`
-- **[arcnmx](https://github.com/arcnmx)** for their contributions to: `json`
 - **[arendjr](https://github.com/arendjr)** for their contributions to: `ts-rs`
 - **[arod19](https://github.com/arod19)** for their contributions to: `marked`
+- **[arsenyinfo](https://github.com/arsenyinfo)** for their contributions to: `rig`
 - **[arthmis](https://github.com/arthmis)** for their contributions to: `clap`
 - **[as3boyan](https://github.com/as3boyan)** for their contributions to: `codemirror5`
 - **[asamuzaK](https://github.com/asamuzaK)** for their contributions to: `DOMPurify`
@@ -508,11 +575,15 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[aseef17](https://github.com/aseef17)** for their contributions to: `dockview`
 - **[ashmind](https://github.com/ashmind)** for their contributions to: `codemirror5`
 - **[aslushnikov](https://github.com/aslushnikov)** for their contributions to: `codemirror5`
+- **[asomers](https://github.com/asomers)** for their contributions to: `futures-rs`
 - **[asomethings](https://github.com/asomethings)** for their contributions to: `plugins-workspace`
 - **[astraw](https://github.com/astraw)** for their contributions to: `thiserror`
+- **[atellou](https://github.com/atellou)** for their contributions to: `rig`
 - **[atilafassina](https://github.com/atilafassina)** for their contributions to: `solid`
+- **[aturon](https://github.com/aturon)** for their contributions to: `futures-rs`
 - **[aumetra](https://github.com/aumetra)** for their contributions to: `ts-rs`
 - **[aurelj](https://github.com/aurelj)** for their contributions to: `tauri`
+- **[austinsimpsond41](https://github.com/austinsimpsond41)** for their contributions to: `rig`
 - **[axellew](https://github.com/axellew)** for their contributions to: `codemirror5`
 - **[ayjayt](https://github.com/ayjayt)** for their contributions to: `dagre`
 - **[azawawi](https://github.com/azawawi)** for their contributions to: `codemirror5`
@@ -554,6 +625,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[bkaestner](https://github.com/bkaestner)** for their contributions to: `clap`
 - **[bl4ck4t](https://github.com/bl4ck4t)** for their contributions to: `clap`
 - **[blackbeam](https://github.com/blackbeam)** for their contributions to: `ts-rs`
+- **[bluejekyll](https://github.com/bluejekyll)** for their contributions to: `futures-rs`
 - **[bluenote10](https://github.com/bluenote10)** for their contributions to: `solid`
 - **[blyxxyz](https://github.com/blyxxyz)** for their contributions to: `clap`
 - **[bmeurer](https://github.com/bmeurer)** for their contributions to: `codemirror5`
@@ -571,19 +643,23 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[brettz9](https://github.com/brettz9)** for their contributions to: `codemirror5`
 - **[brian14708](https://github.com/brian14708)** for their contributions to: `tauri`
 - **[briansmith](https://github.com/briansmith)** for their contributions to: `once_cell`
-- **[brody2consult](https://github.com/brody2consult)** for their contributions to: `once_cell`
 - **[brondsem](https://github.com/brondsem)** for their contributions to: `codemirror5`
 - **[brson](https://github.com/brson)** for their contributions to: `log`
 - **[budziq](https://github.com/budziq)** for their contributions to: `log`
 - **[bugadani](https://github.com/bugadani)** for their contributions to: `postcard`
 - **[buzinas](https://github.com/buzinas)** for their contributions to: `DOMPurify`
+- **[byQuexo](https://github.com/byQuexo)** for their contributions to: `rig`
 - **[bycorekci](https://github.com/bycorekci)** for their contributions to: `kobalte`
 - **[byroot](https://github.com/byroot)** for their contributions to: `codemirror5`
 - **[bzwheeler](https://github.com/bzwheeler)** for their contributions to: `marked`
+- **[c0gent](https://github.com/c0gent)** for their contributions to: `futures-rs`
 - **[c410-f3r](https://github.com/c410-f3r)** for their contributions to: `serde`
 - **[caesar](https://github.com/caesar)** for their contributions to: `tauri`
 - **[cakebaker](https://github.com/cakebaker)** for their contributions to: `clap`
 - **[calculuschild](https://github.com/calculuschild)** for their contributions to: `marked`
+- **[canndrew](https://github.com/canndrew)** for their contributions to: `futures-rs`
+- **[carllerche](https://github.com/carllerche)** for their contributions to: `futures-rs`
+- **[carlos-verdes](https://github.com/carlos-verdes)** for their contributions to: `rig`
 - **[carocad](https://github.com/carocad)** for their contributions to: `codemirror5`
 - **[carols10cents](https://github.com/carols10cents)** for their contributions to: `log`
 - **[catalinsh](https://github.com/catalinsh)** for their contributions to: `tauri`
@@ -613,12 +689,15 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[clechasseur](https://github.com/clechasseur)** for their contributions to: `strum`
 - **[clubby789](https://github.com/clubby789)** for their contributions to: `clap`
 - **[cmccomb](https://github.com/cmccomb)** for their contributions to: `rhai-sci`
+- **[cmrschwarz](https://github.com/cmrschwarz)** for their contributions to: `futures-rs`
 - **[cnpryer](https://github.com/cnpryer)** for their contributions to: `clap`
 - **[codeAnqiang-ma](https://github.com/codeAnqiang-ma)** for their contributions to: `clap`
 - **[coderaiser](https://github.com/coderaiser)** for their contributions to: `codemirror5`
+- **[cody-why](https://github.com/cody-why)** for their contributions to: `rig`
 - **[colinmarc](https://github.com/colinmarc)** for their contributions to: `cpal`
 - **[colinwahl](https://github.com/colinwahl)** for their contributions to: `clap`
 - **[complexspaces](https://github.com/complexspaces)** for their contributions to: `sys-locale`
+- **[conorbros](https://github.com/conorbros)** for their contributions to: `futures-rs`
 - **[conradludgate](https://github.com/conradludgate)** for their contributions to: `json`
 - **[cool-japan](https://github.com/cool-japan)** for their contributions to: `oxiaudio`
 - **[coreh](https://github.com/coreh)** for their contributions to: `codemirror5`
@@ -626,25 +705,30 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[cowang4](https://github.com/cowang4)** for their contributions to: `log`
 - **[cprieto](https://github.com/cprieto)** for their contributions to: `codemirror5`
 - **[craftzdog](https://github.com/craftzdog)** for their contributions to: `codemirror5`
+- **[cramertj](https://github.com/cramertj)** for their contributions to: `futures-rs`
 - **[crapStone](https://github.com/crapStone)** for their contributions to: `tauri`
 - **[crazy4chrissi](https://github.com/crazy4chrissi)** for their contributions to: `codemirror5`
 - **[crazymerlyn](https://github.com/crazymerlyn)** for their contributions to: `clap`
 - **[creativcoder](https://github.com/creativcoder)** for their contributions to: `clap`
 - **[crubier](https://github.com/crubier)** for their contributions to: `dockview`
-- **[cstyles](https://github.com/cstyles)** for their contributions to: `clap`
+- **[cssivision](https://github.com/cssivision)** for their contributions to: `futures-rs`
 - **[cure53](https://github.com/cure53)** for their contributions to: `DOMPurify`
 - **[cuviper](https://github.com/cuviper)** for their contributions to: `json`
+- **[cvauclair](https://github.com/cvauclair)** for their contributions to: `rig`
 - **[cyanxiao](https://github.com/cyanxiao)** for their contributions to: `marked`
+- **[cyberdoors](https://github.com/cyberdoors)** for their contributions to: `rig`
 - **[cymruu](https://github.com/cymruu)** for their contributions to: `tauri`
 - **[cynecx](https://github.com/cynecx)** for their contributions to: `solid`
 - **[dabbott](https://github.com/dabbott)** for their contributions to: `codemirror5`
 - **[daboross](https://github.com/daboross)** for their contributions to: `serde`
+- **[danburkert](https://github.com/danburkert)** for their contributions to: `futures-rs`
 - **[danielSanchezQ](https://github.com/danielSanchezQ)** for their contributions to: `once_cell`
 - **[danieleds](https://github.com/danieleds)** for their contributions to: `codemirror5`
 - **[danielhenrymantilla](https://github.com/danielhenrymantilla)** for their contributions to: `once_cell`
 - **[danth](https://github.com/danth)** for their contributions to: `codemirror5`
 - **[darakshan](https://github.com/darakshan)** for their contributions to: `cpal`
 - **[darealshinji](https://github.com/darealshinji)** for their contributions to: `codemirror5`
+- **[darinkishore](https://github.com/darinkishore)** for their contributions to: `rig`
 - **[dathinaios](https://github.com/dathinaios)** for their contributions to: `fundsp`
 - **[david-tsai-skydio](https://github.com/david-tsai-skydio)** for their contributions to: `dockview`
 - **[davidMcneil](https://github.com/davidMcneil)** for their contributions to: `clap`
@@ -652,6 +736,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[davisjam](https://github.com/davisjam)** for their contributions to: `marked`
 - **[davvid](https://github.com/davvid)** for their contributions to: `clap`
 - **[dawnlarsson](https://github.com/dawnlarsson)** for their contributions to: `tauri`
+- **[daxpedda](https://github.com/daxpedda)** for their contributions to: `futures-rs`
 - **[dbarnett](https://github.com/dbarnett)** for their contributions to: `codemirror5`
 - **[dbrgn](https://github.com/dbrgn)** for their contributions to: `log`
 - **[ddnexus](https://github.com/ddnexus)** for their contributions to: `codemirror5`
@@ -673,9 +758,11 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[devoncarew](https://github.com/devoncarew)** for their contributions to: `codemirror5`
 - **[dex157](https://github.com/dex157)** for their contributions to: `solid`
 - **[dflemstr](https://github.com/dflemstr)** for their contributions to: `json`
+- **[dgrijalva](https://github.com/dgrijalva)** for their contributions to: `rig`
 - **[dheijl](https://github.com/dheijl)** for their contributions to: `cpal`
 - **[dignifiedquire](https://github.com/dignifiedquire)** for their contributions to: `codemirror5`
 - **[diit](https://github.com/diit)** for their contributions to: `tauri`
+- **[dingxiangfei2009](https://github.com/dingxiangfei2009)** for their contributions to: `futures-rs`
 - **[diondokter](https://github.com/diondokter)** for their contributions to: `log`
 - **[discosultan](https://github.com/discosultan)** for their contributions to: `clap`
 - **[dishmaker](https://github.com/dishmaker)** for their contributions to: `serde`
@@ -689,6 +776,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[domiSchenk](https://github.com/domiSchenk)** for their contributions to: `tauri`
 - **[dominictarr](https://github.com/dominictarr)** for their contributions to: `dagre`
 - **[doryphores](https://github.com/doryphores)** for their contributions to: `codemirror5`
+- **[doyoubi](https://github.com/doyoubi)** for their contributions to: `futures-rs`
 - **[dpathakj](https://github.com/dpathakj)** for their contributions to: `codemirror5`
 - **[dpehrson](https://github.com/dpehrson)** for their contributions to: `i18next`
 - **[dqminh](https://github.com/dqminh)** for their contributions to: `codemirror5`
@@ -702,13 +790,17 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[dwbodine](https://github.com/dwbodine)** for their contributions to: `i18next`
 - **[dwelle](https://github.com/dwelle)** for their contributions to: `codemirror5`
 - **[dwikle](https://github.com/dwikle)** for their contributions to: `codemirror5`
+- **[dxvid-pts](https://github.com/dxvid-pts)** for their contributions to: `rig`
 - **[dylni](https://github.com/dylni)** for their contributions to: `clap`
 - **[eatgrass](https://github.com/eatgrass)** for their contributions to: `dagre`
 - **[eatradish](https://github.com/eatradish)** for their contributions to: `clap`
+- **[ebkalderon](https://github.com/ebkalderon)** for their contributions to: `futures-rs`
+- **[echochamber](https://github.com/echochamber)** for their contributions to: `futures-rs`
 - **[eddique](https://github.com/eddique)** for their contributions to: `clap`
 - **[edemaine](https://github.com/edemaine)** for their contributions to: `solid`
 - **[edg2s](https://github.com/edg2s)** for their contributions to: `DOMPurify`
 - **[edgex004](https://github.com/edgex004)** for their contributions to: `tauri`
+- **[edisontim](https://github.com/edisontim)** for their contributions to: `rig`
 - **[edwloef](https://github.com/edwloef)** for their contributions to: `cpal`
 - **[eemeli](https://github.com/eemeli)** for their contributions to: `unic-locale`
 - **[efolio](https://github.com/efolio)** for their contributions to: `i18next`
@@ -737,11 +829,14 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[eustas](https://github.com/eustas)** for their contributions to: `codemirror5`
 - **[everton-dgn](https://github.com/everton-dgn)** for their contributions to: `solid`
 - **[evgenyponomarev](https://github.com/evgenyponomarev)** for their contributions to: `marked`
+- **[exrook](https://github.com/exrook)** for their contributions to: `futures-rs`
 - **[fabien-ml](https://github.com/fabien-ml)** for their contributions to: `kobalte`
 - **[facklambda](https://github.com/facklambda)** for their contributions to: `tauri`
+- **[fangkangmi](https://github.com/fangkangmi)** for their contributions to: `rig`
 - **[fedeci](https://github.com/fedeci)** for their contributions to: `clap`
 - **[feizhang365](https://github.com/feizhang365)** for their contributions to: `codemirror5`
 - **[felipesere](https://github.com/felipesere)** for their contributions to: `clap`
+- **[felix307253927](https://github.com/felix307253927)** for their contributions to: `rig`
 - **[felixrabe](https://github.com/felixrabe)** for their contributions to: `rhai`
 - **[ferreira-tb](https://github.com/ferreira-tb)** for their contributions to: `tauri-plugin-prevent-default`
 - **[fhemberger](https://github.com/fhemberger)** for their contributions to: `DOMPurify`
@@ -750,6 +845,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[filedescriptor](https://github.com/filedescriptor)** for their contributions to: `DOMPurify`
 - **[finalfantasia](https://github.com/finalfantasia)** for their contributions to: `codemirror5`
 - **[fishface60](https://github.com/fishface60)** for their contributions to: `clap`
+- **[fitzgen](https://github.com/fitzgen)** for their contributions to: `futures-rs`
 - **[fitztrev](https://github.com/fitztrev)** for their contributions to: `plugins-workspace`
 - **[fkalsasx](https://github.com/fkalsasx)** for their contributions to: `marked`
 - **[flodolo](https://github.com/flodolo)** for their contributions to: `fluent-rs`
@@ -772,6 +868,8 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[gekkoe](https://github.com/gekkoe)** for their contributions to: `codemirror5`
 - **[generalelectrix](https://github.com/generalelectrix)** for their contributions to: `cpal`
 - **[gentoid](https://github.com/gentoid)** for their contributions to: `cpal`
+- **[geraschenko](https://github.com/geraschenko)** for their contributions to: `rig`
+- **[gferon](https://github.com/gferon)** for their contributions to: `futures-rs`
 - **[ggriffiniii](https://github.com/ggriffiniii)** for their contributions to: `rust-base64`
 - **[ghengeveld](https://github.com/ghengeveld)** for their contributions to: `i18next`
 - **[ghik](https://github.com/ghik)** for their contributions to: `codemirror5`
@@ -784,6 +882,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[glowing-chemist](https://github.com/glowing-chemist)** for their contributions to: `clap`
 - **[goderbauer](https://github.com/goderbauer)** for their contributions to: `codemirror5`
 - **[goenning](https://github.com/goenning)** for their contributions to: `tauri`
+- **[gold-silver-copper](https://github.com/gold-silver-copper)** for their contributions to: `rig`
 - **[golddranks](https://github.com/golddranks)** for their contributions to: `log`
 - **[golem131](https://github.com/golem131)** for their contributions to: `clap`
 - **[gorhill](https://github.com/gorhill)** for their contributions to: `codemirror5`
@@ -809,18 +908,20 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[hashcatHitman](https://github.com/hashcatHitman)** for their contributions to: `log`
 - **[hashseed](https://github.com/hashseed)** for their contributions to: `codemirror5`
 - **[hason](https://github.com/hason)** for their contributions to: `codemirror5`
-- **[hcpl](https://github.com/hcpl)** for their contributions to: `serde`
 - **[heaths](https://github.com/heaths)** for their contributions to: `clap`
 - **[heftig](https://github.com/heftig)** for their contributions to: `serde`
 - **[hellow554](https://github.com/hellow554)** for their contributions to: `log`
 - **[henrikhaugboelle](https://github.com/henrikhaugboelle)** for their contributions to: `codemirror5`
 - **[henrikvolmer](https://github.com/henrikvolmer)** for their contributions to: `i18next`
 - **[heppe](https://github.com/heppe)** for their contributions to: `codemirror5`
+- **[hghalebi](https://github.com/hghalebi)** for their contributions to: `rig`
 - **[hgrecco](https://github.com/hgrecco)** for their contributions to: `clap`
 - **[hhk-png](https://github.com/hhk-png)** for their contributions to: `DOMPurify`
+- **[hicqu](https://github.com/hicqu)** for their contributions to: `futures-rs`
 - **[hirehamir](https://github.com/hirehamir)** for their contributions to: `tauri`
 - **[hitenkoku](https://github.com/hitenkoku)** for their contributions to: `clap`
 - **[hjmallon](https://github.com/hjmallon)** for their contributions to: `unic-locale`
+- **[hkratz](https://github.com/hkratz)** for their contributions to: `futures-rs`
 - **[hmcelik](https://github.com/hmcelik)** for their contributions to: `dagre`
 - **[hokaccha](https://github.com/hokaccha)** for their contributions to: `codemirror5`
 - **[hong4rc](https://github.com/hong4rc)** for their contributions to: `marked`
@@ -838,19 +939,21 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[ia0](https://github.com/ia0)** for their contributions to: `postcard`
 - **[ianstormtaylor](https://github.com/ianstormtaylor)** for their contributions to: `marked`
 - **[ibdknox](https://github.com/ibdknox)** for their contributions to: `codemirror5`
+- **[ibraheemdev](https://github.com/ibraheemdev)** for their contributions to: `futures-rs`
 - **[idleberg](https://github.com/idleberg)** for their contributions to: `codemirror5`
 - **[iepathos](https://github.com/iepathos)** for their contributions to: `clap`
 - **[igneousflock](https://github.com/igneousflock)** for their contributions to: `clap`
+- **[illegalcall](https://github.com/illegalcall)** for their contributions to: `rig`
 - **[ilyagr](https://github.com/ilyagr)** for their contributions to: `clap`
 - **[ilyakharlamov](https://github.com/ilyakharlamov)** for their contributions to: `codemirror5`
-- **[imp](https://github.com/imp)** for their contributions to: `json`
 - **[increpare](https://github.com/increpare)** for their contributions to: `codemirror5`
 - **[ingorichter](https://github.com/ingorichter)** for their contributions to: `codemirror5`
+- **[inqode-lars](https://github.com/inqode-lars)** for their contributions to: `rig`
 - **[intgr](https://github.com/intgr)** for their contributions to: `clap`
+- **[ipetkov](https://github.com/ipetkov)** for their contributions to: `futures-rs`
 - **[is2ei](https://github.com/is2ei)** for their contributions to: `DOMPurify`
-- **[isSerge](https://github.com/isSerge)** for their contributions to: `rhai`
 - **[isaacs](https://github.com/isaacs)** for their contributions to: `marked`
-- **[ishitatsuyuki](https://github.com/ishitatsuyuki)** for their contributions to: `cpal`
+- **[iskng](https://github.com/iskng)** for their contributions to: `rig`
 - **[iteriani](https://github.com/iteriani)** for their contributions to: `codemirror5`
 - **[iwehrman](https://github.com/iwehrman)** for their contributions to: `codemirror5`
 - **[j-a-m-l](https://github.com/j-a-m-l)** for their contributions to: `dagre`
@@ -874,12 +977,15 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[jasonsanjose](https://github.com/jasonsanjose)** for their contributions to: `codemirror5`
 - **[jay-tau](https://github.com/jay-tau)** for their contributions to: `tauri`
 - **[jayaprabhakar](https://github.com/jayaprabhakar)** for their contributions to: `codemirror5`
+- **[jaystrictor](https://github.com/jaystrictor)** for their contributions to: `futures-rs`
 - **[jbalde](https://github.com/jbalde)** for their contributions to: `codemirror5`
 - **[jbeich](https://github.com/jbeich)** for their contributions to: `cpal`
 - **[jbousquie](https://github.com/jbousquie)** for their contributions to: `plugins-workspace`
 - **[jcubic](https://github.com/jcubic)** for their contributions to: `codemirror5`
 - **[jdbruxelles](https://github.com/jdbruxelles)** for their contributions to: `codemirror5`
 - **[jdleesmiller](https://github.com/jdleesmiller)** for their contributions to: `codemirror5`
+- **[jeandudey](https://github.com/jeandudey)** for their contributions to: `futures-rs`
+- **[jebrosen](https://github.com/jebrosen)** for their contributions to: `futures-rs`
 - **[jehiggs](https://github.com/jehiggs)** for their contributions to: `log`
 - **[jer3m01](https://github.com/jer3m01)** for their contributions to: `kobalte`
 - **[jeremystucki](https://github.com/jeremystucki)** for their contributions to: `clap`
@@ -889,6 +995,8 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[jgreitemann](https://github.com/jgreitemann)** for their contributions to: `clap`
 - **[jhutchins](https://github.com/jhutchins)** for their contributions to: `tauri`
 - **[jhwgh1968](https://github.com/jhwgh1968)** for their contributions to: `rhai`
+- **[jimblandy](https://github.com/jimblandy)** for their contributions to: `futures-rs`
+- **[jimmiebfulton](https://github.com/jimmiebfulton)** for their contributions to: `rig`
 - **[jimmycuadra](https://github.com/jimmycuadra)** for their contributions to: `clap`
 - **[jimmywarting](https://github.com/jimmywarting)** for their contributions to: `marked`
 - **[jmannanc](https://github.com/jmannanc)** for their contributions to: `tauri`
@@ -898,19 +1006,19 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[jojobyte](https://github.com/jojobyte)** for their contributions to: `plugins-workspace`
 - **[jonas-schievink](https://github.com/jonas-schievink)** for their contributions to: `log`
 - **[jonasbb](https://github.com/jonasbb)** for their contributions to: `serde`
-- **[jonhoo](https://github.com/jonhoo)** for their contributions to: `serde`
+- **[jongiddy](https://github.com/jongiddy)** for their contributions to: `futures-rs`
 - **[jordens](https://github.com/jordens)** for their contributions to: `thiserror`
 - **[jorroll](https://github.com/jorroll)** for their contributions to: `solid`
 - **[josema03](https://github.com/josema03)** for their contributions to: `ts-rs`
 - **[joshbruce](https://github.com/joshbruce)** for their contributions to: `marked`
 - **[joshka](https://github.com/joshka)** for their contributions to: `strum`
 - **[joshtriplett](https://github.com/joshtriplett)** for their contributions to: `clap`
+- **[joshua-mo-143](https://github.com/joshua-mo-143)** for their contributions to: `rig`
 - **[joyzhong](https://github.com/joyzhong)** for their contributions to: `codemirror5`
 - **[jpgrayson](https://github.com/jpgrayson)** for their contributions to: `clap`
 - **[jporwal05](https://github.com/jporwal05)** for their contributions to: `clap`
 - **[jqnatividad](https://github.com/jqnatividad)** for their contributions to: `once_cell`
 - **[jrandolf-old](https://github.com/jrandolf-old)** for their contributions to: `marked`
-- **[jrobsonchase](https://github.com/jrobsonchase)** for their contributions to: `serde`
 - **[jsoref](https://github.com/jsoref)** for their contributions to: `codemirror5`
 - **[jtbandes](https://github.com/jtbandes)** for their contributions to: `i18next`
 - **[jturner314-nrl](https://github.com/jturner314-nrl)** for their contributions to: `clap`
@@ -925,6 +1033,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[jwillbold](https://github.com/jwillbold)** for their contributions to: `serde`
 - **[jyn514](https://github.com/jyn514)** for their contributions to: `log`
 - **[kada49](https://github.com/kada49)** for their contributions to: `kobalte`
+- **[kamalmarhubi](https://github.com/kamalmarhubi)** for their contributions to: `futures-rs`
 - **[kanatapple](https://github.com/kanatapple)** for their contributions to: `tauri`
 - **[kapouer](https://github.com/kapouer)** for their contributions to: `marked`
 - **[kasper9n](https://github.com/kasper9n)** for their contributions to: `tauri`
@@ -932,6 +1041,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[kawogi](https://github.com/kawogi)** for their contributions to: `cpal`
 - **[kbknapp](https://github.com/kbknapp)** for their contributions to: `clap`
 - **[kennytm](https://github.com/kennytm)** for their contributions to: `clap`
+- **[kentfredric](https://github.com/kentfredric)** for their contributions to: `futures-rs`
 - **[kerabromsmu](https://github.com/kerabromsmu)** for their contributions to: `codemirror5`
 - **[keraf](https://github.com/keraf)** for their contributions to: `tauri`
 - **[kettle11](https://github.com/kettle11)** for their contributions to: `cpal`
@@ -940,15 +1050,17 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[kevinmatthes](https://github.com/kevinmatthes)** for their contributions to: `clap`
 - **[kevinsawicki](https://github.com/kevinsawicki)** for their contributions to: `codemirror5`
 - **[kevinushey](https://github.com/kevinushey)** for their contributions to: `codemirror5`
-- **[khuey](https://github.com/khuey)** for their contributions to: `once_cell`
+- **[khollbach](https://github.com/khollbach)** for their contributions to: `futures-rs`
 - **[kieraneglin](https://github.com/kieraneglin)** for their contributions to: `clap`
 - **[kihyun1998](https://github.com/kihyun1998)** for their contributions to: `tauri`
 - **[kilavvy](https://github.com/kilavvy)** for their contributions to: `postcard`
+- **[king6cong](https://github.com/king6cong)** for their contributions to: `futures-rs`
 - **[kingsword09](https://github.com/kingsword09)** for their contributions to: `tauri`
 - **[kitlith](https://github.com/kitlith)** for their contributions to: `clap`
 - **[kitsonk](https://github.com/kitsonk)** for their contributions to: `marked`
 - **[kittuov](https://github.com/kittuov)** for their contributions to: `tauri`
 - **[kjeremy](https://github.com/kjeremy)** for their contributions to: `once_cell`
+- **[kkimdev](https://github.com/kkimdev)** for their contributions to: `futures-rs`
 - **[klensy](https://github.com/klensy)** for their contributions to: `clap`
 - **[knightpp](https://github.com/knightpp)** for their contributions to: `clap`
 - **[koczkatamas](https://github.com/koczkatamas)** for their contributions to: `marked`
@@ -962,6 +1074,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[krobelus](https://github.com/krobelus)** for their contributions to: `clap`
 - **[krscott](https://github.com/krscott)** for their contributions to: `tauri`
 - **[ks-ifware](https://github.com/ks-ifware)** for their contributions to: `codemirror5`
+- **[ksaritek](https://github.com/ksaritek)** for their contributions to: `rig`
 - **[kunzaatko](https://github.com/kunzaatko)** for their contributions to: `clap`
 - **[kurkle](https://github.com/kurkle)** for their contributions to: `uPlot`
 - **[kuviman](https://github.com/kuviman)** for their contributions to: `clap`
@@ -970,6 +1083,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[kyselberg](https://github.com/kyselberg)** for their contributions to: `DOMPurify`
 - **[lachlansneff](https://github.com/lachlansneff)** for their contributions to: `postcard`
 - **[lachlansneff-parallel](https://github.com/lachlansneff-parallel)** for their contributions to: `postcard`
+- **[laizy](https://github.com/laizy)** for their contributions to: `futures-rs`
 - **[laktak](https://github.com/laktak)** for their contributions to: `json`
 - **[lanesawyer](https://github.com/lanesawyer)** for their contributions to: `clap`
 - **[laobubu](https://github.com/laobubu)** for their contributions to: `codemirror5`
@@ -981,17 +1095,23 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[learykara](https://github.com/learykara)** for their contributions to: `marked`
 - **[lemarier](https://github.com/lemarier)** for their contributions to: `tauri`
 - **[leopardracer](https://github.com/leopardracer)** for their contributions to: `postcard`
+- **[leoyvens](https://github.com/leoyvens)** for their contributions to: `futures-rs`
 - **[lepture](https://github.com/lepture)** for their contributions to: `marked`
 - **[lexer2086](https://github.com/lexer2086)** for their contributions to: `codemirror5`
 - **[lfhwnqe](https://github.com/lfhwnqe)** for their contributions to: `marked`
 - **[linclelinkpart5](https://github.com/linclelinkpart5)** for their contributions to: `strum`
 - **[liorgol1](https://github.com/liorgol1)** for their contributions to: `codemirror5`
+- **[liranringel](https://github.com/liranringel)** for their contributions to: `futures-rs`
 - **[lishid](https://github.com/lishid)** for their contributions to: `codemirror5`
 - **[liskin](https://github.com/liskin)** for their contributions to: `clap`
+- **[lispking](https://github.com/lispking)** for their contributions to: `rig`
 - **[little-arhat](https://github.com/little-arhat)** for their contributions to: `json`
 - **[ljskernel](https://github.com/ljskernel)** for their contributions to: `codemirror5`
 - **[lkwr](https://github.com/lkwr)** for their contributions to: `solid-i18next`
+- **[llogiq](https://github.com/llogiq)** for their contributions to: `futures-rs`
+- **[lloydmeta](https://github.com/lloydmeta)** for their contributions to: `futures-rs`
 - **[lm](https://github.com/lm)** for their contributions to: `codemirror5`
+- **[lmariscal](https://github.com/lmariscal)** for their contributions to: `rig`
 - **[lnicola](https://github.com/lnicola)** for their contributions to: `json`
 - **[lo48576](https://github.com/lo48576)** for their contributions to: `strum`
 - **[lobobeebe](https://github.com/lobobeebe)** for their contributions to: `dockview`
@@ -1016,6 +1136,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[madhuracj](https://github.com/madhuracj)** for their contributions to: `codemirror5`
 - **[magnusja](https://github.com/magnusja)** for their contributions to: `rhai`
 - **[maheshbansod](https://github.com/maheshbansod)** for their contributions to: `clap`
+- **[majiayu000](https://github.com/majiayu000)** for their contributions to: `rig`
 - **[makenowjust](https://github.com/makenowjust)** for their contributions to: `codemirror5`
 - **[makoru-hikage](https://github.com/makoru-hikage)** for their contributions to: `kobalte`
 - **[malawadd](https://github.com/malawadd)** for their contributions to: `marked`
@@ -1027,6 +1148,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[marcalexiei](https://github.com/marcalexiei)** for their contributions to: `i18next`
 - **[marcbachmann](https://github.com/marcbachmann)** for their contributions to: `i18next`
 - **[marcgallego](https://github.com/marcgallego)** for their contributions to: `uPlot`
+- **[marieaurore123](https://github.com/marieaurore123)** for their contributions to: `rig`
 - **[marjakm](https://github.com/marjakm)** for their contributions to: `ts-rs`
 - **[markdon](https://github.com/markdon)** for their contributions to: `i18next`
 - **[marrionesa](https://github.com/marrionesa)** for their contributions to: `tauri`
@@ -1035,14 +1157,14 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[martinfrances107](https://github.com/martinfrances107)** for their contributions to: `tauri`
 - **[martinstarman](https://github.com/martinstarman)** for their contributions to: `codemirror5`
 - **[martinvonz](https://github.com/martinvonz)** for their contributions to: `clap`
+- **[martsokha](https://github.com/martsokha)** for their contributions to: `rig`
 - **[masatokinugawa](https://github.com/masatokinugawa)** for their contributions to: `DOMPurify`
 - **[masnormen](https://github.com/masnormen)** for their contributions to: `i18next`
+- **[mateobelanger](https://github.com/mateobelanger)** for their contributions to: `rig`
 - **[mathiasbynens](https://github.com/mathiasbynens)** for their contributions to: `DOMPurify`
 - **[mathisobadia](https://github.com/mathisobadia)** for their contributions to: `kobalte`
 - **[mathjazz](https://github.com/mathjazz)** for their contributions to: `fluent-rs`
-- **[mathstuf](https://github.com/mathstuf)** for their contributions to: `thiserror`
 - **[mathuo](https://github.com/mathuo)** for their contributions to: `dockview`
-- **[matklad](https://github.com/matklad)** for their contributions to: `once_cell`
 - **[matt-](https://github.com/matt-)** for their contributions to: `marked`
 - **[matteo-zeggiotti-ok](https://github.com/matteo-zeggiotti-ok)** for their contributions to: `log`
 - **[matthiasbeyer](https://github.com/matthiasbeyer)** for their contributions to: `clap`
@@ -1062,10 +1184,12 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[mbodmer](https://github.com/mbodmer)** for their contributions to: `cpal`
 - **[mbonaci](https://github.com/mbonaci)** for their contributions to: `codemirror5`
 - **[mbrubeck](https://github.com/mbrubeck)** for their contributions to: `log`
+- **[mccormickt](https://github.com/mccormickt)** for their contributions to: `rig`
 - **[mccraveiro](https://github.com/mccraveiro)** for their contributions to: `marked`
 - **[mdentremont](https://github.com/mdentremont)** for their contributions to: `marked`
 - **[mdynnl](https://github.com/mdynnl)** for their contributions to: `solid`
 - **[megaserg](https://github.com/megaserg)** for their contributions to: `clap`
+- **[mehcode](https://github.com/mehcode)** for their contributions to: `futures-rs`
 - **[meowtec](https://github.com/meowtec)** for their contributions to: `tauri`
 - **[mernen](https://github.com/mernen)** for their contributions to: `clap`
 - **[messense](https://github.com/messense)** for their contributions to: `clap`
@@ -1075,6 +1199,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[mgeisler](https://github.com/mgeisler)** for their contributions to: `clap`
 - **[mhaltner](https://github.com/mhaltner)** for their contributions to: `i18next`
 - **[mhils](https://github.com/mhils)** for their contributions to: `codemirror5`
+- **[micllam](https://github.com/micllam)** for their contributions to: `rig`
 - **[mightyguava](https://github.com/mightyguava)** for their contributions to: `codemirror5`
 - **[mihailik](https://github.com/mihailik)** for their contributions to: `codemirror5`
 - **[mihar-22](https://github.com/mihar-22)** for their contributions to: `solid`
@@ -1093,6 +1218,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[mjbcopland](https://github.com/mjbcopland)** for their contributions to: `i18next`
 - **[mkaminsky11](https://github.com/mkaminsky11)** for their contributions to: `codemirror5`
 - **[mkantor](https://github.com/mkantor)** for their contributions to: `clap`
+- **[mkranjac](https://github.com/mkranjac)** for their contributions to: `rig`
 - **[mkroening](https://github.com/mkroening)** for their contributions to: `once_cell`
 - **[mlitvaj](https://github.com/mlitvaj)** for their contributions to: `i18next`
 - **[mmalecki](https://github.com/mmalecki)** for their contributions to: `ts-rs`
@@ -1102,6 +1228,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[mogelbrod](https://github.com/mogelbrod)** for their contributions to: `i18next`
 - **[montyc1999](https://github.com/montyc1999)** for their contributions to: `tauri`
 - **[morajabi](https://github.com/morajabi)** for their contributions to: `plugins-workspace`
+- **[morenol](https://github.com/morenol)** for their contributions to: `rig`
 - **[morrme](https://github.com/morrme)** for their contributions to: `log`
 - **[mosheduminer](https://github.com/mosheduminer)** for their contributions to: `solid`
 - **[mozfreddyb](https://github.com/mozfreddyb)** for their contributions to: `DOMPurify`
@@ -1117,6 +1244,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[mtaran-google](https://github.com/mtaran-google)** for their contributions to: `codemirror5`
 - **[mtn](https://github.com/mtn)** for their contributions to: `json`
 - **[muan](https://github.com/muan)** for their contributions to: `codemirror5`
+- **[munckymagik](https://github.com/munckymagik)** for their contributions to: `futures-rs`
 - **[muramasa8191](https://github.com/muramasa8191)** for their contributions to: `once_cell`
 - **[musicinmybrain](https://github.com/musicinmybrain)** for their contributions to: `postcard`
 - **[musoke](https://github.com/musoke)** for their contributions to: `clap`
@@ -1125,8 +1253,8 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[mvdnes](https://github.com/mvdnes)** for their contributions to: `cpal`
 - **[mwaldstein](https://github.com/mwaldstein)** for their contributions to: `dagre`
 - **[mzero](https://github.com/mzero)** for their contributions to: `codemirror5`
-- **[nabijaczleweli](https://github.com/nabijaczleweli)** for their contributions to: `clap`
 - **[nagosu](https://github.com/nagosu)** for their contributions to: `i18next`
+- **[najamelan](https://github.com/najamelan)** for their contributions to: `futures-rs`
 - **[namoscato](https://github.com/namoscato)** for their contributions to: `i18next`
 - **[nateozem](https://github.com/nateozem)** for their contributions to: `clap`
 - **[nathaniel-brough](https://github.com/nathaniel-brough)** for their contributions to: `rhai`
@@ -1146,7 +1274,9 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[neon-dev](https://github.com/neon-dev)** for their contributions to: `codemirror5`
 - **[neriyaco](https://github.com/neriyaco)** for their contributions to: `tauri`
 - **[newAM](https://github.com/newAM)** for their contributions to: `clap`
+- **[newca12](https://github.com/newca12)** for their contributions to: `futures-rs`
 - **[nextrevision](https://github.com/nextrevision)** for their contributions to: `codemirror5`
+- **[ngg](https://github.com/ngg)** for their contributions to: `futures-rs`
 - **[ngn](https://github.com/ngn)** for their contributions to: `codemirror5`
 - **[ngzhian](https://github.com/ngzhian)** for their contributions to: `codemirror5`
 - **[nibon7](https://github.com/nibon7)** for their contributions to: `clap`
@@ -1160,6 +1290,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[niklasad1](https://github.com/niklasad1)** for their contributions to: `serde`
 - **[nina-py](https://github.com/nina-py)** for their contributions to: `codemirror5`
 - **[ninevra](https://github.com/ninevra)** for their contributions to: `thiserror`
+- **[nipunn1313](https://github.com/nipunn1313)** for their contributions to: `futures-rs`
 - **[nisargjhaveri](https://github.com/nisargjhaveri)** for their contributions to: `codemirror5`
 - **[nitsky](https://github.com/nitsky)** for their contributions to: `clap`
 - **[nivkner](https://github.com/nivkner)** for their contributions to: `log`
@@ -1177,6 +1308,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[notoriousb1t](https://github.com/notoriousb1t)** for their contributions to: `codemirror5`
 - **[ogoffart](https://github.com/ogoffart)** for their contributions to: `once_cell`
 - **[olegdovger](https://github.com/olegdovger)** for their contributions to: `tauri`
+- **[olegnn](https://github.com/olegnn)** for their contributions to: `futures-rs`
 - **[olegshilov](https://github.com/olegshilov)** for their contributions to: `tauri`
 - **[omar25h](https://github.com/omar25h)** for their contributions to: `clap`
 - **[omertuc](https://github.com/omertuc)** for their contributions to: `clap`
@@ -1199,7 +1331,6 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[oyobbeb](https://github.com/oyobbeb)** for their contributions to: `tauri`
 - **[p-zubieta](https://github.com/p-zubieta)** for their contributions to: `codemirror5`
 - **[paladox](https://github.com/paladox)** for their contributions to: `codemirror5`
-- **[paolobarbolini](https://github.com/paolobarbolini)** for their contributions to: `strum`
 - **[papandreou](https://github.com/papandreou)** for their contributions to: `marked`
 - **[parlough](https://github.com/parlough)** for their contributions to: `codemirror5`
 - **[pasabanov](https://github.com/pasabanov)** for their contributions to: `sys-locale`
@@ -1228,6 +1359,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[phungleson](https://github.com/phungleson)** for their contributions to: `solid`
 - **[pickfire](https://github.com/pickfire)** for their contributions to: `clap`
 - **[piegamesde](https://github.com/piegamesde)** for their contributions to: `log`
+- **[piotrostr](https://github.com/piotrostr)** for their contributions to: `rig`
 - **[pitdicker](https://github.com/pitdicker)** for their contributions to: `once_cell`
 - **[pjf-dev](https://github.com/pjf-dev)** for their contributions to: `plugins-workspace`
 - **[pkgw](https://github.com/pkgw)** for their contributions to: `clap`
@@ -1251,18 +1383,23 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[qarmin](https://github.com/qarmin)** for their contributions to: `Symphonia`
 - **[qraynaud](https://github.com/qraynaud)** for their contributions to: `i18next`
 - **[quake](https://github.com/quake)** for their contributions to: `rhai`
+- **[quangIO](https://github.com/quangIO)** for their contributions to: `rig`
 - **[quietlychris](https://github.com/quietlychris)** for their contributions to: `postcard`
 - **[quininer](https://github.com/quininer)** for their contributions to: `once_cell`
 - **[quintesse](https://github.com/quintesse)** for their contributions to: `codemirror5`
 - **[r-near](https://github.com/r-near)** for their contributions to: `clap`
+- **[r3v2d0g](https://github.com/r3v2d0g)** for their contributions to: `futures-rs`
 - **[raccoonback](https://github.com/raccoonback)** for their contributions to: `i18next`
 - **[radek-p](https://github.com/radek-p)** for their contributions to: `codemirror5`
 - **[ragib-mrb](https://github.com/ragib-mrb)** for their contributions to: `marked`
+- **[rajiknows](https://github.com/rajiknows)** for their contributions to: `rig`
 - **[rajivshah3](https://github.com/rajivshah3)** for their contributions to: `tauri`
 - **[rally25rs](https://github.com/rally25rs)** for their contributions to: `i18next`
 - **[rami3l](https://github.com/rami3l)** for their contributions to: `clap`
 - **[rap2hpoutre](https://github.com/rap2hpoutre)** for their contributions to: `log`
+- **[rasendubi](https://github.com/rasendubi)** for their contributions to: `futures-rs`
 - **[rathboma](https://github.com/rathboma)** for their contributions to: `codemirror5`
+- **[raviqqe](https://github.com/raviqqe)** for their contributions to: `futures-rs`
 - **[rawsun007](https://github.com/rawsun007)** for their contributions to: `tauri`
 - **[rdlabo](https://github.com/rdlabo)** for their contributions to: `tauri`
 - **[redmunds](https://github.com/redmunds)** for their contributions to: `codemirror5`
@@ -1277,11 +1414,13 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[rfdonnelly](https://github.com/rfdonnelly)** for their contributions to: `clap`
 - **[rfwatson](https://github.com/rfwatson)** for their contributions to: `cpal`
 - **[rharriso](https://github.com/rharriso)** for their contributions to: `clap`
+- **[rhys-vdw](https://github.com/rhys-vdw)** for their contributions to: `futures-rs`
 - **[rhysd](https://github.com/rhysd)** for their contributions to: `clap`
 - **[ricokahler](https://github.com/ricokahler)** for their contributions to: `color2k`
 - **[ripecosta](https://github.com/ripecosta)** for their contributions to: `i18next`
 - **[rivy](https://github.com/rivy)** for their contributions to: `clap`
 - **[rkrasiuk](https://github.com/rkrasiuk)** for their contributions to: `clap`
+- **[rkuhn](https://github.com/rkuhn)** for their contributions to: `futures-rs`
 - **[robertbrignull](https://github.com/robertbrignull)** for their contributions to: `codemirror5`
 - **[robertleeplummerjr](https://github.com/robertleeplummerjr)** for their contributions to: `codemirror5`
 - **[robinst](https://github.com/robinst)** for their contributions to: `rust-base64`
@@ -1289,6 +1428,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[rocallahan](https://github.com/rocallahan)** for their contributions to: `serde`
 - **[rockerBOO](https://github.com/rockerBOO)** for their contributions to: `tauri`
 - **[roderickvd](https://github.com/roderickvd)** for their contributions to: `cpal`
+- **[ronaldslc](https://github.com/ronaldslc)** for their contributions to: `rig`
 - **[ronami](https://github.com/ronami)** for their contributions to: `i18next`
 - **[rosmanov](https://github.com/rosmanov)** for their contributions to: `codemirror5`
 - **[rosskevin](https://github.com/rosskevin)** for their contributions to: `i18next`
@@ -1297,6 +1437,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[rrandom](https://github.com/rrandom)** for their contributions to: `codemirror5`
 - **[rstoenescu](https://github.com/rstoenescu)** for their contributions to: `tauri`
 - **[rtaycher](https://github.com/rtaycher)** for their contributions to: `clap`
+- **[rubdos](https://github.com/rubdos)** for their contributions to: `futures-rs`
 - **[rumkin](https://github.com/rumkin)** for their contributions to: `marked`
 - **[rustedgrail](https://github.com/rustedgrail)** for their contributions to: `dagre`
 - **[ruuda](https://github.com/ruuda)** for their contributions to: `cpal`
@@ -1322,21 +1463,24 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[savish](https://github.com/savish)** for their contributions to: `clap`
 - **[scampi](https://github.com/scampi)** for their contributions to: `clap`
 - **[schanzer](https://github.com/schanzer)** for their contributions to: `codemirror5`
+- **[scrogson](https://github.com/scrogson)** for their contributions to: `rig`
 - **[sdkfjuecsec](https://github.com/sdkfjuecsec)** for their contributions to: `log`
 - **[sdoering01](https://github.com/sdoering01)** for their contributions to: `tauri`
+- **[seanmonstar](https://github.com/seanmonstar)** for their contributions to: `futures-rs`
 - **[sebastiantoh](https://github.com/sebastiantoh)** for their contributions to: `clap`
 - **[sebt3](https://github.com/sebt3)** for their contributions to: `rhai`
 - **[securitum-mb](https://github.com/securitum-mb)** for their contributions to: `DOMPurify`
 - **[segevfiner](https://github.com/segevfiner)** for their contributions to: `clap`
 - **[selfcontained](https://github.com/selfcontained)** for their contributions to: `marked`
 - **[semantic-release-bot](https://github.com/semantic-release-bot)** for their contributions to: `marked`
+- **[semyon2105](https://github.com/semyon2105)** for their contributions to: `futures-rs`
 - **[seneca](https://github.com/seneca)** for their contributions to: `solid`
 - **[senekor](https://github.com/senekor)** for their contributions to: `clap`
 - **[sergeichestakov](https://github.com/sergeichestakov)** for their contributions to: `lang-javascript`
 - **[sergejp](https://github.com/sergejp)** for their contributions to: `clap`
+- **[sergiomeneses](https://github.com/sergiomeneses)** for their contributions to: `rig`
 - **[severen](https://github.com/severen)** for their contributions to: `clap`
 - **[sftse](https://github.com/sftse)** for their contributions to: `tauri`
-- **[sgrif](https://github.com/sgrif)** for their contributions to: `serde`
 - **[shannmu](https://github.com/shannmu)** for their contributions to: `clap`
 - **[sharnoff](https://github.com/sharnoff)** for their contributions to: `clap`
 - **[shengxinjing](https://github.com/shengxinjing)** for their contributions to: `solid`
@@ -1362,24 +1506,28 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[sohan-bhat](https://github.com/sohan-bhat)** for their contributions to: `rhai`
 - **[solleks](https://github.com/solleks)** for their contributions to: `dagre`
 - **[sommd](https://github.com/sommd)** for their contributions to: `postcard`
+- **[sonicxml](https://github.com/sonicxml)** for their contributions to: `rig`
+- **[sopaco](https://github.com/sopaco)** for their contributions to: `rig`
 - **[sophiajt](https://github.com/sophiajt)** for their contributions to: `rhai`
 - **[sosweetham](https://github.com/sosweetham)** for their contributions to: `plugins-workspace`
 - **[spacekookie](https://github.com/spacekookie)** for their contributions to: `postcard`
 - **[sphinxc0re](https://github.com/sphinxc0re)** for their contributions to: `clap`
-- **[spinda](https://github.com/spinda)** for their contributions to: `serde`
 - **[spookyvision](https://github.com/spookyvision)** for their contributions to: `cpal`
 - **[sql-migrate](https://github.com/sql-migrate)** for their contributions to: `codemirror5`
 - **[srajanpaliwal](https://github.com/srajanpaliwal)** for their contributions to: `codemirror5`
 - **[srawlins](https://github.com/srawlins)** for their contributions to: `codemirror5`
 - **[srguiwiz](https://github.com/srguiwiz)** for their contributions to: `codemirror5`
-- **[srijs](https://github.com/srijs)** for their contributions to: `json`
 - **[sru](https://github.com/sru)** for their contributions to: `clap`
 - **[sscobici](https://github.com/sscobici)** for their contributions to: `Symphonia`
 - **[ssi02014](https://github.com/ssi02014)** for their contributions to: `DOMPurify`
 - **[stargazing-dino](https://github.com/stargazing-dino)** for their contributions to: `rhai`
 - **[stasm](https://github.com/stasm)** for their contributions to: `fluent-rs`
+- **[stbuehler](https://github.com/stbuehler)** for their contributions to: `futures-rs`
+- **[steffengy](https://github.com/steffengy)** for their contributions to: `futures-rs`
 - **[stegaBOB](https://github.com/stegaBOB)** for their contributions to: `ts-rs`
 - **[steipete](https://github.com/steipete)** for their contributions to: `solid`
+- **[stepancheg](https://github.com/stepancheg)** for their contributions to: `futures-rs`
+- **[stephaneyfx](https://github.com/stephaneyfx)** for their contributions to: `futures-rs`
 - **[stephenldecker](https://github.com/stephenldecker)** for their contributions to: `i18next`
 - **[steve8708](https://github.com/steve8708)** for their contributions to: `solid`
 - **[stevedonovan](https://github.com/stevedonovan)** for their contributions to: `rhai`
@@ -1394,18 +1542,22 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[sudotac](https://github.com/sudotac)** for their contributions to: `clap`
 - **[sunfishcode](https://github.com/sunfishcode)** for their contributions to: `log`
 - **[sunrise987](https://github.com/sunrise987)** for their contributions to: `codemirror5`
+- **[sunshowers](https://github.com/sunshowers)** for their contributions to: `futures-rs`
+- **[svartalf](https://github.com/svartalf)** for their contributions to: `futures-rs`
 - **[svdb99](https://github.com/svdb99)** for their contributions to: `DOMPurify`
 - **[sverweij](https://github.com/sverweij)** for their contributions to: `codemirror5`
 - **[swlynch99](https://github.com/swlynch99)** for their contributions to: `json`
 - **[swsnr](https://github.com/swsnr)** for their contributions to: `log`
 - **[sylvestre](https://github.com/sylvestre)** for their contributions to: `clap`
 - **[tage64](https://github.com/tage64)** for their contributions to: `serde`
+- **[tailhook](https://github.com/tailhook)** for their contributions to: `futures-rs`
 - **[takeramagan](https://github.com/takeramagan)** for their contributions to: `solid`
 - **[taks](https://github.com/taks)** for their contributions to: `once_cell`
 - **[talklittle](https://github.com/talklittle)** for their contributions to: `clap`
 - **[tamasfe](https://github.com/tamasfe)** for their contributions to: `rhai`
 - **[tannerlinsley](https://github.com/tannerlinsley)** for their contributions to: `solid`
 - **[tdeekens](https://github.com/tdeekens)** for their contributions to: `DOMPurify`
+- **[tdyas](https://github.com/tdyas)** for their contributions to: `futures-rs`
 - **[techbech](https://github.com/techbech)** for their contributions to: `dockview`
 - **[tenderdeve](https://github.com/tenderdeve)** for their contributions to: `tauri`
 - **[tensor-programming](https://github.com/tensor-programming)** for their contributions to: `tauri`
@@ -1425,6 +1577,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[thomasfermi](https://github.com/thomasfermi)** for their contributions to: `clap`
 - **[thomasjm](https://github.com/thomasjm)** for their contributions to: `codemirror5`
 - **[thomasmaclean](https://github.com/thomasmaclean)** for their contributions to: `codemirror5`
+- **[threewebcode](https://github.com/threewebcode)** for their contributions to: `rig`
 - **[thsmi](https://github.com/thsmi)** for their contributions to: `codemirror5`
 - **[timdown](https://github.com/timdown)** for their contributions to: `codemirror5`
 - **[timephy](https://github.com/timephy)** for their contributions to: `ts-rs`
@@ -1433,20 +1586,22 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[timkpaine](https://github.com/timkpaine)** for their contributions to: `dagre`
 - **[timokoesters](https://github.com/timokoesters)** for their contributions to: `rhai`
 - **[timothee-alby](https://github.com/timothee-alby)** for their contributions to: `codemirror5`
+- **[tinaun](https://github.com/tinaun)** for their contributions to: `futures-rs`
 - **[tiny-ben-tran](https://github.com/tiny-ben-tran)** for their contributions to: `DOMPurify`
-- **[tisonkun](https://github.com/tisonkun)** for their contributions to: `log`
 - **[titoBouzout](https://github.com/titoBouzout)** for their contributions to: `solid`
 - **[tjamaan](https://github.com/tjamaan)** for their contributions to: `rust-base64`
 - **[tjardoo](https://github.com/tjardoo)** for their contributions to: `log`
 - **[tkow](https://github.com/tkow)** for their contributions to: `i18next`
 - **[tlau88](https://github.com/tlau88)** for their contributions to: `DOMPurify`
 - **[tmcw](https://github.com/tmcw)** for their contributions to: `codemirror5`
+- **[tmiasko](https://github.com/tmiasko)** for their contributions to: `futures-rs`
 - **[tobysmith568](https://github.com/tobysmith568)** for their contributions to: `dockview`
 - **[toddself](https://github.com/toddself)** for their contributions to: `codemirror5`
 - **[tomByrer](https://github.com/tomByrer)** for their contributions to: `solid`
-- **[tomaka](https://github.com/tomaka)** for their contributions to: `cpal`
 - **[tomara-x](https://github.com/tomara-x)** for their contributions to: `fundsp`
+- **[tomasz-feliksik](https://github.com/tomasz-feliksik)** for their contributions to: `rig`
 - **[tomjw64](https://github.com/tomjw64)** for their contributions to: `clap`
+- **[tones111](https://github.com/tones111)** for their contributions to: `futures-rs`
 - **[tophf](https://github.com/tophf)** for their contributions to: `codemirror5`
 - **[torkleyy](https://github.com/torkleyy)** for their contributions to: `rhai`
 - **[tormol](https://github.com/tormol)** for their contributions to: `clap`
@@ -1455,19 +1610,19 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[tranzystorekk](https://github.com/tranzystorekk)** for their contributions to: `clap`
 - **[treeform](https://github.com/treeform)** for their contributions to: `codemirror5`
 - **[tristan-f-r](https://github.com/tristan-f-r)** for their contributions to: `marked`
+- **[troplin](https://github.com/troplin)** for their contributions to: `futures-rs`
 - **[truffle-dev](https://github.com/truffle-dev)** for their contributions to: `clap`
 - **[trusktr](https://github.com/trusktr)** for their contributions to: `solid`
-- **[tshepang](https://github.com/tshepang)** for their contributions to: `clap`
 - **[tsubome](https://github.com/tsubome)** for their contributions to: `flexaudio`
 - **[tsushanth](https://github.com/tsushanth)** for their contributions to: `solid`
 - **[tubome](https://github.com/tubome)** for their contributions to: `flexaudio`
 - **[tues](https://github.com/tues)** for their contributions to: `codemirror5`
 - **[twiss](https://github.com/twiss)** for their contributions to: `codemirror5`
 - **[twlite](https://github.com/twlite)** for their contributions to: `plugins-workspace`
+- **[tworec](https://github.com/tworec)** for their contributions to: `futures-rs`
 - **[txk2048](https://github.com/txk2048)** for their contributions to: `clap`
 - **[tylerlong](https://github.com/tylerlong)** for their contributions to: `dagre`
 - **[tymmesyde](https://github.com/tymmesyde)** for their contributions to: `ts-rs`
-- **[tyranron](https://github.com/tyranron)** for their contributions to: `once_cell`
 - **[tytrdev](https://github.com/tytrdev)** for their contributions to: `tauri`
 - **[unbeauvoyage](https://github.com/unbeauvoyage)** for their contributions to: `plugins-workspace`
 - **[unknovvn](https://github.com/unknovvn)** for their contributions to: `tauri`
@@ -1488,15 +1643,19 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[vsemozhetbyt](https://github.com/vsemozhetbyt)** for their contributions to: `marked`
 - **[wackbyte](https://github.com/wackbyte)** for their contributions to: `rhai`
 - **[wahidrizka](https://github.com/wahidrizka)** for their contributions to: `marked`
+- **[wale-e](https://github.com/wale-e)** for their contributions to: `rig`
 - **[washanhanzi](https://github.com/washanhanzi)** for their contributions to: `tauri`
 - **[waterWang](https://github.com/waterWang)** for their contributions to: `dockview`
 - **[wdv4758h](https://github.com/wdv4758h)** for their contributions to: `clap`
 - **[webbertakken](https://github.com/webbertakken)** for their contributions to: `tauri`
 - **[webstech](https://github.com/webstech)** for their contributions to: `marked`
 - **[westonruter](https://github.com/westonruter)** for their contributions to: `codemirror5`
+- **[wey-gu](https://github.com/wey-gu)** for their contributions to: `rig`
+- **[wfraser](https://github.com/wfraser)** for their contributions to: `futures-rs`
 - **[wgibbs-rs](https://github.com/wgibbs-rs)** for their contributions to: `cpal`
 - **[whalefood](https://github.com/whalefood)** for their contributions to: `codemirror5`
 - **[whitelynx](https://github.com/whitelynx)** for their contributions to: `codemirror5`
+- **[whitequark](https://github.com/whitequark)** for their contributions to: `futures-rs`
 - **[whycanty](https://github.com/whycanty)** for their contributions to: `ts-rs`
 - **[williamyaoh](https://github.com/williamyaoh)** for their contributions to: `clap`
 - **[willmurphyscode](https://github.com/willmurphyscode)** for their contributions to: `clap`
@@ -1515,14 +1674,17 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[xepozz](https://github.com/xepozz)** for their contributions to: `marked`
 - **[xia-chao](https://github.com/xia-chao)** for their contributions to: `solid`
 - **[xiehuanyi](https://github.com/xiehuanyi)** for their contributions to: `marked`
+- **[xrl](https://github.com/xrl)** for their contributions to: `futures-rs`
 - **[xuchaoqian](https://github.com/xuchaoqian)** for their contributions to: `tauri`
 - **[yamadapc](https://github.com/yamadapc)** for their contributions to: `cpal`
 - **[yash27-lab](https://github.com/yash27-lab)** for their contributions to: `clap`
+- **[yavens](https://github.com/yavens)** for their contributions to: `rig`
 - **[ydaniv](https://github.com/ydaniv)** for their contributions to: `DOMPurify`
 - **[yingyanzhitong](https://github.com/yingyanzhitong)** for their contributions to: `tauri`
 - **[yinho999](https://github.com/yinho999)** for their contributions to: `rhai`
 - **[yinonburgansky](https://github.com/yinonburgansky)** for their contributions to: `kobalte`
 - **[yjh0502](https://github.com/yjh0502)** for their contributions to: `json`
+- **[yjhmelody](https://github.com/yjhmelody)** for their contributions to: `futures-rs`
 - **[yoshuawuyts](https://github.com/yoshuawuyts)** for their contributions to: `log`
 - **[yumemi-thomas](https://github.com/yumemi-thomas)** for their contributions to: `solid`
 - **[yungkneez](https://github.com/yungkneez)** for their contributions to: `postcard`
@@ -1530,6 +1692,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[yuvalrakavy](https://github.com/yuvalrakavy)** for their contributions to: `rhai`
 - **[yxshee](https://github.com/yxshee)** for their contributions to: `marked`
 - **[yydcnjjw](https://github.com/yydcnjjw)** for their contributions to: `tauri`
+- **[zachs18](https://github.com/zachs18)** for their contributions to: `futures-rs`
 - **[zaggino](https://github.com/zaggino)** for their contributions to: `codemirror5`
 - **[zakpatterson](https://github.com/zakpatterson)** for their contributions to: `tauri`
 - **[zancas](https://github.com/zancas)** for their contributions to: `clap`
@@ -1542,7 +1705,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[zitsen](https://github.com/zitsen)** for their contributions to: `rhai`
 - **[zsparal](https://github.com/zsparal)** for their contributions to: `solid`
 
-And 2115 other cool humans for their contributions, who haven't made it to this list yet.
+And 2401 other cool humans for their contributions, who haven't made it to this list yet.
 
 ---
 
