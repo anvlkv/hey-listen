@@ -103,8 +103,12 @@ def _pitch_yin_reference(
     frames = (len(x) - fft) // hop + 1 if len(x) >= fft else 0
     values: list[float | None] = []
     for index in range(min(frames, len(f0))):
+        start = index * hop
+        frame = x[start : start + fft]
+        energy = float(np.mean(frame * frame)) if len(frame) else 0.0
         value = float(f0[index])
-        values.append(value if math.isfinite(value) and value > 0.0 else None)
+        voiced = energy > 1e-12 and math.isfinite(value) and value > 0.0
+        values.append(value if voiced else None)
     while len(values) < frames:
         values.append(None)
     return values

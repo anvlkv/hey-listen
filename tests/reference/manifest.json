@@ -1307,6 +1307,46 @@
             "freqMaxHz": 0.0
           },
           "options": {}
+        },
+        {
+          "id": "onsets_window",
+          "tool": "onsets",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.5,
+            "end": 3.5
+          }
+        },
+        {
+          "id": "tempo_window",
+          "tool": "tempo",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.5,
+            "end": 3.5
+          }
         }
       ],
       "kind": "generated",
@@ -1347,6 +1387,26 @@
             "freqMaxHz": 0.0
           },
           "options": {}
+        },
+        {
+          "id": "downbeats_window",
+          "tool": "downbeats",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.5,
+            "end": 3.5
+          }
         }
       ],
       "kind": "generated",
@@ -1415,6 +1475,2030 @@
       ],
       "kind": "generated",
       "file": "fixtures/stereo_out_of_phase.wav"
+    },
+    {
+      "name": "pulse_at_zero",
+      "generator": "impulse",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 1.0,
+      "parameters": {
+        "samples": [
+          0
+        ],
+        "amplitude": 0.8
+      },
+      "analyses": [
+        {
+          "id": "levels",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "waveform",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "zeroCrossingRate",
+          "tool": "zeroCrossingRate",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralCentroid",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_window",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.125,
+            "end": 0.875
+          }
+        },
+        {
+          "id": "frameRms_unaligned",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.12345,
+            "end": 0.87345
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_at_zero.wav"
+    },
+    {
+      "name": "pulse_interior",
+      "generator": "impulse",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 1.0,
+      "parameters": {
+        "samples": [
+          24000
+        ],
+        "amplitude": 0.8
+      },
+      "analyses": [
+        {
+          "id": "levels",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "waveform",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "zeroCrossingRate",
+          "tool": "zeroCrossingRate",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms_window",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          }
+        },
+        {
+          "id": "frameRms_near_start",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.49,
+            "end": 0.9
+          }
+        },
+        {
+          "id": "frameRms_near_end",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.1,
+            "end": 0.51
+          }
+        },
+        {
+          "id": "frameRms_unaligned",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.12345,
+            "end": 0.87345
+          }
+        },
+        {
+          "id": "frameRms_hop_ms",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "frameMs": 10.0,
+            "hopMs": 10.0
+          }
+        },
+        {
+          "id": "spectralCentroid",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralCentroid_window",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          }
+        },
+        {
+          "id": "spectralFlux",
+          "tool": "spectralFlux",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralFlux_unaligned",
+          "tool": "spectralFlux",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.12345,
+            "end": 0.87345
+          }
+        },
+        {
+          "id": "spectralRolloff",
+          "tool": "spectralRolloff",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralFlatness",
+          "tool": "spectralFlatness",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralBandwidth",
+          "tool": "spectralBandwidth",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralEntropy",
+          "tool": "spectralEntropy",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralCrest",
+          "tool": "spectralCrest",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_resample_24000",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": 24000,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_resample_44100",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": 44100,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_resample_22050",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": 22050,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms_resample_24000",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": 24000,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "melSpectrogram",
+          "tool": "melSpectrogram",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "mfcc",
+          "tool": "mfcc",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "chromagram",
+          "tool": "chromagram",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_interior.wav"
+    },
+    {
+      "name": "pulse_offgrid",
+      "generator": "impulse",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 1.0,
+      "parameters": {
+        "samples": [
+          24037
+        ],
+        "amplitude": 0.8
+      },
+      "analyses": [
+        {
+          "id": "levels",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "waveform",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "zeroCrossingRate",
+          "tool": "zeroCrossingRate",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms_window",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          }
+        },
+        {
+          "id": "frameRms_unaligned",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.12345,
+            "end": 0.87345
+          }
+        },
+        {
+          "id": "frameRms_hop_ms",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "frameMs": 10.0,
+            "hopMs": 10.0
+          }
+        },
+        {
+          "id": "spectralCentroid",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralCentroid_fft1024",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 1024,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralCentroid_fft4096",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 4096,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralFlux",
+          "tool": "spectralFlux",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralRolloff",
+          "tool": "spectralRolloff",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralFlatness",
+          "tool": "spectralFlatness",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralBandwidth",
+          "tool": "spectralBandwidth",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralEntropy",
+          "tool": "spectralEntropy",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralCrest",
+          "tool": "spectralCrest",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_offgrid.wav"
+    },
+    {
+      "name": "pulse_pre_window",
+      "generator": "impulse",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 1.0,
+      "parameters": {
+        "samples": [
+          5925
+        ],
+        "amplitude": 0.8
+      },
+      "analyses": [
+        {
+          "id": "levels_pre_window",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.12345,
+            "end": 0.87345
+          }
+        },
+        {
+          "id": "waveform_pre_window",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.12345,
+            "end": 0.87345
+          }
+        },
+        {
+          "id": "frameRms_pre_window",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.12345,
+            "end": 0.87345
+          }
+        },
+        {
+          "id": "spectralCentroid_pre_window",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.12345,
+            "end": 0.87345
+          }
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_pre_window.wav"
+    },
+    {
+      "name": "pulse_pair_48000",
+      "generator": "impulse",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 1.0,
+      "parameters": {
+        "samples": [
+          12000,
+          36000
+        ],
+        "amplitude": 0.8
+      },
+      "analyses": [
+        {
+          "id": "levels",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "waveform",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "zeroCrossingRate",
+          "tool": "zeroCrossingRate",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms_pair_a",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.0,
+            "end": 0.5
+          }
+        },
+        {
+          "id": "frameRms_pair_b",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.5,
+            "end": 1.0
+          }
+        },
+        {
+          "id": "spectralFlux",
+          "tool": "spectralFlux",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "onsets",
+          "tool": "onsets",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_pair_48000.wav"
+    },
+    {
+      "name": "pulse_stereo",
+      "generator": "impulse",
+      "sampleRate": 48000,
+      "channels": 2,
+      "duration": 1.0,
+      "parameters": {
+        "leftSamples": [
+          24000
+        ],
+        "rightSamples": [
+          24000
+        ],
+        "amplitude": 0.8
+      },
+      "analyses": [
+        {
+          "id": "spatial",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spatial_window",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          }
+        },
+        {
+          "id": "levels",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "waveform",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_stereo.wav"
+    },
+    {
+      "name": "pulse_stereo_shifted",
+      "generator": "impulse",
+      "sampleRate": 48000,
+      "channels": 2,
+      "duration": 1.0,
+      "parameters": {
+        "leftSamples": [
+          24000
+        ],
+        "rightSamples": [
+          24480
+        ],
+        "amplitude": 0.8
+      },
+      "analyses": [
+        {
+          "id": "spatial",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_stereo_shifted.wav"
+    },
+    {
+      "name": "pulse_stereo_left",
+      "generator": "impulse",
+      "sampleRate": 48000,
+      "channels": 2,
+      "duration": 1.0,
+      "parameters": {
+        "leftSamples": [
+          24000
+        ],
+        "rightSamples": [],
+        "amplitude": 0.8
+      },
+      "analyses": [
+        {
+          "id": "spatial",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_stereo_left.wav"
+    },
+    {
+      "name": "pulse_am_70hz",
+      "generator": "am_burst",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "carrierHz": 1000.0,
+        "modRateHz": 70.0,
+        "depth": 1.0,
+        "startSecs": 0.5,
+        "endSecs": 1.5,
+        "amplitude": 0.4
+      },
+      "analyses": [
+        {
+          "id": "levels",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "waveform",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "zeroCrossingRate",
+          "tool": "zeroCrossingRate",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectrum",
+          "tool": "spectrum",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms_window",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.5,
+            "end": 1.5
+          }
+        },
+        {
+          "id": "frameRms_unaligned",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.12345,
+            "end": 1.87345
+          }
+        },
+        {
+          "id": "spectrogram",
+          "tool": "spectrogram",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectrogram_window",
+          "tool": "spectrogram",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.5,
+            "end": 1.5
+          }
+        },
+        {
+          "id": "spectralCentroid",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralCentroid_window",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.5,
+            "end": 1.5
+          }
+        },
+        {
+          "id": "spectralFlux",
+          "tool": "spectralFlux",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralRolloff",
+          "tool": "spectralRolloff",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralFlatness",
+          "tool": "spectralFlatness",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralBandwidth",
+          "tool": "spectralBandwidth",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralEntropy",
+          "tool": "spectralEntropy",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralCrest",
+          "tool": "spectralCrest",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "melSpectrogram",
+          "tool": "melSpectrogram",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "mfcc",
+          "tool": "mfcc",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "chromagram",
+          "tool": "chromagram",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralContrast",
+          "tool": "spectralContrast",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_am_70hz.wav"
+    },
+    {
+      "name": "pulse_am_4hz",
+      "generator": "am_burst",
+      "sampleRate": 48000,
+      "channels": 1,
+      "duration": 2.0,
+      "parameters": {
+        "carrierHz": 1000.0,
+        "modRateHz": 4.0,
+        "depth": 1.0,
+        "startSecs": 0.5,
+        "endSecs": 1.5,
+        "amplitude": 0.4
+      },
+      "analyses": [
+        {
+          "id": "levels",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "waveform",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "zeroCrossingRate",
+          "tool": "zeroCrossingRate",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectrum",
+          "tool": "spectrum",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms_window",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.5,
+            "end": 1.5
+          }
+        },
+        {
+          "id": "frameRms_unaligned",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.12345,
+            "end": 1.87345
+          }
+        },
+        {
+          "id": "spectrogram",
+          "tool": "spectrogram",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralCentroid",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralFlux",
+          "tool": "spectralFlux",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralRolloff",
+          "tool": "spectralRolloff",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralFlatness",
+          "tool": "spectralFlatness",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralBandwidth",
+          "tool": "spectralBandwidth",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralEntropy",
+          "tool": "spectralEntropy",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectralCrest",
+          "tool": "spectralCrest",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "pitchYin",
+          "tool": "pitchYin",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "pitchPyin",
+          "tool": "pitchPyin",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "pitchAutocorr",
+          "tool": "pitchAutocorr",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "loudnessIntegrated",
+          "tool": "loudnessIntegrated",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "loudnessMomentary",
+          "tool": "loudnessMomentary",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "loudnessRange",
+          "tool": "loudnessRange",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_am_4hz.wav"
     },
     {
       "name": "recording_bird",

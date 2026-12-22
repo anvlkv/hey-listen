@@ -48,6 +48,54 @@
           "jitterHops": 1.5
         }
       ]
+    },
+    "downbeats_window": {
+      "tool": "downbeats",
+      "tier": "cross-check",
+      "checks": [
+        {
+          "summaryKey": "bpm",
+          "value": 188.0,
+          "atol": 2.0
+        },
+        {
+          "path": "result.bpm",
+          "value": 188.0,
+          "atol": 2.0
+        },
+        {
+          "summaryKey": "beatCount",
+          "value": 9,
+          "atol": 0.0
+        },
+        {
+          "path": "result.beatTimes",
+          "times": [
+            0.798667,
+            1.118667,
+            1.438667,
+            1.758667,
+            2.078667,
+            2.398667,
+            2.718667,
+            3.038667,
+            3.358667
+          ],
+          "jitterHops": 1.5
+        },
+        {
+          "path": "result.downbeatTimes",
+          "times": [
+            0.798667
+          ],
+          "jitterHops": 1.5
+        },
+        {
+          "path": "result.windowStart",
+          "value": 0.5,
+          "atol": 1e-06
+        }
+      ]
     }
   }
 }

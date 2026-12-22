@@ -33,6 +33,16 @@ the slice, never by the Rust engine. Golden checks use `exactTimes` for zero-tol
 time arrays, `matchesPath` for cross-result equality after a rebase, and ordinary
 path/value checks for `windowStart` / `sampleRate` / `hopSize` / `frameSize`.
 
+M50.B adds deterministic single-sample impulse fixtures (`pulse_*`) and hard-gated AM
+burst fixtures (`pulse_am_70hz`, `pulse_am_4hz`) with aligned, unaligned,
+near-edge and `resampleTo` manifest analyses. `tests/test_time_grid*.py` runs the
+independent time-grid suite: timestamp localisation/support semantics, shift and
+hop/FFT invariance, cross-tool consistency, perception burst alignment/warm-up,
+resampling against `scipy.signal.resample_poly`, and a coverage ratchet requiring a
+known-pulse/burst case for every live analyzer id. `generators/ref/timegrid.py` holds
+the shared half-open window and resampling-reference helpers. Findings are recorded in
+`FINDINGS.md` and xfailed via `harness/findings.py` in both golden and time-grid tests.
+
 `pyproject.toml` requires Python >=3.12; the heavy perception references used only to
 regenerate golden data (`phonometry`, `mosqito`) live in the `golden` dependency group:
 `uv sync --group golden --group dev`.

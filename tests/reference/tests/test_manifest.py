@@ -98,14 +98,19 @@ def test_every_tiered_analysis_has_a_golden_entry(manifest_data: dict, reference
 
 
 def test_generators_are_deterministic(manifest_data: dict):
-    seeded = [
+    generated = [
         fixture
         for fixture in manifest_data["fixtures"]
         if fixture.get("kind") != "recording"
-        and (fixture.get("seed") is not None or "noise" in fixture["generator"])
+    ]
+    assert generated, "expected generated fixtures"
+    seeded = [
+        fixture
+        for fixture in generated
+        if fixture.get("seed") is not None or "noise" in fixture["generator"]
     ]
     assert seeded, "expected at least one noise-bearing fixture"
-    for fixture in seeded:
+    for fixture in generated:
         spec = build.fixture_spec(fixture)
         assert np.array_equal(signals.generate(spec), signals.generate(spec)), (
             f"{fixture['name']}: generator is not deterministic"

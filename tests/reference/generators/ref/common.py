@@ -14,6 +14,7 @@ import numpy as np
 import soundfile as sf
 
 from .conditioning import apply_filter
+from .timegrid import resample_reference
 
 # Engine constants the reference must match to compare the same definition.
 DB_FLOOR = -120.0
@@ -148,10 +149,12 @@ class Context:
         root: Path,
         window: dict | None = None,
         filter: str | None = None,
+        resample_to: int | None = None,
     ):
         self.fixture = fixture
         self.params_spec = fixture["parameters"]
-        self.sr = int(fixture["sampleRate"])
+        self.source_sr = int(fixture["sampleRate"])
+        self.sr = self.source_sr
         self.path = root / fixture["file"]
         self.window = window
         self.filter = filter
@@ -176,6 +179,9 @@ class Context:
         self.end_sample = last
         self.start_time = first / self.sr
         self.raw = raw[first:last]
+        if resample_to is not None and int(resample_to) != self.sr:
+            self.raw = resample_reference(self.raw, self.sr, int(resample_to))
+            self.sr = int(resample_to)
         self.channels = int(self.raw.shape[1])
 
     @property

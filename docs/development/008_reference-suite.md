@@ -115,9 +115,9 @@ tier, so a new tool that no one tiered is caught rather than silently left untes
 file's exact creation parameters (sample rate, duration, channels, frequencies, amplitudes,
 seed). Signals, one generator each: pure sine, linear/log chirp, seeded white and
 band-limited noise, AM and FM tones (known modulation rate/depth), a harmonic mixture (known
-partial amplitudes), a click/impulse train, a 4/4 click track (known BPM), and in-phase /
-out-of-phase stereo pairs. Every noise generator takes an explicit seed; nothing is
-hand-made.
+partial amplitudes), a click/impulse train, a 4/4 click track (known BPM), in-phase /
+out-of-phase stereo pairs, and (M50.B) single-sample impulses and hard-gated AM bursts.
+Every noise generator takes an explicit seed; nothing is hand-made or randomised.
 
 The manifest is the **one place** that ties `(fixture, analyzer, params, options, window,
 filter)` to its expectation,
@@ -191,8 +191,60 @@ not the filter, so envelope validation stays on the echoed params/options/window
   (`ck`); `window_start_check`, `grid_checks` and `exact_times` in `ref/common.py` are the
   convenience constructors, and the new windowed/filtered goldens carry them.
 
-The deterministic-generator test sweeps every noise-bearing/seeded fixture, not only
-`noise_white`.
+The deterministic-generator test sweeps every generated fixture (seeded and
+formulaic), not only `noise_white`.
+
+## Known-pulse and time-grid suite (M50.B)
+
+Deterministic single-sample impulse fixtures make the source event time unambiguous:
+`pulse_at_zero` (sample 0), `pulse_interior` (sample 24000), `pulse_offgrid` (sample
+24037), `pulse_pre_window` (sample 5925, one sample before the independent
+`ceil(0.12345 * 48000) = 5926` window start), `pulse_pair_48000` (two impulses for shift
+invariance), and stereo impulse variants (`pulse_stereo`, `pulse_stereo_shifted`,
+`pulse_stereo_left`). `pulse_am_70hz` and `pulse_am_4hz` are 1 kHz carriers amplitude-
+modulated at 70 Hz / 4 Hz inside a `0.5–1.5 s` burst of a 2 s fixture, for perception
+time alignment and warm-up. Every fixture records its impulse sample indices, amplitude,
+burst start/end, carrier/modulation rate and depth in `manifest.json`, so independent
+expectations derive from `parameters` alone. Pure impulses are deliberately not given
+`spectrum`/`spectrogram` golden analyses (a single-sample impulse has a flat, tied
+deque of bins); the burst fixtures carry those analyses and the time-grid tests inspect
+impulse peak frames directly.
+
+Manifest analyses now cover aligned `[0.125, 0.875]`, unaligned `[0.12345, 0.87345]`,
+near-start/near-end and middle windows, hop/FFT variants, and `resampleTo` variants at
+24000/44100/22050 Hz. `generators/ref/timegrid.py` is the shared independent helper:
+the half-open `ceil(start * sr)` slice rule, `windowStart`, and
+`scipy.signal.resample_poly` as the declared reference resampler. `Context` applies that
+reference resampler after window slicing when an analysis requests `resampleTo`; a
+disagreement with the engine's linear resampler is a finding, never a tolerance change.
+
+`tests/test_time_grid*.py` implements the checks from the fixture parameters and the
+documented conventions (times in source seconds, start-based frame starts, frame-centre
+`frameRms`, Hann peak frame for STFT tools):
+
+- **Timestamp localisation and support semantics** (`test_time_grid.py`): peak frame /
+  support contains the impulse; `frameRms` centres, STFT frame counts and `windowStart`.
+- **Shift, hop/FFT invariance and cross-tool consistency** (`test_time_grid_shift.py`):
+  the two impulse copies in `pulse_pair_48000` agree after rebasing by `0.5 s`; edge
+  pulses stay localised; hop/FFT changes keep the Hann peak frame and support centre
+  stable; physical tools, rhythm events and the three pitch trackers agree with the
+  pulse within their declared frame/hop resolution.
+- **Perception time alignment and warm-up** (`test_time_grid_perception.py`): roughness/
+  fluctuation values must concentrate inside the burst support and not change settling
+  at a non-zero window start; loudness/sharpness/tonality raise values in frames whose
+  support overlaps the burst; masking and modulation see the burst at the right support.
+- **Resampling** (`test_time_grid_resample.py`): `rawSamples` on pulse/burst fixtures at
+  the target rates; pulse time preservation within one source sample independent of
+  window start; length/passband amplitude/out-of-band rejection against
+  `scipy.signal.resample_poly`.
+- **Coverage** (`test_time_grid_coverage.py`): a handler for every id in the live
+  `AnalyzerId` inventory, failing if a new analyzer has no known-pulse/burst case.
+
+Discrepancies found by these checks are recorded in `FINDINGS.md` (F-2 unaligned window
+slice/`windowStart`, F-3 linear resampler vs `resample_poly`, F-4 pitch voicing/timestamp
+convention, F-5 spectral contrast on the AM burst, F-6 modulation frame-span values
+outside the burst, F-7 fluctuation-strength warm-up) and kept as `xfail` in both the
+golden and time-grid tests.
 
 ## M47.D — CI wiring
 

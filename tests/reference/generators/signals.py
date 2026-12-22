@@ -227,6 +227,50 @@ def bass_click_track(spec: dict) -> np.ndarray:
     return out
 
 
+def impulse(spec: dict) -> np.ndarray:
+    sr = int(spec["sampleRate"])
+    duration = float(spec["duration"])
+    frames = int(round(sr * duration))
+    amplitude = float(spec.get("amplitude", 1.0))
+    channels = int(spec.get("channels", 1))
+    if channels == 1:
+        out = np.zeros(frames, dtype=np.float64)
+        for sample in spec.get("samples", []):
+            index = int(sample)
+            if 0 <= index < frames:
+                out[index] += amplitude
+        return out
+    if channels == 2:
+        left = np.zeros(frames, dtype=np.float64)
+        right = np.zeros(frames, dtype=np.float64)
+        for sample in spec.get("leftSamples", []):
+            index = int(sample)
+            if 0 <= index < frames:
+                left[index] += amplitude
+        for sample in spec.get("rightSamples", []):
+            index = int(sample)
+            if 0 <= index < frames:
+                right[index] += amplitude
+        return np.stack([left, right], axis=1)
+    raise ValueError(f"impulse supports 1 or 2 channels, got {channels}")
+
+
+def am_burst(spec: dict) -> np.ndarray:
+    sr = int(spec["sampleRate"])
+    duration = float(spec["duration"])
+    frames = int(round(sr * duration))
+    t = np.arange(frames, dtype=np.float64) / sr
+    start = float(spec["startSecs"])
+    end = float(spec["endSecs"])
+    carrier = float(spec["carrierHz"])
+    rate = float(spec["modRateHz"])
+    depth = float(spec["depth"])
+    amplitude = float(spec["amplitude"])
+    envelope = 1.0 + depth * np.sin(2.0 * np.pi * rate * t)
+    tone = amplitude * envelope * np.sin(2.0 * np.pi * carrier * t)
+    return np.where((t >= start) & (t < end), tone, 0.0)
+
+
 def stereo_pair(spec: dict) -> np.ndarray:
     sr = int(spec["sampleRate"])
     t = _time(sr, float(spec["duration"]))
@@ -257,6 +301,8 @@ GENERATORS = {
     "click_track": click_track,
     "bass_click_track": bass_click_track,
     "stereo_pair": stereo_pair,
+    "impulse": impulse,
+    "am_burst": am_burst,
 }
 
 

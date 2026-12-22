@@ -95,5 +95,6 @@ def build_checks(fixture: dict, entry: dict, root: Path) -> list[dict]:
         root,
         window=entry.get("window"),
         filter=entry.get("filter"),
+        resample_to=entry["params"].get("resampleTo"),
     )
     return REFERENCES[tool](ctx, entry)
