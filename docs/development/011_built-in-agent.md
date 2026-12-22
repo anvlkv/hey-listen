@@ -301,8 +301,11 @@ session), `events.rs` (`agent:event` feed), `prompt.rs` (compact preamble: app s
 cheapest-first workflow, analysis-graph/Rhai contract, workspace rule, token discipline —
 never mentioning the run backend), `sandbox.rs` (workspace containment for every path
 argument, including paths nested in analysis-graph node params, with symlink-escape checks
-and a refusal for path-bearing installed graphs), and `model.rs` (Rig client/model builder,
-reusing one per-provider client helper with `models.rs`). Tools are state-gated at build:
+and a refusal for path-bearing installed graphs), `skills.rs` (the agent-only `read_skill`
+tool: the bundled `audio-analysis` / `rhai` docs are fetched on demand instead of loaded
+into context), and `model.rs` (Rig client/model builder, reusing one per-provider client
+helper with `models.rs`; the E2E-only scripted mocks live in the feature-gated
+`model_mock.rs`). Tools are state-gated at build:
 no analysis/export tools before a source exists, playback/capture/editor-layout tools only
 in `live-visible`, and theme chrome excluded. Each run fixes its backend from
 `AgentConfig.follow`, resolves the focused "this" project, folds the compact state in
@@ -346,7 +349,8 @@ display-ready `AgentTranscriptItem`s. Non-English catalogues carry the English c
 the new chrome until localisation; unit tests pin the reducer and transcript projection,
 and `tests/e2e/specs/l-mcp-ui.spec.ts` covers the three-state switch plus Agent rails.
 The `e2e` Cargo feature also enables Rig's `test-utils` feature and two e2e-only sentinel
-models (`e2e-mock`, `e2e-mock-error`) in `agent/model.rs`; `tests/e2e/specs/v-agent.spec.ts`
+models (`e2e-mock`, `e2e-mock-error`) in the feature-gated `agent/model_mock.rs`;
+`tests/e2e/specs/v-agent.spec.ts`
 drives the real Chat/Sessions UI and agent loop over them without a key or network. A
 capture-only alias (`deepseek-r1:8b`) serves the same script so screenshots show a plausible
 local model; the scene answers a real question about the example loop (peaks ~2022 Hz around
@@ -400,6 +404,18 @@ Observability is preserved: the run streams the usual `agent:event`s (now tagged
 delegated work is live in Chat and persisted in History; Stop cancels it like any other run.
 The bridge attaches with `heylisten-mcp --coop`, which reads the co-op advertisement keys
 in the same store file.
+
+**Review follow-ups.** The one-active-run `AgentController` now hands out a unique run id
+from `begin` and only `finish(run_id)` releases that exact run, so an earlier run's cleanup
+cannot clear a replacement for the same session. Deleting a session cancels its active
+run first, and `FileMemory`'s mutation paths (`append`, `add_usage`, `set_project`) never
+recreate a missing session file, so a late write from an in-flight turn cannot resurrect
+it. The co-op response resolves and reports the actual project (explicit, or the focused
+window) and working directory (per-call override, or the configured workspace) rather than
+echoing the raw optional arguments. The built-in agent reads the bundled `audio-analysis`
+and `rhai` skills through `read_skill`, so its preamble no longer claims to carry them
+implicitly. The E2E scripted models moved out of `model.rs` into `agent/model_mock.rs`,
+compiled only with the `e2e` feature.
 
 ## M49.G — Docs ✅
 

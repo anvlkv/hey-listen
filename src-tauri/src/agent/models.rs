@@ -64,9 +64,9 @@ pub fn catalog_spec(provider: AgentProvider, model: &str) -> Option<&'static Mod
 pub fn capabilities(provider: AgentProvider, model: &str) -> ModelCapabilities {
     let model = model.trim();
     #[cfg(feature = "e2e")]
-    if model == super::model::MOCK_MODEL
-        || model == super::model::MOCK_ERROR_MODEL
-        || model == super::model::MOCK_CAPTURE_MODEL
+    if model == super::model_mock::MOCK_MODEL
+        || model == super::model_mock::MOCK_ERROR_MODEL
+        || model == super::model_mock::MOCK_CAPTURE_MODEL
     {
         return ModelCapabilities {
             audio_input: false,
@@ -114,15 +114,18 @@ pub async fn list(
     #[cfg(feature = "e2e")]
     if provider == AgentProvider::Ollama {
         return Ok(AgentModels {
-            models: [super::model::MOCK_MODEL, super::model::MOCK_ERROR_MODEL]
-                .into_iter()
-                .map(|id| AgentModel {
-                    id: id.to_string(),
-                    name: id.to_string(),
-                    audio_input: false,
-                    audio_output: false,
-                })
-                .collect(),
+            models: [
+                super::model_mock::MOCK_MODEL,
+                super::model_mock::MOCK_ERROR_MODEL,
+            ]
+            .into_iter()
+            .map(|id| AgentModel {
+                id: id.to_string(),
+                name: id.to_string(),
+                audio_input: false,
+                audio_output: false,
+            })
+            .collect(),
             manual: false,
         });
     }
@@ -237,7 +240,7 @@ mod tests {
     #[cfg(feature = "e2e")]
     #[test]
     fn the_mock_sentinels_carry_context_and_thinking_capabilities() {
-        let caps = capabilities(AgentProvider::Ollama, super::super::model::MOCK_MODEL);
+        let caps = capabilities(AgentProvider::Ollama, super::super::model_mock::MOCK_MODEL);
         assert_eq!(caps.context_window, Some(100_000));
         assert_eq!(
             caps.thinking_options,

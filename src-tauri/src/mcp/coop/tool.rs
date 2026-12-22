@@ -7,6 +7,7 @@ use std::path::Path;
 use serde_json::{json, Value};
 use tauri::{AppHandle, Manager};
 
+use crate::agent::config;
 use crate::agent::events::AgentOrigin;
 use crate::agent::memory::FileMemory;
 use crate::agent::run::{self, RunOptions, RunOutcome};
@@ -112,13 +113,14 @@ fn delegate(app: &AppHandle, args: &Value) -> Result<Value, String> {
     }
     let target = match project {
         Some(project) => Some(server::resolve_target(app, project)?),
-        None => None,
+        None => server::target_label(app),
     };
+    let workspace = workspace_for(working_directory, config::read(app).normalized().workspace);
     let store = (*app.state::<FileMemory>()).clone();
     let session = store.create_session()?;
     let options = RunOptions {
         target: target.clone(),
-        workspace: working_directory.map(str::to_string),
+        workspace: workspace.clone(),
         origin: AgentOrigin::Coop,
     };
     let receiver = run::start_collect(app.clone(), session.id.clone(), task.to_string(), options)?;
@@ -128,9 +130,15 @@ fn delegate(app: &AppHandle, args: &Value) -> Result<Value, String> {
     Ok(response(
         &session.id,
         target.as_deref(),
-        working_directory,
+        workspace.as_deref(),
         &outcome,
     ))
+}
+
+/// The per-task workspace override, falling back to the configured workspace so the
+/// response reports the directory the run was actually sandboxed to.
+fn workspace_for(requested: Option<&str>, configured: Option<String>) -> Option<String> {
+    requested.map(str::to_string).or(configured)
 }
 
 fn field<'a>(args: &'a Value, key: &str) -> Option<&'a str> {
@@ -252,7 +260,22 @@ mod tests {
         );
         assert_eq!(response["status"], "done");
         assert_eq!(response["sessionId"], "session-1");
+        assert_eq!(response["project"], "main");
+        assert_eq!(response["workingDirectory"], "/tmp/out");
         assert_eq!(response["truncated"], false);
         assert!(response.get("messages").is_none(), "no full thread");
+    }
+
+    #[test]
+    fn the_response_reports_the_workspace_that_will_be_used() {
+        assert_eq!(
+            workspace_for(Some("/abs/task"), Some("/abs/configured".into())).as_deref(),
+            Some("/abs/task")
+        );
+        assert_eq!(
+            workspace_for(None, Some("/abs/configured".into())).as_deref(),
+            Some("/abs/configured")
+        );
+        assert_eq!(workspace_for(None, None), None);
     }
 }

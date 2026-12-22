@@ -162,7 +162,7 @@ impl FileMemory {
     /// Add one run's usage to the session's persisted totals.
     pub fn add_usage(&self, id: &str, usage: &AgentUsage) -> Result<AgentSession, String> {
         let _guard = self.lock();
-        let mut file = self.read_or_create_locked(id)?;
+        let mut file = self.read_existing_locked(id)?;
         file.meta.usage.merge(usage);
         file.meta.updated_ms = now_ms();
         let meta = file.meta.clone();
@@ -178,7 +178,7 @@ impl FileMemory {
         path: Option<&str>,
     ) -> Result<AgentSession, String> {
         let _guard = self.lock();
-        let mut file = self.read_or_create_locked(id)?;
+        let mut file = self.read_existing_locked(id)?;
         file.meta.project_name = name
             .map(str::to_string)
             .filter(|value| !value.trim().is_empty());
@@ -218,26 +218,11 @@ impl FileMemory {
         }
     }
 
-    fn read_or_create_locked(&self, id: &str) -> Result<SessionFile, String> {
-        match self.read_locked(id)? {
-            Some(file) => Ok(file),
-            None => {
-                let now = now_ms();
-                Ok(SessionFile {
-                    meta: AgentSession {
-                        id: id.to_string(),
-                        title: String::new(),
-                        created_ms: now,
-                        updated_ms: now,
-                        message_count: 0,
-                        usage: AgentUsage::default(),
-                        project_name: None,
-                        project_path: None,
-                    },
-                    messages: Vec::new(),
-                })
-            }
-        }
+    /// Read a session that must already exist; a deleted session is never recreated by
+    /// a late write from a superseded run.
+    fn read_existing_locked(&self, id: &str) -> Result<SessionFile, String> {
+        self.read_locked(id)?
+            .ok_or_else(|| "the agent session no longer exists".to_string())
     }
 
     fn write_locked(&self, id: &str, file: &SessionFile) -> Result<(), String> {
@@ -283,7 +268,11 @@ impl ConversationMemory for FileMemory {
         Box::pin(async move {
             let id = conversation_id.as_str();
             let _guard = self.lock();
-            let mut file = self.read_or_create_locked(id).map_err(to_memory)?;
+            // A session deleted mid-run is gone for good: drop the late append instead
+            // of resurrecting its file.
+            let Some(mut file) = self.read_locked(id).map_err(to_memory)? else {
+                return Ok(());
+            };
             if file.meta.title.is_empty() {
                 if let Some(title) = title_from_messages(&messages) {
                     file.meta.title = title;

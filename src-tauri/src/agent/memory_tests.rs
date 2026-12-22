@@ -116,3 +116,24 @@ fn a_bad_session_id_is_rejected_and_delete_is_clean() {
     assert!(memory.list_sessions().expect("list").is_empty());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn a_deleted_session_is_not_resurrected_by_late_writes() {
+    let dir = temp_dir();
+    let memory = FileMemory::at(&dir);
+    let session = memory.ensure_session("gone-1").expect("ensure");
+    let conversation = ConversationId::new(session.id.clone());
+    memory.delete_session(&session.id).expect("delete");
+
+    // A run that was in flight when the session was deleted must not recreate it.
+    run(memory.append(&conversation, vec![Message::user("late")])).expect("append is a no-op");
+    assert!(memory
+        .add_usage(&session.id, &AgentUsage::default())
+        .is_err());
+    assert!(memory
+        .set_project(&session.id, Some("Bird call"), None)
+        .is_err());
+    assert!(memory.list_sessions().expect("list").is_empty());
+    assert!(run(memory.load(&conversation)).expect("load").is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}

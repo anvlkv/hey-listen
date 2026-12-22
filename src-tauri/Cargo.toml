@@ -78,7 +78,7 @@ crate-type = ["rlib"]
 test-support = []
 # E2E build only: the embedded WebDriver server (`tauri-plugin-wdio-webdriver`), IPC
 # mocking (`tauri-plugin-wdio`), and Rig's scripted mock completion model
-# (`rig/test-utils`, driven by the `e2e-mock` sentinel in `agent/model.rs`). Never in a
+# (`rig/test-utils`, driven by the `e2e-mock` sentinel in `agent/model_mock.rs`). Never in a
 # shipped build — `npm run build:e2e` passes this feature together with
 # `tauri.e2e.conf.json`, whose inline capability enables the plugins.
 e2e = ["dep:tauri-plugin-wdio", "dep:tauri-plugin-wdio-webdriver", "rig/test-utils"]

@@ -9,6 +9,7 @@
 //! project and backend are added to the builder, so ineligible tools cost no tokens.
 
 use std::collections::HashMap;
+use std::path::PathBuf;
 use std::sync::Arc;
 
 use rig::message::ToolName;
@@ -103,12 +104,16 @@ impl ToolGate {
 }
 
 /// Build the dynamic tools for one run.
+///
+/// Every eligible MCP catalog tool is one shim; when the bundled skills directory is
+/// available the agent-only `read_skill` tool is added for on-demand skill docs.
 pub fn build(
     gate: ToolGate,
     dispatch: Arc<dyn ToolDispatch>,
     backend: Backend,
     target: Option<String>,
     sandbox: Sandbox,
+    skills: Option<PathBuf>,
 ) -> Vec<DynamicTool> {
     let catalog = catalog_by_id();
     let mut built = Vec::new();
@@ -137,6 +142,9 @@ pub fn build(
                 Box::pin(async move { shim.run(args) })
             },
         ));
+    }
+    if let Some(root) = skills {
+        built.push(super::skills::tool(root));
     }
     built
 }
@@ -306,6 +314,7 @@ mod tests {
             Backend::LiveVisible,
             Some("main".to_string()),
             Sandbox::default(),
+            None,
         );
         let names = names(&built);
         assert!(names.iter().any(|name| name == "get_state"));
@@ -313,10 +322,31 @@ mod tests {
         assert!(!names.iter().any(|name| name == "run_analysis"));
         assert!(!names.iter().any(|name| name == "set_theme"));
         assert!(!names.iter().any(|name| name == "start_capture"));
+        assert!(!names.iter().any(|name| name == "read_skill"));
         // Every built tool came from the catalog.
         let catalog = catalog_by_id();
         for name in &names {
             assert!(catalog.contains_key(name), "{name}");
         }
+    }
+
+    #[test]
+    fn the_skill_reader_is_added_when_the_bundled_skills_exist() {
+        let gate = ToolGate {
+            has_source: false,
+            live_visible: false,
+        };
+        let built = build(
+            gate,
+            Arc::new(FakeDispatch),
+            Backend::SilentLive,
+            None,
+            Sandbox::default(),
+            Some(PathBuf::from("/tmp/hey-listen-skills")),
+        );
+        assert!(
+            names(&built).iter().any(|name| name == "read_skill"),
+            "read_skill should be offered"
+        );
     }
 }

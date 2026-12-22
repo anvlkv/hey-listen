@@ -43,7 +43,7 @@ serialize_error_as_string!(SkillsError);
 ///
 /// Prefers the bundled resource (`$RESOURCE/_up_/.agents/skills`), and in a debug
 /// build falls back to the checkout's `.agents/skills` when no bundle is staged.
-fn bundled_skills_dir<R: Runtime>(app: &AppHandle<R>) -> Option<PathBuf> {
+pub(crate) fn bundled_skills_dir<R: Runtime>(app: &AppHandle<R>) -> Option<PathBuf> {
     if let Ok(resources) = app.path().resource_dir() {
         let bundled = resources.join("_up_").join(".agents").join("skills");
         if bundled.is_dir() {

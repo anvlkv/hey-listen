@@ -122,6 +122,7 @@ impl Harness {
             self.sandbox.clone(),
             self.store.clone(),
             None,
+            None,
         )
     }
 

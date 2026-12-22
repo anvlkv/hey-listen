@@ -83,12 +83,14 @@ Analysis graphs and Rhai: an analysis graph composes analyzers, `rhai` code node
 {workspace_rule}
 
 Token discipline: the context snapshot is compact; ask for detail with the specific tool
-that owns it (`get_analyzer`, `get_state`, `get_graph`, `list_annotations`) instead of
-repeating whole tool results in your answer. Keep the active model ({model}) focused on the
-user's request.
+that owns it (`get_analyzer`, `get_state`, `get_graph`, `list_annotations`, `read_skill`)
+instead of repeating whole tool results in your answer. Keep the active model ({model})
+focused on the user's request.
 
-These instructions and the tool schemas are the app's audio-analysis skill guidance; no
-external files are needed to use them."#
+Bundled skills: `read_skill` reads the full `audio-analysis` and `rhai` skill documents on
+demand (`read_skill {{ skill: "audio-analysis" | "rhai", file? }}` — default `SKILL.md`,
+which indexes the skill's other files). Call it when you need the complete analyzer
+catalog, graph conventions or the full Rhai contract instead of guessing."#
     )
 }
 
@@ -115,6 +117,7 @@ mod tests {
             "list_analyzers",
             "summaryOnly",
             "run_analysis_graph",
+            "read_skill",
             "rhai",
             "rhai-sci",
             "/tmp/agent-workspace",

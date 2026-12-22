@@ -78,8 +78,12 @@ pub fn agent_list_sessions(app: AppHandle) -> Result<Vec<AgentSession>, String> 
 }
 
 /// Remove one session and its conversation history.
+///
+/// An active run for the session is cancelled first, and the store ignores late writes
+/// from it, so an in-flight turn cannot restore the deleted session.
 #[tauri::command]
 pub fn agent_delete_session(app: AppHandle, session_id: String) -> Result<(), String> {
+    app.state::<AgentController>().cancel(&session_id);
     app.state::<FileMemory>().delete_session(&session_id)
 }
 

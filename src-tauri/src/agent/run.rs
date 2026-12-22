@@ -107,20 +107,23 @@ fn spawn_run(
     let store = (*app.state::<FileMemory>()).clone();
     store.ensure_session(&session_id)?;
     let (cancel_tx, cancel_rx) = oneshot::channel();
-    app.state::<AgentController>()
+    let run_id = app
+        .state::<AgentController>()
         .begin(&session_id, cancel_tx)?;
     tauri::async_runtime::spawn(async move {
         run_session(
-            app, session_id, message, cancel_rx, store, options, result_tx,
+            app, session_id, run_id, message, cancel_rx, store, options, result_tx,
         )
         .await;
     });
     Ok(())
 }
 
+#[allow(clippy::too_many_arguments)]
 async fn run_session(
     app: AppHandle,
     session_id: String,
+    run_id: u64,
     message: String,
     cancel_rx: oneshot::Receiver<()>,
     store: FileMemory,
@@ -146,7 +149,7 @@ async fn run_session(
                 cancelled,
             } = &event
             {
-                app.state::<AgentController>().finish(&session_id);
+                app.state::<AgentController>().finish(run_id);
                 collected = Some(Ok(RunOutcome {
                     output: output.clone(),
                     usage: *usage,
@@ -158,7 +161,7 @@ async fn run_session(
     )
     .await;
     if let Err(message) = outcome {
-        app.state::<AgentController>().finish(&session_id);
+        app.state::<AgentController>().finish(run_id);
         emit(
             &app,
             &session_id,
@@ -169,7 +172,7 @@ async fn run_session(
         );
         collected = Some(Err(message));
     }
-    app.state::<AgentController>().finish(&session_id);
+    app.state::<AgentController>().finish(run_id);
     if let (Some(tx), Some(outcome)) = (result_tx, collected) {
         let _ = tx.send(outcome);
     }
@@ -212,6 +215,7 @@ async fn execute<F: FnMut(AgentEventKind)>(
     let sandbox = Sandbox::new(workspace)?;
     let preamble = prompt::preamble(&config, sandbox.root());
     let thinking = model::reasoning_for(&config);
+    let skills = crate::commands::skills::bundled_skills_dir(app);
     let agent = build_agent(
         model,
         preamble,
@@ -222,6 +226,7 @@ async fn execute<F: FnMut(AgentEventKind)>(
         sandbox,
         store.clone(),
         thinking,
+        skills,
     );
     let stream = agent
         .prompt(message)
@@ -245,9 +250,10 @@ pub(crate) fn build_agent<M: Into<DynModel<Completion>>>(
     sandbox: Sandbox,
     memory: FileMemory,
     reasoning: Option<Reasoning>,
+    skills: Option<std::path::PathBuf>,
 ) -> Agent {
     let hook_target = target.clone();
-    let dynamic_tools = tools::build(gate, dispatch.clone(), backend, target, sandbox);
+    let dynamic_tools = tools::build(gate, dispatch.clone(), backend, target, sandbox, skills);
     let mut builder = AgentBuilder::new(model)
         .name("hey-listen")
         .description("Hey Listen's built-in audio-analysis agent")

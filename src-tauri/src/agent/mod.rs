@@ -19,12 +19,15 @@ pub mod events;
 pub mod host;
 pub mod memory;
 pub mod model;
+#[cfg(feature = "e2e")]
+pub mod model_mock;
 pub mod models;
 pub mod prompt;
 pub mod provider;
 pub mod run;
 pub mod sandbox;
 pub mod secrets;
+pub mod skills;
 pub mod thinking;
 pub mod tools;
 pub mod transcript;

@@ -2,7 +2,7 @@
  * V. Built-in agent end-to-end (M49 follow-up) — the real Chat/History UI and Rust agent
  * loop over the E2E-only `e2e-mock` sentinel provider (no API key, no network).
  *
- * `src-tauri/src/agent/model.rs` serves the sentinel model ids only under the `e2e`
+ * `src-tauri/src/agent/model_mock.rs` serves the sentinel model ids only under the `e2e`
  * Cargo feature: `e2e-mock` streams reasoning, a `get_state` call, a data-carrying
  * `run_analysis` (spectralCentroid, on the current window) call, then a final answer with
  * usage, while `e2e-mock-error` streams a provider error. The spec drives the real UI + loop, checks
