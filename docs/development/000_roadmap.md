@@ -307,31 +307,33 @@ Manual chapter `016_agent.md` (all locales), updated chapters for the reworked M
 surface, skill `mcp.md` co-op entry, localised UI + landing copy via the incremental
 i18n scripts.
 
-## M50 — Reference-suite extensions and discrepancy chase-down (planned)
+## M50 — Reference-suite extensions and discrepancy chase-down ✅
 Windowed reference analyses, a known-pulse/time-grid suite, conditioning/resampling/spatial
 coverage, perception benchmarks, and a golden-driven E2E mirror with timeline consistency
 (design note `012_reference-discrepancies.md`).
 
-### M50.A — Harness prerequisites (planned)
-Windowed generated analyses, independent window-slice reference, unique analysis ids,
-filter option, time-grid checks, and dependency/version plumbing.
+### M50.A — Harness prerequisites ✅
+Windowed generated analyses, independent half-open window-slice reference, unique analysis
+ids, filter option, time-grid check kinds, and dependency/version plumbing.
 
-### M50.B — Known-pulse and time-grid suite (planned)
+### M50.B — Known-pulse and time-grid suite ✅
 Single-sample pulse fixtures across offsets, windows, hop/FFT, and resampling; timestamp
-localisation and shift invariance for every analyzer family.
+localisation and shift invariance for every analyzer family; findings F-2…F-7 recorded.
 
-### M50.C — Conditioning and spatial-exception suite (planned)
+### M50.C — Conditioning and spatial-exception suite ✅
 Filter graphs, channel selection/downmix, SciPy resampler cross-check, and the spatial
 duplicate-path exception.
 
-### M50.D — Perception benchmarks (planned)
-Pinned phonometry/MoSQITo references, calibration fixtures, model-benchmark tier and
-recorded calibration findings.
+### M50.D — Perception benchmarks ✅
+Pinned phonometry/MoSQITo references, calibration fixtures, the `benchmark` tier for the
+perception analyzers, and recorded findings F-8…F-14.
 
-### M50.E — E2E correctness mirror (planned)
+### M50.E — E2E correctness mirror ✅
 Golden-loaded UI checks, captured request assertions, timeline consistency, window/
-resample/spatial/perception cases, and negative controls.
+resample/spatial/perception cases, and negative controls in
+`e2e/specs/e-correctness.spec.ts`.
 
-### M50.F — Docs, findings, landing, CI (planned)
-Structured findings, updated reference design note, landing accuracy data, and golden
+### M50.F — Docs, findings, landing, CI ✅
+Structured findings F-2…F-14 (all xfailed), updated reference design note and README, a
+landing accuracy page listing the open findings and `benchmark` tier, and CI golden-group
 regeneration gates.

@@ -7,8 +7,10 @@ committed as `golden/*.json`, and the comparison harness runs the real engine th
 
 ```bash
 # Regenerate the manifest and golden data (committed; CI diff-checks them).
+# The perception references live in the `golden` dependency group (Python >=3.12):
+#   uv sync --directory tests/reference --group golden --group dev
 uv run --directory tests/reference python -m generators.build
-uv run --directory tests/reference python -m generators.golden
+uv run --directory tests/reference --group golden python -m generators.golden
 
 # Run the suite (the CLI path can be overridden with HEY_LISTEN_CLI).
 uv run --directory tests/reference pytest

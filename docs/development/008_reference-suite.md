@@ -340,15 +340,34 @@ spectrum/masker model (F-13), and tonality's main-lobe prominence off-by-one on
 transient/noise frames (F-14). Every mismatch stays xfailed with the independent expected
 value; no tolerance was tuned from engine output and no engine numerics were changed.
 
+## E2E correctness mirror (M50.E)
+
+`e2e/specs/e-correctness.spec.ts` applies the same committed golden expectations and
+manifest fixtures to the desktop UI, so frontend corruption of a request, readout or time
+axis fails loudly. `e2e/support/correctness.ts` and `e2e/support/goldenChecks.ts` evaluate
+golden checks against UI-visible values; `e2e/support/golden.ts` and
+`e2e/support/fixtures.ts` read `tests/reference/manifest.json` and the committed golden
+JSON rather than restating parameters or constants. The spec asserts the captured
+`run_analysis` request (window, shared params, options, filter revision), compares readout
+cards and series-chart positions against golden, checks timeline consistency (displayed
+window and known-pulse absolute time agree with the request and result), covers
+conditioning, resampling, the spatial channel exemption and perception calibration, and
+includes negative controls proving a broken golden or shifted request fails. The suite is
+run by the CI E2E job; the milestone's local validation covered its typecheck and static
+gates only.
+
 ## M47.D — CI wiring
 
 - A `tests/reference/` Python environment pinned with `uv` (`pyproject.toml` + `uv.lock`); CI
-  installs it with `uv` under `actions/setup-python`.
+  installs it with `uv` under `actions/setup-python` on Python 3.12 (the `requires-python`
+  floor of `pyproject.toml`).
 - A new `pytest` job in `ci.yml`, gated on `code` like the `rust` job, running the
   harness against a release-built `hey-listen-cli`.
 - A `maid:reference` alias (and a `reference` script) so the suite runs locally with the
   same command; regeneration (`tests/reference/generators` + golden) is checked in CI with
-  `git diff --exit-code` on `tests/reference/golden/`, exactly like `src/bindings/`.
+  `git diff --exit-code` on `tests/reference/golden/`, exactly like `src/bindings/`. The
+  golden-regeneration steps sync and run with `--group golden`; the normal `pytest` step
+  uses only the base/dev dependencies and never imports phonometry or MoSQITo.
 
 ## User-supplied recordings
 
@@ -365,8 +384,10 @@ The published landing exposes this suite as an **Accuracy** page: a table built 
 `npm run build:landing` from `src-tauri/src/audio/analyzers/id.rs` (the live analyzer ids),
 `harness/tiers.py` (the tier sets), `manifest.json` (the fixtures and the `references`
 labels `generators/spec.py` emits, naming what each tiered analyzer is checked against)
-and `golden/*.json` (check counts), with `FINDINGS.md` for known discrepancies. Nothing is
-restated by hand, so the page tracks the committed suite and the release version.
+and `golden/*.json` (check counts), with the open findings parsed from `FINDINGS.md`
+(`## Resolved` is excluded) and attached to each named analyzer. Nothing is restated by
+hand, so the page tracks the committed suite and the release version; the `benchmark` tier
+is shown as a model benchmark, never as conformance.
 
 ## Validation
 

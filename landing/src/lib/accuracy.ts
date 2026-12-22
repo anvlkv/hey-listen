@@ -34,7 +34,8 @@ export interface AnalyzerRow {
 export interface Finding {
   id: string;
   title: string;
-  tool: string;
+  /** Analyzer ids named in the finding's `Analyzer` / `Also affects` rows. */
+  tools: string[];
 }
 
 export interface AccuracyReport {
@@ -117,18 +118,33 @@ function parseTierSet(source: string, name: string): Set<string> {
   return ids;
 }
 
-/** Parse the `## F-N — …` sections of `FINDINGS.md` into findings. */
+/**
+ * Parse the open findings from `FINDINGS.md`.
+ *
+ * Only the `## Open` section is published (`## Resolved` stays in the file for the
+ * record). Each `### F-N — …` heading carries an `Analyzer` row — and, for findings
+ * that reach further, an `Also affects` row — naming one or more analyzer ids in
+ * backticks; the caller filters non-id tokens against the live inventory.
+ */
 function readFindings(): Finding[] {
   const source = readRepoFile("tests/reference/FINDINGS.md");
+  const open = source
+    .split(/^##\s+/m)
+    .slice(1)
+    .find((section) => section.split(/\r?\n/, 1)[0].trim() === "Open");
+  if (open === undefined) throw new Error("accuracy: FINDINGS.md has no '## Open' section");
   const findings: Finding[] = [];
-  for (const section of source.split(/^##\s+/m).slice(1)) {
+  for (const section of open.split(/^###\s+/m).slice(1)) {
     const heading = /^(F-\d+)\s*[—-]\s*(.+)$/m.exec(section);
     if (!heading) continue;
-    const tool = /\|\s*Analyzer\s*\|\s*`([^`]+)`\s*\|/.exec(section)?.[1] ?? "";
+    const tools = new Set<string>();
+    for (const row of section.matchAll(/^\|\s*(?:Analyzer|Also affects)\s*\|\s*(.*?)\s*\|\s*$/gm)) {
+      for (const code of row[1].matchAll(/`([^`]+)`/g)) tools.add(code[1]);
+    }
     findings.push({
       id: heading[1],
       title: heading[2].replace(/`/g, "").trim(),
-      tool,
+      tools: [...tools],
     });
   }
   return findings;
@@ -263,10 +279,12 @@ export function readAccuracy(): AccuracyReport {
   const findings = readFindings();
   const findingsByTool = new Map<string, string[]>();
   for (const finding of findings) {
-    if (!finding.tool) continue;
-    const list = findingsByTool.get(finding.tool) ?? [];
-    list.push(finding.id);
-    findingsByTool.set(finding.tool, list);
+    for (const tool of finding.tools) {
+      if (!known.has(tool)) continue;
+      const list = findingsByTool.get(tool) ?? [];
+      if (!list.includes(finding.id)) list.push(finding.id);
+      findingsByTool.set(tool, list);
+    }
   }
 
   const analyzers: AnalyzerRow[] = analyzerIds.map((id) => {

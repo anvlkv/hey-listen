@@ -7,6 +7,8 @@
  * formatting/unit change is caught here.
  */
 
+import { mean, percentile, present } from "../../../src/lib/percentiles.ts";
+
 /** Assert a displayed readout string exactly equals the independently formatted value. */
 export function expectReadout(actual: string | null, expected: string, label: string): void {
   if (actual == null) throw new Error(`${label}: readout is absent (expected "${expected}")`);
@@ -16,31 +18,16 @@ export function expectReadout(actual: string | null, expected: string, label: st
 }
 
 /** Finite numeric values of a result track (nulls/gaps and non-finite values dropped). */
-export function finiteValues(values: readonly (number | null)[]): number[] {
-  return values.filter((value): value is number => value != null && Number.isFinite(value));
-}
-
-/** Arithmetic mean of a sample, 0 for an empty one (the documented display rule). */
-export function meanOf(values: readonly number[]): number {
-  if (values.length === 0) return 0;
-  return values.reduce((total, value) => total + value, 0) / values.length;
-}
+export const finiteValues = present;
 
 /**
- * Linearly interpolated percentile (0…1) of a sample, matching the documented
- * `lib/percentiles.ts` convention so a loudness readout can be checked against the
- * payload even when the reference model value is an open finding (F-8/F-9).
+ * Arithmetic mean and linearly interpolated percentile (0…1) of a sample, using
+ * the documented `lib/percentiles.ts` convention so a loudness readout can be
+ * checked against the payload even when the reference model value is an open
+ * finding (F-8/F-9).
  */
-export function percentileOf(values: readonly number[], p: number): number {
-  if (values.length === 0) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  if (sorted.length === 1) return sorted[0];
-  const rank = Math.min(1, Math.max(0, p)) * (sorted.length - 1);
-  const lo = Math.floor(rank);
-  const hi = Math.ceil(rank);
-  if (lo === hi) return sorted[lo];
-  return sorted[lo] + (sorted[hi] - sorted[lo]) * (rank - lo);
-}
+export const meanOf = mean;
+export const percentileOf = percentile;
 
 /** The conventional sone → phon curve the loudness view uses. */
 export function phonOfSone(sone: number): number {

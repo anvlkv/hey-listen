@@ -27,11 +27,13 @@ every later suite consumes its windowed analyses and checks.
 
 ## Status
 
-M50.A (harness prerequisites), M50.B (known-pulse and time-grid suite), M50.C
-(conditioning and spatial-exception suite), M50.D (perception analyzers against
-phonometry/MoSQITo, calibration and the `benchmark` tier) and M50.E (E2E correctness
-mirror: golden-loaded UI checks, captured requests, timeline consistency and negative
-controls) are implemented. M50.F is still planned.
+M50.A–M50.F are implemented: harness prerequisites, known-pulse/time-grid suite,
+conditioning/spatial-exception suite, perception benchmarks, E2E correctness mirror, and
+docs/findings/landing/CI. Findings F-2…F-14 are recorded in `tests/reference/FINDINGS.md`
+and each linked test is xfailed via `harness/findings.py`; engine numeric fixes are out of
+scope (M50 characterises and records discrepancies). M50.E's desktop E2E runtime was not
+executed in this milestone's local validation environment (no release binary was built);
+its typecheck and static gates pass and the CI E2E job runs the WebdriverIO suite.
 
 ## Guiding rules
 
@@ -423,7 +425,7 @@ Acceptance criteria:
   request, and a known pulse resolves to the same absolute source time in the timeline,
   the chart cursor, and the result.
 - Validation commands: `uv run --directory tests/reference python -m generators.build`,
-  `uv run --directory tests/reference python -m generators.golden`,
+  `uv run --directory tests/reference --group golden python -m generators.golden`,
   `uv run --directory tests/reference pytest`,
   `npm run typecheck`,
   `npm run test:e2e -- --spec e2e/specs/e-correctness.spec.ts`, plus
