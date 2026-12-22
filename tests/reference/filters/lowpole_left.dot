@@ -1,0 +1,8 @@
+digraph {
+    node [shape=record];
+    left [kind="input", channel=0];
+    lp   [kind="lowpole", freq=1000];
+    out  [kind="output"];
+    left -> lp;
+    lp -> out;
+}

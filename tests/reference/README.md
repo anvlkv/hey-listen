@@ -27,11 +27,16 @@ source-seconds `window`, an optional `filter` graph and a unique analysis `id` t
 
 Windowed analyses are sliced independently with the half-open rule
 `ceil(start * sr) .. ceil(end * sr)`; reference times stay in absolute source seconds
-and `windowStart` is checked against `ceil(start * sr) / sr`. A `filter` is a committed
-DOT graph (e.g. `filters/gain_half.dot`), applied by an independent NumPy model before
-the slice, never by the Rust engine. Golden checks use `exactTimes` for zero-tolerance
-time arrays, `matchesPath` for cross-result equality after a rebase, and ordinary
-path/value checks for `windowStart` / `sampleRate` / `hopSize` / `frameSize`.
+and `windowStart` is checked against `ceil(start * sr) / sr`. Conditioning follows the
+declared order **slice → channel selection/filter → resample**: a `filter` is a committed
+DOT graph (`filters/gain_half.dot`, `filters/lowpole_1k.dot`, `filters/stereo_split.dot`,
+`filters/lowpole_left.dot`) applied by an independent NumPy/SciPy model after the slice
+and before resampling, never by the Rust engine. Its `input` nodes select source channels
+(`-1` downmix), `output` nodes map channels, and an analysis `channel` picks an output
+(or averages outputs for `None` / out-of-range); without a filter it selects a source
+channel with out-of-range falling back to the downmix. Golden checks use `exactTimes` for
+zero-tolerance time arrays, `matchesPath` for cross-result equality after a rebase, and
+ordinary path/value checks for `windowStart` / `sampleRate` / `hopSize` / `frameSize`.
 
 M50.B adds deterministic single-sample impulse fixtures (`pulse_*`) and hard-gated AM
 burst fixtures (`pulse_am_70hz`, `pulse_am_4hz`) with aligned, unaligned,
@@ -42,6 +47,19 @@ resampling against `scipy.signal.resample_poly`, and a coverage ratchet requirin
 known-pulse/burst case for every live analyzer id. `generators/ref/timegrid.py` holds
 the shared half-open window and resampling-reference helpers. Findings are recorded in
 `FINDINGS.md` and xfailed via `harness/findings.py` in both golden and time-grid tests.
+
+M50.C adds the conditioning, channel-selection and spatial-exception suite:
+deterministic stereo fixtures (`stereo_tones`, `stereo_unequal`, `stereo_antiphase`,
+`pulse_stereo_unequal`, `pulse_stereo_antiphase`), filtered manifest analyses and golden
+checks for `levels`/`waveform`/`frameRms`/`spectrum`/`spectralCentroid`, and
+`tests/test_conditioning.py`, `tests/test_channel_selection.py` and
+`tests/test_spatial_exception.py`. They verify gain and one-pole responses analytically,
+slice/filter/resample order, channel selection and out-of-range downmix fallback,
+multi-output filter selection/averaging, the spatial pre-channel-selection exception and
+its duplicated per-channel path on dual-mono signals, filtered/resampled `spatial` at
+zero and non-zero windows with exact frame times against the known L/R delay, and mono
+rejection in the CLI path. `generators/ref/conditioning.py` holds the independent graph
+interpreter and one-pole model.
 
 `pyproject.toml` requires Python >=3.12; the heavy perception references used only to
 regenerate golden data (`phonometry`, `mosqito`) live in the `golden` dependency group:

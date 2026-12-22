@@ -243,14 +243,16 @@ def impulse(spec: dict) -> np.ndarray:
     if channels == 2:
         left = np.zeros(frames, dtype=np.float64)
         right = np.zeros(frames, dtype=np.float64)
+        left_amplitude = float(spec.get("leftAmplitude", amplitude))
+        right_amplitude = float(spec.get("rightAmplitude", amplitude))
         for sample in spec.get("leftSamples", []):
             index = int(sample)
             if 0 <= index < frames:
-                left[index] += amplitude
+                left[index] += left_amplitude
         for sample in spec.get("rightSamples", []):
             index = int(sample)
             if 0 <= index < frames:
-                right[index] += amplitude
+                right[index] += right_amplitude
         return np.stack([left, right], axis=1)
     raise ValueError(f"impulse supports 1 or 2 channels, got {channels}")
 
@@ -287,6 +289,21 @@ def stereo_pair(spec: dict) -> np.ndarray:
     return np.stack([left, right], axis=1)
 
 
+def stereo_channels(spec: dict) -> np.ndarray:
+    """Independent per-channel tones (different frequency / amplitude / phase)."""
+    sr = int(spec["sampleRate"])
+    t = _time(sr, float(spec["duration"]))
+    sides = []
+    for side in ("left", "right"):
+        frequency = float(spec[f"{side}FrequencyHz"])
+        amplitude = float(spec[f"{side}Amplitude"])
+        phase = float(spec.get(f"{side}PhaseRad", 0.0))
+        sides.append(amplitude * np.sin(2.0 * np.pi * frequency * t + phase))
+    if spec.get("rightInvert"):
+        sides[1] = -sides[0]
+    return np.stack(sides, axis=1)
+
+
 GENERATORS = {
     "pure_sine": pure_sine,
     "constant": constant,
@@ -301,6 +318,7 @@ GENERATORS = {
     "click_track": click_track,
     "bass_click_track": bass_click_track,
     "stereo_pair": stereo_pair,
+    "stereo_channels": stereo_channels,
     "impulse": impulse,
     "am_burst": am_burst,
 }

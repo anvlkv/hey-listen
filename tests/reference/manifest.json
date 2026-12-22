@@ -385,6 +385,133 @@
           },
           "options": {},
           "filter": "filters/gain_half.dot"
+        },
+        {
+          "id": "levels_lowpole",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/lowpole_1k.dot"
+        },
+        {
+          "id": "waveform_lowpole",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/lowpole_1k.dot"
+        },
+        {
+          "id": "frameRms_lowpole",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/lowpole_1k.dot"
+        },
+        {
+          "id": "spectrum_lowpole",
+          "tool": "spectrum",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/lowpole_1k.dot"
+        },
+        {
+          "id": "spectralCentroid_lowpole",
+          "tool": "spectralCentroid",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/lowpole_1k.dot"
+        },
+        {
+          "id": "levels_lowpole_window",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          },
+          "filter": "filters/lowpole_1k.dot"
+        },
+        {
+          "id": "frameRms_lowpole_window",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          },
+          "filter": "filters/lowpole_1k.dot"
         }
       ],
       "kind": "generated",
@@ -2727,6 +2854,64 @@
             "freqMaxHz": 0.0
           },
           "options": {}
+        },
+        {
+          "id": "spatial_window",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          }
+        },
+        {
+          "id": "spatial_gain_half",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/gain_half.dot"
+        },
+        {
+          "id": "spatial_lowpole_window",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          },
+          "filter": "filters/lowpole_1k.dot"
         }
       ],
       "kind": "generated",
@@ -2761,6 +2946,40 @@
             "freqMaxHz": 0.0
           },
           "options": {}
+        },
+        {
+          "id": "spatial_gain_half",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/gain_half.dot"
+        },
+        {
+          "id": "spatial_lowpole",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/lowpole_1k.dot"
         }
       ],
       "kind": "generated",
@@ -3499,6 +3718,860 @@
       ],
       "kind": "generated",
       "file": "fixtures/pulse_am_4hz.wav"
+    },
+    {
+      "name": "stereo_tones",
+      "generator": "stereo_channels",
+      "sampleRate": 48000,
+      "channels": 2,
+      "duration": 1.0,
+      "parameters": {
+        "leftFrequencyHz": 440.0,
+        "leftAmplitude": 0.4,
+        "leftPhaseRad": 0.0,
+        "rightFrequencyHz": 660.0,
+        "rightAmplitude": 0.4,
+        "rightPhaseRad": 0.0
+      },
+      "analyses": [
+        {
+          "id": "levels",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_ch0",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_ch1",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 1,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_ch9",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 9,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "waveform_ch0",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "waveform_ch1",
+          "tool": "waveform",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 1,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms_ch0",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "frameRms_ch1",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 1,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectrum_ch0",
+          "tool": "spectrum",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spectrum_ch1",
+          "tool": "spectrum",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 1,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_gain_half",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/gain_half.dot"
+        },
+        {
+          "id": "levels_gain_half_ch0",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/gain_half.dot"
+        },
+        {
+          "id": "levels_split_o0",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/stereo_split.dot"
+        },
+        {
+          "id": "levels_split_o1",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 1,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/stereo_split.dot"
+        },
+        {
+          "id": "levels_split_o2",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 2,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/stereo_split.dot"
+        },
+        {
+          "id": "levels_split_avg",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/stereo_split.dot"
+        },
+        {
+          "id": "levels_split_o9",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 9,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/stereo_split.dot"
+        },
+        {
+          "id": "frameRms_split_o0",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/stereo_split.dot"
+        },
+        {
+          "id": "frameRms_split_o1",
+          "tool": "frameRms",
+          "tier": "cross-check",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 1,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/stereo_split.dot"
+        },
+        {
+          "id": "spectrum_split_o0",
+          "tool": "spectrum",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/stereo_split.dot"
+        },
+        {
+          "id": "spectrum_split_o1",
+          "tool": "spectrum",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 1,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/stereo_split.dot"
+        },
+        {
+          "id": "spatial",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spatial_ch0",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spatial_ch9",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 9,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/stereo_tones.wav"
+    },
+    {
+      "name": "stereo_unequal",
+      "generator": "stereo_channels",
+      "sampleRate": 48000,
+      "channels": 2,
+      "duration": 1.0,
+      "parameters": {
+        "leftFrequencyHz": 440.0,
+        "leftAmplitude": 0.4,
+        "leftPhaseRad": 0.0,
+        "rightFrequencyHz": 440.0,
+        "rightAmplitude": 0.2,
+        "rightPhaseRad": 0.0
+      },
+      "analyses": [
+        {
+          "id": "spatial",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spatial_ch0",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spatial_gain_half",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/gain_half.dot"
+        },
+        {
+          "id": "spatial_split",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/stereo_split.dot"
+        },
+        {
+          "id": "spatial_lowpole",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/lowpole_1k.dot"
+        },
+        {
+          "id": "spatial_lowpole_window",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          },
+          "filter": "filters/lowpole_1k.dot"
+        },
+        {
+          "id": "levels",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_ch0",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_ch1",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 1,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/stereo_unequal.wav"
+    },
+    {
+      "name": "stereo_antiphase",
+      "generator": "stereo_channels",
+      "sampleRate": 48000,
+      "channels": 2,
+      "duration": 1.0,
+      "parameters": {
+        "leftFrequencyHz": 440.0,
+        "leftAmplitude": 0.4,
+        "leftPhaseRad": 0.0,
+        "rightFrequencyHz": 440.0,
+        "rightAmplitude": 0.4,
+        "rightPhaseRad": 0.0,
+        "rightInvert": true
+      },
+      "analyses": [
+        {
+          "id": "spatial",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spatial_gain_half",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/gain_half.dot"
+        },
+        {
+          "id": "levels",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_ch0",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 0,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "levels_ch1",
+          "tool": "levels",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": 1,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/stereo_antiphase.wav"
+    },
+    {
+      "name": "pulse_stereo_unequal",
+      "generator": "impulse",
+      "sampleRate": 48000,
+      "channels": 2,
+      "duration": 1.0,
+      "parameters": {
+        "leftSamples": [
+          24000
+        ],
+        "rightSamples": [
+          24000
+        ],
+        "amplitude": 0.8,
+        "leftAmplitude": 0.8,
+        "rightAmplitude": 0.4
+      },
+      "analyses": [
+        {
+          "id": "spatial",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spatial_gain_half",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/gain_half.dot"
+        },
+        {
+          "id": "spatial_lowpole",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/lowpole_1k.dot"
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_stereo_unequal.wav"
+    },
+    {
+      "name": "pulse_stereo_antiphase",
+      "generator": "impulse",
+      "sampleRate": 48000,
+      "channels": 2,
+      "duration": 1.0,
+      "parameters": {
+        "leftSamples": [
+          24000
+        ],
+        "rightSamples": [
+          24000
+        ],
+        "amplitude": 0.8,
+        "leftAmplitude": 0.8,
+        "rightAmplitude": -0.8
+      },
+      "analyses": [
+        {
+          "id": "spatial",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {}
+        },
+        {
+          "id": "spatial_gain_half",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "filter": "filters/gain_half.dot"
+        },
+        {
+          "id": "spatial_window",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          }
+        },
+        {
+          "id": "spatial_lowpole_window",
+          "tool": "spatial",
+          "tier": "exact",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {},
+          "window": {
+            "start": 0.25,
+            "end": 0.75
+          },
+          "filter": "filters/lowpole_1k.dot"
+        }
+      ],
+      "kind": "generated",
+      "file": "fixtures/pulse_stereo_antiphase.wav"
     },
     {
       "name": "recording_bird",

@@ -69,6 +69,12 @@ HARMONIC_PARTIALS = [
 
 QUIET_AMPLITUDE = 10.0 ** (-34.0 / 20.0)
 
+# Committed filter-graph fixtures (one definition each, shared by golden + tests).
+FILTER_GAIN_HALF = "filters/gain_half.dot"
+FILTER_LOWPOLE_1K = "filters/lowpole_1k.dot"
+FILTER_STEREO_SPLIT = "filters/stereo_split.dot"
+FILTER_LOWPOLE_LEFT = "filters/lowpole_left.dot"
+
 # What each tiered analyzer's golden values were independently checked against (M47.B).
 # Exposed in the manifest so the landing can render "checked against" from the same
 # single source; `test_tiers.py` asserts this covers every exact/cross-check analyzer.

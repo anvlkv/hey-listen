@@ -27,8 +27,8 @@ every later suite consumes its windowed analyses and checks.
 
 ## Status
 
-M50.A (harness prerequisites) and M50.B (known-pulse and time-grid suite) implemented.
-M50.C–M50.F are still planned.
+M50.A (harness prerequisites), M50.B (known-pulse and time-grid suite) and M50.C
+(conditioning and spatial-exception suite) implemented. M50.D–M50.F are still planned.
 
 ## Guiding rules
 

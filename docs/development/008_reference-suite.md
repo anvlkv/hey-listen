@@ -173,12 +173,18 @@ example `frameRms`, `spectrogram` `peakTime`, and the rhythm event times).
 `windowStart` must equal the first-sample source time, `ceil(start * sr) / sr`, and is
 asserted wherever the result type carries it.
 
-**Conditioning.** A `filter` is applied to the source before slicing by an independent
-NumPy model in `generators/ref/conditioning.py` (currently a scalar `gain` graph, e.g.
-`filters/gain_half.dot` → multiply by `0.5`), never by calling the Rust engine. An
-unknown graph node fails loudly rather than being guessed. The harness passes
-`--filter <path-or-string>` to the CLI; the CLI echoes the window and shared params but
-not the filter, so envelope validation stays on the echoed params/options/window.
+**Conditioning.** The declared product order is **slice → channel selection/filter →
+resample**: the window is sliced first, then the filter graph reads the source channels
+its `input` nodes name (their `Ch` param, `-1` downmixes), and finally the result is
+resampled. With no filter, the analysis `channel` param selects a source channel (out of
+range falls back to the downmix). A filter graph is modelled independently in NumPy/SciPy
+by `generators/ref/conditioning.py` — `gain` scales, `lowpole` is the standard one-pole
+low-pass `y[n] = (1-a)x[n] + a y[n-1]`, `a = exp(-2π f/sr)` from zero state, `output`
+nodes map channels and an analysis `channel` picks an output (or averages every output
+for `None` / an out-of-range pick) — never by calling the Rust engine. An unknown graph
+node fails loudly rather than being guessed. The harness passes `--filter
+<path-or-string>` to the CLI; the CLI echoes the window and shared params but not the
+filter, so envelope validation stays on the echoed params/options/window.
 
 **Comparison check kinds** (`harness/compare.py`):
 
@@ -245,6 +251,33 @@ slice/`windowStart`, F-3 linear resampler vs `resample_poly`, F-4 pitch voicing/
 convention, F-5 spectral contrast on the AM burst, F-6 modulation frame-span values
 outside the burst, F-7 fluctuation-strength warm-up) and kept as `xfail` in both the
 golden and time-grid tests.
+
+## Conditioning, channel selection and spatial exception (M50.C)
+
+Committed filter-graph fixtures cover the documented node models: `filters/gain_half.dot`
+(gain 0.5, −6.0206 dB), `filters/lowpole_1k.dot` (one-pole low-pass at 1 kHz),
+`filters/stereo_split.dot` (inputs selecting L, R and the downmix into three output
+channels), and `filters/lowpole_left.dot` (channel 0 through the one-pole filter).
+Deterministic stereo fixtures add per-channel content (`stereo_tones`: L 440 Hz / R
+660 Hz), unequal gain (`stereo_unequal`, `pulse_stereo_unequal`), anti-phase
+(`stereo_antiphase`, `pulse_stereo_antiphase`) and one-sided/shifted impulse pairs.
+Manifest analyses exercise filtered `levels`, `waveform`, `frameRms`, `spectrum` and
+`spectralCentroid`, windowed filtered runs, `channel=0/1` and out-of-range/downmix
+fallbacks, multi-output output selection/averaging, and filtered/windowed `spatial`.
+
+`tests/test_conditioning.py` asserts the analytic gain change, the one-pole impulse and
+magnitude responses, slice-then-filter order, filter-then-resample order (against the
+declared SciPy resampler; the engine's linear resampler is the recorded F-3), and
+unchanged time grids. `tests/test_channel_selection.py` compares `channel=0`, `channel=1`,
+`channel=None` and out-of-range picks against independent NumPy references and verifies
+the documented fallback: the default channel is the downmix, not channel 0, and an
+out-of-range channel behaves like the downmix. `tests/test_spatial_exception.py` verifies
+that `spatial` reads L/R before channel selection (changing `channel` does not change the
+result), checks mid/side/correlation against exact NumPy references on every stereo
+fixture, compares its duplicated per-channel filter/resample path with the normal
+conditioning path on dual-mono signals, checks frame times and the known L/R delay at
+zero/non-zero windows and target rates, and asserts mono rejection in the CLI path. No
+new engine discrepancies were found; F-2…F-7 remain open and xfailed.
 
 ## M47.D — CI wiring
 

@@ -7,7 +7,7 @@ the time-grid expectations can be derived from `parameters` alone.
 
 from __future__ import annotations
 
-from .spec import analysis
+from .spec import FILTER_GAIN_HALF, FILTER_LOWPOLE_1K, analysis
 
 SR = 48000
 ALIGNED = {"start": 0.125, "end": 0.875}
@@ -200,14 +200,29 @@ PULSE_STEREO_SHIFTED = _stereo_impulse_fixture(
     "pulse_stereo_shifted",
     [24000],
     [24480],
-    analyses=[analysis("spatial", "exact")],
+    analyses=[
+        analysis("spatial", "exact"),
+        analysis("spatial", "exact", id="spatial_window", window=MIDDLE),
+        analysis("spatial", "exact", id="spatial_gain_half", filter=FILTER_GAIN_HALF),
+        analysis(
+            "spatial",
+            "exact",
+            id="spatial_lowpole_window",
+            filter=FILTER_LOWPOLE_1K,
+            window=MIDDLE,
+        ),
+    ],
 )
 
 PULSE_STEREO_LEFT = _stereo_impulse_fixture(
     "pulse_stereo_left",
     [24000],
     [],
-    analyses=[analysis("spatial", "exact")],
+    analyses=[
+        analysis("spatial", "exact"),
+        analysis("spatial", "exact", id="spatial_gain_half", filter=FILTER_GAIN_HALF),
+        analysis("spatial", "exact", id="spatial_lowpole", filter=FILTER_LOWPOLE_1K),
+    ],
 )
 
 PULSE_AM_70HZ = _burst_fixture(

@@ -1,0 +1,12 @@
+digraph {
+    node [shape=record];
+    left   [kind="input", channel=0];
+    right  [kind="input", channel=1];
+    mono   [kind="input", channel=-1];
+    out_l  [kind="output", channel=0];
+    out_r  [kind="output", channel=1];
+    out_m  [kind="output", channel=2];
+    left -> out_l;
+    right -> out_r;
+    mono -> out_m;
+}

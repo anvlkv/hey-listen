@@ -13,8 +13,8 @@ from typing import Any
 import numpy as np
 import soundfile as sf
 
-from .conditioning import apply_filter
-from .timegrid import resample_reference
+from .conditioning import apply_graph
+from .timegrid import resample_reference, window_bounds
 
 # Engine constants the reference must match to compare the same definition.
 DB_FLOOR = -120.0
@@ -135,12 +135,19 @@ def _db(value: float) -> float:
 
 
 class Context:
-    """The fixture samples a reference measures, sliced to the analysis window.
+    """The fixture samples a reference measures, sliced and conditioned.
 
     The window rule is the independent half-open source interval: include samples whose
     timestamps satisfy `start <= n / sr < end`, i.e. `first = ceil(start * sr)`,
     `last = ceil(end * sr)` and `raw = raw[first:last]`. That is deliberately not the
     engine's slice rule; a disagreement at a boundary is a finding, not a copy.
+
+    Conditioning follows the declared product order: slice, channel selection/filter
+    graph (the graph's `input` nodes pick the source channel; the analysis `channel`
+    param picks an `output` channel or averages outputs), then resample. Without a
+    filter, `channel` selects a source channel and an out-of-range pick falls back to
+    the downmix. `spatial` reads L/R before channel selection, filters and resamples
+    each side independently, and ignores `channel`.
     """
 
     def __init__(
@@ -156,43 +163,73 @@ class Context:
         self.source_sr = int(fixture["sampleRate"])
         self.sr = self.source_sr
         self.path = root / fixture["file"]
+        self.root = root
         self.window = window
         self.filter = filter
+        self.resample_to = int(resample_to) if resample_to is not None else None
         data, sr = sf.read(str(self.path), dtype="float32", always_2d=True)
-        if int(sr) != self.sr:
-            raise AssertionError(f"{fixture['name']}: sample rate {sr} != {self.sr}")
-        self.sr = int(sr)
-        raw = data.astype(np.float64)
-        if filter:
-            raw = apply_filter(raw, filter, root)
-        self.full_frames = int(raw.shape[0])
-        if window is None:
-            first, last = 0, self.full_frames
-        else:
-            start = float(window.get("start", 0.0))
-            end = float(window["end"]) if window.get("end") is not None else self.full_frames / self.sr
-            first = max(0, min(self.full_frames, math.ceil(start * self.sr)))
-            last = max(0, min(self.full_frames, math.ceil(end * self.sr)))
-            if last < first:
-                last = first
+        if int(sr) != self.source_sr:
+            raise AssertionError(f"{fixture['name']}: sample rate {sr} != {self.source_sr}")
+        self.full_frames = int(data.shape[0])
+        first, last = window_bounds(self.source_sr, self.full_frames, window)
         self.start_sample = first
         self.end_sample = last
-        self.start_time = first / self.sr
-        self.raw = raw[first:last]
-        if resample_to is not None and int(resample_to) != self.sr:
-            self.raw = resample_reference(self.raw, self.sr, int(resample_to))
-            self.sr = int(resample_to)
+        self.start_time = first / self.source_sr
+        # Windowed interleaved source, before conditioning.
+        self.raw = data.astype(np.float64)[first:last]
         self.channels = int(self.raw.shape[1])
+        if self.resample_to is not None and self.resample_to != self.source_sr:
+            self.sr = self.resample_to
+        self._selected_cache: dict[int | None, np.ndarray] = {}
+        self._spatial_cache: tuple[np.ndarray, np.ndarray] | None = None
 
     @property
     def mono(self) -> np.ndarray:
         return self.raw[:, 0] if self.channels == 1 else self.raw.mean(axis=1)
 
+    def _resample(self, samples: np.ndarray) -> np.ndarray:
+        if self.resample_to is None or self.resample_to == self.source_sr:
+            return samples
+        return resample_reference(samples, self.source_sr, self.resample_to)
+
     def selected_mono(self, params: dict) -> np.ndarray:
         channel = params.get("channel")
-        if channel is None or int(channel) >= self.channels:
-            return self.mono
-        return self.raw[:, int(channel)]
+        key = None if channel is None else int(channel)
+        if key in self._selected_cache:
+            return self._selected_cache[key]
+        if self.filter:
+            mono = apply_graph(
+                self.raw, self.filter, self.root, self.source_sr,
+                pick=None if key is None else key,
+            )
+        else:
+            channels = self.channels
+            if key is not None and 0 <= key < channels:
+                mono = self.raw[:, key]
+            elif channels == 1:
+                mono = self.raw[:, 0]
+            else:
+                mono = self.raw.mean(axis=1)
+        mono = self._resample(mono)
+        self._selected_cache[key] = mono
+        return mono
+
+    def spatial_pair(self) -> tuple[np.ndarray, np.ndarray]:
+        """Stereo L/R conditioned the spatial way: filter each side, then resample."""
+        if self.channels < 2:
+            raise ValueError(f"{self.fixture['name']}: spatial requires stereo")
+        if self._spatial_cache is not None:
+            return self._spatial_cache
+        sides = []
+        for channel in (0, 1):
+            side = self.raw[:, channel]
+            if self.filter:
+                side = apply_graph(
+                    side[:, None], self.filter, self.root, self.source_sr, pick=None
+                )
+            sides.append(self._resample(side))
+        self._spatial_cache = (sides[0], sides[1])
+        return self._spatial_cache
 
     def band(self, params: dict) -> tuple[float, float]:
         nyquist = self.sr / 2.0
