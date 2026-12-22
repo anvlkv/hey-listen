@@ -92,7 +92,7 @@
     "@wdio/mocha-framework": "^10.0.1",
     "@wdio/spec-reporter": "^10.0.1",
     "@wdio/tauri-plugin": "^1.5.0",
-    "@wdio/tauri-service": "^1.5.0",
+    "@wdio/tauri-service": "^2.0.0",
     "@wdio/types": "^10.0.1",
     "chrome-launcher": "^1.2.2",
     "eslint": "^10.12.0",
