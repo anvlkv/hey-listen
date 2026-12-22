@@ -44,3 +44,4 @@ logs/
 *.log
 .env
 scripts/i18n/__pycache__/
+.playwright-mcp/
