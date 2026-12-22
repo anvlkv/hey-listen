@@ -261,7 +261,7 @@ WebdriverIO spec `tests/e2e/specs/s5-analysis-graph.spec.ts` across the changed 
 ### M48.N — Docs + tutorial ✅
 Manual chapters `014_analysis-graphs.md` and `015_advanced_analysis.md`, their films, and agent docs.
 
-## M49 — Built-in agent (Rig) + reworked MCP surface
+## M49 — Built-in agent (Rig) + reworked MCP surface ✅
 An in-process Rig agent loop, a superoptimized tool surface, and Off / MCP / Agent ([design](011_built-in-agent.md)).
 
 ### M49.A — Reworked tool catalog ✅
