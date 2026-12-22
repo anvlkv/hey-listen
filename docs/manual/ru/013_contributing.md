@@ -1,7 +1,7 @@
 ---
 slug: 013-contributing
 locale: ru
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -59,7 +59,7 @@ status: machine-translated
 | Тип границы (IPC / проект) | `cargo test` — он преобразуется в `src/bindings/`; зафиксируйте результат |
 | Только интерфейс пользователя, верстка или CSS | `npm run dev`, затем `http://localhost:1420/preview.html` |
 | Стартовая страница, справочные страницы, план развития, благодарности | `npm run check:landing`; `npm run build:landing` |
-| Поведение, видимое на всех этапах (E2E) | `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts` |
+| Поведение, видимое на всех этапах (E2E) | `npm run test:e2e -- --spec tests/tests/e2e/specs/<file>.spec.ts` |
 | Проверка на ошибки / форматирование / дубликаты / размер | соответствующий скрипт `maid:*`; полный `npm run maid` один раз перед передачей |
 
 Выполняйте `npm run build` только в том случае, если сам пакет имеет значение; отсутствие `dist/` блокирует выполнение `cargo check`.

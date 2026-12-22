@@ -1,7 +1,7 @@
 ---
 slug: 010-appearance-and-log
 locale: ru
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 

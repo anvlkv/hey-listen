@@ -13,7 +13,7 @@
     "sources": "出典",
     "export": "エクスポート",
     "matches": "{{count}} の一致",
-    "chat": "Chat"
+    "chat": "チャット"
   },
   "sidebar": {
     "searchPlaceholder": "検索アナライザー…",

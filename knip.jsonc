@@ -19,9 +19,9 @@
   // reads the script tag) and auto-detects the root configs (`vite.config.ts`,
   // `vitest.config.ts`), the files package.json / CI run (`scripts/*.mjs`), and —
   // through its vitest plugin — every `src/tests/**/*.test.ts` suite. What it could not
-  // infer is the E2E suite — `wdio` drives `e2e/**` from configs named only in
+  // infer is the E2E suite — `wdio` drives `tests/e2e/**` from configs named only in
   // `package.json` and imports nothing from the app — so every spec, every
-  // `e2e/support` module and every capture config were reported as *unused files*.
+  // `tests/e2e/support` module and every capture config were reported as *unused files*.
   // These are the real roots for that suite; the app, scripts and unit suites need no
   // listing.
   "entry": [
@@ -33,35 +33,35 @@
     // second entry the Lighthouse build adds, so name its module directly.
     "src/preview/fixtures.ts",
 
-    // E2E suite: each spec is a root; `e2e/support/**` is reached via imports.
-    "e2e/specs/**/*.spec.ts",
+    // E2E suite: each spec is a root; `tests/e2e/support/**` is reached via imports.
+    "tests/e2e/specs/**/*.spec.ts",
     // The per-spec app-log contract: a Mocha root hook plugin named by **path** in
-    // `e2e/configs/wdio.conf.ts` (`mochaOpts.require`), so no import reaches it.
-    "e2e/support/logHooks.ts",
+    // `tests/e2e/configs/wdio.conf.ts` (`mochaOpts.require`), so no import reaches it.
+    "tests/e2e/support/logHooks.ts",
     // The per-spec language pin (M44): same mechanism, named by path for the same reason.
-    "e2e/support/localeHook.ts",
-    "e2e/screenshots/**/*.spec.ts",
-    // The landing hero film's frame capture (M35.A): GUI-only, outside `e2e/specs/`.
-    "e2e/hero/**/*.spec.ts",
+    "tests/e2e/support/localeHook.ts",
+    "tests/e2e/screenshots/**/*.spec.ts",
+    // The landing hero film's frame capture (M35.A): GUI-only, outside `tests/e2e/specs/`.
+    "tests/e2e/hero/**/*.spec.ts",
     // Manual screenshot capture for `docs/manual/` and the landing (both are GUI-only,
-    // outside `e2e/specs/` so CI never picks them up).
-    "e2e/manual/**/*.spec.ts",
+    // outside `tests/e2e/specs/` so CI never picks them up).
+    "tests/e2e/manual/**/*.spec.ts",
     // The WebdriverIO configs: `wdio` resolves them by **path** from `package.json`, so
     // no import reaches them. `*.ts` also covers the shared `root.ts` they import.
-    "e2e/configs/*.ts",
+    "tests/e2e/configs/*.ts",
   ],
 
   // The files knip may analyse: the app, the suite, the repo scripts and the root
   // configs (`*.ts` covers `vite.config.ts` and `vitest.config.ts`).
   // `eslint.config.js` is picked up by knip's own ESLint-plugin detection, so its
   // deps stay "used" without listing it here.
-  "project": ["src/**/*.{ts,tsx}", "e2e/**/*.ts", "scripts/**/*.{ts,mjs}", "*.ts"],
+  "project": ["src/**/*.{ts,tsx}", "tests/e2e/**/*.ts", "scripts/**/*.{ts,mjs}", "*.ts"],
 
   // The WebdriverIO plugin finds `wdio.conf.ts` at the repository root by default, but
-  // every config lives in `e2e/configs/`. The base one is the file that names the
+  // every config lives in `tests/e2e/configs/`. The base one is the file that names the
   // framework (`mocha`) and the reporters the other six inherit, so pointing the plugin at
   // it keeps `@wdio/mocha-framework` and `@wdio/spec-reporter` accounted for.
-  "webdriver-io": { "config": ["e2e/configs/wdio.conf.ts"] },
+  "webdriver-io": { "config": ["tests/e2e/configs/wdio.conf.ts"] },
 
   // --- Nested workspaces -----------------------------------------------------
   // `video/` (Remotion) and `landing/` (Astro) are separate npm workspaces with
@@ -73,7 +73,7 @@
   // Only `src/bindings/**` needs listing: it is ts-rs output rewritten by
   // `cargo test`, but it is *committed*, so knip cannot exclude it via .gitignore
   // (unlike `dist/`, `landing/`, `public/`, `src-tauri/target/`, `src-tauri/gen/` and
-  // `e2e/artifacts/`, which are git-ignored build output and already outside the
+  // `tests/e2e/artifacts/`, which are git-ignored build output and already outside the
   // `project` globs below).
   "ignore": ["src/bindings/**"],
 
@@ -106,7 +106,7 @@
 
   "ignoreBinaries": [
     // ImageMagick, invoked via `execFileSync("magick", …)` to crop screenshot
-    // captures (e2e/support/capture.ts). An OS-level prerequisite, not an npm
+    // captures (tests/e2e/support/capture.ts). An OS-level prerequisite, not an npm
     // package, so it is not an "unlisted dependency".
     "magick",
     // The Rust toolchain: `scripts/prepareSidecar.mjs` stages the `hey-listen-cli`

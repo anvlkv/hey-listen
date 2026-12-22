@@ -50,6 +50,7 @@ project — if a project is open in the app, use the MCP tools.
 | Compare two projects | MCP `compare_analysis`, or CLI `compare` |
 | Bulk-analyze files (shell/CI) | **Batch CLI** (run in a terminal) |
 | Read/edit annotations in a saved `.heyl` | CLI `annotations` (run in a terminal) |
+| Hand a task to the app's built-in agent | Co-op endpoint (`heylisten-mcp --coop`), one tool: `delegate_task` |
 
 ## Cheapest-first rule
 

@@ -66,6 +66,11 @@ pub const MOCK_MODEL: &str = "e2e-mock";
 #[cfg(feature = "e2e")]
 pub const MOCK_ERROR_MODEL: &str = "e2e-mock-error";
 
+/// A realistic-looking model id served by the same script, used by the GUI capture scenes
+/// so screenshots show a plausible local model instead of the `e2e-mock` sentinel.
+#[cfg(feature = "e2e")]
+pub const MOCK_CAPTURE_MODEL: &str = "deepseek-r1:8b";
+
 /// The scripted streaming turns for an E2E sentinel id, or `None` for a real model.
 #[cfg(feature = "e2e")]
 fn mock_turns(model_id: &str) -> Option<Vec<Vec<rig::test_utils::MockStreamEvent>>> {
@@ -74,9 +79,9 @@ fn mock_turns(model_id: &str) -> Option<Vec<Vec<rig::test_utils::MockStreamEvent
     use serde_json::json;
 
     let turns = match model_id {
-        MOCK_MODEL => vec![
+        MOCK_MODEL | MOCK_CAPTURE_MODEL => vec![
             vec![
-                Event::reasoning("Inspecting the project state."),
+                Event::reasoning("Inspecting the loaded project and the analysis window."),
                 Event::tool_call("call_e2e_state", "get_state", json!({})),
                 Event::final_response(
                     Usage::new()
@@ -86,16 +91,14 @@ fn mock_turns(model_id: &str) -> Option<Vec<Vec<rig::test_utils::MockStreamEvent
                 ),
             ],
             vec![
-                Event::reasoning("Running a short spectrum analysis."),
+                Event::reasoning("Measuring spectral brightness across the loop."),
                 Event::tool_call(
-                    "call_e2e_spectrum",
+                    "call_e2e_spectral_centroid",
                     "run_analysis",
                     json!({
-                        "tool": "spectrum",
-                        "start": 0.0,
-                        "end": 1.5,
+                        "tool": "spectralCentroid",
                         "includeData": true,
-                        "maxPoints": 24,
+                        "maxPoints": 48,
                         "display": false
                     }),
                 ),
@@ -107,8 +110,9 @@ fn mock_turns(model_id: &str) -> Option<Vec<Vec<rig::test_utils::MockStreamEvent
                 ),
             ],
             vec![
-                Event::text("Mock agent reply: "),
-                Event::text("project state checked and spectrum analyzed."),
+                Event::text(
+                    "The loop is brightest around 59.2 s: the spectral centroid peaks at about 2022 Hz there, and falls to about 112 Hz near 63.9 s \u{2014} the darkest point. I measured spectralCentroid over the 52.0\u{2013}83.2 s window; the chart is above and the project is unchanged.",
+                ),
                 Event::final_response(
                     Usage::new()
                         .input_tokens(2000)
@@ -237,6 +241,10 @@ mod tests {
 
         let turns = mock_turns(MOCK_MODEL).expect("mock script");
         assert_eq!(turns.len(), 3, "state, analyzer and final text turns");
+        assert!(
+            mock_turns(MOCK_CAPTURE_MODEL).is_some(),
+            "the capture alias shares the script"
+        );
         assert!(matches!(
             &turns[0][0],
             rig::test_utils::MockStreamEvent::Reasoning { text, .. } if !text.is_empty()

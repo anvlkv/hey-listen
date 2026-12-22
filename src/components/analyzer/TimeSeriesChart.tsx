@@ -22,7 +22,7 @@ import {
   Y_AXIS_SIZE,
   Y_AXIS_SPACE,
 } from "./axisFormat";
-import { chartAxisStyle, timeTooltip } from "./chartCommon";
+import { chartAxisStyle, thumbnailAxisStyle, timeTooltip } from "./chartCommon";
 import { analyzerBus, type AnalyzerBus } from "../../state/chartSync";
 import { activeThemeId, chartTheme } from "../../state/themes";
 import type { AnalyzerId, SeriesView } from "../../state/analyzer";
@@ -330,7 +330,16 @@ export default function TimeSeriesChart(props: TimeSeriesChartProps) {
           }}
           axes={
             props.thumbnail
-              ? []
+              ? [
+                  { ...thumbnailAxisStyle(), values: timeAxisValues },
+                  {
+                    ...thumbnailAxisStyle(),
+                    values: props.frequencyY ? frequencyAxisValues : undefined,
+                  },
+                  ...(props.secondary
+                    ? [{ ...thumbnailAxisStyle(), scale: "y2", side: 1 as const, show: false }]
+                    : []),
+                ]
               : [
                   {
                     ...chartAxisStyle(),

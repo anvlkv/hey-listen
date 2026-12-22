@@ -1,7 +1,7 @@
 ---
 slug: 010-appearance-and-log
 locale: ja
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 

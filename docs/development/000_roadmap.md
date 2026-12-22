@@ -232,7 +232,7 @@ GUI, headless MCP server and stdio bridge as separate processes, with a *Follow 
 ## M47 — Python reference suite ✅
 A Python suite cross-checking engine numbers, with per-analyzer tiers and finding F-1 xfailed.
 
-## M48 — Analysis graphs (A–N delivered)
+## M48 — Analysis graphs ✅
 Compose analyzers, code, and charts into one typed, saveable graph (design note `009_analysis-graphs.md`).
 
 ### M48.A — Edge type lattice ✅
@@ -272,7 +272,7 @@ A dedicated code tab, port management, project-relative `scriptFile`, and print/
 Theme retune, bundled `rhai-sci`/`rhai-rand`, categorized snippets and an empty default node.
 
 ### M48.M — E2E + polish ✅
-WebdriverIO spec `e2e/specs/s5-analysis-graph.spec.ts` across the changed surfaces.
+WebdriverIO spec `tests/e2e/specs/s5-analysis-graph.spec.ts` across the changed surfaces.
 
 ### M48.N — Docs + tutorial ✅
 Manual chapter `014_analysis-graphs.md` with its own chapter film, the advanced-analysis
@@ -300,7 +300,9 @@ Tool shims, dynamic context, state-gated tools, streaming turns.
 
 ### M49.F — UI: the switch + Chat/Sessions sidebars ✅
 Off / MCP / Agent replaces the MCP button; follow folded in; sidebars in Agent mode.
-Follow-up: co-op mode (dedicated single-tool MCP delegation endpoint, toggle + live Chat observability).
+Follow-up: co-op mode (dedicated single-tool MCP delegation endpoint, toggle + live Chat observability); POI decimation default; stop/queue.
 
-### M49.G — Docs + agent reference (planned)
-Manual chapter, skill `mcp.md`, security note; localisation deferred.
+### M49.G — Docs + agent reference ✅
+Manual chapter `016_agent.md` (all locales), updated chapters for the reworked MCP/agent
+surface, skill `mcp.md` co-op entry, localised UI + landing copy via the incremental
+i18n scripts.

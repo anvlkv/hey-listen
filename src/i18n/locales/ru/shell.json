@@ -12,11 +12,11 @@
     "graphs": "Графики",
     "sources": "Источники",
     "export": "Экспорт",
+    "chat": "Чат",
     "matches_one": "{{count}} совпадение",
     "matches_few": "{{count}} совпадения",
     "matches_many": "{{count}} совпадений",
-    "matches_other": "{{count}} совпадения",
-    "chat": "Chat"
+    "matches_other": "{{count}} совпадения"
   },
   "sidebar": {
     "searchPlaceholder": "Анализаторы поиска…",

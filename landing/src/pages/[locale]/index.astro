@@ -233,7 +233,21 @@ const tree = `hey-listen/
           <li>{t("features.agents.p2")}</li>
           <li>{t("features.agents.p3")}</li>
         </ul>
-        <p><a class="text-link" href={docsHref}>{t("features.agents.link")}</a></p>
+        <p>
+          <a class="text-link" href={localeHref(locale, "docs/016-agent/")}>
+            {t("features.agents.link")}
+          </a>
+        </p>
+
+        <figure slot="media" class="shot-frame">
+          <img
+            src={link(screenshotPath(locale, "agent-chat.png"))}
+            alt={t("features.agents.imgAlt")}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>{t("features.agents.caption")}</figcaption>
+        </figure>
 
         <div slot="media" class="code-stack">
           <div class="code-card">

@@ -1,4 +1,5 @@
 import { Show, createSignal, type JSX, type Setter } from "solid-js";
+import type uPlot from "uplot";
 import { useAnalyzerT } from "../../lib/analyzerText";
 import type { TooltipProps } from "@dschz/solid-uplot/plugins";
 import ChartTooltip from "./ChartTooltip";
@@ -28,6 +29,23 @@ export function chartAxisStyle() {
     grid: { stroke: t.gridFaint },
     ticks: { stroke: t.ticks },
     font: t.font,
+  };
+}
+
+/**
+ * Axis style for a compact chart thumbnail: theme-coloured tick labels, no grid and no
+ * axis titles. uPlot expands an empty `axes: []` into its default black x/y axes, so a
+ * thumbnail must name its axes with this style instead of passing none.
+ */
+export function thumbnailAxisStyle(): Partial<uPlot.Axis> {
+  const t = chartTheme();
+  return {
+    stroke: t.axis,
+    ticks: { stroke: t.ticks },
+    grid: { show: false },
+    font: t.font,
+    size: 18,
+    space: 32,
   };
 }
 

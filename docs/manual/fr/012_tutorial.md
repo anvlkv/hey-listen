@@ -1,7 +1,7 @@
 ---
 slug: 012-tutorial
 locale: fr
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -172,7 +172,7 @@ export_analysis    { tool: "spectrum", format: "json", path: "out/spectrum.json"
 save_project       { path: "pass.heyl" }
 ```
 
-Un agent dispose de la même fenêtre, des mêmes paramètres et des mêmes chiffres — et il doit rendre compte de la fenêtre qu’il a mesurée, car une lecture sans sa fenêtre ne constitue pas une preuve. La référence pour l’ensemble de la surface est [la compétence de l’agent](audio-analysis/SKILL.md).
+Un agent dispose de la même fenêtre, des mêmes paramètres et des mêmes chiffres — et il doit signaler la fenêtre qu’il a mesurée, car une lecture sans sa fenêtre ne constitue pas une preuve. L’agent intégré exécute les mêmes appels depuis la barre de discussion — voir [016](016_agent.md) — et la référence pour l’ensemble de la surface est [la compétence de l’agent](audio-analysis/SKILL.md).
 
 ## Depuis la ligne de commande
 

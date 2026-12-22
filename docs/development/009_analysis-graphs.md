@@ -43,9 +43,9 @@ A–N delivered: the first pass built A–E; the refinement pass built G–M —
 first-class result entries in the sidebar (name + explicit open), the `export` file
 sink, the Rhai code tab with port management and captured `print`/`debug` console,
 project-relative `scriptFile`, the bundled `rhai-sci` / `rhai-rand` packages, and the
-E2E spec `e2e/specs/s5-analysis-graph.spec.ts`. **M48.N (docs + tutorial) is delivered**
+E2E spec `tests/e2e/specs/s5-analysis-graph.spec.ts`. **M48.N (docs + tutorial) is delivered**
 too: the English-only manual chapter `docs/manual/en/014_analysis-graphs.md`, the tutorial
-act `e2e/manual/tutorial/steps/compose.ts` woven into `012_tutorial.md`, and the
+act `tests/e2e/manual/tutorial/steps/compose.ts` woven into `012_tutorial.md`, and the
 README/roadmap updates. Localisation of the chapter is deferred.
 
 ## Concrete types (exact, from the code)
@@ -539,14 +539,14 @@ dup / size gates).
 
 ## M48.M — E2E + polish
 
-WebdriverIO specs (run `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts`), one per changed
+WebdriverIO specs (run `npm run test:e2e -- --spec tests/e2e/specs/<file>.spec.ts`), one per changed
 surface: raw-samples node (G); single tabbed palette + tab switch (H); results sidebar + node open-chart +
 run-does-not-auto-open (I); export writes a file (J); Rhai code tab, port add/remove,
 print/debug console (K); theme switch recolors the editor (L).
 
 Add test ids (`sidebar.analysisResult`, `analysis.node.openChart`, `rhai.console`, …) in the
 same change as the UI, per the "rename its test id in the same change" rule. Reuse
-`e2e/support/session.ts` and `e2e/support/selectors.ts`.
+`tests/e2e/support/session.ts` and `tests/e2e/support/selectors.ts`.
 
 ### Validation
 

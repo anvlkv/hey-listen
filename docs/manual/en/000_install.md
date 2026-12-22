@@ -76,7 +76,8 @@ The CLI and the bridge are staged by `npm run sidecar`, so a source build has th
 
 ## With an agent
 
-Installing needs no MCP call — but once the app is open, an agent drives it. Enable MCP in
-the agent popover, then point the agent at the app; [Driving the analysis
-engine](audio-analysis/SKILL.md) covers the two surfaces (live app or headless) and where
-to start.
+Installing needs no MCP call — but once the app is open, an agent drives it. Open **AI**
+in the Toolbar and pick **MCP** to point an external agent at the app, or pick **Agent**
+to chat with the built-in agent ([016](016_agent.md)); [Driving the analysis
+engine](audio-analysis/SKILL.md) covers the two external surfaces (live app or headless)
+and where to start.

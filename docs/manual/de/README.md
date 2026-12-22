@@ -1,7 +1,7 @@
 ---
 slug: readme
 locale: de
-sourceCommit: 323fbd2
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -25,22 +25,22 @@ Hey Listen misst ein Geräusch und speichert das, was Sie dabei lernen, daneben.
 | Hören Sie das Fenster und arbeiten Sie ohne Maus | [008](008_preview.md) |
 | Speichern Sie das Projekt oder übertragen Sie die Daten an einen anderen Ort | [009](009_projects.md) |
 | Fügen Sie Audio ein oder erstellen Sie es | [002](002_sources.md) |
-| Lassen Sie einen Agenten den ersten Durchgang übernehmen | die Ebene *Mit einem Agenten* in jedem Kapitel, dann [die Agentenreferenz](audio-analysis/SKILL.md) |
+| Lassen Sie einen Agenten den ersten Durchgang übernehmen | [den integrierten Agenten](016_agent.md), die Ebene *Mit einem Agenten* in jedem Kapitel sowie [die Agentenreferenz](audio-analysis/SKILL.md) |
 | Melden Sie einen Fehler, schlagen Sie eine Funktion vor oder senden Sie einen Patch | [013](013_contributing.md) |
 
 ## Der Aufbau der einzelnen Kapitel
 
-Lesen Sie den Anfang einmal durch; springen Sie anschließend zu dem Abschnitt, den Sie benötigen. Der mittlere Abschnitt ist nach der Aufgabe benannt, die er abdeckt, nicht nach einer festen Phase.
+Lesen Sie den Anfang einmal durch; springen Sie anschließend zu dem Abschnitt, den Sie benötigen. Der mittlere Abschnitt ist nach der Aufgabe benannt, die er erfüllt, nicht nach einer festen Phase.
 
 | Ebene | Was Sie davon haben |
 | --- | --- |
 | **Kurz gesagt** | Die Frage, die das Kapitel in wenigen Sätzen beantwortet. |
 | **Die Aufgabe** (mit dem Namen des Kapitels) | Die Schritte zur Erledigung der Aufgabe, in der Reihenfolge, in der Sie sie ausführen. |
 | **Fortgeschrittene Funktionen – Optionen und Tasten** | Jedes Steuerelement in diesem Bereich und ausschließlich die dazugehörigen Tastenkombinationen. |
-| **Mit einem Agenten** | Die MCP-Tools, die dieselbe Aufgabe erfüllen. |
+| **Mit einem Agenten** | Der integrierte Agent und die MCP-Tools (Model Context Protocol), die dieselbe Aufgabe erfüllen. |
 | **Über die Befehlszeile** | Der Befehl `hey-listen-cli` für einen Batch, ein Skript oder CI. |
 
-Der Agent ist ein optionaler externer Mitarbeiter, nicht etwas innerhalb der App, das die Antwort kennt. Die manuelle Nutzung des Fensters und der CLI ist für sich genommen vollständig. Wo ein Modell zum Einsatz kommt – die psychoakustischen Analysatoren –, wird dies im Handbuch angegeben, und es wird erläutert, wovon der Wert abhängt.
+Der Agent ist optional: Ein externer MCP-Client kann die App steuern, oder der **integrierte Agent** kann neben Ihnen im Fenster innerhalb eines von Ihnen gewählten Arbeitsbereichs chatten ([016](016_agent.md)). Die manuelle Nutzung des Fensters und der CLI ist für sich genommen vollständig. Wo ein Modell zum Einsatz kommt – die psychoakustischen Analysatoren –, wird dies im Handbuch angegeben, und es wird erläutert, wovon der Wert abhängt.
 
 ## Kapitel
 
@@ -62,26 +62,28 @@ Der Agent ist ein optionaler externer Mitarbeiter, nicht etwas innerhalb der App
 | [013 – Ideen, Probleme und Code einbringen](013_contributing.md) | Issues, Pull-Anfragen und die Zusammenarbeit mit einem Agenten |
 | [014 – Analysatoren, Code und Diagramme erstellen](014_analysis-graphs.md) | Ein typisierter Graph: Analysator-Knoten, Rhai-Code, Diagramm und Export-Senken |
 | [015 – Erweiterte Analyse: Frequenzbänder aufteilen und den Anruf grafisch darstellen](015_advanced_analysis.md) | Ein konkretes Beispiel: ein Filter mit mehreren Ausgängen und ein Analysediagramm zu einer Vogelaufnahme |
+| [016 – Arbeiten mit dem integrierten Agenten](016_agent.md) | Agentenmodus: Anbieter, Modell, Arbeitsbereich, Chat und Verlauf, Koop |
 
 012 ist ein Abschlusskapitel, kein neuer Abschnitt: Es führt durch eine einzelne Analyse von „Was ist das für ein Ton?“ bis hin zu „Hier ist die Datei“ und verweist zurück auf das jeweilige Kapitel, in dem die einzelnen Schritte behandelt werden.
 
 ## Ein Projekt zum Mitmachen
 
-Die Kapitel, die die Bedienung des Fensters erklären, sind auch als Videoanleitung mit Sprachausgabe verfügbar: Jedes wird parallel zur laufenden App abgespielt, mit Untertiteln, Tastaturkürzeln und dem tatsächlichen Cursor. Die Aufzeichnung erfolgt direkt aus der App selbst, sodass sie nicht vom geschriebenen Text abweichen kann. Außerdem gibt es zwei längere Videos: [Führen Sie eine Analyse von Anfang bis Ende durch](012_tutorial.md), in dem die Kapitel der Reihe nach durchgegangen werden, und [Teilen Sie die Frequenzbänder auf und stellen Sie den Ruf grafisch dar](015_advanced_analysis.md), ein fortgeschrittenes Beispiel anhand einer Vogelaufnahme; beide sind ebenfalls schriftlich niedergelegt, sodass Sie ihnen auch ohne Ton folgen können.
+Die Kapitel, die die Bedienung des Fensters erklären, sind auch als Videoanleitung mit Sprachausgabe verfügbar: Jedes wird parallel zur laufenden App abgespielt, mit Untertiteln, Tastaturkürzeln und dem tatsächlichen Cursor. Die Aufzeichnung erfolgt direkt aus der App selbst, sodass sie nicht vom schriftlichen Inhalt abweichen kann. Außerdem gibt es zwei längere Videos: [Führen Sie eine Analyse von Anfang bis Ende durch](012_tutorial.md), in dem die Kapitel der Reihe nach durchgegangen werden, und [Teilen Sie die Frequenzbänder auf und stellen Sie den Ruf grafisch dar](015_advanced_analysis.md), ein fortgeschrittenes Beispiel anhand einer Vogelaufnahme; beide sind ebenfalls schriftlich niedergelegt, sodass Sie ihnen auch ohne Ton folgen können.
 
-Die Beispiele stammen aus einer einzigen Aufnahme: einem Präludium von Grieg mit einer 31-Sekunden-Schleife, die als Analysefenster dient, sowie den Anmerkungen, die begründen, warum diese Schleife ausgewählt wurde. Wenn Sie dieses Projekt öffnen und einem Kapitel folgen, stimmen die Nummern in einem Bild mit denen im nächsten überein. Das Vergleichskapitel fügt ein zweites, kürzeres Projekt hinzu, damit ein Vergleich möglich ist.
+Die Beispiele stammen aus einer einzigen Aufnahme: einem Präludium von Grieg mit einer 31-Sekunden-Schleife, die als Analysefenster dient, sowie den Anmerkungen, in denen festgehalten ist, warum diese Schleife ausgewählt wurde. Wenn Sie dieses Projekt öffnen und einem Kapitel folgen, stimmen die Nummern in einem Bild mit denen im nächsten überein. Das Vergleichskapitel fügt ein zweites, kürzeres Projekt hinzu, damit ein Vergleich möglich ist.
 
 ## Die gleiche Aufgabe für einen Agenten
 
-Ein Agent steuert dieselbe Engine über das Model Context Protocol (MCP) oder die Batch-Befehlszeilenschnittstelle (CLI). Die Referenz für diese Schnittstelle ist in diesem Handbuch enthalten, sodass es niemals zu Abweichungen zwischen beiden kommt:
+Ein Agent steuert dieselbe Engine über das Model Context Protocol (MCP) oder die Batch-Befehlszeilenschnittstelle (CLI). Die Referenz für diese Schnittstelle ist in diesem Handbuch enthalten, sodass es niemals zu Unstimmigkeiten zwischen beiden kommt:
 
 | Seite | Umfasst |
 | --- | --- |
-| [Die Analyse-Engine steuern](audio-analysis/SKILL.md) | Welche Benutzeroberfläche verwendet werden soll und der gemeinsame Arbeitsablauf |
+| [Die Analyse-Engine steuern](audio-analysis/SKILL.md) | Welche Oberfläche verwendet werden soll und der gemeinsame Arbeitsablauf |
 | [MCP-Server](audio-analysis/mcp.md) | Werkzeuge, Registerkarten, Fenster, Projekte, Anmerkungen, Export |
 | [Batch-CLI](audio-analysis/cli.md) | `analyze`, `nodes`, `synth`, `compare`, `project`, `annotations` |
 | [Analysatoren](audio-analysis/analyzers.md) | Wozu die einzelnen Tools dienen und in welchen Fällen sie nicht geeignet sind |
 | [Filter- und Synth-Diagramme](audio-analysis/graphs.md) | Knotenkatalog, DOT, Subsysteme, Sounddesign |
 | [Analyse-Diagramme](audio-analysis/analysis-graphs.md) | Analyzer → Rhai → `viz:*` / `export`-Knoten, DOT, `get_graph` / `set_analysis_graph` / `run_analysis_graph` |
+| [Integrierter Agent](016_agent.md) | Der In-App-Agent: Einstellungen, Chat/Verlauf, Sandbox, Koop-Delegierung |
 
 Jedes der folgenden Kapitel endet mit dem einen oder den beiden Aufrufen, die die jeweilige Aufgabe ausführen, sodass die Agentenebene nie weit von der Stelle entfernt ist, an der Sie die Aufgabe gelernt haben.

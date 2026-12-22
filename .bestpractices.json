@@ -172,7 +172,7 @@
   "test_policy_status": "Met",
   "test_policy_justification": "CONTRIBUTING.md requires behaviour changes and bug fixes to add or update the automated tests that cover them.",
   "tests_are_added_status": "Met",
-  "tests_are_added_justification": "Tests are added with changes across src/tests/, src-tauri/ and e2e/specs/.",
+  "tests_are_added_justification": "Tests are added with changes across src/tests/, src-tauri/ and tests/e2e/specs/.",
   "tests_documented_added_status": "Met",
   "tests_documented_added_justification": "CONTRIBUTING.md and docs/manual/en/013_contributing.md document the test expectation and validation commands for each kind of change.",
   "warnings_status": "Met",

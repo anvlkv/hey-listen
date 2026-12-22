@@ -64,7 +64,10 @@ pub fn catalog_spec(provider: AgentProvider, model: &str) -> Option<&'static Mod
 pub fn capabilities(provider: AgentProvider, model: &str) -> ModelCapabilities {
     let model = model.trim();
     #[cfg(feature = "e2e")]
-    if model == super::model::MOCK_MODEL || model == super::model::MOCK_ERROR_MODEL {
+    if model == super::model::MOCK_MODEL
+        || model == super::model::MOCK_ERROR_MODEL
+        || model == super::model::MOCK_CAPTURE_MODEL
+    {
         return ModelCapabilities {
             audio_input: false,
             audio_output: false,

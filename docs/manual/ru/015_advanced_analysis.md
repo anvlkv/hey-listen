@@ -1,7 +1,7 @@
 ---
 slug: 015-advanced-analysis
 locale: ru
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -122,8 +122,8 @@ digraph {
 ```text
 open_audio_file     { path: "tests/reference/recordings/bird.wav" }
 set_analysis_window { start: 10.0, end: 16.0 }
-set_filter_graph    { graphFile: "e2e/fixtures/bird-bands.dot", enabled: true }
-set_analysis_graph  { graphFile: "e2e/fixtures/bird-analysis.dot" }
+set_filter_graph    { graphFile: "tests/e2e/fixtures/bird-bands.dot", enabled: true }
+set_analysis_graph  { graphFile: "tests/e2e/fixtures/bird-analysis.dot" }
 run_analysis_graph  { summaryOnly: true }
 run_analysis        { tool: "spectrum", params: { channel: 1 }, summaryOnly: true }
 run_analysis        { tool: "pitchYin", params: { channel: 1 }, summaryOnly: true }
@@ -137,7 +137,7 @@ run_analysis        { tool: "pitchYin", params: { channel: 1 }, summaryOnly: tru
 
 ```sh
 hey-listen-cli analyze tests/reference/recordings/bird.wav \
-  --start 10 --end 16 --filter e2e/fixtures/bird-bands.dot \
+  --start 10 --end 16 --filter tests/e2e/fixtures/bird-bands.dot \
   -p channel=1 -t spectrum -t pitchYin --summary
 ```
 

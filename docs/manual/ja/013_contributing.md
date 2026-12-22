@@ -1,7 +1,7 @@
 ---
 slug: 013-contributing
 locale: ja
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -59,7 +59,7 @@ status: machine-translated
 | 境界タイプ（IPC / プロジェクト） | `cargo test` — これにより`src/bindings/`が再生成されます。結果をコミットしてください。 |
 | UI、レイアウト、またはCSSのみ | `npm run dev`、次に `http://localhost:1420/preview.html` |
 | ランディングページ、マニュアルページ、ロードマップ、謝辞 | `npm run check:landing`; `npm run build:landing` |
-| E2Eで可視化される挙動 | `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts` |
+| E2Eで可視化される挙動 | `npm run test:e2e -- --spec tests/tests/e2e/specs/<file>.spec.ts` |
 | Lint / フォーマット / 重複 / サイズ | 対応する `maid:*` スクリプト；引き渡す前に一度だけ `npm run maid` を完全に実行してください |
 
 `npm run build`は、バンドル自体が重要な場合にのみ実行してください。`dist/`が欠けていると、`cargo check`がブロックされます。

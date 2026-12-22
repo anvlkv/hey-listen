@@ -26,7 +26,7 @@ app you can open today, one task per chapter.
 | Hear the window and work without the mouse | [008](008_preview.md) |
 | Save the project, or take the data elsewhere | [009](009_projects.md) |
 | Bring in audio, or make it | [002](002_sources.md) |
-| Let an agent do the first pass | the *With an agent* layer in any chapter, then [the agent reference](audio-analysis/SKILL.md) |
+| Let an agent do the first pass | [the built-in agent](016_agent.md), the *With an agent* layer in any chapter, then [the agent reference](audio-analysis/SKILL.md) |
 | Report a bug, propose a feature, or send a patch | [013](013_contributing.md) |
 
 ## How each chapter is layered
@@ -39,13 +39,13 @@ for the task it completes, not for a fixed stage.
 | **In short** | The question the chapter answers, in a few sentences. |
 | **The task** (chapter-named) | The steps that get the job done, in the order you do them. |
 | **Advanced — options and keys** | Every control in that area, and only the shortcuts that belong to it. |
-| **With an agent** | The Model Context Protocol (MCP) tools that do the same work. |
+| **With an agent** | The built-in agent and the Model Context Protocol (MCP) tools that do the same work. |
 | **From the command line** | The `hey-listen-cli` command for a batch, a script, or CI. |
 
-The agent is an optional outside collaborator, not something inside the app that knows
-the answer. Manual use of the window and the CLI are complete on their own. Where a
-model is involved — the psychoacoustic analyzers — the manual says so, and says what the
-number depends on.
+The agent is optional: an outside MCP client can drive the app, or the **built-in agent**
+can chat beside you in the window inside a workspace you choose ([016](016_agent.md)).
+Manual use of the window and the CLI are complete on their own. Where a model is involved
+— the psychoacoustic analyzers — the manual says so, and says what the number depends on.
 
 ## Chapters
 
@@ -67,6 +67,7 @@ number depends on.
 | [013 — Contribute ideas, issues, and code](013_contributing.md) | Issues, pull requests, and working with an agent |
 | [014 — Compose analyzers, code, and charts](014_analysis-graphs.md) | One typed graph: analyzer nodes, Rhai code, chart and export sinks |
 | [015 — Advanced analysis: split the bands and chart the call](015_advanced_analysis.md) | A real case: a multi-output filter and an analysis graph on a bird recording |
+| [016 — Work with the built-in agent](016_agent.md) | Agent mode: provider, model, workspace, Chat and History, co-op |
 
 012 is a capstone, not a new region: it walks a single analysis from "what is this
 sound" to "here is the file", and links back to the chapter that owns each step.
@@ -100,6 +101,7 @@ The reference for that surface sits with this manual, so the two never disagree:
 | [Analyzers](audio-analysis/analyzers.md) | What each tool is for, and where it is not the right one |
 | [Filter and synth graphs](audio-analysis/graphs.md) | Node catalog, DOT, subsystems, sound design |
 | [Analysis graphs](audio-analysis/analysis-graphs.md) | Analyzer → Rhai → `viz:*` / `export` nodes, DOT, `get_graph` / `set_analysis_graph` / `run_analysis_graph` |
+| [Built-in agent](016_agent.md) | The in-app agent: settings, Chat/History, sandbox, co-op delegation |
 
 Each chapter below ends with the one or two calls that do its work, so the agent layer is
 never far from the place you learned the task.

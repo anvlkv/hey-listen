@@ -344,10 +344,13 @@ is the pure transcript reducer shared by live `agent:event`s and reopened sessio
 `agent_session_messages` (backed by `agent/transcript.rs`) projects Rig messages into
 display-ready `AgentTranscriptItem`s. Non-English catalogues carry the English copy for
 the new chrome until localisation; unit tests pin the reducer and transcript projection,
-and `e2e/specs/l-mcp-ui.spec.ts` covers the three-state switch plus Agent rails.
+and `tests/e2e/specs/l-mcp-ui.spec.ts` covers the three-state switch plus Agent rails.
 The `e2e` Cargo feature also enables Rig's `test-utils` feature and two e2e-only sentinel
-models (`e2e-mock`, `e2e-mock-error`) in `agent/model.rs`; `e2e/specs/v-agent.spec.ts`
-drives the real Chat/Sessions UI and agent loop over them without a key or network.
+models (`e2e-mock`, `e2e-mock-error`) in `agent/model.rs`; `tests/e2e/specs/v-agent.spec.ts`
+drives the real Chat/Sessions UI and agent loop over them without a key or network. A
+capture-only alias (`deepseek-r1:8b`) serves the same script so screenshots show a plausible
+local model; the scene answers a real question about the example loop (peaks ~2022 Hz around
+59.2 s, dark near 63.9 s) with the live `spectralCentroid` chart and a clean workspace.
 
 The UI follow-up keeps the transcript borderless with left/right message alignment and
 collapsed reasoning/tool rows, shows context remaining and compact counts, moves history
@@ -398,11 +401,17 @@ delegated work is live in Chat and persisted in History; Stop cancels it like an
 The bridge attaches with `heylisten-mcp --coop`, which reads the co-op advertisement keys
 in the same store file.
 
-## M49.G — Docs
+## M49.G — Docs ✅
 
 - Agent reference (`docs/manual/…`/README) and the `audio-analysis` skill's `mcp.md` gain a
-  "built-in agent" section; a manual chapter covers the switch + sidebars. New chrome
-  follows the `i18n` pipeline (localisation deferred, consistent with M48.N).
+  "built-in agent" section; manual chapter `016_agent.md` covers the switch + sidebars,
+  settings, workspace sandbox, stop/queue and co-op, and is translated into every locale.
+- The reworked MCP surface updates the "With an agent" layers (three-state AI switch,
+  `maxPointsMode: "poi"` default, co-op delegation) in the English chapters and every
+  locale tree; the landing's Agent & CLI feature carries the built-in agent too.
+- Localisation runs incrementally now: `translate_ui.py` reuses unchanged keys and
+  `translate_docs.py` aligns each locale chapter with its `sourceCommit`, billing only
+  new/changed strings (`scripts/i18n/README.md`).
 
 ## Validation
 
@@ -412,7 +421,7 @@ in the same store file.
 | Agent loop / Rig (Rust) | `cargo check`; a `cargo test -p hey-listen` filter for the shim + gating round-trips |
 | Stronghold wiring | `cargo check`; a key round-trip test with `Mock` (never a real key in the suite) |
 | Frontend (switch, sidebars, gate) | `npm run typecheck`; `npm run test:unit -- src/tests/<suite>.test.ts` |
-| E2E-visible (switch, follow) | `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts` |
+| E2E-visible (switch, follow) | `npm run test:e2e -- --spec tests/e2e/specs/<file>.spec.ts` |
 | New dependency (rig + audio, stronghold) | `cargo check` confirms the `audio` feature builds on all targets |
 
 The M21/M45 hardening tests stay green — the rework tightens schemas, never removes a tool

@@ -10,6 +10,7 @@ import { mirrorCursor, syncView } from "./syncPlugins";
 import { FREQ_AXIS_SPACE, X_AXIS_SIZE, Y_AXIS_SIZE, Y_AXIS_SPACE } from "./axisFormat";
 import {
   chartAxisStyle,
+  thumbnailAxisStyle,
   frequencyDbTooltip,
   frequencyRangeLabel,
   UplotChartPlot,
@@ -173,7 +174,15 @@ export default function FrequencyChart(props: FrequencyChartProps) {
   });
 
   const axes = (): uPlot.Axis[] => {
-    if (props.thumbnail) return [];
+    if (props.thumbnail) {
+      const list: uPlot.Axis[] = [
+        { ...thumbnailAxisStyle(), values: frequencyScaleAxisValues(scale()) },
+        { ...thumbnailAxisStyle() },
+      ];
+      if (props.reference)
+        list.push({ ...thumbnailAxisStyle(), scale: "y2", side: 1, show: false });
+      return list;
+    }
     const list: uPlot.Axis[] = [
       {
         ...chartAxisStyle(),

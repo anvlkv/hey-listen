@@ -27,7 +27,12 @@ import {
   X_AXIS_SIZE,
   Y_AXIS_SPACE,
 } from "./axisFormat";
-import { chartAxisStyle, createUplotReframeHandler, UplotChartPlot } from "./chartCommon";
+import {
+  chartAxisStyle,
+  thumbnailAxisStyle,
+  createUplotReframeHandler,
+  UplotChartPlot,
+} from "./chartCommon";
 import ChartLegend, { type ChartLegendEntry } from "./chartLegend";
 import { gapAt, noteAt, segmentEnvelope } from "../../lib/noteSegments";
 import { analyzerBus } from "../../state/chartSync";
@@ -282,7 +287,10 @@ export default function NoteSegmentChart(props: {
               scales={{ x: { time: false }, y: { range: levelRange } }}
               axes={
                 props.thumbnail
-                  ? []
+                  ? [
+                      { ...thumbnailAxisStyle(), values: timeAxisValues },
+                      { ...thumbnailAxisStyle() },
+                    ]
                   : [
                       {
                         ...chartAxisStyle(),

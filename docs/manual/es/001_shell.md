@@ -1,7 +1,7 @@
 ---
 slug: 001-shell
 locale: es
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -43,7 +43,7 @@ Si solo va a recordar una cosa: la **ventana de análisis** de la línea de tiem
 
 ## Con un agente
 
-Un agente se conecta a través del Protocolo de Contexto de Modelo (MCP). Abra **MCP** en la barra de herramientas y active la opción **Habilitado**; la ventana emergente muestra el punto final en tiempo real y muestra el JSON `mcpServers`. Dirija su cliente a `heylisten-mcp` (el puente hacia la aplicación en ejecución) o a `hey-listen-cli --mcp` (un servidor sin interfaz gráfica, sin ventana). La opción **Seguir acciones del agente** determina si una sesión puenteada controla esta ventana: si está activada, la interfaz de usuario realiza un seguimiento de cada llamada; si está desactivada, la sesión se ejecuta de forma independiente y nunca interactúa con el proyecto cargado.
+Un agente se conecta a través del Protocolo de Contexto de Modelo (MCP) o trabaja desde la barra de chat dentro de la aplicación. Abra **AI** en la barra de herramientas y seleccione uno de los tres estados: **Desactivado**, **MCP** o **Agente**. **MCP** muestra el punto final en tiempo real y el JSON `mcpServers` que se puede copiar; dirija su cliente a `heylisten-mcp` (el puente hacia la aplicación en ejecución) o a `hey-listen-cli --mcp` (un servidor sin interfaz gráfica, sin ventana). **«Seguir esta ventana»** determina si una sesión puenteada controla esta ventana: si está activada, la interfaz de usuario realiza un seguimiento de cada llamada; si está desactivada, la sesión se ejecuta de forma independiente y nunca interactúa con el proyecto cargado. **«Agente»** activa el agente integrado —su configuración, las barras **Chat** e **Historial**, y el entorno de pruebas del espacio de trabajo—, tal y como se explica en [016](016_agent.md).
 
 Un agente ve el mismo proyecto, no una copia del mismo. `get_state` indica la fuente, la ventana de análisis, los parámetros compartidos, las herramientas abiertas, así como el nombre y la ruta del proyecto, de modo que pueda orientarse antes de realizar cualquier cambio.
 

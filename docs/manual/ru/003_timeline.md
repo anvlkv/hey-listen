@@ -1,7 +1,7 @@
 ---
 slug: 003-timeline
 locale: ru
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 

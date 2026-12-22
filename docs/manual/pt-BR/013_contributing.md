@@ -1,7 +1,7 @@
 ---
 slug: 013-contributing
 locale: pt-BR
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -59,7 +59,7 @@ Execute o comando mais restrito que abranja a alteração e, em seguida, pare. U
 | Um tipo de limite (IPC / projeto) | `cargo test` — ele regenera `src/bindings/`; envie o resultado |
 | Apenas interface do usuário, layout ou CSS | `npm run dev`, depois `http://localhost:1420/preview.html` |
 | Página inicial, páginas de manual, roteiro, agradecimentos | `npm run check:landing`; `npm run build:landing` |
-| Comportamento visível de ponta a ponta | `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts` |
+| Comportamento visível de ponta a ponta | `npm run test:e2e -- --spec tests/tests/e2e/specs/<file>.spec.ts` |
 | Lint / formatação / duplicatas / tamanho | o script `maid:*` correspondente; `npm run maid` completo uma vez antes de passar adiante |
 
 Execute `npm run build` somente quando o próprio pacote for relevante; a ausência de `dist/` bloqueia `cargo check`.

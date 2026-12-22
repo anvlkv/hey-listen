@@ -1,7 +1,7 @@
 ---
 slug: readme
 locale: fr
-sourceCommit: 12fc823
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -25,7 +25,7 @@ Hey Listen mesure un son et conserve ce que vous apprenez à côté. Ce manuel s
 | Écoutez la fenêtre et travaillez sans souris | [008](008_preview.md) |
 | Enregistrez le projet ou transférez les données ailleurs | [009](009_projects.md) |
 | Intégrez l’audio, ou créez-le | [002](002_sources.md) |
-| Confiez la première révision à un agent | la couche *Avec un agent* dans n’importe quel chapitre, puis [la référence à l’agent](audio-analysis/SKILL.md) |
+| Confiez la première révision à un agent | [l’agent intégré](016_agent.md), la section *Avec un agent* dans chaque chapitre, puis [la référence de l’agent](audio-analysis/SKILL.md) |
 | Signalez un bug, proposez une fonctionnalité ou envoyez un correctif | [013](013_contributing.md) |
 
 ## Comment chaque chapitre est structuré
@@ -37,10 +37,10 @@ Lisez l’introduction une première fois ; ensuite, passez directement à la pa
 | **En bref** | La question à laquelle le chapitre répond, en quelques phrases. |
 | **La tâche** (nom du chapitre) | Les étapes à suivre pour mener à bien cette tâche, dans l’ordre où vous les effectuez. |
 | **Avancé — options et raccourcis clavier** | Chaque élément de commande de cette zone, et uniquement les raccourcis qui lui appartiennent. |
-| **Avec un agent** | Les outils du Model Context Protocol (MCP) qui effectuent le même travail. |
+| **Avec un agent** | L’agent intégré et les outils du Model Context Protocol (MCP) qui effectuent le même travail. |
 | **Depuis la ligne de commande** | La commande `hey-listen-cli` pour un traitement par lots, un script ou un environnement d’intégration continue (CI). |
 
-L’agent est un collaborateur externe facultatif, et non un élément intégré à l’application qui connaît la réponse. L’utilisation manuelle de la fenêtre et de la CLI est complète en soi. Lorsqu’un modèle est impliqué — les analyseurs psychoacoustiques —, le manuel l’indique et précise de quoi dépend la valeur chiffrée.
+L’agent est facultatif : un client MCP externe peut piloter l’application, ou l’**agent intégré** peut discuter à vos côtés dans la fenêtre d’un espace de travail de votre choix ([016](016_agent.md)). L’utilisation manuelle de la fenêtre et de la CLI est complète en soi. Lorsqu’un modèle est impliqué — les analyseurs psychoacoustiques —, le manuel l’indique et précise de quoi dépend la valeur chiffrée.
 
 ## Chapitres
 
@@ -62,6 +62,7 @@ L’agent est un collaborateur externe facultatif, et non un élément intégré
 | [013 — Partagez vos idées, signalez des problèmes et contribuez au code](013_contributing.md) | Tickets, demandes de modification et collaboration avec un agent |
 | [014 — Créer des analyseurs, du code et des graphiques](014_analysis-graphs.md) | Un graphe typé : nœuds d’analyse, code Rhai, graphique et récepteurs d’exportation |
 | [015 — Analyse avancée : divisez les bandes et représentez l’appel sous forme de graphique](015_advanced_analysis.md) | Un cas concret : un filtre à sorties multiples et un graphique d’analyse sur un enregistrement d’oiseau |
+| [016 — Utiliser l’agent intégré](016_agent.md) | Mode agent : fournisseur, modèle, espace de travail, Chat et Historique, mode coopératif |
 
 Le chapitre 012 constitue un aboutissement, et non une nouvelle section : il retrace un parcours d’analyse unique, de « quel est ce son » à « voici le fichier », et renvoie vers le chapitre correspondant à chaque étape.
 
@@ -83,5 +84,6 @@ Un agent pilote le même moteur via le Model Context Protocol (MCP) ou l’inter
 | [Analyseurs](audio-analysis/analyzers.md) | À quoi sert chaque outil, et dans quels cas il n’est pas adapté |
 | [Graphiques de filtrage et de synthèse](audio-analysis/graphs.md) | Catalogue des nœuds, DOT, sous-systèmes, conception sonore |
 | [Graphiques d'analyse](audio-analysis/analysis-graphs.md) | Analyseur → Rhai → nœuds `viz:*` / `export`, DOT, `get_graph` / `set_analysis_graph` / `run_analysis_graph` |
+| [Agent intégré](016_agent.md) | L’agent intégré à l’application : paramètres, Chat/Historique, bac à sable, délégation coopérative |
 
 Chaque chapitre ci-dessous se termine par un ou deux appels qui exécutent la tâche correspondante ; ainsi, la couche d’agent n’est jamais très éloignée de l’endroit où vous avez appris la tâche.

@@ -13,7 +13,7 @@
     "sources": "来源",
     "export": "导出",
     "matches": "{{count}} 匹配",
-    "chat": "Chat"
+    "chat": "聊天"
   },
   "sidebar": {
     "searchPlaceholder": "搜索分析器……",

@@ -16,6 +16,7 @@ import { paddedYRange } from "./range";
 import { X_AXIS_SIZE, Y_AXIS_SIZE, Y_AXIS_SPACE } from "./axisFormat";
 import {
   chartAxisStyle,
+  thumbnailAxisStyle,
   createUplotReframeHandler,
   NoAudioState,
   timeTooltip,
@@ -274,7 +275,7 @@ export default function RhythmView(props: {
                 scales={{ x: { time: false }, y: { range: paddedYRange } }}
                 axes={
                   props.thumbnail
-                    ? []
+                    ? [{ ...thumbnailAxisStyle() }, { ...thumbnailAxisStyle() }]
                     : [
                         { ...chartAxisStyle(), label: t("axis.time") },
                         { ...chartAxisStyle(), label: t("rhythm.onsetStrengthAxis") },

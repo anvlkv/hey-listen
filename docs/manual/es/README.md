@@ -1,7 +1,7 @@
 ---
 slug: readme
 locale: es
-sourceCommit: 323fbd2
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -25,7 +25,7 @@ Hey Listen mide un sonido y guarda lo que aprende junto a él. Este manual sigue
 | Escuche la ventana y trabaje sin el ratón | [008](008_preview.md) |
 | Guarde el proyecto o transfiera los datos a otro lugar | [009](009_projects.md) |
 | Incorpore el audio o créelo | [002](002_sources.md) |
-| Deje que un agente realice la primera revisión | la sección *Con un agente* de cualquier capítulo, y a continuación [la referencia al agente](audio-analysis/SKILL.md) |
+| Deje que un agente realice la primera revisión | [el agente integrado](016_agent.md), la sección *Con un agente* de cualquier capítulo y, a continuación, [la referencia del agente](audio-analysis/SKILL.md) |
 | Notifique un error, proponga una función o envíe un parche | [013](013_contributing.md) |
 
 ## Estructura de cada capítulo
@@ -37,10 +37,10 @@ Lea la introducción una vez; después, vaya directamente a la sección que nece
 | **En resumen** | La pregunta a la que responde el capítulo, en unas pocas frases. |
 | **La tarea** (con el nombre del capítulo) | Los pasos necesarios para realizar el trabajo, en el orden en que deben llevarse a cabo. |
 | **Avanzado — opciones y teclas** | Todos los controles de esa zona y únicamente los atajos que le pertenecen. |
-| **Con un agente** | Las herramientas del Protocolo de Contexto del Modelo (MCP) que realizan la misma tarea. |
+| **Con un agente** | El agente integrado y las herramientas del Protocolo de Contexto del Modelo (MCP) que realizan la misma función. |
 | **Desde la línea de comandos** | El comando `hey-listen-cli` para un lote, un script o la integración continua (CI). |
 
-El agente es un colaborador externo opcional, no un elemento interno de la aplicación que conozca la respuesta. El uso manual de la ventana y de la CLI es completo por sí mismo. Cuando interviene un modelo —los analizadores psicoacústicos—, el manual lo indica y explica de qué depende el valor numérico.
+El agente es opcional: un cliente MCP externo puede controlar la aplicación, o bien el **agente integrado** puede mantener una conversación con usted en la ventana dentro del espacio de trabajo que elija ([016](016_agent.md)). El uso manual de la ventana y de la CLI es completo por sí mismo. Cuando interviene un modelo —los analizadores psicoacústicos—, el manual lo indica y explica de qué depende el valor numérico.
 
 ## Capítulos
 
@@ -62,12 +62,13 @@ El agente es un colaborador externo opcional, no un elemento interno de la aplic
 | [013 — Aporte ideas, problemas y código](013_contributing.md) | Incidencias, solicitudes de incorporación de cambios y colaboración con un agente |
 | [014 — Crear analizadores, código y gráficos](014_analysis-graphs.md) | Un gráfico tipado: nodos del analizador, código Rhai, gráfico y receptores de exportación |
 | [015 — Análisis avanzado: divida las bandas y represente gráficamente la llamada](015_advanced_analysis.md) | Un caso real: un filtro de salidas múltiples y un gráfico de análisis de una grabación de un pájaro |
+| [016 — Trabajar con el agente integrado](016_agent.md) | Modo de agente: proveedor, modelo, espacio de trabajo, Chat e Historial, cooperativo |
 
 El 012 es un capítulo de síntesis, no una nueva sección: recorre un único análisis desde «¿qué es este sonido?» hasta «aquí está el archivo», y enlaza con el capítulo correspondiente a cada paso.
 
 ## Un proyecto para seguir paso a paso
 
-Los capítulos que explican el funcionamiento de la ventana también están disponibles como guía en vídeo narrada: cada uno se reproduce junto con la aplicación en ejecución, con subtítulos, atajos de teclado y el cursor real. Se graba desde la propia aplicación, por lo que no puede desviarse de la página escrita. También hay dos vídeos más largos: [Realice un análisis de principio a fin](012_tutorial.md), que recorre los capítulos en orden, y [Divida las bandas y represente gráficamente la llamada](015_advanced_analysis.md), un caso avanzado sobre una grabación de un pájaro; ambos también están transcritos, por lo que puede seguirlos sin sonido.
+Los capítulos que explican el funcionamiento de la ventana también están disponibles como guía en vídeo narrada: cada uno se reproduce junto con la aplicación en ejecución, con subtítulos, atajos de teclado y el cursor real. Se graba desde la propia aplicación, por lo que no puede desviarse de la página escrita. También hay dos vídeos más largos: [Realice un análisis de principio a fin](012_tutorial.md), que recorre los capítulos en orden, y [Divida las bandas y represente gráficamente la llamada](015_advanced_analysis.md), un caso avanzado sobre la grabación de un pájaro; ambos también están transcritos, por lo que puede seguirlos sin sonido.
 
 Los ejemplos proceden de una grabación: un preludio de Grieg con un bucle de 31 segundos que constituye la ventana de análisis, y las anotaciones que explican por qué se eligió ese bucle. Cuando abra ese proyecto y siga un capítulo, los números de una imagen coincidirán con los de la siguiente. El capítulo de comparación añade un segundo proyecto, más breve, para que haya algo con lo que comparar.
 
@@ -83,5 +84,6 @@ Un agente ejecuta el mismo motor a través del Protocolo de Contexto de Modelo (
 | [Analizadores](audio-analysis/analyzers.md) | Para qué sirve cada herramienta y en qué casos no es la adecuada |
 | [Gráficos de filtros y sintetizadores](audio-analysis/graphs.md) | Catálogo de nodos, DOT, subsistemas, diseño de sonido |
 | [Gráficos de análisis](audio-analysis/analysis-graphs.md) | Analizador → Rhai → nodos `viz:*` / `export`, DOT, `get_graph` / `set_analysis_graph` / `run_analysis_graph` |
+| [Agente integrado](016_agent.md) | El agente integrado en la aplicación: ajustes, Chat/Historial, entorno de pruebas, delegación cooperativa |
 
 Cada uno de los capítulos que figuran a continuación termina con una o dos llamadas que realizan su función, por lo que la capa de agente nunca se aleja del lugar en el que ha aprendido la tarea.

@@ -79,6 +79,23 @@ Both scripts accept:
   uv run --project scripts/i18n python scripts/i18n/translate_docs.py --include-manual --chapters 000,001,012 ja
   ```
 
+## Incremental by default
+
+Both scripts reuse existing translations and only pay for what changed:
+
+- **`translate_ui.py`** compares each English key with its committed value (`HEAD`). A
+  key whose English is unchanged and already has a non-English translation is kept;
+  new, edited or still-English keys are translated. `--dry-run` reports the per-locale
+  count of new/changed strings and the reused remainder (`ui_reuse.py`).
+- **`translate_docs.py`** aligns each locale chapter's existing translation with the
+  English it was translated from (`sourceCommit` in its front matter) and reuses every
+  unchanged segment. Only added or edited segments are sent to DeepL; a new chapter is
+  translated in full (`docs_markdown.py`). `--dry-run` reports new/changed segments per
+  locale.
+
+Because only the diff is billed, a typical update of a few keys or one chapter costs a
+handful of strings per locale rather than the whole catalogue.
+
 ## What the scripts do
 
 - **`translate_ui.py`** groups every string by surface (frontend namespaces, landing UI

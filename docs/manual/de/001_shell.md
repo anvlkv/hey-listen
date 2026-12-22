@@ -1,7 +1,7 @@
 ---
 slug: 001-shell
 locale: de
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -43,7 +43,7 @@ Wenn Sie sich nur eine Sache merken: Das **Analysefenster** auf der Zeitleiste b
 
 ## Mit einem Agenten
 
-Ein Agent stellt über das Model Context Protocol eine Verbindung her. Öffnen Sie **MCP** in der Symbolleiste und schalten Sie es auf **Aktiviert**; das Popover zeigt den Live-Endpunkt an und gibt das `mcpServers`-JSON aus. Richten Sie Ihren Client auf `heylisten-mcp` (die Brücke zur laufenden App) oder auf `hey-listen-cli --mcp` (einen headless Server ohne Fenster) aus. **Agent-Aktionen verfolgen** entscheidet, ob eine über die Brücke verbundene Sitzung dieses Fenster steuert: Bei „Ein“ verfolgt die Benutzeroberfläche jeden Aufruf; bei „Aus“ läuft die Sitzung getrennt und greift niemals auf das geladene Projekt zu.
+Ein Agent stellt eine Verbindung über das MCP her oder arbeitet über die Chat-Leiste innerhalb der App. Öffnen Sie **AI** in der Symbolleiste und wählen Sie einen der drei Zustände aus: **Aus**, **MCP** oder **Agent**. **MCP** zeigt den Live-Endpunkt und das kopierbare `mcpServers`-JSON an; richten Sie Ihren Client auf `heylisten-mcp` (die Brücke zur laufenden App) oder auf `hey-listen-cli --mcp` (einen headless Server ohne Fenster). **„Follow this window“** legt fest, ob eine über die Brücke verbundene Sitzung dieses Fenster steuert: Bei „Ein“ verfolgt die Benutzeroberfläche jeden Aufruf; bei „Aus“ läuft die Sitzung getrennt und greift niemals auf das geladene Projekt zu. **„Agent“** aktiviert den integrierten Agenten – dessen Einstellungen, die Leisten **„Chat“** und **„History“** sowie die Arbeitsbereich-Sandbox –, der in [016](016_agent.md) behandelt wird.
 
 Ein Agent sieht dasselbe Projekt, keine Kopie davon. `get_state` meldet die Quelle, das Analysefenster, die gemeinsam genutzten Parameter, die geöffneten Werkzeuge sowie den Namen und den Pfad des Projekts, damit er sich orientieren kann, bevor er Änderungen vornimmt.
 

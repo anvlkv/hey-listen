@@ -90,7 +90,8 @@ export default function ChatHistory(props: { onOpen: () => void }) {
                       <span>{t("agent.messageCount", { count: session.messageCount })}</span>
                       <span>
                         {t("agent.tokenCount", {
-                          count: formatCompactCount(session.usage.totalTokens),
+                          count: session.usage.totalTokens,
+                          value: formatCompactCount(session.usage.totalTokens),
                         })}
                       </span>
                     </span>

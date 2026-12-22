@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 
 from common import (
     DEEPL_TARGET,
@@ -32,50 +33,34 @@ from common import (
     resolve_glossary,
     translate_batch,
 )
-from ui_tables import (
-    INVARIANT,
-    PLURAL_CATEGORIES,
-    RU_PLURALS,
-    surface_context,
+from ui_reuse import (
+    APP_EN,
+    FTL_EN,
+    LANDING_EN,
+    delete_leaf,
+    leaves,
+    needs_translation,
+    pending_groups,
+    previous_sources,
+    reuse_map,
+    set_leaf,
 )
+from ui_tables import PLURAL_CATEGORIES, RU_PLURALS, surface_context
 
 APP_EN = ROOT / "src" / "i18n" / "locales" / "en"
+
+
 LANDING_EN = ROOT / "landing" / "src" / "i18n" / "ui" / "en.json"
+
+
 FTL_EN = ROOT / "src-tauri" / "locales" / "en" / "app.ftl"
+
 
 PLACEHOLDER = re.compile(r"\{\{[^{}]+\}\}|\{[A-Za-z_][A-Za-z0-9_]*\}")
 # The product name must never be translated as ordinary speech ("Hey, listen").
+
+
 BRAND = re.compile(r"\bHey Listen\b")
-
-
-def leaves(value, prefix=""):
-    if isinstance(value, dict):
-        for key, child in value.items():
-            yield from leaves(child, f"{prefix}.{key}" if prefix else key)
-    else:
-        yield prefix, value
-
-
-def set_leaf(tree, path, value):
-    parts = path.split(".")
-    node = tree
-    for part in parts[:-1]:
-        node = node.setdefault(part, {})
-    node[parts[-1]] = value
-
-
-def delete_leaf(tree, path):
-    parts = path.split(".")
-    node = tree
-    for part in parts[:-1]:
-        node = node[part]
-    del node[parts[-1]]
-
-
-def needs_translation(text: str) -> bool:
-    if not isinstance(text, str) or text in INVARIANT:
-        return False
-    return any(ch.isalpha() for ch in text)
 
 
 def protect(text: str):
@@ -163,13 +148,15 @@ def translate_group(client, texts, target_lang, context, glossary_id):
     return mapping
 
 
-def translate_locale(client, groups, locale, glossary_id):
+def translate_locale(client, groups, locale, glossary_id, reuse):
     target_lang = DEEPL_TARGET[locale]
     mappings = {}
     for name, texts in groups.items():
-        mappings[name] = translate_group(
+        translated = translate_group(
             client, texts, target_lang, surface_context(name), glossary_id
         )
+        # Existing current translations win; only new and changed keys are translated.
+        mappings[name] = {**translated, **reuse.get(name, {})}
     return mappings
 
 
@@ -236,19 +223,33 @@ def main():
 
     app, landing, ftl_lines, ftl_entries = load_en()
     groups = build_groups(app, landing, ftl_entries)
-    strings, chars = count_chars(groups)
-    print(
-        f"{strings} unique strings, {chars} chars per locale; "
-        f"{len(args.locales)} locale(s) = {chars * len(args.locales)} chars total",
-        flush=True,
-    )
+    previous = previous_sources(app, landing, ftl_entries)
+    reuses = {}
+    total_chars = 0
+    for locale in args.locales:
+        reuse = reuse_map(app, landing, ftl_entries, locale, previous)
+        reuses[locale] = reuse
+        pending = pending_groups(groups, reuse)
+        strings, chars = count_chars(pending)
+        reused = sum(
+            len({text for text in texts if text in reuse.get(name, {})})
+            for name, texts in groups.items()
+        )
+        total_chars += chars
+        print(
+            f"{locale}: {strings} new/changed unique strings ({chars} chars), "
+            f"{reused} reused",
+            flush=True,
+        )
     if args.dry_run:
         return
 
     client = make_client()
     glossary_id = resolve_glossary(client, args.glossary)
     for locale in args.locales:
-        mappings = translate_locale(client, groups, locale, glossary_id)
+        reuse = reuses[locale]
+        pending = pending_groups(groups, reuse)
+        mappings = translate_locale(client, pending, locale, glossary_id, reuse)
         out_app = ROOT / "src" / "i18n" / "locales" / locale
         out_app.mkdir(parents=True, exist_ok=True)
         for ns, source in app.items():

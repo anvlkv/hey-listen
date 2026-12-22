@@ -11,6 +11,10 @@ and summary as DeepL context. Fenced code / inline code / URLs / HTML tags are r
 with sentinels and never sent to the API. Markdown structure (headings, list markers,
 table pipes, code fences, links) is restored verbatim.
 
+Only new or changed segments are translated: each locale chapter is aligned with the
+English it was translated from (the `sourceCommit` in its front matter) and unchanged
+translations are reused.
+
 The manual is excluded from the default translation pipeline (English is the source
 and the site/app fall back to it). This script is opt-in: pass `--include-manual` to
 translate a locale's manual deliberately. Front matter keeps the English slug and moves
@@ -32,6 +36,13 @@ from common import (
     translate_batch,
 )
 from docs_chapters import chapter_context, select_chapters
+from docs_markdown import (
+    parse_body,
+    pending_segments,
+    reuse_for_locale,
+    rewrite_frontmatter,
+    split_frontmatter,
+)
 
 MANUAL_EN = ROOT / "docs" / "manual" / "en"
 
@@ -43,8 +54,14 @@ INVARIANT = {
     "Unlicense", "Hey Listen", "Timeline", "Workbench", "Synth", "Filter",
     "macOS", "Windows", "Linux", "F6", "Cmd", "Ctrl", "Shift", "Tab",
 }
+
+
 SENTINEL = re.compile(r"⟦(\d+)⟧")
+
+
 LOOSE_SENTINEL = re.compile(r"⟦[^⟦⟧]*?(\d+)[^⟦⟧]*?⟧")
+
+
 BRAND = re.compile(r"\bHey Listen\b")
 
 
@@ -113,148 +130,6 @@ def needs_translation(protected: str) -> bool:
     return any(ch.islower() for ch in plain)
 
 
-def split_frontmatter(text: str):
-    if text.startswith("---\n"):
-        end = text.find("\n---\n", 4)
-        if end != -1:
-            cut = end + len("\n---\n")
-            return text[:cut], text[cut:]
-    return "", text
-
-
-def rewrite_frontmatter(front: str, locale: str, commit: str) -> str:
-    out = []
-    for line in front.splitlines(keepends=True):
-        if line.startswith("locale:"):
-            out.append(f"locale: {locale}\n")
-        elif line.startswith("sourceCommit:"):
-            out.append(f"sourceCommit: {commit}\n")
-        elif line.startswith("status:"):
-            out.append("status: machine-translated\n")
-        else:
-            out.append(line)
-    return "".join(out)
-
-
-LIST_ITEM = re.compile(r"^(\s*(?:[-*+]|\d+\.)\s+)(.*?)(\r?\n)?$")
-HEADING = re.compile(r"^(#{1,6}\s+)(.*?)(\r?\n)?$")
-HEADING_NUMBER = re.compile(r"^(\d{3}\s*[—–-]\s+)(.*)$")
-
-
-def parse_body(body: str):
-    """Split a Markdown body into raw/translatable pieces."""
-    lines = body.splitlines(keepends=True)
-    pieces = []
-    index = 0
-    in_code = False
-
-    def add_raw(text):
-        if text:
-            pieces.append(("raw", text))
-
-    while index < len(lines):
-        line = lines[index]
-
-        if line.lstrip().startswith("```"):
-            in_code = not in_code
-            add_raw(line)
-            index += 1
-            continue
-        if in_code:
-            add_raw(line)
-            index += 1
-            continue
-        if not line.strip():
-            add_raw(line)
-            index += 1
-            continue
-
-        heading = HEADING.match(line)
-        if heading:
-            prefix, content, eol = heading.group(1), heading.group(2), heading.group(3) or ""
-            number = HEADING_NUMBER.match(content)
-            if number:
-                add_raw(f"{prefix}{number.group(1)}")
-                pieces.append(("seg", number.group(2)))
-            else:
-                add_raw(prefix)
-                pieces.append(("seg", content))
-            add_raw(eol)
-            index += 1
-            continue
-
-        stripped = line.strip()
-        if stripped in ("---", "***", "___"):
-            add_raw(line)
-            index += 1
-            continue
-
-        if stripped.startswith("|"):
-            if re.fullmatch(r"\s*\|?[\s:|-]+\|?\s*\r?\n?", line) and "-" in line:
-                add_raw(line)
-                index += 1
-                continue
-            eol = "\r\n" if line.endswith("\r\n") else "\n" if line.endswith("\n") else ""
-            row = line[: len(line) - len(eol)]
-            for i, part in enumerate(row.split("|")):
-                if i > 0:
-                    add_raw("|")
-                if not part:
-                    continue
-                core = part.strip()
-                if not core:
-                    add_raw(part)
-                    continue
-                lead = part[: len(part) - len(part.lstrip())]
-                trail = part[len(part.rstrip()) :]
-                add_raw(lead)
-                pieces.append(("seg", core))
-                add_raw(trail)
-            add_raw(eol)
-            index += 1
-            continue
-
-        item = LIST_ITEM.match(line)
-        if item:
-            prefix, content = item.group(1), item.group(2)
-            index += 1
-            while index < len(lines):
-                nxt = lines[index]
-                if not nxt.strip():
-                    break
-                if LIST_ITEM.match(nxt) or HEADING.match(nxt) or nxt.lstrip().startswith("```"):
-                    break
-                if nxt.strip().startswith("|") or nxt.startswith((" ", "\t")):
-                    content = f"{content} {nxt.strip()}"
-                    index += 1
-                    continue
-                break
-            add_raw(prefix)
-            pieces.append(("seg", content))
-            add_raw("\n")
-            continue
-
-        content_lines = [line.strip()]
-        index += 1
-        while index < len(lines):
-            nxt = lines[index]
-            if not nxt.strip():
-                break
-            if (
-                nxt.lstrip().startswith("```")
-                or HEADING.match(nxt)
-                or LIST_ITEM.match(nxt)
-                or nxt.strip().startswith("|")
-            ):
-                break
-            content_lines.append(nxt.strip())
-            index += 1
-        pieces.append(("seg", " ".join(content_lines)))
-        add_raw("\n")
-
-    return pieces
-
-
 def collect_files(chapters: list[str] | None = None):
     selected = set(select_chapters(chapters))
     files = {}
@@ -274,22 +149,24 @@ def collect_files(chapters: list[str] | None = None):
                 continue
             seen.setdefault(text, (protected, tokens))
             protected_pieces.append(("seg", text))
-        files[path.name] = (front, protected_pieces, seen, chapter_context(path.name, body))
+        files[path.name] = (front, protected_pieces, seen, chapter_context(path.name, body), body)
     return files
 
 
-def translate_files(client, files, locale, glossary_id):
+def translate_files(client, files, locale, glossary_id, reuses=None):
     target_lang = DEEPL_TARGET[locale]
     mappings = {}
-    for name, (_front, _pieces, seen, context) in files.items():
-        originals = list(seen)
+    for name, (_front, _pieces, seen, context, _body) in files.items():
+        reuse = (reuses or {}).get(name, {})
+        originals = [text for text in seen if text not in reuse]
         payload = [seen[text][0] for text in originals]
-        values = translate_batch(client, payload, target_lang, context, glossary_id)
-        mapping = {}
-        for text, value in zip(originals, values):
-            _protected, tokens = seen[text]
-            mapping[text] = restore_tokens(value, tokens)
-        mappings[name] = mapping
+        translated = {}
+        if payload:
+            values = translate_batch(client, payload, target_lang, context, glossary_id)
+            for text, value in zip(originals, values):
+                _protected, tokens = seen[text]
+                translated[text] = restore_tokens(value, tokens)
+        mappings[name] = {**translated, **reuse}
     return mappings
 
 
@@ -323,18 +200,22 @@ def main():
         raise SystemExit(f"unsupported locale(s): {', '.join(unknown)}")
 
     files = collect_files(args.chapters)
-    segments = sum(len(entry[2]) for entry in files.values())
-    chars = sum(
-        len(protected)
-        for _front, _pieces, seen, _context in files.values()
-        for protected, _tokens in seen.values()
-    )
     print(f"chapters: {', '.join(files)}", flush=True)
-    print(
-        f"{segments} unique segments, {chars} chars per locale; "
-        f"{len(args.locales)} locales = {chars * len(args.locales)} chars total",
-        flush=True,
-    )
+    # Only the added/changed segments are billed: each locale's existing chapters are
+    # aligned with the English they were translated from, and unchanged segments reused.
+    reuses_by_locale = {}
+    total_chars = 0
+    for locale in args.locales:
+        reuses = reuse_for_locale(locale, files)
+        reuses_by_locale[locale] = reuses
+        pending = pending_segments(files, reuses)
+        segments = sum(len(entry) for entry in pending.values())
+        chars = 0
+        for name, (_front, _pieces, seen, _context, _body) in files.items():
+            for text in pending[name]:
+                chars += len(seen[text][0])
+        total_chars += chars
+        print(f"{locale}: {segments} new/changed segments ({chars} chars)", flush=True)
     if args.dry_run:
         return
     if not args.include_manual:
@@ -348,10 +229,10 @@ def main():
     client = make_client()
     glossary_id = resolve_glossary(client, args.glossary)
     for locale in args.locales:
-        mappings = translate_files(client, files, locale, glossary_id)
+        mappings = translate_files(client, files, locale, glossary_id, reuses_by_locale[locale])
         out_dir = ROOT / "docs" / "manual" / locale
         out_dir.mkdir(parents=True, exist_ok=True)
-        for name, (front, pieces, _seen, _context) in files.items():
+        for name, (front, pieces, _seen, _context, _body) in files.items():
             (out_dir / name).write_text(
                 render_file(front, pieces, mappings[name], locale, commit)
             )

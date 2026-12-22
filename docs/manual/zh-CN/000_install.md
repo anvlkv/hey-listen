@@ -1,7 +1,7 @@
 ---
 slug: 000-install
 locale: zh-CN
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -65,4 +65,4 @@ npm run tauri build    # write a release bundle
 
 ## 使用代理
 
-安装过程无需调用 MCP —— 但一旦应用程序打开，便由代理进行驱动。在代理的弹出窗口中启用 MCP，然后将代理指向该应用程序；[驱动分析引擎](audio-analysis/SKILL.md) 介绍了两种操作模式（实时应用程序或无头模式）以及如何开始。
+安装过程无需调用 MCP —— 但一旦应用程序打开，便由代理进行驱动。 在工具栏中打开 **AI**，选择 **MCP** 让外部代理连接到该应用，或选择 **Agent** 与内置代理进行对话 ([016](016_agent.md))；[驱动分析引擎](audio-analysis/SKILL.md) 介绍了两种外部交互方式（实时应用或无头模式）以及入门指南。

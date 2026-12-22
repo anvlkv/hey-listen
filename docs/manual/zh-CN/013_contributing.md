@@ -1,7 +1,7 @@
 ---
 slug: 013-contributing
 locale: zh-CN
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 
@@ -59,7 +59,7 @@ status: machine-translated
 | 边界类型（IPC / 项目） | `cargo test` — 它会重新生成 `src/bindings/`；提交结果 |
 | 仅限 UI、布局或 CSS | `npm run dev`，然后是 `http://localhost:1420/preview.html` |
 | 入门指南、手册、路线图、致谢 | `npm run check:landing`; `npm run build:landing` |
-| 端到端可见的行为 | `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts` |
+| 端到端可见的行为 | `npm run test:e2e -- --spec tests/tests/e2e/specs/<file>.spec.ts` |
 | 代码检查 / 格式调整 / 重复检测 / 文件大小 | 匹配的 `maid:*` 脚本；在移交前完整执行一次 `npm run maid` |
 
 仅当捆绑包本身重要时才运行 `npm run build`；缺少 `dist/` 会阻塞 `cargo check`。

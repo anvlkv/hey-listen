@@ -109,9 +109,11 @@ import/export button of its own. A multi-port node's record label must list its 
 inputs-then-outputs order, and a port name beginning with a compass letter must be quoted;
 take the skeleton from `get_node` rather than guessing either.
 
-**Install the agent skills.** In the Toolbar **MCP** popover, **Install skills** copies
-the bundled `audio-analysis` and `rhai` skills into a folder you pick, so your agent has
-the same catalog, DOT conventions and Rhai contract this chapter describes.
+**Install the agent skills.** In the Toolbar **AI** popover (with **MCP** selected),
+**Install skills** copies the bundled `audio-analysis` and `rhai` skills into a folder
+you pick, so your agent has the same catalog, DOT conventions and Rhai contract this
+chapter describes. The built-in agent already carries them — in **Agent** mode it builds,
+validates and runs the same graph from [Chat](016_agent.md).
 
 ## With an agent
 
@@ -136,6 +138,8 @@ run_analysis_graph { graphFile: "graph.dot", includeData: true, maxPoints: 256 }
   shows its charts in the window; a one-shot `graph` touches no tabs.
 - Prefer passing `graphFile` for a multi-line DOT graph: a JSON-string argument can lose
   its newlines before the parser sees it.
+- The built-in agent drives the same calls — analyzer nodes, `rhai` transforms, `viz:*`
+  and `export` sinks — from the Chat rail; see [016](016_agent.md).
 
 The full surface — node kinds, port and record-label rules, the envelope and the gotchas —
 is the agent reference: [Driving the analysis engine](audio-analysis/SKILL.md),

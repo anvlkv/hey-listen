@@ -11,8 +11,8 @@
     "**/landing/**",
     "**/src-tauri/target/**",
     "**/src-tauri/gen/**",
-    "**/e2e/artifacts/**",
-    "**/e2e/.fixtures/**",
+    "**/tests/e2e/artifacts/**",
+    "**/tests/e2e/.fixtures/**",
     "**/video/**",
     "**/*.md",
     "**/package-lock.json"

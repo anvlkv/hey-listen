@@ -25,7 +25,7 @@ hey-listen/
 │   ├── mcp/             stdio MCP entry
 │   ├── tests/           integration tests + shared fixtures
 │   └── capabilities/    Tauri permission manifests
-├── e2e/                 WebdriverIO specs, support helpers, fixtures
+├── tests/e2e/           WebdriverIO specs, support helpers, fixtures
 ├── docs/                manual/ · development/ · archive/ — see `docs/README.md`
 ├── scripts/             maid gates, sidecar staging
 ├── landing/             Astro landing page and the published manual/docs
@@ -34,7 +34,7 @@ hey-listen/
 ```
 
 Git-ignored output is omitted (`node_modules/`, `dist/`, `src-tauri/target/`,
-`src-tauri/binaries/`, `e2e/artifacts/`).
+`src-tauri/binaries/`, `tests/e2e/artifacts/`).
 
 ## Workflow
 
@@ -84,7 +84,7 @@ Run the narrowest command that covers the change, then stop.
 | A boundary type (IPC / project) | `cargo test` — it regenerates `src/bindings/`; commit the result |
 | UI, layout or CSS only | `npm run dev`, then `http://localhost:1420/preview.html`; no cargo |
 | Landing, manual pages, roadmap, acknowledgements | `npm run check:landing`; `npm run build:landing` |
-| E2E-visible behaviour | `npm run test:e2e -- --spec e2e/specs/<file>.spec.ts` |
+| E2E-visible behaviour | `npm run test:e2e -- --spec tests/e2e/specs/<file>.spec.ts` |
 | Lint / format / dup / size | the matching `maid:*` script; full `npm run maid` once before handing off |
 
 - **Fresh checkout:** run `npm run sidecar` once before any `cargo` command — Tauri
@@ -102,11 +102,11 @@ Run the narrowest command that covers the change, then stop.
   `src-tauri/tests/support/*.rs`, shared derive lists → one `macro_rules!`, chart-image
   registration → `components/analyzer/chartImage.ts`, a shared uPlot stack →
   `CompareTimeChart.tsx`, graph tab chrome → `GraphTabChrome.tsx`, WebdriverIO hooks →
-  `e2e/support/session.ts`, node param tables → a row builder (see `reverb.rs`), shared
+  `tests/e2e/support/session.ts`, node param tables → a row builder (see `reverb.rs`), shared
   CSS → `src/styles/shared.css`. The clone gate is a ratchet: fix the clone and lower
   `threshold` in `.jscpd.json` in the same change.
 - **One list, one place.** Pick the owner (an enum, a doc, a type) and have everything
-  else link or import it — `e2e/support/tools.ts` imports `AnalyzerId` and `AnalyzerView`
+  else link or import it — `tests/e2e/support/tools.ts` imports `AnalyzerId` and `AnalyzerView`
   rather than restating them. When two surfaces must agree, add a test instead of a
   comment. **Counts are never prose:** write "every analyzer in `AnalyzerId`", not
   "29 tools".
@@ -122,7 +122,7 @@ Run the narrowest command that covers the change, then stop.
   `CompareViewFamily` (compare dispatch) — read their values from the types, do not
   restate them here. **Annotation** is what the user writes; **a note is musical** (only
   the `noteMetrics` segments). Never bulk-rename a word across the tree. Display copy says
-  "annotation"; rename its test id in `e2e/support/selectors.ts` in the same change.
+  "annotation"; rename its test id in `tests/e2e/support/selectors.ts` in the same change.
   `WindowKind` is ours, `WindowFn` is oxiaudio's; qualify `flexaudio::SourceKind`;
   `SourceData` is our PCM buffer.
 

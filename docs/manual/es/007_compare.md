@@ -1,7 +1,7 @@
 ---
 slug: 007-compare
 locale: es
-sourceCommit: 58098e1
+sourceCommit: 028fffc
 status: machine-translated
 ---
 

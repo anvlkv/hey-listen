@@ -7,7 +7,7 @@ import Readout from "./Readout";
 import { createUplotZoom } from "./uplotZoom";
 import { mirrorCursor, syncView } from "./syncPlugins";
 import { FREQ_AXIS_SPACE, X_AXIS_SIZE, Y_AXIS_SIZE, Y_AXIS_SPACE } from "./axisFormat";
-import { chartAxisStyle, NoAudioState, UplotChartPlot } from "./chartCommon";
+import { chartAxisStyle, thumbnailAxisStyle, NoAudioState, UplotChartPlot } from "./chartCommon";
 import ChartLegend from "./chartLegend";
 import ModulationNotes from "./ModulationNotes";
 import { verticalMarks, verticalRegions, type VerticalMark } from "./verticalMarkers";
@@ -266,7 +266,10 @@ export default function ModulationView(props: {
                   }}
                   axes={
                     props.thumbnail
-                      ? []
+                      ? [
+                          { ...thumbnailAxisStyle(), values: rateAxisValues },
+                          { ...thumbnailAxisStyle() },
+                        ]
                       : [
                           {
                             ...chartAxisStyle(),

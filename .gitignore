@@ -19,8 +19,8 @@ dist
 /public/help/
 
 # E2E (M8): generated fixtures and run artifacts (report + logs)
-/e2e/.fixtures/
-/e2e/artifacts/
+/tests/e2e/.fixtures/
+/tests/e2e/artifacts/
 logs/
 
 # Lighthouse harness (M32): the preview build, its temp WAV/analysis dump, and the

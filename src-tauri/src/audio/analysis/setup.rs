@@ -284,19 +284,22 @@ pub(crate) fn output_mode(args: &Value) -> Result<OutputMode, String> {
         Some(_) => return Err("`maxPoints` requires `includeData: true`".to_string()),
         None => None,
     };
-    // The selection strategy only applies when a point cap is actually thinning.
+    // The selection strategy only matters when a point cap is actually thinning. A node
+    // carries its catalog defaults, so the default mode beside a null `maxPoints` is a
+    // harmless no-op; only a non-default mode asks for a cap that is not set.
     let point_selection = match args.get("maxPointsMode").filter(|value| !value.is_null()) {
-        Some(_) if max_points.is_none() => {
-            return Err("`maxPointsMode` requires `maxPoints`".to_string())
-        }
         Some(value) => {
             let text = value.as_str().ok_or("`maxPointsMode` must be a string")?;
-            text.parse::<PointSelection>().map_err(|_| {
+            let selection = text.parse::<PointSelection>().map_err(|_| {
                 format!(
                     "unknown `maxPointsMode`: {text} (expected one of {})",
                     <PointSelection as strum::VariantNames>::VARIANTS.join(", ")
                 )
-            })?
+            })?;
+            if max_points.is_none() && selection != PointSelection::default() {
+                return Err("`maxPointsMode` requires `maxPoints`".to_string());
+            }
+            selection
         }
         None => PointSelection::default(),
     };
