@@ -1068,6 +1068,25 @@ h4 {
   min-width: 0;
 }
 
+/* The agent feature: the CLI/MCP snippets sit under the copy; the chat capture stays
+   in the media column beside it. */
+.agent-snippets {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.agent-snippets .code-card pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The agent capture is a tall rail: cap it so it reads as a side panel, not a wall. */
+#agents .shot-frame {
+  max-width: 360px;
+  margin-inline: auto;
+}
+
 .feature-below {
   grid-column: 1 / -1;
   margin-top: clamp(2rem, 4vw, 3rem);
@@ -1105,8 +1124,12 @@ h4 {
 }
 
 .image-deck--rail .image-card {
-  width: min(72%, 272px);
+  /* Match the rail captures' aspect (720 × 1012) so the whole panel shows; a
+     wider capture is never cropped by the card. */
   height: 420px;
+  width: auto;
+  aspect-ratio: 720 / 1012;
+  max-width: min(72%, 300px);
 }
 
 .image-deck--panel .image-deck__stage {
@@ -1140,6 +1163,13 @@ h4 {
   height: 100%;
   object-fit: cover;
   object-position: top;
+}
+
+/* A rail capture never crops: a card slightly off its aspect is letterboxed in the
+   rail's own background instead. */
+.image-deck--rail .image-card img {
+  object-fit: contain;
+  object-position: center top;
 }
 
 .image-deck--panel .image-card img {
@@ -2629,6 +2659,65 @@ h4 {
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
+  cursor: zoom-in;
+}
+
+/* The manual's large image preview: a modal overlay with the capture at full size. */
+.doc-lightbox {
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: clamp(0.75rem, 3vw, 2.5rem);
+  border: 0;
+  background: rgba(4, 5, 9, 0.86);
+  backdrop-filter: blur(6px);
+  overflow: auto;
+  cursor: zoom-out;
+}
+
+.doc-lightbox::backdrop {
+  background: rgba(4, 5, 9, 0.86);
+}
+
+.doc-lightbox[open] {
+  display: grid;
+  place-items: center;
+}
+
+.doc-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - clamp(1.5rem, 6vw, 5rem));
+  width: auto;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 30px 90px -30px rgba(0, 0, 0, 0.9);
+  cursor: zoom-out;
+}
+
+.doc-lightbox__close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.doc-lightbox__close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .prose table {
@@ -2844,8 +2933,10 @@ h4 {
   }
 
   .image-deck--rail .image-card {
-    width: min(78%, 250px);
     height: 348px;
+    width: auto;
+    aspect-ratio: 720 / 1012;
+    max-width: min(78%, 280px);
   }
 
   .image-deck--panel .image-deck__stage {

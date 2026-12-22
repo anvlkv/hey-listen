@@ -70,10 +70,21 @@ export default function App() {
   let disposeAgent: (() => void) | undefined;
   let disposed = false;
 
-  // Agent mode is a chat rail: give it enough room when entering, never shrink it back.
+  // Agent mode is a chat rail: widen the Sidebar on entering, and give the room back
+  // when leaving, unless the user resized it while in Agent mode.
+  let beforeAgentWidth: number | null = null;
   createEffect(
     on(surfaceMode, (mode) => {
-      if (mode === "agent") setSidebarWidth((width) => Math.max(width, AGENT_SIDEBAR_WIDTH));
+      if (mode === "agent") {
+        const current = sidebarWidth();
+        if (current < AGENT_SIDEBAR_WIDTH) {
+          beforeAgentWidth = current;
+          setSidebarWidth(AGENT_SIDEBAR_WIDTH);
+        }
+      } else if (beforeAgentWidth !== null) {
+        if (sidebarWidth() === AGENT_SIDEBAR_WIDTH) setSidebarWidth(beforeAgentWidth);
+        beforeAgentWidth = null;
+      }
     }),
   );
 

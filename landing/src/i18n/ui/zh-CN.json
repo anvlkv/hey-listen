@@ -172,6 +172,8 @@
   "docs.previous": "上一页",
   "docs.next": "下一页",
   "docs.onThisPage": "本页面内容",
+  "docs.imagePreview": "预览图片",
+  "docs.close": "关闭",
   "docs.suffix": "Hey Listen 手册",
   "docs.indexDescription": "如何分章节使用 Hey Listen。",
   "docs.pageDescription": "{title} — 如何使用 Hey Listen。",

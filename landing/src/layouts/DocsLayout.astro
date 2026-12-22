@@ -180,4 +180,46 @@ const filmLabel = film && tutorialFilms.includes(film) ? tl(locale, "docs.videoT
       )
     }
   </div>
+
+  <dialog class="doc-lightbox" id="doc-lightbox" aria-label={tl(locale, "docs.imagePreview")}>
+    <button type="button" class="doc-lightbox__close" aria-label={tl(locale, "docs.close")}>
+      ×
+    </button>
+    <img alt="" />
+  </dialog>
 </Layout>
+
+<script>
+  // Click an image in the manual prose to see it at full size in a modal dialog.
+  // Esc, the close button, a backdrop click or a click on the image itself closes it.
+  const dialog = document.getElementById("doc-lightbox") as HTMLDialogElement | null;
+  const lightboxImg = dialog?.querySelector("img");
+
+  if (dialog && lightboxImg) {
+    const open = (source: HTMLImageElement) => {
+      lightboxImg.src = source.currentSrc || source.src;
+      lightboxImg.alt = source.alt;
+      dialog.showModal();
+    };
+    const close = () => dialog.close();
+
+    for (const img of document.querySelectorAll<HTMLImageElement>(".prose img")) {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.addEventListener("click", () => open(img));
+      img.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          open(img);
+        }
+      });
+    }
+
+    dialog.querySelector(".doc-lightbox__close")?.addEventListener("click", close);
+    lightboxImg.addEventListener("click", close);
+    dialog.addEventListener("click", (event) => {
+      // A click on the dialog element itself is the backdrop, not the image.
+      if (event.target === dialog) close();
+    });
+  }
+</script>

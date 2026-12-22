@@ -172,6 +172,8 @@
   "docs.previous": "Précédent",
   "docs.next": "Suivant",
   "docs.onThisPage": "Sur cette page",
+  "docs.imagePreview": "Aperçu de l'image",
+  "docs.close": "Fermer",
   "docs.suffix": "Manuel Hey Listen",
   "docs.indexDescription": "Comment utiliser Hey Listen, chapitre par chapitre.",
   "docs.pageDescription": "{title} — comment utiliser Hey Listen.",

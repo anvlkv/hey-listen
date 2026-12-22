@@ -172,6 +172,8 @@
   "docs.previous": "Previous",
   "docs.next": "Next",
   "docs.onThisPage": "On this page",
+  "docs.imagePreview": "Preview image",
+  "docs.close": "Close",
   "docs.suffix": "Hey Listen manual",
   "docs.indexDescription": "How to use Hey Listen, chapter by chapter.",
   "docs.pageDescription": "{title} — how to use Hey Listen.",

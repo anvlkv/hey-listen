@@ -172,6 +172,8 @@
   "docs.previous": "前へ",
   "docs.next": "次へ",
   "docs.onThisPage": "このページでは",
+  "docs.imagePreview": "画像をプレビュー",
+  "docs.close": "閉じる",
   "docs.suffix": "Hey Listen マニュアル",
   "docs.indexDescription": "Hey Listenの使い方について、章ごとに解説します。",
   "docs.pageDescription": "{title} — Hey Listenの使い方。",

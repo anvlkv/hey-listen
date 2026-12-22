@@ -172,6 +172,8 @@
   "docs.previous": "Zurück",
   "docs.next": "Weiter",
   "docs.onThisPage": "Auf dieser Seite",
+  "docs.imagePreview": "Bildvorschau",
+  "docs.close": "Schließen",
   "docs.suffix": "Hey Listen-Handbuch",
   "docs.indexDescription": "Anleitung zur Verwendung von Hey Listen, Kapitel für Kapitel.",
   "docs.pageDescription": "{title} – So verwenden Sie Hey Listen.",

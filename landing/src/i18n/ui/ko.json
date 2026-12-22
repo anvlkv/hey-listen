@@ -172,6 +172,8 @@
   "docs.previous": "이전",
   "docs.next": "다음",
   "docs.onThisPage": "이 페이지에서",
+  "docs.imagePreview": "이미지 미리 보기",
+  "docs.close": "닫기",
   "docs.suffix": "Hey Listen 매뉴얼",
   "docs.indexDescription": "Hey Listen 사용법, 챕터별 설명.",
   "docs.pageDescription": "{title} — Hey Listen 사용 방법.",
