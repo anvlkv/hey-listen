@@ -2,6 +2,7 @@
 
 use super::{calibration, median, params, peak_amplitude_for_spl, tone, RATE};
 use crate::audio::analysis::psychoacoustics::bands::critical_band_edges;
+use crate::audio::analysis::psychoacoustics::loudness::binaural_gain;
 use crate::audio::analysis::psychoacoustics::scales::{bark, cam, Scale};
 use crate::audio::analysis::{run, AnalysisResult, LoudnessResult, MatrixResult, ToolOptions};
 use crate::audio::analyzers::AnalyzerId;
@@ -183,18 +184,23 @@ fn the_specific_loudness_bands_integrate_to_the_total() {
     let mut bark_sum = 0.0f64;
     for band in 0..matrix.bins {
         let value = f64::from(matrix.values[frame * matrix.bins + band]);
-        // The values are sone per **Cam**: only a Cam-width integration reproduces N.
+        // The values are sone per **Cam**: only a Cam-width integration reproduces the
+        // per-ear specific-loudness integral.
         sum += value * f64::from(cam(edges[band + 1]) - cam(edges[band]));
         bark_sum += value * f64::from(bark(edges[band + 1]) - bark(edges[band]));
     }
+    // `specificLoudness` reports ONE ear before binaural inhibition (ISO 532-2), so its
+    // integral is `N / binaural_gain()`; the two-ear total is the gain applied on top.
+    let gain = binaural_gain();
     let expected = f64::from(total.loudness_sone[frame].unwrap_or(0.0));
+    let scaled = sum * gain;
     assert!(
-        (sum - expected).abs() <= expected.max(0.1) * 0.05,
-        "Cam band sum {sum} does not approximate N = {expected}"
+        (scaled - expected).abs() <= expected.max(0.1) * 0.05,
+        "per-ear Cam band sum {sum} × gain {gain} = {scaled} does not approximate N = {expected}"
     );
     // The same values over Bark widths do not: the unit is sone/Cam, not sone/Bark.
     assert!(
-        (bark_sum - expected).abs() > expected.max(0.1) * 0.05,
-        "Bark band sum {bark_sum} also reproduces N = {expected}, so the Cam widths are not discriminated"
+        (bark_sum * gain - expected).abs() > expected.max(0.1) * 0.05,
+        "Bark band sum {bark_sum} × gain also reproduces N = {expected}, so the Cam widths are not discriminated"
     );
 }

@@ -146,10 +146,15 @@ pub(super) fn loudness(
 
 /// The specific-loudness map `N'(z)` per frame on the requested ERB bands.
 ///
-/// `bands` holds the band-centre frequencies (Hz) and `values` the band-mean specific
-/// loudness in **sone per Cam**, frame-major: the density integrates over the ERB
-/// (Cam) axis, not Bark. Each band's mean is measured over its full span, so summing
-/// `value × band span in Cam` reproduces the total loudness.
+/// `bands` holds the band-centre frequencies (Hz) and `values` the band-mean **per-ear**
+/// specific loudness in **sone per Cam** before binaural inhibition (the ISO 532-2
+/// reporting convention, matching phonometry), frame-major: the density integrates
+/// over the ERB (Cam) axis, not Bark. Each band's mean is measured over its full span,
+/// so summing `value × band span in Cam` gives the per-ear integral; multiplying that
+/// sum by [`binaural_gain`] reproduces the `loudness` tool's total `N` (the `loudness`
+/// total already includes the two-ear gain).
+///
+/// [`binaural_gain`]: super::super::psychoacoustics::loudness::binaural_gain
 pub(super) fn specific_loudness(
     mono: &[f32],
     sample_rate: u32,

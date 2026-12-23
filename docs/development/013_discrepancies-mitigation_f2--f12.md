@@ -108,6 +108,8 @@ After F-8, re-measure; the *residual* gap is a genuine model question. Dispositi
 
 **Recommendation:** fix F-8 + F-14 + the deterministic clusters unconditionally; for F-9…F-13, make a per-finding *disposition* decision (port vs. formally document) rather than a blanket port — a full ISO 532-2/1 + ECMA-418-2 port is a milestone in itself and touches the shared `psychoacoustics/` models used by several tools. The `about()` disclaimers become either removed (if conformant) or tightened with the specific remaining divergence.
 
+**Status (M50.G.G):** F-9 is **narrowed, not resolved**. The engine's Moore–Glasberg model matches phonometry MG on `meanSone`/`n5Phon` and, after `analyze_frame` reports `specific` as the per-ear pattern before binaural inhibition (ISO 532-2 convention, `sone`/`phon` keep the two-ear total), on the `specificLoudness` calibration fixtures. Only three steady checks remain xfailed (`perception_tone_250`/`_8k` `maxSone`, `perception_harmonic` `n5Sone`): their expected values are Zwicker/MoSQITo, which differ from MG beyond the shared 15 % tolerance (measured 43 %, 66 %, 13 %). Disposition: documented cross-model spread, pending a decision whether to add an ISO 532-1 Zwicker model.
+
 ---
 
 ## Cross-cutting protocol (every fixed finding)

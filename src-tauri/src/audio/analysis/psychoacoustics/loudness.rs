@@ -13,10 +13,13 @@
 //! full ISO 532-2 conformance procedure is not implemented or tested here.
 //!
 //! The input is a mono, diotic signal, so both ears receive the same excitation.
-//! The reported `N` includes the binaural sum and the model's binaural inhibition,
-//! and [`FrameLoudness::specific`] is scaled the same way. Both are integrated with
-//! the same trapezoidal quadrature on the model's uniform ERB (Cam) grid, so
-//! [`band_mean`] over a partition of that axis reproduces `N` exactly.
+//! The reported `N` includes the binaural sum and the model's binaural inhibition.
+//! [`FrameLoudness::specific`] is the **per-ear** pattern before binaural inhibition
+//! (the ISO 532-2 reporting convention, matching phonometry's `specific` docstring:
+//! "one ear before binaural inhibition"), so its trapezoidal integral over the
+//! model's uniform ERB (Cam) grid is `N / binaural_gain()`. Both are integrated with
+//! the same trapezoidal quadrature, so [`band_mean`] over a partition of that axis
+//! reproduces the per-ear integral to within `binaural_gain()` of `N`.
 
 use std::sync::LazyLock;
 
@@ -86,11 +89,13 @@ fn grid() -> &'static Grid {
 
 /// The loudness of one STFT frame.
 pub struct FrameLoudness {
-    /// Specific loudness `N'(z)` on the model's 0.1-Cam grid, both ears, sone/Cam.
-    /// Its trapezoidal integral over the grid is [`FrameLoudness::sone`];
-    /// [`band_mean`] over a partition of the axis reproduces it.
+    /// Per-ear specific loudness `N'(z)` on the model's 0.1-Cam grid, sone/Cam — the
+    /// pattern of one ear **before** binaural inhibition (the ISO 532-2 reporting
+    /// convention, matching phonometry). Its trapezoidal integral over the grid is
+    /// [`FrameLoudness::sone`] divided by [`binaural_gain`]; [`band_mean`] over a
+    /// partition of the axis reproduces that per-ear integral.
     pub specific: Vec<f32>,
-    /// Total loudness `N`, in sones.
+    /// Total loudness `N`, in sones, both ears after binaural inhibition.
     pub sone: f32,
     /// Loudness level `LN`, in phons.
     pub phon: f32,
@@ -160,11 +165,12 @@ pub fn analyze_frame(freqs: &[f32], levels: &[f32]) -> FrameLoudness {
     let source = source_levels(&components);
     let excitation = excitation(&components, &source, grid);
     let per_ear = per_ear_specific(&excitation, grid);
-    let gain = binaural_gain();
-    let specific: Vec<f32> = per_ear.iter().map(|&value| (value * gain) as f32).collect();
+    // The reported pattern is one ear before binaural inhibition; the total applies the
+    // two-ear gain on top of the per-ear integral.
+    let specific: Vec<f32> = per_ear.iter().map(|&value| value as f32).collect();
     // The same trapezoidal integral the rebinning uses: a plain `step × Σ samples`
     // would differ from it by `step/2 × (first + last)` and break the identity.
-    let sone = (grid_integral(&per_ear, I_STEP) * gain) as f32;
+    let sone = (grid_integral(&per_ear, I_STEP) * binaural_gain()) as f32;
     FrameLoudness {
         specific,
         sone: if sone.is_finite() { sone.max(0.0) } else { 0.0 },
@@ -172,12 +178,14 @@ pub fn analyze_frame(freqs: &[f32], levels: &[f32]) -> FrameLoudness {
     }
 }
 
-/// Mean specific loudness over the ERB-rate span `[z_lo, z_hi]` (Cam).
+/// Mean specific loudness over the ERB-rate span `[z_lo, z_hi]` (Cam), per ear.
 ///
 /// The pattern is linear between the model's 0.1-Cam samples; the integral is
 /// divided by the **full** span, so summing `band_mean * span` over a partition of
-/// the axis reproduces the total loudness ([`analyze_frame`] uses the same
-/// trapezoidal quadrature). Bands outside the modelled range are 0.
+/// the axis reproduces the per-ear specific-loudness integral [`analyze_frame`]
+/// reports in [`FrameLoudness::specific`]. Multiplying that sum by [`binaural_gain`]
+/// gives the total loudness `N` (the per-ear pattern is before binaural inhibition).
+/// Bands outside the modelled range are 0.
 pub fn band_mean(pattern: &[f32], z_lo: f32, z_hi: f32) -> f32 {
     let (lo, hi) = (f64::from(z_lo.min(z_hi)), f64::from(z_lo.max(z_hi)));
     let span = hi - lo;
@@ -325,9 +333,10 @@ fn per_ear_specific(excitation: &[f64], grid: &Grid) -> Vec<f64> {
 }
 
 /// Both-ear gain for a diotic signal: two ears divided by the binaural-inhibition
-/// factor of Formulae 10–13 at a unit contralateral/ipsilateral ratio, which makes
-/// the reported specific loudness integrate to the reported total loudness.
-fn binaural_gain() -> f64 {
+/// factor of Formulae 10–13 at a unit contralateral/ipsilateral ratio. It maps the
+/// reported per-ear specific loudness to the two-ear total: `N = binaural_gain() ×
+/// ∫ N'(z) dz`, so the pattern's integral is `N / binaural_gain()`.
+pub fn binaural_gain() -> f64 {
     let inhibition = 2.0 / (1.0 + (1.0 / 1.0f64.cosh()).powf(INH_THETA));
     2.0 / inhibition
 }

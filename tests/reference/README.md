@@ -85,8 +85,12 @@ convention) in M50.G.D, F-6/F-7 (modulation values outside the AM burst and the
 modulation warm-up at a non-zero window start) in M50.G.E and F-5 (spectral contrast on
 the AM burst, now on an f64 STFT) in M50.G.F and F-13 (masking spectrum normalization and
 masker model, fixed by the F-8 power spectrum and F-14 main-lobe prominence) with
-M50.G.A/B, while per-model findings F-9..F-12 remain in `FINDINGS.md`
-(xfailed via `harness/findings.py`). `tests/test_benchmark.py` mirrors the cross-check
+M50.G.A/B. M50.G.G changed `specificLoudness` to report the per-ear pattern before
+binaural inhibition (matching phonometry MG), so the two `specificLoudness` calibration
+fixtures now pass and F-9 is narrowed to the three steady `maxSone`/`n5Sone` checks
+(the engine's MG model vs Zwicker/MoSQITo values that differ from MG beyond the shared
+tolerance). F-9 (narrowed), F-10, F-11 and F-12 remain in `FINDINGS.md` (xfailed via
+`harness/findings.py`). `tests/test_benchmark.py` mirrors the cross-check
 suite;
 `tests/test_perception.py` checks the pure-tone/band-sum/calibration/ordering invariants.
 

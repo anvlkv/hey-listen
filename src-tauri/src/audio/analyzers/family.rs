@@ -175,10 +175,13 @@ pub fn about(id: AnalyzerId) -> Option<&'static str> {
         AnalyzerId::SpecificLoudness => Some(
             "The `N'(z)` specific-loudness distribution per analysis frame over ERB bands. \
              The bands divide by Cam widths, so the density is **sone/Cam**, not sone/Bark; \
-             do not relabel it without the Jacobian. It inherits the loudness model's \
-             frequency-range and calibration limits: `calibrationDbSpl` is the RMS dB SPL \
-             of digital full scale (a full-scale sine reads 3.01 dB below it), 0 gives \
-             relative values, and a positive value is not by itself model validation.",
+             do not relabel it without the Jacobian. The pattern is one ear before binaural \
+             inhibition (the ISO 532-2 reporting convention), so its Cam integral is the \
+             `loudness` total divided by the model's two-ear gain; the total already \
+             carries binaural inhibition. It inherits the loudness model's frequency-range \
+             and calibration limits: `calibrationDbSpl` is the RMS dB SPL of digital full \
+             scale (a full-scale sine reads 3.01 dB below it), 0 gives relative values, \
+             and a positive value is not by itself model validation.",
         ),
         AnalyzerId::Sharpness => Some(
             "A loudness-weighted, high-frequency-emphasized statistic in acum, built on the \

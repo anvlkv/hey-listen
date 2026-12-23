@@ -102,8 +102,9 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
       "**Why use it.** It shows *where* in the spectrum the perceived loudness " +
       "comes from — a bright, high-frequency sound has its specific loudness " +
       "pushed up in the upper rows, while a low rumble sits at the bottom. It is " +
-      "the distribution the *Loudness (sone/phon)* tool integrates to a total, so " +
-      "the two share the same model and calibration.\n\n" +
+      "one ear's distribution before binaural inhibition (the ISO 532-2 " +
+      "convention), so its Cam integral times the model's two-ear gain is the " +
+      "*Loudness (sone/phon)* total; the two share the same model and calibration.\n\n" +
       "**Not EBU R128.** The LUFS tools measure programme level; this is the " +
       "Moore–Glasberg perceptual model. With *Calibration* at 0 the values are " +
       "relative (uncalibrated).",
