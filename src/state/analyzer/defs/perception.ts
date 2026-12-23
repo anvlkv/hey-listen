@@ -84,7 +84,8 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
         max: 140,
         step: 1,
         suffix: "dB SPL",
-        title: "dB SPL of a full-scale sine; 0 = uncalibrated.",
+        title:
+          "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
       },
     ],
   },
@@ -141,7 +142,8 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
         max: 140,
         step: 1,
         suffix: "dB SPL",
-        title: "dB SPL of a full-scale sine; 0 = uncalibrated.",
+        title:
+          "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
       },
     ],
   },

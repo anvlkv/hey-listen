@@ -20,7 +20,8 @@ pub struct LoudnessResult {
     pub loudness_phon: Vec<Option<f32>>,
     /// Whether the input carried a calibration; when false the sones are relative.
     pub calibrated: bool,
-    /// The calibration used: the dB SPL of a full-scale sine (`0` = uncalibrated).
+    /// The calibration used: the RMS dB SPL of digital full scale (a full-scale sine
+    /// reads 3.01 dB below it; `0` = uncalibrated).
     pub calibration_db_spl: f32,
     /// The loudness model this run implements (e.g. "Moore–Glasberg / ISO 532-2 family approximation").
     #[serde(default, skip_serializing_if = "Option::is_none")]

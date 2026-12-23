@@ -238,21 +238,21 @@ option-harmonicRatio-gateDb-help = El valor 0 desactiva el filtrado. Por encima 
 option-harmonicRatio-gateFloorDb-label = Piso de la puerta
 option-harmonicRatio-gateFloorDb-help = Umbral absoluto en dBFS para esa puerta.
 option-loudness-calibrationDbSpl-label = Calibración
-option-loudness-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar (sones relativos).
+option-loudness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (sones relativos).
 option-specificLoudness-calibrationDbSpl-label = Calibración
-option-specificLoudness-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar (sone relativo/Cam en el eje ERB).
+option-specificLoudness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (sone relativo/Cam en el eje ERB).
 option-sharpness-calibrationDbSpl-label = Calibración
-option-sharpness-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar (acumulación relativa).
+option-sharpness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (acumulación relativa).
 option-roughness-calibrationDbSpl-label = Calibración
-option-roughness-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar (relativo asper).
+option-roughness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (relativo asper).
 option-fluctuationStrength-calibrationDbSpl-label = Calibración
-option-fluctuationStrength-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar (vacil relativo).
+option-fluctuationStrength-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (vacil relativo).
 option-masking-calibrationDbSpl-label = Calibración
-option-masking-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar, por lo que el espectro en dBFS se compara con un umbral en dB SPL.
+option-masking-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar, por lo que el espectro en dBFS se compara con un umbral en dB SPL.
 option-tonality-calibrationDbSpl-label = Calibración
-option-tonality-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; este cociente adimensional se ve compensado por un desplazamiento común, por lo que «0 = sin calibrar» solo sirve para identificar la ejecución.
+option-tonality-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); este cociente adimensional se ve compensado por un desplazamiento común, por lo que «0 = sin calibrar» solo sirve para identificar la ejecución.
 option-spatial-calibrationDbSpl-label = Calibración
-option-spatial-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; la correlación es adimensional y «mid/side» se mantiene en dBFS, por lo que la calibración no los convierte en SPL.
+option-spatial-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); la correlación es adimensional y «mid/side» se mantiene en dBFS, por lo que la calibración no los convierte en SPL.
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = El valor 0 desactiva el filtrado. Por encima de 0, los fotogramas más silenciosos que este valor, muy por debajo del pico de la ventana, se convierten en huecos.
 option-sharpness-gateFloorDb-label = Piso de la puerta

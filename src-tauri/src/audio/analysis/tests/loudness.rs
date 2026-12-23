@@ -1,6 +1,6 @@
 //! The `loudness` / `specificLoudness` tools through the shared dispatcher (M27).
 
-use super::{calibration, median, params, tone, RATE};
+use super::{calibration, median, params, peak_amplitude_for_spl, tone, RATE};
 use crate::audio::analysis::psychoacoustics::bands::critical_band_edges;
 use crate::audio::analysis::psychoacoustics::scales::{bark, cam, Scale};
 use crate::audio::analysis::{run, AnalysisResult, LoudnessResult, MatrixResult, ToolOptions};
@@ -44,9 +44,10 @@ fn uncalibrated_loudness_is_labelled_and_relative() {
 
 #[test]
 fn a_calibrated_40_db_spl_tone_reads_about_one_sone() {
-    // A full-scale sine is 94 dB SPL, so −54 dBFS is 40 dB SPL.
-    let db_fs = -54.0;
-    let mono = tone(10f32.powf(db_fs / 20.0), 1_000.0, 0.5);
+    // Standard RMS convention: `calibrationDbSpl` is the RMS dB SPL of digital full
+    // scale, so 40 dB SPL at calibration 94 is a digital RMS of 10^(-(94-40)/20) and a
+    // peak amplitude of √2 times that.
+    let mono = tone(peak_amplitude_for_spl(40.0, 94.0), 1_000.0, 0.5);
     let result = loudness_result(&mono, &calibration(94.0));
     assert!(result.calibrated);
     assert_eq!(result.calibration_db_spl, 94.0);
@@ -160,7 +161,7 @@ fn an_input_component_outside_the_band_does_not_excite_retained_bands() {
 
 #[test]
 fn the_specific_loudness_bands_integrate_to_the_total() {
-    let mono = tone(10f32.powf(-54.0 / 20.0), 1_000.0, 0.5);
+    let mono = tone(peak_amplitude_for_spl(40.0, 94.0), 1_000.0, 0.5);
     let options = calibration(94.0);
     let total = loudness_result(&mono, &options);
     let matrix = specific_result(&mono, &options);

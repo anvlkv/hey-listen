@@ -2,14 +2,17 @@
 //! `modulation.rs` for the source-size budget.
 
 use super::*;
-use crate::audio::analysis::tests::{calibration, median, params, tone, RATE};
+use crate::audio::analysis::tests::{
+    calibration, median, params, peak_amplitude_for_spl, tone, RATE,
+};
 
 mod rates;
 
-/// A 1 kHz tone modulated at `rate` Hz with `depth` (1 = 100 %), at −34 dBFS peak
-/// so a 94 dB SPL calibration puts the carrier at 60 dB SPL.
+/// A 1 kHz tone modulated at `rate` Hz with `depth` (1 = 100 %), with the carrier's
+/// peak amplitude for 60 dB SPL under a 94 dB SPL calibration (standard RMS
+/// convention: digital RMS 1.0 = `calibrationDbSpl`).
 fn modulated(rate: f32, depth: f32, seconds: f32) -> Vec<f32> {
-    let amplitude = 10f32.powf(-34.0 / 20.0);
+    let amplitude = peak_amplitude_for_spl(60.0, 94.0);
     let frames = (seconds * RATE as f32) as usize;
     (0..frames)
         .map(|index| {
@@ -69,7 +72,7 @@ fn the_two_rates_separate() {
 
 #[test]
 fn a_steady_carrier_reads_near_zero() {
-    let steady = tone(10f32.powf(-34.0 / 20.0), 1_000.0, 0.5);
+    let steady = tone(peak_amplitude_for_spl(60.0, 94.0), 1_000.0, 0.5);
     let rough = value(&roughness_weighting(), &steady);
     let fluct = value(&fluctuation_weighting(), &steady);
     assert!(rough < 0.1, "steady carrier reads {rough} asper");

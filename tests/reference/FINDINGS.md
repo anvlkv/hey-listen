@@ -80,19 +80,6 @@ the landing Accuracy page only lists open findings.
 | Predeclared tolerance | 25 % relative + 0.05 absolute |
 | Suspected area | The 4 Hz modulation envelope/filter warm-up state starts at the slice origin; the shifted window starts mid-silence with a silent envelope rather than the full-window pre-roll |
 
-### F-8 — Perception calibration adds 3.01 dB (component amplitude instead of standard RMS dB SPL)
-
-| | |
-| --- | --- |
-| Analyzer | `loudness` |
-| Also affects | `specificLoudness`, `masking`; the same calibration convention reaches `sharpness`, `roughness`, `fluctuationStrength` |
-| Fixture & window | `perception_cal_documented` and `perception_cal_rms`, full window (and `loudness_window` on `perception_cal_rms`) |
-| Reference library + version | phonometry 4.1.0 (`loudness_moore_glasberg`, `loudness_zwicker`, `sharpness_din`, `roughness_ecma`, `fluctuation_strength_ecma`, `hearing_threshold`); MoSQITo 1.2.1 (`loudness_zwst`, `sharpness_din_st`, `roughness_dw`); NumPy Parseval STFT |
-| Expected | Standard RMS dB SPL (digital RMS 1.0 maps to `calibrationDbSpl`): 1 kHz amp 0.5 with calibration 69.0309 is 60.005 dB SPL; `perception_cal_rms` `loudness` meanSone 4.1415, n5Phon 60.006; `masking` 1 kHz bin 57.611 dB SPL; `specificLoudness` band 3694 = 0.826 sone/Cam; `perception_cal_documented` meanSone 3.3838, n5Phon 56.994 |
-| Actual | Model levels are `20 log10(component amplitude) + calibration` (a full-scale sine's RMS is `1/sqrt(2)` FS): `loudness` meanSone 5.7347, n5Phon 65.197 (while the result's own `frameSplDb` median is 59.994 dB SPL, the correct standard RMS); `masking` 1 kHz bin 62.384 dB SPL (+4.773 dB = 3.01 dB calibration + 1.76 dB Hann amplitude-vs-power bin normalization); `specificLoudness` band 3694 = 1.579 sone/Cam; `perception_cal_documented` meanSone 4.6985, n5Phon 62.322 |
-| Predeclared tolerance | loudness atol 0.25 sone / rtol 15 %, phon atol 1.0 / rtol 3 %; masking spectrum atol 0.5 dB; specific atol 0.15 / rtol 20 % |
-| Suspected area | `audio/analysis/tools/loudness.rs::frame_levels` (`20·log10(magnitude) + calibration` on the coherent-gain amplitude STFT), `tools/masking.rs` spectrum power from the amplitude path (10·log10(mean magnitude²) + calibration), and the same `calibrationDbSpl` option feeding `sharpness`/`roughness`/`fluctuationStrength`; the documented option is "dB SPL of a full-scale sine", so the peak-vs-RMS convention (3.01 dB) is ambiguous and `frameSplDb` already uses standard RMS. `tonality`'s dimensionless `H` cancels a common offset as its `about()` says (the transient/floor prominence issue is F-14); `sharpness` at 1 kHz also stays inside tolerance while its level-dependent weighting inherits the convention. |
-
 ### F-9 — Loudness and specific loudness diverge from Moore–Glasberg/Zwicker models
 
 | | |
@@ -167,6 +154,19 @@ the landing Accuracy page only lists open findings.
 | Suspected area | `psychoacoustics/masking.rs`: the main-lobe sum claims ±2 bins (`MAIN_LOBE_BINS`) but the prominence neighbourhood excludes only `abs_diff < 2` (±1 bin), so a partial-burst frame's own ±2-bin leakage blocks tonal peak detection; the engine's `H` is a documented custom 0–1 ratio, not a standard tonality |
 
 ## Resolved
+
+### F-8 — Perception calibration added 3.01 dB (component amplitude instead of standard RMS dB SPL)
+
+| | |
+| --- | --- |
+| Analyzer | `loudness` |
+| Also affects | `specificLoudness`, `masking`, `sharpness`, `roughness`, `fluctuationStrength`, `tonality` |
+| Fixture & window | `perception_cal_documented`, `perception_cal_rms`, `perception_cal_rms` `loudness_window` |
+| Reference | phonometry 4.1.0 `loudness_moore_glasberg` / `loudness_zwicker` / `hearing_threshold`, MoSQITo 1.2.1 `loudness_zwst`; NumPy Parseval STFT |
+| Engine | standard RMS dB SPL (digital RMS 1.0 = `calibrationDbSpl`; a full-scale sine reads 3.01 dB below it) |
+| Status | Fixed in M50.G.A |
+
+The engine applied `20·log10(component amplitude) + calibrationDbSpl` to the coherent-gain amplitude STFT (a full-scale sine's RMS is `1/√2`), so every calibrated perception tool read 3.01 dB high, and masking's averaged magnitude² added a further 1.76 dB Hann bin offset; `loudness` meanSone read 5.7347 (reference 4.1415) and the masking 1 kHz bin 62.384 dB SPL (reference 57.611). The calibrated paths now use the Parseval/energy-conserving power STFT (`support::stft_power_magnitudes`): `tools/loudness.rs` reads `stft_with_freqs`, `tools/masking.rs` uses `shared::band_power_stft` and keeps sub-floor leakage rather than clamping at `DB_FLOOR`, and `calibrationDbSpl` is documented as the RMS dB SPL of digital full scale across the option help (all locales), `about()`, result docs and `ToolOptions`. Regression: `tests/test_benchmark.py` (`perception_cal_rms`/`perception_cal_documented` `loudness`, `loudness_window`, `masking`), `tests/test_perception.py` (`test_calibration_convention_*`), and the Rust analysis tests (`audio::analysis::`). The remaining calibration-fixture `specificLoudness` mismatch is the loudness-model shape tracked under F-9.
 
 ### F-1 — `loudnessIntegrated` applies the −0.691 LU offset twice
 

@@ -7314,7 +7314,7 @@
         "step": 1.0,
         "unit": "dB SPL",
         "choices": null,
-        "help": "dB SPL of a full-scale sine; 0 = uncalibrated (relative sones)."
+        "help": "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative sones)."
       },
       {
         "key": "summaryOnly",
@@ -7535,7 +7535,7 @@
         "step": 1.0,
         "unit": "dB SPL",
         "choices": null,
-        "help": "dB SPL of a full-scale sine; 0 = uncalibrated (relative sone/Cam on the ERB axis)."
+        "help": "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative sone/Cam on the ERB axis)."
       },
       {
         "key": "summaryOnly",
@@ -7756,7 +7756,7 @@
         "step": 1.0,
         "unit": "dB SPL",
         "choices": null,
-        "help": "dB SPL of a full-scale sine; 0 = uncalibrated (relative acum)."
+        "help": "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative acum)."
       },
       {
         "key": "gateDb",
@@ -8001,7 +8001,7 @@
         "step": 1.0,
         "unit": "dB SPL",
         "choices": null,
-        "help": "dB SPL of a full-scale sine; 0 = uncalibrated (relative asper)."
+        "help": "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative asper)."
       },
       {
         "key": "gateDb",
@@ -8246,7 +8246,7 @@
         "step": 1.0,
         "unit": "dB SPL",
         "choices": null,
-        "help": "dB SPL of a full-scale sine; 0 = uncalibrated (relative vacil)."
+        "help": "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative vacil)."
       },
       {
         "key": "summaryOnly",
@@ -8467,7 +8467,7 @@
         "step": 1.0,
         "unit": "dB SPL",
         "choices": null,
-        "help": "dB SPL of a full-scale sine; 0 = uncalibrated, so the dBFS spectrum is compared with a dB SPL threshold."
+        "help": "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated, so the dBFS spectrum is compared with a dB SPL threshold."
       },
       {
         "key": "summaryOnly",
@@ -8688,7 +8688,7 @@
         "step": 1.0,
         "unit": "dB SPL",
         "choices": null,
-        "help": "dB SPL of a full-scale sine; a common shift cancels from this dimensionless ratio, so 0 = uncalibrated only labels the run."
+        "help": "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); a common shift cancels from this dimensionless ratio, so 0 = uncalibrated only labels the run."
       },
       {
         "key": "gateDb",
@@ -8933,7 +8933,7 @@
         "step": 1.0,
         "unit": "dB SPL",
         "choices": null,
-        "help": "dB SPL of a full-scale sine; correlation is dimensionless and mid/side stay dBFS, so calibration does not make them SPL."
+        "help": "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); correlation is dimensionless and mid/side stay dBFS, so calibration does not make them SPL."
       },
       {
         "key": "summaryOnly",

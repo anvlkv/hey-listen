@@ -52,7 +52,8 @@ pub struct MaskingResult {
     pub smr_db: Vec<f32>,
     /// Whether a positive calibration was supplied, so `spectrum_db` is dB SPL.
     pub calibrated: bool,
-    /// The dB SPL of a full-scale sine the run assumed (`0` = uncalibrated).
+    /// The RMS dB SPL of digital full scale the run assumed (a full-scale sine reads
+    /// 3.01 dB below it; `0` = uncalibrated).
     pub calibration_db_spl: f32,
     /// The maskers behind `global_mask_db`, tonal ones first, then the residual bands
     /// (M36 drill-down). Empty for a stored result written before the field existed.

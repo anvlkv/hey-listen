@@ -67,7 +67,8 @@ fn frame_sharpness(row: &[f32], positions: &[(f64, f64)], out: &mut [f32]) -> Op
 ///
 /// Reuses the `specificLoudness` computation (its ERB band cap keeps the result
 /// bounded), so the values share its model and calibration: `calibrationDbSpl` at `0`
-/// is uncalibrated, while a positive value is the dB SPL of a full-scale sine.
+/// is uncalibrated, while a positive value is the RMS dB SPL of digital full scale (a
+/// full-scale sine reads 3.01 dB below it).
 ///
 /// The attached [`Contribution`] grid decomposes the scalar per ERB band (M36): a cell
 /// is `N'(z_b) · g(z_b) · z_b` — specific loudness × high-frequency weight × Bark
@@ -147,7 +148,9 @@ pub(super) fn sharpness(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::audio::analysis::tests::{calibration, median, params, tone, RATE};
+    use crate::audio::analysis::tests::{
+        calibration, median, params, peak_amplitude_for_spl, tone, RATE,
+    };
     use crate::audio::analysis::{run, AnalysisResult};
     use crate::audio::analyzers::AnalyzerId;
 
@@ -193,8 +196,9 @@ mod tests {
 
     #[test]
     fn a_calibrated_one_khz_tone_reads_about_one_acum() {
-        // A full-scale sine is 94 dB SPL, so −34 dBFS is 60 dB SPL.
-        let mono = tone(10f32.powf(-34.0 / 20.0), 1_000.0, 0.5);
+        // Standard RMS convention: a full-scale sine is `calibration − 3.01` dB SPL, so
+        // 60 dB SPL at calibration 94 is digital RMS 10^(-34/20) and peak √2 times that.
+        let mono = tone(peak_amplitude_for_spl(60.0, 94.0), 1_000.0, 0.5);
         let result = sharpness(&mono, RATE, &params(2_048), &calibration(94.0)).expect("sharpness");
         assert!(result.calibrated);
         assert_eq!(result.calibration_db_spl, 94.0);
@@ -209,7 +213,7 @@ mod tests {
 
     #[test]
     fn a_bright_tone_reads_higher_than_a_dull_one_at_equal_level() {
-        let amplitude = 10f32.powf(-34.0 / 20.0);
+        let amplitude = peak_amplitude_for_spl(60.0, 94.0);
         let dull = sharpness(
             &tone(amplitude, 500.0, 0.5),
             RATE,
@@ -237,9 +241,9 @@ mod tests {
         // 500 Hz and 4 kHz at 60 dB SPL are not equally loud, so lift the bright tone
         // until the model gives it the dull tone's total loudness. Equal level alone
         // does not isolate the sharpness weighting from the loudness difference.
-        let dull = tone(10f32.powf(-34.0 / 20.0), 500.0, 0.5);
+        let dull = tone(peak_amplitude_for_spl(60.0, 94.0), 500.0, 0.5);
         let target = total_sone(&dull);
-        let amplitude = amplitude_for_loudness(4_000.0, target, 10f32.powf(-34.0 / 20.0));
+        let amplitude = amplitude_for_loudness(4_000.0, target, peak_amplitude_for_spl(60.0, 94.0));
         let bright = tone(amplitude, 4_000.0, 0.5);
         let matched = total_sone(&bright);
         assert!(
@@ -269,7 +273,7 @@ mod tests {
 
     #[test]
     fn the_contribution_grid_decomposes_the_numerator() {
-        let mono = tone(10f32.powf(-34.0 / 20.0), 4_000.0, 0.5);
+        let mono = tone(peak_amplitude_for_spl(60.0, 94.0), 4_000.0, 0.5);
         let result = sharpness(&mono, RATE, &params(2_048), &calibration(94.0)).expect("sharpness");
         let contribution = result.contribution.as_ref().expect("a contribution grid");
         contribution.assert_consistent();

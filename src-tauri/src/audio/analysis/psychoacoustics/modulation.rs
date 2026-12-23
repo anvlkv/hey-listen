@@ -94,9 +94,10 @@ const ROUGHNESS_SCALE: f64 = 2.672;
 /// The same, to 1 vacil.
 const FLUCTUATION_SCALE: f64 = 1.172;
 /// The level at which the model's level weighting reaches full scale: the loudest
-/// band envelope of a 60 dB SPL (peak) reference tone is about 3 dB below its peak
-/// level, i.e. ≈ 57 dB SPL. Quieter sound is weighted down (6 dB per halving), louder
-/// is not weighted up — see [`level_weight`].
+/// band envelope of a 60 dB SPL reference tone (standard RMS: digital RMS 1.0 =
+/// `calibrationDbSpl`) is about 3 dB below its RMS level, i.e. ≈ 57 dB SPL. Quieter
+/// sound is weighted down (6 dB per halving), louder is not weighted up — see
+/// [`level_weight`].
 const REFERENCE_LEVEL_DB: f64 = 57.0;
 
 /// How a frame's per-band contributions combine.

@@ -107,25 +107,16 @@ _register(
     ["fluctuationStrength@warm-up"],
 )
 
-# F-8: calibration convention. The engine applies `20 log10(component amplitude) +
-# calibrationDbSpl` on its coherent-gain amplitude STFT (a full-scale sine's RMS is
-# 1/sqrt(2) FS), while the standard RMS reference maps digital RMS 1.0 to the
-# calibration level; the result's own frameSplDb is standard RMS (60.0 dB SPL) while
-# the loudness model reads ~63.0 dB SPL, and the masking spectrum is ~4.77 dB high
-# (3.01 dB calibration + 1.76 dB Hann amplitude-vs-power bin normalization).
-_register(
-    "F-8",
-    "perception_cal_documented",
-    ["loudness", "specificLoudness", "masking"],
-)
-_register(
-    "F-8",
-    "perception_cal_rms",
-    ["loudness", "loudness_window", "specificLoudness", "masking"],
-)
+# F-8 (the 3.01 dB perception calibration convention) is fixed in M50.G.A: the
+# calibrated perception paths use the Parseval/energy-conserving power STFT (standard
+# RMS, digital RMS 1.0 = calibrationDbSpl, a full-scale sine reads 3.01 dB below it),
+# and masking keeps sub-floor leakage. The two specificLoudness calibration fixtures
+# that still fail are the loudness-model shape, registered under F-9.
 
 # F-9: loudness / specificLoudness Moore-Glasberg stationary approximation diverges
-# from phonometry MG/Zwicker and MoSQITo Zwicker (beyond the calibration offset).
+# from phonometry MG/Zwicker and MoSQITo Zwicker beyond calibration.
+_register("F-9", "perception_cal_documented", ["specificLoudness"])
+_register("F-9", "perception_cal_rms", ["specificLoudness"])
 _register("F-9", "perception_tone_250", ["loudness"])
 _register("F-9", "perception_tone_500", ["loudness"])
 _register("F-9", "perception_tone_4k", ["loudness"])

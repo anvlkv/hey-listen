@@ -238,21 +238,21 @@ option-harmonicRatio-gateDb-help = 0 disables gating. Above 0, frames quieter th
 option-harmonicRatio-gateFloorDb-label = Gate floor
 option-harmonicRatio-gateFloorDb-help = Absolute dBFS floor for that gate.
 option-loudness-calibrationDbSpl-label = Calibration
-option-loudness-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated (relative sones).
+option-loudness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative sones).
 option-specificLoudness-calibrationDbSpl-label = Calibration
-option-specificLoudness-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated (relative sone/Cam on the ERB axis).
+option-specificLoudness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative sone/Cam on the ERB axis).
 option-sharpness-calibrationDbSpl-label = Calibration
-option-sharpness-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated (relative acum).
+option-sharpness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative acum).
 option-roughness-calibrationDbSpl-label = Calibration
-option-roughness-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated (relative asper).
+option-roughness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative asper).
 option-fluctuationStrength-calibrationDbSpl-label = Calibration
-option-fluctuationStrength-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated (relative vacil).
+option-fluctuationStrength-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative vacil).
 option-masking-calibrationDbSpl-label = Calibration
-option-masking-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated, so the dBFS spectrum is compared with a dB SPL threshold.
+option-masking-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated, so the dBFS spectrum is compared with a dB SPL threshold.
 option-tonality-calibrationDbSpl-label = Calibration
-option-tonality-calibrationDbSpl-help = dB SPL of a full-scale sine; a common shift cancels from this dimensionless ratio, so 0 = uncalibrated only labels the run.
+option-tonality-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); a common shift cancels from this dimensionless ratio, so 0 = uncalibrated only labels the run.
 option-spatial-calibrationDbSpl-label = Calibration
-option-spatial-calibrationDbSpl-help = dB SPL of a full-scale sine; correlation is dimensionless and mid/side stay dBFS, so calibration does not make them SPL.
+option-spatial-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); correlation is dimensionless and mid/side stay dBFS, so calibration does not make them SPL.
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = 0 disables gating. Above 0, frames quieter than this far below the window peak become gaps.
 option-sharpness-gateFloorDb-label = Gate floor

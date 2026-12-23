@@ -238,21 +238,21 @@ option-harmonicRatio-gateDb-help = 0 表示禁用门控。当数值大于 0 时�
 option-harmonicRatio-gateFloorDb-label = Gate 层
 option-harmonicRatio-gateFloorDb-help = 该门限的绝对 dBFS 下限。
 option-loudness-calibrationDbSpl-label = 校准
-option-loudness-calibrationDbSpl-help = 满量程正弦波的 dB SPL 值；0 表示未校准（相对sone值）。
+option-loudness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 表示未校准（相对sone值）。
 option-specificLoudness-calibrationDbSpl-label = 校准
-option-specificLoudness-calibrationDbSpl-help = 满量程正弦波的 dB SPL；0 = 未校准（ERB 轴上的相对 sone/Cam 值）。
+option-specificLoudness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 = 未校准（ERB 轴上的相对 sone/Cam 值）。
 option-sharpness-calibrationDbSpl-label = 校准
-option-sharpness-calibrationDbSpl-help = 满量程正弦波的 dB SPL 值；0 表示未校准（相对绝对值）。
+option-sharpness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 表示未校准（相对绝对值）。
 option-roughness-calibrationDbSpl-label = 校准
-option-roughness-calibrationDbSpl-help = 满量程正弦波的 dB SPL 值；0 = 未校准（相对声压级）。
+option-roughness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 = 未校准（相对声压级）。
 option-fluctuationStrength-calibrationDbSpl-label = 校准
-option-fluctuationStrength-calibrationDbSpl-help = 满量程正弦波的声压级（dB SPL）；0 = 未校准（相对真空）。
+option-fluctuationStrength-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 = 未校准（相对真空）。
 option-masking-calibrationDbSpl-label = 校准
-option-masking-calibrationDbSpl-help = 满量程正弦波的 dB SPL；0 表示未校准，因此会将 dBFS 频谱与 dB SPL 阈值进行比较。
+option-masking-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 表示未校准，因此会将 dBFS 频谱与 dB SPL 阈值进行比较。
 option-tonality-calibrationDbSpl-label = 校准
-option-tonality-calibrationDbSpl-help = 满量程正弦波的 dB SPL；由于该无量纲比值中存在常见的偏移量抵消，因此 0 = 未校准仅用于标记该运行。
+option-tonality-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；由于该无量纲比值中存在常见的偏移量抵消，因此 0 = 未校准仅用于标记该运行。
 option-spatial-calibrationDbSpl-label = 校准
-option-spatial-calibrationDbSpl-help = 满量程正弦波的 dB SPL；相关系数为无量纲值，而中/侧通道保持 dBFS 单位，因此校准后这些值不会转换为 SPL。
+option-spatial-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；相关系数为无量纲值，而中/侧通道保持 dBFS 单位，因此校准后这些值不会转换为 SPL。
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = 0 表示禁用门控。当数值大于 0 时，帧值远低于窗口峰值且低于该阈值的帧将被视为间隙。
 option-sharpness-gateFloorDb-label = Gate 层

@@ -28,7 +28,7 @@ pub(super) struct BandStft {
 /// (`criticalBands`, `loudness`): `m[k]` is an RMS-equivalent component, so
 /// `Σ m[k]²` is the frame mean square and a full-scale sine reads −3.01 dBFS RMS
 /// (see `support::stft_power_magnitudes`). The amplitude/spectrum path keeps
-/// `stft_magnitudes` instead.
+/// `stft_magnitudes` (via [`band_stft`] and `tools/spectrum.rs`) instead.
 pub(super) fn stft_with_freqs(
     mono: &[f32],
     sample_rate: u32,
@@ -44,34 +44,48 @@ pub(super) fn stft_with_freqs(
     Ok((hop, magnitudes, freqs))
 }
 
-/// The shared STFT and its bin centre frequencies, using the **amplitude** path
-/// (coherent-gain normalized), for consumers that read per-bin component levels
-/// (e.g. the loudness model) rather than summing power across bins.
-pub(super) fn stft_with_freqs_amplitude(
-    mono: &[f32],
-    sample_rate: u32,
-    params: &SharedParams,
-) -> Result<StftFrames, AnalysisError> {
-    let fft = params.fft_size();
-    let hop = effective_hop(fft, mono.len(), params.hop_size(fft));
-    let (magnitudes, _) = stft_magnitudes(mono, sample_rate, fft, hop, params)?;
-    let bins = fft / 2 + 1;
-    let freqs = (0..bins)
-        .map(|bin| bin as f32 * sample_rate as f32 / fft as f32)
-        .collect();
-    Ok((hop, magnitudes, freqs))
-}
-
 /// The shared STFT limited to the requested band, with the retained bin indices.
+///
+/// The **amplitude** path (coherent-gain normalized), for consumers that read per-bin
+/// component levels (the spectrum tools). Power/energy consumers use
+/// [`band_power_stft`] instead.
 pub(super) fn band_stft(
     mono: &[f32],
     sample_rate: u32,
     params: &SharedParams,
 ) -> Result<BandStft, AnalysisError> {
+    band_stft_with(mono, sample_rate, params, false)
+}
+
+/// The shared STFT limited to the requested band on the **Parseval / energy-conserving**
+/// path (`support::stft_power_magnitudes`), so each magnitude is an RMS-equivalent
+/// component and `Σ m[k]²` is the frame mean square. `masking` averages `m[k]²` across
+/// frames, which makes a full-scale sine read −3.01 dBFS (`calibrationDbSpl − 3.01` dB
+/// SPL) rather than its component amplitude.
+pub(super) fn band_power_stft(
+    mono: &[f32],
+    sample_rate: u32,
+    params: &SharedParams,
+) -> Result<BandStft, AnalysisError> {
+    band_stft_with(mono, sample_rate, params, true)
+}
+
+/// The shared band-limited STFT; `power` selects the Parseval path over the amplitude
+/// path.
+fn band_stft_with(
+    mono: &[f32],
+    sample_rate: u32,
+    params: &SharedParams,
+    power: bool,
+) -> Result<BandStft, AnalysisError> {
     let params = effective_params(params, sample_rate);
     let fft = params.fft_size();
     let hop = effective_hop(fft, mono.len(), params.hop_size(fft));
-    let (magnitudes, frames) = stft_magnitudes(mono, sample_rate, fft, hop, &params)?;
+    let (magnitudes, frames) = if power {
+        stft_power_magnitudes(mono, sample_rate, fft, hop, &params)?
+    } else {
+        stft_magnitudes(mono, sample_rate, fft, hop, &params)?
+    };
     let all_bins = fft / 2 + 1;
     let (min_hz, max_hz) = params.band(sample_rate);
     let mut bins = Vec::new();

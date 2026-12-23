@@ -331,14 +331,17 @@ mixture, and a tone burst with silence before/after; zero and non-zero windows
 (`0.25–0.75`, `0.5–1.5`, `0.25–1.75`) exercise rebasing. Every fixture records its
 `calibrationDbSpl`, target RMS level and signal parameters in `manifest.json`.
 
-Findings. `FINDINGS.md` records the calibration convention (F-8: 3.01 dB — the engine's
-model level is `20 log10(component amplitude)+calibration` while `frameSplDb` is standard
-RMS; masking's amplitude path adds a further 1.76 dB Hann bin difference), loudness /
+Findings. `FINDINGS.md` resolves the perception calibration convention (F-8). The
+engine's calibrated perception paths use the standard RMS convention (digital RMS 1.0 =
+`calibrationDbSpl`, a full-scale sine reads 3.01 dB below it): `loudness`/`specificLoudness`
+read the Parseval-normalized power STFT, `masking` averages its Parseval power spectrum and
+keeps sub-floor leakage, so the 3.01 dB calibration and 1.76 dB Hann amplitude-vs-power
+offsets are gone. The remaining findings are loudness /
 specific-loudness model divergence (F-9), sharpness custom weighting (F-10), roughness
 rate/depth response (F-11), fluctuation-strength rate/window response (F-12), masking
 spectrum/masker model (F-13), and tonality's main-lobe prominence off-by-one on
-transient/noise frames (F-14). Every mismatch stays xfailed with the independent expected
-value; no tolerance was tuned from engine output and no engine numerics were changed.
+transient/noise frames (F-14). Every remaining mismatch stays xfailed with the independent
+expected value; no tolerance was tuned from engine output.
 
 ## E2E correctness mirror (M50.E)
 

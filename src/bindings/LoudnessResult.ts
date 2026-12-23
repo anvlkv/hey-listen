@@ -25,7 +25,8 @@ loudnessPhon: Array<number | null>,
  */
 calibrated: boolean, 
 /**
- * The calibration used: the dB SPL of a full-scale sine (`0` = uncalibrated).
+ * The calibration used: the RMS dB SPL of digital full scale (a full-scale sine
+ * reads 3.01 dB below it; `0` = uncalibrated).
  */
 calibrationDbSpl: number, 
 /**

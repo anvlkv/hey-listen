@@ -238,21 +238,21 @@ option-harmonicRatio-gateDb-help = Der Wert 0 deaktiviert das Gating. Bei Werten
 option-harmonicRatio-gateFloorDb-label = Gate-Ebene
 option-harmonicRatio-gateFloorDb-help = Absoluter dBFS-Mindestwert für dieses Gate.
 option-loudness-calibrationDbSpl-label = Kalibrierung
-option-loudness-calibrationDbSpl-help = dB SPL einer Sinuswelle bei voller Amplitude; 0 = unkalibriert (relative Sones).
+option-loudness-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); 0 = unkalibriert (relative Sones).
 option-specificLoudness-calibrationDbSpl-label = Kalibrierung
-option-specificLoudness-calibrationDbSpl-help = dB SPL einer Sinuswelle im Vollbereich; 0 = unkalibriert (relative sone/Cam auf der ERB-Achse).
+option-specificLoudness-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); 0 = unkalibriert (relative sone/Cam auf der ERB-Achse).
 option-sharpness-calibrationDbSpl-label = Kalibrierung
-option-sharpness-calibrationDbSpl-help = dB SPL einer Sinuswelle bei Vollaussteuerung; 0 = unkalibriert (relativ zum Akum).
+option-sharpness-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); 0 = unkalibriert (relativ zum Akum).
 option-roughness-calibrationDbSpl-label = Kalibrierung
-option-roughness-calibrationDbSpl-help = dB SPL einer Sinuswelle bei Vollaussteuerung; 0 = unkalibriert (relativ asper).
+option-roughness-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); 0 = unkalibriert (relativ asper).
 option-fluctuationStrength-calibrationDbSpl-label = Kalibrierung
-option-fluctuationStrength-calibrationDbSpl-help = dB SPL einer Sinuswelle bei Vollaussteuerung; 0 = unkalibriert (relativer Vakuumwert).
+option-fluctuationStrength-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); 0 = unkalibriert (relativer Vakuumwert).
 option-masking-calibrationDbSpl-label = Kalibrierung
-option-masking-calibrationDbSpl-help = dB SPL einer Sinuswelle bei Vollaussteuerung; 0 = unkalibriert, daher wird das dBFS-Spektrum mit einem dB-SPL-Schwellenwert verglichen.
+option-masking-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); 0 = unkalibriert, daher wird das dBFS-Spektrum mit einem dB-SPL-Schwellenwert verglichen.
 option-tonality-calibrationDbSpl-label = Kalibrierung
-option-tonality-calibrationDbSpl-help = dB SPL einer Sinuswelle im Vollbereich; eine übliche Verschiebung hebt sich bei diesem dimensionslosen Verhältnis auf, sodass „0 = unkalibriert“ lediglich den Durchlauf kennzeichnet.
+option-tonality-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); eine übliche Verschiebung hebt sich bei diesem dimensionslosen Verhältnis auf, sodass „0 = unkalibriert“ lediglich den Durchlauf kennzeichnet.
 option-spatial-calibrationDbSpl-label = Kalibrierung
-option-spatial-calibrationDbSpl-help = dB SPL einer Sinuswelle im Vollbereich; die Korrelation ist dimensionslos und Mid/Side bleibt bei dBFS, sodass diese Werte durch die Kalibrierung nicht in SPL umgewandelt werden.
+option-spatial-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); die Korrelation ist dimensionslos und Mid/Side bleibt bei dBFS, sodass diese Werte durch die Kalibrierung nicht in SPL umgewandelt werden.
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = Der Wert 0 deaktiviert das Gating. Bei Werten über 0 werden Frames, die deutlich unter dem Spitzenwert des Fensters liegen, zu Lücken.
 option-sharpness-gateFloorDb-label = Gate-Ebene

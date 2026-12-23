@@ -1,9 +1,11 @@
 //! The `masking` analyzer (M30): the spectrum with its threshold in quiet, the
 //! Bark-spread global masking threshold, and the signal-to-mask ratio.
 //!
-//! The window's STFT magnitude is averaged per bin as **power**, converted to a level
-//! (dB SPL when `calibrationDbSpl` is set, dBFS otherwise), and handed to
-//! [`masking_thresholds`], which detects tonal/non-tonal maskers and spreads them. A
+//! The window's Parseval-normalized STFT magnitude is averaged per bin as **power**
+//! (so a full-scale sine reads −3.01 dBFS RMS and a calibrated bin reads standard RMS
+//! dB SPL), converted to a level (dB SPL when `calibrationDbSpl` is set, dBFS
+//! otherwise), and handed to [`masking_thresholds`], which detects tonal/non-tonal
+//! maskers and spreads them. A
 //! calibrated run folds in the dB SPL threshold in quiet, so a negative `smrDb` means
 //! the line sits under the estimated threshold and is probably inaudible beneath its
 //! neighbours. An **uncalibrated** run cannot combine dBFS with dB SPL: its `smrDb` is
@@ -11,9 +13,8 @@
 //! MPEG-style codec model, not a universal predictor of human detection.
 
 use super::super::psychoacoustics::masking::masking_thresholds;
-use super::super::support::db_or_floor;
-use super::super::{AnalysisError, MaskingResult, SharedParams, ToolOptions, DB_FLOOR};
-use super::shared::band_stft;
+use super::super::{AnalysisError, MaskingResult, SharedParams, ToolOptions};
+use super::shared::band_power_stft;
 
 /// The averaged spectrum and its masking model over the analysis window.
 pub(super) fn masking(
@@ -22,7 +23,7 @@ pub(super) fn masking(
     params: &SharedParams,
     options: &ToolOptions,
 ) -> Result<MaskingResult, AnalysisError> {
-    let band = band_stft(mono, sample_rate, params)?;
+    let band = band_power_stft(mono, sample_rate, params)?;
     let calibration = options.calibration_db_spl();
 
     let mut freqs = Vec::with_capacity(band.bins.len());
@@ -37,11 +38,10 @@ pub(super) fn masking(
         } else {
             0.0
         };
-        let db = if mean_power > 0.0 {
-            db_or_floor((10.0 * mean_power.log10()) as f32)
-        } else {
-            DB_FLOOR
-        };
+        // Keep sub-floor leakage real: the reference floors only the zero-power
+        // logarithm (`max(mean_power, 1e-300)`), not the dBFS value itself, so a very
+        // quiet bin may read below `DB_FLOOR + calibration`.
+        let db = (10.0 * mean_power.max(1e-300).log10()) as f32;
         freqs.push(band.freqs[index]);
         spectrum_db.push(db + calibration);
     }

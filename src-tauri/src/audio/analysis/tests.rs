@@ -31,6 +31,7 @@ pub(crate) fn params(fft_size: usize) -> SharedParams {
 }
 
 mod cancel;
+mod convention;
 mod frame_rms;
 mod gating;
 mod loudness;
@@ -47,6 +48,8 @@ pub(crate) fn calibration(db_spl: f32) -> ToolOptions {
         ..ToolOptions::default()
     }
 }
+
+pub(crate) use convention::peak_amplitude_for_spl;
 
 /// The median of the present values in a gapped series.
 pub(crate) fn median(values: &[Option<f32>]) -> f32 {

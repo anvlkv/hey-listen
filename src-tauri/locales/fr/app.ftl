@@ -238,21 +238,21 @@ option-harmonicRatio-gateDb-help = La valeur 0 désactive le gating. Au-dessus d
 option-harmonicRatio-gateFloorDb-label = Niveau d’entrée
 option-harmonicRatio-gateFloorDb-help = Seuil absolu en dBFS pour cette porte.
 option-loudness-calibrationDbSpl-label = Calibrage
-option-loudness-calibrationDbSpl-help = dB SPL d’une onde sinusoïdale à amplitude maximale ; 0 = non calibré (sones relatifs).
+option-loudness-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; 0 = non calibré (sones relatifs).
 option-specificLoudness-calibrationDbSpl-label = Calibrage
-option-specificLoudness-calibrationDbSpl-help = dB SPL d’une onde sinusoïdale à pleine échelle ; 0 = non calibré (sone/Cam relatif sur l’axe ERB).
+option-specificLoudness-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; 0 = non calibré (sone/Cam relatif sur l’axe ERB).
 option-sharpness-calibrationDbSpl-label = Calibrage
-option-sharpness-calibrationDbSpl-help = dB SPL d’une onde sinusoïdale à pleine échelle ; 0 = non calibré (acum relatif).
+option-sharpness-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; 0 = non calibré (acum relatif).
 option-roughness-calibrationDbSpl-label = Calibrage
-option-roughness-calibrationDbSpl-help = dB SPL d’une onde sinusoïdale à pleine échelle ; 0 = non calibré (niveau relatif).
+option-roughness-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; 0 = non calibré (niveau relatif).
 option-fluctuationStrength-calibrationDbSpl-label = Calibrage
-option-fluctuationStrength-calibrationDbSpl-help = dB SPL d’une onde sinusoïdale à pleine échelle ; 0 = non calibré (vacil relatif).
+option-fluctuationStrength-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; 0 = non calibré (vacil relatif).
 option-masking-calibrationDbSpl-label = Calibrage
-option-masking-calibrationDbSpl-help = dB SPL d’une onde sinusoïdale à pleine échelle ; 0 = non calibré, le spectre en dBFS est donc comparé à un seuil en dB SPL.
+option-masking-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; 0 = non calibré, le spectre en dBFS est donc comparé à un seuil en dB SPL.
 option-tonality-calibrationDbSpl-label = Calibrage
-option-tonality-calibrationDbSpl-help = dB SPL d’une onde sinusoïdale à pleine échelle ; un décalage courant annule ce rapport sans dimension, de sorte que la valeur 0 = « non calibré » sert uniquement à étiqueter la série de mesures.
+option-tonality-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; un décalage courant annule ce rapport sans dimension, de sorte que la valeur 0 = « non calibré » sert uniquement à étiqueter la série de mesures.
 option-spatial-calibrationDbSpl-label = Calibrage
-option-spatial-calibrationDbSpl-help = dB SPL d’une onde sinusoïdale à pleine échelle ; la corrélation est adimensionnelle et les signaux mid/side restent en dBFS, de sorte que l’étalonnage ne les convertit pas en SPL.
+option-spatial-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; la corrélation est adimensionnelle et les signaux mid/side restent en dBFS, de sorte que l’étalonnage ne les convertit pas en SPL.
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = La valeur 0 désactive le gating. Au-dessus de 0, les images plus silencieuses que cette valeur, bien en dessous du pic de la fenêtre, deviennent des silences.
 option-sharpness-gateFloorDb-label = Niveau d’entrée

@@ -238,21 +238,21 @@ option-harmonicRatio-gateDb-help = Значение 0 отключает гей�
 option-harmonicRatio-gateFloorDb-label = Уровень Gate
 option-harmonicRatio-gateFloorDb-help = Абсолютный нижний порог в dBFS для данного гейта.
 option-loudness-calibrationDbSpl-label = Калибровка
-option-loudness-calibrationDbSpl-help = Уровень звукового давления (dB SPL) синусоидального сигнала полной амплитуды; 0 = некалиброванный (относительные соны).
+option-loudness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительные соны).
 option-specificLoudness-calibrationDbSpl-label = Калибровка
-option-specificLoudness-calibrationDbSpl-help = Уровень звукового давления (dB SPL) полномасштабной синусоиды; 0 = некалиброванный (относительные значения в sone/Cam по оси ERB).
+option-specificLoudness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительные значения в sone/Cam по оси ERB).
 option-sharpness-calibrationDbSpl-label = Калибровка
-option-sharpness-calibrationDbSpl-help = Уровень звукового давления (dB SPL) полномасштабной синусоиды; 0 = некалиброванный (относительно акум).
+option-sharpness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительно акум).
 option-roughness-calibrationDbSpl-label = Калибровка
-option-roughness-calibrationDbSpl-help = dB SPL полномасштабной синусоиды; 0 = некалиброванное значение (относительная шкала Asperger).
+option-roughness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванное значение (относительная шкала Asperger).
 option-fluctuationStrength-calibrationDbSpl-label = Калибровка
-option-fluctuationStrength-calibrationDbSpl-help = Уровень звукового давления (dB SPL) полномасштабной синусоиды; 0 = некалиброванный (относительное вакуумное давление).
+option-fluctuationStrength-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительное вакуумное давление).
 option-masking-calibrationDbSpl-label = Калибровка
-option-masking-calibrationDbSpl-help = dB SPL полномасштабной синусоиды; 0 = некалиброванное значение, поэтому спектр в dBFS сравнивается с пороговым значением в dB SPL.
+option-masking-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванное значение, поэтому спектр в dBFS сравнивается с пороговым значением в dB SPL.
 option-tonality-calibrationDbSpl-label = Калибровка
-option-tonality-calibrationDbSpl-help = dB SPL полномасштабной синусоиды; из-за общего сдвига это безразмерное соотношение аннулируется, поэтому значение 0 = «не откалибровано» служит лишь для обозначения серии измерений.
+option-tonality-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); из-за общего сдвига это безразмерное соотношение аннулируется, поэтому значение 0 = «не откалибровано» служит лишь для обозначения серии измерений.
 option-spatial-calibrationDbSpl-label = Калибровка
-option-spatial-calibrationDbSpl-help = Уровень звукового давления (dB SPL) полномасштабной синусоиды; корреляция является безразмерной, а показатели mid/side остаются в единицах dBFS, поэтому при калибровке они не преобразуются в SPL.
+option-spatial-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); корреляция является безразмерной, а показатели mid/side остаются в единицах dBFS, поэтому при калибровке они не преобразуются в SPL.
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = Значение 0 отключает гейтинг. При значении выше 0 кадры, уровень громкости которых значительно ниже пикового значения окна, преобразуются в промежутки.
 option-sharpness-gateFloorDb-label = Уровень Gate

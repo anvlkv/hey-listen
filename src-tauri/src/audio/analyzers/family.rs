@@ -168,15 +168,17 @@ pub fn about(id: AnalyzerId) -> Option<&'static str> {
              ERB-rate axis — a published approximation, **not** a validated ISO 532-2 \
              conformance. Per-frame values are not a time-varying loudness model, and the \
              free-field/diotic assumptions remain for arbitrary recordings. `N5` is an \
-             upper-tail statistic (the level exceeded 5% of the time). With \
-             `calibrationDbSpl` at 0 the sones are relative, not absolute.",
+             upper-tail statistic (the level exceeded 5% of the time). `calibrationDbSpl` \
+             is the RMS dB SPL of digital full scale (a full-scale sine reads 3.01 dB \
+             below it); at 0 the sones are relative, not absolute.",
         ),
         AnalyzerId::SpecificLoudness => Some(
             "The `N'(z)` specific-loudness distribution per analysis frame over ERB bands. \
              The bands divide by Cam widths, so the density is **sone/Cam**, not sone/Bark; \
              do not relabel it without the Jacobian. It inherits the loudness model's \
-             frequency-range and calibration limits: `calibrationDbSpl` at 0 gives relative \
-             values, and a positive value is not by itself model validation.",
+             frequency-range and calibration limits: `calibrationDbSpl` is the RMS dB SPL \
+             of digital full scale (a full-scale sine reads 3.01 dB below it), 0 gives \
+             relative values, and a positive value is not by itself model validation.",
         ),
         AnalyzerId::Sharpness => Some(
             "A loudness-weighted, high-frequency-emphasized statistic in acum, built on the \
@@ -205,9 +207,10 @@ pub fn about(id: AnalyzerId) -> Option<&'static str> {
             "A codec-style masking estimate: the window-averaged spectrum's tonal/non-tonal \
              maskers, spread over Bark distance and combined with the threshold in quiet. \
              It is **not** a universal model of human detection and does not estimate \
-             instantaneous or temporal masking. `Tq` is always dB SPL; with \
-             `calibrationDbSpl` at 0 the dBFS spectrum and the dB SPL threshold are mixed, \
-             so a negative SMR does not by itself prove inaudibility.",
+             instantaneous or temporal masking. `Tq` is always dB SPL; `calibrationDbSpl` \
+             is the RMS dB SPL of digital full scale (a full-scale sine reads 3.01 dB below \
+             it), and at 0 the dBFS spectrum and the dB SPL threshold are mixed, so a \
+             negative SMR does not by itself prove inaudibility.",
         ),
         AnalyzerId::Tonality => Some(
             "The share of spectral power in tonal bins, a dimensionless 0–1 custom proxy. \

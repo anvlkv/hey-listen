@@ -51,7 +51,8 @@ pub struct ToolOptions {
     pub min_voiced_secs: Option<f32>,
     pub top_peaks: Option<usize>,
     pub scale: Option<usize>,
-    /// The dB SPL of a full-scale sine (M27); `0` or absent means **uncalibrated**.
+    /// The RMS dB SPL of digital full scale (digital RMS 1.0 = `max`, M27); a full-scale
+    /// sine reads 3.01 dB below it. `0` or absent means **uncalibrated**.
     pub calibration_db_spl: Option<f32>,
     /// `modulation`: `1` analyses each detected note segment separately and reports the
     /// per-note table, `0` (absent) analyses the whole window unchanged (D-18).
@@ -318,7 +319,8 @@ impl ToolOptions {
         }
     }
 
-    /// The loudness calibration (M27): the dB SPL of a full-scale sine. `0` (or any
+    /// The loudness calibration (M27): the RMS dB SPL of digital full scale (digital RMS
+    /// 1.0), so a full-scale sine reads `calibrationDbSpl − 3.01` dB SPL. `0` (or any
     /// non-finite value) is uncalibrated, so values are relative to the tool's own unit.
     pub(in crate::audio::analysis) fn calibration_db_spl(&self) -> f32 {
         self.calibration_db_spl

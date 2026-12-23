@@ -6,20 +6,24 @@ use super::super::psychoacoustics::loudness::{analyze_frame, band_mean, FrameLou
 use super::super::psychoacoustics::scales::{cam, Scale};
 use super::super::support::{db_or_floor, frame_times};
 use super::super::{AnalysisError, LoudnessResult, MatrixResult, SharedParams, ToolOptions};
-use super::shared::{build_band_matrix, stft_with_freqs_amplitude};
+use super::shared::{build_band_matrix, stft_with_freqs};
 
 /// The model this tool implements, named the way the docs and chart copy name it.
 const LOUDNESS_MODEL: &str = "Moore–Glasberg / ISO 532-2 family approximation";
 /// The standard the model approximates.
 const LOUDNESS_STANDARD: &str = "ISO 532-2";
 
-/// dB SPL per bin (component level + calibration).
+/// dB SPL per bin (standard RMS component level + calibration).
 ///
-/// The shared STFT's magnitudes are coherent-gain-normalized **component amplitudes**
-/// (a bin-centred full-scale sine reads 0 dBFS), so `20·log10(magnitude)` is the
-/// component's level and the calibration offset converts it to dB SPL. A zero bin is
-/// non-finite so the model drops it: the analysis dB floor is not audible sound, and
-/// treating it as such would inject a broadband offset once a calibration is supplied.
+/// The shared STFT here is the **Parseval / energy-conserving** pass
+/// (`support::stft_power_magnitudes`), so each `magnitude` is an RMS-equivalent
+/// component: a bin-centred full-scale sine reads 1/√2 = −3.01 dBFS, and `20·log10`
+/// gives the component's RMS level. The calibration follows the standard RMS convention
+/// — `calibrationDbSpl` is the RMS dB SPL of digital full scale (digital RMS 1.0) — so
+/// a full-scale sine reads `calibrationDbSpl − 3.01` dB SPL, matching `frame_rms_db` /
+/// `frame_spl_db`. A zero bin is non-finite so the model drops it: the analysis dB floor
+/// is not audible sound, and treating it as such would inject a broadband offset once a
+/// calibration is supplied.
 fn frame_levels(magnitudes: &[f32], calibration_db_spl: f32) -> Vec<f32> {
     magnitudes
         .iter()
@@ -46,7 +50,7 @@ fn run_frames(
     params: &SharedParams,
     calibration_db_spl: f32,
 ) -> Result<(usize, Vec<FrameLoudness>), AnalysisError> {
-    let (hop, magnitudes, freqs) = stft_with_freqs_amplitude(mono, sample_rate, params)?;
+    let (hop, magnitudes, freqs) = stft_with_freqs(mono, sample_rate, params)?;
     let (min_hz, max_hz) = params.band(sample_rate);
     let frames = magnitudes
         .iter()

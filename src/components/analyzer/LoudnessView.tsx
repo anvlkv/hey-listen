@@ -173,7 +173,7 @@ export default function LoudnessView(props: {
           ? `${r.calibrationDbSpl.toFixed(1)} dB SPL`
           : t("loudness.relativeUncalibrated"),
         title: r.calibrated
-          ? "dB SPL of a full-scale sine — the sones and phons are absolute"
+          ? "RMS dB SPL at digital full scale (a full-scale sine reads 3.01 dB below) — the sones and phons are absolute"
           : "No calibration — the sones and phons are relative",
       },
     ];

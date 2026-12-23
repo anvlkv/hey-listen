@@ -238,21 +238,21 @@ option-harmonicRatio-gateDb-help = O valor 0 desativa o gating. Acima de 0, os q
 option-harmonicRatio-gateFloorDb-label = Piso do Gate
 option-harmonicRatio-gateFloorDb-help = Limite mínimo absoluto em dBFS para esse gate.
 option-loudness-calibrationDbSpl-label = Calibração
-option-loudness-calibrationDbSpl-help = dB SPL de um sinal senoidal em escala máxima; 0 = não calibrado (sones relativos).
+option-loudness-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); 0 = não calibrado (sones relativos).
 option-specificLoudness-calibrationDbSpl-label = Calibração
-option-specificLoudness-calibrationDbSpl-help = dB SPL de um sinal senoidal em escala completa; 0 = não calibrado (sone/Cam relativo no eixo ERB).
+option-specificLoudness-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); 0 = não calibrado (sone/Cam relativo no eixo ERB).
 option-sharpness-calibrationDbSpl-label = Calibração
-option-sharpness-calibrationDbSpl-help = dB SPL de um sinal senoidal em escala máxima; 0 = não calibrado (acum. relativo).
+option-sharpness-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); 0 = não calibrado (acum. relativo).
 option-roughness-calibrationDbSpl-label = Calibração
-option-roughness-calibrationDbSpl-help = dB SPL de um sinal senoidal em escala máxima; 0 = não calibrado (relativo asper).
+option-roughness-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); 0 = não calibrado (relativo asper).
 option-fluctuationStrength-calibrationDbSpl-label = Calibração
-option-fluctuationStrength-calibrationDbSpl-help = dB SPL de um sinal senoidal em escala máxima; 0 = não calibrado (variação relativa).
+option-fluctuationStrength-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); 0 = não calibrado (variação relativa).
 option-masking-calibrationDbSpl-label = Calibração
-option-masking-calibrationDbSpl-help = dB SPL de um sinal senoidal em escala total; 0 = não calibrado, portanto, o espectro em dBFS é comparado a um limiar em dB SPL.
+option-masking-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); 0 = não calibrado, portanto, o espectro em dBFS é comparado a um limiar em dB SPL.
 option-tonality-calibrationDbSpl-label = Calibração
-option-tonality-calibrationDbSpl-help = dB SPL de um seno em escala total; um desvio comum é cancelado nessa razão adimensional, portanto, 0 = não calibrado apenas identifica a execução.
+option-tonality-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); um desvio comum é cancelado nessa razão adimensional, portanto, 0 = não calibrado apenas identifica a execução.
 option-spatial-calibrationDbSpl-label = Calibração
-option-spatial-calibrationDbSpl-help = dB SPL de um sinal senoidal em escala completa; a correlação é adimensional e os sinais mid/side permanecem em dBFS, portanto, a calibração não os converte em SPL.
+option-spatial-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); a correlação é adimensional e os sinais mid/side permanecem em dBFS, portanto, a calibração não os converte em SPL.
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = O valor 0 desativa o gating. Acima de 0, os quadros mais silenciosos do que esse valor, bem abaixo do pico da janela, tornam-se lacunas.
 option-sharpness-gateFloorDb-label = Piso do Gate
