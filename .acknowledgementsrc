@@ -1,2 +1,2 @@
-paths=[".", "src-tauri"]
+paths=[".", "src-tauri", "tests/reference"]
 format="name-and-deps"
