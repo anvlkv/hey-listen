@@ -8,18 +8,6 @@ the landing Accuracy page only lists open findings.
 
 ## Open
 
-### F-3 — Linear resampler and anti-alias cutoff disagree with `scipy.signal.resample_poly`
-
-| | |
-| --- | --- |
-| Analyzer | resampler; exposed by `rawSamples`, `levels` and `frameRms` with `resampleTo` |
-| Fixture & window | `pulse_interior` (impulse at sample 24000) at 24000/44100/22050 Hz, full and `0.12345–0.87345` windows; `pulse_am_4hz` passband check |
-| Reference library + version | scipy 1.17.1 `signal.resample_poly` (declared reference; `scipy>=1.14,<2`): band-limited impulse peak ≈ `ratio × amplitude` (24000: 0.400201, 44100: 0.735485, 22050: 0.367742 for amplitude 0.8); output length `ceil(n*up/down)` |
-| Expected | `levels.peak` 0.400201 / 0.735485 / 0.367742; unaligned source length 36000 → 18000 (24000 Hz) and 33075 (44100 Hz) output samples |
-| Actual | `levels.peak` 0.359995 / 0.661490 / 0.330745 (≈ 0.90× reference); unaligned lengths 18001 / 33076 |
-| Predeclared tolerance | Golden analytic tolerance 1e-4 peak, 1e-6 duration; time-grid pulse-time preservation within 1 source sample (passes); out-of-band rejection within 15 % of the band-limited reference (passes at ≈ 10 %) |
-| Suspected area | `audio/pcm.rs::resample_linear` and `anti_alias_lowpass` (cutoff `0.45 × ratio` = 0.9 × target Nyquist, so near-Nyquist energy is ~10 % lower) and `out_len = round(...)` vs `resample_poly`'s ceiling |
-
 ### F-4 — Pitch voicing at AM-burst edges and the autocorrelation timestamp convention
 
 | | |
@@ -130,6 +118,19 @@ the landing Accuracy page only lists open findings.
 | Suspected area | `tools/masking.rs` amplitude-path averaged power (10·log10(mean component magnitude²) + calibration) and `psychoacoustics/masking.rs` tonal/residual detection, masking index and spreading; the engine's model is codec-style and disclaims universal detection |
 
 ## Resolved
+
+### F-3 — Linear resampler and anti-alias cutoff disagree with `scipy.signal.resample_poly`
+
+| | |
+| --- | --- |
+| Analyzer | resampler; exposed by `rawSamples`, `levels` and `frameRms` with `resampleTo`, and the `spatial` duplicated path |
+| Fixture & window | `pulse_interior` (impulse at sample 24000) at 24000/44100/22050 Hz, full and `0.12345–0.87345` windows; `pulse_am_4hz` passband check |
+| Reference library + version | scipy 1.17.1 `signal.resample_poly` (declared reference; `scipy>=1.14,<2`): band-limited impulse peak ≈ `ratio × amplitude` (24000: 0.400201, 44100: 0.735485, 22050: 0.367742 for amplitude 0.8); output length `ceil(n*up/down)` |
+| Expected | `levels.peak` 0.400201 / 0.735485 / 0.367742; unaligned source length 36000 → 18000 (24000 Hz) and 33075 (44100 Hz) output samples |
+| Engine | the same polyphase result: `levels.peak` 0.400201 / 0.735485 / 0.367742; unaligned lengths 18000 / 33075 |
+| Status | Fixed in M50.G.C |
+
+`audio/pcm.rs::resample_linear` (linear interpolation after a Blackman-sinc low-pass at `0.45 × ratio` = 0.9 × target Nyquist, edge-replicated, `out_len = round(n·ratio)`) shaved the band-limited impulse peak to ~0.90× the reference and rounded unaligned lengths off by one. It is replaced by `audio/pcm.rs::resample_poly`, a polyphase FIR resampler numerically equivalent to `scipy.signal.resample_poly(x, to, from)` with scipy's defaults: reduced rational factors (`gcd`), Kaiser(β = 5) windowed-sinc `firwin` of `2·10·max(up, down) + 1` taps at cutoff `1/max(up, down)`, normalized then scaled by `up`, zero padding beyond the input, and output length `ceil(n·up/down)`. Preview (`commands/playback.rs`), analysis conditioning (`audio/analysis/mod.rs::condition_with`) and the spatial duplicate path (`audio/analysis/tools/spatial.rs`) still share the one resampler, so preview and spatial output change deliberately with analysis. `anti_alias_lowpass` is removed. Regression: `audio/pcm.rs` unit tests (`resample_matches_the_scipy_impulse_peak_and_ceiling_lengths`, `resample_length_is_the_ceiling_of_n_times_up_over_down`, the updated DC/passband/rejection tests), `tests/test_time_grid_resample.py` (`test_resampled_length_matches_the_declared_reference`, `test_out_of_band_impulse_energy_is_rejected_like_the_declared_reference`, `test_passband_amplitude_matches_the_declared_reference`, `test_pulse_time_is_independent_of_window_start_and_rate`), and the `pulse_interior` `levels_resample_*` / `frameRms_resample_24000` golden checks.
 
 ### F-14 — Tonality tonal-power share differs on transient/marginal frames
 

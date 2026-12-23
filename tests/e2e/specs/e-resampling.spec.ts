@@ -4,10 +4,9 @@
  * `levels_resample_*` entries; the rendered cards must show the engine result; and the
  * Timeline must keep reporting source seconds (not target-rate seconds).
  *
- * F-3 (linear resampler peak/RMS vs `scipy.signal.resample_poly`) is an open reference
- * finding, so the golden peak/RMS checks are not asserted as engine conformance here:
- * the target-rate golden metadata (`frames`, `duration`, `sampleRate`) is asserted, and
- * the rendered Peak/RMS cards are compared with the direct engine result they display.
+ * F-3 (the resampler vs `scipy.signal.resample_poly`) is resolved in M50.G.C, so the
+ * target-rate golden metadata (`frames`, `duration`, `sampleRate`) is asserted together
+ * with the rendered Peak/RMS cards against the direct engine result they display.
  */
 import {
   assertDisplayedMatchesCheck,

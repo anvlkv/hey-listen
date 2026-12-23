@@ -79,7 +79,8 @@ standard RMS dB SPL (`20e-6 * 10^(calibrationDbSpl/20)`); the engine's calibrate
 perception paths use the same convention (digital RMS 1.0 = `calibrationDbSpl`, so a
 full-scale sine reads 3.01 dB below it), which resolved F-8's 3.01 dB calibration gap;
 F-14 (tonality prominence neighbourhood) and F-2 (unaligned window slice/rebase origin)
-were resolved in M50.G.B, while per-model findings F-9..F-13 remain in `FINDINGS.md`
+were resolved in M50.G.B, and F-3 (resampler vs `scipy.signal.resample_poly`) in
+M50.G.C, while per-model findings F-9..F-13 remain in `FINDINGS.md`
 (xfailed via `harness/findings.py`). `tests/test_benchmark.py` mirrors the cross-check
 suite;
 `tests/test_perception.py` checks the pure-tone/band-sum/calibration/ordering invariants.

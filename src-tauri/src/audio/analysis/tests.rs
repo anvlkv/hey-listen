@@ -150,12 +150,14 @@ fn condition_mixdowns_then_filters() {
 
 #[test]
 fn condition_selects_a_channel_and_resamples() {
-    // Right channel carries DC 0.9; downsampling keeps the value.
+    // Right channel carries DC 0.9; downsampling with zero padding keeps one output
+    // sample and reads the filtered value (scipy.resample_poly: 0.735263 for a 4-sample
+    // 48 kHz 0.9 input decimated to 24 kHz) rather than the edge-replicated DC.
     let region = vec![0.0, 0.9, 0.0, 0.9];
     let (mono, rate) = condition(&region, 2, RATE, None, Some(1), Some(24_000)).expect("condition");
     assert_eq!(rate, 24_000);
     assert_eq!(mono.len(), 1);
-    assert!((mono[0] - 0.9).abs() < 1e-5, "mono[0] = {}", mono[0]);
+    assert!((mono[0] - 0.735263).abs() < 1e-5, "mono[0] = {}", mono[0]);
 }
 
 #[test]

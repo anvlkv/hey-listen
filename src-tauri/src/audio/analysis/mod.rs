@@ -335,7 +335,7 @@ pub fn condition_with(
     let rate = resample_to
         .map(|to| to.clamp(8_000, 384_000))
         .unwrap_or(rate);
-    let mono = pcm::resample_linear(&mono, sample_rate.max(1), rate);
+    let mono = pcm::resample_poly(&mono, sample_rate.max(1), rate);
     Ok((mono, rate))
 }
 

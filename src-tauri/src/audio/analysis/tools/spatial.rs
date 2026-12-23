@@ -71,8 +71,8 @@ pub(crate) fn spatial(
         .resample_to
         .map(|to| to.clamp(8_000, 384_000))
         .unwrap_or(rate_in);
-    let left = pcm::resample_linear(&left, rate_in, rate);
-    let right = pcm::resample_linear(&right, rate_in, rate);
+    let left = pcm::resample_poly(&left, rate_in, rate);
+    let right = pcm::resample_poly(&right, rate_in, rate);
 
     let mid_db = rms_db(&mid(&left, &right));
     let side_db = rms_db(&side(&left, &right));

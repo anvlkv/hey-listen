@@ -24,21 +24,10 @@ def _register(finding: str, fixture: str, keys: list[str]) -> None:
 # `first = ceil(start*sr)`, `last = ceil(end*sr)` and returns the first-sample source
 # time as the re-base origin for `run_window_with` and the channels sweep.
 
-# F-3: the linear-interpolation resampler (anti-alias low-pass at 0.9 x target Nyquist,
-# output length rounded) disagrees with the declared scipy.signal.resample_poly
-# reference on a broadband impulse and on unaligned window lengths.
-_register(
-    "F-3",
-    "pulse_interior",
-    [
-        "levels_resample_24000",
-        "levels_resample_44100",
-        "levels_resample_22050",
-        "frameRms_resample_24000",
-        "rawSamples@24000@0.12345-0.87345@length",
-        "rawSamples@44100@0.12345-0.87345@length",
-    ],
-)
+# F-3 (linear resampler peak/RMS vs `scipy.signal.resample_poly` and unaligned output
+# lengths) is fixed in M50.G.C: `audio/pcm.rs::resample_poly` is a polyphase Kaiser(5)
+# FIR resampler equivalent to scipy's default `resample_poly`, with `ceil(n*up/down)`
+# output length; preview, analysis conditioning and the spatial path share it.
 
 # F-4: pitch voicing at the AM-burst edges differs from librosa, and autocorrelation
 # reports frame-start times while the other pitch trackers report frame centres.

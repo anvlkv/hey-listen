@@ -233,8 +233,8 @@ near-start/near-end and middle windows, hop/FFT variants, and `resampleTo` varia
 24000/44100/22050 Hz. `generators/ref/timegrid.py` is the shared independent helper:
 the half-open `ceil(start * sr)` slice rule, `windowStart`, and
 `scipy.signal.resample_poly` as the declared reference resampler. `Context` applies that
-reference resampler after window slicing when an analysis requests `resampleTo`; a
-disagreement with the engine's linear resampler is a finding, never a tolerance change.
+reference resampler after window slicing when an analysis requests `resampleTo`; the
+engine's `resample_poly` matches it, and any disagreement is a finding, never a tolerance change.
 
 `tests/test_time_grid*.py` implements the checks from the fixture parameters and the
 documented conventions (times in source seconds, start-based frame starts, frame-centre
@@ -259,10 +259,10 @@ documented conventions (times in source seconds, start-based frame starts, frame
   `AnalyzerId` inventory, failing if a new analyzer has no known-pulse/burst case.
 
 Discrepancies found by these checks are recorded in `FINDINGS.md` (F-2 unaligned window
-slice/`windowStart` — resolved in M50.G.B, F-3 linear resampler vs `resample_poly`,
-F-4 pitch voicing/timestamp convention, F-5 spectral contrast on the AM burst, F-6
-modulation frame-span values outside the burst, F-7 fluctuation-strength warm-up) and
-the remaining ones kept as `xfail` in both the golden and time-grid tests.
+slice/`windowStart` — resolved in M50.G.B, F-3 resampler vs `resample_poly` — resolved in
+M50.G.C, F-4 pitch voicing/timestamp convention, F-5 spectral contrast on the AM burst,
+F-6 modulation frame-span values outside the burst, F-7 fluctuation-strength warm-up)
+and the remaining ones kept as `xfail` in both the golden and time-grid tests.
 
 ## Conditioning, channel selection and spatial exception (M50.C)
 
@@ -279,7 +279,7 @@ fallbacks, multi-output output selection/averaging, and filtered/windowed `spati
 
 `tests/test_conditioning.py` asserts the analytic gain change, the one-pole impulse and
 magnitude responses, slice-then-filter order, filter-then-resample order (against the
-declared SciPy resampler; the engine's linear resampler is the recorded F-3), and
+declared SciPy resampler; the engine shares the same `pcm::resample_poly`), and
 unchanged time grids. `tests/test_channel_selection.py` compares `channel=0`, `channel=1`,
 `channel=None` and out-of-range picks against independent NumPy references and verifies
 the documented fallback: the default channel is the downmix, not channel 0, and an
@@ -289,8 +289,8 @@ result), checks mid/side/correlation against exact NumPy references on every ste
 fixture, compares its duplicated per-channel filter/resample path with the normal
 conditioning path on dual-mono signals, checks frame times and the known L/R delay at
 zero/non-zero windows and target rates, and asserts mono rejection in the CLI path. No
-new engine discrepancies were found; F-3…F-7 remain open and xfailed (F-2 was resolved in
-M50.G.B).
+new engine discrepancies were found; F-4…F-7 remain open and xfailed (F-2 was resolved in
+M50.G.B, F-3 in M50.G.C).
 
 ## Perception benchmark suite (M50.D)
 
