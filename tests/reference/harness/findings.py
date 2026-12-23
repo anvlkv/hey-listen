@@ -35,9 +35,10 @@ def _register(finding: str, fixture: str, keys: list[str]) -> None:
 # thresholds, Beta weights, Boltzmann trough prior, no-trough fallback) and fine-grid
 # Viterbi, and `tools/pitch_tracks.rs` re-times autocorrelation frames to frame centres.
 
-# F-5: spectralContrast on the AM burst exceeds the 0.75 dB reference tolerance on a
-# few frames near the burst transitions.
-_register("F-5", "pulse_am_70hz", ["spectralContrast"])
+# F-5 (spectralContrast on the AM burst exceeds the 0.75 dB reference tolerance on a
+# few frames) is fixed in M50.G.F: the engine's spectral contrast computes its STFT in
+# f64 (oxifft `Plan::<f64>`), so the deep band valleys near the burst transitions are no
+# longer perturbed by f32 FFT rounding (`tools/spectral_contrast.rs::spectral_contrast`).
 
 # F-6 (roughness / fluctuation strength values outside an AM burst) is fixed in M50.G.E:
 # a frame's reported time is the centre of its integration window, `stream.rs::Pass`

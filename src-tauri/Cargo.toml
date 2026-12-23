@@ -122,6 +122,9 @@ rhai-rand.workspace = true                           # bundled Rhai random packa
 # would drop.
 dot-parser = "0.5"
 oxiaudio = { version = "0.2", features = ["serde"] } # analysis
+# The FFT oxiaudio builds on, used directly for the f64 STFT path in `spectralContrast`
+# (the f32 library STFT loses a few dB on deep spectral valleys; see finding F-5).
+oxifft = "0.4"
 cpal = "0.16"                                        # preview playback (Output; must match flexaudio's cpal 0.16 to avoid a duplicate `alsa-sys` links conflict)
 tauri-plugin-process = "2.4.0"
 # Localisation (M44): user-facing Rust text through Fluent, plus OS locale detection

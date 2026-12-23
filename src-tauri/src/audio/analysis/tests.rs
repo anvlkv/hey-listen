@@ -39,6 +39,7 @@ mod modulation;
 mod modulation_notes;
 mod note_metrics;
 mod pitch;
+mod spectral_contrast;
 mod spectral_power;
 mod window;
 

@@ -8,18 +8,6 @@ the landing Accuracy page only lists open findings.
 
 ## Open
 
-### F-5 — `spectralContrast` on the AM burst exceeds the 0.75 dB reference tolerance
-
-| | |
-| --- | --- |
-| Analyzer | `spectralContrast` |
-| Fixture & window | `pulse_am_70hz` full window (2 s) |
-| Reference library + version | NumPy 2.2.6 octave-band peak/valley contrast (existing cross-check reference, tolerance stored with the golden check) |
-| Expected | e.g. `result.values[456] = 54.763455`, `[457] = 20.204339`, `[529] = 34.773977`, `[690] = 46.256619` |
-| Actual | `53.894455`, `21.316837`, `34.005486`, `47.013588` (four cells differ by 0.82–1.11 dB) |
-| Predeclared tolerance | atol 0.75 dB (existing reference check) |
-| Suspected area | Band peak/valley estimator or frame window handling near the burst transitions in the engine's spectral-contrast implementation vs the reference |
-
 ### F-9 — Loudness and specific loudness diverge from Moore–Glasberg/Zwicker models
 
 | | |
@@ -82,6 +70,20 @@ the landing Accuracy page only lists open findings.
 | Suspected area | `tools/masking.rs` amplitude-path averaged power (10·log10(mean component magnitude²) + calibration) and `psychoacoustics/masking.rs` tonal/residual detection, masking index and spreading; the engine's model is codec-style and disclaims universal detection |
 
 ## Resolved
+
+### F-5 — `spectralContrast` on the AM burst exceeds the 0.75 dB reference tolerance
+
+| | |
+| --- | --- |
+| Analyzer | `spectralContrast` |
+| Fixture & window | `pulse_am_70hz` full window (2 s) |
+| Reference library + version | NumPy 2.2.6 octave-band peak/valley contrast (existing cross-check reference, tolerance stored with the golden check) |
+| Expected | e.g. `result.values[456] = 54.763455`, `[457] = 20.204339`, `[529] = 34.773977`, `[690] = 46.256619` |
+| Engine | the same: `54.763454`, `20.204338`, `34.773975`, `46.256618` (every cell within 4e-6 dB of the golden) |
+| Predeclared tolerance | atol 0.75 dB (existing reference check) |
+| Status | Fixed in M50.G.F |
+
+The engine called `oxiaudio::dsp::spectral::spectral_contrast`, whose STFT runs in f32 (`oxifft` `Plan<f32>`). The band contrast itself matched the reference (band edges from 200 Hz doubling, top/bottom 20 % means, `20·log10(peak/valley)`), but on the AM burst a band's valley magnitudes sit ~1e-5 below the 1 kHz carrier, where f32 FFT rounding moved the valley mean by ~10 %: four cells of `pulse_am_70hz` differed by 0.82–1.11 dB and ~48 of 1116 by more than 0.3 dB. `audio/analysis/tools/spectral_contrast.rs::spectral_contrast` now computes the STFT itself in f64 (`oxifft::Plan::<f64>::dft_1d(fft, Direction::Forward, Flags::ESTIMATE)`) on the same shared grid and symmetric `n - 1` Hann window (`support/stft.rs::window_coefficients`), accumulating magnitudes, band sorting and peak/valley means in f64; `support/stft.rs::window_coefficients` is now `pub(in crate::audio::analysis)` so the window definition stays in one place. Result shape and `model`/`normalized` fields are unchanged. `oxifft = "0.4"` (the version oxiaudio already locks) is a direct dependency. Regression: the Rust `audio::analysis::tests::spectral_contrast` tests (single-tone frame, zero-padded short signal, band edges, broadband flat signal, and a two-tone deep-valley frame compared with an independent NumPy f64 `rfft`) and the `spectralContrast` cross-check goldens (`pulse_am_70hz`, `harmonic_mixture`, `noise_band`).
 
 ### F-6 — Roughness / fluctuation strength values are not concentrated inside the AM burst
 
