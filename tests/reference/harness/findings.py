@@ -90,12 +90,9 @@ _register("F-11", "perception_am_30hz", ["roughness"])
 _register("F-12", "perception_am_4hz", ["fluctuationStrength_window"])
 _register("F-12", "perception_am_8hz", ["fluctuationStrength"])
 
-# F-13: masking spectrum/masker model diverges from the independent ISO/IEC 11172-3
-# model beyond calibration (spectrum bin normalization and masker detection/spreading).
-_register("F-13", "perception_two_tone", ["masking"])
-_register("F-13", "perception_noise_white", ["masking"])
-_register("F-13", "perception_noise_band", ["masking"])
-_register("F-13", "perception_burst", ["masking_burst"])
+# F-13 (masking spectrum normalization and masker model) is fixed in M50.G.A/B: the
+# Parseval power spectrum with sub-floor leakage (F-8) and the +-2-bin main-lobe
+# prominence (F-14) bring every masking golden within its predeclared tolerance.
 
 # F-14 (the tonality prominence neighbourhood off-by-one: +-1 bin instead of the +-2-bin
 # main lobe) is fixed in M50.G.B: `psychoacoustics/masking.rs::prominence` excludes the

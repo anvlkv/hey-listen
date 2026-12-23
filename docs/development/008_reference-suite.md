@@ -338,12 +338,12 @@ engine's calibrated perception paths use the standard RMS convention (digital RM
 `calibrationDbSpl`, a full-scale sine reads 3.01 dB below it): `loudness`/`specificLoudness`
 read the Parseval-normalized power STFT, `masking` averages its Parseval power spectrum and
 keeps sub-floor leakage, so the 3.01 dB calibration and 1.76 dB Hann amplitude-vs-power
-offsets are gone. The remaining findings are loudness /
-specific-loudness model divergence (F-9), sharpness custom weighting (F-10), roughness
-rate/depth response (F-11), fluctuation-strength rate/window response (F-12), and masking
-spectrum/masker model (F-13); tonality's main-lobe prominence off-by-one on
-transient/noise frames (F-14) was fixed in M50.G.B. Every remaining mismatch stays xfailed
-with the independent expected value; no tolerance was tuned from engine output.
+offsets are gone. Masking's spectrum normalization and masker model (F-13) resolved with
+that fix and the ±2-bin main-lobe prominence (F-14, M50.G.B). The remaining findings are
+loudness / specific-loudness model divergence (F-9), sharpness custom weighting (F-10),
+roughness rate/depth response (F-11) and fluctuation-strength rate/window response
+(F-12). Every remaining mismatch stays xfailed with the independent expected value; no
+tolerance was tuned from engine output.
 
 ## E2E correctness mirror (M50.E)
 

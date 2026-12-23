@@ -57,6 +57,8 @@ the landing Accuracy page only lists open findings.
 | Predeclared tolerance | atol 0.15 vacil / rtol 40 % (covers ECMA vs Osses ~35 % disagreement) |
 | Suspected area | Same custom band-envelope pipeline with 4 Hz weighting; window-dependent settling/decimation (F-7 shares the warm-up root) and rate response; `about()` disclaims Osses–García–Kohlrausch output |
 
+## Resolved
+
 ### F-13 — Masking spectrum normalization and masker model diverge from ISO/IEC 11172-3 reference
 
 | | |
@@ -65,11 +67,11 @@ the landing Accuracy page only lists open findings.
 | Fixture & window | `perception_two_tone`, `perception_noise_white`, `perception_noise_band` full; `perception_burst` `masking_burst` (0.5–1.5 s) |
 | Reference library + version | phonometry 4.1.0 `hearing_threshold` (ISO 226 contour); independent NumPy 2.2.6 ISO/IEC 11172-3-style tonal/residual masking model |
 | Expected | two-tone `globalMaskDb[85]` 7.150 dB SPL, `smrDb[171]` −53.572; white-noise `spectrumDb[43]` 20.360 dB SPL; band-noise `spectrumDb[43]` 31.136; burst `spectrumDb[43]` 57.611 |
-| Actual | two-tone `globalMaskDb[85]` 13.935, `smrDb[171]` −47.619 (6.8 / 6.0 dB high); white-noise `spectrumDb[43]` 25.134; band-noise 35.909; burst 62.384 (all ≈ +4.77 dB: F-8 calibration + Hann bin normalization) |
+| Engine | the same spectrum (exact to 0.003 dB) and masking model within tolerance: two-tone `globalMaskDb[85]` 7.315, `smrDb[171]` −55.787; white-noise `spectrumDb[43]` 20.360, `globalMaskDb[85]` 23.875; band-noise `spectrumDb[43]` 31.136, `globalMaskDb[85]` 33.682; burst `spectrumDb[43]` 57.611, `smrDb[171]` −51.045 |
 | Predeclared tolerance | spectrum atol 0.5 dB; global mask/SMR atol 5 dB; threshold in quiet atol 3 dB (passes) |
-| Suspected area | `tools/masking.rs` amplitude-path averaged power (10·log10(mean component magnitude²) + calibration) and `psychoacoustics/masking.rs` tonal/residual detection, masking index and spreading; the engine's model is codec-style and disclaims universal detection |
+| Status | Fixed in M50.G.A/B |
 
-## Resolved
+The two causes were the F-8 calibration convention and the F-14 main-lobe prominence bug, both fixed separately: `tools/masking.rs` now averages the Parseval-normalized power STFT (`shared::band_power_stft`) and keeps sub-floor leakage instead of clamping at `DB_FLOOR` (the `spectrumDb[171]` bin had read −50.969 = `DB_FLOOR + calibration` against a true −58.937 dB SPL), and `psychoacoustics/masking.rs` excludes the whole ±2-bin main lobe in the prominence neighbourhood. Every spectrum bin then matches the independent NumPy Parseval model to ~0.003 dB, and the tonal/residual masker spreading model sits within 0.2–2.3 dB of the independent ISO/IEC 11172-3-style model (the predeclared 5 dB tolerance covers the codec-model differences). Regression: `tests/test_benchmark.py` (`perception_two_tone__masking`, `perception_noise_white__masking`, `perception_noise_band__masking`, `perception_burst__masking_burst`) and the masking-model Rust tests. The tool's `about()` text still describes it as a codec-style model, not a universal detector.
 
 ### F-5 — `spectralContrast` on the AM burst exceeds the 0.75 dB reference tolerance
 

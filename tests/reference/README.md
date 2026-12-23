@@ -83,8 +83,9 @@ were resolved in M50.G.B, F-3 (resampler vs `scipy.signal.resample_poly`) in M50
 F-4 (pitch voicing at the AM-burst edges and the autocorrelation frame-centre timestamp
 convention) in M50.G.D, F-6/F-7 (modulation values outside the AM burst and the
 modulation warm-up at a non-zero window start) in M50.G.E and F-5 (spectral contrast on
-the AM burst, now on an f64 STFT) in M50.G.F, while per-model findings
-F-9..F-13 remain in `FINDINGS.md`
+the AM burst, now on an f64 STFT) in M50.G.F and F-13 (masking spectrum normalization and
+masker model, fixed by the F-8 power spectrum and F-14 main-lobe prominence) with
+M50.G.A/B, while per-model findings F-9..F-12 remain in `FINDINGS.md`
 (xfailed via `harness/findings.py`). `tests/test_benchmark.py` mirrors the cross-check
 suite;
 `tests/test_perception.py` checks the pure-tone/band-sum/calibration/ordering invariants.
