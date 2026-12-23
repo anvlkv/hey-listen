@@ -39,27 +39,17 @@ def _register(finding: str, fixture: str, keys: list[str]) -> None:
 # few frames near the burst transitions.
 _register("F-5", "pulse_am_70hz", ["spectralContrast"])
 
-# F-6: roughness / fluctuation strength report a start-based `times` grid while the
-# per-frame integration span is centred on that time (and the filter rings after the
-# burst), so AM-burst values are not concentrated inside the burst support.
-_register(
-    "F-6",
-    "pulse_am_70hz",
-    ["roughness@burst", "fluctuationStrength@burst"],
-)
-_register(
-    "F-6",
-    "pulse_am_4hz",
-    ["roughness@burst", "fluctuationStrength@burst"],
-)
+# F-6 (roughness / fluctuation strength values outside an AM burst) is fixed in M50.G.E:
+# a frame's reported time is the centre of its integration window, `stream.rs::Pass`
+# gates a frame to a gap unless sound occupies at least half that window (a block above
+# the window's 40 dB band gate), so frames labelled in silence no longer divide the
+# modulation filter's ring by a near-zero envelope mean.
 
-# F-7: fluctuationStrength's settling state at the first frames of a non-zero window
-# differs from the same content in a zero-start window.
-_register(
-    "F-7",
-    "pulse_am_4hz",
-    ["fluctuationStrength@warm-up"],
-)
+# F-7 (fluctuationStrength / roughness warm-up at a non-zero window start) is fixed in
+# M50.G.E: `stream.rs::Pass::new` filters a fixed pre-roll of silence (one integration
+# window, at least the modulation filter's settling time) before the selection, so early
+# frames of a shifted window integrate the same zeros a zero-start window saw at that
+# absolute time and the warm-up never uses the slice's own first samples.
 
 # F-8 (the 3.01 dB perception calibration convention) is fixed in M50.G.A: the
 # calibrated perception paths use the Parseval/energy-conserving power STFT (standard

@@ -20,30 +20,6 @@ the landing Accuracy page only lists open findings.
 | Predeclared tolerance | atol 0.75 dB (existing reference check) |
 | Suspected area | Band peak/valley estimator or frame window handling near the burst transitions in the engine's spectral-contrast implementation vs the reference |
 
-### F-6 — Roughness / fluctuation strength values are not concentrated inside the AM burst
-
-| | |
-| --- | --- |
-| Analyzer | `roughness`, `fluctuationStrength` |
-| Fixture & window | `pulse_am_70hz` / `pulse_am_4hz` full window (burst `0.5–1.5 s`) |
-| Reference library + version | Analytic burst-support rule (NumPy 2.2.6 arrays; no library model): a burst after silence must raise values inside the burst support; frames outside the burst support should stay below 25 % of the in-burst level (reported `times` are frame labels in source seconds) |
-| Expected | Outside-burst frames ≤ 25 % of the in-burst maximum |
-| Actual | `roughness` at 70 Hz: in-burst max 1.552 (test) vs outside max 5.611 at t ≈ 1.546 s (10 stray frames); `fluctuationStrength` at 4 Hz: in-burst level ≈ 2.3 vs outside max 99.0 after the burst end; all four burst/tool combinations show stray frames |
-| Predeclared tolerance | 25 % of the in-burst level (absolute value comparison) |
-| Suspected area | `psychoacoustics/modulation/stream.rs::frame_span` centres each integration window on the reported start-based time, and the band/envelope filters keep ringing after the burst ends |
-
-### F-7 — `fluctuationStrength` warm-up differs at a non-zero window start
-
-| | |
-| --- | --- |
-| Analyzer | `fluctuationStrength` |
-| Fixture & window | `pulse_am_4hz`: full `0–2 s` vs shifted `0.5–1.5 s` window containing the same absolute burst |
-| Reference library + version | Analytic window-consistency rule (NumPy 2.2.6 arrays; no library model): the first 200 ms of a non-zero window must not read a different settling position than the same absolute content in a zero-start window |
-| Expected | Values at absolute `t = 0.55–0.70 s` match within 25 % relative + 0.05 absolute |
-| Actual | At `t = 0.60 s`: zero-start 0.885 vs shifted 1.828 (difference 0.943, allowed 0.507); at `t = 0.65 s`: 0.741 vs 1.571; `roughness` matches (passes) |
-| Predeclared tolerance | 25 % relative + 0.05 absolute |
-| Suspected area | The 4 Hz modulation envelope/filter warm-up state starts at the slice origin; the shifted window starts mid-silence with a silent envelope rather than the full-window pre-roll |
-
 ### F-9 — Loudness and specific loudness diverge from Moore–Glasberg/Zwicker models
 
 | | |
@@ -106,6 +82,32 @@ the landing Accuracy page only lists open findings.
 | Suspected area | `tools/masking.rs` amplitude-path averaged power (10·log10(mean component magnitude²) + calibration) and `psychoacoustics/masking.rs` tonal/residual detection, masking index and spreading; the engine's model is codec-style and disclaims universal detection |
 
 ## Resolved
+
+### F-6 — Roughness / fluctuation strength values are not concentrated inside the AM burst
+
+| | |
+| --- | --- |
+| Analyzer | `roughness`, `fluctuationStrength` |
+| Fixture & window | `pulse_am_70hz` / `pulse_am_4hz` full window (burst `0.5–1.5 s`) |
+| Reference library + version | Analytic burst-support rule (NumPy 2.2.6 arrays; no library model): a burst after silence must raise values inside the burst support; frames outside the burst support should stay below 25 % of the in-burst level (reported `times` are frame labels in source seconds) |
+| Expected | Outside-burst frames ≤ 25 % of the in-burst maximum |
+| Engine | the same: every frame outside `[0.5, 1.5] s` is a gap (`null`); in-burst maxima unchanged (`roughness` 70 Hz 1.552, `fluctuationStrength` 4 Hz 2.659, `fluctuationStrength` 70 Hz 0.233, `roughness` 4 Hz 0.331) |
+| Status | Fixed in M50.G.E |
+
+The frame time `t = i · hop / sr` is the **centre** of the frame's integration window (`[t − w/2, t + w/2)`), and a frame now reports a value only when sound occupies at least **half** of that window — a block counts as sound when its broadband level is above the window's own 40 dB band gate, so digital silence never counts. Because the window is centred on the label, that is the rule that a frame whose reported time lies in silence carries no value. Before the fix a window straddling the burst edge divided the modulation filter's ring (unfiltered decay after the envelope dropped to zero) by a near-zero window-mean envelope, so frames outside the burst read 5.6 / 99.0 / 37.3 / 1.16 instead of gap or low values. `audio/analysis/psychoacoustics/modulation/stream.rs::Pass::predominantly_present` applies the gate (a gated frame keeps its all-zero contribution and rate rows), `Pass::emit` skips the frame value for it, and `modulation/filters.rs::Level::at` exposes the per-block level; the time-support convention is documented in the `modulation` and `modulation::stream` module docs. Regression: `tests/test_time_grid_perception.py::test_modulation_values_are_concentrated_inside_the_burst` (all four parametrisations) and the Rust `audio::analysis::psychoacoustics::modulation::tests::burst_values_are_concentrated_inside_the_burst`.
+
+### F-7 — `fluctuationStrength` warm-up differs at a non-zero window start
+
+| | |
+| --- | --- |
+| Analyzer | `fluctuationStrength` (shared pipeline: `roughness` too) |
+| Fixture & window | `pulse_am_4hz`: full `0–2 s` vs shifted `0.5–1.5 s` window containing the same absolute burst |
+| Reference library + version | Analytic window-consistency rule (NumPy 2.2.6 arrays; no library model): the first 200 ms of a non-zero window must not read a different settling position than the same absolute content in a zero-start window |
+| Expected | Values at absolute `t = 0.55–0.70 s` match within 25 % relative + 0.05 absolute |
+| Engine | the same: the zero-start and shifted values at `t = 0.55, 0.60, 0.65, 0.70 s` agree within the tolerance for both tools (e.g. `fluctuationStrength` at `t = 0.60 s`: 0.885 vs 0.888); `windowStart = 0.5 s` |
+| Status | Fixed in M50.G.E |
+
+`Pass::new` warmed the band channels by replaying the slice's *own first* `settle` envelope samples, and a frame's window was clamped at the slice start — so a window opening inside the burst pre-warmed the modulation filter on burst content while the zero-start window (with half a window of silence before the same absolute time) was still settling. The pass now filters a fixed **pre-roll of silence** before the selection's first sample: one integration window, and at least the modulation filter's settling length (`stream.rs::Pass::new`, `Grid::pre_roll`). `frame_span` shifts the window by the pre-roll so early frames of a shifted window integrate the same zeros the zero-start window saw at that absolute time and the filter starts settled at zero whatever the window's position; the pre-roll frames are not emitted (`grid.frames` is still the selection's own frame count, so `values`/`times`/`contributions`/`rate_values` stay aligned and start at local time 0). Regression: `tests/test_time_grid_perception.py::test_perception_burst_window_does_not_change_the_settled_frame_values` and the Rust `audio::analysis::psychoacoustics::modulation::tests::a_shifted_window_reads_the_same_values_as_a_zero_start`.
 
 ### F-4 — Pitch voicing at AM-burst edges and the autocorrelation timestamp convention
 

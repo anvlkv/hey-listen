@@ -36,6 +36,19 @@
 //! hour-long selection keeps the same modulation bandwidth as a short one instead of
 //! decimating 70 Hz into a slow wobble.
 //!
+//! **Frame time support.** Frame `i` is reported at `t = i · hop / sr` (the same
+//! start-based grid the other series share, starting at 0), and `t` is the **centre** of
+//! that frame's `window_secs` integration window: the span `[t − w/2, t + w/2)`. A frame
+//! reports a value only when sound occupies at least **half** of its window (a block is
+//! sound when its broadband level is above the window's own [`BAND_GATE`]): because the
+//! window is centred on the label, that is the rule that a frame whose reported time lies
+//! in silence carries no value, instead of a stale ring of the sound beside it. Before
+//! the selection's first sample the pass filters through a fixed pre-roll of silence
+//! (one window, at least the modulation filter's settling time), so the first frames of
+//! a non-zero window measure the same zeros a zero-start window saw at that absolute
+//! time and the modulation filter starts warm at zero whatever the window's position.
+//! The same convention is restated alongside the frame geometry in [`stream`].
+//!
 //! The **band × rate matrix** (M36) is measured separately from the same retained
 //! envelope windows: a single-bin DFT at each rate of a bounded 1–100 Hz grid (see
 //! [`rates`]) gives each band's fractional modulation depth per rate for a drill-down.

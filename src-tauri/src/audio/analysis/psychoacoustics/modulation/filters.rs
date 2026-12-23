@@ -140,7 +140,9 @@ pub(super) struct Channel {
     modulation_b: Biquad,
     envelope: VecDeque<f32>,
     modulated: VecDeque<f32>,
-    /// The envelope's first [`Config::settle`] samples, kept for the warm-up.
+    /// The envelope's first [`Config::settle`] samples, kept for the warm-up. They are
+    /// the pre-roll's zeros (see `stream::Pass`), so the modulation filter is warmed on
+    /// silence, never on the selection's own first samples.
     warmup: Vec<f32>,
     capacity: usize,
     settle: usize,
@@ -207,7 +209,9 @@ impl Channel {
 
     /// Warm the modulation filter on the envelope's first `settle` samples (cycled
     /// when the selection is shorter) and replay them for the measured outputs — the
-    /// same warm-up the whole-window pipeline applied before filtering.
+    /// same warm-up the whole-window pipeline applied before filtering. The pass feeds
+    /// a pre-roll of silence before the selection starts, so these samples are zeros
+    /// and the filter starts settled at zero whatever the window's position.
     pub(super) fn prime(&mut self) {
         if self.primed {
             return;
@@ -295,5 +299,12 @@ impl Level {
             .map(|&value| f64::from(value))
             .sum();
         (sum / count as f64).sqrt()
+    }
+
+    /// The block's RMS level `age` envelope samples back from the newest (`0` is the
+    /// newest), or `0` once that sample is no longer buffered.
+    pub(super) fn at(&self, age: usize) -> f64 {
+        let index = self.squares.len().checked_sub(age + 1);
+        index.map_or(0.0, |index| f64::from(self.squares[index]).sqrt())
     }
 }

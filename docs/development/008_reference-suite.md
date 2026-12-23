@@ -260,9 +260,9 @@ documented conventions (times in source seconds, start-based frame starts, frame
 
 Discrepancies found by these checks are recorded in `FINDINGS.md` (F-2 unaligned window
 slice/`windowStart` — resolved in M50.G.B, F-3 resampler vs `resample_poly` — resolved in
-M50.G.C, F-4 pitch voicing/timestamp convention — resolved in M50.G.D, F-5 spectral
-contrast on the AM burst, F-6 modulation frame-span values outside the burst, F-7
-fluctuation-strength warm-up)
+M50.G.C, F-4 pitch voicing/timestamp convention — resolved in M50.G.D, F-6 modulation
+values outside the AM burst and F-7 modulation warm-up at a non-zero window start —
+resolved in M50.G.E, F-5 spectral contrast on the AM burst)
 and the remaining ones kept as `xfail` in both the golden and time-grid tests.
 
 ## Conditioning, channel selection and spatial exception (M50.C)
@@ -290,8 +290,8 @@ result), checks mid/side/correlation against exact NumPy references on every ste
 fixture, compares its duplicated per-channel filter/resample path with the normal
 conditioning path on dual-mono signals, checks frame times and the known L/R delay at
 zero/non-zero windows and target rates, and asserts mono rejection in the CLI path. No
-new engine discrepancies were found; F-5…F-7 remain open and xfailed (F-2 was resolved in
-M50.G.B, F-3 in M50.G.C, F-4 in M50.G.D).
+new engine discrepancies were found; F-5 remains open and xfailed (F-2 was resolved in
+M50.G.B, F-3 in M50.G.C, F-4 in M50.G.D, F-6 and F-7 in M50.G.E).
 
 ## Perception benchmark suite (M50.D)
 

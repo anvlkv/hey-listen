@@ -230,3 +230,114 @@ fn the_level_weight_only_falls_below_the_reference() {
     assert_eq!(level_weight(0.0, 0.0), 1.0);
     assert!((level_weight(-20.0, 57.0) - 0.1).abs() < 1e-9);
 }
+
+/// A 2 s signal with a 100 % AM burst of a 1 kHz carrier over `start..end` seconds and
+/// digital silence outside — the `pulse_am_*` reference burst in Rust.
+fn burst(rate: f32, start: f32, end: f32) -> Vec<f32> {
+    modulated(rate, 1.0, 2.0)
+        .into_iter()
+        .enumerate()
+        .map(|(index, sample)| {
+            let time = index as f32 / RATE as f32;
+            if time >= start && time < end {
+                sample
+            } else {
+                0.0
+            }
+        })
+        .collect()
+}
+
+/// The value of the frame whose reported time is nearest `abs_time`, when `offset` is
+/// the window's source-time start.
+fn value_near(modulation: &Modulation, abs_time: f32, offset: f32) -> Option<f32> {
+    let mut best: Option<(f32, Option<f32>)> = None;
+    for (frame, &value) in modulation.values.iter().enumerate() {
+        let time = frame as f32 * modulation.hop as f32 / RATE as f32 + offset;
+        let distance = (time - abs_time).abs();
+        if best.is_none_or(|(nearest, _)| distance < nearest) {
+            best = Some((distance, value));
+        }
+    }
+    best.expect("a frame").1
+}
+
+#[test]
+fn burst_values_are_concentrated_inside_the_burst() {
+    // A burst after silence must raise values inside its support and leave frames
+    // labelled outside it without a value — a window straddling the burst edge must
+    // not carry the burst's stale ring for half a window outside it.
+    let (start, end) = (0.5f32, 1.5f32);
+    for (rate, weighting) in [
+        (70.0, roughness_weighting()),
+        (4.0, fluctuation_weighting()),
+        (70.0, fluctuation_weighting()),
+        (4.0, roughness_weighting()),
+    ] {
+        let modulation = modulate(
+            &burst(rate, start, end),
+            RATE,
+            &params(2_048),
+            &weighting,
+            calibration(94.0).calibration_db_spl(),
+        );
+        let time_of = |frame: usize| frame as f32 * modulation.hop as f32 / RATE as f32;
+        let inside = modulation
+            .values
+            .iter()
+            .enumerate()
+            .filter(|&(frame, _)| (start..=end).contains(&time_of(frame)))
+            .filter_map(|(_, &value)| value)
+            .fold(0.0f32, f32::max);
+        assert!(inside > 0.05, "burst at {rate} Hz carries {inside}");
+        for (frame, value) in modulation.values.iter().enumerate() {
+            let time = time_of(frame);
+            if !(start..=end).contains(&time) {
+                assert!(
+                    value.is_none_or(|v| v <= 0.25 * inside),
+                    "frame at {time:.4} s outside the burst carries {value:?} "
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn a_shifted_window_reads_the_same_values_as_a_zero_start() {
+    // The pre-roll of silence makes the warm-up window-position independent: a window
+    // starting inside the burst settles the same way as the full window does at the
+    // same absolute time.
+    let shift = (0.5 * RATE as f32) as usize;
+    for (rate, weighting) in [
+        (70.0, roughness_weighting()),
+        (4.0, fluctuation_weighting()),
+    ] {
+        let signal = burst(rate, 0.5, 1.5);
+        let full = modulate(&signal, RATE, &params(2_048), &weighting, 94.0);
+        let shifted = modulate(
+            &signal[shift..shift + RATE as usize],
+            RATE,
+            &params(2_048),
+            &weighting,
+            94.0,
+        );
+        let offset = shift as f32 / RATE as f32;
+        for time in [0.55f32, 0.60, 0.65, 0.70] {
+            let zero_start = value_near(&full, time, 0.0);
+            let windowed = value_near(&shifted, time, offset);
+            match (zero_start, windowed) {
+                (Some(a), Some(b)) => {
+                    let allowed = 0.25 * a.abs().max(b.abs()) + 0.05;
+                    assert!(
+                        (a - b).abs() <= allowed,
+                        "{rate} Hz at {time} s: zero-start {a} vs shifted {b}"
+                    );
+                }
+                (None, None) => {}
+                (a, b) => {
+                    panic!("{rate} Hz at {time} s: zero-start {a:?} vs shifted {b:?}")
+                }
+            }
+        }
+    }
+}
