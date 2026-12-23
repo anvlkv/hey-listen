@@ -8,18 +8,6 @@ the landing Accuracy page only lists open findings.
 
 ## Open
 
-### F-4 — Pitch voicing at AM-burst edges and the autocorrelation timestamp convention
-
-| | |
-| --- | --- |
-| Analyzer | `pitchYin`, `pitchPyin`, `pitchAutocorr` |
-| Fixture & window | `pulse_am_4hz` full window and `0.5–1.5` window |
-| Reference library + version | librosa 0.11.0 `yin` / `pyin` (voiced = finite f0 on a non-silent frame); all `PitchResult` tracks share the frame time convention (`times[0] = windowStart + fft/(2 sr)` for frame-centred pitch frames) |
-| Expected | `pitchYin` and `pitchPyin` voicedFrames = 98; `pitchAutocorr` `times[0] = 0.521333 s` on the `0.5–1.5` window |
-| Actual | `pitchYin` voicedFrames = 97 (one boundary frame unvoiced where librosa finds f0); `pitchPyin` voicedFrames = 96 (two boundary frames); `pitchAutocorr` `times[0] = 0.5` (frame start) while YIN/pYIN report frame centres |
-| Predeclared tolerance | Exact voiced frame count; `times` atol 1e-5 s |
-| Suspected area | Burst-edge voicing threshold in YIN/pYIN relative to librosa; `oxiaudio::dsp::detect_pitch_autocorr` emits frame-start `time_seconds` while `PitchTracker`/pYIN emit frame centres |
-
 ### F-5 — `spectralContrast` on the AM burst exceeds the 0.75 dB reference tolerance
 
 | | |
@@ -118,6 +106,19 @@ the landing Accuracy page only lists open findings.
 | Suspected area | `tools/masking.rs` amplitude-path averaged power (10·log10(mean component magnitude²) + calibration) and `psychoacoustics/masking.rs` tonal/residual detection, masking index and spreading; the engine's model is codec-style and disclaims universal detection |
 
 ## Resolved
+
+### F-4 — Pitch voicing at AM-burst edges and the autocorrelation timestamp convention
+
+| | |
+| --- | --- |
+| Analyzer | `pitchYin`, `pitchPyin`, `pitchAutocorr` |
+| Fixture & window | `pulse_am_4hz` full window and `0.5–1.5` window |
+| Reference library + version | librosa 0.11.0 `yin` / `pyin` (voiced = finite f0 on a non-silent frame); all `PitchResult` tracks share the frame time convention (`times[0] = windowStart + fft/(2 sr)` for frame-centred pitch frames) |
+| Expected | `pitchYin` and `pitchPyin` voicedFrames = 98; `pitchAutocorr` `times[0] = 0.521333 s` on the `0.5–1.5` window |
+| Engine | the same: `pitchYin` / `pitchPyin` voicedFrames = 98, `pitchAutocorr.times[0] = 0.521333 s`; the f0 summaries match within `rtol 0.03, atol 2.0` |
+| Status | Fixed in M50.G.D |
+
+The engine's YIN classified a frame voiced only when its CMNDF trough crossed the absolute threshold (`confidence >= 1 - threshold`), so a boundary frame whose trough was the global minimum (a valid f0 in librosa) was reported unvoiced; `oxiaudio::dsp::PitchTracker` also used the textbook time-domain difference function, which picks a different trough than librosa's autocorrelation-form CMNDF at the burst edge (frame 43: 1028 Hz vs 1066.5 Hz). `audio/analysis/pitch_yin.rs::detect` now computes YIN locally over the shared `audio/analysis/pitch_common.rs` helpers (librosa's autocorrelation-form CMNDF, trough search, guarded parabolic refinement) and marks a frame voiced when the frame is non-silent (`mean(frame²) > 1e-12`) and the f0 is finite and positive — the reference's rule — keeping `yinThreshold` as the absolute trough threshold. `audio/analysis/pyin.rs::detect` now follows librosa 0.11's pYIN observation model (`pyin/observation.rs`: 100 thresholds `linspace(0, 1, 101)` with the Beta(2, 18) prior, a Boltzmann trough prior and the `no_trough_prob` global-minimum fallback; `pyin/viterbi.rs`: the local triangular transition over a 0.1-semitone grid with the voiced/unvoiced switch), quantizing the decoded f0 back to the reported semitone grid; ranges too narrow for the fine-grid transition keep the original semitone decoder (`pyin/semitone.rs`). `audio/analysis/tools/pitch_tracks.rs` re-times `detect_pitch_autocorr`'s frame-start `time_seconds` to the frame-centre convention the other two trackers already used. Regression: `tests/test_cross_check.py` (`pulse_am_4hz__pitchYin`, `pulse_am_4hz__pitchPyin`), `tests/test_time_grid_shift.py::test_pitch_trackers_share_the_timestamp_convention`, `tests/test_time_grid_coverage.py` (`pitchYin` / `pitchPyin` / `pitchAutocorr`), and the Rust analysis pitch tests (`audio::analysis::tests::pitch`).
 
 ### F-3 — Linear resampler and anti-alias cutoff disagree with `scipy.signal.resample_poly`
 

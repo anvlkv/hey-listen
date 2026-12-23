@@ -29,14 +29,11 @@ def _register(finding: str, fixture: str, keys: list[str]) -> None:
 # FIR resampler equivalent to scipy's default `resample_poly`, with `ceil(n*up/down)`
 # output length; preview, analysis conditioning and the spatial path share it.
 
-# F-4: pitch voicing at the AM-burst edges differs from librosa, and autocorrelation
-# reports frame-start times while the other pitch trackers report frame centres.
-_register("F-4", "pulse_am_4hz", ["pitchYin", "pitchPyin"])
-_register(
-    "F-4",
-    "pulse_am_4hz",
-    ["pitchAutocorr@coverage", "pitchAutocorr@pitch-times"],
-)
+# F-4 (pitch voicing at the AM-burst edges and the autocorrelation timestamp convention)
+# is fixed in M50.G.D: `pitch_yin.rs` + `pitch_common.rs` track librosa's YIN voicing
+# (a finite f0 on a non-silent frame), `pyin.rs` uses librosa's observation model (100
+# thresholds, Beta weights, Boltzmann trough prior, no-trough fallback) and fine-grid
+# Viterbi, and `tools/pitch_tracks.rs` re-times autocorrelation frames to frame centres.
 
 # F-5: spectralContrast on the AM burst exceeds the 0.75 dB reference tolerance on a
 # few frames near the burst transitions.

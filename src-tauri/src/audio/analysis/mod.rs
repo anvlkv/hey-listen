@@ -18,6 +18,8 @@
 mod batch;
 mod cancel;
 pub mod compare;
+mod pitch_common;
+mod pitch_yin;
 mod progress;
 pub mod psychoacoustics;
 mod pyin;

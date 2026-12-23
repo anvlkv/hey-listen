@@ -15,6 +15,7 @@ mod modulation_notes;
 mod note_quality;
 mod notes;
 mod pitch_track;
+mod pitch_tracks;
 mod roughness;
 mod shared;
 mod sharpness;

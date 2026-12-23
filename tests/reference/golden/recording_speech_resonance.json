@@ -85,23 +85,23 @@
         },
         {
           "summaryKey": "medianF0Hz",
-          "value": 308.9,
-          "atol": 0.3089
+          "value": 309.1,
+          "atol": 0.3091
         },
         {
           "summaryKey": "meanF0Hz",
-          "value": 295.5,
-          "atol": 0.2955
+          "value": 307.7,
+          "atol": 0.3077
         },
         {
           "summaryKey": "voicedFrames",
-          "value": 141.0,
-          "atol": 0.141
+          "value": 184.0,
+          "atol": 0.184
         },
         {
           "summaryKey": "voicedFraction",
-          "value": 76.63,
-          "atol": 0.07663
+          "value": 100.0,
+          "atol": 0.1
         },
         {
           "summaryKey": "f0Reliable",

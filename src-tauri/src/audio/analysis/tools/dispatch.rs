@@ -2,7 +2,7 @@
 
 use super::super::support::{
     build_series, effective_hop, frame_times, mono_buffer, onset_envelope, oxi_err, pad_to_fft,
-    pitch_grid, pitch_series, series_from_vec,
+    pitch_grid, series_from_vec,
 };
 use super::super::{
     AnalysisError, AnalysisResult, Cancel, LraResult, LufsResult, RhythmResult, SeriesResult,
@@ -13,6 +13,7 @@ use super::fluctuation::fluctuation_strength;
 use super::gate::apply_gate;
 use super::loudness::{loudness, specific_loudness};
 use super::masking::masking;
+use super::pitch_tracks;
 use super::roughness::roughness;
 use super::sharpness::sharpness;
 use super::tonality::tonality;
@@ -90,6 +91,14 @@ pub fn run_with(
         mono
     };
     let lib_buf = || mono_buffer(lib_mono, sample_rate);
+    // The three pitch tools share one arm (timestamp + voicing conventions), kept in its
+    // own module so the dispatcher stays within the source-size budget.
+    if let Some(result) =
+        pitch_tracks::pitch_result(tool, &lib_buf, sample_rate, pitch_fft, pitch_hop, options)
+    {
+        cancel.check()?;
+        return Ok(result);
+    }
     let result = match tool {
         AnalyzerId::Waveform => Ok(AnalysisResult::Waveform(waveform(mono, sample_rate))),
         AnalyzerId::RawSamples => Ok(AnalysisResult::RawSamples(series_from_vec(
@@ -259,46 +268,8 @@ pub fn run_with(
             sample_rate,
             options,
         ))),
-        AnalyzerId::PitchPyin => {
-            let (min_f0, max_f0) = options.pyin_range();
-            let output =
-                super::super::pyin::detect(&lib_buf(), pitch_fft, pitch_hop, min_f0, max_f0);
-            // The realized domain (bin centres inside the request, limited by the lags the
-            // frame allows), not an echo of the requested bounds.
-            let effective =
-                super::super::pyin::effective_range(sample_rate, pitch_fft, min_f0, max_f0);
-            let mut result = pitch_series(output.frames, pitch_hop, sample_rate, effective);
-            result.candidates = Some(output.candidates);
-            result.octave_ambiguous = output.octave_ambiguous;
-            Ok(AnalysisResult::PitchPyin(result))
-        }
-        AnalyzerId::PitchYin => {
-            let (min_f0, max_f0) = options.yin_range();
-            let frames = oxiaudio::dsp::PitchTracker::new(pitch_fft, pitch_hop)
-                .with_threshold(options.yin_threshold())
-                .with_range(min_f0, max_f0)
-                .track(&lib_buf());
-            Ok(AnalysisResult::PitchYin(pitch_series(
-                frames,
-                pitch_hop,
-                sample_rate,
-                (min_f0, max_f0),
-            )))
-        }
-        AnalyzerId::PitchAutocorr => {
-            let (min_f0, max_f0) = options.autocorr_range();
-            Ok(AnalysisResult::PitchAutocorr(pitch_series(
-                oxiaudio::dsp::detect_pitch_autocorr(
-                    &lib_buf(),
-                    pitch_fft,
-                    pitch_hop,
-                    min_f0,
-                    max_f0,
-                ),
-                pitch_hop,
-                sample_rate,
-                (min_f0, max_f0),
-            )))
+        AnalyzerId::PitchPyin | AnalyzerId::PitchYin | AnalyzerId::PitchAutocorr => {
+            unreachable!("handled by `pitch_tracks::pitch_result` above")
         }
         AnalyzerId::NoteMetrics => {
             note_metrics(mono, sample_rate, options, cancel).map(AnalysisResult::NoteMetrics)
