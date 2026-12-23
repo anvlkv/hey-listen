@@ -181,8 +181,8 @@ describe("E2. Timeline consistency and time grid/window (M50.E)", () => {
     assertRequestWindow(request, 0.12345, 0.87345, TIMELINE_READOUT_PRECISION);
     const response = await directRunAnalysis<SeriesLike>(request);
     const sr = manifestFixture("pulse_interior").sampleRate;
-    // Tolerance = the timeline readout's 10 ms display precision (F-2 records the
-    // engine's requested-start vs first-sample difference as an open finding).
+    // Tolerance = the timeline readout's 10 ms display precision (F-2, the
+    // requested-start vs first-sample origin difference, was fixed in M50.G.B).
     expect(
       Math.abs(response.result.windowStart! - firstSampleStart(request.start, sr)),
     ).toBeLessThanOrEqual(TIMELINE_READOUT_PRECISION);
@@ -203,10 +203,10 @@ describe("E2. Timeline consistency and time grid/window (M50.E)", () => {
     const fixture = manifestFixture("pulse_interior");
     const request = manifestRequest("pulse_interior", "frameRms_unaligned");
     const response = await directRunAnalysis<SeriesLike>(request);
-    // F-2 is an open reference finding: the engine records the requested start, while
-    // the independent rule is ceil(start*sr)/sr. The E2E contract asserts only the
-    // Timeline's 10 ms display precision — never a wider tolerance — and leaves the
-    // tighter finding to the Python suite.
+    // The independent rule is ceil(start*sr)/sr; F-2 (the engine recording the
+    // requested start instead) was fixed in M50.G.B. The E2E contract still asserts
+    // the Timeline's 10 ms display precision — the tighter check lives in the Python
+    // suite.
     const independent = firstSampleStart(request.start, fixture.sampleRate);
     expect(Math.abs(response.result.windowStart! - independent)).toBeLessThanOrEqual(
       TIMELINE_READOUT_PRECISION,

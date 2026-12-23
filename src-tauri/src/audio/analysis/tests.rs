@@ -40,6 +40,7 @@ mod modulation_notes;
 mod note_metrics;
 mod pitch;
 mod spectral_power;
+mod window;
 
 /// The loudness-model tools' options with the given dB SPL calibration.
 pub(crate) fn calibration(db_spl: f32) -> ToolOptions {

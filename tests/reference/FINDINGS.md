@@ -8,18 +8,6 @@ the landing Accuracy page only lists open findings.
 
 ## Open
 
-### F-2 — Unaligned windows use `floor(start*sr)` and the requested start as `windowStart`
-
-| | |
-| --- | --- |
-| Analyzer | window slice (every tool); exposed by `levels`, `waveform`, `frameRms`, `spectralFlux`, `spectralCentroid`, `loudness`, `melSpectrogram` |
-| Fixture & window | `pulse_pre_window` window `0.12345–0.87345`; unaligned windows on `pulse_at_zero`, `pulse_interior`, `pulse_offgrid`, `pulse_am_70hz`, `pulse_am_4hz` |
-| Reference library + version | Independent half-open source interval (analytic rule, no library): samples with `start <= n/sr < end`, `first = ceil(start*sr) = 5926` for `0.12345 * 48000`, `windowStart = first/sr = 0.123458333 s` (M50.A) |
-| Expected | `windowStart = 0.123458333 s`; slice length 36000 samples (samples 5926..41925); pulse at sample 5925 excluded → `levels.peak = 0` |
-| Actual | `windowStart = 0.12345`; slice length 36001 samples (first = 5925); pulse included → `levels.peak = 0.799988`; `pulse_interior/frameRms` has 150 frames instead of 149 |
-| Predeclared tolerance | `windowStart` atol 1e-6 s; exact frame/length counts |
-| Suspected area | `audio/analysis/batch.rs::slice_window` (`floor(start*sr)`) and `run_window_with` re-basing with the requested `start` instead of the first-sample source time |
-
 ### F-3 — Linear resampler and anti-alias cutoff disagree with `scipy.signal.resample_poly`
 
 | | |
@@ -141,19 +129,33 @@ the landing Accuracy page only lists open findings.
 | Predeclared tolerance | spectrum atol 0.5 dB; global mask/SMR atol 5 dB; threshold in quiet atol 3 dB (passes) |
 | Suspected area | `tools/masking.rs` amplitude-path averaged power (10·log10(mean component magnitude²) + calibration) and `psychoacoustics/masking.rs` tonal/residual detection, masking index and spreading; the engine's model is codec-style and disclaims universal detection |
 
+## Resolved
+
 ### F-14 — Tonality tonal-power share differs on transient/marginal frames
 
 | | |
 | --- | --- |
 | Analyzer | `tonality` |
 | Fixture & window | `perception_burst` `tonality_context` (0.25–1.75 s, frames straddling the burst edges) and `perception_noise_band` full window (frame 76) |
-| Reference library + version | independent NumPy 2.2.6 MPEG-style tonal-power share; phonometry 4.1.0 `tone_to_noise_ratio`/`prominence_ratio`/`tonality_ecma` and MoSQITo 1.2.1 `tnr_ecma_st`/`pr_ecma_st` for the tonal classification |
+| Reference | independent NumPy 2.2.6 MPEG-style tonal-power share; phonometry 4.1.0 `tone_to_noise_ratio`/`prominence_ratio`/`tonality_ecma` and MoSQITo 1.2.1 `tnr_ecma_st`/`pr_ecma_st` for the tonal classification |
 | Expected | burst context frames 21/115 = 0.797/0.913; band-noise frame 76 = 0.208 |
-| Actual | burst context frames 21/115 = 0.0/0.0; band-noise frame 76 = 0.0 (full steady-tone/noise frames pass) |
-| Predeclared tolerance | atol 0.20 on the 0–1 share |
-| Suspected area | `psychoacoustics/masking.rs`: the main-lobe sum claims ±2 bins (`MAIN_LOBE_BINS`) but the prominence neighbourhood excludes only `abs_diff < 2` (±1 bin), so a partial-burst frame's own ±2-bin leakage blocks tonal peak detection; the engine's `H` is a documented custom 0–1 ratio, not a standard tonality |
+| Engine | the same share once the prominence neighbourhood excludes the whole main lobe; burst context / band-noise frames pass within atol 0.20 |
+| Status | Fixed in M50.G.B |
 
-## Resolved
+`audio/analysis/psychoacoustics/masking.rs::prominence` excluded only `other.abs_diff(index) < MAIN_LOBE_BINS` (±1 bin) while `detect_tonal` sums each peak's main lobe over `index ± MAIN_LOBE_BINS` (±2 bins), so a partial-burst or noise frame's own ±2-bin leakage counted as a neighbour and blocked its tonal peak (frames read 0.0). The neighbourhood exclusion is now `other.abs_diff(index) <= MAIN_LOBE_BINS`, matching the independent `abs(other - index) <= 2` test; the main-lobe summation is unchanged. Regression: `tests/test_benchmark.py` (`perception_noise_band__tonality`, `perception_burst__tonality_context`) and the masking-model Rust tests. The engine's `H` remains a documented custom 0–1 ratio, not a standard tonality.
+
+### F-2 — Unaligned windows use `floor(start*sr)` and the requested start as `windowStart`
+
+| | |
+| --- | --- |
+| Analyzer | window slice (every tool); exposed by `levels`, `waveform`, `frameRms`, `spectralFlux`, `spectralCentroid`, `loudness`, `melSpectrogram` |
+| Fixture & window | `pulse_pre_window` window `0.12345–0.87345`; unaligned windows on `pulse_at_zero`, `pulse_interior`, `pulse_offgrid`, `pulse_am_70hz`, `pulse_am_4hz` |
+| Reference | Independent half-open source interval (analytic rule, no library): samples with `start <= n/sr < end`, `first = ceil(start*sr) = 5926` for `0.12345 * 48000`, `windowStart = first/sr = 0.123458333 s` (M50.A) |
+| Expected | `windowStart = 0.123458333 s`; slice length 36000 samples (samples 5926..41925); pulse at sample 5925 excluded → `levels.peak = 0` |
+| Engine | the same half-open rule: `windowStart = 0.123458333 s`, slice length 36000, `levels.peak = 0`, `pulse_interior/frameRms` 149 frames |
+| Status | Fixed in M50.G.B |
+
+`audio/analysis/batch.rs::slice_window` computed `first = floor(start*sr)` while `last = ceil(end*sr)`, and `run_window_with` passed the requested `start` as the re-base origin, so `windowStart = 0.12345` and the slice held sample 5925 (36001 samples, pulse included, `levels.peak = 0.799988`) with 150 `frameRms` frames. The slice now uses `first = ceil(start*sr)` and returns the first-sample source time `origin = first/sr`; `audio/analysis/mod.rs::run_window_with` and `mcp/dispatch/channels.rs::run_analysis_channels` pass that origin to `run_region_with` instead of the requested start (one slicing rule in one place). Aligned windows (`floor == ceil`) are unchanged. Regression: `tests/test_time_grid.py` (`test_unaligned_window_start_uses_the_first_sample_rule`, `test_pulse_pre_window_is_excluded_by_the_independent_window_rule`), `tests/test_time_grid_resample.py`, `tests/test_time_grid_shift.py`, the golden window checks (`levels_pre_window`, `waveform_pre_window`, `frameRms_pre_window`, `spectralCentroid_pre_window`, `*_unaligned`), and the Rust analysis tests.
 
 ### F-8 — Perception calibration added 3.01 dB (component amplitude instead of standard RMS dB SPL)
 

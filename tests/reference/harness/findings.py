@@ -19,42 +19,10 @@ def _register(finding: str, fixture: str, keys: list[str]) -> None:
         KNOWN_FINDINGS[(fixture, key)] = finding
 
 
-# F-2: unaligned window slice uses floor(start*sr) and records the requested start as
-# `windowStart`, rather than the independent half-open first-sample rule ceil(start*sr).
-_register(
-    "F-2",
-    "pulse_at_zero",
-    ["frameRms_unaligned"],
-)
-_register(
-    "F-2",
-    "pulse_interior",
-    [
-        "frameRms_unaligned",
-        "spectralFlux_unaligned",
-        "frameRms@unaligned-window",
-        "spectralCentroid@unaligned-window",
-        "melSpectrogram@unaligned-window",
-    ],
-)
-_register("F-2", "pulse_offgrid", ["frameRms_unaligned"])
-_register(
-    "F-2",
-    "pulse_pre_window",
-    [
-        "levels_pre_window",
-        "waveform_pre_window",
-        "frameRms_pre_window",
-        "spectralCentroid_pre_window",
-        "levels_pre_window@rule",
-    ],
-)
-_register("F-2", "pulse_am_70hz", ["frameRms_unaligned"])
-_register(
-    "F-2",
-    "pulse_am_4hz",
-    ["frameRms_unaligned", "loudness@unaligned-window"],
-)
+# F-2 (unaligned window slice floor(start*sr) / requested-start windowStart) is fixed in
+# M50.G.B: `audio/analysis/batch.rs::slice_window` uses the half-open rule
+# `first = ceil(start*sr)`, `last = ceil(end*sr)` and returns the first-sample source
+# time as the re-base origin for `run_window_with` and the channels sweep.
 
 # F-3: the linear-interpolation resampler (anti-alias low-pass at 0.9 x target Nyquist,
 # output length rounded) disagrees with the declared scipy.signal.resample_poly
@@ -152,11 +120,9 @@ _register("F-13", "perception_noise_white", ["masking"])
 _register("F-13", "perception_noise_band", ["masking"])
 _register("F-13", "perception_burst", ["masking_burst"])
 
-# F-14: tonality tonal-power share differs on marginal/transient frames: the engine's
-# main-lobe sum claims +-2 bins but its prominence neighbourhood excludes only +-1 bin,
-# so a partial-burst/noise frame loses tonal peaks the independent +-2 main-lobe test keeps.
-_register("F-14", "perception_noise_band", ["tonality"])
-_register("F-14", "perception_burst", ["tonality_context"])
+# F-14 (the tonality prominence neighbourhood off-by-one: +-1 bin instead of the +-2-bin
+# main lobe) is fixed in M50.G.B: `psychoacoustics/masking.rs::prominence` excludes the
+# whole main lobe (`abs_diff <= MAIN_LOBE_BINS`).
 
 
 def known_finding(fixture: str, tool: str) -> str | None:

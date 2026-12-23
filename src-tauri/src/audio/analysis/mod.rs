@@ -39,6 +39,8 @@ pub use types::*;
 
 /// One slice of a project window, shared by the window runner and the channels sweep.
 pub(crate) use batch::slice_window;
+/// The half-open window bounds rule, shared with the saved comparison's window capture.
+pub(crate) use batch::window_bounds;
 /// The `frameRms` widening as a **response-only** hint (see [`widened_hop_from`]).
 pub(crate) use support::widened_hop_from;
 
@@ -202,18 +204,18 @@ pub fn run_window_with(
 
     // Slice the windowed region (a copy) and read the active filter under the lock,
     // then release it before the CPU-bound work runs.
-    let (region, channels, sample_rate, filter) = slice_window(state, start, end)?;
+    let window = slice_window(state, start, end)?;
     cancel.check()?;
 
     run_region_with(
-        &region,
-        channels,
-        sample_rate,
-        filter.as_ref(),
+        &window.region,
+        window.channels,
+        window.sample_rate,
+        window.filter.as_ref(),
         tool,
         params,
         options,
-        start,
+        window.origin,
         cancel,
         progress,
     )

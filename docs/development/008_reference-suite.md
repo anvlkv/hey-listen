@@ -259,10 +259,10 @@ documented conventions (times in source seconds, start-based frame starts, frame
   `AnalyzerId` inventory, failing if a new analyzer has no known-pulse/burst case.
 
 Discrepancies found by these checks are recorded in `FINDINGS.md` (F-2 unaligned window
-slice/`windowStart`, F-3 linear resampler vs `resample_poly`, F-4 pitch voicing/timestamp
-convention, F-5 spectral contrast on the AM burst, F-6 modulation frame-span values
-outside the burst, F-7 fluctuation-strength warm-up) and kept as `xfail` in both the
-golden and time-grid tests.
+slice/`windowStart` — resolved in M50.G.B, F-3 linear resampler vs `resample_poly`,
+F-4 pitch voicing/timestamp convention, F-5 spectral contrast on the AM burst, F-6
+modulation frame-span values outside the burst, F-7 fluctuation-strength warm-up) and
+the remaining ones kept as `xfail` in both the golden and time-grid tests.
 
 ## Conditioning, channel selection and spatial exception (M50.C)
 
@@ -289,7 +289,8 @@ result), checks mid/side/correlation against exact NumPy references on every ste
 fixture, compares its duplicated per-channel filter/resample path with the normal
 conditioning path on dual-mono signals, checks frame times and the known L/R delay at
 zero/non-zero windows and target rates, and asserts mono rejection in the CLI path. No
-new engine discrepancies were found; F-2…F-7 remain open and xfailed.
+new engine discrepancies were found; F-3…F-7 remain open and xfailed (F-2 was resolved in
+M50.G.B).
 
 ## Perception benchmark suite (M50.D)
 
@@ -338,10 +339,10 @@ read the Parseval-normalized power STFT, `masking` averages its Parseval power s
 keeps sub-floor leakage, so the 3.01 dB calibration and 1.76 dB Hann amplitude-vs-power
 offsets are gone. The remaining findings are loudness /
 specific-loudness model divergence (F-9), sharpness custom weighting (F-10), roughness
-rate/depth response (F-11), fluctuation-strength rate/window response (F-12), masking
-spectrum/masker model (F-13), and tonality's main-lobe prominence off-by-one on
-transient/noise frames (F-14). Every remaining mismatch stays xfailed with the independent
-expected value; no tolerance was tuned from engine output.
+rate/depth response (F-11), fluctuation-strength rate/window response (F-12), and masking
+spectrum/masker model (F-13); tonality's main-lobe prominence off-by-one on
+transient/noise frames (F-14) was fixed in M50.G.B. Every remaining mismatch stays xfailed
+with the independent expected value; no tolerance was tuned from engine output.
 
 ## E2E correctness mirror (M50.E)
 

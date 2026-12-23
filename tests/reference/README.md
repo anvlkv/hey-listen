@@ -77,9 +77,11 @@ standard cross-check (NumPy Parseval Bark/ERB band-power integration); `loudness
 `mosqito==1.2.1` and small independent NumPy models. Physical reference signals use
 standard RMS dB SPL (`20e-6 * 10^(calibrationDbSpl/20)`); the engine's calibrated
 perception paths use the same convention (digital RMS 1.0 = `calibrationDbSpl`, so a
-full-scale sine reads 3.01 dB below it), which resolved F-8's 3.01 dB calibration gap,
-while per-model findings F-9..F-14 remain in `FINDINGS.md` (xfailed via
-`harness/findings.py`). `tests/test_benchmark.py` mirrors the cross-check suite;
+full-scale sine reads 3.01 dB below it), which resolved F-8's 3.01 dB calibration gap;
+F-14 (tonality prominence neighbourhood) and F-2 (unaligned window slice/rebase origin)
+were resolved in M50.G.B, while per-model findings F-9..F-13 remain in `FINDINGS.md`
+(xfailed via `harness/findings.py`). `tests/test_benchmark.py` mirrors the cross-check
+suite;
 `tests/test_perception.py` checks the pure-tone/band-sum/calibration/ordering invariants.
 
 `pyproject.toml` requires Python >=3.12; the heavy perception references used only to

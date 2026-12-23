@@ -124,3 +124,29 @@ fn a_tonal_prominence_marks_only_the_detected_peaks() {
         "a non-peak line carries a non-zero prominence: {prominence:?}"
     );
 }
+
+#[test]
+fn the_prominence_neighbourhood_excludes_the_whole_main_lobe() {
+    // A peak whose own ±2-bin main-lobe leakage sits 8 dB down must still qualify: the
+    // lobe is the peak's leakage, not a neighbour (F-14). The nearest line outside the
+    // lobe is 30 dB down, so the prominence is the full margin over that line.
+    let positions: Vec<f32> = (0..21).map(|bin| bin as f32 * 0.1).collect();
+    let mut levels = vec![-90.0f32; positions.len()];
+    let peak = 10usize;
+    levels[peak] = -10.0;
+    for offset in 1..=MAIN_LOBE_BINS {
+        levels[peak - offset] = -18.0;
+        levels[peak + offset] = -18.0;
+    }
+    levels[peak + 3] = -40.0;
+    let (components, _) = detect_tonal(&positions, &levels);
+    assert!(
+        components.iter().any(|(index, _)| *index == peak),
+        "the ±2-bin leak blocked the peak: {components:?}"
+    );
+    let margin = prominence(&positions, &levels, peak);
+    assert!(
+        (margin - 30.0).abs() < 1e-3,
+        "prominence {margin} should be the margin over the line 3 bins away (30 dB)"
+    );
+}
