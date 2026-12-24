@@ -16,5 +16,7 @@ pub mod mid_side;
 pub mod modulation;
 pub mod scales;
 pub mod threshold;
+pub mod zwicker;
+mod zwicker_data;
 
 pub use scales::Scale;
