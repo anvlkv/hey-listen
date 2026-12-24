@@ -2994,9 +2994,9 @@ dependencies = [
 
 [[package]]
 name = "dot-parser"
-version = "0.5.1"
+version = "0.6.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6cce83b336cd8d9b2718f4e8228a185de6e7a1cfe34f237e8c4acaf1c4141630"
+checksum = "6b3eabf2d7face13d70d37537133fbc536e68d766257a01c4cba3fb60e214b9c"
 dependencies = [
  "either",
  "pest",
