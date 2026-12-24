@@ -29,9 +29,15 @@ def _entry(fixture_name: str, entry: dict, checks: list[dict]) -> dict:
 
 
 def _rounded(value):
-    """Keep committed golden values stable across platforms (6 decimal places)."""
+    """Keep committed golden values stable across platforms (6 decimal places).
+
+    Signed zero is canonicalised to `0.0`: a reference computation can legitimately
+    return `-0.0` on one platform's floating-point library and `0.0` on another, and
+    the two are numerically equal but serialize differently in the JSON golden.
+    """
     if isinstance(value, float):
-        return round(value, 6)
+        rounded = round(value, 6)
+        return 0.0 if rounded == 0.0 else rounded
     if isinstance(value, list):
         return [_rounded(item) for item in value]
     if isinstance(value, dict):
