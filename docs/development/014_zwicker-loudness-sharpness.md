@@ -28,9 +28,15 @@ frontend already reuses one chart per surface:
   Switching the axis to Bark changes those *values*, not the component.
 
 Per the project's "typed ids, not strings" rule, the model is one enum
-`LoudnessModel { MooreGlasberg, Zwicker }` (strum + serde + `ts_rs`), an option on the
-existing `AnalyzerId::Loudness` — not a parallel id. The default stays `MooreGlasberg` so
-current users see no change.
+`LoudnessModel { MooreGlasberg, Zwicker }`, an option on the existing
+`AnalyzerId::Loudness` (and `specificLoudness`) — not a parallel id. The default stays
+`MooreGlasberg` so current users see no change.
+
+Following the existing option convention (`scale`: `0 = Bark, 1 = ERB`), the option
+crosses the wire as the numeric key `loudnessModel` (`0 = Moore–Glasberg`, `1 = Zwicker`)
+and is parsed once at the boundary into the `LoudnessModel` enum. A string-valued option
+would ripple through the numeric `ToolOptions` store, project serialisation and MCP; the
+`scale`/`Detrend` pattern is the established way to carry an enum option.
 
 ### Sharpness always uses Zwicker
 
@@ -50,11 +56,17 @@ which are steady-tone, full-window checks).
    the stationary core: `_corrected_intensities` (outer/middle-ear `A0`) →
    `_lcb_levels` (critical-band grouping) → `_core_loudness` (the A.8/A.9 slope state
    machine) → `_sone_to_phon`.
-2. Entry point `zwicker_from_band_levels(&[f64; 28]) -> { N'(z) on Bark (240, 0…24), N, LN }`,
-   fed the 28 one-third-octave band powers from the existing `band_power_stft` (F-8) — **not**
-   the normative 48 kHz SOS filterbank. This is the one equivalence risk; verify with a tone
-   whose energy lands in exactly one band, against `loudness_zwicker_from_spectrum`.
-3. Cross-check digit-for-digit against phonometry `loudness_zwicker_from_spectrum` on the
+2. **Port the Annex A 48 kHz one-third-octave filterbank too** (Tables A.1/A.2, three
+   cascaded biquads × 28 bands), not STFT band powers. Measured during scoping: feeding
+   clean STFT 1/3-octave band levels into the core is 1–7% low at 250–500 Hz but 14% low at
+   4 kHz and 18% low at 8 kHz, because the normative filterbank's bands leak broadly (a 250 Hz
+   tone lands at 20–40 dB in distant bands). 8 kHz is outside the 15% sone tolerance, so the
+   equivalence risk resolves to "port the filterbank".
+   Entry points: `band_points(mono, sample_rate, calibration)` / per-frame band levels via the
+   filterbank, and `from_band_levels(&[f64; 28]) -> ZwickerLoudness { specific: 240 Bark
+   samples at 0.1 Bark, sone, phon }`. Resample the window to 48 kHz with the engine's
+   `pcm::resample_poly` (equivalent to scipy) when the analysis rate differs.
+3. Cross-check digit-for-digit against phonometry `loudness_zwicker` / `sharpness_din` on the
    existing perception fixtures; add a `zwicker` entry to `REFERENCE_SOURCE`.
 
 **Validation:** `cargo test` filtered (no goldens, no bindings changed yet).
@@ -66,8 +78,17 @@ which are steady-tone, full-window checks).
 1. Add `LoudnessModel` as an option on `loudness`; `specificLoudness` reports on the Bark axis
    in Zwicker mode (`unit` `"sone/Bark"`, `model` axis label, 240 Bark bands). Regenerate
    `src/bindings/`.
-2. Re-point `tools/sharpness.rs` to the Zwicker `N'(z)`; flip `about()` to DIN 45692
-   conformance.
+2. Re-point `tools/sharpness.rs` to the Zwicker `N'(z)` (240 samples at 0.1 Bark) and the
+   DIN 45692 clause 5.2 derived normalization constant `k = 0.10793808092894165` (so the
+   clause 6 reference sound reads 1.00 acum; the old literal `0.11` was ~2% high); flip
+   `about()` to DIN 45692 conformance. Keep the contribution grid columns labelled by Hz
+   (`bark_to_hz(z)`) so the frontend drill-down axis stays valid.
+   Reference generator: `ref_loudness` picks its expected model from the entry's
+   `loudnessModel` option (MG mode → phonometry MG for all summary checks; Zwicker mode →
+   phonometry Zwicker + MoSQITo for `n5Sone`), and Zwicker-mode `loudness` analyses are
+   added to the steady fixtures so the option is exercised.
+   Note: the Rust `loudness` summary computes `n5Phon` through `sone_to_phon`; the MG and
+   Zwicker phon curves agree to <0.01 phon above 1 sone and within 1 phon below it.
 3. Regenerate goldens: `loudness` in Zwicker mode → F-9's three steady checks now compare
    engine-Zwicker vs phonometry/MoSQITo Zwicker (retire); sharpness goldens → engine-Zwicker-DIN
    vs `sharpness_din` (retire F-10).
