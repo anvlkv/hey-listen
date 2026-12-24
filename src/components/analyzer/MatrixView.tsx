@@ -83,7 +83,18 @@ export default function MatrixView(props: {
   const config = () => analyzerById(props.id).view as MatrixViewConfig;
   const result = () => props.analysis.result() as MatrixResult | null;
 
-  const yLabel = () => t(`view.${props.id}.yLabel`, { defaultValue: config().yLabel });
+  /** The result's unit, for the unit-conditional label and value formatter. */
+  const resultUnit = () => result()?.unit ?? null;
+  const yLabel = () => {
+    const alt = config().altYLabel;
+    if (alt && resultUnit() === alt.unit) return t(alt.key, { defaultValue: alt.fallback });
+    return t(`view.${props.id}.yLabel`, { defaultValue: config().yLabel });
+  };
+  const formatValue = (value: number) => {
+    const alt = config().altFormatValue;
+    if (alt && resultUnit() === alt.unit) return alt.format(value);
+    return config().formatValue(value);
+  };
   const valueLabel = () => t(`view.${props.id}.valueLabel`, { defaultValue: config().valueLabel });
 
   /** The band's exact low/high edges (Hz): the result's own, else the descriptor's. */
@@ -298,7 +309,7 @@ export default function MatrixView(props: {
           <Readout label={yLabel()} value={chart.hover() ? bandLabel(chart.hover()!.band) : "—"} />
           <Readout
             label={t("readout.value")}
-            value={chart.hover() ? config().formatValue(chart.hover()!.value) : "—"}
+            value={chart.hover() ? formatValue(chart.hover()!.value) : "—"}
             title={valueLabel()}
           />
           <Readout

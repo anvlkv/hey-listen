@@ -164,31 +164,31 @@ pub fn about(id: AnalyzerId) -> Option<&'static str> {
              on the digital-level reference (dBFS), not joules or a power spectral density.",
         ),
         AnalyzerId::Loudness => Some(
-            "Stationary Moore–Glasberg sone/phon estimate per analysis frame on the \
-             ERB-rate axis — a published approximation, **not** a validated ISO 532-2 \
-             conformance. Per-frame values are not a time-varying loudness model, and the \
-             free-field/diotic assumptions remain for arbitrary recordings. `N5` is an \
-             upper-tail statistic (the level exceeded 5% of the time). `calibrationDbSpl` \
-             is the RMS dB SPL of digital full scale (a full-scale sine reads 3.01 dB \
-             below it); at 0 the sones are relative, not absolute.",
+            "Stationary sone/phon per analysis frame, using the selected `loudnessModel`: \
+             Moore–Glasberg (the ISO 532-2 family, a published approximation) or Zwicker \
+             (ISO 532-1 stationary). Per-frame values are not a time-varying loudness \
+             model, and free-field/diotic assumptions remain for arbitrary recordings. \
+             `N5` is an upper-tail statistic (the level exceeded 5% of the time). \
+             `calibrationDbSpl` is the RMS dB SPL of digital full scale (a full-scale sine \
+             reads 3.01 dB below it); at 0 the sones are relative, not absolute.",
         ),
         AnalyzerId::SpecificLoudness => Some(
-            "The `N'(z)` specific-loudness distribution per analysis frame over ERB bands. \
-             The bands divide by Cam widths, so the density is **sone/Cam**, not sone/Bark; \
-             do not relabel it without the Jacobian. The pattern is one ear before binaural \
-             inhibition (the ISO 532-2 reporting convention), so its Cam integral is the \
-             `loudness` total divided by the model's two-ear gain; the total already \
-             carries binaural inhibition. It inherits the loudness model's frequency-range \
+            "The `N'(z)` specific-loudness distribution per analysis frame, on the axis of \
+             the selected `loudnessModel`: Moore–Glasberg reports ERB bands in **sone/Cam** \
+             (one ear before binaural inhibition, per the ISO 532-2 convention, so its Cam \
+             integral is the `loudness` total divided by the two-ear gain); Zwicker (ISO \
+             532-1) reports the 240 Bark samples in **sone/Bark**. Do not relabel one axis \
+             as the other without the Jacobian. It inherits the model's frequency-range \
              and calibration limits: `calibrationDbSpl` is the RMS dB SPL of digital full \
-             scale (a full-scale sine reads 3.01 dB below it), 0 gives relative values, \
-             and a positive value is not by itself model validation.",
+             scale (a full-scale sine reads 3.01 dB below it), and 0 gives relative values.",
         ),
         AnalyzerId::Sharpness => Some(
-            "A loudness-weighted, high-frequency-emphasized statistic in acum, built on the \
-             same specific-loudness distribution. It is a custom Moore–Glasberg/Bark \
-             weighting, **not** a validated DIN 45692 implementation; silence has no \
-             defined sharpness and may return `null`. A positive `calibrationDbSpl` labels \
-             an absolute scale but does not establish DIN accuracy.",
+            "Perceived sharpness in acum, computed per DIN 45692 from the ISO 532-1 \
+             Zwicker specific-loudness pattern `N'(z)` on the 240-sample Bark grid (always \
+             Zwicker, independent of the `loudnessModel` option). Silence has no defined \
+             sharpness and may return `null`. `calibrationDbSpl` is the RMS dB SPL of \
+             digital full scale (a full-scale sine reads 3.01 dB below it); at 0 the acum \
+             values are relative.",
         ),
         AnalyzerId::Roughness => Some(
             "A custom auditory-band envelope model: band envelopes are modulation-filtered \

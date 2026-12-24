@@ -239,8 +239,12 @@ option-harmonicRatio-gateFloorDb-label = Piso do Gate
 option-harmonicRatio-gateFloorDb-help = Limite mínimo absoluto em dBFS para esse gate.
 option-loudness-calibrationDbSpl-label = Calibração
 option-loudness-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); 0 = não calibrado (sones relativos).
+option-loudness-loudnessModel-label = Modelo
+option-loudness-loudnessModel-help = Modelo de sonoridade: 0 = Moore–Glasberg (família ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = Calibração
 option-specificLoudness-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); 0 = não calibrado (sone/Cam relativo no eixo ERB).
+option-specificLoudness-loudnessModel-label = Modelo
+option-specificLoudness-loudnessModel-help = Modelo de sonoridade: 0 = Moore–Glasberg (família ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-sharpness-calibrationDbSpl-label = Calibração
 option-sharpness-calibrationDbSpl-help = dB SPL em escala digital completa (RMS; um sinal senoidal em escala completa lê 3,01 dB abaixo); 0 = não calibrado (acum. relativo).
 option-roughness-calibrationDbSpl-label = Calibração

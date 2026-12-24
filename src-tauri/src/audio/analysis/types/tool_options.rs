@@ -51,6 +51,9 @@ pub struct ToolOptions {
     pub min_voiced_secs: Option<f32>,
     pub top_peaks: Option<usize>,
     pub scale: Option<usize>,
+    /// `loudness` / `specificLoudness` model (M50.H): `0` or absent is Moore–Glasberg
+    /// (the ISO 532-2 family), `1` is Zwicker (ISO 532-1).
+    pub loudness_model: Option<usize>,
     /// The RMS dB SPL of digital full scale (digital RMS 1.0 = `max`, M27); a full-scale
     /// sine reads 3.01 dB below it. `0` or absent means **uncalibrated**.
     pub calibration_db_spl: Option<f32>,
@@ -316,6 +319,17 @@ impl ToolOptions {
         match self.scale {
             Some(0) | None => crate::audio::analysis::psychoacoustics::Scale::Bark,
             Some(_) => crate::audio::analysis::psychoacoustics::Scale::Erb,
+        }
+    }
+
+    /// The loudness model for `loudness` / `specificLoudness` (M50.H): `0` or absent is
+    /// Moore–Glasberg, `1` is Zwicker.
+    pub(in crate::audio::analysis) fn loudness_model(
+        &self,
+    ) -> crate::audio::analysis::psychoacoustics::LoudnessModel {
+        match self.loudness_model {
+            Some(1) => crate::audio::analysis::psychoacoustics::LoudnessModel::Zwicker,
+            _ => crate::audio::analysis::psychoacoustics::LoudnessModel::MooreGlasberg,
         }
     }
 

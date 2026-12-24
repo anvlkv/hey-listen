@@ -239,8 +239,12 @@ option-harmonicRatio-gateFloorDb-label = Gate 层
 option-harmonicRatio-gateFloorDb-help = 该门限的绝对 dBFS 下限。
 option-loudness-calibrationDbSpl-label = 校准
 option-loudness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 表示未校准（相对sone值）。
+option-loudness-loudnessModel-label = 模型
+option-loudness-loudnessModel-help = 响度模型：0 = Moore–Glasberg（ISO 532-2 系列），1 = Zwicker（ISO 532-1）。
 option-specificLoudness-calibrationDbSpl-label = 校准
 option-specificLoudness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 = 未校准（ERB 轴上的相对 sone/Cam 值）。
+option-specificLoudness-loudnessModel-label = 模型
+option-specificLoudness-loudnessModel-help = 响度模型：0 = Moore–Glasberg（ISO 532-2 系列），1 = Zwicker（ISO 532-1）。
 option-sharpness-calibrationDbSpl-label = 校准
 option-sharpness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 表示未校准（相对绝对值）。
 option-roughness-calibrationDbSpl-label = 校准

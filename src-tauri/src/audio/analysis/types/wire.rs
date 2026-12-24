@@ -69,6 +69,8 @@ struct ToolOptionsWire {
     top_peaks: Option<usize>,
     #[serde(default)]
     scale: Option<usize>,
+    #[serde(default, alias = "loudness_model")]
+    loudness_model: Option<usize>,
     #[serde(default, alias = "calibration_db_spl")]
     calibration_db_spl: Option<f32>,
     #[serde(default, alias = "per_note")]
@@ -106,6 +108,7 @@ impl From<ToolOptionsWire> for ToolOptions {
             min_voiced_secs: wire.min_voiced_secs,
             top_peaks: wire.top_peaks,
             scale: wire.scale,
+            loudness_model: wire.loudness_model,
             calibration_db_spl: wire.calibration_db_spl,
             per_note: wire.per_note,
         }
@@ -154,6 +157,7 @@ pub fn canonical_option_key(key: &str) -> Option<&'static str> {
         "minVoicedSecs" | "min_voiced_secs" => "minVoicedSecs",
         "topPeaks" | "top_peaks" => "topPeaks",
         "scale" => "scale",
+        "loudnessModel" | "loudness_model" => "loudnessModel",
         "calibrationDbSpl" | "calibration_db_spl" => "calibrationDbSpl",
         "perNote" | "per_note" => "perNote",
         _ => return None,

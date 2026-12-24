@@ -239,8 +239,12 @@ option-harmonicRatio-gateFloorDb-label = Niveau d’entrée
 option-harmonicRatio-gateFloorDb-help = Seuil absolu en dBFS pour cette porte.
 option-loudness-calibrationDbSpl-label = Calibrage
 option-loudness-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; 0 = non calibré (sones relatifs).
+option-loudness-loudnessModel-label = Modèle
+option-loudness-loudnessModel-help = Modèle de sonie : 0 = Moore–Glasberg (famille ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = Calibrage
 option-specificLoudness-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; 0 = non calibré (sone/Cam relatif sur l’axe ERB).
+option-specificLoudness-loudnessModel-label = Modèle
+option-specificLoudness-loudnessModel-help = Modèle de sonie : 0 = Moore–Glasberg (famille ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-sharpness-calibrationDbSpl-label = Calibrage
 option-sharpness-calibrationDbSpl-help = dB SPL à pleine échelle numérique (RMS ; une onde sinusoïdale à pleine échelle lit 3,01 dB en dessous) ; 0 = non calibré (acum relatif).
 option-roughness-calibrationDbSpl-label = Calibrage

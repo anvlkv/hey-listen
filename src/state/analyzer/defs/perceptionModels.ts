@@ -11,8 +11,9 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
       "Perceived sharpness — high-frequency emphasis of the specific-loudness distribution",
     about:
       "**What it shows.** Perceived sharpness per analysis frame, in acum, computed " +
-      "from the specific-loudness distribution: the distribution is weighted toward " +
-      "its high-frequency part, so a brighter sound scores higher than a dull, " +
+      "per **DIN 45692** from the ISO 532-1 Zwicker specific-loudness pattern " +
+      "`N'(z)` (sampled every 0.1 Bark): the distribution is weighted toward its " +
+      "high-frequency part, so a brighter sound scores higher than a dull, " +
       "low-frequency one at the same loudness. A 1 kHz reference tone reads about " +
       "1 acum. The panel under the chart decomposes each frame into per-band " +
       "contributions.\n\n" +
@@ -21,10 +22,9 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
       "only approximates.\n\n" +
       "**Calibration matters.** With *Calibration* at 0 the input is **uncalibrated** " +
       "and the values are relative. Set it to the RMS dB SPL of digital full scale " +
-      "(a full-scale sine reads 3.01 dB below it) to read " +
-      "absolute acum, sharing the loudness model's calibration. This is a documented " +
-      "approximation of the perceived quantity, not a conformance claim for any " +
-      "standard.",
+      "(a full-scale sine reads 3.01 dB below it) to read absolute acum. Sharpness " +
+      "always uses the Zwicker model, independent of the *Loudness* tool's model " +
+      "option.",
     keywords: ["sharpness", "brightness", "acum", "perception", "high frequency"],
     section: "perception",
     view: series("sharpness (acum)", (value) => value.toFixed(2) + " acum", {

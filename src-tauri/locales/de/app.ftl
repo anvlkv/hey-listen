@@ -239,8 +239,12 @@ option-harmonicRatio-gateFloorDb-label = Gate-Ebene
 option-harmonicRatio-gateFloorDb-help = Absoluter dBFS-Mindestwert für dieses Gate.
 option-loudness-calibrationDbSpl-label = Kalibrierung
 option-loudness-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); 0 = unkalibriert (relative Sones).
+option-loudness-loudnessModel-label = Modell
+option-loudness-loudnessModel-help = Lautheitsmodell: 0 = Moore–Glasberg (ISO 532-2-Familie), 1 = Zwicker (ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = Kalibrierung
 option-specificLoudness-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); 0 = unkalibriert (relative sone/Cam auf der ERB-Achse).
+option-specificLoudness-loudnessModel-label = Modell
+option-specificLoudness-loudnessModel-help = Lautheitsmodell: 0 = Moore–Glasberg (ISO 532-2-Familie), 1 = Zwicker (ISO 532-1).
 option-sharpness-calibrationDbSpl-label = Kalibrierung
 option-sharpness-calibrationDbSpl-help = dB SPL bei digitaler Vollaussteuerung (RMS; eine Sinuswelle bei Vollaussteuerung liest 3,01 dB darunter); 0 = unkalibriert (relativ zum Akum).
 option-roughness-calibrationDbSpl-label = Kalibrierung

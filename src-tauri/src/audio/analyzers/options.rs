@@ -75,6 +75,15 @@ const CALIBRATION_SONE: OptionInfo = calibration_option!("0 = uncalibrated (rela
 /// `specificLoudness`: a sone/Cam density on the ERB-rate axis.
 const CALIBRATION_SONE_CAM: OptionInfo =
     calibration_option!("0 = uncalibrated (relative sone/Cam on the ERB axis).");
+/// `loudness` / `specificLoudness`: the stationary loudness model (M50.H).
+const LOUDNESS_MODEL: OptionInfo = OptionInfo {
+    key: "loudnessModel",
+    label: "Model",
+    default: 0.0,
+    min: 0.0,
+    max: 1.0,
+    help: "Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).",
+};
 /// `sharpness`: acum.
 const CALIBRATION_ACUM: OptionInfo = calibration_option!("0 = uncalibrated (relative acum).");
 /// `roughness`: asper.
@@ -115,8 +124,9 @@ const GATE_FLOOR_DB: OptionInfo = OptionInfo {
     help: "Absolute dBFS floor for that gate.",
 };
 
-pub(super) const CALIBRATION_SONE_OPTIONS: &[OptionInfo] = &[CALIBRATION_SONE];
-pub(super) const CALIBRATION_SONE_CAM_OPTIONS: &[OptionInfo] = &[CALIBRATION_SONE_CAM];
+pub(super) const CALIBRATION_SONE_OPTIONS: &[OptionInfo] = &[CALIBRATION_SONE, LOUDNESS_MODEL];
+pub(super) const CALIBRATION_SONE_CAM_OPTIONS: &[OptionInfo] =
+    &[CALIBRATION_SONE_CAM, LOUDNESS_MODEL];
 pub(super) const CALIBRATION_ACUM_OPTIONS: &[OptionInfo] =
     &[CALIBRATION_ACUM, GATE_DB, GATE_FLOOR_DB];
 pub(super) const CALIBRATION_ASPER_OPTIONS: &[OptionInfo] =

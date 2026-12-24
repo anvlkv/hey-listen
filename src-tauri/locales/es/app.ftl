@@ -239,8 +239,12 @@ option-harmonicRatio-gateFloorDb-label = Piso de la puerta
 option-harmonicRatio-gateFloorDb-help = Umbral absoluto en dBFS para esa puerta.
 option-loudness-calibrationDbSpl-label = Calibración
 option-loudness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (sones relativos).
+option-loudness-loudnessModel-label = Modelo
+option-loudness-loudnessModel-help = Modelo de sonoridad: 0 = Moore–Glasberg (familia ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = Calibración
 option-specificLoudness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (sone relativo/Cam en el eje ERB).
+option-specificLoudness-loudnessModel-label = Modelo
+option-specificLoudness-loudnessModel-help = Modelo de sonoridad: 0 = Moore–Glasberg (familia ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-sharpness-calibrationDbSpl-label = Calibración
 option-sharpness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (acumulación relativa).
 option-roughness-calibrationDbSpl-label = Calibración

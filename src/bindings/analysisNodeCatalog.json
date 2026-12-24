@@ -7317,6 +7317,18 @@
         "help": "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative sones)."
       },
       {
+        "key": "loudnessModel",
+        "label": "Model",
+        "default": 0.0,
+        "kind": "number",
+        "min": 0.0,
+        "max": 1.0,
+        "step": 1.0,
+        "unit": null,
+        "choices": null,
+        "help": "Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1)."
+      },
+      {
         "key": "summaryOnly",
         "label": "Summary only",
         "default": false,
@@ -7536,6 +7548,18 @@
         "unit": "dB SPL",
         "choices": null,
         "help": "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative sone/Cam on the ERB axis)."
+      },
+      {
+        "key": "loudnessModel",
+        "label": "Model",
+        "default": 0.0,
+        "kind": "number",
+        "min": 0.0,
+        "max": 1.0,
+        "step": 1.0,
+        "unit": null,
+        "choices": null,
+        "help": "Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1)."
       },
       {
         "key": "summaryOnly",

@@ -239,8 +239,12 @@ option-harmonicRatio-gateFloorDb-label = 게이트 플로어
 option-harmonicRatio-gateFloorDb-help = 해당 게이트에 대한 절대 dBFS 하한값.
 option-loudness-calibrationDbSpl-label = 보정
 option-loudness-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 0 = 보정되지 않음(상대 소네).
+option-loudness-loudnessModel-label = 모델
+option-loudness-loudnessModel-help = 라우드니스 모델: 0 = Moore–Glasberg(ISO 532-2 계열), 1 = Zwicker(ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = 보정
 option-specificLoudness-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 0 = 보정되지 않음(ERB 축상의 상대적 sone/Cam).
+option-specificLoudness-loudnessModel-label = 모델
+option-specificLoudness-loudnessModel-help = 라우드니스 모델: 0 = Moore–Glasberg(ISO 532-2 계열), 1 = Zwicker(ISO 532-1).
 option-sharpness-calibrationDbSpl-label = 보정
 option-sharpness-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 0 = 보정되지 않음(상대적 축음).
 option-roughness-calibrationDbSpl-label = 보정

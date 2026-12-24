@@ -1,9 +1,10 @@
-//! The `sharpness` analyzer (M28): perceived sharpness from the M27
-//! specific-loudness distribution.
+//! The `sharpness` analyzer (M28, M50.H.B): perceived sharpness (DIN 45692)
+//! computed from the ISO 532-1 Zwicker specific-loudness pattern.
 //!
 //! Perceived sharpness weights the specific-loudness distribution `N'(z)` toward its
 //! high-frequency part, so a bright, hissy or metallic sound scores higher than a dull,
-//! low-frequency one at the same loudness. Per frame:
+//! low-frequency one at the same loudness. DIN 45692 defines the weighted integral over
+//! the Zwicker `N'(z)` sampled every 0.1 Bark:
 //!
 //! ```text
 //! S = k * Σ N'(z_i) g(z_i) z_i / Σ N'(z_i)
@@ -11,27 +12,29 @@
 //!      = 0.15 e^(0.42 (z − 15.8)) + 0.85    (z > 15.8 Bark)
 //! ```
 //!
-//! Our loudness model runs on the ERB (Cam) axis, so each ERB band centre `f_i` is
-//! mapped to `z_i = bark(f_i)` first. `k` is chosen so a 1 kHz reference tone reads
-//! about 1 acum. This is **perceived sharpness** computed from the Moore–Glasberg
-//! specific-loudness distribution with a high-frequency weighting — a documented
-//! approximation with its own `k`, **not** the DIN 45692 model or a conformance
-//! claim for any standard.
+//! `k = 0.10793808092894165` is the DIN 45692 clause 5.2 derived normalization constant
+//! (so the clause 6 reference sound reads 1.00 acum; the literal `0.11` was ~2% high).
+//! Sharpness is always computed from the Zwicker pattern, independent of the `loudness`
+//! model option, because DIN 45692 is defined on it.
 
-use super::super::psychoacoustics::scales::bark;
+use super::super::psychoacoustics::scales::bark_to_hz;
 use super::super::support::frame_times;
 use super::super::{
     AnalysisError, CalibratedSeriesResult, Contribution, SharedParams, ToolOptions,
 };
 
 use super::gate::gate_values;
-use super::loudness::specific_loudness;
+use super::loudness::zwicker_frames;
 use super::shared::series_extents;
 
-/// The reference constant: a 1 kHz tone reads about 1 acum.
-const K_ACUM: f64 = 0.11;
+/// DIN 45692 clause 5.2 derived normalization constant (clause 6 reference = 1.00 acum).
+const K_ACUM: f64 = 0.10793808092894165;
 /// Above this Bark position the high-frequency weighting rises.
 const BARK_KNEE: f64 = 15.8;
+/// Zwicker specific-loudness samples: z = 0.1..=24.0 Bark in 0.1-Bark steps.
+const BINS: usize = 240;
+/// Bark step between adjacent specific-loudness samples.
+const BARK_STEP: f64 = 0.1;
 
 /// The high-frequency weighting `g(z)`.
 fn weight(z: f64) -> f64 {
@@ -42,15 +45,14 @@ fn weight(z: f64) -> f64 {
     }
 }
 
-/// Sharpness (acum) of one frame's `N'(z)` row, or `None` when it carries no loudness.
+/// Sharpness (acum) of one frame's `N'(z)` pattern, or `None` when it carries no loudness.
 ///
-/// `out` receives each ERB band's `N'(z_b) · g(z_b) · z_b`, so a frame's cells sum to
+/// `out` receives each Bark sample's `N'(z_i) · g(z_i) · z_i`, so a frame's cells sum to
 /// the numerator of `K_ACUM · Σ / Σ` (see [`sharpness`]).
-fn frame_sharpness(row: &[f32], positions: &[(f64, f64)], out: &mut [f32]) -> Option<f32> {
+fn frame_sharpness(row: &[f64], positions: &[(f64, f64)], out: &mut [f32]) -> Option<f32> {
     let mut numerator = 0.0f64;
     let mut denominator = 0.0f64;
     for ((&loudness, &(z, g)), cell) in row.iter().zip(positions).zip(out.iter_mut()) {
-        let loudness = f64::from(loudness);
         let term = if !loudness.is_finite() || loudness <= 0.0 {
             0.0
         } else {
@@ -63,20 +65,19 @@ fn frame_sharpness(row: &[f32], positions: &[(f64, f64)], out: &mut [f32]) -> Op
     (denominator > 0.0).then(|| (K_ACUM * numerator / denominator) as f32)
 }
 
-/// Perceived sharpness per STFT frame, in acum.
+/// Perceived sharpness per STFT frame, in acum (DIN 45692).
 ///
-/// Reuses the `specificLoudness` computation (its ERB band cap keeps the result
-/// bounded), so the values share its model and calibration: `calibrationDbSpl` at `0`
-/// is uncalibrated, while a positive value is the RMS dB SPL of digital full scale (a
-/// full-scale sine reads 3.01 dB below it).
+/// Computed from the ISO 532-1 Zwicker specific-loudness pattern on the 240-sample Bark
+/// grid (`z = 0.1..=24.0` in 0.1-Bark steps), so `calibrationDbSpl` shares the Zwicker
+/// model's calibration: at `0` the run is uncalibrated, while a positive value is the RMS
+/// dB SPL of digital full scale (a full-scale sine reads 3.01 dB below it).
 ///
-/// The attached [`Contribution`] grid decomposes the scalar per ERB band (M36): a cell
-/// is `N'(z_b) · g(z_b) · z_b` — specific loudness × high-frequency weight × Bark
-/// position — in `sone/Cam` terms (`z_b = bark(bands[b])`). One frame's cells therefore
-/// **sum to the numerator**: `S = K_ACUM · Σ_b cell_b / Σ_b N'_b`, where the denominator
-/// is that frame's total specific loudness (the same frame's row sum in
-/// `specificLoudness`). The grid is the numerator decomposition, not a standalone
-/// reconstruction of `S`.
+/// The attached [`Contribution`] grid decomposes the scalar per Bark sample (M36): a cell
+/// is `N'(z_i) · g(z_i) · z_i` — specific loudness × high-frequency weight × Bark
+/// position — in `sone/Bark` terms. One frame's cells therefore **sum to the
+/// numerator**: `S = K_ACUM · Σ_i cell_i / Σ_i N'(z_i)`. The grid is the numerator
+/// decomposition, not a standalone reconstruction of `S`; its band labels are
+/// `bark_to_hz(z_i)` (Hz) so the drill-down axis stays frequency-labelled.
 pub(super) fn sharpness(
     mono: &[f32],
     sample_rate: u32,
@@ -84,45 +85,35 @@ pub(super) fn sharpness(
     options: &ToolOptions,
 ) -> Result<CalibratedSeriesResult, AnalysisError> {
     let calibration = options.calibration_db_spl();
-    let matrix = specific_loudness(mono, sample_rate, params, options)?;
+    let (hop, frames) = zwicker_frames(mono, sample_rate, params, calibration)?;
 
-    // Each ERB band centre on the Bark axis, with its high-frequency weight.
-    let bins = matrix.bins.min(matrix.bands.len());
-    let bands: Vec<f32> = matrix.bands[..bins].to_vec();
-    let positions: Vec<(f64, f64)> = bands
-        .iter()
-        .map(|&hz| {
-            let z = f64::from(bark(hz));
+    // Each Bark sample with its high-frequency weight.
+    let positions: Vec<(f64, f64)> = (1..=BINS)
+        .map(|step| {
+            let z = step as f64 * BARK_STEP;
             (z, weight(z))
         })
         .collect();
-    let mut contributions: Vec<f32> = Vec::with_capacity(matrix.frames * bins);
-    let mut values: Vec<Option<f32>> = if bins == 0 || matrix.bins == 0 {
-        vec![None; matrix.frames]
-    } else {
-        let mut cells = vec![0.0f32; bins];
-        let mut values = Vec::with_capacity(matrix.frames);
-        for row in matrix.values.chunks_exact(matrix.bins).take(matrix.frames) {
-            values.push(frame_sharpness(&row[..bins], &positions, &mut cells));
-            contributions.extend_from_slice(&cells);
-        }
-        values
-    };
+    let bands: Vec<f32> = (1..=BINS)
+        .map(|step| bark_to_hz(step as f32 * 0.1))
+        .collect();
 
-    // Gate on the STFT grid the specific-loudness rows use, so a quiet frame cannot
-    // drag the reported min/max.
-    let gate = gate_values(
-        &mut values,
-        mono,
-        params.fft_size(),
-        matrix.hop_size,
-        options,
-    );
+    let mut contributions: Vec<f32> = Vec::with_capacity(frames.len() * BINS);
+    let mut values: Vec<Option<f32>> = Vec::with_capacity(frames.len());
+    let mut cells = vec![0.0f32; BINS];
+    for frame in &frames {
+        values.push(frame_sharpness(&frame.specific, &positions, &mut cells));
+        contributions.extend_from_slice(&cells);
+    }
+
+    // Gate on the STFT grid the frames use, so a quiet frame cannot drag the reported
+    // min/max.
+    let gate = gate_values(&mut values, mono, params.fft_size(), hop, options);
     let (min_value, max_value) = series_extents(&values);
-    let times = frame_times(values.len(), matrix.hop_size, sample_rate);
+    let times = frame_times(values.len(), hop, sample_rate);
     Ok(CalibratedSeriesResult {
         sample_rate,
-        hop_size: matrix.hop_size,
+        hop_size: hop,
         // Filled in by `run_window` — the tool only sees the sliced region.
         window_start: 0.0,
         times: times.clone(),
@@ -134,12 +125,12 @@ pub(super) fn sharpness(
         gate,
         contribution: Some(Contribution {
             frames: times.len(),
-            bins,
+            bins: BINS,
             times,
             bands,
             values: contributions,
             label: "sharpness weight".to_string(),
-            unit: Some("sone/Cam".to_string()),
+            unit: Some("sone/Bark".to_string()),
         }),
         rate_contribution: None,
     })
@@ -283,24 +274,24 @@ mod tests {
             "grid times drift from the track"
         );
         assert_eq!(contribution.label, "sharpness weight");
-        assert_eq!(contribution.unit.as_deref(), Some("sone/Cam"));
+        assert_eq!(contribution.unit.as_deref(), Some("sone/Bark"));
+        assert_eq!(contribution.bins, 240);
         assert!(
             contribution.values.iter().any(|&value| value > 0.0),
             "every band contributed nothing"
         );
 
         // The cells must be the numerator, not merely well-shaped: for every measured
-        // frame, Σ cells = S · Σ N' / K_ACUM, using the same specific-loudness row the
-        // tool integrated. Dropping the `g` or `z` weight would fail this.
-        let matrix = specific_loudness(&mono, RATE, &params(2_048), &calibration(94.0))
-            .expect("specific loudness");
-        assert_eq!(matrix.frames, contribution.frames);
-        assert_eq!(matrix.bins, contribution.bins);
+        // frame, Σ cells = S · Σ N' / K_ACUM, using the same Zwicker specific-loudness row
+        // the tool integrated. Dropping the `g` or `z` weight would fail this.
+        let (_, frames) = zwicker_frames(&mono, RATE, &params(2_048), 94.0).expect("frames");
+        assert_eq!(frames.len(), contribution.frames);
         let mut measured = 0;
         for (frame, value) in result.values.iter().enumerate() {
             let Some(sharpness) = value else { continue };
-            let row = &matrix.values[frame * matrix.bins..(frame + 1) * matrix.bins];
-            let total_np: f64 = row.iter().map(|&loudness| f64::from(loudness)).sum();
+            let row = &frames[frame].specific;
+            assert_eq!(row.len(), contribution.bins);
+            let total_np: f64 = row.iter().sum();
             if total_np <= 0.0 {
                 continue;
             }

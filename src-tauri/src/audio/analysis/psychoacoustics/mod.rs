@@ -20,3 +20,29 @@ pub mod zwicker;
 mod zwicker_data;
 
 pub use scales::Scale;
+
+/// Which stationary loudness model a perception tool runs (M50.H): the default
+/// Moore–Glasberg approximation (the ISO 532-2 family) or the Zwicker model (ISO 532-1).
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    Default,
+    PartialEq,
+    Eq,
+    strum::EnumString,
+    strum::Display,
+    serde::Serialize,
+    serde::Deserialize,
+    ts_rs::TS,
+)]
+#[serde(rename_all = "camelCase")]
+#[strum(serialize_all = "camelCase")]
+#[ts(export)]
+pub enum LoudnessModel {
+    /// Moore–Glasberg stationary loudness on the ERB-rate (Cam) axis.
+    #[default]
+    MooreGlasberg,
+    /// Zwicker stationary loudness (ISO 532-1) on the Bark axis.
+    Zwicker,
+}

@@ -239,8 +239,12 @@ option-harmonicRatio-gateFloorDb-label = Уровень Gate
 option-harmonicRatio-gateFloorDb-help = Абсолютный нижний порог в dBFS для данного гейта.
 option-loudness-calibrationDbSpl-label = Калибровка
 option-loudness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительные соны).
+option-loudness-loudnessModel-label = Модель
+option-loudness-loudnessModel-help = Модель громкости: 0 = Moore–Glasberg (семейство ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = Калибровка
 option-specificLoudness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительные значения в sone/Cam по оси ERB).
+option-specificLoudness-loudnessModel-label = Модель
+option-specificLoudness-loudnessModel-help = Модель громкости: 0 = Moore–Glasberg (семейство ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-sharpness-calibrationDbSpl-label = Калибровка
 option-sharpness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительно акум).
 option-roughness-calibrationDbSpl-label = Калибровка

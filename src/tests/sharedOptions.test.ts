@@ -3,6 +3,7 @@ import { didYouMean, nearestName } from "../lib/nearest";
 import { ANALYZERS } from "../state/analyzer/defs";
 import {
   applyOptionPatch,
+  engineOptions,
   fanOutOption,
   sharedOptionValue,
   toolOptions,
@@ -48,6 +49,21 @@ it("a non-finite fan-out value is not written", () => {
   const before = toolOptions.harmonicRatio.minF0Hz;
   fanOutOption("minF0Hz", Number.NaN);
   expect(toolOptions.harmonicRatio.minF0Hz).toBe(before);
+});
+
+it("the loudness model option crosses the boundary as loudnessModel", () => {
+  expect(engineOptions("loudness", { loudness_model: 1, calibrationDbSpl: 94 })).toEqual({
+    loudnessModel: 1,
+    calibrationDbSpl: 94,
+  });
+  for (const id of ["loudness", "specificLoudness"] as const) {
+    const field = (ANALYZERS.find((def) => def.id === id)?.params ?? []).find(
+      (param) => param.key === "loudnessModel",
+    );
+    expect(field?.kind).toBe("select");
+    expect(field?.value).toBe(0);
+    expect(field?.options?.map((option) => option.value)).toEqual([0, 1]);
+  }
 });
 
 it("nearestName matches within two edits, case-insensitively", () => {

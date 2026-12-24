@@ -239,8 +239,12 @@ option-harmonicRatio-gateFloorDb-label = ゲートフロア
 option-harmonicRatio-gateFloorDb-help = そのゲートに対する絶対的なdBFSの下限値です。
 option-loudness-calibrationDbSpl-label = キャリブレーション
 option-loudness-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；0 = 未校正（相対sone）。
+option-loudness-loudnessModel-label = モデル
+option-loudness-loudnessModel-help = ラウドネスモデル：0 = Moore–Glasberg（ISO 532-2 ファミリー）、1 = Zwicker（ISO 532-1）。
 option-specificLoudness-calibrationDbSpl-label = キャリブレーション
 option-specificLoudness-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；0 = 未校正（ERB軸上の相対sone/Cam）。
+option-specificLoudness-loudnessModel-label = モデル
+option-specificLoudness-loudnessModel-help = ラウドネスモデル：0 = Moore–Glasberg（ISO 532-2 ファミリー）、1 = Zwicker（ISO 532-1）。
 option-sharpness-calibrationDbSpl-label = キャリブレーション
 option-sharpness-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；0 = 未校正（相対的絶対値）。
 option-roughness-calibrationDbSpl-label = キャリブレーション

@@ -45,11 +45,12 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
   {
     id: "loudness",
     title: "Loudness (sone/phon)",
-    description: "Perceived loudness — ISO 532-2 stationary sones over time",
+    description: "Perceived loudness — Moore–Glasberg or Zwicker stationary sones over time",
     about:
       "**What it shows.** The perceived loudness of each analysis frame: `N` in " +
-      "sones and `LN` in phons, from the stationary Moore–Glasberg model (the " +
-      "ISO 532-2 family) on the ERB-rate axis. The summary reports the N5 (the " +
+      "sones and `LN` in phons. *Model* selects the stationary model: " +
+      "**Moore–Glasberg** (the ISO 532-2 family, on the ERB-rate axis) or " +
+      "**Zwicker** (ISO 532-1, on the Bark axis). The summary reports the N5 (the " +
       "loudness exceeded 5% of the time — an upper-tail percentile), the mean and " +
       "the maximum.\n\n" +
       "**Not EBU R128.** The *Integrated LUFS*, *Loudness (momentary)* and " +
@@ -57,9 +58,10 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
       "estimates how loud the sound *seems*, which is a different model and is " +
       "not numerically interchangeable.\n\n" +
       "**Calibration matters.** With *Calibration* at 0 the input is " +
-      "**uncalibrated** and the sones are relative. Set it to the dB SPL of a " +
-      "full-scale sine to read absolute sones and phons. This is a published " +
-      "approximation, not an ISO conformance claim.",
+      "**uncalibrated** and the sones are relative. Set it to the RMS dB SPL at " +
+      "digital full scale (a full-scale sine reads 3.01 dB below) to read " +
+      "absolute sones and phons. The Moore–Glasberg option is a published " +
+      "approximation; the Zwicker option implements the ISO 532-1 stationary method.",
     keywords: [
       "loudness",
       "sone",
@@ -69,12 +71,26 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
       "perceived",
       "moore",
       "glasberg",
+      "zwicker",
       "iso 532",
+      "iso 532-1",
+      "iso 532-2",
       "perception",
     ],
     section: "perception",
     view: { kind: "loudness", yLabel: "loudness (sone)", formatY: fmtSone },
     params: [
+      {
+        key: "loudnessModel",
+        label: "Model",
+        kind: "select",
+        value: 0,
+        options: [
+          { value: 0, label: "Moore–Glasberg (ISO 532-2 family)" },
+          { value: 1, label: "Zwicker (ISO 532-1)" },
+        ],
+        title: "Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).",
+      },
       {
         key: "calibrationDbSpl",
         label: "Calibration",
@@ -92,22 +108,25 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
   {
     id: "specificLoudness",
     title: "Specific loudness",
-    description: "N'(z) specific-loudness map over ERB bands",
+    description: "N'(z) specific-loudness map over ERB or Bark bands",
     about:
-      "**What it shows.** A time × ERB-band heatmap of specific loudness `N'(z)`: " +
-      "how much loudness each band contributes. The vertical axis is the ERB rate " +
-      "(in Cam); each row is labelled by its band-centre frequency in Hz, and the " +
-      "colourbar reports the intensity in sone/Cam (a linear density, shown on a " +
-      "logarithmic colour scale).\n\n" +
+      "**What it shows.** A time × band heatmap of specific loudness `N'(z)`: " +
+      "how much loudness each band contributes. *Model* selects the stationary " +
+      "model. **Moore–Glasberg** (the ISO 532-2 family) maps the distribution onto " +
+      "ERB bands, labelled by the ERB rate (in Cam) with the colourbar in sone/Cam " +
+      "(a linear density, shown on a logarithmic colour scale). **Zwicker** " +
+      "(ISO 532-1) shows the 240 Bark samples (0.1–24 Bark) with the colourbar in " +
+      "sone/Bark. Each row is labelled by its band-centre frequency in Hz.\n\n" +
       "**Why use it.** It shows *where* in the spectrum the perceived loudness " +
       "comes from — a bright, high-frequency sound has its specific loudness " +
-      "pushed up in the upper rows, while a low rumble sits at the bottom. It is " +
-      "one ear's distribution before binaural inhibition (the ISO 532-2 " +
-      "convention), so its Cam integral times the model's two-ear gain is the " +
-      "*Loudness (sone/phon)* total; the two share the same model and calibration.\n\n" +
+      "pushed up in the upper rows, while a low rumble sits at the bottom. In " +
+      "Moore–Glasberg mode it is one ear's distribution before binaural inhibition " +
+      "(the ISO 532-2 convention), so its Cam integral times the model's two-ear " +
+      "gain is the *Loudness (sone/phon)* total; the two share the same model and " +
+      "calibration.\n\n" +
       "**Not EBU R128.** The LUFS tools measure programme level; this is the " +
-      "Moore–Glasberg perceptual model. With *Calibration* at 0 the values are " +
-      "relative (uncalibrated).",
+      "perceptual loudness model. With *Calibration* at 0 the values are relative " +
+      "(uncalibrated).",
     keywords: [
       "specific",
       "loudness",
@@ -118,14 +137,24 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
       "distribution",
       "moore",
       "glasberg",
+      "zwicker",
       "perception",
     ],
     section: "perception",
     view: {
       kind: "matrix",
       yLabel: "ERB rate (Cam)",
+      altYLabel: {
+        unit: "sone/Bark",
+        key: "view.specificLoudness.yLabelBark",
+        fallback: "Bark rate (z)",
+      },
       formatBand: formatHz,
       formatValue: (value) => `${value.toFixed(3)} sone/Cam`,
+      altFormatValue: {
+        unit: "sone/Bark",
+        format: (value) => `${value.toFixed(3)} sone/Bark`,
+      },
       valueLabel: "specific loudness",
       axisModel: "ERB rate",
       bandAxisIsValue: true,
@@ -134,6 +163,17 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
       colorTransform: "log1p",
     },
     params: [
+      {
+        key: "loudnessModel",
+        label: "Model",
+        kind: "select",
+        value: 0,
+        options: [
+          { value: 0, label: "Moore–Glasberg (ISO 532-2 family)" },
+          { value: 1, label: "Zwicker (ISO 532-1)" },
+        ],
+        title: "Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).",
+      },
       {
         key: "calibrationDbSpl",
         label: "Calibration",

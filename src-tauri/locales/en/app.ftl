@@ -239,8 +239,12 @@ option-harmonicRatio-gateFloorDb-label = Gate floor
 option-harmonicRatio-gateFloorDb-help = Absolute dBFS floor for that gate.
 option-loudness-calibrationDbSpl-label = Calibration
 option-loudness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative sones).
+option-loudness-loudnessModel-label = Model
+option-loudness-loudnessModel-help = Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = Calibration
 option-specificLoudness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative sone/Cam on the ERB axis).
+option-specificLoudness-loudnessModel-label = Model
+option-specificLoudness-loudnessModel-help = Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).
 option-sharpness-calibrationDbSpl-label = Calibration
 option-sharpness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative acum).
 option-roughness-calibrationDbSpl-label = Calibration

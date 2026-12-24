@@ -10,6 +10,11 @@
  */
 export type ToolOptions = { nMels: number | null, nMfcc: number | null, nBands: number | null, rolloffPercent: number | null, yinThreshold: number | null, minF0Hz: number | null, maxF0Hz: number | null, barLength: number | null, windowMs: number | null, fMinHz: number | null, fMaxHz: number | null, frameMs: number | null, hopMs: number | null, gateDb: number | null, gateFloorDb: number | null, hysteresisDb: number | null, minNoteMs: number | null, minGapMs: number | null, syllableGapMs: number | null, envelopePoints: number | null, pitchFrameMs: number | null, pitchHopMs: number | null, modMinHz: number | null, modMaxHz: number | null, detrend: number | null, minVoicedSecs: number | null, topPeaks: number | null, scale: number | null, 
 /**
+ * `loudness` / `specificLoudness` model (M50.H): `0` or absent is Moore–Glasberg
+ * (the ISO 532-2 family), `1` is Zwicker (ISO 532-1).
+ */
+loudnessModel: number | null, 
+/**
  * The RMS dB SPL of digital full scale (digital RMS 1.0 = `max`, M27); a full-scale
  * sine reads 3.01 dB below it. `0` or absent means **uncalibrated**.
  */
