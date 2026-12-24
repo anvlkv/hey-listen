@@ -163,7 +163,7 @@ pub(super) fn yin_estimate(
             Some(best)
         })?;
     let (lag, confidence) = refined_lag(&cmnd, tau);
-    (lag > 0.0).then(|| (sample_rate / lag, confidence))
+    (lag > 0.0).then_some((sample_rate / lag, confidence))
 }
 
 /// The nearest semitone bin for `frequency` (0 … [`N_BINS`] - 1).

@@ -9,7 +9,7 @@
 use super::*;
 use std::path::Path;
 
-const FIXTURE_CALIBRATION_DB_SPL: f32 = 69.03089904785156;
+const FIXTURE_CALIBRATION_DB_SPL: f32 = 69.0309;
 const SPEC_INDICES: [usize; 6] = [0, 50, 100, 150, 200, 239];
 const REL: f64 = 1e-5;
 
@@ -97,8 +97,10 @@ fn read_fixture(name: &str) -> Vec<f32> {
             saw_fmt = true;
         } else if id == b"data" {
             samples = body
-                .chunks_exact(2)
-                .map(|c| f32::from(i16::from_le_bytes([c[0], c[1]])) / 32768.0)
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|c| f32::from(i16::from_le_bytes(*c)) / 32768.0)
                 .collect();
         }
         pos += 8 + size + (size & 1);

@@ -64,7 +64,17 @@ export async function openSurface(): Promise<void> {
 
 /** Select one surface mode (Off / MCP / Agent). */
 export async function chooseSurfaceMode(mode: SurfaceMode): Promise<void> {
-  await click(`[data-testid="surface.mode.${mode}"]`);
+  const selector = `[data-testid="surface.mode.${mode}"]`;
+  // The mode buttons are disabled while a `set_mcp_config` round-trip is in flight and a
+  // click on a disabled button is dropped; wait until it accepts the click.
+  await waitFor(async () => {
+    const disabled = (await browser.execute((sel: string) => {
+      const el = document.querySelector(sel) as HTMLButtonElement | null;
+      return el ? el.disabled : true;
+    }, selector)) as boolean;
+    return !disabled;
+  }, `the surface mode "${mode}" stayed disabled`);
+  await click(selector);
 }
 
 /** The persisted AI surface mode (`off` when none was stored). */

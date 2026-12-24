@@ -103,7 +103,7 @@ impl BandFilterbank {
         let sos = filter_sos();
         let len = samples_48k.len();
         let mut prefix = Vec::with_capacity(N_BANDS);
-        for band in 0..N_BANDS {
+        for band_sos in &sos {
             let mut sums = Vec::with_capacity(len + 1);
             sums.push(0.0);
             // Direct-form-II transposed state of each of the three sections.
@@ -112,7 +112,7 @@ impl BandFilterbank {
             for &sample in samples_48k {
                 let mut x = f64::from(sample);
                 for (stage, state) in states.iter_mut().enumerate() {
-                    let c = &sos[band][stage];
+                    let c = &band_sos[stage];
                     let y = c[0] * x + state[0];
                     state[0] = c[1] * x - c[4] * y + state[1];
                     state[1] = c[2] * x - c[5] * y;

@@ -62,7 +62,7 @@ fn frame_sharpness(row: &[f64], positions: &[(f64, f64)], out: &mut [f32]) -> Op
         };
         *cell = term as f32;
     }
-    (denominator > 0.0).then(|| (K_ACUM * numerator / denominator) as f32)
+    (denominator > 0.0).then_some((K_ACUM * numerator / denominator) as f32)
 }
 
 /// Perceived sharpness per STFT frame, in acum (DIN 45692).
