@@ -25,16 +25,21 @@ every later suite consumes its windowed analyses and checks.
 | M50.E | E2E correctness mirror (`e-correctness.spec.ts`): golden-loaded UI checks, captured requests, **timeline consistency**, negative controls |
 | M50.F | Docs, findings, landing accuracy page, CI diff gates |
 | M50.G | Discrepancies mitigation; Resolving F-2 … F-14: fixing the implementation |
+| M50.H | ISO 532-1 Zwicker loudness + DIN 45692 sharpness; retire F-9/F-10 |
 
 ## Status
 
-M50.A–M50.F are implemented: harness prerequisites, known-pulse/time-grid suite,
-conditioning/spatial-exception suite, perception benchmarks, E2E correctness mirror, and
-docs/findings/landing/CI. Findings F-2…F-14 are recorded in `tests/reference/FINDINGS.md`
-and each linked test is xfailed via `harness/findings.py`; engine numeric fixes are out of
-scope (M50 characterises and records discrepancies). M50.E's desktop E2E runtime was not
-executed in this milestone's local validation environment (no release binary was built);
-its typecheck and static gates pass and the CI E2E job runs the WebdriverIO suite.
+M50.A–M50.H are implemented: harness prerequisites, known-pulse/time-grid suite,
+conditioning/spatial-exception suite, perception benchmarks, E2E correctness mirror,
+docs/findings/landing/CI, the M50.G engine fixes, and the M50.H ISO 532-1 Zwicker model
+and DIN 45692 sharpness. F-2…F-14 were resolved in M50.G and M50.H (`F-9` and `F-10` by
+the stationary Zwicker model + `loudnessModel` option and the Zwicker-based sharpness,
+with the reference selecting each declared model's own expected values). The one open
+finding recorded in `tests/reference/FINDINGS.md` is `F-15` (two sharpness filterbank
+edge frames); every linked test stays xfailed via `harness/findings.py`, and no golden
+expected value or tolerance was relaxed. M50.E's desktop E2E runtime was not executed in
+this milestone's local validation environment (no release binary was built); its
+typecheck and static gates pass and the CI E2E job runs the WebdriverIO suite.
 
 ## Guiding rules
 

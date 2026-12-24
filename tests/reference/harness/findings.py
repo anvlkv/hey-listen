@@ -56,35 +56,32 @@ def _register(finding: str, fixture: str, keys: list[str]) -> None:
 # calibrated perception paths use the Parseval/energy-conserving power STFT (standard
 # RMS, digital RMS 1.0 = calibrationDbSpl, a full-scale sine reads 3.01 dB below it),
 # and masking keeps sub-floor leakage. The two specificLoudness calibration fixtures
-# that still fail are the loudness-model shape, registered under F-9.
+# that failed on the loudness-model shape were resolved with F-9 in M50.H.
 
-# F-9: narrowed to the steady `maxSone`/`n5Sone` cross-model benchmark spread. The engine's
-# Moore-Glasberg model matches phonometry MG `meanSone`/`n5Phon` on every fixture, and the
-# per-ear `specificLoudness` pattern matches phonometry's `specific` (one ear before
-# binaural inhibition) since M50.G.G (`psychoacoustics/loudness.rs::analyze_frame`).
-# The three remaining checks compare the engine's MG `maxSone`/`n5Sone` against Zwicker /
-# MoSQITo values that differ from MG beyond the shared 15 % tolerance (measured 43 %,
-# 66 %, 13 %), so the finding is that documented cross-model spread, not a conformance
-# gap: the engine has a single documented MG (ISO 532-2 family) model.
-_register("F-9", "perception_tone_250", ["loudness"])
-_register("F-9", "perception_tone_8k", ["loudness"])
-_register("F-9", "perception_harmonic", ["loudness"])
+# F-9 (steady `maxSone`/`n5Sone` compared the engine's Moore-Glasberg model against
+# Zwicker/MoSQITo values) is fixed in M50.H.A/H.B: the engine now has the stationary ISO
+# 532-1 Zwicker model (Annex A filterbank) exposed as the `loudnessModel` option, and the
+# reference compares each declared model against its own reference (MG mode -> phonometry
+# MG for every summary; Zwicker mode -> phonometry Zwicker + MoSQITo `n5Sone`). No golden
+# expected value or tolerance was changed to retire it (`perception_tone_250`/
+# `perception_tone_8k`/`perception_harmonic` loudness now assert green).
 
-# F-10: narrowed to the sharpness model basis. The DIN 45692 g(z)/k weighting in
-# `tools/sharpness.rs` is applied to the engine's own Moore-Glasberg specific-loudness
-# pattern, while phonometry's `sharpness_din` derives from the ISO 532-1 Zwicker
-# stationary pattern. Applying DIN 45692 to phonometry's MG pattern gives
-# 0.3032/0.5682/2.4598/5.7487 acum for tone_250/500/4k/8k vs the golden (Zwicker)
-# 0.3697/0.6340/2.8194/6.4631 (ratios 0.82-0.90), matching the engine's
-# 0.2961/0.5590/2.4783/5.8893; the weighting is consistent, the specific-loudness model
-# differs. Resolving it needs an ISO 532-1 Zwicker stationary loudness implementation.
-for _fixture_name in (
-    "perception_tone_250",
-    "perception_tone_500",
-    "perception_tone_4k",
-    "perception_tone_8k",
-):
-    _register("F-10", _fixture_name, ["sharpness"])
+# F-10 (sharpness applied DIN 45692 to the engine's MG pattern while phonometry's
+# `sharpness_din` derives from the ISO 532-1 Zwicker pattern) is fixed in M50.H.B:
+# `tools/sharpness.rs` now computes on the Zwicker specific-loudness pattern (240 samples
+# at 0.1 Bark) with the DIN 45692 clause 5.2 derived k = 0.10793808092894165, so the
+# `perception_tone_250/500/4k/8k` sharpness checks assert green against the unchanged
+# `sharpness_din` golden.
+
+# F-15 (sharpness computed on the Zwicker Annex A filterbank: the causal filterbank
+# starts from zero state and rings past an abrupt burst end) is an open edge-frame
+# residual found while retiring F-10 in M50.H.B. The model-basis mismatch is gone, but
+# two edge checks still see the filterbank's time-domain transient: `perception_tone_8k`
+# sharpness frame 0 (`min`) reads 6.009 acum vs MoSQITo's stationary 6.489 (frames 1..N
+# read 6.477), and `pulse_am_4hz` sharpness frame at 1.504 s (first frame after the burst)
+# reads 0.745 acum instead of the silent baseline. Neither tolerance nor golden changed.
+_register("F-15", "perception_tone_8k", ["sharpness"])
+_register("F-15", "pulse_am_4hz", ["sharpness@burst-support"])
 
 # F-11 (roughness band-envelope model: 30 Hz depth ratio and the modulation-rate response)
 # is fixed in M50.G.H: the modulation filter is a single broad 70 Hz band-pass (Q = 1.25,

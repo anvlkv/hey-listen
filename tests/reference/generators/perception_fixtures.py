@@ -153,6 +153,7 @@ PERCEPTION_TONE_CAL_RMS = _sine_fixture(
     RMS_CAL,
     analyses=[
         _a("loudness", RMS_CAL),
+        _a("loudness", RMS_CAL, id="loudness_zwicker", options={"loudnessModel": 1.0}),
         _a("loudness", RMS_CAL, id="loudness_window", window=MID_WINDOW),
         _a("specificLoudness", RMS_CAL),
         _a("sharpness", RMS_CAL),
@@ -170,7 +171,11 @@ PERCEPTION_TONES = [
         f"perception_tone_{label}",
         frequency,
         RMS_CAL,
-        analyses=[_a("loudness", RMS_CAL), _a("sharpness", RMS_CAL)],
+        analyses=[
+            _a("loudness", RMS_CAL),
+            _a("loudness", RMS_CAL, id="loudness_zwicker", options={"loudnessModel": 1.0}),
+            _a("sharpness", RMS_CAL),
+        ],
     )
     for label, frequency in (("250", 250.0), ("500", 500.0), ("4k", 4000.0), ("8k", 8000.0))
 ]
@@ -281,6 +286,7 @@ PERCEPTION_HARMONIC = {
         _a("criticalBands", RMS_CAL, id="criticalBands_erb", options={"scale": 1.0}),
         _a("tonality", RMS_CAL),
         _a("loudness", RMS_CAL),
+        _a("loudness", RMS_CAL, id="loudness_zwicker", options={"loudnessModel": 1.0}),
     ],
 }
 

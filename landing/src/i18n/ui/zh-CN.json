@@ -305,7 +305,7 @@
   "features.agents.imgAlt": "内置客服的“聊天栏”：包含用户请求、紧凑的工具栏以及客服的回复，下方显示上下文和模型控制选项。",
   "features.agents.caption": "代理模式：在窗口内进行聊天，使用MCP服务器提供的相同工具。",
   "accuracy.tierBenchmark": "模型基准",
-  "accuracy.legendBenchmark": "与第三方感知模型（phonometry/MoSQITo）比较；引擎文档不声称符合标准，因此差异记录为模型发现。",
+  "accuracy.legendBenchmark": "与第三方感知模型（phonometry/MoSQITo）比较；loudness 指明所选模型，sharpness 声称符合 DIN 45692，而其他自定义模型不声称符合标准，因此任何差异都记录为模型发现。",
   "accuracy.summaryBenchmarked": "模型基准",
   "accuracy.statusBenchmark": "模型基准"
 }

@@ -39,6 +39,73 @@
           "atol": 0.0
         },
         {
+          "path": "result.standard",
+          "value": "ISO 532-2",
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "maxSone",
+          "value": 2.034125,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "summaryKey": "n5Sone",
+          "value": 2.034125,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "summaryKey": "n5Phon",
+          "value": 49.622299,
+          "atol": 1.0,
+          "rtol": 0.03
+        }
+      ]
+    },
+    "loudness_zwicker": {
+      "tool": "loudness",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "phonometry 4.1.0 loudness_moore_glasberg / loudness_zwicker; MoSQITo 1.2.1 loudness_zwst",
+      "referenceSource": {
+        "library": "phonometry; MoSQITo",
+        "version": "phonometry 4.1.0; mosqito 1.2.1",
+        "function": "phonometry.psychoacoustics.loudness.loudness_moore_glasberg; phonometry.psychoacoustics.loudness.loudness_zwicker; mosqito.sq_metrics.loudness_zwst"
+      },
+      "checks": [
+        {
+          "summaryKey": "meanSone",
+          "value": 3.371244,
+          "atol": 0.25,
+          "rtol": 0.15
+        },
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 69.030899,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "path": "result.standard",
+          "value": "ISO 532-1",
+          "atol": 0.0
+        },
+        {
           "summaryKey": "maxSone",
           "value": 3.371244,
           "atol": 0.25,
@@ -52,7 +119,7 @@
         },
         {
           "summaryKey": "n5Phon",
-          "value": 49.622299,
+          "value": 57.532811,
           "atol": 1.0,
           "rtol": 0.03
         }

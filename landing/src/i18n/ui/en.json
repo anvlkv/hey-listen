@@ -305,7 +305,7 @@
   "features.agents.imgAlt": "The built-in agent's Chat rail: a user request, a compact tool row, and the agent's answer, with the context and model controls beneath.",
   "features.agents.caption": "Agent mode: chat inside the window, with the same tools the MCP server exposes.",
   "accuracy.tierBenchmark": "Model benchmark",
-  "accuracy.legendBenchmark": "Compared with a third-party perceptual model (phonometry/MoSQITo); the engine's documentation disclaims conformance, so mismatches are recorded model findings.",
+  "accuracy.legendBenchmark": "Compared with a third-party perceptual model (phonometry/MoSQITo); loudness names its selected model and sharpness claims DIN 45692 conformance, while the other custom models disclaim conformance, so any mismatch is recorded as a model finding.",
   "accuracy.summaryBenchmarked": "Model benchmarks",
   "accuracy.statusBenchmark": "Model benchmark"
 }

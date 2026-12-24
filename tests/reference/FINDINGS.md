@@ -8,36 +8,50 @@ the landing Accuracy page only lists open findings.
 
 ## Open
 
-### F-9 — Steady `maxSone`/`n5Sone` compare the engine's Moore–Glasberg model against Zwicker/MoSQITo values (narrowed)
-
-| | |
-| --- | --- |
-| Analyzer | `loudness` |
-| Also affects | — (`specificLoudness` now matches phonometry MG per-ear, see below) |
-| Fixture & window | `perception_tone_250`, `perception_tone_8k`, `perception_harmonic` (`loudness`, full window) |
-| Reference library + version | phonometry 4.1.0 `loudness_moore_glasberg` (ISO 532-2), `loudness_zwicker` (ISO 532-1); MoSQITo 1.2.1 `loudness_zwst` |
-| Expected | 250 Hz `maxSone` 3.429 (Zwicker), 8 kHz `maxSone` 3.371 (Zwicker), harmonic `n5Sone` 4.887 (MoSQITo Zwicker) |
-| Actual | 250 Hz 2.534, 8 kHz 2.043, harmonic 5.789 — the engine's MG values (phonometry MG gives 2.401 / 2.034 / 5.635, which the engine matches) |
-| Predeclared tolerance | sone atol 0.25 / rtol 15 % |
-| Disposition | Documented cross-model spread, not an engine-conformance gap: the engine has one stationary Moore–Glasberg (ISO 532-2 family) model. phonometry's MG and Zwicker disagree beyond the shared tolerance at these frequencies (tone_250 2.401 vs 3.429 = 43 %, tone_8k 2.034 vs 3.371 = 66 %, harmonic MG 5.635 vs MoSQITo 4.887 = 13 %, over the 0.25 atol / 15 % budget), so one model cannot satisfy both. Deferred: decide whether to compare steady `maxSone`/`n5Sone` against the engine's declared MG model (or add an ISO 532-1 Zwicker model). |
-
-The loudness means/phon (`meanSone`/`n5Phon`) and the per-ear `specificLoudness` distribution now match phonometry MG on every fixture: in M50.G.G `psychoacoustics/loudness.rs::analyze_frame` reports `FrameLoudness::specific` as the one-ear pattern before binaural inhibition (ISO 532-2 convention, matching phonometry's `specific` docstring), with `sone`/`phon` keeping the two-ear total, so `specificLoudness` on `perception_cal_documented`/`perception_cal_rms` matches (band 3694 = 0.826 sone/Cam, band 3693 = 0.442 / 0.519 vs 0.445 / 0.524). Only the three steady cross-model checks above remain xfailed.
-
-### F-10 — Sharpness differs from DIN 45692 goldens by the specific-loudness model basis (narrowed)
+### F-15 — Sharpness carries the Zwicker filterbank's causal onset/ringing at frame edges
 
 | | |
 | --- | --- |
 | Analyzer | `sharpness` |
-| Fixture & window | `perception_tone_250`, `_500`, `_4k`, `_8k` full window |
-| Reference library + version | phonometry 4.1.0 `sharpness_din` (DIN 45692, on its ISO 532-1 Zwicker stationary pattern); MoSQITo 1.2.1 `sharpness_din_st` |
-| Expected | 250 Hz 0.3697, 500 Hz 0.6340, 4 kHz 2.819, 8 kHz 6.463 acum — DIN 45692 applied to the Zwicker (ISO 532-1) specific-loudness pattern |
-| Actual | 250 Hz 0.2961, 500 Hz 0.5590, 4 kHz 2.4783, 8 kHz 5.8893 acum — DIN 45692 applied to the engine's Moore–Glasberg pattern (1 kHz calibration fixture passes near 1 acum) |
-| Predeclared tolerance | atol 0.05 acum / rtol 5 % |
-| Disposition | Documented model-basis difference, not a weighting error: the residual is the underlying specific-loudness model (the engine's Moore–Glasberg pattern vs the ISO 532-1 Zwicker pattern phonometry's `sharpness_din` derives from), not the DIN 45692 `g(z)`/`k` weighting. Resolving it needs an ISO 532-1 Zwicker stationary loudness implementation in the engine (follow-up milestone); the engine's `about()` already disclaims DIN 45692 conformance. |
+| Fixture & window | `perception_tone_8k` full window (`min` summary, frame 0); `pulse_am_4hz` full window (frame at 1.504 s, the first frame after the burst) |
+| Reference library + version | phonometry 4.1.0 `sharpness_din` / MoSQITo 1.2.1 `sharpness_din_st` (both stationary, whole-signal); known-pulse burst-support time-grid rule |
+| Expected | `perception_tone_8k` steady `min` 6.488582 acum (MoSQITo; phonometry 6.463064); `pulse_am_4hz` frame after the burst (2048-sample window) baseline ≤ 0.001 acum |
+| Engine | `perception_tone_8k` frame 0 6.009112 acum (frames 1..N 6.477, `max` 6.47696); `pulse_am_4hz` frame at 1.504 s 0.744736 acum |
+| Predeclared tolerance | sharpness atol 0.05 acum / rtol 5 %; time-grid floor 0.001 |
+| Disposition | Open (xfailed): the ISO 532-1 Annex A filterbank is causal and starts from zero state, so the Zwicker `N'(z)` carries an onset transient in the first STFT frame and rings past an abrupt burst end; the stationary references and the STFT burst-support rule do not model that filter memory. The model-basis mismatch (F-10) is fixed; this is an edge-frame convention residual, not a weighting error. Fixing it needs a filterbank warm-up/tail convention (zero-state pre-roll and tail gate) in the engine. |
 
-The evidence: applying the same DIN 45692 `g(z)`/`k = 0.11` moment to phonometry's *Moore–Glasberg* specific pattern gives 0.3032 / 0.5682 / 2.4598 / 5.7487 acum for tone_250/500/4k/8k, against the golden (Zwicker) 0.3697 / 0.6340 / 2.8194 / 6.4631 — ratios 0.82 / 0.90 / 0.87 / 0.89, which match the engine's 0.2961 / 0.5590 / 2.4783 / 5.8893. The weighting/k implementation is therefore consistent with DIN 45692 applied to Moore–Glasberg; only the specific-loudness model differs.
+This residual surfaced while retiring F-10 in M50.H.B: the engine's steady frames 1..N match both `sharpness_din` and `sharpness_din_st` within the 5 % tolerance at every tone, and only the two edge frames above exceed it. The golden expected values and tolerances were left unchanged (the independent values are kept), and the two checks stay xfailed: `perception_tone_8k__sharpness` (`summary[min]`) and `pulse_am_4hz` `sharpness@burst-support` (`t=1.5040s`).
 
 ## Resolved
+
+### F-9 — Steady `maxSone`/`n5Sone` compared the engine's Moore–Glasberg model against Zwicker/MoSQITo values
+
+| | |
+| --- | --- |
+| Analyzer | `loudness` |
+| Also affects | `specificLoudness` (per-ear pattern since M50.G.G) |
+| Fixture & window | `perception_tone_250`, `_8k`, `perception_harmonic`, `perception_cal_rms` (`loudness` and the new `loudness_zwicker` id), full window |
+| Reference library + version | phonometry 4.1.0 `loudness_moore_glasberg` (ISO 532-2), `loudness_zwicker` (ISO 532-1); MoSQITo 1.2.1 `loudness_zwst` |
+| Expected | MG mode: phonometry MG for every summary (250 Hz `maxSone`/`n5Sone` 2.401, 8 kHz 2.034, harmonic 5.635); Zwicker mode: phonometry Zwicker `meanSone`/`maxSone`/`n5Phon` and MoSQITo `n5Sone` (250 Hz 3.429, 8 kHz 3.371, harmonic 4.887) |
+| Engine | MG mode matches phonometry MG (2.401 / 2.034 / 5.635); Zwicker mode matches phonometry/MoSQITo within tolerance; `result.standard` is `ISO 532-2` in MG mode and `ISO 532-1` in Zwicker mode |
+| Predeclared tolerance | sone atol 0.25 / rtol 15 %; phon atol 1.0 / rtol 3 % |
+| Status | Fixed in M50.H.B (engine fixes in M50.H.A / M50.H.B1) |
+
+Root cause: the engine shipped one stationary loudness model (Moore–Glasberg, ISO 532-2 family), while the steady `maxSone`/`n5Sone` expectations came from phonometry `loudness_zwicker` and MoSQITo `loudness_zwst` (ISO 532-1). The two standards disagree beyond the shared 15 % sone tolerance on these tones (250 Hz MG 2.401 vs Zwicker 3.429 = 43 %, 8 kHz 2.034 vs 3.371 = 66 %, harmonic MG 5.635 vs MoSQITo 4.887 = 13 %), so one model could not satisfy both. Fix (M50.H.A `ed34e8b`, M50.H.B1 `4186a92`): the engine gained the stationary ISO 532-1 Zwicker model with its Annex A 48 kHz one-third-octave filterbank (`psychoacoustics/zwicker.rs`, `zwicker_data.rs`) and exposes both models as the `loudnessModel` option (`0 = Moore–Glasberg`, `1 = Zwicker`). The reference `ref_loudness` now selects its expected model from the analysis's `loudnessModel` option — MG mode compares every summary against phonometry MG; Zwicker mode compares `meanSone`/`maxSone`/`n5Phon` against phonometry Zwicker and steady `n5Sone` against MoSQITo — and checks `result.standard` (`ISO 532-2` / `ISO 532-1`). No golden expected value was hand-edited and no tolerance was changed. Regression: `tests/test_benchmark.py` loudness cases in both modes (`perception_tone_250/500/4k/8k`, `perception_harmonic`, `perception_cal_rms` `loudness` + `loudness_zwicker`) and the Rust `audio::analysis::psychoacoustics::zwicker` tests.
+
+### F-10 — Sharpness differed from DIN 45692 goldens by the specific-loudness model basis
+
+| | |
+| --- | --- |
+| Analyzer | `sharpness` |
+| Fixture & window | `perception_tone_250`, `_500`, `_4k`, `_8k` full window (steady `max`; `min` passes for 250/500/4k; 8 kHz edge frame is F-15) |
+| Reference library + version | phonometry 4.1.0 `sharpness_din` (DIN 45692, on its ISO 532-1 Zwicker stationary pattern); MoSQITo 1.2.1 `sharpness_din_st` |
+| Expected | 250 Hz 0.3697, 500 Hz 0.6340, 4 kHz 2.819, 8 kHz 6.463 acum — DIN 45692 applied to the Zwicker (ISO 532-1) specific-loudness pattern |
+| Engine | 250 Hz 0.3696, 500 Hz 0.6314, 4 kHz 2.820, 8 kHz 6.477 acum (steady frames; previously 0.2961 / 0.5590 / 2.4783 / 5.8893 on the MG pattern) |
+| Predeclared tolerance | atol 0.05 acum / rtol 5 % |
+| Status | Fixed in M50.H.B (engine fixes in M50.H.A / M50.H.B1) |
+
+Root cause: the DIN 45692 `g(z)`/`k` weighting was applied to the engine's Moore–Glasberg specific-loudness pattern, while phonometry's `sharpness_din` derives from the ISO 532-1 Zwicker stationary pattern. Applying the same DIN moment to phonometry's MG pattern gave 0.3032 / 0.5682 / 2.4598 / 5.7487 acum (ratios 0.82–0.90), matching the engine's MG output, so the weighting was consistent and only the model basis differed. Fix: M50.H.A (`ed34e8b`) added the ISO 532-1 Zwicker stationary model; M50.H.B1 (`4186a92`) re-pointed `tools/sharpness.rs` to the Zwicker `N'(z)` (240 samples at 0.1 Bark) and the DIN 45692 clause 5.2 derived normalization constant `k = 0.10793808092894165`, and flipped `about()` to a DIN 45692 conformance claim. Regression: `tests/test_benchmark.py` sharpness cases (`perception_cal_rms`, `perception_tone_250/500/4k/8k`), `pulse_am_4hz` coverage, and the Rust `audio::analysis::tools::sharpness` + `psychoacoustics::zwicker` tests. The two remaining filterbank edge-frame checks are tracked as F-15 above.
 
 ### F-11 — Roughness custom band-envelope model disagrees on depth and modulation-rate response
 

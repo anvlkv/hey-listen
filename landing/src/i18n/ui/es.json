@@ -305,7 +305,7 @@
   "features.agents.imgAlt": "La barra de chat integrada del agente: una solicitud del usuario, una fila compacta de herramientas y la respuesta del agente, con el contexto y los controles del modelo debajo.",
   "features.agents.caption": "Modo de agente: chat dentro de la ventana, con las mismas herramientas que ofrece el servidor MCP.",
   "accuracy.tierBenchmark": "Referencia de modelo",
-  "accuracy.legendBenchmark": "Comparado con un modelo perceptivo de terceros (phonometry/MoSQITo); la documentación del motor no afirma conformidad, por lo que las discrepancias se registran como hallazgos del modelo.",
+  "accuracy.legendBenchmark": "Comparado con un modelo perceptivo de terceros (phonometry/MoSQITo); loudness indica el modelo seleccionado y sharpness afirma conformidad con DIN 45692, mientras que los demás modelos personalizados no afirman conformidad, por lo que cualquier discrepancia se registra como hallazgo del modelo.",
   "accuracy.summaryBenchmarked": "Referencias de modelo",
   "accuracy.statusBenchmark": "Referencia de modelo"
 }

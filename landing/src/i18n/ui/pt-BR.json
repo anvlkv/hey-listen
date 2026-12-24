@@ -305,7 +305,7 @@
   "features.agents.imgAlt": "A barra de bate-papo integrada do agente: uma solicitação do usuário, uma linha compacta de ferramentas e a resposta do agente, com o contexto e os controles do modelo abaixo.",
   "features.agents.caption": "Modo de agente: converse dentro da janela, utilizando as mesmas ferramentas que o servidor MCP disponibiliza.",
   "accuracy.tierBenchmark": "Referência de modelo",
-  "accuracy.legendBenchmark": "Comparado com um modelo perceptivo de terceiros (phonometry/MoSQITo); a documentação do motor não afirma conformidade, então divergências são registradas como achados de modelo.",
+  "accuracy.legendBenchmark": "Comparado com um modelo perceptivo de terceiros (phonometry/MoSQITo); loudness informa o modelo selecionado e sharpness afirma conformidade com a DIN 45692, enquanto os demais modelos personalizados não afirmam conformidade, então qualquer divergência é registrada como achado de modelo.",
   "accuracy.summaryBenchmarked": "Referências de modelo",
   "accuracy.statusBenchmark": "Referência de modelo"
 }

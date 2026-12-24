@@ -305,7 +305,7 @@
   "features.agents.imgAlt": "組み込みエージェントの「チャットレール」：ユーザーのリクエスト、コンパクトなツールバー、エージェントの回答、その下にコンテキストとモデルコントロールが表示されます。",
   "features.agents.caption": "エージェントモード：ウィンドウ内でのチャット。MCPサーバーが提供するのと同じツールを使用します。",
   "accuracy.tierBenchmark": "モデルベンチマーク",
-  "accuracy.legendBenchmark": "サードパーティの知覚モデル（phonometry/MoSQITo）と比較。エンジンの文書は適合を主張しないため、不一致はモデルの所見として記録されます。",
+  "accuracy.legendBenchmark": "サードパーティの知覚モデル（phonometry/MoSQITo）と比較。loudness は選択したモデルを示し、sharpness は DIN 45692 への適合を主張しますが、その他のカスタムモデルは適合を主張しないため、不一致はモデルの所見として記録されます。",
   "accuracy.summaryBenchmarked": "モデルベンチマーク",
   "accuracy.statusBenchmark": "モデルベンチマーク"
 }

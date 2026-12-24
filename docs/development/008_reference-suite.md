@@ -109,11 +109,14 @@ rather than silently left untested.
   NumPy Parseval STFT band-power integration on standard Bark/ERB scales).
 - **Benchmark** (third-party perceptual models; `referenceKind` =
   `"model-benchmark"` in the golden entry): `loudness`, `specificLoudness`, `sharpness`,
-  `roughness`, `fluctuationStrength`, `tonality`, `masking`. Their `about()` texts
-  explicitly disclaim conformance (ISO 532-2/DIN 45692/ECMA-418-2/Osses/MPEG-style), so
-  the golden compares their numbers against phonometry/MoSQITo/independent models with a
-  predeclared tolerance and records divergence as a structured finding — never relabels a
-  custom model as conformant because a library exists. `tests/test_benchmark.py` mirrors
+  `roughness`, `fluctuationStrength`, `tonality`, `masking`. `loudness` names its selected
+  model (Moore–Glasberg / ISO 532-2 family approximation, or the stationary Zwicker /
+  ISO 532-1 model via the `loudnessModel` option) and `sharpness` claims DIN 45692
+  conformance on the Zwicker pattern (M50.H); the remaining custom models'
+  `about()` texts still disclaim conformance (ECMA-418-2/Osses/MPEG-style), so the golden
+  compares their numbers against phonometry/MoSQITo/independent models with a predeclared
+  tolerance and records divergence as a structured finding — never relabels a custom model
+  as conformant because a library exists. `tests/test_benchmark.py` mirrors
   `test_cross_check.py` and xfails `KNOWN_FINDINGS` keys; `tests/test_perception.py`
   carries the pure-tone/band-sum/calibration/ordering invariants.
 - **Sanity** (custom models; assert invariants, never a number): `harmonicRatio`,
@@ -264,8 +267,10 @@ M50.G.C, F-4 pitch voicing/timestamp convention — resolved in M50.G.D, F-6 mod
 values outside the AM burst and F-7 modulation warm-up at a non-zero window start —
 resolved in M50.G.E, F-5 spectral contrast on the AM burst — resolved in M50.G.F)
 and the remaining ones kept as `xfail` in both the golden and time-grid tests. The
-sharpness (`F-10`) and steady loudness (`F-9`) findings are narrowed model-basis entries,
-not open engine bugs: see the Perception benchmark suite below.
+sharpness (`F-10`) and steady loudness (`F-9`) findings were retired in M50.H by the
+stationary ISO 532-1 Zwicker model and the model-aware reference selection: see the
+Perception benchmark suite below. The one open residual (`F-15`) is the Zwicker
+filterbank's causal onset/ringing on two sharpness edge frames.
 
 ## Conditioning, channel selection and spatial exception (M50.C)
 
@@ -310,11 +315,15 @@ the same set.
 
 Reference mapping. `criticalBands` uses independent NumPy Parseval power integrated over
 Zwicker Bark / Moore-Glasberg ERB edges (the documented partition with the 24/40 cap)
-plus containing-band and band-sum invariants. `loudness` compares phonometry Moore–
-Glasberg (`loudness_moore_glasberg`, ISO 532-2), Zwicker (`loudness_zwicker`, ISO 532-1)
-and MoSQITo `loudness_zwst` on sone/phon; `specificLoudness` integrates phonometry MG
-`specific` (sone/Cam) over the ERB bands; `sharpness` compares phonometry `sharpness_din`
-(DIN 45692) and MoSQITo `sharpness_din_st`; `roughness` compares phonometry
+plus containing-band and band-sum invariants. `loudness` is model-aware (M50.H): the
+analysis's `loudnessModel` option selects the expectation — MG mode (0, default)
+compares every summary against phonometry Moore–Glasberg (`loudness_moore_glasberg`, ISO
+532-2), Zwicker mode (1) compares `meanSone`/`maxSone`/`n5Phon` against phonometry
+`loudness_zwicker` (ISO 532-1) and steady `n5Sone` against MoSQITo `loudness_zwst` — and
+`result.standard` checks the declared standard (`ISO 532-2` / `ISO 532-1`).
+`specificLoudness` integrates phonometry MG `specific` (sone/Cam) over the ERB bands;
+`sharpness` compares phonometry `sharpness_din` (DIN 45692 on the ISO 532-1 Zwicker
+pattern) and MoSQITo `sharpness_din_st`; `roughness` compares phonometry
 `roughness_ecma` (ECMA-418-2) and MoSQITo `roughness_dw` (Daniel–Weber);
 `fluctuationStrength` compares phonometry `fluctuation_strength_ecma` and its Osses
 `fluctuation_strength` (MoSQITo 1.2.1 ships no fluctuation-strength model); `tonality`
@@ -332,8 +341,11 @@ physical reference uses standard RMS dB SPL (`standard_pa` multiplies by
 add 250/500/4/8 kHz tones at equal level, AM tones at 70 Hz (depth 1.0/0.5), 30 Hz, 4 Hz
 and 8 Hz, a 1 kHz+1.2 kHz two-tone masking pair, white and band-limited noise, a harmonic
 mixture, and a tone burst with silence before/after; zero and non-zero windows
-(`0.25–0.75`, `0.5–1.5`, `0.25–1.75`) exercise rebasing. Every fixture records its
-`calibrationDbSpl`, target RMS level and signal parameters in `manifest.json`.
+(`0.25–0.75`, `0.5–1.5`, `0.25–1.75`) exercise rebasing. Zwicker-mode analyses
+(`loudness_zwicker`, `options: { loudnessModel: 1.0 }`) are added to `perception_cal_rms`,
+the four `perception_tone_*` fixtures and `perception_harmonic` so the option is
+exercised in the benchmark suite. Every fixture records its `calibrationDbSpl`, target
+RMS level and signal parameters in `manifest.json`.
 
 Findings. `FINDINGS.md` resolves the perception calibration convention (F-8). The
 engine's calibrated perception paths use the standard RMS convention (digital RMS 1.0 =
@@ -343,24 +355,23 @@ keeps sub-floor leakage, so the 3.01 dB calibration and 1.76 dB Hann amplitude-v
 offsets are gone. Masking's spectrum normalization and masker model (F-13) resolved with
 that fix and the ±2-bin main-lobe prominence (F-14, M50.G.B). `specificLoudness`
 reports the per-ear specific-loudness pattern before binaural inhibition (M50.G.G,
-matching phonometry MG), so the two calibration fixtures now match. The remaining
-findings are F-9 narrowed to the steady `maxSone`/`n5Sone` cross-model benchmark spread
-(the engine's MG model matches MG means/phon; the expected values there are Zwicker /
-MoSQITo and differ from MG beyond the shared 15 % tolerance) and F-10 narrowed to the
-sharpness model basis: the DIN 45692 `g(z)`/`k` weighting is applied to the engine's
-MG specific-loudness pattern while phonometry `sharpness_din` derives from the ISO 532-1
-Zwicker pattern (applying DIN 45692 to phonometry MG gives 0.3032/0.5682/2.4598/5.7487
-vs the golden 0.3697/0.6340/2.8194/6.4631, ratios 0.82–0.90, matching the engine's
-0.2961/0.5590/2.4783/5.8893). M50.G.H resolved F-11 and F-12: the modulation filter in
+matching phonometry MG), so the two calibration fixtures now match. M50.H resolved F-9
+and F-10: the stationary ISO 532-1 Zwicker model (Annex A filterbank) and the
+`loudnessModel` option let each declared model be compared against its own reference,
+and `sharpness` now computes DIN 45692 on the Zwicker `N'(z)` pattern with the derived
+`k = 0.10793808092894165` (the old MG-pattern values 0.2961/0.5590/2.4783/5.8893 gave
+way to 0.3696/0.6314/2.820/6.477 acum; no golden expected value or tolerance was
+changed). M50.G.H resolved F-11 and F-12: the modulation filter in
 `psychoacoustics/modulation` is a single broad band-pass (`Q = 1.25` for roughness,
 `Q = 0.6` for fluctuation strength; `ROUGHNESS_SCALE = 2.382`,
 `FLUCTUATION_SCALE = 0.83`) instead of two cascaded `Q = 2.0`/`Q = 1.0` biquads, which
 brings the 30/70 Hz depth ratio to ≈ 0.47 (ECMA-418-2 `G(f)`: ≈ 0.45), keeps 8 Hz at
 ≈ 0.66 of 4 Hz (ECMA/Osses: ≈ 0.80) and the 1 kHz / 60 dB SPL / 100 % AM references at
-≈ 1 asper / ≈ 0.7–1 vacil. The two remaining findings are narrowed documented
-dispositions (F-9 cross-model steady summaries, F-10 MG-vs-ISO-532-1 sharpness model
-basis), not engine-conformance gaps. Every remaining mismatch stays xfailed with the
-independent expected value; no tolerance was tuned from engine output.
+≈ 1 asper / ≈ 0.7–1 vacil. Every remaining mismatch stays xfailed with the independent
+expected value; no tolerance was tuned from engine output. The only open finding after
+M50.H is `F-15`: two sharpness edge frames (the 8 kHz first frame `min`, and the first
+frame after the `pulse_am_4hz` burst) carry the causal Annex A filterbank's onset/ringing,
+while the stationary references and the STFT burst-support rule assume no filter memory.
 
 ## E2E correctness mirror (M50.E)
 

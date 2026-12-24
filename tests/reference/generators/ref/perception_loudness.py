@@ -103,14 +103,20 @@ def ref_loudness(ctx: Context, entry: dict) -> list[dict]:
     mono = ctx.selected_mono(params)
     calibration = calibration_db_spl(entry)
     pa = standard_pa(mono, calibration)
-    mg = ph_loudness_moore_glasberg(pa, ctx.sr)
-    zwicker = ph_loudness_zwicker(pa, ctx.sr)
-    mosqito = mo_loudness_zwst(pa, ctx.sr)
+    # The engine exposes both stationary models as one `loudnessModel` option
+    # (0 = Moore-Glasberg / ISO 532-2, 1 = Zwicker / ISO 532-1); the declared model is
+    # the expectation, so a mode's summaries are compared against that model's reference.
+    zwicker_mode = float((entry.get("options") or {}).get("loudnessModel", 0.0)) >= 0.5
+    model = (
+        ph_loudness_zwicker(pa, ctx.sr)
+        if zwicker_mode
+        else ph_loudness_moore_glasberg(pa, ctx.sr)
+    )
     _fft, hop = _frame_grid(mono, params)
     checks = [
         sk(
             "meanSone",
-            float(mg.loudness),
+            float(model.loudness),
             atol=LOUDNESS_SONE_ATOL,
             rtol=LOUDNESS_SONE_RTOL,
         ),
@@ -118,24 +124,28 @@ def ref_loudness(ctx: Context, entry: dict) -> list[dict]:
         ck("result.calibrationDbSpl", calibration, atol=1e-6),
         ck("result.sampleRate", ctx.sr),
         ck("result.hopSize", hop),
+        ck("result.standard", "ISO 532-1" if zwicker_mode else "ISO 532-2"),
     ]
     if _is_steady(ctx):
+        # In Zwicker mode `n5Sone` comes from MoSQITo's independent ISO 532-1
+        # implementation; the MG mode uses its own model for every summary.
+        n5_sone = mo_loudness_zwst(pa, ctx.sr) if zwicker_mode else float(model.loudness)
         checks += [
             sk(
                 "maxSone",
-                float(zwicker.loudness),
+                float(model.loudness),
                 atol=LOUDNESS_SONE_ATOL,
                 rtol=LOUDNESS_SONE_RTOL,
             ),
             sk(
                 "n5Sone",
-                float(mosqito),
+                float(n5_sone),
                 atol=LOUDNESS_SONE_ATOL,
                 rtol=LOUDNESS_SONE_RTOL,
             ),
             sk(
                 "n5Phon",
-                float(mg.loudness_level),
+                float(model.loudness_level),
                 atol=LOUDNESS_PHON_ATOL,
                 rtol=LOUDNESS_PHON_RTOL,
             ),

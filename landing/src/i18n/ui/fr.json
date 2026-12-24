@@ -305,7 +305,7 @@
   "features.agents.imgAlt": "La barre de discussion intégrée de l’agent : une demande de l’utilisateur, une barre d’outils compacte et la réponse de l’agent, avec le contexte et les commandes du modèle en dessous.",
   "features.agents.caption": "Mode agent : discutez dans la fenêtre, à l’aide des mêmes outils que ceux mis à disposition par le serveur MCP.",
   "accuracy.tierBenchmark": "Référence de modèle",
-  "accuracy.legendBenchmark": "Comparé à un modèle perceptif tiers (phonometry/MoSQITo) ; la documentation du moteur ne revendique pas la conformité, les écarts sont donc consignés comme constats de modèle.",
+  "accuracy.legendBenchmark": "Comparé à un modèle perceptif tiers (phonometry/MoSQITo) ; loudness nomme le modèle sélectionné et sharpness revendique la conformité DIN 45692, tandis que les autres modèles personnalisés ne revendiquent pas de conformité ; tout écart est donc consigné comme constat de modèle.",
   "accuracy.summaryBenchmarked": "Références de modèle",
   "accuracy.statusBenchmark": "Référence de modèle"
 }

@@ -108,6 +108,24 @@ export async function setToolNumberParam(
   await dismissPopovers();
 }
 
+/** Set a per-tool select param through the analyzer's own params popover. */
+export async function setToolSelectParam(
+  id: string,
+  key: string,
+  optionLabel: string,
+): Promise<void> {
+  const field = `[data-testid="toolparam.${id}.${key}"]`;
+  if ((await count(".pop-panel")) > 0) await dismissPopovers();
+  await click(analyzerParams(id));
+  await waitFor(
+    async () => (await count(`${field} .select-trigger`)) > 0,
+    `the params popover for "${id}" did not show "${key}"`,
+  );
+  await openSelect(`${field} .select-trigger`);
+  await pickOption(optionLabel);
+  await dismissPopovers();
+}
+
 /** Set the calibration model option through the toolbar popover's Model params. */
 export async function setCalibrationDbSpl(value: number | string): Promise<void> {
   await openSharedParams();

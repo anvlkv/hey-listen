@@ -305,7 +305,7 @@
   "features.agents.imgAlt": "Die integrierte Chat-Leiste des Agenten: eine Benutzeranfrage, eine kompakte Werkzeugleiste und die Antwort des Agenten, darunter der Kontext und die Modellsteuerelemente.",
   "features.agents.caption": "Agent-Modus: Chatten Sie innerhalb des Fensters mit denselben Tools, die der MCP-Server bereitstellt.",
   "accuracy.tierBenchmark": "Modell-Benchmark",
-  "accuracy.legendBenchmark": "Vergleich mit einem Wahrnehmungsmodell eines Drittanbieters (phonometry/MoSQITo); die Dokumentation der Engine beansprucht keine Konformität, daher werden Abweichungen als Modellbefunde festgehalten.",
+  "accuracy.legendBenchmark": "Vergleich mit einem Wahrnehmungsmodell eines Drittanbieters (phonometry/MoSQITo); Loudness nennt das gewählte Modell und Sharpness beansprucht DIN-45692-Konformität, während die übrigen eigenen Modelle keine Konformität beanspruchen; Abweichungen werden daher als Modellbefunde festgehalten.",
   "accuracy.summaryBenchmarked": "Modell-Benchmarks",
   "accuracy.statusBenchmark": "Modell-Benchmark"
 }

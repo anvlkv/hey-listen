@@ -4744,6 +4744,25 @@
           }
         },
         {
+          "id": "loudness_zwicker",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156,
+            "loudnessModel": 1.0
+          }
+        },
+        {
           "id": "loudness_window",
           "tool": "loudness",
           "tier": "benchmark",
@@ -4914,6 +4933,25 @@
           }
         },
         {
+          "id": "loudness_zwicker",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156,
+            "loudnessModel": 1.0
+          }
+        },
+        {
           "id": "sharpness",
           "tool": "sharpness",
           "tier": "benchmark",
@@ -4965,6 +5003,25 @@
           },
           "options": {
             "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "loudness_zwicker",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156,
+            "loudnessModel": 1.0
           }
         },
         {
@@ -5022,6 +5079,25 @@
           }
         },
         {
+          "id": "loudness_zwicker",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156,
+            "loudnessModel": 1.0
+          }
+        },
+        {
           "id": "sharpness",
           "tool": "sharpness",
           "tier": "benchmark",
@@ -5073,6 +5149,25 @@
           },
           "options": {
             "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "loudness_zwicker",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156,
+            "loudnessModel": 1.0
           }
         },
         {
@@ -5640,6 +5735,25 @@
           },
           "options": {
             "calibrationDbSpl": 69.03089904785156
+          }
+        },
+        {
+          "id": "loudness_zwicker",
+          "tool": "loudness",
+          "tier": "benchmark",
+          "params": {
+            "fftSize": 2048,
+            "hop": 0.25,
+            "randomizedOverlap": false,
+            "windowFn": "hann",
+            "channel": null,
+            "resampleTo": null,
+            "freqMinHz": 0.0,
+            "freqMaxHz": 0.0
+          },
+          "options": {
+            "calibrationDbSpl": 69.03089904785156,
+            "loudnessModel": 1.0
           }
         }
       ],

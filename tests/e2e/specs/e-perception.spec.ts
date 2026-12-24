@@ -6,11 +6,11 @@
  * `options.calibrationDbSpl` must match the manifest fixture's value, and the rendered
  * readouts must display the direct engine result (units, percentiles, calibration echo).
  *
- * Open findings F-8 (calibration convention) and F-13 (masking model) mean the golden
- * model values are recorded mismatches, not engine conformance targets: for those cases
- * the E2E asserts the non-finding golden metadata (calibrated, calibrationDbSpl, rate,
- * hop/FFT/frames) and UI-vs-direct parity; the full golden is asserted where the
- * reference suite records no finding (sharpness, roughness, fluctuationStrength, tonality).
+ * M50.H retired F-8/F-13/F-9/F-10: loudness is model-aware (`loudnessModel` 0 = MG,
+ * 1 = Zwicker) and sharpness computes DIN 45692 on the Zwicker pattern. P4 drives the
+ * option through the loudness params popover, asserts the captured request carries
+ * `loudnessModel: 1`, and checks the Zwicker-mode golden (including `result.standard` =
+ * `ISO 532-1`) and the rendered Model readout.
  */
 import { goldenAnalysis, manifestAnalysis, type GoldenCheck } from "../support/golden.ts";
 import { assertGoldenAnalysis, evaluateChecks } from "../support/goldenChecks.ts";
@@ -23,9 +23,11 @@ import {
   captureRunRequest,
   resetSharedParams,
   setCalibrationDbSpl,
+  setToolSelectParam,
   waitForPanelResult,
   waitForReadout,
 } from "../support/analysisUi.ts";
+import { activeLocale, uiString } from "../support/locale.ts";
 import {
   expectReadout,
   finiteValues,
@@ -336,5 +338,52 @@ describe("E6. Perception / calibration through the UI (M50.E)", () => {
     expectReadout(await readoutValue("masking", "Frames"), String(m.frames), "masking Frames");
     expectReadout(await readoutValue("masking", "Rate"), `${m.sampleRate} Hz`, "masking Rate");
     await closeTool("masking");
+  });
+
+  it("P4 — loudnessModel Zwicker reaches run_analysis and matches the Zwicker golden", async () => {
+    const calibration = await prepare("perceptionCalRms", "perception_cal_rms", "loudness_zwicker");
+    // Open the tool with the default Moore–Glasberg model, then pick Zwicker in its params
+    // popover; the debounced re-run is the captured request.
+    await openTool("loudness");
+    await waitForPanelResult("loudness");
+    const locale = await activeLocale();
+    const zwickerLabel = uiString(locale, "analyzers", "params.loudness.loudnessModel.options.1");
+    const request = await captureRunRequest("loudness", () =>
+      setToolSelectParam("loudness", "loudnessModel", zwickerLabel),
+    );
+    expect(request.options.loudnessModel).toBe(1);
+    // Also asserts the request matches the manifest tool/window/params/options.
+    assertCalibrationOption("perception_cal_rms", "loudness_zwicker", request, calibration);
+
+    const loudness = await directRunAnalysis<LoudnessLike>(request);
+    assertGoldenAnalysis(
+      "perception_cal_rms",
+      "loudness_zwicker",
+      loudness as unknown as Record<string, unknown>,
+    );
+    const l = loudness.result;
+    expect(l.standard).toBe("ISO 532-1");
+    expect(l.model).toContain("Zwicker");
+    const expectedModel =
+      [l.model, l.standard && `(${l.standard})`].filter(Boolean).join(" ") || "—";
+    let modelReadout: string | null = null;
+    await browser.waitUntil(
+      async () => {
+        modelReadout = await readoutValue("loudness", "Model");
+        return modelReadout === expectedModel;
+      },
+      {
+        timeout: 30_000,
+        timeoutMsg: "the loudness Model readout did not show Zwicker (ISO 532-1)",
+      },
+    );
+    expectReadout(modelReadout, expectedModel, "loudness Model (Zwicker)");
+    expect(modelReadout).toContain("Zwicker");
+    expect(modelReadout).toContain("ISO 532-1");
+
+    // Restore the tool option to Moore–Glasberg so later tests see the default model.
+    const mgLabel = uiString(locale, "analyzers", "params.loudness.loudnessModel.options.0");
+    await setToolSelectParam("loudness", "loudnessModel", mgLabel);
+    await closeTool("loudness");
   });
 });

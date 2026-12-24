@@ -336,11 +336,11 @@ Single broad modulation band-pass per rate aligns roughness and fluctuation stre
 ### M50.G.I — F-10 disposition + docs and landing ✅
 F-10 narrowed to the MG-vs-ISO-532-1 model basis; findings, design notes and docs updated.
 
-## M50.H — ISO 532-1 Zwicker loudness + DIN 45692 sharpness (planned)
+## M50.H — ISO 532-1 Zwicker loudness + DIN 45692 sharpness ✅
 Add Zwicker as a `LoudnessModel` option and retire F-9/F-10 ([design note](014_zwicker-loudness-sharpness.md)).
 
-### M50.H.A — Stationary Zwicker model (planned)
+### M50.H.A — Stationary Zwicker model ✅
 Port the stationary Zwicker core and Tables A.1–A.9, digit-for-digit vs phonometry.
 
-### M50.H.B — Surface + F-9/F-10 disposition (planned)
+### M50.H.B — Surface + F-9/F-10 disposition ✅
 `LoudnessModel` option, Bark `specificLoudness`, Zwicker sharpness; retire F-9/F-10.

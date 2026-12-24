@@ -305,7 +305,7 @@
   "features.agents.imgAlt": "내장된 상담원의 채팅 레일: 사용자 요청, 간결한 도구 행, 상담원의 답변, 그리고 그 아래에 맥락 및 모델 제어 기능이 표시됩니다.",
   "features.agents.caption": "에이전트 모드: MCP 서버가 제공하는 것과 동일한 도구를 사용하여 창 내에서 채팅합니다.",
   "accuracy.tierBenchmark": "모델 벤치마크",
-  "accuracy.legendBenchmark": "서드파티 지각 모델(phonometry/MoSQITo)과 비교합니다. 엔진 문서는 표준 적합성을 주장하지 않으므로 불일치는 모델 발견 사항으로 기록됩니다.",
+  "accuracy.legendBenchmark": "서드파티 지각 모델(phonometry/MoSQITo)과 비교합니다. loudness는 선택한 모델을 명시하고 sharpness는 DIN 45692 적합성을 주장하지만, 다른 커스텀 모델들은 표준 적합성을 주장하지 않으므로 불일치는 모델 발견 사항으로 기록됩니다.",
   "accuracy.summaryBenchmarked": "모델 벤치마크",
   "accuracy.statusBenchmark": "모델 벤치마크"
 }

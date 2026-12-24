@@ -39,14 +39,19 @@
           "atol": 0.0
         },
         {
+          "path": "result.standard",
+          "value": "ISO 532-2",
+          "atol": 0.0
+        },
+        {
           "summaryKey": "maxSone",
-          "value": 4.063733,
+          "value": 4.141414,
           "atol": 0.25,
           "rtol": 0.15
         },
         {
           "summaryKey": "n5Sone",
-          "value": 4.09,
+          "value": 4.141414,
           "atol": 0.25,
           "rtol": 0.15
         },
