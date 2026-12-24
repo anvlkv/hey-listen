@@ -18,14 +18,10 @@
 //! model option, because DIN 45692 is defined on it.
 
 use super::super::psychoacoustics::scales::bark_to_hz;
-use super::super::support::frame_times;
-use super::super::{
-    AnalysisError, CalibratedSeriesResult, Contribution, SharedParams, ToolOptions,
-};
+use super::super::{AnalysisError, CalibratedSeriesResult, SharedParams, ToolOptions};
 
-use super::gate::gate_values;
+use super::gate::{calibrated_series_with_contribution, ContributionAxis};
 use super::loudness::zwicker_frames;
-use super::shared::series_extents;
 
 /// DIN 45692 clause 5.2 derived normalization constant (clause 6 reference = 1.00 acum).
 const K_ACUM: f64 = 0.10793808092894165;
@@ -72,7 +68,7 @@ fn frame_sharpness(row: &[f64], positions: &[(f64, f64)], out: &mut [f32]) -> Op
 /// model's calibration: at `0` the run is uncalibrated, while a positive value is the RMS
 /// dB SPL of digital full scale (a full-scale sine reads 3.01 dB below it).
 ///
-/// The attached [`Contribution`] grid decomposes the scalar per Bark sample (M36): a cell
+/// The attached contribution grid decomposes the scalar per Bark sample (M36): a cell
 /// is `N'(z_i) · g(z_i) · z_i` — specific loudness × high-frequency weight × Bark
 /// position — in `sone/Bark` terms. One frame's cells therefore **sum to the
 /// numerator**: `S = K_ACUM · Σ_i cell_i / Σ_i N'(z_i)`. The grid is the numerator
@@ -108,32 +104,21 @@ pub(super) fn sharpness(
 
     // Gate on the STFT grid the frames use, so a quiet frame cannot drag the reported
     // min/max.
-    let gate = gate_values(&mut values, mono, params.fft_size(), hop, options);
-    let (min_value, max_value) = series_extents(&values);
-    let times = frame_times(values.len(), hop, sample_rate);
-    Ok(CalibratedSeriesResult {
+    Ok(calibrated_series_with_contribution(
+        mono,
         sample_rate,
-        hop_size: hop,
-        // Filled in by `run_window` — the tool only sees the sliced region.
-        window_start: 0.0,
-        times: times.clone(),
+        params.fft_size(),
+        hop,
+        options,
         values,
-        min_value,
-        max_value,
-        calibrated: calibration > 0.0,
-        calibration_db_spl: calibration,
-        gate,
-        contribution: Some(Contribution {
-            frames: times.len(),
+        ContributionAxis {
             bins: BINS,
-            times,
             bands,
             values: contributions,
-            label: "sharpness weight".to_string(),
-            unit: Some("sone/Bark".to_string()),
-        }),
-        rate_contribution: None,
-    })
+            label: "sharpness weight",
+            unit: Some("sone/Bark"),
+        },
+    ))
 }
 
 #[cfg(test)]

@@ -1,6 +1,33 @@
 import { fmtDb, fmtSone, formatHz } from "../format";
-import type { AnalyzerDef } from "../types";
+import type { AnalyzerDef, ToolParamField } from "../types";
 import { PERCEPTION_MODEL_ANALYZERS } from "./perceptionModels";
+
+/** The loudness model selector shared by `loudness` and `specificLoudness`. */
+const LOUDNESS_MODEL_PARAM: ToolParamField = {
+  key: "loudnessModel",
+  label: "Model",
+  kind: "select",
+  value: 0,
+  options: [
+    { value: 0, label: "Moore–Glasberg (ISO 532-2 family)" },
+    { value: 1, label: "Zwicker (ISO 532-1)" },
+  ],
+  title: "Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).",
+};
+
+/** The perception calibration option shared by the loudness tools. */
+const CALIBRATION_PARAM: ToolParamField = {
+  key: "calibrationDbSpl",
+  label: "Calibration",
+  kind: "number",
+  value: 0,
+  min: 0,
+  max: 140,
+  step: 1,
+  suffix: "dB SPL",
+  title:
+    "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
+};
 
 /** The band-model half of the perception tools (the models live in `perceptionModels`). */
 const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
@@ -79,31 +106,7 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
     ],
     section: "perception",
     view: { kind: "loudness", yLabel: "loudness (sone)", formatY: fmtSone },
-    params: [
-      {
-        key: "loudnessModel",
-        label: "Model",
-        kind: "select",
-        value: 0,
-        options: [
-          { value: 0, label: "Moore–Glasberg (ISO 532-2 family)" },
-          { value: 1, label: "Zwicker (ISO 532-1)" },
-        ],
-        title: "Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).",
-      },
-      {
-        key: "calibrationDbSpl",
-        label: "Calibration",
-        kind: "number",
-        value: 0,
-        min: 0,
-        max: 140,
-        step: 1,
-        suffix: "dB SPL",
-        title:
-          "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
-      },
-    ],
+    params: [LOUDNESS_MODEL_PARAM, CALIBRATION_PARAM],
   },
   {
     id: "specificLoudness",
@@ -162,31 +165,7 @@ const PERCEPTION_BASE_ANALYZERS: AnalyzerDef[] = [
       // leave almost the whole map dark. `log1p` keeps 0 at the bottom of the ramp.
       colorTransform: "log1p",
     },
-    params: [
-      {
-        key: "loudnessModel",
-        label: "Model",
-        kind: "select",
-        value: 0,
-        options: [
-          { value: 0, label: "Moore–Glasberg (ISO 532-2 family)" },
-          { value: 1, label: "Zwicker (ISO 532-1)" },
-        ],
-        title: "Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).",
-      },
-      {
-        key: "calibrationDbSpl",
-        label: "Calibration",
-        kind: "number",
-        value: 0,
-        min: 0,
-        max: 140,
-        step: 1,
-        suffix: "dB SPL",
-        title:
-          "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
-      },
-    ],
+    params: [LOUDNESS_MODEL_PARAM, CALIBRATION_PARAM],
   },
 ];
 
