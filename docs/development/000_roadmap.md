@@ -306,5 +306,32 @@ Golden-loaded UI checks, request assertions, timeline consistency and negative c
 ### M50.F — Docs, findings, landing, CI ✅
 Structured findings F-2…F-14, reference docs, landing accuracy page and CI golden gates.
 
-## M50.G — Resolving F-2 … F-14: fixing the implementation
-Resolve F-2 … F-14 by fixing the engine to match the reference ([design note](013_discrepancies-mitigation_f2--f12.md)).
+## M50.G — Resolving F-2 … F-14: fixing the implementation ✅
+Fixed the deterministic engine bugs (F-8, F-2, F-14, F-3, F-4, F-6, F-7, F-5, F-11, F-12); F-9/F-10 narrowed.
+
+### M50.G.A — F-8 perception calibration ✅
+Standard RMS dB SPL, Parseval power STFT, masking keeps sub-floor leakage.
+
+### M50.G.B — F-2 / F-14 window slice and prominence ✅
+Half-open window slice with source-time re-base; ±2-bin main-lobe prominence.
+
+### M50.G.C — F-3 polyphase resampler ✅
+Polyphase Kaiser(5) FIR equivalent to `scipy.signal.resample_poly`.
+
+### M50.G.D — F-4 pitch voicing and timestamps ✅
+librosa YIN voicing, pYIN observation model, autocorrelation frame-centre times.
+
+### M50.G.E — F-6 / F-7 modulation grid and warm-up ✅
+Integration-window centre times, half-window sound gate, fixed silence pre-roll.
+
+### M50.G.F — F-5 f64 spectral contrast ✅
+Spectral-contrast STFT in f64 so burst-transition valleys are unperturbed.
+
+### M50.G.G — F-9 / F-13 loudness and masking ✅
+Per-ear specific loudness before binaural inhibition; masking fixed by F-8 + F-14; F-9 narrowed.
+
+### M50.G.H — F-11 / F-12 modulation rate response ✅
+Single broad modulation band-pass per rate aligns roughness and fluctuation strength.
+
+### M50.G.I — F-10 disposition + docs and landing ✅
+F-10 narrowed to the MG-vs-ISO-532-1 model basis; findings, design notes and docs updated.

@@ -263,7 +263,9 @@ slice/`windowStart` — resolved in M50.G.B, F-3 resampler vs `resample_poly` �
 M50.G.C, F-4 pitch voicing/timestamp convention — resolved in M50.G.D, F-6 modulation
 values outside the AM burst and F-7 modulation warm-up at a non-zero window start —
 resolved in M50.G.E, F-5 spectral contrast on the AM burst — resolved in M50.G.F)
-and the remaining ones kept as `xfail` in both the golden and time-grid tests.
+and the remaining ones kept as `xfail` in both the golden and time-grid tests. The
+sharpness (`F-10`) and steady loudness (`F-9`) findings are narrowed model-basis entries,
+not open engine bugs: see the Perception benchmark suite below.
 
 ## Conditioning, channel selection and spatial exception (M50.C)
 
@@ -344,15 +346,21 @@ reports the per-ear specific-loudness pattern before binaural inhibition (M50.G.
 matching phonometry MG), so the two calibration fixtures now match. The remaining
 findings are F-9 narrowed to the steady `maxSone`/`n5Sone` cross-model benchmark spread
 (the engine's MG model matches MG means/phon; the expected values there are Zwicker /
-MoSQITo and differ from MG beyond the shared 15 % tolerance) and sharpness custom
-weighting (F-10). M50.G.H resolved F-11 and F-12: the modulation filter in
+MoSQITo and differ from MG beyond the shared 15 % tolerance) and F-10 narrowed to the
+sharpness model basis: the DIN 45692 `g(z)`/`k` weighting is applied to the engine's
+MG specific-loudness pattern while phonometry `sharpness_din` derives from the ISO 532-1
+Zwicker pattern (applying DIN 45692 to phonometry MG gives 0.3032/0.5682/2.4598/5.7487
+vs the golden 0.3697/0.6340/2.8194/6.4631, ratios 0.82–0.90, matching the engine's
+0.2961/0.5590/2.4783/5.8893). M50.G.H resolved F-11 and F-12: the modulation filter in
 `psychoacoustics/modulation` is a single broad band-pass (`Q = 1.25` for roughness,
 `Q = 0.6` for fluctuation strength; `ROUGHNESS_SCALE = 2.382`,
 `FLUCTUATION_SCALE = 0.83`) instead of two cascaded `Q = 2.0`/`Q = 1.0` biquads, which
 brings the 30/70 Hz depth ratio to ≈ 0.47 (ECMA-418-2 `G(f)`: ≈ 0.45), keeps 8 Hz at
 ≈ 0.66 of 4 Hz (ECMA/Osses: ≈ 0.80) and the 1 kHz / 60 dB SPL / 100 % AM references at
-≈ 1 asper / ≈ 0.7–1 vacil. Every remaining mismatch stays xfailed with the independent
-expected value; no tolerance was tuned from engine output.
+≈ 1 asper / ≈ 0.7–1 vacil. The two remaining findings are narrowed documented
+dispositions (F-9 cross-model steady summaries, F-10 MG-vs-ISO-532-1 sharpness model
+basis), not engine-conformance gaps. Every remaining mismatch stays xfailed with the
+independent expected value; no tolerance was tuned from engine output.
 
 ## E2E correctness mirror (M50.E)
 

@@ -70,7 +70,14 @@ _register("F-9", "perception_tone_250", ["loudness"])
 _register("F-9", "perception_tone_8k", ["loudness"])
 _register("F-9", "perception_harmonic", ["loudness"])
 
-# F-10: sharpness custom Bark weighting / k diverges from DIN 45692 at 250/500/4k/8k Hz.
+# F-10: narrowed to the sharpness model basis. The DIN 45692 g(z)/k weighting in
+# `tools/sharpness.rs` is applied to the engine's own Moore-Glasberg specific-loudness
+# pattern, while phonometry's `sharpness_din` derives from the ISO 532-1 Zwicker
+# stationary pattern. Applying DIN 45692 to phonometry's MG pattern gives
+# 0.3032/0.5682/2.4598/5.7487 acum for tone_250/500/4k/8k vs the golden (Zwicker)
+# 0.3697/0.6340/2.8194/6.4631 (ratios 0.82-0.90), matching the engine's
+# 0.2961/0.5590/2.4783/5.8893; the weighting is consistent, the specific-loudness model
+# differs. Resolving it needs an ISO 532-1 Zwicker stationary loudness implementation.
 for _fixture_name in (
     "perception_tone_250",
     "perception_tone_500",

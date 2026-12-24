@@ -19,21 +19,23 @@ the landing Accuracy page only lists open findings.
 | Expected | 250 Hz `maxSone` 3.429 (Zwicker), 8 kHz `maxSone` 3.371 (Zwicker), harmonic `n5Sone` 4.887 (MoSQITo Zwicker) |
 | Actual | 250 Hz 2.534, 8 kHz 2.043, harmonic 5.789 — the engine's MG values (phonometry MG gives 2.401 / 2.034 / 5.635, which the engine matches) |
 | Predeclared tolerance | sone atol 0.25 / rtol 15 % |
-| Suspected area | Documented cross-model spread, not an engine-conformance gap: the engine has one stationary Moore–Glasberg (ISO 532-2 family) model. phonometry's MG and Zwicker disagree beyond the shared tolerance at these frequencies (tone_250 2.401 vs 3.429 = 43 %, tone_8k 2.034 vs 3.371 = 66 %, harmonic MG 5.635 vs MoSQITo 4.887 = 13 %, over the 0.25 atol / 15 % budget), so one model cannot satisfy both. Pending a decision whether to add an ISO 532-1 Zwicker model. |
+| Disposition | Documented cross-model spread, not an engine-conformance gap: the engine has one stationary Moore–Glasberg (ISO 532-2 family) model. phonometry's MG and Zwicker disagree beyond the shared tolerance at these frequencies (tone_250 2.401 vs 3.429 = 43 %, tone_8k 2.034 vs 3.371 = 66 %, harmonic MG 5.635 vs MoSQITo 4.887 = 13 %, over the 0.25 atol / 15 % budget), so one model cannot satisfy both. Deferred: decide whether to compare steady `maxSone`/`n5Sone` against the engine's declared MG model (or add an ISO 532-1 Zwicker model). |
 
 The loudness means/phon (`meanSone`/`n5Phon`) and the per-ear `specificLoudness` distribution now match phonometry MG on every fixture: in M50.G.G `psychoacoustics/loudness.rs::analyze_frame` reports `FrameLoudness::specific` as the one-ear pattern before binaural inhibition (ISO 532-2 convention, matching phonometry's `specific` docstring), with `sone`/`phon` keeping the two-ear total, so `specificLoudness` on `perception_cal_documented`/`perception_cal_rms` matches (band 3694 = 0.826 sone/Cam, band 3693 = 0.442 / 0.519 vs 0.445 / 0.524). Only the three steady cross-model checks above remain xfailed.
 
-### F-10 — Sharpness custom weighting diverges from DIN 45692 across frequency
+### F-10 — Sharpness differs from DIN 45692 goldens by the specific-loudness model basis (narrowed)
 
 | | |
 | --- | --- |
 | Analyzer | `sharpness` |
 | Fixture & window | `perception_tone_250`, `_500`, `_4k`, `_8k` full window |
-| Reference library + version | phonometry 4.1.0 `sharpness_din` (DIN 45692); MoSQITo 1.2.1 `sharpness_din_st` |
-| Expected | 250 Hz 0.3697, 500 Hz 0.6340, 4 kHz 2.819, 8 kHz 6.463 acum |
-| Actual | 250 Hz 0.3042, 500 Hz 0.5719, 4 kHz 2.631, 8 kHz 6.041 acum (1 kHz calibration fixture passes near 1 acum) |
+| Reference library + version | phonometry 4.1.0 `sharpness_din` (DIN 45692, on its ISO 532-1 Zwicker stationary pattern); MoSQITo 1.2.1 `sharpness_din_st` |
+| Expected | 250 Hz 0.3697, 500 Hz 0.6340, 4 kHz 2.819, 8 kHz 6.463 acum — DIN 45692 applied to the Zwicker (ISO 532-1) specific-loudness pattern |
+| Actual | 250 Hz 0.2961, 500 Hz 0.5590, 4 kHz 2.4783, 8 kHz 5.8893 acum — DIN 45692 applied to the engine's Moore–Glasberg pattern (1 kHz calibration fixture passes near 1 acum) |
 | Predeclared tolerance | atol 0.05 acum / rtol 5 % |
-| Suspected area | `tools/sharpness.rs`: `K_ACUM = 0.11`, Bark weighting `g(z)` with knee 15.8 Bark and the engine's own specific-loudness distribution; the `about()` text disclaims DIN 45692 conformance |
+| Disposition | Documented model-basis difference, not a weighting error: the residual is the underlying specific-loudness model (the engine's Moore–Glasberg pattern vs the ISO 532-1 Zwicker pattern phonometry's `sharpness_din` derives from), not the DIN 45692 `g(z)`/`k` weighting. Resolving it needs an ISO 532-1 Zwicker stationary loudness implementation in the engine (follow-up milestone); the engine's `about()` already disclaims DIN 45692 conformance. |
+
+The evidence: applying the same DIN 45692 `g(z)`/`k = 0.11` moment to phonometry's *Moore–Glasberg* specific pattern gives 0.3032 / 0.5682 / 2.4598 / 5.7487 acum for tone_250/500/4k/8k, against the golden (Zwicker) 0.3697 / 0.6340 / 2.8194 / 6.4631 — ratios 0.82 / 0.90 / 0.87 / 0.89, which match the engine's 0.2961 / 0.5590 / 2.4783 / 5.8893. The weighting/k implementation is therefore consistent with DIN 45692 applied to Moore–Glasberg; only the specific-loudness model differs.
 
 ## Resolved
 
