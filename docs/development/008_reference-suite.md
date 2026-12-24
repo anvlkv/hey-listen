@@ -344,10 +344,15 @@ reports the per-ear specific-loudness pattern before binaural inhibition (M50.G.
 matching phonometry MG), so the two calibration fixtures now match. The remaining
 findings are F-9 narrowed to the steady `maxSone`/`n5Sone` cross-model benchmark spread
 (the engine's MG model matches MG means/phon; the expected values there are Zwicker /
-MoSQITo and differ from MG beyond the shared 15 % tolerance), sharpness custom weighting
-(F-10), roughness rate/depth response (F-11) and fluctuation-strength rate/window
-response (F-12). Every remaining mismatch stays xfailed with the independent expected
-value; no tolerance was tuned from engine output.
+MoSQITo and differ from MG beyond the shared 15 % tolerance) and sharpness custom
+weighting (F-10). M50.G.H resolved F-11 and F-12: the modulation filter in
+`psychoacoustics/modulation` is a single broad band-pass (`Q = 1.25` for roughness,
+`Q = 0.6` for fluctuation strength; `ROUGHNESS_SCALE = 2.382`,
+`FLUCTUATION_SCALE = 0.83`) instead of two cascaded `Q = 2.0`/`Q = 1.0` biquads, which
+brings the 30/70 Hz depth ratio to ≈ 0.47 (ECMA-418-2 `G(f)`: ≈ 0.45), keeps 8 Hz at
+≈ 0.66 of 4 Hz (ECMA/Osses: ≈ 0.80) and the 1 kHz / 60 dB SPL / 100 % AM references at
+≈ 1 asper / ≈ 0.7–1 vacil. Every remaining mismatch stays xfailed with the independent
+expected value; no tolerance was tuned from engine output.
 
 ## E2E correctness mirror (M50.E)
 

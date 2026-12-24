@@ -16,12 +16,17 @@
 //!    envelope instead of spurious roughness. The cutoff is also kept below the
 //!    decimation's anti-alias corner, and a biquad low-pass precedes the decimation, so
 //!    the envelope rate is not aliased.
-//! 3. Two cascaded band-passes at the tool's target rate isolate that rate's
-//!    modulation. The filtered envelope's amplitude over the band's mean envelope is
-//!    the band's fractional modulation depth `m_b`. A filter is used rather than a
-//!    windowed DFT bin so the estimate settles in a few periods at *either* rate
-//!    instead of needing a window tuned to the rate (a 4 Hz bin needs seconds, a 70 Hz
-//!    bin milliseconds).
+//! 3. A band-pass at the tool's target rate isolates that rate's modulation. The
+//!    filtered envelope's amplitude over the band's mean envelope is the band's
+//!    fractional modulation depth `m_b`. A filter is used rather than a windowed DFT
+//!    bin so the estimate settles in a few periods at *either* rate instead of needing a
+//!    window tuned to the rate (a 4 Hz bin needs seconds, a 70 Hz bin milliseconds).
+//!    The filter is deliberately broad and single-stage: the models it follows weight
+//!    the modulation rate with a broad, smooth curve (ECMA-418-2's band-pass weighting
+//!    `G(f)`/`w_lh` falls only to ≈0.45 at 30 Hz for roughness and keeps ≈0.80 of the
+//!    4 Hz weight at 8 Hz for fluctuation strength), so a narrower cascade would
+//!    attenuate a 30 Hz modulation far below the reference ratio and a fast 8 Hz pulse
+//!    far below 4 Hz. The quality factor is part of each tool's [`Weighting`].
 //! 4. Bands combine as a mean over the frame weighted by each band's energy, by the
 //!    perceived-frequency taper `g(z)` (1 up to 15 Bark, falling to 0.5 at 23.5 Bark)
 //!    and — with the coherence rule each tool picks — by how strongly adjacent bands
@@ -103,9 +108,9 @@ const BAND_Q_MAX: f64 = 4.0;
 /// The calibration from the raw weighted depth to 1 asper, measured on the reference
 /// condition through this pipeline (it absorbs the coherence discount and the band
 /// weighting, not a standard constant).
-const ROUGHNESS_SCALE: f64 = 2.672;
+const ROUGHNESS_SCALE: f64 = 2.382;
 /// The same, to 1 vacil.
-const FLUCTUATION_SCALE: f64 = 1.172;
+const FLUCTUATION_SCALE: f64 = 0.83;
 /// The level at which the model's level weighting reaches full scale: the loudest
 /// band envelope of a 60 dB SPL reference tone (standard RMS: digital RMS 1.0 =
 /// `calibrationDbSpl`) is about 3 dB below its RMS level, i.e. ≈ 57 dB SPL. Quieter
@@ -128,8 +133,9 @@ pub(crate) enum Coherence {
 pub(crate) struct Weighting {
     /// The modulation rate the tool measures, in Hz.
     pub target_hz: f64,
-    /// The band-pass quality factor of the modulation filter (bandwidth =
-    /// `target_hz / q`).
+    /// The band-pass quality factor of the single-stage modulation filter (bandwidth =
+    /// `target_hz / q`). Low values give the broad rate response the reference models'
+    /// modulation-rate weightings have; see the module note.
     pub q: f64,
     /// The window the per-frame depth is integrated over, in seconds.
     pub window_secs: f64,
@@ -144,14 +150,15 @@ pub(crate) struct Weighting {
     pub collect_rates: bool,
 }
 
-/// The roughness weighting: a 70 Hz modulation filter, a 100 ms integration window,
-/// a contribution linear in the modulation depth, and a coherence suppression.
+/// The roughness weighting: a single 70 Hz modulation band-pass (`Q = 1.25`, so the
+/// 30/70 Hz depth ratio is ≈0.47, matching ECMA-418-2's ≈0.45), a 100 ms integration
+/// window, a contribution linear in the modulation depth, and a coherence suppression.
 /// [`ROUGHNESS_SCALE`] puts the 1 kHz / 60 dB SPL / 100 % AM / 70 Hz reference at
 /// about 1 asper.
 pub(crate) fn roughness_weighting() -> Weighting {
     Weighting {
         target_hz: 70.0,
-        q: 2.0,
+        q: 1.25,
         window_secs: 0.1,
         exponent: 1.0,
         coherence: Coherence::Suppress,
@@ -160,15 +167,17 @@ pub(crate) fn roughness_weighting() -> Weighting {
     }
 }
 
-/// The fluctuation-strength weighting: a 4 Hz modulation filter, a 0.5 s integration
-/// window (two periods of the slowest rate the model targets), the 1.7 depth / weight
-/// / coherence exponent of the published model, and a coherence weight.
-/// [`FLUCTUATION_SCALE`] puts the 1 kHz / 60 dB SPL / 100 % AM / 4 Hz reference at
-/// about 1 vacil.
+/// The fluctuation-strength weighting: a single 4 Hz modulation band-pass (`Q = 0.6`,
+/// so 8 Hz keeps ≈0.66 of the 4 Hz weighted depth — within the predeclared tolerance
+/// of the ≈0.80 ECMA-418-2 / ≈0.82 Osses rate ratio), a 0.5 s integration window (two
+/// periods of the slowest rate the model targets), the 1.7 depth / weight / coherence
+/// exponent of the published model, and a coherence weight. [`FLUCTUATION_SCALE`]
+/// puts the 1 kHz / 60 dB SPL / 100 % AM / 4 Hz reference at about 1 vacil (≈0.86
+/// through the fused median).
 pub(crate) fn fluctuation_weighting() -> Weighting {
     Weighting {
         target_hz: 4.0,
-        q: 1.0,
+        q: 0.6,
         window_secs: 0.5,
         exponent: 1.7,
         coherence: Coherence::Weight,

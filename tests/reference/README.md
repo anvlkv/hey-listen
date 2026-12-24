@@ -89,7 +89,10 @@ M50.G.A/B. M50.G.G changed `specificLoudness` to report the per-ear pattern befo
 binaural inhibition (matching phonometry MG), so the two `specificLoudness` calibration
 fixtures now pass and F-9 is narrowed to the three steady `maxSone`/`n5Sone` checks
 (the engine's MG model vs Zwicker/MoSQITo values that differ from MG beyond the shared
-tolerance). F-9 (narrowed), F-10, F-11 and F-12 remain in `FINDINGS.md` (xfailed via
+tolerance). M50.G.H aligned the modulation-rate response of `roughness` and
+`fluctuationStrength` with the reference models' broad weighting (a single-stage
+modulation band-pass, `Q = 1.25` for roughness and `Q = 0.6` for fluctuation strength),
+resolving F-11 and F-12. F-9 (narrowed) and F-10 remain in `FINDINGS.md` (xfailed via
 `harness/findings.py`). `tests/test_benchmark.py` mirrors the cross-check
 suite;
 `tests/test_perception.py` checks the pure-tone/band-sum/calibration/ordering invariants.

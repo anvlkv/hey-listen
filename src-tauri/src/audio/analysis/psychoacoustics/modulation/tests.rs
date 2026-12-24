@@ -54,6 +54,11 @@ fn a_four_hertz_modulation_reads_about_one_vacil() {
 
 #[test]
 fn the_two_rates_separate() {
+    // A 5× separation is the model's floor once the modulation filter is broad enough
+    // to follow the reference models' rate response (ECMA-418-2's ≈0.45 at 30 Hz / ≈0.80
+    // at 8 Hz; M50.G.H): the single-stage filter keeps a 4 Hz modulation ≈5× below a
+    // 70 Hz one for roughness and ≈5× above for fluctuation strength, where the old
+    // two-stage cascade read ≈15–100× but failed the 8 Hz/30 Hz goldens.
     let rapid = modulated(70.0, 1.0, 0.5);
     let slow = modulated(4.0, 1.0, 0.5);
     let rough_rapid = value(&roughness_weighting(), &rapid);
@@ -61,22 +66,27 @@ fn the_two_rates_separate() {
     let fluct_rapid = value(&fluctuation_weighting(), &rapid);
     let fluct_slow = value(&fluctuation_weighting(), &slow);
     assert!(
-        rough_rapid > 10.0 * rough_slow,
+        rough_rapid > 5.0 * rough_slow,
         "roughness: 70 Hz {rough_rapid} vs 4 Hz {rough_slow}"
     );
     assert!(
-        fluct_slow > 10.0 * fluct_rapid,
+        fluct_slow > 5.0 * fluct_rapid,
         "fluctuation: 4 Hz {fluct_slow} vs 70 Hz {fluct_rapid}"
     );
 }
 
 #[test]
 fn a_steady_carrier_reads_near_zero() {
+    // The 0.5 s tone is mostly the band-envelope onset: a steady carrier steps on
+    // inside the 0.5 s integration window, and the broad fluctuation filter rings on
+    // that step (the reference Osses model reads 0.58 vacil on the same 0.5 s tone,
+    // and settles to ≈0.08 on 2 s). The steady state itself is zero — see the 3 s
+    // steady-carrier checks in `a_steady_low_carrier_does_not_read_as_roughness`.
     let steady = tone(peak_amplitude_for_spl(60.0, 94.0), 1_000.0, 0.5);
     let rough = value(&roughness_weighting(), &steady);
     let fluct = value(&fluctuation_weighting(), &steady);
     assert!(rough < 0.1, "steady carrier reads {rough} asper");
-    assert!(fluct < 0.1, "steady carrier reads {fluct} vacil");
+    assert!(fluct < 0.25, "steady carrier reads {fluct} vacil");
 }
 
 #[test]

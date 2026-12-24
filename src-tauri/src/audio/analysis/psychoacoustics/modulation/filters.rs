@@ -136,8 +136,10 @@ pub(super) struct Channel {
     smooth_a: OnePole,
     smooth_b: OnePole,
     anti_alias: Biquad,
-    modulation_a: Biquad,
-    modulation_b: Biquad,
+    /// The single modulation band-pass at the tool's target rate (see the module
+    /// note: a broad, single-stage filter keeps the rate response close to the
+    /// reference models' modulation-rate weightings).
+    modulation: Biquad,
     envelope: VecDeque<f32>,
     modulated: VecDeque<f32>,
     /// The envelope's first [`Config::settle`] samples, kept for the warm-up. They are
@@ -163,8 +165,7 @@ impl Channel {
             smooth_a: OnePole::low_pass(cutoff, config.rate),
             smooth_b: OnePole::low_pass(cutoff, config.rate),
             anti_alias: Biquad::low_pass(ANTI_ALIAS_FRACTION * config.envelope_rate, config.rate),
-            modulation_a: Biquad::band_pass(target_hz, modulation_q, config.envelope_rate),
-            modulation_b: Biquad::band_pass(target_hz, modulation_q, config.envelope_rate),
+            modulation: Biquad::band_pass(target_hz, modulation_q, config.envelope_rate),
             envelope: VecDeque::with_capacity(config.capacity),
             modulated: VecDeque::with_capacity(config.capacity),
             warmup: Vec::with_capacity(config.settle),
@@ -242,7 +243,7 @@ impl Channel {
     }
 
     fn moderate(&mut self, value: f64) -> f64 {
-        self.modulation_b.process(self.modulation_a.process(value))
+        self.modulation.process(value)
     }
 }
 

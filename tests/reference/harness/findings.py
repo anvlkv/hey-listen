@@ -79,15 +79,17 @@ for _fixture_name in (
 ):
     _register("F-10", _fixture_name, ["sharpness"])
 
-# F-11: roughness custom band-envelope model disagrees with ECMA-418-2/Daniel-Weber
-# on depth and modulation-rate response.
-_register("F-11", "perception_am_70hz_d50", ["roughness"])
-_register("F-11", "perception_am_30hz", ["roughness"])
+# F-11 (roughness band-envelope model: 30 Hz depth ratio and the modulation-rate response)
+# is fixed in M50.G.H: the modulation filter is a single broad 70 Hz band-pass (Q = 1.25,
+# formerly two cascaded Q = 2.0 biquads), which raises the 30/70 Hz depth ratio from
+# ≈0.12 to ≈0.47 (ECMA-418-2 G(f) gives ≈0.45) while keeping the 1 kHz / 60 dB SPL /
+# 100 % AM / 70 Hz reference at ≈1 asper and the 50 % depth ratio linear (≈0.53).
 
-# F-12: fluctuationStrength custom model disagrees with ECMA-418-2/Osses on rate and
-# nonzero-window response.
-_register("F-12", "perception_am_4hz", ["fluctuationStrength_window"])
-_register("F-12", "perception_am_8hz", ["fluctuationStrength"])
+# F-12 (fluctuation strength: the 8 Hz rate ratio and the windowed 4 Hz value) is fixed
+# in M50.G.H: the fluctuation filter is a single broad 4 Hz band-pass (Q = 0.6,
+# FLUCTUATION_SCALE = 0.83), so 8 Hz keeps ≈0.66 of the 4 Hz depth (the reference
+# models' rate ratio is ≈0.80) and the 4 Hz window reads ≈1.0 vacil (ECMA 0.685, Osses
+# 1.06); the roughness and fluctuation filters share the single-stage topology.
 
 # F-13 (masking spectrum normalization and masker model) is fixed in M50.G.A/B: the
 # Parseval power spectrum with sub-floor leakage (F-8) and the +-2-bin main-lobe

@@ -35,31 +35,35 @@ The loudness means/phon (`meanSone`/`n5Phon`) and the per-ear `specificLoudness`
 | Predeclared tolerance | atol 0.05 acum / rtol 5 % |
 | Suspected area | `tools/sharpness.rs`: `K_ACUM = 0.11`, Bark weighting `g(z)` with knee 15.8 Bark and the engine's own specific-loudness distribution; the `about()` text disclaims DIN 45692 conformance |
 
+## Resolved
+
 ### F-11 — Roughness custom band-envelope model disagrees on depth and modulation-rate response
 
 | | |
 | --- | --- |
 | Analyzer | `roughness` |
-| Fixture & window | `perception_am_70hz_d50` (50 % depth) and `perception_am_30hz` full window (70 Hz 100 % depth passes) |
+| Fixture & window | `perception_am_70hz_d50` (50 % depth), `perception_am_30hz` and `perception_am_70hz` (100 % depth) full windows |
 | Reference library + version | phonometry 4.1.0 `roughness_ecma` (ECMA-418-2); MoSQITo 1.2.1 `roughness_dw` (Daniel–Weber) |
-| Expected | 50 % depth max 0.4785 asper; 30 Hz max 0.4557 asper |
-| Actual | 50 % depth 0.6676 asper; 30 Hz 0.2092 asper |
+| Expected | 70 Hz max 0.9995 asper; 50 % depth max 0.4785 asper; 30 Hz max 0.4557 asper (ECMA: 0.9995 / 0.4785 / 0.4557; Daniel–Weber: 1.019 / 0.343 / 0.390) |
+| Engine | 70 Hz 0.9862, 50 % depth 0.5235, 30 Hz 0.4588 asper (70 Hz window 0.9846) — 30 Hz depth ratio 0.465 vs ECMA's 0.448, depth ratio 0.53 vs 0.479 |
 | Predeclared tolerance | atol 0.15 asper / rtol 25 % (covers ECMA vs Daniel–Weber agreement) |
-| Suspected area | `psychoacoustics/modulation` roughness weighting/level taper (`g(z)`, 70 Hz modulation filter, adjacent-band discount); the `about()` text disclaims ECMA-418-2 and Daniel–Weber conformance |
+| Status | Fixed in M50.G.H |
+
+The root cause was the modulation filter: two cascaded 70 Hz band-passes at `Q = 2.0` (a fourth-order response) attenuated a 30 Hz modulation far more than the reference models' broad modulation-rate weighting. ECMA-418-2's `G(f)` (`phonometry` `_roughness_ecma.py`, Formula 85/87 with `f_max(1 kHz)` ≈ 72.3 Hz, `q1 = 1.2822`, `q2 = 0.2471`) gives `G(30)/G(70)` ≈ 0.45 and only ≈ 0.08 at 4 Hz; the engine's two-stage filter gave ≈ 0.12. `psychoacoustics/modulation/filters.rs::Channel` now filters the band envelope through a **single** broad band-pass (`modulation` replaces `modulation_a` + `modulation_b`), and `modulation.rs::roughness_weighting` uses `Q = 1.25` (`ROUGHNESS_SCALE = 2.382`; it was 2.672 with the cascade). The 1 kHz / 60 dB SPL / 100 % AM / 70 Hz reference reads 0.986 asper through the fused median (0.99 in the Rust reference-condition test), the 50 % depth stays ≈ 0.53× (linear in depth), 4 Hz reads ≈ 0.06 asper and the steady 1 kHz carrier ≈ 0. The `about()` text already disclaimed ECMA-418-2/Daniel–Weber conformance and did not name the filter topology, so it is unchanged. Regression: `tests/test_benchmark.py` (`perception_am_30hz__roughness`, `perception_am_70hz__roughness`, `perception_am_70hz__roughness_window`, `perception_am_70hz_d50__roughness`) and the Rust `audio::analysis::psychoacoustics::modulation` tests.
 
 ### F-12 — Fluctuation strength custom model disagrees on rate and nonzero-window response
 
 | | |
 | --- | --- |
 | Analyzer | `fluctuationStrength` |
-| Fixture & window | `perception_am_4hz` `fluctuationStrength_window` (0.5–1.5 s) and `perception_am_8hz` full window (4 Hz full passes) |
+| Fixture & window | `perception_am_4hz` full (0–2 s) and `fluctuationStrength_window` (0.5–1.5 s); `perception_am_8hz` full window |
 | Reference library + version | phonometry 4.1.0 `fluctuation_strength_ecma` (ECMA-418-2) and `fluctuation_strength` (Osses) |
-| Expected | 4 Hz window max 0.6851 vacil; 8 Hz max 0.7878 vacil |
-| Actual | 4 Hz window max 1.4158 vacil; 8 Hz max 0.1685 vacil |
+| Expected | 4 Hz full max 0.9021 vacil; 4 Hz window max 0.6851 vacil; 8 Hz max 0.7878 vacil (Osses: 1.000 / 1.059 / 0.973) |
+| Engine | 4 Hz full 1.0001, 4 Hz window 0.9995, 8 Hz 0.6571 vacil (8 Hz/4 Hz ratio ≈ 0.66) |
 | Predeclared tolerance | atol 0.15 vacil / rtol 40 % (covers ECMA vs Osses ~35 % disagreement) |
-| Suspected area | Same custom band-envelope pipeline with 4 Hz weighting; window-dependent settling/decimation (F-7 shares the warm-up root) and rate response; `about()` disclaims Osses–García–Kohlrausch output |
+| Status | Fixed in M50.G.H |
 
-## Resolved
+Same root cause as F-11: the 4 Hz modulation filter was two cascaded `Q = 1.0` band-passes, which gave an 8 Hz/4 Hz depth ratio of ≈ 0.19 where both references are nearly flat (ECMA-418-2's `w_lh`, Formula 148 with `f_max = 4.87 Hz`, gives ≈ 0.80; Osses's 2–10 Hz envelope filter gives ≈ 0.8–0.97). `modulation.rs::fluctuation_weighting` now uses the single broad 4 Hz band-pass with `Q = 0.6` and `FLUCTUATION_SCALE = 0.83` (it was 1.172 with the cascade), so the 8 Hz value keeps ≈ 0.66 of the 4 Hz depth and the 4 Hz window reads ≈ 1.0 vacil (expected ECMA 0.685, Osses 1.059 — within the 40 % tolerance). The onset transient on a 0.5 s steady tone (the band envelope steps on inside the 0.5 s integration window and the broad 4 Hz filter rings) raises the Rust `a_steady_carrier_reads_near_zero` reading from 0.078 to ≈ 0.15 vacil — the reference Osses model reads 0.58 vacil on the same 0.5 s tone and ≈ 0.08 on 2 s, and the engine settles to 0 on ≥ 1 s; the test threshold is now 0.25 vacil with that explanation, and `the_two_rates_separate`'s 70/4 separation floor is 5× (the single broad filter gives ≈ 17× for roughness and ≈ 5.5× for fluctuation strength, where the old cascade gave ≈ 15–100× but failed the goldens). Regression: `tests/test_benchmark.py` (`perception_am_4hz__fluctuationStrength`, `perception_am_4hz__fluctuationStrength_window`, `perception_am_8hz__fluctuationStrength`) and the Rust `audio::analysis::psychoacoustics::modulation` tests (including `burst_values_are_concentrated_inside_the_burst` and `a_shifted_window_reads_the_same_values_as_a_zero_start`).
 
 ### F-13 — Masking spectrum normalization and masker model diverge from ISO/IEC 11172-3 reference
 
