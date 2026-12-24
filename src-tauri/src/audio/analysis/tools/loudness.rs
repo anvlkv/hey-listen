@@ -4,7 +4,9 @@
 use super::super::psychoacoustics::bands::critical_band_edges;
 use super::super::psychoacoustics::loudness::{analyze_frame, band_mean, FrameLoudness};
 use super::super::psychoacoustics::scales::{bark_to_hz, cam, Scale};
-use super::super::psychoacoustics::zwicker::{from_band_levels, BandFilterbank, ZwickerLoudness};
+use super::super::psychoacoustics::zwicker::{
+    from_band_levels, silence, BandFilterbank, ZwickerLoudness,
+};
 use super::super::psychoacoustics::LoudnessModel;
 use super::super::support::{db_or_floor, frame_times};
 use super::super::{AnalysisError, LoudnessResult, MatrixResult, SharedParams, ToolOptions};
@@ -105,8 +107,28 @@ pub(super) fn zwicker_frames(
         }
     };
     let frame_len = scale(fft);
+    // A frame whose own raw samples are digital silence reads zero loudness: the causal
+    // Annex A filterbank otherwise carries the previous sound's ringing into a silent
+    // frame (M50.H). Gate only near-digital silence, relative to the loudest frame, so a
+    // quiet but real signal is never zeroed.
+    let energies: Vec<f64> = (0..frame_count)
+        .map(|frame| {
+            let start = frame.saturating_mul(hop).min(mono.len());
+            let end = start.saturating_add(fft).min(mono.len());
+            mono.get(start..end)
+                .unwrap_or_default()
+                .iter()
+                .map(|&sample| f64::from(sample).powi(2))
+                .sum()
+        })
+        .collect();
+    let peak = energies.iter().copied().fold(0.0_f64, f64::max);
+    let floor = peak * 1e-12;
     let frames = (0..frame_count)
         .map(|frame| {
+            if peak > 0.0 && energies[frame] <= floor {
+                return silence();
+            }
             let levels = bank.frame_levels(scale(frame * hop), frame_len, calibration_db_spl);
             from_band_levels(&levels)
         })

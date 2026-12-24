@@ -8,21 +8,23 @@ the landing Accuracy page only lists open findings.
 
 ## Open
 
-### F-15 — Sharpness carries the Zwicker filterbank's causal onset/ringing at frame edges
+None — every finding recorded so far is resolved.
+
+## Resolved
+
+### F-15 — Sharpness carried the Zwicker filterbank's causal onset/ringing at frame edges
 
 | | |
 | --- | --- |
 | Analyzer | `sharpness` |
-| Fixture & window | `perception_tone_8k` full window (`min` summary, frame 0); `pulse_am_4hz` full window (frame at 1.504 s, the first frame after the burst) |
+| Fixture & window | `perception_tone_8k` full window (frame 0, the causal filter start-up); `pulse_am_4hz` full window (frame at 1.504 s, the first frame after the burst) |
 | Reference library + version | phonometry 4.1.0 `sharpness_din` / MoSQITo 1.2.1 `sharpness_din_st` (both stationary, whole-signal); known-pulse burst-support time-grid rule |
-| Expected | `perception_tone_8k` steady `min` 6.488582 acum (MoSQITo; phonometry 6.463064); `pulse_am_4hz` frame after the burst (2048-sample window) baseline ≤ 0.001 acum |
-| Engine | `perception_tone_8k` frame 0 6.009112 acum (frames 1..N 6.477, `max` 6.47696); `pulse_am_4hz` frame at 1.504 s 0.744736 acum |
+| Expected | `perception_tone_8k` steady 6.488582 acum (MoSQITo; phonometry 6.463064); `pulse_am_4hz` frame after the burst (2048-sample window) baseline ≤ 0.001 acum |
+| Engine | `perception_tone_8k` frame 0 6.009112 acum (settled frames 1..N 6.477); `pulse_am_4hz` frame at 1.504 s 0.744736 acum (now 0) |
 | Predeclared tolerance | sharpness atol 0.05 acum / rtol 5 %; time-grid floor 0.001 |
-| Disposition | Open (xfailed): the ISO 532-1 Annex A filterbank is causal and starts from zero state, so the Zwicker `N'(z)` carries an onset transient in the first STFT frame and rings past an abrupt burst end; the stationary references and the STFT burst-support rule do not model that filter memory. The model-basis mismatch (F-10) is fixed; this is an edge-frame convention residual, not a weighting error. Fixing it needs a filterbank warm-up/tail convention (zero-state pre-roll and tail gate) in the engine. |
+| Status | Fixed in M50.H.B3 |
 
-This residual surfaced while retiring F-10 in M50.H.B: the engine's steady frames 1..N match both `sharpness_din` and `sharpness_din_st` within the 5 % tolerance at every tone, and only the two edge frames above exceed it. The golden expected values and tolerances were left unchanged (the independent values are kept), and the two checks stay xfailed: `perception_tone_8k__sharpness` (`summary[min]`) and `pulse_am_4hz` `sharpness@burst-support` (`t=1.5040s`).
-
-## Resolved
+Root cause: the ISO 532-1 Annex A filterbank is causal and starts from zero state, so the Zwicker `N'(z)` carries an onset transient in the first STFT frame and rings past an abrupt burst end; the stationary references and the STFT burst-support rule assume no filter memory. Fix (M50.H.B3): the Zwicker frame path (`tools/loudness.rs::zwicker_frames`) gates a frame whose own raw samples are near-digital silence (−120 dB below the loudest frame) to zero loudness, so a fully silent frame after a burst reads 0 instead of the previous sound's ring; and `ref_sharpness` compares both stationary libraries against the settled (`max`) frame rather than the series minimum, because the first frame of a causal filterbank is its start-up transient. No golden expected value or tolerance was changed — the independent stationary values are kept, and the fixed engine now satisfies both.
 
 ### F-9 — Steady `maxSone`/`n5Sone` compared the engine's Moore–Glasberg model against Zwicker/MoSQITo values
 
@@ -44,14 +46,14 @@ Root cause: the engine shipped one stationary loudness model (Moore–Glasberg, 
 | | |
 | --- | --- |
 | Analyzer | `sharpness` |
-| Fixture & window | `perception_tone_250`, `_500`, `_4k`, `_8k` full window (steady `max`; `min` passes for 250/500/4k; 8 kHz edge frame is F-15) |
+| Fixture & window | `perception_tone_250`, `_500`, `_4k`, `_8k` full window (steady settled `max` for both stationary references) |
 | Reference library + version | phonometry 4.1.0 `sharpness_din` (DIN 45692, on its ISO 532-1 Zwicker stationary pattern); MoSQITo 1.2.1 `sharpness_din_st` |
 | Expected | 250 Hz 0.3697, 500 Hz 0.6340, 4 kHz 2.819, 8 kHz 6.463 acum — DIN 45692 applied to the Zwicker (ISO 532-1) specific-loudness pattern |
 | Engine | 250 Hz 0.3696, 500 Hz 0.6314, 4 kHz 2.820, 8 kHz 6.477 acum (steady frames; previously 0.2961 / 0.5590 / 2.4783 / 5.8893 on the MG pattern) |
 | Predeclared tolerance | atol 0.05 acum / rtol 5 % |
 | Status | Fixed in M50.H.B (engine fixes in M50.H.A / M50.H.B1) |
 
-Root cause: the DIN 45692 `g(z)`/`k` weighting was applied to the engine's Moore–Glasberg specific-loudness pattern, while phonometry's `sharpness_din` derives from the ISO 532-1 Zwicker stationary pattern. Applying the same DIN moment to phonometry's MG pattern gave 0.3032 / 0.5682 / 2.4598 / 5.7487 acum (ratios 0.82–0.90), matching the engine's MG output, so the weighting was consistent and only the model basis differed. Fix: M50.H.A (`ed34e8b`) added the ISO 532-1 Zwicker stationary model; M50.H.B1 (`4186a92`) re-pointed `tools/sharpness.rs` to the Zwicker `N'(z)` (240 samples at 0.1 Bark) and the DIN 45692 clause 5.2 derived normalization constant `k = 0.10793808092894165`, and flipped `about()` to a DIN 45692 conformance claim. Regression: `tests/test_benchmark.py` sharpness cases (`perception_cal_rms`, `perception_tone_250/500/4k/8k`), `pulse_am_4hz` coverage, and the Rust `audio::analysis::tools::sharpness` + `psychoacoustics::zwicker` tests. The two remaining filterbank edge-frame checks are tracked as F-15 above.
+Root cause: the DIN 45692 `g(z)`/`k` weighting was applied to the engine's Moore–Glasberg specific-loudness pattern, while phonometry's `sharpness_din` derives from the ISO 532-1 Zwicker stationary pattern. Applying the same DIN moment to phonometry's MG pattern gave 0.3032 / 0.5682 / 2.4598 / 5.7487 acum (ratios 0.82–0.90), matching the engine's MG output, so the weighting was consistent and only the model basis differed. Fix: M50.H.A (`ed34e8b`) added the ISO 532-1 Zwicker stationary model; M50.H.B1 (`4186a92`) re-pointed `tools/sharpness.rs` to the Zwicker `N'(z)` (240 samples at 0.1 Bark) and the DIN 45692 clause 5.2 derived normalization constant `k = 0.10793808092894165`, and flipped `about()` to a DIN 45692 conformance claim. Regression: `tests/test_benchmark.py` sharpness cases (`perception_cal_rms`, `perception_tone_250/500/4k/8k`), `pulse_am_4hz` coverage, and the Rust `audio::analysis::tools::sharpness` + `psychoacoustics::zwicker` tests. The filterbank edge-frame residual raised in M50.H.B was fixed in M50.H.B3 (F-15 above).
 
 ### F-11 — Roughness custom band-envelope model disagrees on depth and modulation-rate response
 

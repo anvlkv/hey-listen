@@ -269,8 +269,9 @@ resolved in M50.G.E, F-5 spectral contrast on the AM burst — resolved in M50.G
 and the remaining ones kept as `xfail` in both the golden and time-grid tests. The
 sharpness (`F-10`) and steady loudness (`F-9`) findings were retired in M50.H by the
 stationary ISO 532-1 Zwicker model and the model-aware reference selection: see the
-Perception benchmark suite below. The one open residual (`F-15`) is the Zwicker
-filterbank's causal onset/ringing on two sharpness edge frames.
+Perception benchmark suite below. The Zwicker filterbank edge-frame residual (`F-15`)
+raised while retiring `F-10` was fixed in M50.H.B3 (silent-frame gate and settled-frame
+sharpness reference).
 
 ## Conditioning, channel selection and spatial exception (M50.C)
 
@@ -368,10 +369,10 @@ changed). M50.G.H resolved F-11 and F-12: the modulation filter in
 brings the 30/70 Hz depth ratio to ≈ 0.47 (ECMA-418-2 `G(f)`: ≈ 0.45), keeps 8 Hz at
 ≈ 0.66 of 4 Hz (ECMA/Osses: ≈ 0.80) and the 1 kHz / 60 dB SPL / 100 % AM references at
 ≈ 1 asper / ≈ 0.7–1 vacil. Every remaining mismatch stays xfailed with the independent
-expected value; no tolerance was tuned from engine output. The only open finding after
-M50.H is `F-15`: two sharpness edge frames (the 8 kHz first frame `min`, and the first
-frame after the `pulse_am_4hz` burst) carry the causal Annex A filterbank's onset/ringing,
-while the stationary references and the STFT burst-support rule assume no filter memory.
+expected value; no tolerance was tuned from engine output. No finding is open after
+M50.H: `F-15` (the Zwicker filterbank's causal onset/ringing on two sharpness edge
+frames) was fixed in M50.H.B3 by gating digitally silent frames to zero loudness and
+comparing the stationary sharpness references against the settled (`max`) frame.
 
 ## E2E correctness mirror (M50.E)
 

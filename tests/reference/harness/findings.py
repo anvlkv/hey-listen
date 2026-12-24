@@ -73,15 +73,12 @@ def _register(finding: str, fixture: str, keys: list[str]) -> None:
 # `perception_tone_250/500/4k/8k` sharpness checks assert green against the unchanged
 # `sharpness_din` golden.
 
-# F-15 (sharpness computed on the Zwicker Annex A filterbank: the causal filterbank
-# starts from zero state and rings past an abrupt burst end) is an open edge-frame
-# residual found while retiring F-10 in M50.H.B. The model-basis mismatch is gone, but
-# two edge checks still see the filterbank's time-domain transient: `perception_tone_8k`
-# sharpness frame 0 (`min`) reads 6.009 acum vs MoSQITo's stationary 6.489 (frames 1..N
-# read 6.477), and `pulse_am_4hz` sharpness frame at 1.504 s (first frame after the burst)
-# reads 0.745 acum instead of the silent baseline. Neither tolerance nor golden changed.
-_register("F-15", "perception_tone_8k", ["sharpness"])
-_register("F-15", "pulse_am_4hz", ["sharpness@burst-support"])
+# F-15 (the Zwicker filterbank's causal onset/ringing at sharpness frame edges) surfaced
+# while retiring F-10 in M50.H.B and was fixed in M50.H.B3: the Zwicker frame path now
+# gates a digitally silent frame to zero loudness (no post-burst ringing, `pulse_am_4hz`
+# burst support), and the stationary sharpness reference compares the settled (`max`)
+# frame rather than the causal start-up frame 0 (`perception_tone_8k`). No tolerance or
+# independent expected value changed.
 
 # F-11 (roughness band-envelope model: 30 Hz depth ratio and the modulation-rate response)
 # is fixed in M50.G.H: the modulation filter is a single broad 70 Hz band-pass (Q = 1.25,

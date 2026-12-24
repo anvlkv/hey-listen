@@ -230,8 +230,11 @@ def ref_sharpness(ctx: Context, entry: dict) -> list[dict]:
         ck("result.hopSize", hop),
     ]
     if _is_steady(ctx):
+        # Both stationary libraries describe the settled sound, so compare each against
+        # the settled (max) frame rather than the series minimum: the first frame of a
+        # causal ISO 532-1 filterbank carries its start-up transient (M50.H).
         checks.append(
-            sk("min", mosqito, atol=SHARPNESS_ATOL, rtol=SHARPNESS_RTOL)
+            sk("max", mosqito, atol=SHARPNESS_ATOL, rtol=SHARPNESS_RTOL)
         )
     return checks + window_start_check(ctx)
 

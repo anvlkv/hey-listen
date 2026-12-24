@@ -34,10 +34,10 @@ conditioning/spatial-exception suite, perception benchmarks, E2E correctness mir
 docs/findings/landing/CI, the M50.G engine fixes, and the M50.H ISO 532-1 Zwicker model
 and DIN 45692 sharpness. F-2…F-14 were resolved in M50.G and M50.H (`F-9` and `F-10` by
 the stationary Zwicker model + `loudnessModel` option and the Zwicker-based sharpness,
-with the reference selecting each declared model's own expected values). The one open
-finding recorded in `tests/reference/FINDINGS.md` is `F-15` (two sharpness filterbank
-edge frames); every linked test stays xfailed via `harness/findings.py`, and no golden
-expected value or tolerance was relaxed. M50.E's desktop E2E runtime was not executed in
+with the reference selecting each declared model's own expected values). `F-15` (the
+Zwicker filterbank's causal onset/ringing on two sharpness edge frames) was fixed in
+M50.H.B3; no finding is open in `tests/reference/FINDINGS.md`, and no golden expected
+value or tolerance was relaxed. M50.E's desktop E2E runtime was not executed in
 this milestone's local validation environment (no release binary was built); its
 typecheck and static gates pass and the CI E2E job runs the WebdriverIO suite.
 

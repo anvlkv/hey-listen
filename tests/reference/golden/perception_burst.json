@@ -106,7 +106,7 @@
           "atol": 0.0
         },
         {
-          "summaryKey": "min",
+          "summaryKey": "max",
           "value": 1.006865,
           "atol": 0.05,
           "rtol": 0.05

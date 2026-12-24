@@ -81,6 +81,15 @@ pub fn from_band_levels(levels: &[f64; 28]) -> ZwickerLoudness {
     }
 }
 
+/// A silent frame: zero specific loudness, total loudness and level.
+pub fn silence() -> ZwickerLoudness {
+    ZwickerLoudness {
+        specific: vec![0.0; N_BARK],
+        sone: 0.0,
+        phon: 0.0,
+    }
+}
+
 /// The Annex A filterbank over a 48 kHz signal, exposed as per-band prefix sums of the
 /// squared filtered output so any frame/segment can be measured in O(1) per band.
 pub struct BandFilterbank {

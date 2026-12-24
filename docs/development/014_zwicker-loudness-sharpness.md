@@ -96,6 +96,12 @@ which are steady-tone, full-window checks).
    landing accuracy page (reads open findings, so it drops them automatically).
 5. E2E: `e-perception`/`e-correctness` load regenerated goldens; add a `loudnessModel`
    captured-request assertion if it becomes a UI param.
+6. **M50.H.B3 — filterbank edge frames (F-15).** The causal Annex A filterbank rings past
+   an abrupt burst end and has a start-up transient in frame 0. The Zwicker frame path
+   gates a frame whose own raw samples are near-digital silence (−120 dB below the loudest
+   frame) to zero loudness, and the stationary sharpness reference compares both libraries
+   against the settled (`max`) frame rather than the series minimum. No golden expected
+   value or tolerance changes.
 
 ---
 
