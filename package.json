@@ -96,7 +96,7 @@
     "@wdio/types": "^10.0.1",
     "chrome-launcher": "^1.2.2",
     "eslint": "^10.12.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-solid": "^0.18.1",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
