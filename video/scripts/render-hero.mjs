@@ -36,7 +36,8 @@ const candidates = [
 const bin = candidates.find((path) => existsSync(path)) ?? "remotion";
 
 const formats = [["mp4", []]];
-if (!process.argv.includes("--mp4-only")) formats.push(["webm", ["--codec", "vp9"]]);
+if (process.argv.includes("--webm"))
+  formats.push(["webm", ["--codec", "vp9"]]);
 
 if (!process.argv.includes("--skip-render")) {
   for (const [extension, extra] of formats) {
