@@ -245,6 +245,12 @@ mod tests {
         assert!(!result.calibrated);
         assert_eq!(result.calibration_db_spl, 0.0);
         assert_eq!(result.values.len(), result.times.len());
+        // An uncalibrated run still applies the nominal full-scale reference, so the
+        // Zwicker threshold does not mute the pattern and sharpness stays defined.
+        assert!(
+            result.values.iter().flatten().any(|&value| value > 0.1),
+            "uncalibrated sharpness returned no measurable frames"
+        );
     }
 
     #[test]

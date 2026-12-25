@@ -102,6 +102,15 @@ which are steady-tone, full-window checks).
    frame) to zero loudness, and the stationary sharpness reference compares both libraries
    against the settled (`max`) frame rather than the series minimum. No golden expected
    value or tolerance changes.
+7. **M50.H.B4 — uncalibrated Zwicker is relative, not muted.** With `calibrationDbSpl`
+   at its default `0` the ISO 532-1 core treated digital full scale as 0 dB SPL, so every
+   band fell below `LTQ_THRESHOLD`: the pattern was all-zero and `sharpness` (which is
+   always Zwicker, and returns no value for a zero pattern) showed its empty state.
+   The Zwicker path now takes digital full scale as a nominal 1 Pa = 94 dB SPL when
+   uncalibrated (`NOMINAL_FULL_SCALE_DB_SPL`), so the
+   run stays `calibrated: false` with relative values instead of all-null. Calibrated
+   runs — every reference golden — are unchanged; a Rust test pins non-empty uncalibrated
+   sharpness.
 
 ---
 

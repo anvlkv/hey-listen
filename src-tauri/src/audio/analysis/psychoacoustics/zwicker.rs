@@ -30,6 +30,9 @@ const I_REF: f64 = 4e-10;
 const TINY_VALUE: f64 = 1e-12;
 /// Reference sound pressure (Pa) for the standard-RMS calibration.
 const P_REF: f64 = 20e-6;
+/// Nominal full-scale level for an uncalibrated run: 0 dBFS = 1 Pa = 94 dB SPL. The ISO
+/// 532-1 threshold would otherwise mute the whole signal (all-null sharpness).
+const NOMINAL_FULL_SCALE_DB_SPL: f32 = 94.0;
 /// Internal sampling rate of the reference algorithm (Annex A.2).
 const FS_REF: u32 = 48_000;
 /// One-third-octave bands, 25 Hz..12.5 kHz.
@@ -130,7 +133,7 @@ impl BandFilterbank {
     /// signal end (divide the included squared sum by `len`, same convention as the
     /// engine's `frame_rms_db`). `calibration_db_spl` is the RMS dB SPL of digital full
     /// scale (standard-RMS convention; digital RMS 1.0 = calibration; a full-scale sine
-    /// reads calibration - 3.01). At 0 the levels are relative.
+    /// reads calibration - 3.01). At 0 the levels use the nominal full-scale reference.
     pub fn frame_levels(&self, start: usize, len: usize, calibration_db_spl: f32) -> [f64; 28] {
         let scale = pressure_scale(calibration_db_spl);
         let scale_sq = scale * scale;
@@ -193,8 +196,14 @@ fn filter_sos() -> [[[f64; 6]; 3]; N_BANDS] {
 }
 
 /// Digital-to-pascal scale for the standard-RMS calibration (digital RMS 1.0 = cal).
+/// An uncalibrated run (`<= 0`) uses [`NOMINAL_FULL_SCALE_DB_SPL`] so it stays relative.
 fn pressure_scale(calibration_db_spl: f32) -> f64 {
-    P_REF * 10f64.powf(f64::from(calibration_db_spl) / 20.0)
+    let db = f64::from(if calibration_db_spl > 0.0 {
+        calibration_db_spl
+    } else {
+        NOMINAL_FULL_SCALE_DB_SPL
+    });
+    P_REF * 10f64.powf(db / 20.0)
 }
 
 /// Band level in dB SPL from a mean squared pressure in Pa^2.
