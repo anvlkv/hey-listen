@@ -126,6 +126,7 @@
   "roadmap.report": "Ein Problem melden",
   "roadmap.filter": "Meilensteine filtern",
   "roadmap.showing": "Es werden {shown} von {total} angezeigt",
+  "roadmap.details": "Details",
   "status.all": "Alle",
   "status.done": "Erledigt",
   "status.drafted": "Entwurf",
@@ -256,7 +257,7 @@
   "accuracy.metaDescription": "Anhand welcher Werte die Zahlen jedes Hey Listen-Analysators überprüft werden und wie die aktuelle Version verifiziert wird.",
   "accuracy.eyebrow": "Genauigkeit",
   "accuracy.title": "Anhand welcher Werte die Zahlen überprüft werden.",
-  "accuracy.introBefore": "Jeder Analysator wird durch eine unabhängige Testsuite im Repository geprüft. Es werden deterministische Signale generiert, erwartete Werte werden mit NumPy, SciPy, librosa und pyloudnorm berechnet, und die eigentliche Engine wird über die CLI ausgeführt und innerhalb einer gespeicherten Toleranz verglichen. Diese Tabelle wird aus dieser Testsuite für die Version ",
+  "accuracy.introBefore": "Jeder Analysator wird durch eine unabhängige Testsuite im Repository geprüft. Es werden deterministische Signale generiert, erwartete Werte werden mit NumPy, SciPy, librosa und pyloudnorm, phonometry und MoSQITo berechnet, und die eigentliche Engine wird über die CLI ausgeführt und innerhalb einer gespeicherten Toleranz verglichen. Diese Tabelle wird aus dieser Testsuite für die Version ",
   "accuracy.introAfter": ".",
   "accuracy.coverageAria": "Medienberichterstattung",
   "accuracy.summaryAnalyzers": "Analysatoren",
@@ -302,5 +303,9 @@
   "accuracy.recordingsNoteBefore": "{count} Manuell bereitgestellte Aufnahmen werden ebenfalls als Regressions-Fixtures in 2-Sekunden-Fenstern erfasst; sie fixieren Abweichungen, anstatt einen Vergleich mit einer Referenz durchzuführen. Die Quelldaten befinden sich in ",
   "accuracy.recordingsNoteAfter": ".",
   "features.agents.imgAlt": "Die integrierte Chat-Leiste des Agenten: eine Benutzeranfrage, eine kompakte Werkzeugleiste und die Antwort des Agenten, darunter der Kontext und die Modellsteuerelemente.",
-  "features.agents.caption": "Agent-Modus: Chatten Sie innerhalb des Fensters mit denselben Tools, die der MCP-Server bereitstellt."
+  "features.agents.caption": "Agent-Modus: Chatten Sie innerhalb des Fensters mit denselben Tools, die der MCP-Server bereitstellt.",
+  "accuracy.tierBenchmark": "Modell-Benchmark",
+  "accuracy.legendBenchmark": "Vergleich mit einem Wahrnehmungsmodell eines Drittanbieters (phonometry/MoSQITo); Loudness nennt das gewählte Modell und Sharpness beansprucht DIN-45692-Konformität, während die übrigen eigenen Modelle keine Konformität beanspruchen; Abweichungen werden daher als Modellbefunde festgehalten.",
+  "accuracy.summaryBenchmarked": "Modell-Benchmarks",
+  "accuracy.statusBenchmark": "Modell-Benchmark"
 }

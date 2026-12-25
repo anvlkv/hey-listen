@@ -142,6 +142,14 @@ export interface MatrixView extends MatrixColorSemantics {
   /** Label for a band row (bottom-up). */
   formatBand: (band: number) => string;
   formatValue: (value: number) => string;
+  /**
+   * A unit-conditional y-axis label: when the result's `unit` matches, label the axis
+   * from `key` (a catalogue key under `view.<id>`) with `fallback` instead of `yLabel`
+   * (e.g. specific loudness on the Bark axis).
+   */
+  altYLabel?: { unit: string; key: string; fallback: string };
+  /** A unit-conditional value formatter used when the result's `unit` matches. */
+  altFormatValue?: { unit: string; format: (value: number) => string };
   /** The value's name for the colourbar (the result's unit is appended by the scale). */
   valueLabel: string;
   /**

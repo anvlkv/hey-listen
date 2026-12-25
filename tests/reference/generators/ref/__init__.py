@@ -34,6 +34,15 @@ from .matrices import (
     ref_spectral_contrast,
     ref_spectrogram,
 )
+from .perception_loudness import (
+    ref_critical_bands,
+    ref_loudness,
+    ref_sharpness,
+    ref_specific_loudness,
+    ref_tonality,
+)
+from .perception_masking import ref_masking
+from .perception_modulation import ref_fluctuation_strength, ref_roughness
 from .pitch import (
     ref_pitch_autocorr,
     ref_pitch_pyin,
@@ -83,6 +92,14 @@ REFERENCES = {
     "loudnessIntegrated": ref_loudness_integrated,
     "loudnessMomentary": ref_loudness_momentary,
     "loudnessRange": ref_loudness_range,
+    "criticalBands": ref_critical_bands,
+    "loudness": ref_loudness,
+    "specificLoudness": ref_specific_loudness,
+    "sharpness": ref_sharpness,
+    "roughness": ref_roughness,
+    "fluctuationStrength": ref_fluctuation_strength,
+    "tonality": ref_tonality,
+    "masking": ref_masking,
 }
 
 
@@ -90,5 +107,11 @@ def build_checks(fixture: dict, entry: dict, root: Path) -> list[dict]:
     tool = entry["tool"]
     if tool not in REFERENCES:
         raise KeyError(f"no reference implementation for {tool}")
-    ctx = Context(fixture, root)
+    ctx = Context(
+        fixture,
+        root,
+        window=entry.get("window"),
+        filter=entry.get("filter"),
+        resample_to=entry["params"].get("resampleTo"),
+    )
     return REFERENCES[tool](ctx, entry)

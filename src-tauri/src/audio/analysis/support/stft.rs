@@ -156,7 +156,7 @@ pub(in crate::audio::analysis) fn stft_power_magnitudes(
 
 /// The window coefficients for `kind`: symmetric, with the `n - 1` denominator
 /// `oxiaudio`'s generator uses.
-fn window_coefficients(kind: WindowKind, n: usize) -> Vec<f64> {
+pub(in crate::audio::analysis) fn window_coefficients(kind: WindowKind, n: usize) -> Vec<f64> {
     if n == 0 {
         return Vec::new();
     }

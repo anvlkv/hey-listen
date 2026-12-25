@@ -58,7 +58,7 @@ pub(super) fn proxies(
         .map(|frame| (frame.time_seconds, frame.frequency_hz))
         .collect();
 
-    let voiced_fraction = (!frames.is_empty()).then(|| voiced.len() as f32 / frames.len() as f32);
+    let voiced_fraction = (!frames.is_empty()).then_some(voiced.len() as f32 / frames.len() as f32);
     let f0s: Vec<f32> = voiced.iter().map(|(_, f0)| *f0).collect();
     let f0_median_hz = (!f0s.is_empty()).then(|| median(&f0s));
     let jitter_proxy_cents = (voiced.len() >= MIN_VOICED_FRAMES).then(|| jitter_cents(&voiced));

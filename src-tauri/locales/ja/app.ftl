@@ -105,11 +105,11 @@ analyzer-loudnessRange-description = LRA — LU単位でのラウドネス分布
 analyzer-criticalBands-title = Critical bands
 analyzer-criticalBands-description = Bark または ERB による経時的なクリティカルバンドエネルギー（矩形ビン積分、聴覚用フィルターバンクではありません）
 analyzer-loudness-title = Loudness (sone/phon)
-analyzer-loudness-description = 知覚音量 — ムーア・グラスバーグの定常sone/phon近似（ISO 532-2による検証は行っていません）
+analyzer-loudness-description = 知覚音量 — ムーア・グラスバーグ（ISO 532-2）またはツヴィッカー（ISO 532-1）の定常 sone/phon
 analyzer-specificLoudness-title = Specific loudness
-analyzer-specificLoudness-description = ERB バンドにわたる N'(z) 特定音量マップ — sone／Cam 密度（カスタム近似）
+analyzer-specificLoudness-description = ERB または Bark バンドにわたる N'(z) 特定音量マップ — sone/Cam（ムーア・グラスバーグ）または sone/Bark（ツヴィッカー）
 analyzer-sharpness-title = Sharpness
-analyzer-sharpness-description = 知覚鋭さ — acum におけるカスタム Bark 加重ラウドネスモデル（DIN 45692 による検証は行っていません）
+analyzer-sharpness-description = 知覚鋭さ — ISO 532-1 ツヴィッカーの特定音量パターンに基づく DIN 45692（acum）
 analyzer-roughness-title = Roughness
 analyzer-roughness-description = 知覚される粗さ — asper における 70 Hz 付近のカスタム帯域エンベロープモデル（ECMA-418-2 による検証は未実施）
 analyzer-fluctuationStrength-title = Fluctuation strength
@@ -238,21 +238,25 @@ option-harmonicRatio-gateDb-help = 0 に設定するとゲーティングが無�
 option-harmonicRatio-gateFloorDb-label = ゲートフロア
 option-harmonicRatio-gateFloorDb-help = そのゲートに対する絶対的なdBFSの下限値です。
 option-loudness-calibrationDbSpl-label = キャリブレーション
-option-loudness-calibrationDbSpl-help = フルスケールの正弦波のdB SPL；0 = 未校正（相対sone）。
+option-loudness-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；0 = 未校正（相対sone）。
+option-loudness-loudnessModel-label = モデル
+option-loudness-loudnessModel-help = ラウドネスモデル：0 = Moore–Glasberg（ISO 532-2 ファミリー）、1 = Zwicker（ISO 532-1）。
 option-specificLoudness-calibrationDbSpl-label = キャリブレーション
-option-specificLoudness-calibrationDbSpl-help = フルスケールの正弦波のdB SPL；0 = 未校正（ERB軸上の相対sone/Cam）。
+option-specificLoudness-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；0 = 未校正（ERB軸上の相対sone/Cam）。
+option-specificLoudness-loudnessModel-label = モデル
+option-specificLoudness-loudnessModel-help = ラウドネスモデル：0 = Moore–Glasberg（ISO 532-2 ファミリー）、1 = Zwicker（ISO 532-1）。
 option-sharpness-calibrationDbSpl-label = キャリブレーション
-option-sharpness-calibrationDbSpl-help = フルスケールの正弦波のdB SPL；0 = 未校正（相対的絶対値）。
+option-sharpness-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；0 = 未校正（相対的絶対値）。
 option-roughness-calibrationDbSpl-label = キャリブレーション
-option-roughness-calibrationDbSpl-help = フルスケールの正弦波のdB SPL；0 = 未校正（相対アスペル）。
+option-roughness-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；0 = 未校正（相対アスペル）。
 option-fluctuationStrength-calibrationDbSpl-label = キャリブレーション
-option-fluctuationStrength-calibrationDbSpl-help = フルスケールの正弦波のdB SPL；0 = 未校正（相対的な変動）。
+option-fluctuationStrength-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；0 = 未校正（相対的な変動）。
 option-masking-calibrationDbSpl-label = キャリブレーション
-option-masking-calibrationDbSpl-help = フルスケールの正弦波のdB SPL。0 = 未校正のため、dBFSスペクトルがdB SPLの閾値と比較されます。
+option-masking-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；0 = 未校正のため、dBFSスペクトルがdB SPLの閾値と比較されます。
 option-tonality-calibrationDbSpl-label = キャリブレーション
-option-tonality-calibrationDbSpl-help = フルスケールの正弦波のdB SPL。この無次元比からは一般的なシフトが相殺されるため、0 = 未校正は実行のラベルとしてのみ機能します。
+option-tonality-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；この無次元比からは一般的なシフトが相殺されるため、0 = 未校正は実行のラベルとしてのみ機能します。
 option-spatial-calibrationDbSpl-label = キャリブレーション
-option-spatial-calibrationDbSpl-help = フルスケールの正弦波のdB SPL；相関は次元を持たず、ミッド／サイドはdBFSのままですので、キャリブレーションを行ってもSPLにはなりません。
+option-spatial-calibrationDbSpl-help = デジタルフルスケールのdB SPL（RMS；フルスケールの正弦波は3.01 dB低く読み取る）；相関は次元を持たず、ミッド／サイドはdBFSのままですので、キャリブレーションを行ってもSPLにはなりません。
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = 0 に設定するとゲーティングが無効になります。0 より大きい値の場合、ウィンドウのピーク値より大幅に低いレベルのフレームはギャップとして扱われます。
 option-sharpness-gateFloorDb-label = ゲートフロア

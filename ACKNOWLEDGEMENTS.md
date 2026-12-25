@@ -10,15 +10,19 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[claude](https://github.com/claude)** for their contributions to: `dockview`, `json`, `rhai`, `solid`
 - **[erickt](https://github.com/erickt)** for their contributions to: `clap`, `futures-rs`, `json`, `serde`
 - **[frewsxcv](https://github.com/frewsxcv)** for their contributions to: `clap`, `futures-rs`, `json`, `log`
+- **[homu](https://github.com/homu)** for their contributions to: `clap`, `json`, `numpy`, `serde`
 - **[killercup](https://github.com/killercup)** for their contributions to: `clap`, `futures-rs`, `json`, `serde`
+- **[Carreau](https://github.com/Carreau)** for their contributions to: `codemirror5`, `numpy`, `scipy`
 - **[GuillaumeGomez](https://github.com/GuillaumeGomez)** for their contributions to: `clap`, `log`, `rust-base64`
 - **[Ralith](https://github.com/Ralith)** for their contributions to: `cpal`, `fundsp`, `futures-rs`
 - **[Thomasdezeeuw](https://github.com/Thomasdezeeuw)** for their contributions to: `futures-rs`, `log`, `serde`
 - **[alexcrichton](https://github.com/alexcrichton)** for their contributions to: `futures-rs`, `log`, `serde`
 - **[casey](https://github.com/casey)** for their contributions to: `clap`, `fundsp`, `futures-rs`
-- **[homu](https://github.com/homu)** for their contributions to: `clap`, `json`, `serde`
+- **[hugovk](https://github.com/hugovk)** for their contributions to: `jsonschema`, `numpy`, `scipy`
+- **[jorenham](https://github.com/jorenham)** for their contributions to: `librosa`, `numpy`, `scipy`
 - **[jplatte](https://github.com/jplatte)** for their contributions to: `json`, `serde`, `strum`
 - **[madsmtm](https://github.com/madsmtm)** for their contributions to: `cpal`, `plugins-workspace`, `tauri`
+- **[ngoldbaum](https://github.com/ngoldbaum)** for their contributions to: `numpy`, `python-soundfile`, `scipy`
 - **[nox](https://github.com/nox)** for their contributions to: `json`, `rust-base64`, `serde`
 - **[nyurik](https://github.com/nyurik)** for their contributions to: `clap`, `log`, `thiserror`
 - **[shepmaster](https://github.com/shepmaster)** for their contributions to: `clap`, `futures-rs`, `serde`
@@ -31,106 +35,225 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[46bit](https://github.com/46bit)** for their contributions to: `futures-rs`, `serde`
 - **[Beanow](https://github.com/Beanow)** for their contributions to: `plugins-workspace`, `tauri`
 - **[Brendonovich](https://github.com/Brendonovich)** for their contributions to: `kobalte`, `tauri`
+- **[BvB93](https://github.com/BvB93)** for their contributions to: `numpy`, `scipy`
 - **[Byron](https://github.com/Byron)** for their contributions to: `clap`, `serde`
+- **[DWesl](https://github.com/DWesl)** for their contributions to: `numpy`, `scipy`
+- **[DavidKorczynski](https://github.com/DavidKorczynski)** for their contributions to: `json`, `jsonschema`
 - **[Diggsey](https://github.com/Diggsey)** for their contributions to: `futures-rs`, `json`
+- **[DimitriPapadopoulos](https://github.com/DimitriPapadopoulos)** for their contributions to: `numpy`, `scipy`
 - **[EFanZh](https://github.com/EFanZh)** for their contributions to: `futures-rs`, `log`
+- **[ElDeveloper](https://github.com/ElDeveloper)** for their contributions to: `numpy`, `scipy`
 - **[FabianLars](https://github.com/FabianLars)** for their contributions to: `plugins-workspace`, `tauri`
+- **[HaoZeke](https://github.com/HaoZeke)** for their contributions to: `numpy`, `scipy`
 - **[JohnHeitmann](https://github.com/JohnHeitmann)** for their contributions to: `fluent-rs`, `serde`
 - **[JohnTitor](https://github.com/JohnTitor)** for their contributions to: `clap`, `log`
 - **[JonasKruckenberg](https://github.com/JonasKruckenberg)** for their contributions to: `plugins-workspace`, `tauri`
+- **[Kai-Striega](https://github.com/Kai-Striega)** for their contributions to: `numpy`, `scipy`
 - **[Kestrer](https://github.com/Kestrer)** for their contributions to: `once_cell`, `solid`
 - **[Kroisse](https://github.com/Kroisse)** for their contributions to: `futures-rs`, `json`
 - **[LadyBluenotes](https://github.com/LadyBluenotes)** for their contributions to: `kobalte`, `solid`
 - **[Legend-Master](https://github.com/Legend-Master)** for their contributions to: `plugins-workspace`, `tauri`
 - **[Lucretiel](https://github.com/Lucretiel)** for their contributions to: `futures-rs`, `json`
+- **[MartinThoma](https://github.com/MartinThoma)** for their contributions to: `numpy`, `scipy`
 - **[Marwes](https://github.com/Marwes)** for their contributions to: `futures-rs`, `serde`
+- **[MatteoRaso](https://github.com/MatteoRaso)** for their contributions to: `numpy`, `scipy`
+- **[MugundanMCW](https://github.com/MugundanMCW)** for their contributions to: `librosa`, `numpy`
+- **[NamamiShanker](https://github.com/NamamiShanker)** for their contributions to: `numpy`, `scipy`
 - **[Nemo157](https://github.com/Nemo157)** for their contributions to: `clap`, `futures-rs`
 - **[NgoQuocViet2001](https://github.com/NgoQuocViet2001)** for their contributions to: `marked`, `solid`
 - **[O1sumitkumar](https://github.com/O1sumitkumar)** for their contributions to: `marked`, `solid`
 - **[SimonSapin](https://github.com/SimonSapin)** for their contributions to: `futures-rs`, `serde`
 - **[Stebalien](https://github.com/Stebalien)** for their contributions to: `futures-rs`, `rust-base64`
 - **[Tunglies](https://github.com/Tunglies)** for their contributions to: `plugins-workspace`, `tauri`
+- **[WarrenWeckesser](https://github.com/WarrenWeckesser)** for their contributions to: `numpy`, `scipy`
 - **[Xaeroxe](https://github.com/Xaeroxe)** for their contributions to: `futures-rs`, `serde`
+- **[Zac-HD](https://github.com/Zac-HD)** for their contributions to: `jsonschema`, `numpy`
 - **[a1phyr](https://github.com/a1phyr)** for their contributions to: `Symphonia`, `once_cell`
+- **[aarchiba](https://github.com/aarchiba)** for their contributions to: `numpy`, `scipy`
+- **[adamjstewart](https://github.com/adamjstewart)** for their contributions to: `numpy`, `scipy`
+- **[agriyakhetarpal](https://github.com/agriyakhetarpal)** for their contributions to: `numpy`, `scipy`
 - **[ahqsoftwares](https://github.com/ahqsoftwares)** for their contributions to: `plugins-workspace`, `tauri`
+- **[alexbrc](https://github.com/alexbrc)** for their contributions to: `numpy`, `scipy`
+- **[alexhenrie](https://github.com/alexhenrie)** for their contributions to: `numpy`, `scipy`
 - **[amrbashir](https://github.com/amrbashir)** for their contributions to: `plugins-workspace`, `tauri`
+- **[andyfaff](https://github.com/andyfaff)** for their contributions to: `numpy`, `scipy`
+- **[anntzer](https://github.com/anntzer)** for their contributions to: `numpy`, `scipy`
 - **[arcnmx](https://github.com/arcnmx)** for their contributions to: `futures-rs`, `json`
 - **[aslanmuradov](https://github.com/aslanmuradov)** for their contributions to: `marked`, `solid`
+- **[astrofrog](https://github.com/astrofrog)** for their contributions to: `numpy`, `scipy`
+- **[astrojuanlu](https://github.com/astrojuanlu)** for their contributions to: `numpy`, `scipy`
 - **[b84330808](https://github.com/b84330808)** for their contributions to: `marked`, `tauri`
+- **[bashtage](https://github.com/bashtage)** for their contributions to: `numpy`, `scipy`
 - **[benmccann](https://github.com/benmccann)** for their contributions to: `marked`, `uPlot`
 - **[betamos](https://github.com/betamos)** for their contributions to: `plugins-workspace`, `tauri`
+- **[bharatr21](https://github.com/bharatr21)** for their contributions to: `numpy`, `scipy`
+- **[bluenote10](https://github.com/bluenote10)** for their contributions to: `librosa`, `solid`
 - **[brody2consult](https://github.com/brody2consult)** for their contributions to: `futures-rs`, `once_cell`
+- **[cclauss](https://github.com/cclauss)** for their contributions to: `python-soundfile`, `scipy`
+- **[cgohlke](https://github.com/cgohlke)** for their contributions to: `numpy`, `scipy`
+- **[chanley](https://github.com/chanley)** for their contributions to: `numpy`, `scipy`
+- **[charris](https://github.com/charris)** for their contributions to: `numpy`, `scipy`
+- **[chatcannon](https://github.com/chatcannon)** for their contributions to: `numpy`, `scipy`
 - **[chris-morgan](https://github.com/chris-morgan)** for their contributions to: `DOMPurify`, `codemirror5`
 - **[cijiugechu](https://github.com/cijiugechu)** for their contributions to: `plugins-workspace`, `tauri`
+- **[cirosantilli](https://github.com/cirosantilli)** for their contributions to: `marked`, `scipy`
+- **[cournape](https://github.com/cournape)** for their contributions to: `numpy`, `scipy`
+- **[cowlicks](https://github.com/cowlicks)** for their contributions to: `numpy`, `scipy`
 - **[cstyles](https://github.com/cstyles)** for their contributions to: `clap`, `futures-rs`
+- **[czgdp1807](https://github.com/czgdp1807)** for their contributions to: `numpy`, `scipy`
 - **[danieleades](https://github.com/danieleades)** for their contributions to: `clap`, `rust-base64`
 - **[davedbase](https://github.com/davedbase)** for their contributions to: `kobalte`, `solid`
 - **[dennev](https://github.com/dennev)** for their contributions to: `kobalte`, `solid`
 - **[devagrawal09](https://github.com/devagrawal09)** for their contributions to: `kobalte`, `solid`
+- **[dimpase](https://github.com/dimpase)** for their contributions to: `numpy`, `scipy`
 - **[dklassic](https://github.com/dklassic)** for their contributions to: `plugins-workspace`, `tauri`
+- **[dlax](https://github.com/dlax)** for their contributions to: `numpy`, `scipy`
 - **[durka](https://github.com/durka)** for their contributions to: `clap`, `strum`
+- **[dwf](https://github.com/dwf)** for their contributions to: `numpy`, `scipy`
+- **[eendebakpt](https://github.com/eendebakpt)** for their contributions to: `numpy`, `scipy`
+- **[eltociear](https://github.com/eltociear)** for their contributions to: `numpy`, `tauri`
+- **[endolith](https://github.com/endolith)** for their contributions to: `numpy`, `scipy`
+- **[eric-jones](https://github.com/eric-jones)** for their contributions to: `numpy`, `scipy`
+- **[eric-wieser](https://github.com/eric-wieser)** for their contributions to: `numpy`, `scipy`
+- **[ev-br](https://github.com/ev-br)** for their contributions to: `numpy`, `scipy`
+- **[ewmoore](https://github.com/ewmoore)** for their contributions to: `numpy`, `scipy`
 - **[farisbasha](https://github.com/farisbasha)** for their contributions to: `marked`, `solid`
+- **[gfyoung](https://github.com/gfyoung)** for their contributions to: `numpy`, `scipy`
 - **[gibson042](https://github.com/gibson042)** for their contributions to: `DOMPurify`, `marked`
+- **[grlee77](https://github.com/grlee77)** for their contributions to: `numpy`, `scipy`
+- **[h-vetinari](https://github.com/h-vetinari)** for their contributions to: `numpy`, `scipy`
+- **[h3jia](https://github.com/h3jia)** for their contributions to: `numpy`, `scipy`
 - **[hcpl](https://github.com/hcpl)** for their contributions to: `futures-rs`, `serde`
+- **[hoodmane](https://github.com/hoodmane)** for their contributions to: `numpy`, `scipy`
 - **[huonw](https://github.com/huonw)** for their contributions to: `clap`, `log`
 - **[i-c-b](https://github.com/i-c-b)** for their contributions to: `plugins-workspace`, `tauri`
 - **[igor-raits](https://github.com/igor-raits)** for their contributions to: `clap`, `once_cell`
 - **[imp](https://github.com/imp)** for their contributions to: `futures-rs`, `json`
+- **[insertinterestingnamehere](https://github.com/insertinterestingnamehere)** for their contributions to: `numpy`, `scipy`
 - **[isSerge](https://github.com/isSerge)** for their contributions to: `rhai`, `rig`
 - **[ishitatsuyuki](https://github.com/ishitatsuyuki)** for their contributions to: `cpal`, `futures-rs`
+- **[isuruf](https://github.com/isuruf)** for their contributions to: `numpy`, `scipy`
 - **[itisrmk](https://github.com/itisrmk)** for their contributions to: `marked`, `solid`
+- **[jaimefrio](https://github.com/jaimefrio)** for their contributions to: `numpy`, `scipy`
+- **[jakevdp](https://github.com/jakevdp)** for their contributions to: `numpy`, `scipy`
+- **[jarrodmillman](https://github.com/jarrodmillman)** for their contributions to: `numpy`, `scipy`
 - **[jbolda](https://github.com/jbolda)** for their contributions to: `plugins-workspace`, `tauri`
+- **[jcmgray](https://github.com/jcmgray)** for their contributions to: `numpy`, `scipy`
 - **[jesnor](https://github.com/jesnor)** for their contributions to: `Symphonia`, `cpal`
+- **[jfbu](https://github.com/jfbu)** for their contributions to: `numpy`, `scipy`
+- **[jjhelmus](https://github.com/jjhelmus)** for their contributions to: `numpy`, `scipy`
 - **[jonhoo](https://github.com/jonhoo)** for their contributions to: `futures-rs`, `serde`
+- **[jor-](https://github.com/jor-)** for their contributions to: `numpy`, `scipy`
 - **[jrobsonchase](https://github.com/jrobsonchase)** for their contributions to: `futures-rs`, `serde`
+- **[jseabold](https://github.com/jseabold)** for their contributions to: `numpy`, `scipy`
+- **[juliantaylor](https://github.com/juliantaylor)** for their contributions to: `numpy`, `scipy`
 - **[justjavac](https://github.com/justjavac)** for their contributions to: `clap`, `tauri`
 - **[jwilm](https://github.com/jwilm)** for their contributions to: `json`, `serde`
 - **[kandrelczyk](https://github.com/kandrelczyk)** for their contributions to: `plugins-workspace`, `tauri`
 - **[khuey](https://github.com/khuey)** for their contributions to: `futures-rs`, `once_cell`
+- **[kohr-h](https://github.com/kohr-h)** for their contributions to: `numpy`, `scipy`
 - **[kornelski](https://github.com/kornelski)** for their contributions to: `clap`, `tauri`
 - **[kpreid](https://github.com/kpreid)** for their contributions to: `clap`, `rust-base64`
+- **[lagru](https://github.com/lagru)** for their contributions to: `numpy`, `scipy`
+- **[larsmans](https://github.com/larsmans)** for their contributions to: `numpy`, `scipy`
+- **[larsoner](https://github.com/larsoner)** for their contributions to: `numpy`, `scipy`
+- **[lazerg](https://github.com/lazerg)** for their contributions to: `numpy`, `tauri`
 - **[ldm0](https://github.com/ldm0)** for their contributions to: `clap`, `postcard`
 - **[leeoniya](https://github.com/leeoniya)** for their contributions to: `codemirror5`, `uPlot`
+- **[lesteve](https://github.com/lesteve)** for their contributions to: `numpy`, `scipy`
+- **[lgeiger](https://github.com/lgeiger)** for their contributions to: `numpy`, `scipy`
+- **[lorentzenchr](https://github.com/lorentzenchr)** for their contributions to: `numpy`, `scipy`
 - **[lprnmns](https://github.com/lprnmns)** for their contributions to: `i18next`, `marked`
+- **[lpsinger](https://github.com/lpsinger)** for their contributions to: `numpy`, `scipy`
 - **[lu-zero](https://github.com/lu-zero)** for their contributions to: `clap`, `cpal`
+- **[lucascolley](https://github.com/lucascolley)** for their contributions to: `numpy`, `scipy`
 - **[lucasfernog](https://github.com/lucasfernog)** for their contributions to: `plugins-workspace`, `tauri`
 - **[lucasfernog-crabnebula](https://github.com/lucasfernog-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
+- **[luispedro](https://github.com/luispedro)** for their contributions to: `numpy`, `rhai`
+- **[lysnikolaou](https://github.com/lysnikolaou)** for their contributions to: `numpy`, `scipy`
+- **[madphysicist](https://github.com/madphysicist)** for their contributions to: `numpy`, `scipy`
+- **[magnusja](https://github.com/magnusja)** for their contributions to: `rhai`, `scipy`
 - **[marijnh](https://github.com/marijnh)** for their contributions to: `codemirror5`, `lang-javascript`
 - **[mathstuf](https://github.com/mathstuf)** for their contributions to: `futures-rs`, `thiserror`
 - **[matklad](https://github.com/matklad)** for their contributions to: `futures-rs`, `once_cell`
+- **[matthew-brett](https://github.com/matthew-brett)** for their contributions to: `numpy`, `scipy`
+- **[mattip](https://github.com/mattip)** for their contributions to: `numpy`, `scipy`
+- **[mdboom](https://github.com/mdboom)** for their contributions to: `jsonschema`, `numpy`
+- **[mdhaber](https://github.com/mdhaber)** for their contributions to: `numpy`, `scipy`
+- **[melissawm](https://github.com/melissawm)** for their contributions to: `numpy`, `scipy`
+- **[mgeier](https://github.com/mgeier)** for their contributions to: `numpy`, `python-soundfile`
+- **[mreineck](https://github.com/mreineck)** for their contributions to: `numpy`, `scipy`
+- **[mtsokol](https://github.com/mtsokol)** for their contributions to: `numpy`, `scipy`
+- **[mvollrath](https://github.com/mvollrath)** for their contributions to: `librosa`, `python-soundfile`
+- **[mwtoews](https://github.com/mwtoews)** for their contributions to: `numpy`, `scipy`
 - **[nabijaczleweli](https://github.com/nabijaczleweli)** for their contributions to: `clap`, `futures-rs`
 - **[naman-crabnebula](https://github.com/naman-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
+- **[noritada](https://github.com/noritada)** for their contributions to: `clap`, `numpy`
+- **[nschloe](https://github.com/nschloe)** for their contributions to: `numpy`, `scipy`
+- **[ogrisel](https://github.com/ogrisel)** for their contributions to: `numpy`, `scipy`
+- **[oleksandr-pavlyk](https://github.com/oleksandr-pavlyk)** for their contributions to: `numpy`, `scipy`
 - **[oli-obk](https://github.com/oli-obk)** for their contributions to: `json`, `serde`
 - **[olivierlemasle](https://github.com/olivierlemasle)** for their contributions to: `plugins-workspace`, `tauri`
 - **[onehumandev](https://github.com/onehumandev)** for their contributions to: `plugins-workspace`, `tauri`
 - **[osiewicz](https://github.com/osiewicz)** for their contributions to: `json`, `serde`
 - **[paolobarbolini](https://github.com/paolobarbolini)** for their contributions to: `futures-rs`, `strum`
+- **[pearu](https://github.com/pearu)** for their contributions to: `numpy`, `scipy`
+- **[perimosocordiae](https://github.com/perimosocordiae)** for their contributions to: `numpy`, `scipy`
+- **[person142](https://github.com/person142)** for their contributions to: `numpy`, `scipy`
 - **[pewsheen](https://github.com/pewsheen)** for their contributions to: `plugins-workspace`, `tauri`
+- **[peytondmurray](https://github.com/peytondmurray)** for their contributions to: `numpy`, `scipy`
+- **[pv](https://github.com/pv)** for their contributions to: `numpy`, `scipy`
+- **[rainwoodman](https://github.com/rainwoodman)** for their contributions to: `numpy`, `scipy`
+- **[rc](https://github.com/rc)** for their contributions to: `numpy`, `scipy`
 - **[renovate-bot](https://github.com/renovate-bot)** for their contributions to: `color2k`, `plugins-workspace`
 - **[rex4539](https://github.com/rex4539)** for their contributions to: `cpal`, `tauri`
+- **[rgommers](https://github.com/rgommers)** for their contributions to: `numpy`, `scipy`
 - **[riccardoperra](https://github.com/riccardoperra)** for their contributions to: `kobalte`, `solid`
 - **[richard-uk1](https://github.com/richard-uk1)** for their contributions to: `cpal`, `serde`
+- **[rkern](https://github.com/rkern)** for their contributions to: `numpy`, `scipy`
+- **[rossbar](https://github.com/rossbar)** for their contributions to: `numpy`, `scipy`
+- **[rth](https://github.com/rth)** for their contributions to: `numpy`, `scipy`
 - **[saethlin](https://github.com/saethlin)** for their contributions to: `once_cell`, `serde`
 - **[schungx](https://github.com/schungx)** for their contributions to: `rhai`, `rhai-sci`
+- **[scottshambaugh](https://github.com/scottshambaugh)** for their contributions to: `numpy`, `scipy`
+- **[seberg](https://github.com/seberg)** for their contributions to: `numpy`, `scipy`
+- **[serge-sans-paille](https://github.com/serge-sans-paille)** for their contributions to: `numpy`, `scipy`
+- **[sethtroisi](https://github.com/sethtroisi)** for their contributions to: `numpy`, `scipy`
 - **[sfackler](https://github.com/sfackler)** for their contributions to: `log`, `serde`
 - **[sgrif](https://github.com/sgrif)** for their contributions to: `futures-rs`, `serde`
+- **[shoyer](https://github.com/shoyer)** for their contributions to: `numpy`, `scipy`
 - **[silverwind](https://github.com/silverwind)** for their contributions to: `codemirror5`, `uPlot`
 - **[simonhyll](https://github.com/simonhyll)** for their contributions to: `plugins-workspace`, `tauri`
 - **[spinda](https://github.com/spinda)** for their contributions to: `futures-rs`, `serde`
 - **[srijs](https://github.com/srijs)** for their contributions to: `futures-rs`, `json`
+- **[star1327p](https://github.com/star1327p)** for their contributions to: `numpy`, `scipy`
+- **[stefanv](https://github.com/stefanv)** for their contributions to: `numpy`, `scipy`
+- **[stratakis](https://github.com/stratakis)** for their contributions to: `numpy`, `scipy`
 - **[styfle](https://github.com/styfle)** for their contributions to: `DOMPurify`, `marked`
+- **[tacaswell](https://github.com/tacaswell)** for their contributions to: `numpy`, `scipy`
 - **[tbu-](https://github.com/tbu-)** for their contributions to: `clap`, `serde`
+- **[teoliphant](https://github.com/teoliphant)** for their contributions to: `numpy`, `scipy`
 - **[thedanchez](https://github.com/thedanchez)** for their contributions to: `solid-flow`, `solid-uplot`
 - **[therealprof](https://github.com/therealprof)** for their contributions to: `clap`, `postcard`
 - **[thetarnav](https://github.com/thetarnav)** for their contributions to: `kobalte`, `solid`
 - **[thewh1teagle](https://github.com/thewh1teagle)** for their contributions to: `plugins-workspace`, `tauri`
+- **[thomasjpfan](https://github.com/thomasjpfan)** for their contributions to: `numpy`, `scipy`
+- **[thouis](https://github.com/thouis)** for their contributions to: `numpy`, `scipy`
+- **[tillahoffmann](https://github.com/tillahoffmann)** for their contributions to: `python-soundfile`, `scipy`
 - **[tillmann-crabnebula](https://github.com/tillmann-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
+- **[timleslie](https://github.com/timleslie)** for their contributions to: `numpy`, `scipy`
+- **[tirthasheshpatel](https://github.com/tirthasheshpatel)** for their contributions to: `numpy`, `scipy`
 - **[tisonkun](https://github.com/tisonkun)** for their contributions to: `futures-rs`, `log`
+- **[toddrjen](https://github.com/toddrjen)** for their contributions to: `python-soundfile`, `scipy`
 - **[tomaionescu](https://github.com/tomaionescu)** for their contributions to: `marked`, `rhai`
 - **[tomaka](https://github.com/tomaka)** for their contributions to: `cpal`, `futures-rs`
 - **[tonycoder-hub](https://github.com/tonycoder-hub)** for their contributions to: `marked`, `rhai`
+- **[toslunar](https://github.com/toslunar)** for their contributions to: `numpy`, `scipy`
+- **[trallard](https://github.com/trallard)** for their contributions to: `numpy`, `scipy`
 - **[tshepang](https://github.com/tshepang)** for their contributions to: `clap`, `futures-rs`
+- **[tupui](https://github.com/tupui)** for their contributions to: `numpy`, `scipy`
 - **[tweidinger](https://github.com/tweidinger)** for their contributions to: `plugins-workspace`, `tauri`
+- **[tylerjereddy](https://github.com/tylerjereddy)** for their contributions to: `numpy`, `scipy`
 - **[tyranron](https://github.com/tyranron)** for their contributions to: `futures-rs`, `once_cell`
 - **[udoprog](https://github.com/udoprog)** for their contributions to: `Symphonia`, `rhai`
 - **[untitaker](https://github.com/untitaker)** for their contributions to: `clap`, `rust-base64`
@@ -138,8 +261,11 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[vdang-crabnebula](https://github.com/vdang-crabnebula)** for their contributions to: `plugins-workspace`, `tauri`
 - **[velocitysystems](https://github.com/velocitysystems)** for their contributions to: `plugins-workspace`, `tauri`
 - **[waywardmonkeys](https://github.com/waywardmonkeys)** for their contributions to: `codemirror5`, `fluent-rs`
+- **[xoviat](https://github.com/xoviat)** for their contributions to: `numpy`, `scipy`
 - **[xu-cheng](https://github.com/xu-cheng)** for their contributions to: `once_cell`, `postcard`
+- **[yarikoptic](https://github.com/yarikoptic)** for their contributions to: `numpy`, `scipy`
 - **[zbraniecki](https://github.com/zbraniecki)** for their contributions to: `fluent-rs`, `unic-locale`
+- **[zerothi](https://github.com/zerothi)** for their contributions to: `numpy`, `scipy`
 - **[00200200](https://github.com/00200200)** for their contributions to: `json`
 - **[0323pin](https://github.com/0323pin)** for their contributions to: `cpal`
 - **[0b10011](https://github.com/0b10011)** for their contributions to: `codemirror5`
@@ -152,30 +278,49 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[0xSobky](https://github.com/0xSobky)** for their contributions to: `DOMPurify`
 - **[0xdw](https://github.com/0xdw)** for their contributions to: `codemirror5`
 - **[0xedward](https://github.com/0xedward)** for their contributions to: `DOMPurify`
+- **[1fish2](https://github.com/1fish2)** for their contributions to: `numpy`
 - **[2wheeh](https://github.com/2wheeh)** for their contributions to: `solid`
 - **[39zde](https://github.com/39zde)** for their contributions to: `tauri`
 - **[414owen](https://github.com/414owen)** for their contributions to: `futures-rs`
+- **[87](https://github.com/87)** for their contributions to: `numpy`
 - **[8LWXpg](https://github.com/8LWXpg)** for their contributions to: `clap`
 - **[963s](https://github.com/963s)** for their contributions to: `plugins-workspace`
 - **[9renpoto](https://github.com/9renpoto)** for their contributions to: `dagre`
 - **[A-kirami](https://github.com/A-kirami)** for their contributions to: `tauri`
+- **[AA-Turner](https://github.com/AA-Turner)** for their contributions to: `numpy`
+- **[ADmitri42](https://github.com/ADmitri42)** for their contributions to: `scipy`
 - **[Aaron1011](https://github.com/Aaron1011)** for their contributions to: `clap`
 - **[AbdelrahmanHafez](https://github.com/AbdelrahmanHafez)** for their contributions to: `marked`
 - **[Abendrill](https://github.com/Abendrill)** for their contributions to: `rhai`
+- **[Abhi210](https://github.com/Abhi210)** for their contributions to: `numpy`
+- **[Adhyansinghgupta](https://github.com/Adhyansinghgupta)** for their contributions to: `numpy`
+- **[AdrianRasoOnGit](https://github.com/AdrianRasoOnGit)** for their contributions to: `scipy`
 - **[AlaricSenat](https://github.com/AlaricSenat)** for their contributions to: `Symphonia`
 - **[AldaronLau](https://github.com/AldaronLau)** for their contributions to: `log`
 - **[AlephAlpha](https://github.com/AlephAlpha)** for their contributions to: `rust-base64`
+- **[AlexGrig](https://github.com/AlexGrig)** for their contributions to: `scipy`
+- **[AlexMetsai](https://github.com/AlexMetsai)** for their contributions to: `librosa`
 - **[AlexTMjugador](https://github.com/AlexTMjugador)** for their contributions to: `tauri`
 - **[AlexanderPrendota](https://github.com/AlexanderPrendota)** for their contributions to: `codemirror5`
 - **[Alind1007](https://github.com/Alind1007)** for their contributions to: `marked`
 - **[Alpha1337k](https://github.com/Alpha1337k)** for their contributions to: `clap`
+- **[AltuRome](https://github.com/AltuRome)** for their contributions to: `numpy`
 - **[AlyoshaVasilieva](https://github.com/AlyoshaVasilieva)** for their contributions to: `clap`
 - **[Amanieu](https://github.com/Amanieu)** for their contributions to: `log`
 - **[Andarist](https://github.com/Andarist)** for their contributions to: `marked`
+- **[AndreasKaratzas](https://github.com/AndreasKaratzas)** for their contributions to: `python-soundfile`
+- **[Andreea-G](https://github.com/Andreea-G)** for their contributions to: `scipy`
 - **[Andreybest](https://github.com/Andreybest)** for their contributions to: `tauri`
+- **[Androp0v](https://github.com/Androp0v)** for their contributions to: `numpy`
 - **[AndyGauge](https://github.com/AndyGauge)** for their contributions to: `log`
 - **[AngelicosPhosphoros](https://github.com/AngelicosPhosphoros)** for their contributions to: `log`
+- **[Aniketsy](https://github.com/Aniketsy)** for their contributions to: `numpy`
+- **[AnirudhDagar](https://github.com/AnirudhDagar)** for their contributions to: `scipy`
+- **[AnkitAhlawat7742](https://github.com/AnkitAhlawat7742)** for their contributions to: `numpy`
+- **[ApamNapat](https://github.com/ApamNapat)** for their contributions to: `jsonschema`
 - **[Arian8j2](https://github.com/Arian8j2)** for their contributions to: `strum`
+- **[Armavica](https://github.com/Armavica)** for their contributions to: `scipy`
+- **[ArmstrongJ](https://github.com/ArmstrongJ)** for their contributions to: `scipy`
 - **[ArnaudRinquin](https://github.com/ArnaudRinquin)** for their contributions to: `i18next`
 - **[Arnavion](https://github.com/Arnavion)** for their contributions to: `once_cell`
 - **[Arniedude5342](https://github.com/Arniedude5342)** for their contributions to: `marked`
@@ -185,8 +330,11 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[AshKyd](https://github.com/AshKyd)** for their contributions to: `i18next`
 - **[Asimmirzac](https://github.com/Asimmirzac)** for their contributions to: `i18next`
 - **[AtheistP3ace](https://github.com/AtheistP3ace)** for their contributions to: `i18next`
+- **[AtsushiSakai](https://github.com/AtsushiSakai)** for their contributions to: `scipy`
 - **[AustinJ235](https://github.com/AustinJ235)** for their contributions to: `cpal`
+- **[Balandat](https://github.com/Balandat)** for their contributions to: `scipy`
 - **[Baptistemontan](https://github.com/Baptistemontan)** for their contributions to: `serde`
+- **[BasilLiekens](https://github.com/BasilLiekens)** for their contributions to: `scipy`
 - **[Batarian711](https://github.com/Batarian711)** for their contributions to: `once_cell`
 - **[Be-ing](https://github.com/Be-ing)** for their contributions to: `Symphonia`
 - **[Benjas333](https://github.com/Benjas333)** for their contributions to: `clap`
@@ -197,6 +345,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[BillionClaw](https://github.com/BillionClaw)** for their contributions to: `rig`
 - **[Binero](https://github.com/Binero)** for their contributions to: `serde`
 - **[BlackHoleFox](https://github.com/BlackHoleFox)** for their contributions to: `Symphonia`
+- **[Bouke](https://github.com/Bouke)** for their contributions to: `jsonschema`
 - **[Br1ght0ne](https://github.com/Br1ght0ne)** for their contributions to: `clap`
 - **[BrandonXLF](https://github.com/BrandonXLF)** for their contributions to: `clap`
 - **[BrianHung](https://github.com/BrianHung)** for their contributions to: `codemirror5`
@@ -204,32 +353,50 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[CBJamo](https://github.com/CBJamo)** for their contributions to: `postcard`
 - **[Calder-Ty](https://github.com/Calder-Ty)** for their contributions to: `clap`
 - **[Calsign](https://github.com/Calsign)** for their contributions to: `postcard`
-- **[Carreau](https://github.com/Carreau)** for their contributions to: `codemirror5`
 - **[CastilloDel](https://github.com/CastilloDel)** for their contributions to: `clap`
 - **[CertainLach](https://github.com/CertainLach)** for their contributions to: `clap`
+- **[ChVeen](https://github.com/ChVeen)** for their contributions to: `scipy`
+- **[ChadFulton](https://github.com/ChadFulton)** for their contributions to: `scipy`
+- **[CharlesMasson](https://github.com/CharlesMasson)** for their contributions to: `scipy`
 - **[CharoenwitKunna](https://github.com/CharoenwitKunna)** for their contributions to: `thiserror`
 - **[ChaseKnowlden](https://github.com/ChaseKnowlden)** for their contributions to: `tauri`
 - **[ChocolateLoverRaj](https://github.com/ChocolateLoverRaj)** for their contributions to: `postcard`
+- **[ChrisBarker-NOAA](https://github.com/ChrisBarker-NOAA)** for their contributions to: `numpy`
 - **[ChrisWren](https://github.com/ChrisWren)** for their contributions to: `marked`
+- **[ChristinaDec](https://github.com/ChristinaDec)** for their contributions to: `numpy`
 - **[ChristophWurst](https://github.com/ChristophWurst)** for their contributions to: `futures-rs`
 - **[Clashsoft](https://github.com/Clashsoft)** for their contributions to: `codemirror5`
+- **[ClemensFMN](https://github.com/ClemensFMN)** for their contributions to: `scipy`
+- **[CloseChoice](https://github.com/CloseChoice)** for their contributions to: `numpy`
 - **[CoderStefan](https://github.com/CoderStefan)** for their contributions to: `i18next`
 - **[ConradIrwin](https://github.com/ConradIrwin)** for their contributions to: `DOMPurify`
 - **[Copilot](https://github.com/apps/copilot-swe-agent)** for their contributions to: `rhai`
+- **[Cortexelus](https://github.com/Cortexelus)** for their contributions to: `librosa`
 - **[CrabNejonas](https://github.com/CrabNejonas)** for their contributions to: `tauri`
 - **[CreepySkeleton](https://github.com/CreepySkeleton)** for their contributions to: `clap`
 - **[CryZe](https://github.com/CryZe)** for their contributions to: `rust-base64`
 - **[DIvkov575](https://github.com/DIvkov575)** for their contributions to: `log`
 - **[Daedaluz](https://github.com/Daedaluz)** for their contributions to: `tauri`
+- **[Daniel-B-Smith](https://github.com/Daniel-B-Smith)** for their contributions to: `scipy`
+- **[Daniel-Haas-B](https://github.com/Daniel-Haas-B)** for their contributions to: `librosa`
 - **[DanielEScherzer](https://github.com/DanielEScherzer)** for their contributions to: `log`
-- **[DavidKorczynski](https://github.com/DavidKorczynski)** for their contributions to: `json`
+- **[DanielNoord](https://github.com/DanielNoord)** for their contributions to: `jsonschema`
+- **[Dapid](https://github.com/Dapid)** for their contributions to: `scipy`
 - **[DeTeam](https://github.com/DeTeam)** for their contributions to: `tauri`
 - **[Decodetalkers](https://github.com/Decodetalkers)** for their contributions to: `cpal`
 - **[Deedasmi](https://github.com/Deedasmi)** for their contributions to: `clap`
+- **[DerWeh](https://github.com/DerWeh)** for their contributions to: `scipy`
 - **[Dev79844](https://github.com/Dev79844)** for their contributions to: `rig`
+- **[Devam0311](https://github.com/Devam0311)** for their contributions to: `numpy`
+- **[Developer-Ecosystem-Engineering](https://github.com/Developer-Ecosystem-Engineering)** for their contributions to: `numpy`
+- **[DevinShanahan](https://github.com/DevinShanahan)** for their contributions to: `numpy`
+- **[DhavalParmar61](https://github.com/DhavalParmar61)** for their contributions to: `numpy`
 - **[Dicklessgreat](https://github.com/Dicklessgreat)** for their contributions to: `cpal`
+- **[DietBru](https://github.com/DietBru)** for their contributions to: `scipy`
 - **[Dominator008](https://github.com/Dominator008)** for their contributions to: `codemirror5`
+- **[DominicChm](https://github.com/DominicChm)** for their contributions to: `scipy`
 - **[Dr-Emann](https://github.com/Dr-Emann)** for their contributions to: `codemirror5`
+- **[DrGFreeman](https://github.com/DrGFreeman)** for their contributions to: `jsonschema`
 - **[DrSensor](https://github.com/DrSensor)** for their contributions to: `tauri`
 - **[Dreaming-Codes](https://github.com/Dreaming-Codes)** for their contributions to: `plugins-workspace`
 - **[DreierF](https://github.com/DreierF)** for their contributions to: `marked`
@@ -237,33 +404,49 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[Dylan-DPC](https://github.com/Dylan-DPC)** for their contributions to: `clap`
 - **[EdJoPaTo](https://github.com/EdJoPaTo)** for their contributions to: `clap`
 - **[EduardF1](https://github.com/EduardF1)** for their contributions to: `kobalte`
+- **[Eight1911](https://github.com/Eight1911)** for their contributions to: `scipy`
 - **[Eijebong](https://github.com/Eijebong)** for their contributions to: `clap`
 - **[EinarasGar](https://github.com/EinarasGar)** for their contributions to: `rig`
 - **[EkardNT](https://github.com/EkardNT)** for their contributions to: `futures-rs`
 - **[Eliah-Lakhin](https://github.com/Eliah-Lakhin)** for their contributions to: `rhai`
 - **[Elindorath](https://github.com/Elindorath)** for their contributions to: `i18next`
+- **[Elle-Musoke](https://github.com/Elle-Musoke)** for their contributions to: `scipy`
 - **[EmiPhil](https://github.com/EmiPhil)** for their contributions to: `uPlot`
 - **[Emilgardis](https://github.com/Emilgardis)** for their contributions to: `fundsp`
+- **[Enricoftw](https://github.com/Enricoftw)** for their contributions to: `scipy`
 - **[Enselic](https://github.com/Enselic)** for their contributions to: `once_cell`
+- **[EpicWink](https://github.com/EpicWink)** for their contributions to: `jsonschema`
 - **[ErikWDev](https://github.com/ErikWDev)** for their contributions to: `log`
 - **[ErwanLegrand](https://github.com/ErwanLegrand)** for their contributions to: `cpal`
+- **[Ethan0456](https://github.com/Ethan0456)** for their contributions to: `numpy`
+- **[EwoutH](https://github.com/EwoutH)** for their contributions to: `scipy`
 - **[Exelord](https://github.com/Exelord)** for their contributions to: `solid`
+- **[FFY00](https://github.com/FFY00)** for their contributions to: `numpy`
+- **[FabricioS](https://github.com/FabricioS)** for their contributions to: `scipy`
 - **[FayCarsons](https://github.com/FayCarsons)** for their contributions to: `rig`
 - **[Feder1co5oave](https://github.com/Feder1co5oave)** for their contributions to: `marked`
+- **[FelixHartmann](https://github.com/FelixHartmann)** for their contributions to: `numpy`
 - **[FelixMcFelix](https://github.com/FelixMcFelix)** for their contributions to: `Symphonia`
+- **[FirefoxMetzger](https://github.com/FirefoxMetzger)** for their contributions to: `scipy`
 - **[Flaise](https://github.com/Flaise)** for their contributions to: `serde`
 - **[ForbesLindesay](https://github.com/ForbesLindesay)** for their contributions to: `codemirror5`
 - **[FordLawnmower](https://github.com/FordLawnmower)** for their contributions to: `codemirror5`
 - **[ForeverAngry](https://github.com/ForeverAngry)** for their contributions to: `rig`
 - **[Fractal-Tess](https://github.com/Fractal-Tess)** for their contributions to: `tauri`
+- **[FranzForstmayr](https://github.com/FranzForstmayr)** for their contributions to: `scipy`
 - **[Freax13](https://github.com/Freax13)** for their contributions to: `json`
 - **[FrodoLuo](https://github.com/FrodoLuo)** for their contributions to: `uPlot`
 - **[GREsau](https://github.com/GREsau)** for their contributions to: `json`
+- **[GabLeRoux](https://github.com/GabLeRoux)** for their contributions to: `jsonschema`
 - **[GabbeV](https://github.com/GabbeV)** for their contributions to: `solid`
+- **[GaelVaroquaux](https://github.com/GaelVaroquaux)** for their contributions to: `scipy`
 - **[Gankra](https://github.com/Gankra)** for their contributions to: `serde`
+- **[Garrett-R](https://github.com/Garrett-R)** for their contributions to: `numpy`
+- **[Gattocrucco](https://github.com/Gattocrucco)** for their contributions to: `scipy`
 - **[Gavin-Gong](https://github.com/Gavin-Gong)** for their contributions to: `solid`
 - **[Geal](https://github.com/Geal)** for their contributions to: `cpal`
 - **[Gerharddc](https://github.com/Gerharddc)** for their contributions to: `postcard`
+- **[Geson-anko](https://github.com/Geson-anko)** for their contributions to: `python-soundfile`
 - **[Gigabyte5671](https://github.com/Gigabyte5671)** for their contributions to: `DOMPurify`
 - **[GilShoshan94](https://github.com/GilShoshan94)** for their contributions to: `clap`
 - **[GlennMatthys](https://github.com/GlennMatthys)** for their contributions to: `uPlot`
@@ -273,29 +456,44 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[GrantGryczan](https://github.com/GrantGryczan)** for their contributions to: `DOMPurify`
 - **[GreedyC](https://github.com/GreedyC)** for their contributions to: `marked`
 - **[GyrosOfWar](https://github.com/GyrosOfWar)** for their contributions to: `json`
+- **[HDembinski](https://github.com/HDembinski)** for their contributions to: `scipy`
 - **[HEnquist](https://github.com/HEnquist)** for their contributions to: `cpal`
+- **[HabibiHye](https://github.com/HabibiHye)** for their contributions to: `numpy`
 - **[HactarCE](https://github.com/HactarCE)** for their contributions to: `rhai`
 - **[Hainesy](https://github.com/Hainesy)** for their contributions to: `solid`
 - **[HalfVoxel](https://github.com/HalfVoxel)** for their contributions to: `ts-rs`
+- **[Harishmcw](https://github.com/Harishmcw)** for their contributions to: `python-soundfile`
+- **[HarshCasper](https://github.com/HarshCasper)** for their contributions to: `scipy`
 - **[Heliozoa](https://github.com/Heliozoa)** for their contributions to: `ts-rs`
 - **[Herohtar](https://github.com/Herohtar)** for their contributions to: `Symphonia`
+- **[HexDecimal](https://github.com/HexDecimal)** for their contributions to: `python-soundfile`
 - **[HigherOrderLogic](https://github.com/HigherOrderLogic)** for their contributions to: `log`
 - **[Hiten-dev-ai](https://github.com/Hiten-dev-ai)** for their contributions to: `marked`
+- **[HughStanway](https://github.com/HughStanway)** for their contributions to: `numpy`
 - **[Huliiiiii](https://github.com/Huliiiiii)** for their contributions to: `solid`
 - **[Hushlor](https://github.com/Hushlor)** for their contributions to: `tauri`
 - **[HybridEidolon](https://github.com/HybridEidolon)** for their contributions to: `cpal`
+- **[I--P](https://github.com/I--P)** for their contributions to: `scipy`
+- **[Ijtihed](https://github.com/Ijtihed)** for their contributions to: `numpy`
+- **[Illviljan](https://github.com/Illviljan)** for their contributions to: `numpy`
 - **[ImTheSquid](https://github.com/ImTheSquid)** for their contributions to: `rhai`
 - **[Imberflur](https://github.com/Imberflur)** for their contributions to: `once_cell`
 - **[ImgBotApp](https://github.com/ImgBotApp)** for their contributions to: `dockview`
+- **[InessaPawson](https://github.com/InessaPawson)** for their contributions to: `numpy`
 - **[IsaacMarovitz](https://github.com/IsaacMarovitz)** for their contributions to: `fundsp`
 - **[JOE1994](https://github.com/JOE1994)** for their contributions to: `futures-rs`
+- **[JacobHass8](https://github.com/JacobHass8)** for their contributions to: `scipy`
 - **[JafarAkhondali](https://github.com/JafarAkhondali)** for their contributions to: `dockview`
+- **[Jajcus](https://github.com/Jajcus)** for their contributions to: `python-soundfile`
 - **[Jake-Shadle](https://github.com/Jake-Shadle)** for their contributions to: `cpal`
 - **[JanTrotnow](https://github.com/JanTrotnow)** for their contributions to: `i18next`
 - **[JasonLG1979](https://github.com/JasonLG1979)** for their contributions to: `Symphonia`
 - **[JasperDeSutter](https://github.com/JasperDeSutter)** for their contributions to: `fluent-rs`
+- **[JesseLivezey](https://github.com/JesseLivezey)** for their contributions to: `scipy`
 - **[Jetttyy777](https://github.com/Jetttyy777)** for their contributions to: `cpal`
+- **[Jiacheng-Liu](https://github.com/Jiacheng-Liu)** for their contributions to: `scipy`
 - **[JimChenWYU](https://github.com/JimChenWYU)** for their contributions to: `strum`
+- **[JoOkuma](https://github.com/JoOkuma)** for their contributions to: `scipy`
 - **[Jocs](https://github.com/Jocs)** for their contributions to: `marked`
 - **[JoelEinbinder](https://github.com/JoelEinbinder)** for their contributions to: `codemirror5`
 - **[JohanesPeterV](https://github.com/JohanesPeterV)** for their contributions to: `marked`
@@ -304,9 +502,14 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[Joris-van-der-Wel](https://github.com/Joris-van-der-Wel)** for their contributions to: `DOMPurify`
 - **[JosephPecoraro](https://github.com/JosephPecoraro)** for their contributions to: `codemirror5`
 - **[JoshuaBatty](https://github.com/JoshuaBatty)** for their contributions to: `cpal`
+- **[JostMigenda](https://github.com/JostMigenda)** for their contributions to: `scipy`
 - **[JounQin](https://github.com/JounQin)** for their contributions to: `i18next`
+- **[JuliaPoo](https://github.com/JuliaPoo)** for their contributions to: `numpy`
+- **[Julian](https://github.com/Julian)** for their contributions to: `jsonschema`
 - **[Jutanium](https://github.com/Jutanium)** for their contributions to: `solid`
 - **[KDONG1224](https://github.com/KDONG1224)** for their contributions to: `dockview`
+- **[Kadermiyanyedi](https://github.com/Kadermiyanyedi)** for their contributions to: `numpy`
+- **[Kayvan-Zahiri](https://github.com/Kayvan-Zahiri)** for their contributions to: `librosa`
 - **[Kerollmops](https://github.com/Kerollmops)** for their contributions to: `clap`
 - **[Kjubikstronk](https://github.com/Kjubikstronk)** for their contributions to: `marked`
 - **[Klaster1](https://github.com/Klaster1)** for their contributions to: `uPlot`
@@ -314,66 +517,101 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[Kobzol](https://github.com/Kobzol)** for their contributions to: `log`
 - **[KodrAus](https://github.com/KodrAus)** for their contributions to: `log`
 - **[Kokoro2336](https://github.com/Kokoro2336)** for their contributions to: `tauri`
+- **[Konrad0](https://github.com/Konrad0)** for their contributions to: `scipy`
 - **[KostyaTretyak](https://github.com/KostyaTretyak)** for their contributions to: `marked`
+- **[KrisMinchev](https://github.com/KrisMinchev)** for their contributions to: `numpy`
 - **[Krout0n](https://github.com/Krout0n)** for their contributions to: `json`
 - **[KushalMeghani1644](https://github.com/KushalMeghani1644)** for their contributions to: `tauri`
 - **[KwanEsq](https://github.com/KwanEsq)** for their contributions to: `codemirror5`
 - **[KyDenZ](https://github.com/KyDenZ)** for their contributions to: `dockview`
+- **[KybernetikJo](https://github.com/KybernetikJo)** for their contributions to: `numpy`
 - **[Laegel](https://github.com/Laegel)** for their contributions to: `tauri`
 - **[Lanfei](https://github.com/Lanfei)** for their contributions to: `codemirror5`
 - **[Lanny](https://github.com/Lanny)** for their contributions to: `codemirror5`
 - **[LastExceed](https://github.com/LastExceed)** for their contributions to: `cpal`
 - **[LeSuisse](https://github.com/LeSuisse)** for their contributions to: `DOMPurify`
+- **[LeonaTaric](https://github.com/LeonaTaric)** for their contributions to: `numpy`
 - **[LeonardDrs](https://github.com/LeonardDrs)** for their contributions to: `i18next`
 - **[Leonya](https://github.com/Leonya)** for their contributions to: `codemirror5`
 - **[LiQuidProQuo](https://github.com/LiQuidProQuo)** for their contributions to: `solid`
+- **[Licht-T](https://github.com/Licht-T)** for their contributions to: `numpy`
+- **[LorenzNickel](https://github.com/LorenzNickel)** for their contributions to: `librosa`
 - **[Lorkydey](https://github.com/Lorkydey)** for their contributions to: `plugins-workspace`
 - **[LucioFranco](https://github.com/LucioFranco)** for their contributions to: `futures-rs`
 - **[Lukazoid](https://github.com/Lukazoid)** for their contributions to: `log`
 - **[Luni-4](https://github.com/Luni-4)** for their contributions to: `cpal`
 - **[Lymia](https://github.com/Lymia)** for their contributions to: `serde`
 - **[M4n5ter](https://github.com/M4n5ter)** for their contributions to: `rig`
+- **[MLsound](https://github.com/MLsound)** for their contributions to: `librosa`
+- **[MSeifert04](https://github.com/MSeifert04)** for their contributions to: `numpy`
+- **[MaanasArora](https://github.com/MaanasArora)** for their contributions to: `numpy`
 - **[MaddyGuthridge](https://github.com/MaddyGuthridge)** for their contributions to: `marked`
 - **[MajorBreakfast](https://github.com/MajorBreakfast)** for their contributions to: `futures-rs`
 - **[Malvoz](https://github.com/Malvoz)** for their contributions to: `DOMPurify`
 - **[Marco-Farruggio](https://github.com/Marco-Farruggio)** for their contributions to: `cpal`
+- **[MarcoGorelli](https://github.com/MarcoGorelli)** for their contributions to: `numpy`
 - **[MarcoPolo](https://github.com/MarcoPolo)** for their contributions to: `solid`
 - **[MarkBoyes](https://github.com/MarkBoyes)** for their contributions to: `codemirror5`
 - **[MarkMcCaskey](https://github.com/MarkMcCaskey)** for their contributions to: `log`
 - **[MarkusBordihn](https://github.com/MarkusBordihn)** for their contributions to: `codemirror5`
+- **[MarsBarLee](https://github.com/MarsBarLee)** for their contributions to: `numpy`
 - **[Martii](https://github.com/Martii)** for their contributions to: `marked`
 - **[Marve10s](https://github.com/Marve10s)** for their contributions to: `solid`
 - **[MasseGuillaume](https://github.com/MasseGuillaume)** for their contributions to: `codemirror5`
 - **[MathiasKoch](https://github.com/MathiasKoch)** for their contributions to: `serde`
 - **[Mathieu-Lala](https://github.com/Mathieu-Lala)** for their contributions to: `rhai`
 - **[MathieuTricoire](https://github.com/MathieuTricoire)** for their contributions to: `fluent-rs`
+- **[Matryoskas](https://github.com/Matryoskas)** for their contributions to: `scipy`
 - **[MatsSchrader](https://github.com/MatsSchrader)** for their contributions to: `dagre`
+- **[Matthew-Badin](https://github.com/Matthew-Badin)** for their contributions to: `numpy`
+- **[MatthewFlamm](https://github.com/MatthewFlamm)** for their contributions to: `scipy`
 - **[Matthias247](https://github.com/Matthias247)** for their contributions to: `futures-rs`
 - **[MavethGH](https://github.com/MavethGH)** for their contributions to: `rhai`
 - **[Me1000](https://github.com/Me1000)** for their contributions to: `codemirror5`
 - **[MendyBerger](https://github.com/MendyBerger)** for their contributions to: `strum`
 - **[MichaelChirico](https://github.com/MichaelChirico)** for their contributions to: `codemirror5`
 - **[MichaelHills](https://github.com/MichaelHills)** for their contributions to: `cpal`
+- **[MichaelMarien](https://github.com/MichaelMarien)** for their contributions to: `scipy`
+- **[Micky774](https://github.com/Micky774)** for their contributions to: `numpy`
+- **[MikhailRyazanov](https://github.com/MikhailRyazanov)** for their contributions to: `scipy`
+- **[MilaGolomozin](https://github.com/MilaGolomozin)** for their contributions to: `scipy`
+- **[MilesCranmer](https://github.com/MilesCranmer)** for their contributions to: `numpy`
 - **[Mingun](https://github.com/Mingun)** for their contributions to: `serde`
+- **[Mitchell-Faas](https://github.com/Mitchell-Faas)** for their contributions to: `numpy`
 - **[Mithgol](https://github.com/Mithgol)** for their contributions to: `marked`
 - **[ModProg](https://github.com/ModProg)** for their contributions to: `clap`
+- **[MohitKumar020291](https://github.com/MohitKumar020291)** for their contributions to: `numpy`
+- **[Mousius](https://github.com/Mousius)** for their contributions to: `numpy`
+- **[MrBago](https://github.com/MrBago)** for their contributions to: `numpy`
+- **[Mukulikaa](https://github.com/Mukulikaa)** for their contributions to: `numpy`
 - **[N-006](https://github.com/N-006)** for their contributions to: `clap`
 - **[NV](https://github.com/NV)** for their contributions to: `codemirror5`
 - **[NaNgets](https://github.com/NaNgets)** for their contributions to: `dockview`
+- **[Nandika32](https://github.com/Nandika32)** for their contributions to: `numpy`
 - **[NateScarlet](https://github.com/NateScarlet)** for their contributions to: `DOMPurify`
 - **[Nathan-Fenner](https://github.com/Nathan-Fenner)** for their contributions to: `dagre`
+- **[NeilGirdhar](https://github.com/NeilGirdhar)** for their contributions to: `scipy`
 - **[NeoLegends](https://github.com/NeoLegends)** for their contributions to: `futures-rs`
 - **[NickHackman](https://github.com/NickHackman)** for their contributions to: `clap`
+- **[NicolasHug](https://github.com/NicolasHug)** for their contributions to: `scipy`
 - **[Niedzwiedzw](https://github.com/Niedzwiedzw)** for their contributions to: `ts-rs`
 - **[NikVolf](https://github.com/NikVolf)** for their contributions to: `futures-rs`
+- **[NiklasKroeger](https://github.com/NiklasKroeger)** for their contributions to: `scipy`
+- **[Nodd](https://github.com/Nodd)** for their contributions to: `numpy`
 - **[Norbiros](https://github.com/Norbiros)** for their contributions to: `tauri`
+- **[Noxaster](https://github.com/Noxaster)** for their contributions to: `numpy`
 - **[Nukesor](https://github.com/Nukesor)** for their contributions to: `clap`
 - **[Numeration](https://github.com/Numeration)** for their contributions to: `rig`
+- **[NumesSanguis](https://github.com/NumesSanguis)** for their contributions to: `librosa`
 - **[NyxCode](https://github.com/NyxCode)** for their contributions to: `ts-rs`
 - **[OldKrab](https://github.com/OldKrab)** for their contributions to: `futures-rs`
+- **[OmarManzoor](https://github.com/OmarManzoor)** for their contributions to: `scipy`
 - **[Osspial](https://github.com/Osspial)** for their contributions to: `serde`
 - **[P-E-Meunier](https://github.com/P-E-Meunier)** for their contributions to: `futures-rs`
+- **[PSSF23](https://github.com/PSSF23)** for their contributions to: `scipy`
+- **[Padmashree06](https://github.com/Padmashree06)** for their contributions to: `jsonschema`
 - **[Page-](https://github.com/Page-)** for their contributions to: `codemirror5`
+- **[Patol75](https://github.com/Patol75)** for their contributions to: `scipy`
 - **[PeterDaveHello](https://github.com/PeterDaveHello)** for their contributions to: `i18next`
 - **[Peternator7](https://github.com/Peternator7)** for their contributions to: `strum`
 - **[Pharex38](https://github.com/Pharex38)** for their contributions to: `i18next`
@@ -385,58 +623,79 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[Pratyush](https://github.com/Pratyush)** for their contributions to: `serde`
 - **[Primigenus](https://github.com/Primigenus)** for their contributions to: `codemirror5`
 - **[ProtectedMode](https://github.com/ProtectedMode)** for their contributions to: `serde`
+- **[Psirus](https://github.com/Psirus)** for their contributions to: `scipy`
 - **[Puxhkar](https://github.com/Puxhkar)** for their contributions to: `marked`
+- **[Qiyu8](https://github.com/Qiyu8)** for their contributions to: `numpy`
+- **[QuLogic](https://github.com/QuLogic)** for their contributions to: `numpy`
 - **[QwF8PatkuU](https://github.com/QwF8PatkuU)** for their contributions to: `rig`
 - **[RPangrle](https://github.com/RPangrle)** for their contributions to: `codemirror5`
 - **[RalfJung](https://github.com/RalfJung)** for their contributions to: `once_cell`
 - **[Raphiiko](https://github.com/Raphiiko)** for their contributions to: `tauri`
 - **[RayJason](https://github.com/RayJason)** for their contributions to: `dockview`
 - **[RealDrPuc](https://github.com/RealDrPuc)** for their contributions to: `tauri`
+- **[Rishabh-git10](https://github.com/Rishabh-git10)** for their contributions to: `numpy`
 - **[Risto-Stevcev](https://github.com/Risto-Stevcev)** for their contributions to: `tauri`
+- **[RivkaW327](https://github.com/RivkaW327)** for their contributions to: `scipy`
 - **[Rockyrok77](https://github.com/Rockyrok77)** for their contributions to: `rhai`
 - **[Rodrigodd](https://github.com/Rodrigodd)** for their contributions to: `cpal`
 - **[Roguelazer](https://github.com/Roguelazer)** for their contributions to: `serde`
 - **[RohitPaul0007](https://github.com/RohitPaul0007)** for their contributions to: `dagre`
 - **[Rokt33r](https://github.com/Rokt33r)** for their contributions to: `codemirror5`
+- **[RomainTT](https://github.com/RomainTT)** for their contributions to: `jsonschema`
 - **[RomanHotsiy](https://github.com/RomanHotsiy)** for their contributions to: `marked`
 - **[Roms1383](https://github.com/Roms1383)** for their contributions to: `ts-rs`
 - **[Rotzbua](https://github.com/Rotzbua)** for their contributions to: `DOMPurify`
 - **[RubenPari](https://github.com/RubenPari)** for their contributions to: `tauri`
 - **[Rufflewind](https://github.com/Rufflewind)** for their contributions to: `json`
 - **[RustyYato](https://github.com/RustyYato)** for their contributions to: `once_cell`
+- **[Rvish-glitch](https://github.com/Rvish-glitch)** for their contributions to: `numpy`
 - **[STARMEXXX](https://github.com/STARMEXXX)** for their contributions to: `clap`
 - **[SUPERCILEX](https://github.com/SUPERCILEX)** for their contributions to: `clap`
 - **[SabrinaJewson](https://github.com/SabrinaJewson)** for their contributions to: `clap`
 - **[SamiPerttu](https://github.com/SamiPerttu)** for their contributions to: `fundsp`
 - **[SamuelIVX](https://github.com/SamuelIVX)** for their contributions to: `solid`
 - **[Santhosh-x23](https://github.com/Santhosh-x23)** for their contributions to: `marked`
+- **[Saransh-cpp](https://github.com/Saransh-cpp)** for their contributions to: `numpy`
+- **[Sbte](https://github.com/Sbte)** for their contributions to: `scipy`
+- **[Schleehauf](https://github.com/Schleehauf)** for their contributions to: `numpy`
+- **[ScoobyP](https://github.com/ScoobyP)** for their contributions to: `numpy`
 - **[Scrum](https://github.com/Scrum)** for their contributions to: `marked`
 - **[Serdnad](https://github.com/Serdnad)** for their contributions to: `fundsp`
 - **[SergioBenitez](https://github.com/SergioBenitez)** for their contributions to: `clap`
 - **[Serock3](https://github.com/Serock3)** for their contributions to: `clap`
 - **[ShaunSHamilton](https://github.com/ShaunSHamilton)** for their contributions to: `tauri`
 - **[Shaurya-Sethi](https://github.com/Shaurya-Sethi)** for their contributions to: `rig`
+- **[Sheila-nk](https://github.com/Sheila-nk)** for their contributions to: `scipy`
 - **[Shir0kamii](https://github.com/Shir0kamii)** for their contributions to: `clap`
+- **[ShivamShrivastava18](https://github.com/ShivamShrivastava18)** for their contributions to: `scipy`
 - **[Shnatsel](https://github.com/Shnatsel)** for their contributions to: `clap`
+- **[ShobanChiddarth](https://github.com/ShobanChiddarth)** for their contributions to: `numpy`
 - **[Shubhdeep12](https://github.com/Shubhdeep12)** for their contributions to: `kobalte`
 - **[Simon-Laux](https://github.com/Simon-Laux)** for their contributions to: `tauri`
 - **[Sin-tel](https://github.com/Sin-tel)** for their contributions to: `cpal`
 - **[SkeletonGamer](https://github.com/SkeletonGamer)** for their contributions to: `cpal`
 - **[Sky-walkerX](https://github.com/Sky-walkerX)** for their contributions to: `tauri`
+- **[Smit-create](https://github.com/Smit-create)** for their contributions to: `scipy`
 - **[Smona](https://github.com/Smona)** for their contributions to: `fundsp`
 - **[SnirBroshi](https://github.com/SnirBroshi)** for their contributions to: `dockview`
+- **[SnoopJ](https://github.com/SnoopJ)** for their contributions to: `numpy`
 - **[Soroushsrd](https://github.com/Soroushsrd)** for their contributions to: `rig`
 - **[SpencerWhitehead7](https://github.com/SpencerWhitehead7)** for their contributions to: `marked`
 - **[SpikeHD](https://github.com/SpikeHD)** for their contributions to: `tauri`
 - **[SplittyDev](https://github.com/SplittyDev)** for their contributions to: `ts-rs`
 - **[SpriteOvO](https://github.com/SpriteOvO)** for their contributions to: `log`
 - **[SrTobi](https://github.com/SrTobi)** for their contributions to: `futures-rs`
+- **[Stefan-Endres](https://github.com/Stefan-Endres)** for their contributions to: `scipy`
 - **[Stiven-Gjekaj](https://github.com/Stiven-Gjekaj)** for their contributions to: `tauri`
+- **[StphnRssll](https://github.com/StphnRssll)** for their contributions to: `pyloudnorm`
 - **[Strajk](https://github.com/Strajk)** for their contributions to: `i18next`
+- **[Stranger6667](https://github.com/Stranger6667)** for their contributions to: `jsonschema`
 - **[SudeepGowda55](https://github.com/SudeepGowda55)** for their contributions to: `i18next`
 - **[Suor](https://github.com/Suor)** for their contributions to: `codemirror5`
 - **[SuperFluffy](https://github.com/SuperFluffy)** for their contributions to: `clap`
+- **[SuperKogito](https://github.com/SuperKogito)** for their contributions to: `librosa`
 - **[SuprDewd](https://github.com/SuprDewd)** for their contributions to: `codemirror5`
+- **[SwayamInSync](https://github.com/SwayamInSync)** for their contributions to: `numpy`
 - **[SyedAbuTalib](https://github.com/SyedAbuTalib)** for their contributions to: `Symphonia`
 - **[Syndelis](https://github.com/Syndelis)** for their contributions to: `strum`
 - **[Sytten](https://github.com/Sytten)** for their contributions to: `rig`
@@ -450,14 +709,23 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[TheeCoderAhmed](https://github.com/TheeCoderAhmed)** for their contributions to: `rhai`
 - **[ThomasBraun1979](https://github.com/ThomasBraun1979)** for their contributions to: `tauri`
 - **[ThomasMarches](https://github.com/ThomasMarches)** for their contributions to: `rig`
+- **[TiborVoelcker](https://github.com/TiborVoelcker)** for their contributions to: `jsonschema`
+- **[Tiepies](https://github.com/Tiepies)** for their contributions to: `scipy`
 - **[TimothyGu](https://github.com/TimothyGu)** for their contributions to: `codemirror5`
+- **[Tokixix](https://github.com/Tokixix)** for their contributions to: `scipy`
 - **[Tomas-A](https://github.com/Tomas-A)** for their contributions to: `codemirror5`
+- **[TomasTomecek](https://github.com/TomasTomecek)** for their contributions to: `scipy`
+- **[Tontonio3](https://github.com/Tontonio3)** for their contributions to: `numpy`
 - **[Trott](https://github.com/Trott)** for their contributions to: `marked`
 - **[TrySound](https://github.com/TrySound)** for their contributions to: `i18next`
 - **[TyPR124](https://github.com/TyPR124)** for their contributions to: `clap`
 - **[UserAB1236872](https://github.com/UserAB1236872)** for their contributions to: `serde`
+- **[Uvi-12](https://github.com/Uvi-12)** for their contributions to: `numpy`
 - **[UziTech](https://github.com/UziTech)** for their contributions to: `marked`
+- **[V02460](https://github.com/V02460)** for their contributions to: `jsonschema`
+- **[V0lantis](https://github.com/V0lantis)** for their contributions to: `scipy`
 - **[VIKTORVAV99](https://github.com/VIKTORVAV99)** for their contributions to: `i18next`
+- **[VectorPeak](https://github.com/VectorPeak)** for their contributions to: `numpy`
 - **[VeerShah41](https://github.com/VeerShah41)** for their contributions to: `marked`
 - **[Veykril](https://github.com/Veykril)** for their contributions to: `postcard`
 - **[VictorKoenders](https://github.com/VictorKoenders)** for their contributions to: `rhai`
@@ -469,10 +737,12 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[VoidStarKat](https://github.com/VoidStarKat)** for their contributions to: `clap`
 - **[WSH032](https://github.com/WSH032)** for their contributions to: `tauri`
 - **[WaDelma](https://github.com/WaDelma)** for their contributions to: `log`
+- **[WeatherGod](https://github.com/WeatherGod)** for their contributions to: `numpy`
 - **[WesCossick](https://github.com/WesCossick)** for their contributions to: `codemirror5`
 - **[WiSaGaN](https://github.com/WiSaGaN)** for their contributions to: `serde`
 - **[Will-Shanks](https://github.com/Will-Shanks)** for their contributions to: `clap`
 - **[WillHernandez](https://github.com/WillHernandez)** for their contributions to: `codemirror5`
+- **[WillTirone](https://github.com/WillTirone)** for their contributions to: `scipy`
 - **[WilliamVenner](https://github.com/WilliamVenner)** for their contributions to: `tauri`
 - **[WilsonGramer](https://github.com/WilsonGramer)** for their contributions to: `ts-rs`
 - **[WizardMeow](https://github.com/WizardMeow)** for their contributions to: `marked`
@@ -481,51 +751,82 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[Xanewok](https://github.com/Xanewok)** for their contributions to: `json`
 - **[Xiretza](https://github.com/Xiretza)** for their contributions to: `fluent-rs`
 - **[Yash-Singh1](https://github.com/Yash-Singh1)** for their contributions to: `codemirror5`
+- **[Yash990-bit](https://github.com/Yash990-bit)** for their contributions to: `scipy`
 - **[YetAnotherMinion](https://github.com/YetAnotherMinion)** for their contributions to: `futures-rs`
 - **[ZhennanWu](https://github.com/ZhennanWu)** for their contributions to: `futures-rs`
+- **[ZicsX](https://github.com/ZicsX)** for their contributions to: `numpy`
+- **[ZiyaoWei](https://github.com/ZiyaoWei)** for their contributions to: `librosa`
 - **[ZuBB](https://github.com/ZuBB)** for their contributions to: `i18next`
 - **[a-kenji](https://github.com/a-kenji)** for their contributions to: `clap`
+- **[aadya940](https://github.com/aadya940)** for their contributions to: `scipy`
+- **[aakashjain](https://github.com/aakashjain)** for their contributions to: `scipy`
 - **[aaronrosenthal](https://github.com/aaronrosenthal)** for their contributions to: `i18next`
 - **[aashish-thapa](https://github.com/aashish-thapa)** for their contributions to: `clap`
+- **[abalkin](https://github.com/abalkin)** for their contributions to: `numpy`
+- **[abatomunkuev](https://github.com/abatomunkuev)** for their contributions to: `numpy`
 - **[abdelouahabb](https://github.com/abdelouahabb)** for their contributions to: `codemirror5`
+- **[abdullahfayed6](https://github.com/abdullahfayed6)** for their contributions to: `scipy`
+- **[abel-bzz](https://github.com/abel-bzz)** for their contributions to: `numpy`
 - **[abelbeck](https://github.com/abelbeck)** for their contributions to: `codemirror5`
 - **[abepark01](https://github.com/abepark01)** for their contributions to: `i18next`
+- **[abhayaman669](https://github.com/abhayaman669)** for their contributions to: `numpy`
 - **[abhi06032005](https://github.com/abhi06032005)** for their contributions to: `marked`
 - **[abhicris](https://github.com/abhicris)** for their contributions to: `rig`
+- **[abhilash42](https://github.com/abhilash42)** for their contributions to: `numpy`
+- **[abhishek-iitmadras](https://github.com/abhishek-iitmadras)** for their contributions to: `numpy`
 - **[abique](https://github.com/abique)** for their contributions to: `cpal`
 - **[abram](https://github.com/abram)** for their contributions to: `codemirror5`
 - **[abrooks](https://github.com/abrooks)** for their contributions to: `codemirror5`
+- **[aburrell](https://github.com/aburrell)** for their contributions to: `scipy`
 - **[acgxv](https://github.com/acgxv)** for their contributions to: `rig`
 - **[achur](https://github.com/achur)** for their contributions to: `codemirror5`
 - **[acieslewicz](https://github.com/acieslewicz)** for their contributions to: `Symphonia`
 - **[acx0](https://github.com/acx0)** for their contributions to: `tauri`
+- **[ad-m](https://github.com/ad-m)** for their contributions to: `jsonschema`
 - **[adamcrume](https://github.com/adamcrume)** for their contributions to: `serde`
+- **[adammj](https://github.com/adammj)** for their contributions to: `scipy`
+- **[adbugger](https://github.com/adbugger)** for their contributions to: `scipy`
+- **[adeak](https://github.com/adeak)** for their contributions to: `numpy`
 - **[adhintz](https://github.com/adhintz)** for their contributions to: `codemirror5`
 - **[adityatoshniwal](https://github.com/adityatoshniwal)** for their contributions to: `codemirror5`
+- **[adivijaykumar](https://github.com/adivijaykumar)** for their contributions to: `scipy`
 - **[adrai](https://github.com/adrai)** for their contributions to: `i18next`
 - **[adrianheine](https://github.com/adrianheine)** for their contributions to: `codemirror5`
 - **[adrianncovaci](https://github.com/adrianncovaci)** for their contributions to: `rig`
 - **[adriantombu](https://github.com/adriantombu)** for their contributions to: `fluent-rs`
 - **[adrieljss](https://github.com/adrieljss)** for their contributions to: `plugins-workspace`
 - **[aduh95](https://github.com/aduh95)** for their contributions to: `marked`
+- **[aeklant](https://github.com/aeklant)** for their contributions to: `scipy`
 - **[aemino](https://github.com/aemino)** for their contributions to: `i18next`
 - **[aeosynth](https://github.com/aeosynth)** for their contributions to: `codemirror5`
 - **[aergonaut](https://github.com/aergonaut)** for their contributions to: `log`
+- **[aerval](https://github.com/aerval)** for their contributions to: `scipy`
 - **[affaan-m](https://github.com/affaan-m)** for their contributions to: `rig`
 - **[afonsojramos](https://github.com/afonsojramos)** for their contributions to: `solid`
+- **[aglebov](https://github.com/aglebov)** for their contributions to: `scipy`
+- **[ahaldane](https://github.com/ahaldane)** for their contributions to: `numpy`
 - **[ahkohd](https://github.com/ahkohd)** for their contributions to: `plugins-workspace`
 - **[ahl](https://github.com/ahl)** for their contributions to: `serde`
+- **[ahmadia](https://github.com/ahmadia)** for their contributions to: `numpy`
 - **[ahmedcharles](https://github.com/ahmedcharles)** for their contributions to: `futures-rs`
+- **[ahojnnes](https://github.com/ahojnnes)** for their contributions to: `numpy`
 - **[ahrjarrett](https://github.com/ahrjarrett)** for their contributions to: `i18next`
 - **[aidanhs](https://github.com/aidanhs)** for their contributions to: `futures-rs`
+- **[aitikgupta](https://github.com/aitikgupta)** for their contributions to: `numpy`
+- **[ajayjanapareddi](https://github.com/ajayjanapareddi)** for their contributions to: `numpy`
 - **[ajeetdsouza](https://github.com/ajeetdsouza)** for their contributions to: `clap`
 - **[ajoslin](https://github.com/ajoslin)** for their contributions to: `codemirror5`
+- **[ajweiss](https://github.com/ajweiss)** for their contributions to: `librosa`
+- **[ajweiss-dd](https://github.com/ajweiss-dd)** for their contributions to: `librosa`
+- **[akahard2dj](https://github.com/akahard2dj)** for their contributions to: `scipy`
+- **[akhmerov](https://github.com/akhmerov)** for their contributions to: `scipy`
 - **[aking](https://github.com/aking)** for their contributions to: `codemirror5`
 - **[aladram](https://github.com/aladram)** for their contributions to: `marked`
 - **[aleksmeshr](https://github.com/aleksmeshr)** for their contributions to: `rig`
 - **[alerque](https://github.com/alerque)** for their contributions to: `fluent-rs`
 - **[alessandrorodi](https://github.com/alessandrorodi)** for their contributions to: `tauri`
 - **[alexey-k](https://github.com/alexey-k)** for their contributions to: `codemirror5`
+- **[alexmalins](https://github.com/alexmalins)** for their contributions to: `librosa`
 - **[alexmchardy](https://github.com/alexmchardy)** for their contributions to: `i18next`
 - **[alexmoon](https://github.com/alexmoon)** for their contributions to: `cpal`
 - **[alexrudall](https://github.com/alexrudall)** for their contributions to: `i18next`
@@ -535,60 +836,96 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[alismith-dev](https://github.com/alismith-dev)** for their contributions to: `codemirror5`
 - **[alistair23](https://github.com/alistair23)** for their contributions to: `log`
 - **[alteous](https://github.com/alteous)** for their contributions to: `futures-rs`
+- **[alugowski](https://github.com/alugowski)** for their contributions to: `scipy`
 - **[alur](https://github.com/alur)** for their contributions to: `codemirror5`
 - **[alvinhochun](https://github.com/alvinhochun)** for their contributions to: `rhai`
 - **[alwayys-afk](https://github.com/alwayys-afk)** for their contributions to: `rig`
+- **[amacati](https://github.com/amacati)** for their contributions to: `scipy`
 - **[amanjhacodes55](https://github.com/amanjhacodes55)** for their contributions to: `marked`
+- **[amcandio](https://github.com/amcandio)** for their contributions to: `numpy`
 - **[ameknite](https://github.com/ameknite)** for their contributions to: `cpal`
 - **[aminya](https://github.com/aminya)** for their contributions to: `solid`
 - **[amirHdev](https://github.com/amirHdev)** for their contributions to: `tauri`
 - **[amirmamaghani](https://github.com/amirmamaghani)** for their contributions to: `dockview`
 - **[amller](https://github.com/amller)** for their contributions to: `codemirror5`
 - **[amoutonbrady](https://github.com/amoutonbrady)** for their contributions to: `solid`
+- **[amrit110](https://github.com/amrit110)** for their contributions to: `numpy`
 - **[anaran](https://github.com/anaran)** for their contributions to: `codemirror5`
+- **[anaskhan96](https://github.com/anaskhan96)** for their contributions to: `numpy`
 - **[anatawa12](https://github.com/anatawa12)** for their contributions to: `tauri`
 - **[anderslemke](https://github.com/anderslemke)** for their contributions to: `i18next`
+- **[andfoy](https://github.com/andfoy)** for their contributions to: `scipy`
+- **[andim](https://github.com/andim)** for their contributions to: `scipy`
+- **[andreas-h](https://github.com/andreas-h)** for their contributions to: `scipy`
 - **[andreasots](https://github.com/andreasots)** for their contributions to: `futures-rs`
 - **[andrewmiller1](https://github.com/andrewmiller1)** for their contributions to: `clap`
 - **[andrewstellman](https://github.com/andrewstellman)** for their contributions to: `marked`
 - **[andrisak](https://github.com/andrisak)** for their contributions to: `json`
+- **[andu97](https://github.com/andu97)** for their contributions to: `numpy`
 - **[andyli](https://github.com/andyli)** for their contributions to: `codemirror5`
 - **[angelozerr](https://github.com/angelozerr)** for their contributions to: `codemirror5`
+- **[anikchand461](https://github.com/anikchand461)** for their contributions to: `numpy`
+- **[anirudh2290](https://github.com/anirudh2290)** for their contributions to: `numpy`
+- **[ankit-maverick](https://github.com/ankit-maverick)** for their contributions to: `scipy`
 - **[ankitstarski](https://github.com/ankitstarski)** for their contributions to: `codemirror5`
+- **[ankostis](https://github.com/ankostis)** for their contributions to: `jsonschema`
 - **[anlonely](https://github.com/anlonely)** for their contributions to: `marked`
+- **[antareepsarkar](https://github.com/antareepsarkar)** for their contributions to: `numpy`
 - **[anthonygego](https://github.com/anthonygego)** for their contributions to: `codemirror5`
+- **[anthonyhvo12](https://github.com/anthonyhvo12)** for their contributions to: `numpy`
+- **[anthonymerx](https://github.com/anthonymerx)** for their contributions to: `python-soundfile`
+- **[antonior92](https://github.com/antonior92)** for their contributions to: `scipy`
 - **[antrik](https://github.com/antrik)** for their contributions to: `serde`
+- **[anubhavp28](https://github.com/anubhavp28)** for their contributions to: `scipy`
+- **[anupriyakkumari](https://github.com/anupriyakkumari)** for their contributions to: `scipy`
 - **[anush008](https://github.com/anush008)** for their contributions to: `rig`
+- **[anushkasuyal](https://github.com/anushkasuyal)** for their contributions to: `scipy`
 - **[anzal1](https://github.com/anzal1)** for their contributions to: `DOMPurify`
+- **[aoirint](https://github.com/aoirint)** for their contributions to: `python-soundfile`
 - **[aomarks](https://github.com/aomarks)** for their contributions to: `codemirror5`
 - **[apasel422](https://github.com/apasel422)** for their contributions to: `futures-rs`
+- **[apbard](https://github.com/apbard)** for their contributions to: `scipy`
+- **[apiraino](https://github.com/apiraino)** for their contributions to: `jsonschema`
 - **[aprotim](https://github.com/aprotim)** for their contributions to: `marked`
 - **[arba-octo](https://github.com/arba-octo)** for their contributions to: `i18next`
 - **[arendjr](https://github.com/arendjr)** for their contributions to: `ts-rs`
+- **[arinkverma](https://github.com/arinkverma)** for their contributions to: `numpy`
 - **[arod19](https://github.com/arod19)** for their contributions to: `marked`
+- **[arogozhnikov](https://github.com/arogozhnikov)** for their contributions to: `numpy`
+- **[arokem](https://github.com/arokem)** for their contributions to: `scipy`
+- **[aromanovich](https://github.com/aromanovich)** for their contributions to: `jsonschema`
 - **[arsenyinfo](https://github.com/arsenyinfo)** for their contributions to: `rig`
 - **[arthmis](https://github.com/arthmis)** for their contributions to: `clap`
+- **[arubiales](https://github.com/arubiales)** for their contributions to: `numpy`
+- **[arunppsg](https://github.com/arunppsg)** for their contributions to: `numpy`
+- **[arushi-08](https://github.com/arushi-08)** for their contributions to: `numpy`
 - **[as3boyan](https://github.com/as3boyan)** for their contributions to: `codemirror5`
 - **[asamuzaK](https://github.com/asamuzaK)** for their contributions to: `DOMPurify`
 - **[aschey](https://github.com/aschey)** for their contributions to: `Symphonia`
 - **[asdsafdas](https://github.com/asdsafdas)** for their contributions to: `codemirror5`
 - **[aseef17](https://github.com/aseef17)** for their contributions to: `dockview`
 - **[ashmind](https://github.com/ashmind)** for their contributions to: `codemirror5`
+- **[ashwinpathak20](https://github.com/ashwinpathak20)** for their contributions to: `scipy`
 - **[aslushnikov](https://github.com/aslushnikov)** for their contributions to: `codemirror5`
+- **[asmeurer](https://github.com/asmeurer)** for their contributions to: `numpy`
 - **[asomers](https://github.com/asomers)** for their contributions to: `futures-rs`
 - **[asomethings](https://github.com/asomethings)** for their contributions to: `plugins-workspace`
+- **[asottile](https://github.com/asottile)** for their contributions to: `jsonschema`
 - **[astraw](https://github.com/astraw)** for their contributions to: `thiserror`
 - **[atellou](https://github.com/atellou)** for their contributions to: `rig`
 - **[atilafassina](https://github.com/atilafassina)** for their contributions to: `solid`
 - **[aturon](https://github.com/aturon)** for their contributions to: `futures-rs`
+- **[aukejw](https://github.com/aukejw)** for their contributions to: `numpy`
 - **[aumetra](https://github.com/aumetra)** for their contributions to: `ts-rs`
 - **[aurelj](https://github.com/aurelj)** for their contributions to: `tauri`
+- **[aurivus-ph](https://github.com/aurivus-ph)** for their contributions to: `numpy`
 - **[austinsimpsond41](https://github.com/austinsimpsond41)** for their contributions to: `rig`
 - **[axellew](https://github.com/axellew)** for their contributions to: `codemirror5`
 - **[ayjayt](https://github.com/ayjayt)** for their contributions to: `dagre`
 - **[azawawi](https://github.com/azawawi)** for their contributions to: `codemirror5`
 - **[azmy60](https://github.com/azmy60)** for their contributions to: `marked`
 - **[azriel91](https://github.com/azriel91)** for their contributions to: `strum`
+- **[b-carter](https://github.com/b-carter)** for their contributions to: `numpy`
 - **[babysnakes](https://github.com/babysnakes)** for their contributions to: `clap`
 - **[bacongobbler](https://github.com/bacongobbler)** for their contributions to: `clap`
 - **[bajoca05](https://github.com/bajoca05)** for their contributions to: `plugins-workspace`
@@ -596,14 +933,21 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[bardrop](https://github.com/bardrop)** for their contributions to: `rhai`
 - **[barrywoolgar](https://github.com/barrywoolgar)** for their contributions to: `marked`
 - **[basarat](https://github.com/basarat)** for their contributions to: `codemirror5`
+- **[bastibe](https://github.com/bastibe)** for their contributions to: `python-soundfile`
 - **[batcoun7ry](https://github.com/batcoun7ry)** for their contributions to: `rhai`
+- **[batterseapower](https://github.com/batterseapower)** for their contributions to: `scipy`
 - **[baujonte](https://github.com/baujonte)** for their contributions to: `uPlot`
+- **[bayandin](https://github.com/bayandin)** for their contributions to: `jsonschema`
 - **[baylesj](https://github.com/baylesj)** for their contributions to: `Symphonia`
 - **[bbarker](https://github.com/bbarker)** for their contributions to: `cpal`
 - **[bcat](https://github.com/bcat)** for their contributions to: `codemirror5`
+- **[bcbnz](https://github.com/bcbnz)** for their contributions to: `scipy`
 - **[bclarke123](https://github.com/bclarke123)** for their contributions to: `tauri`
 - **[bdura](https://github.com/bdura)** for their contributions to: `rust-base64`
+- **[bduvenhage](https://github.com/bduvenhage)** for their contributions to: `numpy`
 - **[bebecue](https://github.com/bebecue)** for their contributions to: `serde`
+- **[befelix](https://github.com/befelix)** for their contributions to: `scipy`
+- **[behzadnouri](https://github.com/behzadnouri)** for their contributions to: `scipy`
 - **[bemjb](https://github.com/bemjb)** for their contributions to: `codemirror5`
 - **[ben-bosmans](https://github.com/ben-bosmans)** for their contributions to: `dockview`
 - **[benbrittain](https://github.com/benbrittain)** for their contributions to: `postcard`
@@ -613,22 +957,35 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[benkeen](https://github.com/benkeen)** for their contributions to: `codemirror5`
 - **[bennofs](https://github.com/bennofs)** for their contributions to: `json`
 - **[bent10](https://github.com/bent10)** for their contributions to: `marked`
+- **[bertrand-l](https://github.com/bertrand-l)** for their contributions to: `numpy`
 - **[bestouff](https://github.com/bestouff)** for their contributions to: `clap`
+- **[bewygs](https://github.com/bewygs)** for their contributions to: `scipy`
+- **[bfroehle](https://github.com/bfroehle)** for their contributions to: `numpy`
 - **[bgilb](https://github.com/bgilb)** for their contributions to: `codemirror5`
 - **[bgilbert](https://github.com/bgilbert)** for their contributions to: `clap`
+- **[bgrant](https://github.com/bgrant)** for their contributions to: `scipy`
+- **[bhavika](https://github.com/bhavika)** for their contributions to: `scipy`
+- **[bhavukkalra](https://github.com/bhavukkalra)** for their contributions to: `numpy`
 - **[bheylin](https://github.com/bheylin)** for their contributions to: `json`
 - **[bigmistqke](https://github.com/bigmistqke)** for their contributions to: `solid-flow`
 - **[bikeshedder](https://github.com/bikeshedder)** for their contributions to: `solid`
+- **[billsacks](https://github.com/billsacks)** for their contributions to: `scipy`
 - **[birkenfeld](https://github.com/birkenfeld)** for their contributions to: `clap`
 - **[birkskyum](https://github.com/birkskyum)** for their contributions to: `solid`
 - **[biryukovmaxim](https://github.com/biryukovmaxim)** for their contributions to: `strum`
+- **[bjnath](https://github.com/bjnath)** for their contributions to: `numpy`
+- **[bjornfor](https://github.com/bjornfor)** for their contributions to: `scipy`
+- **[bjude](https://github.com/bjude)** for their contributions to: `scipy`
 - **[bkaestner](https://github.com/bkaestner)** for their contributions to: `clap`
 - **[bl4ck4t](https://github.com/bl4ck4t)** for their contributions to: `clap`
 - **[blackbeam](https://github.com/blackbeam)** for their contributions to: `ts-rs`
 - **[bluejekyll](https://github.com/bluejekyll)** for their contributions to: `futures-rs`
-- **[bluenote10](https://github.com/bluenote10)** for their contributions to: `solid`
 - **[blyxxyz](https://github.com/blyxxyz)** for their contributions to: `clap`
+- **[bmakos](https://github.com/bmakos)** for their contributions to: `numpy`
+- **[bmcfee](https://github.com/bmcfee)** for their contributions to: `librosa`
 - **[bmeurer](https://github.com/bmeurer)** for their contributions to: `codemirror5`
+- **[bmwoodruff](https://github.com/bmwoodruff)** for their contributions to: `numpy`
+- **[bobeldering](https://github.com/bobeldering)** for their contributions to: `numpy`
 - **[bobozaur](https://github.com/bobozaur)** for their contributions to: `strum`
 - **[bollwyvl](https://github.com/bollwyvl)** for their contributions to: `codemirror5`
 - **[bonnefoa](https://github.com/bonnefoa)** for their contributions to: `clap`
@@ -637,7 +994,11 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[borman](https://github.com/borman)** for their contributions to: `serde`
 - **[bouk](https://github.com/bouk)** for their contributions to: `json`
 - **[bovirus](https://github.com/bovirus)** for their contributions to: `tauri`
+- **[bramton](https://github.com/bramton)** for their contributions to: `numpy`
+- **[bran206](https://github.com/bran206)** for their contributions to: `numpy`
+- **[brandondavid](https://github.com/brandondavid)** for their contributions to: `scipy`
 - **[brandonwamboldt](https://github.com/brandonwamboldt)** for their contributions to: `codemirror5`
+- **[brandtbucher](https://github.com/brandtbucher)** for their contributions to: `numpy`
 - **[brenelz](https://github.com/brenelz)** for their contributions to: `solid`
 - **[brett-js](https://github.com/brett-js)** for their contributions to: `i18next`
 - **[brettz9](https://github.com/brettz9)** for their contributions to: `codemirror5`
@@ -645,9 +1006,17 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[briansmith](https://github.com/briansmith)** for their contributions to: `once_cell`
 - **[brondsem](https://github.com/brondsem)** for their contributions to: `codemirror5`
 - **[brson](https://github.com/brson)** for their contributions to: `log`
+- **[bryevdv](https://github.com/bryevdv)** for their contributions to: `numpy`
+- **[bsdz](https://github.com/bsdz)** for their contributions to: `scipy`
+- **[bsipocz](https://github.com/bsipocz)** for their contributions to: `numpy`
+- **[bsmithers](https://github.com/bsmithers)** for their contributions to: `jsonschema`
 - **[budziq](https://github.com/budziq)** for their contributions to: `log`
 - **[bugadani](https://github.com/bugadani)** for their contributions to: `postcard`
+- **[bulli92](https://github.com/bulli92)** for their contributions to: `scipy`
+- **[burnpanck](https://github.com/burnpanck)** for their contributions to: `scipy`
 - **[buzinas](https://github.com/buzinas)** for their contributions to: `DOMPurify`
+- **[bwalshe](https://github.com/bwalshe)** for their contributions to: `numpy`
+- **[bwhitt7](https://github.com/bwhitt7)** for their contributions to: `numpy`
 - **[byQuexo](https://github.com/byQuexo)** for their contributions to: `rig`
 - **[bycorekci](https://github.com/bycorekci)** for their contributions to: `kobalte`
 - **[byroot](https://github.com/byroot)** for their contributions to: `codemirror5`
@@ -655,39 +1024,60 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[c0gent](https://github.com/c0gent)** for their contributions to: `futures-rs`
 - **[c410-f3r](https://github.com/c410-f3r)** for their contributions to: `serde`
 - **[caesar](https://github.com/caesar)** for their contributions to: `tauri`
+- **[cairijun](https://github.com/cairijun)** for their contributions to: `scipy`
 - **[cakebaker](https://github.com/cakebaker)** for their contributions to: `clap`
+- **[cakedev0](https://github.com/cakedev0)** for their contributions to: `scipy`
 - **[calculuschild](https://github.com/calculuschild)** for their contributions to: `marked`
+- **[camilog04](https://github.com/camilog04)** for their contributions to: `scipy`
 - **[canndrew](https://github.com/canndrew)** for their contributions to: `futures-rs`
+- **[capnrefsmmat](https://github.com/capnrefsmmat)** for their contributions to: `scipy`
 - **[carllerche](https://github.com/carllerche)** for their contributions to: `futures-rs`
 - **[carlos-verdes](https://github.com/carlos-verdes)** for their contributions to: `rig`
+- **[carlosgmartin](https://github.com/carlosgmartin)** for their contributions to: `numpy`
+- **[carlthome](https://github.com/carlthome)** for their contributions to: `librosa`
 - **[carocad](https://github.com/carocad)** for their contributions to: `codemirror5`
 - **[carols10cents](https://github.com/carols10cents)** for their contributions to: `log`
 - **[catalinsh](https://github.com/catalinsh)** for their contributions to: `tauri`
 - **[caymaynard](https://github.com/caymaynard)** for their contributions to: `kobalte`
 - **[cben](https://github.com/cben)** for their contributions to: `codemirror5`
+- **[cbrueffer](https://github.com/cbrueffer)** for their contributions to: `scipy`
+- **[cdahlin](https://github.com/cdahlin)** for their contributions to: `numpy`
+- **[cdeil](https://github.com/cdeil)** for their contributions to: `scipy`
+- **[cdipaolo](https://github.com/cdipaolo)** for their contributions to: `scipy`
+- **[cdouglass](https://github.com/cdouglass)** for their contributions to: `scipy`
+- **[cdunklau](https://github.com/cdunklau)** for their contributions to: `jsonschema`
 - **[cecton](https://github.com/cecton)** for their contributions to: `clap`
+- **[ceh](https://github.com/ceh)** for their contributions to: `numpy`
 - **[cellomath](https://github.com/cellomath)** for their contributions to: `rhai`
 - **[cenviity](https://github.com/cenviity)** for their contributions to: `clap`
+- **[certik](https://github.com/certik)** for their contributions to: `numpy`
 - **[cfloume](https://github.com/cfloume)** for their contributions to: `marked`
+- **[cghawthorne](https://github.com/cghawthorne)** for their contributions to: `librosa`
 - **[chacestew](https://github.com/chacestew)** for their contributions to: `i18next`
 - **[chaitan94](https://github.com/chaitan94)** for their contributions to: `codemirror5`
 - **[chanced](https://github.com/chanced)** for their contributions to: `json`
+- **[charlotte12l](https://github.com/charlotte12l)** for their contributions to: `scipy`
 - **[chazzox](https://github.com/chazzox)** for their contributions to: `solid`
+- **[chebee7i](https://github.com/chebee7i)** for their contributions to: `numpy`
 - **[cherryblossom000](https://github.com/cherryblossom000)** for their contributions to: `clap`
 - **[chiefcll](https://github.com/chiefcll)** for their contributions to: `solid`
 - **[chippers](https://github.com/chippers)** for their contributions to: `tauri`
 - **[chjj](https://github.com/chjj)** for their contributions to: `marked`
+- **[chrisb83](https://github.com/chrisb83)** for their contributions to: `scipy`
 - **[chriscoyier](https://github.com/chriscoyier)** for their contributions to: `codemirror5`
 - **[christopherehlen](https://github.com/christopherehlen)** for their contributions to: `DOMPurify`
+- **[christophertitchen](https://github.com/christophertitchen)** for their contributions to: `numpy`
 - **[chrox](https://github.com/chrox)** for their contributions to: `tauri`
 - **[chxry](https://github.com/chxry)** for their contributions to: `rhai`
 - **[ciaranj](https://github.com/ciaranj)** for their contributions to: `codemirror5`
-- **[cirosantilli](https://github.com/cirosantilli)** for their contributions to: `marked`
+- **[cjblocker](https://github.com/cjblocker)** for their contributions to: `numpy`
 - **[ckanz](https://github.com/ckanz)** for their contributions to: `dagre`
 - **[cldwalker](https://github.com/cldwalker)** for their contributions to: `codemirror5`
 - **[clearlysid](https://github.com/clearlysid)** for their contributions to: `tauri`
 - **[clechasseur](https://github.com/clechasseur)** for their contributions to: `strum`
+- **[clementkng](https://github.com/clementkng)** for their contributions to: `scipy`
 - **[clubby789](https://github.com/clubby789)** for their contributions to: `clap`
+- **[cmarmo](https://github.com/cmarmo)** for their contributions to: `numpy`
 - **[cmccomb](https://github.com/cmccomb)** for their contributions to: `rhai-sci`
 - **[cmrschwarz](https://github.com/cmrschwarz)** for their contributions to: `futures-rs`
 - **[cnpryer](https://github.com/cnpryer)** for their contributions to: `clap`
@@ -695,15 +1085,21 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[coderaiser](https://github.com/coderaiser)** for their contributions to: `codemirror5`
 - **[cody-why](https://github.com/cody-why)** for their contributions to: `rig`
 - **[colinmarc](https://github.com/colinmarc)** for their contributions to: `cpal`
+- **[colinsnyder](https://github.com/colinsnyder)** for their contributions to: `numpy`
 - **[colinwahl](https://github.com/colinwahl)** for their contributions to: `clap`
 - **[complexspaces](https://github.com/complexspaces)** for their contributions to: `sys-locale`
+- **[congma](https://github.com/congma)** for their contributions to: `scipy`
 - **[conorbros](https://github.com/conorbros)** for their contributions to: `futures-rs`
 - **[conradludgate](https://github.com/conradludgate)** for their contributions to: `json`
+- **[convexset](https://github.com/convexset)** for their contributions to: `numpy`
+- **[cool-RR](https://github.com/cool-RR)** for their contributions to: `scipy`
 - **[cool-japan](https://github.com/cool-japan)** for their contributions to: `oxiaudio`
 - **[coreh](https://github.com/coreh)** for their contributions to: `codemirror5`
 - **[corneliusroemer](https://github.com/corneliusroemer)** for their contributions to: `clap`
 - **[cowang4](https://github.com/cowang4)** for their contributions to: `log`
 - **[cprieto](https://github.com/cprieto)** for their contributions to: `codemirror5`
+- **[cr2007](https://github.com/cr2007)** for their contributions to: `librosa`
+- **[craffel](https://github.com/craffel)** for their contributions to: `librosa`
 - **[craftzdog](https://github.com/craftzdog)** for their contributions to: `codemirror5`
 - **[cramertj](https://github.com/cramertj)** for their contributions to: `futures-rs`
 - **[crapStone](https://github.com/crapStone)** for their contributions to: `tauri`
@@ -711,34 +1107,49 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[crazymerlyn](https://github.com/crazymerlyn)** for their contributions to: `clap`
 - **[creativcoder](https://github.com/creativcoder)** for their contributions to: `clap`
 - **[crubier](https://github.com/crubier)** for their contributions to: `dockview`
+- **[crusaderky](https://github.com/crusaderky)** for their contributions to: `scipy`
 - **[cssivision](https://github.com/cssivision)** for their contributions to: `futures-rs`
+- **[csteinmetz1](https://github.com/csteinmetz1)** for their contributions to: `pyloudnorm`
 - **[cure53](https://github.com/cure53)** for their contributions to: `DOMPurify`
 - **[cuviper](https://github.com/cuviper)** for their contributions to: `json`
 - **[cvauclair](https://github.com/cvauclair)** for their contributions to: `rig`
+- **[cwrowley](https://github.com/cwrowley)** for their contributions to: `scipy`
 - **[cyanxiao](https://github.com/cyanxiao)** for their contributions to: `marked`
 - **[cyberdoors](https://github.com/cyberdoors)** for their contributions to: `rig`
 - **[cymruu](https://github.com/cymruu)** for their contributions to: `tauri`
 - **[cynecx](https://github.com/cynecx)** for their contributions to: `solid`
+- **[da-woods](https://github.com/da-woods)** for their contributions to: `numpy`
 - **[dabbott](https://github.com/dabbott)** for their contributions to: `codemirror5`
 - **[daboross](https://github.com/daboross)** for their contributions to: `serde`
+- **[danagilliann](https://github.com/danagilliann)** for their contributions to: `librosa`
 - **[danburkert](https://github.com/danburkert)** for their contributions to: `futures-rs`
+- **[danggeun](https://github.com/danggeun)** for their contributions to: `scipy`
 - **[danielSanchezQ](https://github.com/danielSanchezQ)** for their contributions to: `once_cell`
+- **[danielballan](https://github.com/danielballan)** for their contributions to: `numpy`
 - **[danieleds](https://github.com/danieleds)** for their contributions to: `codemirror5`
 - **[danielhenrymantilla](https://github.com/danielhenrymantilla)** for their contributions to: `once_cell`
+- **[danielhrisca](https://github.com/danielhrisca)** for their contributions to: `numpy`
+- **[danra](https://github.com/danra)** for their contributions to: `numpy`
 - **[danth](https://github.com/danth)** for their contributions to: `codemirror5`
 - **[darakshan](https://github.com/darakshan)** for their contributions to: `cpal`
 - **[darealshinji](https://github.com/darealshinji)** for their contributions to: `codemirror5`
 - **[darinkishore](https://github.com/darinkishore)** for their contributions to: `rig`
 - **[dathinaios](https://github.com/dathinaios)** for their contributions to: `fundsp`
+- **[dave123981](https://github.com/dave123981)** for their contributions to: `numpy`
 - **[david-tsai-skydio](https://github.com/david-tsai-skydio)** for their contributions to: `dockview`
 - **[davidMcneil](https://github.com/davidMcneil)** for their contributions to: `clap`
+- **[davidblewett](https://github.com/davidblewett)** for their contributions to: `python-soundfile`
 - **[davidfstr](https://github.com/davidfstr)** for their contributions to: `codemirror5`
+- **[davidmarttila](https://github.com/davidmarttila)** for their contributions to: `librosa`
 - **[davisjam](https://github.com/davisjam)** for their contributions to: `marked`
 - **[davvid](https://github.com/davvid)** for their contributions to: `clap`
 - **[dawnlarsson](https://github.com/dawnlarsson)** for their contributions to: `tauri`
 - **[daxpedda](https://github.com/daxpedda)** for their contributions to: `futures-rs`
 - **[dbarnett](https://github.com/dbarnett)** for their contributions to: `codemirror5`
 - **[dbrgn](https://github.com/dbrgn)** for their contributions to: `log`
+- **[dcaliste](https://github.com/dcaliste)** for their contributions to: `numpy`
+- **[ddale](https://github.com/ddale)** for their contributions to: `numpy`
+- **[ddasilva](https://github.com/ddasilva)** for their contributions to: `numpy`
 - **[ddnexus](https://github.com/ddnexus)** for their contributions to: `codemirror5`
 - **[de-robat](https://github.com/de-robat)** for their contributions to: `i18next`
 - **[deadstrobe5](https://github.com/deadstrobe5)** for their contributions to: `marked`
@@ -755,11 +1166,15 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[dev-rb](https://github.com/dev-rb)** for their contributions to: `kobalte`
 - **[devinrhode2](https://github.com/devinrhode2)** for their contributions to: `DOMPurify`
 - **[devjgm](https://github.com/devjgm)** for their contributions to: `clap`
+- **[devmt04](https://github.com/devmt04)** for their contributions to: `numpy`
 - **[devoncarew](https://github.com/devoncarew)** for their contributions to: `codemirror5`
 - **[dex157](https://github.com/dex157)** for their contributions to: `solid`
 - **[dflemstr](https://github.com/dflemstr)** for their contributions to: `json`
+- **[dgasmith](https://github.com/dgasmith)** for their contributions to: `numpy`
 - **[dgrijalva](https://github.com/dgrijalva)** for their contributions to: `rig`
 - **[dheijl](https://github.com/dheijl)** for their contributions to: `cpal`
+- **[dhermes](https://github.com/dhermes)** for their contributions to: `numpy`
+- **[diana-sukhoverkhova](https://github.com/diana-sukhoverkhova)** for their contributions to: `scipy`
 - **[dignifiedquire](https://github.com/dignifiedquire)** for their contributions to: `codemirror5`
 - **[diit](https://github.com/diit)** for their contributions to: `tauri`
 - **[dingxiangfei2009](https://github.com/dingxiangfei2009)** for their contributions to: `futures-rs`
@@ -767,33 +1182,49 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[discosultan](https://github.com/discosultan)** for their contributions to: `clap`
 - **[dishmaker](https://github.com/dishmaker)** for their contributions to: `serde`
 - **[diwic](https://github.com/diwic)** for their contributions to: `cpal`
+- **[djarecka](https://github.com/djarecka)** for their contributions to: `scipy`
 - **[dmaclach](https://github.com/dmaclach)** for their contributions to: `codemirror5`
 - **[dminor](https://github.com/dminor)** for their contributions to: `fluent-rs`
+- **[dmitrii-zagornyi](https://github.com/dmitrii-zagornyi)** for their contributions to: `numpy`
 - **[dmitrykiselyov](https://github.com/dmitrykiselyov)** for their contributions to: `codemirror5`
 - **[dneelyep](https://github.com/dneelyep)** for their contributions to: `codemirror5`
+- **[dnephin](https://github.com/dnephin)** for their contributions to: `jsonschema`
 - **[dnkolegov](https://github.com/dnkolegov)** for their contributions to: `DOMPurify`
 - **[domesticmouse](https://github.com/domesticmouse)** for their contributions to: `codemirror5`
 - **[domiSchenk](https://github.com/domiSchenk)** for their contributions to: `tauri`
+- **[dominicelse](https://github.com/dominicelse)** for their contributions to: `scipy`
 - **[dominictarr](https://github.com/dominictarr)** for their contributions to: `dagre`
+- **[dongjoon-hyun](https://github.com/dongjoon-hyun)** for their contributions to: `numpy`
 - **[doryphores](https://github.com/doryphores)** for their contributions to: `codemirror5`
+- **[dosvk](https://github.com/dosvk)** for their contributions to: `scipy`
 - **[doyoubi](https://github.com/doyoubi)** for their contributions to: `futures-rs`
 - **[dpathakj](https://github.com/dpathakj)** for their contributions to: `codemirror5`
 - **[dpehrson](https://github.com/dpehrson)** for their contributions to: `i18next`
+- **[dpwe](https://github.com/dpwe)** for their contributions to: `librosa`
 - **[dqminh](https://github.com/dqminh)** for their contributions to: `codemirror5`
 - **[dr-bonez](https://github.com/dr-bonez)** for their contributions to: `ts-rs`
 - **[drakeo338](https://github.com/drakeo338)** for their contributions to: `solid`
 - **[dreid](https://github.com/dreid)** for their contributions to: `serde`
+- **[drhagen](https://github.com/drhagen)** for their contributions to: `scipy`
 - **[drom](https://github.com/drom)** for their contributions to: `codemirror5`
+- **[drpeteb](https://github.com/drpeteb)** for their contributions to: `scipy`
 - **[druide](https://github.com/druide)** for their contributions to: `json`
+- **[dschmitz89](https://github.com/dschmitz89)** for their contributions to: `scipy`
+- **[dschult](https://github.com/dschult)** for their contributions to: `scipy`
+- **[dstansby](https://github.com/dstansby)** for their contributions to: `numpy`
 - **[ducaale](https://github.com/ducaale)** for their contributions to: `clap`
 - **[duyhai94](https://github.com/duyhai94)** for their contributions to: `DOMPurify`
 - **[dwbodine](https://github.com/dwbodine)** for their contributions to: `i18next`
 - **[dwelle](https://github.com/dwelle)** for their contributions to: `codemirror5`
 - **[dwikle](https://github.com/dwikle)** for their contributions to: `codemirror5`
 - **[dxvid-pts](https://github.com/dxvid-pts)** for their contributions to: `rig`
+- **[dylanpulver](https://github.com/dylanpulver)** for their contributions to: `python-soundfile`
 - **[dylni](https://github.com/dylni)** for their contributions to: `clap`
+- **[e-q](https://github.com/e-q)** for their contributions to: `scipy`
+- **[eagunn](https://github.com/eagunn)** for their contributions to: `numpy`
 - **[eatgrass](https://github.com/eatgrass)** for their contributions to: `dagre`
 - **[eatradish](https://github.com/eatradish)** for their contributions to: `clap`
+- **[ebattenberg](https://github.com/ebattenberg)** for their contributions to: `librosa`
 - **[ebkalderon](https://github.com/ebkalderon)** for their contributions to: `futures-rs`
 - **[echochamber](https://github.com/echochamber)** for their contributions to: `futures-rs`
 - **[eddique](https://github.com/eddique)** for their contributions to: `clap`
@@ -803,23 +1234,34 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[edisontim](https://github.com/edisontim)** for their contributions to: `rig`
 - **[edwloef](https://github.com/edwloef)** for their contributions to: `cpal`
 - **[eemeli](https://github.com/eemeli)** for their contributions to: `unic-locale`
+- **[eerovaher](https://github.com/eerovaher)** for their contributions to: `numpy`
+- **[efiring](https://github.com/efiring)** for their contributions to: `numpy`
 - **[efolio](https://github.com/efolio)** for their contributions to: `i18next`
+- **[egorz734](https://github.com/egorz734)** for their contributions to: `scipy`
+- **[eirrgang](https://github.com/eirrgang)** for their contributions to: `numpy`
 - **[ekicyou](https://github.com/ekicyou)** for their contributions to: `rhai`
+- **[eli-schwartz](https://github.com/eli-schwartz)** for their contributions to: `scipy`
 - **[elisee](https://github.com/elisee)** for their contributions to: `codemirror5`
 - **[elliottslaughter](https://github.com/elliottslaughter)** for their contributions to: `serde`
 - **[elrion018](https://github.com/elrion018)** for their contributions to: `DOMPurify`
-- **[eltociear](https://github.com/eltociear)** for their contributions to: `tauri`
 - **[ely-uf](https://github.com/ely-uf)** for their contributions to: `cpal`
 - **[emberian](https://github.com/emberian)** for their contributions to: `serde`
+- **[embray](https://github.com/embray)** for their contributions to: `numpy`
+- **[emmyzero](https://github.com/emmyzero)** for their contributions to: `scipy`
 - **[emresandikci](https://github.com/emresandikci)** for their contributions to: `i18next`
 - **[encap](https://github.com/encap)** for their contributions to: `codemirror5`
 - **[endragor](https://github.com/endragor)** for their contributions to: `cpal`
 - **[enfipy](https://github.com/enfipy)** for their contributions to: `cpal`
 - **[epage](https://github.com/epage)** for their contributions to: `clap`
 - **[equinusocio](https://github.com/equinusocio)** for their contributions to: `codemirror5`
+- **[erabinov](https://github.com/erabinov)** for their contributions to: `librosa`
+- **[erheron](https://github.com/erheron)** for their contributions to: `scipy`
+- **[ericfode](https://github.com/ericfode)** for their contributions to: `numpy`
 - **[ericgumba](https://github.com/ericgumba)** for their contributions to: `clap`
+- **[ericmariasis](https://github.com/ericmariasis)** for their contributions to: `numpy`
 - **[ericmcbride](https://github.com/ericmcbride)** for their contributions to: `strum`
 - **[erosman](https://github.com/erosman)** for their contributions to: `codemirror5`
+- **[esc](https://github.com/esc)** for their contributions to: `numpy`
 - **[escritorio-gustavo](https://github.com/escritorio-gustavo)** for their contributions to: `ts-rs`
 - **[espadrine](https://github.com/espadrine)** for their contributions to: `codemirror5`
 - **[est31](https://github.com/est31)** for their contributions to: `cpal`
@@ -827,48 +1269,80 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[euphbriggs](https://github.com/euphbriggs)** for their contributions to: `tauri`
 - **[eupn](https://github.com/eupn)** for their contributions to: `serde`
 - **[eustas](https://github.com/eustas)** for their contributions to: `codemirror5`
+- **[evanlimanto](https://github.com/evanlimanto)** for their contributions to: `scipy`
 - **[everton-dgn](https://github.com/everton-dgn)** for their contributions to: `solid`
 - **[evgenyponomarev](https://github.com/evgenyponomarev)** for their contributions to: `marked`
+- **[evgenyzhurko](https://github.com/evgenyzhurko)** for their contributions to: `scipy`
 - **[exrook](https://github.com/exrook)** for their contributions to: `futures-rs`
+- **[eytanadler](https://github.com/eytanadler)** for their contributions to: `scipy`
+- **[f0k](https://github.com/f0k)** for their contributions to: `scipy`
+- **[f380cedric](https://github.com/f380cedric)** for their contributions to: `numpy`
 - **[fabien-ml](https://github.com/fabien-ml)** for their contributions to: `kobalte`
 - **[facklambda](https://github.com/facklambda)** for their contributions to: `tauri`
+- **[fancidev](https://github.com/fancidev)** for their contributions to: `scipy`
 - **[fangkangmi](https://github.com/fangkangmi)** for their contributions to: `rig`
+- **[faroit](https://github.com/faroit)** for their contributions to: `librosa`
+- **[fbourgey](https://github.com/fbourgey)** for their contributions to: `scipy`
+- **[fcollman](https://github.com/fcollman)** for their contributions to: `scipy`
 - **[fedeci](https://github.com/fedeci)** for their contributions to: `clap`
 - **[feizhang365](https://github.com/feizhang365)** for their contributions to: `codemirror5`
 - **[felipesere](https://github.com/felipesere)** for their contributions to: `clap`
 - **[felix307253927](https://github.com/felix307253927)** for their contributions to: `rig`
+- **[felixdivo](https://github.com/felixdivo)** for their contributions to: `numpy`
+- **[felixlen](https://github.com/felixlen)** for their contributions to: `scipy`
 - **[felixrabe](https://github.com/felixrabe)** for their contributions to: `rhai`
+- **[felixxm](https://github.com/felixxm)** for their contributions to: `numpy`
+- **[fengluoqiuwu-sys](https://github.com/fengluoqiuwu-sys)** for their contributions to: `numpy`
 - **[ferreira-tb](https://github.com/ferreira-tb)** for their contributions to: `tauri-plugin-prevent-default`
 - **[fhemberger](https://github.com/fhemberger)** for their contributions to: `DOMPurify`
 - **[ficristo](https://github.com/ficristo)** for their contributions to: `codemirror5`
 - **[fictitious](https://github.com/fictitious)** for their contributions to: `solid`
 - **[filedescriptor](https://github.com/filedescriptor)** for their contributions to: `DOMPurify`
 - **[finalfantasia](https://github.com/finalfantasia)** for their contributions to: `codemirror5`
+- **[finefoot](https://github.com/finefoot)** for their contributions to: `scipy`
 - **[fishface60](https://github.com/fishface60)** for their contributions to: `clap`
 - **[fitzgen](https://github.com/fitzgen)** for their contributions to: `futures-rs`
 - **[fitztrev](https://github.com/fitztrev)** for their contributions to: `plugins-workspace`
 - **[fkalsasx](https://github.com/fkalsasx)** for their contributions to: `marked`
+- **[fkbreitl](https://github.com/fkbreitl)** for their contributions to: `numpy`
 - **[flodolo](https://github.com/flodolo)** for their contributions to: `fluent-rs`
 - **[fluffysquirrels](https://github.com/fluffysquirrels)** for their contributions to: `clap`
 - **[fluxin](https://github.com/fluxin)** for their contributions to: `uPlot`
 - **[flying-sheep](https://github.com/flying-sheep)** for their contributions to: `codemirror5`
 - **[fmoor](https://github.com/fmoor)** for their contributions to: `json`
+- **[fnhirwa](https://github.com/fnhirwa)** for their contributions to: `numpy`
 - **[followdarko](https://github.com/followdarko)** for their contributions to: `plugins-workspace`
 - **[fonsp](https://github.com/fonsp)** for their contributions to: `codemirror5`
+- **[foogod](https://github.com/foogod)** for their contributions to: `numpy`
 - **[fornwall](https://github.com/fornwall)** for their contributions to: `cpal`
+- **[fperez](https://github.com/fperez)** for their contributions to: `numpy`
 - **[franktopel](https://github.com/franktopel)** for their contributions to: `DOMPurify`
+- **[freakboy3742](https://github.com/freakboy3742)** for their contributions to: `numpy`
 - **[freesig](https://github.com/freesig)** for their contributions to: `cpal`
 - **[frenzzy](https://github.com/frenzzy)** for their contributions to: `solid`
 - **[friedman-max](https://github.com/friedman-max)** for their contributions to: `marked`
+- **[fruchart](https://github.com/fruchart)** for their contributions to: `numpy`
+- **[fuglede](https://github.com/fuglede)** for their contributions to: `scipy`
+- **[fzalkow](https://github.com/fzalkow)** for their contributions to: `librosa`
 - **[gabcoh](https://github.com/gabcoh)** for their contributions to: `tauri`
+- **[galleonli](https://github.com/galleonli)** for their contributions to: `librosa`
+- **[gandalf013](https://github.com/gandalf013)** for their contributions to: `numpy`
+- **[ganesh-k13](https://github.com/ganesh-k13)** for their contributions to: `numpy`
 - **[gardc](https://github.com/gardc)** for their contributions to: `tauri`
 - **[garypen](https://github.com/garypen)** for their contributions to: `rhai`
+- **[gazpachoking](https://github.com/gazpachoking)** for their contributions to: `jsonschema`
 - **[gbbosak](https://github.com/gbbosak)** for their contributions to: `log`
 - **[gbraad](https://github.com/gbraad)** for their contributions to: `codemirror5`
+- **[gdementen](https://github.com/gdementen)** for their contributions to: `numpy`
+- **[gdmcbain](https://github.com/gdmcbain)** for their contributions to: `scipy`
+- **[gdooper](https://github.com/gdooper)** for their contributions to: `scipy`
 - **[gekkoe](https://github.com/gekkoe)** for their contributions to: `codemirror5`
 - **[generalelectrix](https://github.com/generalelectrix)** for their contributions to: `cpal`
 - **[gentoid](https://github.com/gentoid)** for their contributions to: `cpal`
 - **[geraschenko](https://github.com/geraschenko)** for their contributions to: `rig`
+- **[gerritholl](https://github.com/gerritholl)** for their contributions to: `numpy`
+- **[gertingold](https://github.com/gertingold)** for their contributions to: `scipy`
+- **[gesellkammer](https://github.com/gesellkammer)** for their contributions to: `python-soundfile`
 - **[gferon](https://github.com/gferon)** for their contributions to: `futures-rs`
 - **[ggriffiniii](https://github.com/ggriffiniii)** for their contributions to: `rust-base64`
 - **[ghengeveld](https://github.com/ghengeveld)** for their contributions to: `i18next`
@@ -877,6 +1351,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[giaBaoJS](https://github.com/giaBaoJS)** for their contributions to: `marked`
 - **[gibfahn](https://github.com/gibfahn)** for their contributions to: `clap`
 - **[gilescope](https://github.com/gilescope)** for their contributions to: `rust-base64`
+- **[girving](https://github.com/girving)** for their contributions to: `numpy`
 - **[gjf2a](https://github.com/gjf2a)** for their contributions to: `fundsp`
 - **[glandium](https://github.com/glandium)** for their contributions to: `once_cell`
 - **[glowing-chemist](https://github.com/glowing-chemist)** for their contributions to: `clap`
@@ -890,27 +1365,42 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[grant0417](https://github.com/grant0417)** for their contributions to: `clap`
 - **[greengiant](https://github.com/greengiant)** for their contributions to: `codemirror5`
 - **[greenkeeperio-bot](https://github.com/greenkeeperio-bot)** for their contributions to: `i18next`
+- **[greglucas](https://github.com/greglucas)** for their contributions to: `numpy`
 - **[gregtatum](https://github.com/gregtatum)** for their contributions to: `fluent-rs`
 - **[gruehle](https://github.com/gruehle)** for their contributions to: `codemirror5`
 - **[grzegorzmazur](https://github.com/grzegorzmazur)** for their contributions to: `codemirror5`
+- **[gsreeja11](https://github.com/gsreeja11)** for their contributions to: `scipy`
+- **[guan404ming](https://github.com/guan404ming)** for their contributions to: `numpy`
+- **[gudnimg](https://github.com/gudnimg)** for their contributions to: `jsonschema`
 - **[gui1117](https://github.com/gui1117)** for their contributions to: `cpal`
+- **[guilhermeleobas](https://github.com/guilhermeleobas)** for their contributions to: `numpy`
 - **[gulbrand](https://github.com/gulbrand)** for their contributions to: `cpal`
+- **[guoci](https://github.com/guoci)** for their contributions to: `numpy`
 - **[gustavo-shigueo](https://github.com/gustavo-shigueo)** for their contributions to: `ts-rs`
+- **[guziy](https://github.com/guziy)** for their contributions to: `scipy`
 - **[gybrish](https://github.com/gybrish)** for their contributions to: `fluent-rs`
 - **[gzzhanghao](https://github.com/gzzhanghao)** for their contributions to: `codemirror5`
 - **[h55n](https://github.com/h55n)** for their contributions to: `plugins-workspace`
 - **[hackvertor](https://github.com/hackvertor)** for their contributions to: `DOMPurify`
 - **[hail2u](https://github.com/hail2u)** for their contributions to: `marked`
 - **[hakarrr](https://github.com/hakarrr)** for their contributions to: `marked`
+- **[hameerabbasi](https://github.com/hameerabbasi)** for their contributions to: `numpy`
 - **[hannobraun](https://github.com/hannobraun)** for their contributions to: `postcard`
 - **[hartwork](https://github.com/hartwork)** for their contributions to: `clap`
 - **[harudagondi](https://github.com/harudagondi)** for their contributions to: `fundsp`
 - **[hashcatHitman](https://github.com/hashcatHitman)** for their contributions to: `log`
 - **[hashseed](https://github.com/hashseed)** for their contributions to: `codemirror5`
 - **[hason](https://github.com/hason)** for their contributions to: `codemirror5`
+- **[haudren](https://github.com/haudren)** for their contributions to: `scipy`
+- **[hauntsaninja](https://github.com/hauntsaninja)** for their contributions to: `numpy`
+- **[hawkinsp](https://github.com/hawkinsp)** for their contributions to: `numpy`
 - **[heaths](https://github.com/heaths)** for their contributions to: `clap`
+- **[heckj](https://github.com/heckj)** for their contributions to: `jsonschema`
+- **[hector2394](https://github.com/hector2394)** for their contributions to: `scipy`
 - **[heftig](https://github.com/heftig)** for their contributions to: `serde`
+- **[hellerve](https://github.com/hellerve)** for their contributions to: `numpy`
 - **[hellow554](https://github.com/hellow554)** for their contributions to: `log`
+- **[helrond](https://github.com/helrond)** for their contributions to: `jsonschema`
 - **[henrikhaugboelle](https://github.com/henrikhaugboelle)** for their contributions to: `codemirror5`
 - **[henrikvolmer](https://github.com/henrikvolmer)** for their contributions to: `i18next`
 - **[heppe](https://github.com/heppe)** for their contributions to: `codemirror5`
@@ -918,75 +1408,125 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[hgrecco](https://github.com/hgrecco)** for their contributions to: `clap`
 - **[hhk-png](https://github.com/hhk-png)** for their contributions to: `DOMPurify`
 - **[hicqu](https://github.com/hicqu)** for their contributions to: `futures-rs`
+- **[hildensia](https://github.com/hildensia)** for their contributions to: `scipy`
+- **[hippowm](https://github.com/hippowm)** for their contributions to: `scipy`
 - **[hirehamir](https://github.com/hirehamir)** for their contributions to: `tauri`
 - **[hitenkoku](https://github.com/hitenkoku)** for their contributions to: `clap`
 - **[hjmallon](https://github.com/hjmallon)** for their contributions to: `unic-locale`
 - **[hkratz](https://github.com/hkratz)** for their contributions to: `futures-rs`
+- **[hmaarrfk](https://github.com/hmaarrfk)** for their contributions to: `numpy`
 - **[hmcelik](https://github.com/hmcelik)** for their contributions to: `dagre`
+- **[hmeine](https://github.com/hmeine)** for their contributions to: `numpy`
 - **[hokaccha](https://github.com/hokaccha)** for their contributions to: `codemirror5`
 - **[hong4rc](https://github.com/hong4rc)** for their contributions to: `marked`
+- **[honno](https://github.com/honno)** for their contributions to: `numpy`
 - **[hoodie](https://github.com/hoodie)** for their contributions to: `clap`
 - **[hoppworks](https://github.com/hoppworks)** for their contributions to: `rhai`
+- **[horta](https://github.com/horta)** for their contributions to: `scipy`
+- **[howjmay](https://github.com/howjmay)** for their contributions to: `numpy`
+- **[hroskes](https://github.com/hroskes)** for their contributions to: `scipy`
 - **[hsource](https://github.com/hsource)** for their contributions to: `i18next`
+- **[huard](https://github.com/huard)** for their contributions to: `numpy`
 - **[hubenchang0515](https://github.com/hubenchang0515)** for their contributions to: `marked`
 - **[hughsw](https://github.com/hughsw)** for their contributions to: `marked`
 - **[hugoduncan](https://github.com/hugoduncan)** for their contributions to: `serde`
 - **[hugojosefson](https://github.com/hugojosefson)** for their contributions to: `i18next`
+- **[huizew](https://github.com/huizew)** for their contributions to: `scipy`
 - **[huntc](https://github.com/huntc)** for their contributions to: `postcard`
+- **[hunterhogan](https://github.com/hunterhogan)** for their contributions to: `python-soundfile`
 - **[huntharo](https://github.com/huntharo)** for their contributions to: `i18next`
 - **[huseeiin](https://github.com/huseeiin)** for their contributions to: `solid`
+- **[hynek](https://github.com/hynek)** for their contributions to: `jsonschema`
 - **[hyperNURb](https://github.com/hyperNURb)** for their contributions to: `dockview`
+- **[i-am-b-soto](https://github.com/i-am-b-soto)** for their contributions to: `numpy`
 - **[ia0](https://github.com/ia0)** for their contributions to: `postcard`
+- **[iameskild](https://github.com/iameskild)** for their contributions to: `numpy`
+- **[iandall](https://github.com/iandall)** for their contributions to: `scipy`
 - **[ianstormtaylor](https://github.com/ianstormtaylor)** for their contributions to: `marked`
 - **[ibdknox](https://github.com/ibdknox)** for their contributions to: `codemirror5`
 - **[ibraheemdev](https://github.com/ibraheemdev)** for their contributions to: `futures-rs`
 - **[idleberg](https://github.com/idleberg)** for their contributions to: `codemirror5`
 - **[iepathos](https://github.com/iepathos)** for their contributions to: `clap`
 - **[igneousflock](https://github.com/igneousflock)** for their contributions to: `clap`
+- **[ikonst](https://github.com/ikonst)** for their contributions to: `jsonschema`
+- **[ikrommyd](https://github.com/ikrommyd)** for their contributions to: `numpy`
+- **[ilan-gold](https://github.com/ilan-gold)** for their contributions to: `scipy`
+- **[ilayn](https://github.com/ilayn)** for their contributions to: `scipy`
+- **[ilblackdragon](https://github.com/ilblackdragon)** for their contributions to: `scipy`
 - **[illegalcall](https://github.com/illegalcall)** for their contributions to: `rig`
+- **[illesguy](https://github.com/illesguy)** for their contributions to: `python-soundfile`
 - **[ilyagr](https://github.com/ilyagr)** for their contributions to: `clap`
 - **[ilyakharlamov](https://github.com/ilyakharlamov)** for their contributions to: `codemirror5`
 - **[increpare](https://github.com/increpare)** for their contributions to: `codemirror5`
+- **[inducer](https://github.com/inducer)** for their contributions to: `scipy`
 - **[ingorichter](https://github.com/ingorichter)** for their contributions to: `codemirror5`
 - **[inqode-lars](https://github.com/inqode-lars)** for their contributions to: `rig`
 - **[intgr](https://github.com/intgr)** for their contributions to: `clap`
 - **[ipetkov](https://github.com/ipetkov)** for their contributions to: `futures-rs`
 - **[is2ei](https://github.com/is2ei)** for their contributions to: `DOMPurify`
 - **[isaacs](https://github.com/isaacs)** for their contributions to: `marked`
+- **[isaacsight](https://github.com/isaacsight)** for their contributions to: `librosa`
+- **[isabela-pf](https://github.com/isabela-pf)** for their contributions to: `numpy`
+- **[isjoung](https://github.com/isjoung)** for their contributions to: `scipy`
 - **[iskng](https://github.com/iskng)** for their contributions to: `rig`
 - **[iteriani](https://github.com/iteriani)** for their contributions to: `codemirror5`
+- **[ivanov](https://github.com/ivanov)** for their contributions to: `numpy`
+- **[ivirshup](https://github.com/ivirshup)** for their contributions to: `scipy`
 - **[iwehrman](https://github.com/iwehrman)** for their contributions to: `codemirror5`
+- **[ixgbe00](https://github.com/ixgbe00)** for their contributions to: `numpy`
+- **[izaid](https://github.com/izaid)** for their contributions to: `scipy`
 - **[j-a-m-l](https://github.com/j-a-m-l)** for their contributions to: `dagre`
+- **[j-bowhay](https://github.com/j-bowhay)** for their contributions to: `scipy`
+- **[j-i-l](https://github.com/j-i-l)** for their contributions to: `numpy`
+- **[j-towns](https://github.com/j-towns)** for their contributions to: `numpy`
 - **[jLynx](https://github.com/jLynx)** for their contributions to: `plugins-workspace`
+- **[jack-alexander-ie](https://github.com/jack-alexander-ie)** for their contributions to: `librosa`
 - **[jack-cooper](https://github.com/jack-cooper)** for their contributions to: `once_cell`
 - **[jackdouglas](https://github.com/jackdouglas)** for their contributions to: `codemirror5`
 - **[jackolantern](https://github.com/jackolantern)** for their contributions to: `codemirror5`
 - **[jackzelenkin](https://github.com/jackzelenkin)** for their contributions to: `codemirror5`
+- **[jacobcvt12](https://github.com/jacobcvt12)** for their contributions to: `scipy`
 - **[jacobmischka](https://github.com/jacobmischka)** for their contributions to: `clap`
 - **[jairovsky](https://github.com/jairovsky)** for their contributions to: `i18next`
+- **[jakirkham](https://github.com/jakirkham)** for their contributions to: `numpy`
+- **[jakobjakobson13](https://github.com/jakobjakobson13)** for their contributions to: `scipy`
 - **[james7132](https://github.com/james7132)** for their contributions to: `cpal`
 - **[jamesmunns](https://github.com/jamesmunns)** for their contributions to: `postcard`
+- **[jamestwebber](https://github.com/jamestwebber)** for their contributions to: `scipy`
+- **[jamiebarker0310](https://github.com/jamiebarker0310)** for their contributions to: `numpy`
 - **[jamuhl](https://github.com/jamuhl)** for their contributions to: `i18next`
 - **[jamwaffles](https://github.com/jamwaffles)** for their contributions to: `postcard`
 - **[jan-auer](https://github.com/jan-auer)** for their contributions to: `serde`
 - **[jankeromnes](https://github.com/jankeromnes)** for their contributions to: `codemirror5`
 - **[jansol](https://github.com/jansol)** for their contributions to: `cpal`
+- **[janusheide](https://github.com/janusheide)** for their contributions to: `numpy`
+- **[janvle](https://github.com/janvle)** for their contributions to: `scipy`
 - **[japaric](https://github.com/japaric)** for their contributions to: `json`
 - **[jaredrainsha](https://github.com/jaredrainsha)** for their contributions to: `marked`
+- **[jarondl](https://github.com/jarondl)** for their contributions to: `numpy`
 - **[jasonkarns](https://github.com/jasonkarns)** for their contributions to: `marked`
 - **[jasonsanjose](https://github.com/jasonsanjose)** for their contributions to: `codemirror5`
 - **[jay-tau](https://github.com/jay-tau)** for their contributions to: `tauri`
 - **[jayaprabhakar](https://github.com/jayaprabhakar)** for their contributions to: `codemirror5`
 - **[jaystrictor](https://github.com/jaystrictor)** for their contributions to: `futures-rs`
+- **[jayvius](https://github.com/jayvius)** for their contributions to: `numpy`
 - **[jbalde](https://github.com/jbalde)** for their contributions to: `codemirror5`
 - **[jbeich](https://github.com/jbeich)** for their contributions to: `cpal`
+- **[jberg5](https://github.com/jberg5)** for their contributions to: `scipy`
 - **[jbousquie](https://github.com/jbousquie)** for their contributions to: `plugins-workspace`
+- **[jbrockmendel](https://github.com/jbrockmendel)** for their contributions to: `numpy`
 - **[jcubic](https://github.com/jcubic)** for their contributions to: `codemirror5`
+- **[jcusick13](https://github.com/jcusick13)** for their contributions to: `numpy`
 - **[jdbruxelles](https://github.com/jdbruxelles)** for their contributions to: `codemirror5`
+- **[jdilanzo](https://github.com/jdilanzo)** for their contributions to: `scipy`
 - **[jdleesmiller](https://github.com/jdleesmiller)** for their contributions to: `codemirror5`
+- **[jdmoorman](https://github.com/jdmoorman)** for their contributions to: `jsonschema`
+- **[jdriscoll7](https://github.com/jdriscoll7)** for their contributions to: `scipy`
+- **[jdufresne](https://github.com/jdufresne)** for their contributions to: `numpy`
 - **[jeandudey](https://github.com/jeandudey)** for their contributions to: `futures-rs`
 - **[jebrosen](https://github.com/jebrosen)** for their contributions to: `futures-rs`
 - **[jehiggs](https://github.com/jehiggs)** for their contributions to: `log`
+- **[jennystone](https://github.com/jennystone)** for their contributions to: `scipy`
 - **[jer3m01](https://github.com/jer3m01)** for their contributions to: `kobalte`
 - **[jeremystucki](https://github.com/jeremystucki)** for their contributions to: `clap`
 - **[jerm-dro](https://github.com/jerm-dro)** for their contributions to: `ts-rs`
@@ -999,44 +1539,78 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[jimmiebfulton](https://github.com/jimmiebfulton)** for their contributions to: `rig`
 - **[jimmycuadra](https://github.com/jimmycuadra)** for their contributions to: `clap`
 - **[jimmywarting](https://github.com/jimmywarting)** for their contributions to: `marked`
+- **[jjerphan](https://github.com/jjerphan)** for their contributions to: `scipy`
+- **[jkowalleck](https://github.com/jkowalleck)** for their contributions to: `jsonschema`
 - **[jmannanc](https://github.com/jmannanc)** for their contributions to: `tauri`
+- **[jmmanley](https://github.com/jmmanley)** for their contributions to: `scipy`
+- **[jni](https://github.com/jni)** for their contributions to: `scipy`
+- **[jnothman](https://github.com/jnothman)** for their contributions to: `scipy`
+- **[joaopfg](https://github.com/joaopfg)** for their contributions to: `numpy`
 - **[jochenberger](https://github.com/jochenberger)** for their contributions to: `codemirror5`
+- **[joepvandijken](https://github.com/joepvandijken)** for their contributions to: `jsonschema`
+- **[joergdietrich](https://github.com/joergdietrich)** for their contributions to: `scipy`
+- **[joferkington](https://github.com/joferkington)** for their contributions to: `numpy`
+- **[john-science](https://github.com/john-science)** for their contributions to: `numpy`
 - **[johncarmack1984](https://github.com/johncarmack1984)** for their contributions to: `tauri`
 - **[johnpryan](https://github.com/johnpryan)** for their contributions to: `codemirror5`
+- **[johnthagen](https://github.com/johnthagen)** for their contributions to: `jsonschema`
 - **[jojobyte](https://github.com/jojobyte)** for their contributions to: `plugins-workspace`
+- **[jon-deng](https://github.com/jon-deng)** for their contributions to: `numpy`
 - **[jonas-schievink](https://github.com/jonas-schievink)** for their contributions to: `log`
 - **[jonasbb](https://github.com/jonasbb)** for their contributions to: `serde`
+- **[jonashaag](https://github.com/jonashaag)** for their contributions to: `python-soundfile`
+- **[jonathanunderwood](https://github.com/jonathanunderwood)** for their contributions to: `numpy`
 - **[jongiddy](https://github.com/jongiddy)** for their contributions to: `futures-rs`
 - **[jordens](https://github.com/jordens)** for their contributions to: `thiserror`
 - **[jorroll](https://github.com/jorroll)** for their contributions to: `solid`
+- **[josef-pkt](https://github.com/josef-pkt)** for their contributions to: `scipy`
 - **[josema03](https://github.com/josema03)** for their contributions to: `ts-rs`
 - **[joshbruce](https://github.com/joshbruce)** for their contributions to: `marked`
 - **[joshka](https://github.com/joshka)** for their contributions to: `strum`
+- **[joshmoore](https://github.com/joshmoore)** for their contributions to: `librosa`
 - **[joshtriplett](https://github.com/joshtriplett)** for their contributions to: `clap`
 - **[joshua-mo-143](https://github.com/joshua-mo-143)** for their contributions to: `rig`
 - **[joyzhong](https://github.com/joyzhong)** for their contributions to: `codemirror5`
+- **[jpaalasm](https://github.com/jpaalasm)** for their contributions to: `scipy`
 - **[jpgrayson](https://github.com/jpgrayson)** for their contributions to: `clap`
 - **[jporwal05](https://github.com/jporwal05)** for their contributions to: `clap`
 - **[jqnatividad](https://github.com/jqnatividad)** for their contributions to: `once_cell`
 - **[jrandolf-old](https://github.com/jrandolf-old)** for their contributions to: `marked`
+- **[jremes-foss](https://github.com/jremes-foss)** for their contributions to: `scipy`
+- **[js850](https://github.com/js850)** for their contributions to: `scipy`
+- **[jsalvatier](https://github.com/jsalvatier)** for their contributions to: `numpy`
+- **[jsilter](https://github.com/jsilter)** for their contributions to: `scipy`
 - **[jsoref](https://github.com/jsoref)** for their contributions to: `codemirror5`
+- **[jtaylor](https://github.com/jtaylor)** for their contributions to: `scipy`
 - **[jtbandes](https://github.com/jtbandes)** for their contributions to: `i18next`
+- **[jtravs](https://github.com/jtravs)** for their contributions to: `scipy`
 - **[jturner314-nrl](https://github.com/jturner314-nrl)** for their contributions to: `clap`
 - **[juanrgm](https://github.com/juanrgm)** for their contributions to: `solid`
 - **[juliancoffee](https://github.com/juliancoffee)** for their contributions to: `fluent-rs`
 - **[julien-c](https://github.com/julien-c)** for their contributions to: `marked`
+- **[juliusbierk](https://github.com/juliusbierk)** for their contributions to: `scipy`
 - **[junaidkhan80121](https://github.com/junaidkhan80121)** for their contributions to: `solid`
 - **[just95](https://github.com/just95)** for their contributions to: `codemirror5`
 - **[justanotheranonymoususer](https://github.com/justanotheranonymoususer)** for their contributions to: `plugins-workspace`
+- **[juztamau5](https://github.com/juztamau5)** for their contributions to: `numpy`
 - **[jvanderloo-atlassian](https://github.com/jvanderloo-atlassian)** for their contributions to: `codemirror5`
+- **[jvkersch](https://github.com/jvkersch)** for their contributions to: `scipy`
 - **[jwestfall69](https://github.com/jwestfall69)** for their contributions to: `cpal`
+- **[jwilk](https://github.com/jwilk)** for their contributions to: `scipy`
 - **[jwillbold](https://github.com/jwillbold)** for their contributions to: `serde`
+- **[jwoehr](https://github.com/jwoehr)** for their contributions to: `numpy`
 - **[jyn514](https://github.com/jyn514)** for their contributions to: `log`
+- **[jyuv](https://github.com/jyuv)** for their contributions to: `scipy`
+- **[jzwinck](https://github.com/jzwinck)** for their contributions to: `numpy`
 - **[kada49](https://github.com/kada49)** for their contributions to: `kobalte`
+- **[kadirb4rut](https://github.com/kadirb4rut)** for their contributions to: `numpy`
 - **[kamalmarhubi](https://github.com/kamalmarhubi)** for their contributions to: `futures-rs`
 - **[kanatapple](https://github.com/kanatapple)** for their contributions to: `tauri`
+- **[kant](https://github.com/kant)** for their contributions to: `librosa`
 - **[kapouer](https://github.com/kapouer)** for their contributions to: `marked`
 - **[kasper9n](https://github.com/kasper9n)** for their contributions to: `tauri`
+- **[katherinehuang](https://github.com/katherinehuang)** for their contributions to: `scipy`
+- **[katleszek](https://github.com/katleszek)** for their contributions to: `numpy`
 - **[katywings](https://github.com/katywings)** for their contributions to: `solid`
 - **[kawogi](https://github.com/kawogi)** for their contributions to: `cpal`
 - **[kbknapp](https://github.com/kbknapp)** for their contributions to: `clap`
@@ -1044,14 +1618,19 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[kentfredric](https://github.com/kentfredric)** for their contributions to: `futures-rs`
 - **[kerabromsmu](https://github.com/kerabromsmu)** for their contributions to: `codemirror5`
 - **[keraf](https://github.com/keraf)** for their contributions to: `tauri`
+- **[keremh](https://github.com/keremh)** for their contributions to: `numpy`
 - **[kettle11](https://github.com/kettle11)** for their contributions to: `cpal`
+- **[keunwoochoi](https://github.com/keunwoochoi)** for their contributions to: `librosa`
 - **[kevin-deyoungster](https://github.com/kevin-deyoungster)** for their contributions to: `DOMPurify`
 - **[kevin9327](https://github.com/kevin9327)** for their contributions to: `marked`
 - **[kevinmatthes](https://github.com/kevinmatthes)** for their contributions to: `clap`
 - **[kevinsawicki](https://github.com/kevinsawicki)** for their contributions to: `codemirror5`
 - **[kevinushey](https://github.com/kevinushey)** for their contributions to: `codemirror5`
 - **[khollbach](https://github.com/khollbach)** for their contributions to: `futures-rs`
+- **[kianasun](https://github.com/kianasun)** for their contributions to: `numpy`
+- **[kianelbo](https://github.com/kianelbo)** for their contributions to: `librosa`
 - **[kieraneglin](https://github.com/kieraneglin)** for their contributions to: `clap`
+- **[kif](https://github.com/kif)** for their contributions to: `numpy`
 - **[kihyun1998](https://github.com/kihyun1998)** for their contributions to: `tauri`
 - **[kilavvy](https://github.com/kilavvy)** for their contributions to: `postcard`
 - **[king6cong](https://github.com/king6cong)** for their contributions to: `futures-rs`
@@ -1059,9 +1638,12 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[kitlith](https://github.com/kitlith)** for their contributions to: `clap`
 - **[kitsonk](https://github.com/kitsonk)** for their contributions to: `marked`
 - **[kittuov](https://github.com/kittuov)** for their contributions to: `tauri`
+- **[kiwifb](https://github.com/kiwifb)** for their contributions to: `numpy`
 - **[kjeremy](https://github.com/kjeremy)** for their contributions to: `once_cell`
 - **[kkimdev](https://github.com/kkimdev)** for their contributions to: `futures-rs`
+- **[kkwli](https://github.com/kkwli)** for their contributions to: `numpy`
 - **[klensy](https://github.com/klensy)** for their contributions to: `clap`
+- **[klieret](https://github.com/klieret)** for their contributions to: `numpy`
 - **[knightpp](https://github.com/knightpp)** for their contributions to: `clap`
 - **[koczkatamas](https://github.com/koczkatamas)** for their contributions to: `marked`
 - **[kolloch](https://github.com/kolloch)** for their contributions to: `clap`
@@ -1071,25 +1653,36 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[kpqi5858](https://github.com/kpqi5858)** for their contributions to: `cpal`
 - **[kraai](https://github.com/kraai)** for their contributions to: `clap`
 - **[kris-ava](https://github.com/kris-ava)** for their contributions to: `plugins-workspace`
+- **[kritisingh1](https://github.com/kritisingh1)** for their contributions to: `numpy`
 - **[krobelus](https://github.com/krobelus)** for their contributions to: `clap`
 - **[krscott](https://github.com/krscott)** for their contributions to: `tauri`
+- **[krzysztofpioro](https://github.com/krzysztofpioro)** for their contributions to: `scipy`
 - **[ks-ifware](https://github.com/ks-ifware)** for their contributions to: `codemirror5`
 - **[ksaritek](https://github.com/ksaritek)** for their contributions to: `rig`
+- **[kshyatt](https://github.com/kshyatt)** for their contributions to: `numpy`
+- **[ktritz](https://github.com/ktritz)** for their contributions to: `scipy`
+- **[kumaraditya303](https://github.com/kumaraditya303)** for their contributions to: `numpy`
 - **[kunzaatko](https://github.com/kunzaatko)** for their contributions to: `clap`
 - **[kurkle](https://github.com/kurkle)** for their contributions to: `uPlot`
+- **[kurtmckee](https://github.com/kurtmckee)** for their contributions to: `jsonschema`
 - **[kuviman](https://github.com/kuviman)** for their contributions to: `clap`
 - **[kvnvelasco](https://github.com/kvnvelasco)** for their contributions to: `json`
 - **[kxrn-gupta](https://github.com/kxrn-gupta)** for their contributions to: `plugins-workspace`
+- **[kyaryunha](https://github.com/kyaryunha)** for their contributions to: `librosa`
 - **[kyselberg](https://github.com/kyselberg)** for their contributions to: `DOMPurify`
+- **[kyungyunlee](https://github.com/kyungyunlee)** for their contributions to: `librosa`
+- **[l-johnston](https://github.com/l-johnston)** for their contributions to: `numpy`
 - **[lachlansneff](https://github.com/lachlansneff)** for their contributions to: `postcard`
 - **[lachlansneff-parallel](https://github.com/lachlansneff-parallel)** for their contributions to: `postcard`
 - **[laizy](https://github.com/laizy)** for their contributions to: `futures-rs`
+- **[lakshayg](https://github.com/lakshayg)** for their contributions to: `numpy`
 - **[laktak](https://github.com/laktak)** for their contributions to: `json`
 - **[lanesawyer](https://github.com/lanesawyer)** for their contributions to: `clap`
 - **[laobubu](https://github.com/laobubu)** for their contributions to: `codemirror5`
 - **[laptou](https://github.com/laptou)** for their contributions to: `ts-rs`
+- **[larrybradley](https://github.com/larrybradley)** for their contributions to: `numpy`
 - **[lars-berger](https://github.com/lars-berger)** for their contributions to: `tauri`
-- **[lazerg](https://github.com/lazerg)** for their contributions to: `tauri`
+- **[lazka](https://github.com/lazka)** for their contributions to: `numpy`
 - **[lazywei](https://github.com/lazywei)** for their contributions to: `codemirror5`
 - **[ldstein](https://github.com/ldstein)** for their contributions to: `uPlot`
 - **[learykara](https://github.com/learykara)** for their contributions to: `marked`
@@ -1099,14 +1692,20 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[lepture](https://github.com/lepture)** for their contributions to: `marked`
 - **[lexer2086](https://github.com/lexer2086)** for their contributions to: `codemirror5`
 - **[lfhwnqe](https://github.com/lfhwnqe)** for their contributions to: `marked`
+- **[lhilt](https://github.com/lhilt)** for their contributions to: `scipy`
+- **[liang3zy22](https://github.com/liang3zy22)** for their contributions to: `numpy`
 - **[linclelinkpart5](https://github.com/linclelinkpart5)** for their contributions to: `strum`
+- **[linus-md](https://github.com/linus-md)** for their contributions to: `numpy`
 - **[liorgol1](https://github.com/liorgol1)** for their contributions to: `codemirror5`
 - **[liranringel](https://github.com/liranringel)** for their contributions to: `futures-rs`
 - **[lishid](https://github.com/lishid)** for their contributions to: `codemirror5`
 - **[liskin](https://github.com/liskin)** for their contributions to: `clap`
 - **[lispking](https://github.com/lispking)** for their contributions to: `rig`
+- **[lithomas1](https://github.com/lithomas1)** for their contributions to: `numpy`
 - **[little-arhat](https://github.com/little-arhat)** for their contributions to: `json`
+- **[liwt31](https://github.com/liwt31)** for their contributions to: `numpy`
 - **[ljskernel](https://github.com/ljskernel)** for their contributions to: `codemirror5`
+- **[ljwolf](https://github.com/ljwolf)** for their contributions to: `scipy`
 - **[lkwr](https://github.com/lkwr)** for their contributions to: `solid-i18next`
 - **[llogiq](https://github.com/llogiq)** for their contributions to: `futures-rs`
 - **[lloydmeta](https://github.com/lloydmeta)** for their contributions to: `futures-rs`
@@ -1115,78 +1714,102 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[lnicola](https://github.com/lnicola)** for their contributions to: `json`
 - **[lo48576](https://github.com/lo48576)** for their contributions to: `strum`
 - **[lobobeebe](https://github.com/lobobeebe)** for their contributions to: `dockview`
+- **[lobpcg](https://github.com/lobpcg)** for their contributions to: `scipy`
 - **[logansquirel](https://github.com/logansquirel)** for their contributions to: `clap`
 - **[lojjic](https://github.com/lojjic)** for their contributions to: `codemirror5`
 - **[loloicci](https://github.com/loloicci)** for their contributions to: `clap`
+- **[longjon](https://github.com/longjon)** for their contributions to: `numpy`
 - **[lorenzolewis](https://github.com/lorenzolewis)** for their contributions to: `tauri`
+- **[lostanlen](https://github.com/lostanlen)** for their contributions to: `librosa`
 - **[ltabis](https://github.com/ltabis)** for their contributions to: `rhai`
 - **[luantaraschi](https://github.com/luantaraschi)** for their contributions to: `marked`
 - **[lucacasonato](https://github.com/lucacasonato)** for their contributions to: `json`
 - **[luciusmagn](https://github.com/luciusmagn)** for their contributions to: `rhai`
-- **[luispedro](https://github.com/luispedro)** for their contributions to: `rhai`
+- **[ludcila](https://github.com/ludcila)** for their contributions to: `scipy`
 - **[lukehaas](https://github.com/lukehaas)** for their contributions to: `codemirror5`
 - **[luoffei](https://github.com/luoffei)** for their contributions to: `tauri`
 - **[lutzroeder](https://github.com/lutzroeder)** for their contributions to: `dagre`
+- **[luxedo](https://github.com/luxedo)** for their contributions to: `numpy`
 - **[luxiaoyu070](https://github.com/luxiaoyu070)** for their contributions to: `marked`
+- **[luzpaz](https://github.com/luzpaz)** for their contributions to: `scipy`
+- **[lvllvl](https://github.com/lvllvl)** for their contributions to: `numpy`
 - **[lxsmnsyc](https://github.com/lxsmnsyc)** for their contributions to: `solid`
 - **[lynschinzer](https://github.com/lynschinzer)** for their contributions to: `codemirror5`
+- **[m-clare](https://github.com/m-clare)** for their contributions to: `numpy`
+- **[m-d-w](https://github.com/m-d-w)** for their contributions to: `numpy`
+- **[m-maggi](https://github.com/m-maggi)** for their contributions to: `scipy`
 - **[m-ou-se](https://github.com/m-ou-se)** for their contributions to: `log`
+- **[maaz7409](https://github.com/maaz7409)** for their contributions to: `numpy`
 - **[madaxen86](https://github.com/madaxen86)** for their contributions to: `kobalte`
 - **[madcodelife](https://github.com/madcodelife)** for their contributions to: `dockview`
 - **[madhuracj](https://github.com/madhuracj)** for their contributions to: `codemirror5`
-- **[magnusja](https://github.com/magnusja)** for their contributions to: `rhai`
 - **[maheshbansod](https://github.com/maheshbansod)** for their contributions to: `clap`
 - **[majiayu000](https://github.com/majiayu000)** for their contributions to: `rig`
+- **[makbigc](https://github.com/makbigc)** for their contributions to: `scipy`
 - **[makenowjust](https://github.com/makenowjust)** for their contributions to: `codemirror5`
 - **[makoru-hikage](https://github.com/makoru-hikage)** for their contributions to: `kobalte`
 - **[malawadd](https://github.com/malawadd)** for their contributions to: `marked`
 - **[malbarbo](https://github.com/malbarbo)** for their contributions to: `clap`
 - **[malmaud](https://github.com/malmaud)** for their contributions to: `codemirror5`
+- **[maniteja123](https://github.com/maniteja123)** for their contributions to: `scipy`
 - **[manuthambi](https://github.com/manuthambi)** for their contributions to: `once_cell`
 - **[marbemac](https://github.com/marbemac)** for their contributions to: `kobalte`
 - **[marc2332](https://github.com/marc2332)** for their contributions to: `tauri`
 - **[marcalexiei](https://github.com/marcalexiei)** for their contributions to: `i18next`
 - **[marcbachmann](https://github.com/marcbachmann)** for their contributions to: `i18next`
 - **[marcgallego](https://github.com/marcgallego)** for their contributions to: `uPlot`
+- **[maresb](https://github.com/maresb)** for their contributions to: `scipy`
 - **[marieaurore123](https://github.com/marieaurore123)** for their contributions to: `rig`
 - **[marjakm](https://github.com/marjakm)** for their contributions to: `ts-rs`
 - **[markdon](https://github.com/markdon)** for their contributions to: `i18next`
 - **[marrionesa](https://github.com/marrionesa)** for their contributions to: `tauri`
+- **[marscher](https://github.com/marscher)** for their contributions to: `scipy`
 - **[marshallpierce](https://github.com/marshallpierce)** for their contributions to: `rust-base64`
 - **[mart-mihkel](https://github.com/mart-mihkel)** for their contributions to: `clap`
 - **[martinfrances107](https://github.com/martinfrances107)** for their contributions to: `tauri`
 - **[martinstarman](https://github.com/martinstarman)** for their contributions to: `codemirror5`
 - **[martinvonz](https://github.com/martinvonz)** for their contributions to: `clap`
+- **[martinzugnoni](https://github.com/martinzugnoni)** for their contributions to: `jsonschema`
 - **[martsokha](https://github.com/martsokha)** for their contributions to: `rig`
 - **[masatokinugawa](https://github.com/masatokinugawa)** for their contributions to: `DOMPurify`
 - **[masnormen](https://github.com/masnormen)** for their contributions to: `i18next`
 - **[mateobelanger](https://github.com/mateobelanger)** for their contributions to: `rig`
+- **[math-hiyoko](https://github.com/math-hiyoko)** for their contributions to: `numpy`
 - **[mathiasbynens](https://github.com/mathiasbynens)** for their contributions to: `DOMPurify`
 - **[mathisobadia](https://github.com/mathisobadia)** for their contributions to: `kobalte`
 - **[mathjazz](https://github.com/mathjazz)** for their contributions to: `fluent-rs`
 - **[mathuo](https://github.com/mathuo)** for their contributions to: `dockview`
 - **[matt-](https://github.com/matt-)** for their contributions to: `marked`
 - **[matteo-zeggiotti-ok](https://github.com/matteo-zeggiotti-ok)** for their contributions to: `log`
+- **[mattharrigan](https://github.com/mattharrigan)** for their contributions to: `numpy`
 - **[matthiasbeyer](https://github.com/matthiasbeyer)** for their contributions to: `clap`
+- **[matthiasdiener](https://github.com/matthiasdiener)** for their contributions to: `numpy`
 - **[matthiaskrgr](https://github.com/matthiaskrgr)** for their contributions to: `clap`
 - **[mattiloh](https://github.com/mattiloh)** for their contributions to: `plugins-workspace`
 - **[mattmadeofpasta](https://github.com/mattmadeofpasta)** for their contributions to: `clap`
+- **[mattmcvicar](https://github.com/mattmcvicar)** for their contributions to: `librosa`
 - **[mattpass](https://github.com/mattpass)** for their contributions to: `codemirror5`
 - **[mattsacks](https://github.com/mattsacks)** for their contributions to: `codemirror5`
+- **[matusvalo](https://github.com/matusvalo)** for their contributions to: `scipy`
 - **[matwork](https://github.com/matwork)** for their contributions to: `cpal`
 - **[maurer](https://github.com/maurer)** for their contributions to: `log`
 - **[max-heller](https://github.com/max-heller)** for their contributions to: `postcard`
 - **[max-schaefer](https://github.com/max-schaefer)** for their contributions to: `codemirror5`
 - **[maxded](https://github.com/maxded)** for their contributions to: `cpal`
+- **[maxwell-aladago](https://github.com/maxwell-aladago)** for their contributions to: `numpy`
+- **[mayeut](https://github.com/mayeut)** for their contributions to: `numpy`
 - **[mayur-dhavan](https://github.com/mayur-dhavan)** for their contributions to: `marked`
 - **[mayuriphad](https://github.com/mayuriphad)** for their contributions to: `dockview`
 - **[mbhall88](https://github.com/mbhall88)** for their contributions to: `clap`
 - **[mbodmer](https://github.com/mbodmer)** for their contributions to: `cpal`
 - **[mbonaci](https://github.com/mbonaci)** for their contributions to: `codemirror5`
 - **[mbrubeck](https://github.com/mbrubeck)** for their contributions to: `log`
+- **[mcclure](https://github.com/mcclure)** for their contributions to: `python-soundfile`
 - **[mccormickt](https://github.com/mccormickt)** for their contributions to: `rig`
 - **[mccraveiro](https://github.com/mccraveiro)** for their contributions to: `marked`
+- **[mckib2](https://github.com/mckib2)** for their contributions to: `scipy`
 - **[mdentremont](https://github.com/mdentremont)** for their contributions to: `marked`
+- **[mdubravski](https://github.com/mdubravski)** for their contributions to: `numpy`
 - **[mdynnl](https://github.com/mdynnl)** for their contributions to: `solid`
 - **[megaserg](https://github.com/megaserg)** for their contributions to: `clap`
 - **[mehcode](https://github.com/mehcode)** for their contributions to: `futures-rs`
@@ -1196,13 +1819,21 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[messerm](https://github.com/messerm)** for their contributions to: `i18next`
 - **[metatheos](https://github.com/metatheos)** for their contributions to: `codemirror5`
 - **[metaturso](https://github.com/metaturso)** for their contributions to: `dagre`
+- **[mfkasim1](https://github.com/mfkasim1)** for their contributions to: `scipy`
 - **[mgeisler](https://github.com/mgeisler)** for their contributions to: `clap`
+- **[mgorny](https://github.com/mgorny)** for their contributions to: `scipy`
 - **[mhaltner](https://github.com/mhaltner)** for their contributions to: `i18next`
+- **[mherkazandjian](https://github.com/mherkazandjian)** for their contributions to: `scipy`
 - **[mhils](https://github.com/mhils)** for their contributions to: `codemirror5`
+- **[mhsmith](https://github.com/mhsmith)** for their contributions to: `numpy`
+- **[mhvk](https://github.com/mhvk)** for their contributions to: `numpy`
 - **[micllam](https://github.com/micllam)** for their contributions to: `rig`
 - **[mightyguava](https://github.com/mightyguava)** for their contributions to: `codemirror5`
+- **[migueldvb](https://github.com/migueldvb)** for their contributions to: `scipy`
 - **[mihailik](https://github.com/mihailik)** for their contributions to: `codemirror5`
 - **[mihar-22](https://github.com/mihar-22)** for their contributions to: `solid`
+- **[mikech76](https://github.com/mikech76)** for their contributions to: `librosa`
+- **[mikofski](https://github.com/mikofski)** for their contributions to: `scipy`
 - **[mikoto2000](https://github.com/mikoto2000)** for their contributions to: `plugins-workspace`
 - **[mildsunrise](https://github.com/mildsunrise)** for their contributions to: `codemirror5`
 - **[milomg](https://github.com/milomg)** for their contributions to: `solid`
@@ -1210,6 +1841,7 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[mina86](https://github.com/mina86)** for their contributions to: `thiserror`
 - **[minecrafter](https://github.com/minecrafter)** for their contributions to: `marked`
 - **[minrk](https://github.com/minrk)** for their contributions to: `marked`
+- **[mirca](https://github.com/mirca)** for their contributions to: `scipy`
 - **[misfo](https://github.com/misfo)** for their contributions to: `codemirror5`
 - **[mitchhentges](https://github.com/mitchhentges)** for their contributions to: `cpal`
 - **[mitchmindtree](https://github.com/mitchmindtree)** for their contributions to: `cpal`
@@ -1218,26 +1850,36 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[mjbcopland](https://github.com/mjbcopland)** for their contributions to: `i18next`
 - **[mkaminsky11](https://github.com/mkaminsky11)** for their contributions to: `codemirror5`
 - **[mkantor](https://github.com/mkantor)** for their contributions to: `clap`
+- **[mkg33](https://github.com/mkg33)** for their contributions to: `scipy`
 - **[mkranjac](https://github.com/mkranjac)** for their contributions to: `rig`
 - **[mkroening](https://github.com/mkroening)** for their contributions to: `once_cell`
+- **[mlamarre](https://github.com/mlamarre)** for their contributions to: `numpy`
 - **[mlitvaj](https://github.com/mlitvaj)** for their contributions to: `i18next`
 - **[mmalecki](https://github.com/mmalecki)** for their contributions to: `ts-rs`
 - **[mmstick](https://github.com/mmstick)** for their contributions to: `once_cell`
+- **[moble](https://github.com/moble)** for their contributions to: `scipy`
 - **[mockersf](https://github.com/mockersf)** for their contributions to: `cpal`
 - **[moefinley](https://github.com/moefinley)** for their contributions to: `DOMPurify`
 - **[mogelbrod](https://github.com/mogelbrod)** for their contributions to: `i18next`
+- **[molsonkiko](https://github.com/molsonkiko)** for their contributions to: `numpy`
 - **[montyc1999](https://github.com/montyc1999)** for their contributions to: `tauri`
 - **[morajabi](https://github.com/morajabi)** for their contributions to: `plugins-workspace`
+- **[moreati](https://github.com/moreati)** for their contributions to: `numpy`
 - **[morenol](https://github.com/morenol)** for their contributions to: `rig`
 - **[morrme](https://github.com/morrme)** for their contributions to: `log`
 - **[mosheduminer](https://github.com/mosheduminer)** for their contributions to: `solid`
 - **[mozfreddyb](https://github.com/mozfreddyb)** for their contributions to: `DOMPurify`
+- **[mp4096](https://github.com/mp4096)** for their contributions to: `scipy`
 - **[mpearson](https://github.com/mpearson)** for their contributions to: `dockview`
+- **[mproszewska](https://github.com/mproszewska)** for their contributions to: `numpy`
 - **[mrego](https://github.com/mrego)** for their contributions to: `codemirror5`
 - **[mrijkeboer](https://github.com/mrijkeboer)** for their contributions to: `rust-base64`
+- **[mrocklin](https://github.com/mrocklin)** for their contributions to: `numpy`
+- **[mruffalo](https://github.com/mruffalo)** for their contributions to: `scipy`
 - **[mscheele7](https://github.com/mscheele7)** for their contributions to: `DOMPurify`
 - **[msiglreith](https://github.com/msiglreith)** for their contributions to: `cpal`
 - **[mslxl](https://github.com/mslxl)** for their contributions to: `dockview`
+- **[mspacek](https://github.com/mspacek)** for their contributions to: `numpy`
 - **[mstomar698](https://github.com/mstomar698)** for their contributions to: `marked`
 - **[msuozzo](https://github.com/msuozzo)** for their contributions to: `codemirror5`
 - **[mtaran](https://github.com/mtaran)** for their contributions to: `codemirror5`
@@ -1249,23 +1891,32 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[musicinmybrain](https://github.com/musicinmybrain)** for their contributions to: `postcard`
 - **[musoke](https://github.com/musoke)** for their contributions to: `clap`
 - **[mustevenplay](https://github.com/mustevenplay)** for their contributions to: `solid`
+- **[musvaage](https://github.com/musvaage)** for their contributions to: `scipy`
 - **[mvdberge](https://github.com/mvdberge)** for their contributions to: `kobalte`
 - **[mvdnes](https://github.com/mvdnes)** for their contributions to: `cpal`
 - **[mwaldstein](https://github.com/mwaldstein)** for their contributions to: `dagre`
+- **[mwiebe](https://github.com/mwiebe)** for their contributions to: `numpy`
 - **[mzero](https://github.com/mzero)** for their contributions to: `codemirror5`
 - **[nagosu](https://github.com/nagosu)** for their contributions to: `i18next`
+- **[naimetti](https://github.com/naimetti)** for their contributions to: `jsonschema`
 - **[najamelan](https://github.com/najamelan)** for their contributions to: `futures-rs`
+- **[naktinis](https://github.com/naktinis)** for their contributions to: `librosa`
+- **[nakul-krishnakumar](https://github.com/nakul-krishnakumar)** for their contributions to: `numpy`
 - **[namoscato](https://github.com/namoscato)** for their contributions to: `i18next`
 - **[nateozem](https://github.com/nateozem)** for their contributions to: `clap`
 - **[nathaniel-brough](https://github.com/nathaniel-brough)** for their contributions to: `rhai`
 - **[nathanlesage](https://github.com/nathanlesage)** for their contributions to: `codemirror5`
 - **[naveensrinivasan](https://github.com/naveensrinivasan)** for their contributions to: `clap`
 - **[nawroth](https://github.com/nawroth)** for their contributions to: `codemirror5`
+- **[nbelakovski](https://github.com/nbelakovski)** for their contributions to: `scipy`
 - **[nburoojy](https://github.com/nburoojy)** for their contributions to: `i18next`
 - **[nchashch](https://github.com/nchashch)** for their contributions to: `cpal`
 - **[nciric](https://github.com/nciric)** for their contributions to: `unic-locale`
 - **[ndmitchell](https://github.com/ndmitchell)** for their contributions to: `json`
+- **[ndreys](https://github.com/ndreys)** for their contributions to: `scipy`
+- **[ndvanforeest](https://github.com/ndvanforeest)** for their contributions to: `scipy`
 - **[nebkor](https://github.com/nebkor)** for their contributions to: `log`
+- **[nehz](https://github.com/nehz)** for their contributions to: `librosa`
 - **[neilj](https://github.com/neilj)** for their contributions to: `DOMPurify`
 - **[nelsonjchen](https://github.com/nelsonjchen)** for their contributions to: `clap`
 - **[nelstrom](https://github.com/nelstrom)** for their contributions to: `DOMPurify`
@@ -1273,9 +1924,12 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[neodon](https://github.com/neodon)** for their contributions to: `solid`
 - **[neon-dev](https://github.com/neon-dev)** for their contributions to: `codemirror5`
 - **[neriyaco](https://github.com/neriyaco)** for their contributions to: `tauri`
+- **[neutrinoceros](https://github.com/neutrinoceros)** for their contributions to: `numpy`
 - **[newAM](https://github.com/newAM)** for their contributions to: `clap`
 - **[newca12](https://github.com/newca12)** for their contributions to: `futures-rs`
+- **[newville](https://github.com/newville)** for their contributions to: `numpy`
 - **[nextrevision](https://github.com/nextrevision)** for their contributions to: `codemirror5`
+- **[nezhar](https://github.com/nezhar)** for their contributions to: `jsonschema`
 - **[ngg](https://github.com/ngg)** for their contributions to: `futures-rs`
 - **[ngn](https://github.com/ngn)** for their contributions to: `codemirror5`
 - **[ngzhian](https://github.com/ngzhian)** for their contributions to: `codemirror5`
@@ -1284,46 +1938,65 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[nickelc](https://github.com/nickelc)** for their contributions to: `clap`
 - **[nickjs](https://github.com/nickjs)** for their contributions to: `codemirror5`
 - **[nickkolok](https://github.com/nickkolok)** for their contributions to: `codemirror5`
+- **[nickodell](https://github.com/nickodell)** for their contributions to: `scipy`
 - **[nickshiro](https://github.com/nickshiro)** for their contributions to: `solid`
 - **[nightwing](https://github.com/nightwing)** for their contributions to: `codemirror5`
 - **[niik](https://github.com/niik)** for their contributions to: `codemirror5`
 - **[niklasad1](https://github.com/niklasad1)** for their contributions to: `serde`
+- **[niknow](https://github.com/niknow)** for their contributions to: `scipy`
+- **[nils-werner](https://github.com/nils-werner)** for their contributions to: `scipy`
 - **[nina-py](https://github.com/nina-py)** for their contributions to: `codemirror5`
 - **[ninevra](https://github.com/ninevra)** for their contributions to: `thiserror`
+- **[ninousf](https://github.com/ninousf)** for their contributions to: `numpy`
 - **[nipunn1313](https://github.com/nipunn1313)** for their contributions to: `futures-rs`
 - **[nisargjhaveri](https://github.com/nisargjhaveri)** for their contributions to: `codemirror5`
 - **[nitsky](https://github.com/nitsky)** for their contributions to: `clap`
 - **[nivkner](https://github.com/nivkner)** for their contributions to: `log`
+- **[niyas-sait](https://github.com/niyas-sait)** for their contributions to: `numpy`
+- **[njsmith](https://github.com/njsmith)** for their contributions to: `numpy`
 - **[nk-batman21](https://github.com/nk-batman21)** for their contributions to: `i18next`
 - **[nkappler](https://github.com/nkappler)** for their contributions to: `codemirror5`
 - **[nklayman](https://github.com/nklayman)** for their contributions to: `tauri`
 - **[nksaraf](https://github.com/nksaraf)** for their contributions to: `solid`
 - **[nlwillia](https://github.com/nlwillia)** for their contributions to: `codemirror5`
+- **[nmayorov](https://github.com/nmayorov)** for their contributions to: `scipy`
 - **[nnethercote](https://github.com/nnethercote)** for their contributions to: `clap`
+- **[nonhermitian](https://github.com/nonhermitian)** for their contributions to: `scipy`
 - **[nordzilla](https://github.com/nordzilla)** for their contributions to: `fluent-rs`
-- **[noritada](https://github.com/noritada)** for their contributions to: `clap`
 - **[not-matthias](https://github.com/not-matthias)** for their contributions to: `tauri`
 - **[not-my-profile](https://github.com/not-my-profile)** for their contributions to: `clap`
 - **[nothingismagick](https://github.com/nothingismagick)** for their contributions to: `tauri`
 - **[notoriousb1t](https://github.com/notoriousb1t)** for their contributions to: `codemirror5`
+- **[nouiz](https://github.com/nouiz)** for their contributions to: `numpy`
+- **[npinto](https://github.com/npinto)** for their contributions to: `numpy`
+- **[nullmightybofo](https://github.com/nullmightybofo)** for their contributions to: `librosa`
 - **[ogoffart](https://github.com/ogoffart)** for their contributions to: `once_cell`
 - **[olegdovger](https://github.com/olegdovger)** for their contributions to: `tauri`
 - **[olegnn](https://github.com/olegnn)** for their contributions to: `futures-rs`
 - **[olegshilov](https://github.com/olegshilov)** for their contributions to: `tauri`
+- **[ollybritton](https://github.com/ollybritton)** for their contributions to: `scipy`
+- **[olramde](https://github.com/olramde)** for their contributions to: `numpy`
 - **[omar25h](https://github.com/omar25h)** for their contributions to: `clap`
+- **[omarryhan](https://github.com/omarryhan)** for their contributions to: `jsonschema`
 - **[omertuc](https://github.com/omertuc)** for their contributions to: `clap`
 - **[omjadas](https://github.com/omjadas)** for their contributions to: `clap`
+- **[onkyo14taro](https://github.com/onkyo14taro)** for their contributions to: `librosa`
 - **[oparoz](https://github.com/oparoz)** for their contributions to: `DOMPurify`
+- **[opethe1st](https://github.com/opethe1st)** for their contributions to: `jsonschema`
 - **[opilar](https://github.com/opilar)** for their contributions to: `log`
 - **[opl-](https://github.com/opl-)** for their contributions to: `codemirror5`
 - **[optiklab](https://github.com/optiklab)** for their contributions to: `rust-base64`
 - **[orenelbaum](https://github.com/orenelbaum)** for their contributions to: `solid`
 - **[orhun](https://github.com/orhun)** for their contributions to: `clap`
 - **[orionlee](https://github.com/orionlee)** for their contributions to: `codemirror5`
+- **[oscar139](https://github.com/oscar139)** for their contributions to: `numpy`
 - **[oscarlofwenhamn](https://github.com/oscarlofwenhamn)** for their contributions to: `codemirror5`
 - **[oscartbeaumont](https://github.com/oscartbeaumont)** for their contributions to: `tauri`
+- **[oscmarb](https://github.com/oscmarb)** for their contributions to: `jsonschema`
 - **[ossdev07](https://github.com/ossdev07)** for their contributions to: `i18next`
 - **[otamam818](https://github.com/otamam818)** for their contributions to: `plugins-workspace`
+- **[otieno-juma](https://github.com/otieno-juma)** for their contributions to: `numpy`
+- **[otizonaizit](https://github.com/otizonaizit)** for their contributions to: `scipy`
 - **[otonashixav](https://github.com/otonashixav)** for their contributions to: `solid`
 - **[ottaviohartman](https://github.com/ottaviohartman)** for their contributions to: `log`
 - **[overdrivenpotato](https://github.com/overdrivenpotato)** for their contributions to: `json`
@@ -1331,72 +2004,112 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[oyobbeb](https://github.com/oyobbeb)** for their contributions to: `tauri`
 - **[p-zubieta](https://github.com/p-zubieta)** for their contributions to: `codemirror5`
 - **[paladox](https://github.com/paladox)** for their contributions to: `codemirror5`
+- **[panpiort8](https://github.com/panpiort8)** for their contributions to: `numpy`
 - **[papandreou](https://github.com/papandreou)** for their contributions to: `marked`
 - **[parlough](https://github.com/parlough)** for their contributions to: `codemirror5`
+- **[partev](https://github.com/partev)** for their contributions to: `numpy`
+- **[parulagg27](https://github.com/parulagg27)** for their contributions to: `numpy`
 - **[pasabanov](https://github.com/pasabanov)** for their contributions to: `sys-locale`
 - **[pascalandr](https://github.com/pascalandr)** for their contributions to: `tauri`
 - **[pashokitsme](https://github.com/pashokitsme)** for their contributions to: `plugins-workspace`
 - **[patrick-gu](https://github.com/patrick-gu)** for their contributions to: `clap`
 - **[patrickelectric](https://github.com/patrickelectric)** for their contributions to: `ts-rs`
+- **[patto90](https://github.com/patto90)** for their contributions to: `numpy`
 - **[paul-hansen](https://github.com/paul-hansen)** for their contributions to: `cpal`
 - **[paulmasson](https://github.com/paulmasson)** for their contributions to: `codemirror5`
 - **[paulroub](https://github.com/paulroub)** for their contributions to: `marked`
 - **[pavelfeldman](https://github.com/pavelfeldman)** for their contributions to: `codemirror5`
+- **[pbrod](https://github.com/pbrod)** for their contributions to: `scipy`
 - **[pcwalton](https://github.com/pcwalton)** for their contributions to: `serde`
+- **[pdebuyl](https://github.com/pdebuyl)** for their contributions to: `numpy`
 - **[pdeljanov](https://github.com/pdeljanov)** for their contributions to: `Symphonia`
 - **[pe4cey](https://github.com/pe4cey)** for their contributions to: `codemirror5`
 - **[peakoshi](https://github.com/peakoshi)** for their contributions to: `marked`
 - **[pedrodurek](https://github.com/pedrodurek)** for their contributions to: `i18next`
 - **[peernohell](https://github.com/peernohell)** for their contributions to: `DOMPurify`
+- **[peircej](https://github.com/peircej)** for their contributions to: `python-soundfile`
+- **[pentschev](https://github.com/pentschev)** for their contributions to: `numpy`
 - **[perrin4869](https://github.com/perrin4869)** for their contributions to: `i18next`
 - **[peter-formlogic](https://github.com/peter-formlogic)** for their contributions to: `ts-rs`
 - **[peter-glotfelty](https://github.com/peter-glotfelty)** for their contributions to: `strum`
 - **[peter-lyons-kehl](https://github.com/peter-lyons-kehl)** for their contributions to: `clap`
+- **[peterSweter](https://github.com/peterSweter)** for their contributions to: `scipy`
+- **[peterbell10](https://github.com/peterbell10)** for their contributions to: `scipy`
 - **[peterflynn](https://github.com/peterflynn)** for their contributions to: `codemirror5`
+- **[peterjc](https://github.com/peterjc)** for their contributions to: `scipy`
+- **[pfriesch](https://github.com/pfriesch)** for their contributions to: `librosa`
+- **[pgjones](https://github.com/pgjones)** for their contributions to: `jsonschema`
+- **[pgunn](https://github.com/pgunn)** for their contributions to: `numpy`
 - **[phatstraws](https://github.com/phatstraws)** for their contributions to: `marked`
+- **[philipdeboer](https://github.com/philipdeboer)** for their contributions to: `scipy`
 - **[philippamarkovics](https://github.com/philippamarkovics)** for their contributions to: `codemirror5`
 - **[phoneticsushi](https://github.com/phoneticsushi)** for their contributions to: `ts-rs`
 - **[phungleson](https://github.com/phungleson)** for their contributions to: `solid`
 - **[pickfire](https://github.com/pickfire)** for their contributions to: `clap`
 - **[piegamesde](https://github.com/piegamesde)** for their contributions to: `log`
+- **[pierreglaser](https://github.com/pierreglaser)** for their contributions to: `numpy`
+- **[pierregm](https://github.com/pierregm)** for their contributions to: `numpy`
+- **[pijyoi](https://github.com/pijyoi)** for their contributions to: `numpy`
 - **[piotrostr](https://github.com/piotrostr)** for their contributions to: `rig`
 - **[pitdicker](https://github.com/pitdicker)** for their contributions to: `once_cell`
+- **[pitrou](https://github.com/pitrou)** for their contributions to: `numpy`
+- **[pizzathief](https://github.com/pizzathief)** for their contributions to: `numpy`
 - **[pjf-dev](https://github.com/pjf-dev)** for their contributions to: `plugins-workspace`
 - **[pkgw](https://github.com/pkgw)** for their contributions to: `clap`
+- **[pkienzle](https://github.com/pkienzle)** for their contributions to: `scipy`
 - **[pkroon11](https://github.com/pkroon11)** for their contributions to: `codemirror5`
 - **[pksunkara](https://github.com/pksunkara)** for their contributions to: `clap`
 - **[plaflamme](https://github.com/plaflamme)** for their contributions to: `clap`
+- **[playpauseandstop](https://github.com/playpauseandstop)** for their contributions to: `jsonschema`
 - **[plietar](https://github.com/plietar)** for their contributions to: `cpal`
 - **[pmario](https://github.com/pmario)** for their contributions to: `codemirror5`
 - **[pmarks](https://github.com/pmarks)** for their contributions to: `clap`
+- **[pmli](https://github.com/pmli)** for their contributions to: `scipy`
 - **[polw1](https://github.com/polw1)** for their contributions to: `tauri`
+- **[polyrhythmatic](https://github.com/polyrhythmatic)** for their contributions to: `librosa`
 - **[porglezomp](https://github.com/porglezomp)** for their contributions to: `clap`
+- **[pradghos](https://github.com/pradghos)** for their contributions to: `numpy`
+- **[prady0t](https://github.com/prady0t)** for their contributions to: `scipy`
+- **[prathamhole14](https://github.com/prathamhole14)** for their contributions to: `numpy`
 - **[pravi](https://github.com/pravi)** for their contributions to: `i18next`
 - **[prayagverma](https://github.com/prayagverma)** for their contributions to: `codemirror5`
 - **[pretzelhammer](https://github.com/pretzelhammer)** for their contributions to: `clap`
+- **[prisae](https://github.com/prisae)** for their contributions to: `scipy`
+- **[prithvitewatia](https://github.com/prithvitewatia)** for their contributions to: `numpy`
 - **[psych0d0g](https://github.com/psych0d0g)** for their contributions to: `cpal`
 - **[ptosi](https://github.com/ptosi)** for their contributions to: `log`
 - **[purplesyringa](https://github.com/purplesyringa)** for their contributions to: `json`
 - **[puschie286](https://github.com/puschie286)** for their contributions to: `dockview`
 - **[puzi12138](https://github.com/puzi12138)** for their contributions to: `marked`
+- **[pvanmulbregt](https://github.com/pvanmulbregt)** for their contributions to: `scipy`
 - **[pydichandra](https://github.com/pydichandra)** for their contributions to: `codemirror5`
 - **[qarmin](https://github.com/qarmin)** for their contributions to: `Symphonia`
+- **[qbarthelemy](https://github.com/qbarthelemy)** for their contributions to: `scipy`
 - **[qraynaud](https://github.com/qraynaud)** for their contributions to: `i18next`
 - **[quake](https://github.com/quake)** for their contributions to: `rhai`
 - **[quangIO](https://github.com/quangIO)** for their contributions to: `rig`
 - **[quietlychris](https://github.com/quietlychris)** for their contributions to: `postcard`
 - **[quininer](https://github.com/quininer)** for their contributions to: `once_cell`
 - **[quintesse](https://github.com/quintesse)** for their contributions to: `codemirror5`
+- **[qwhelan](https://github.com/qwhelan)** for their contributions to: `numpy`
+- **[r-devulap](https://github.com/r-devulap)** for their contributions to: `numpy`
 - **[r-near](https://github.com/r-near)** for their contributions to: `clap`
 - **[r3v2d0g](https://github.com/r3v2d0g)** for their contributions to: `futures-rs`
+- **[r9y9](https://github.com/r9y9)** for their contributions to: `librosa`
+- **[raamana](https://github.com/raamana)** for their contributions to: `scipy`
+- **[rabitt](https://github.com/rabitt)** for their contributions to: `librosa`
 - **[raccoonback](https://github.com/raccoonback)** for their contributions to: `i18next`
 - **[radek-p](https://github.com/radek-p)** for their contributions to: `codemirror5`
+- **[rafaelcfsousa](https://github.com/rafaelcfsousa)** for their contributions to: `numpy`
 - **[ragib-mrb](https://github.com/ragib-mrb)** for their contributions to: `marked`
 - **[rajiknows](https://github.com/rajiknows)** for their contributions to: `rig`
+- **[rajit-sareen](https://github.com/rajit-sareen)** for their contributions to: `librosa`
 - **[rajivshah3](https://github.com/rajivshah3)** for their contributions to: `tauri`
 - **[rally25rs](https://github.com/rally25rs)** for their contributions to: `i18next`
 - **[rami3l](https://github.com/rami3l)** for their contributions to: `clap`
+- **[raoulbq](https://github.com/raoulbq)** for their contributions to: `scipy`
 - **[rap2hpoutre](https://github.com/rap2hpoutre)** for their contributions to: `log`
+- **[raphendyr](https://github.com/raphendyr)** for their contributions to: `jsonschema`
 - **[rasendubi](https://github.com/rasendubi)** for their contributions to: `futures-rs`
 - **[rathboma](https://github.com/rathboma)** for their contributions to: `codemirror5`
 - **[raviqqe](https://github.com/raviqqe)** for their contributions to: `futures-rs`
@@ -1412,65 +2125,102 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[ress](https://github.com/ress)** for their contributions to: `dagre`
 - **[retep998](https://github.com/retep998)** for their contributions to: `cpal`
 - **[rfdonnelly](https://github.com/rfdonnelly)** for their contributions to: `clap`
+- **[rfezzani](https://github.com/rfezzani)** for their contributions to: `scipy`
 - **[rfwatson](https://github.com/rfwatson)** for their contributions to: `cpal`
 - **[rharriso](https://github.com/rharriso)** for their contributions to: `clap`
 - **[rhys-vdw](https://github.com/rhys-vdw)** for their contributions to: `futures-rs`
 - **[rhysd](https://github.com/rhysd)** for their contributions to: `clap`
 - **[ricokahler](https://github.com/ricokahler)** for their contributions to: `color2k`
+- **[riku-sakamoto](https://github.com/riku-sakamoto)** for their contributions to: `numpy`
 - **[ripecosta](https://github.com/ripecosta)** for their contributions to: `i18next`
 - **[rivy](https://github.com/rivy)** for their contributions to: `clap`
+- **[rjeb](https://github.com/rjeb)** for their contributions to: `numpy`
 - **[rkrasiuk](https://github.com/rkrasiuk)** for their contributions to: `clap`
 - **[rkuhn](https://github.com/rkuhn)** for their contributions to: `futures-rs`
+- **[rlamy](https://github.com/rlamy)** for their contributions to: `numpy`
+- **[rlucas7](https://github.com/rlucas7)** for their contributions to: `scipy`
+- **[rmcgibbo](https://github.com/rmcgibbo)** for their contributions to: `scipy`
+- **[rmhowe425](https://github.com/rmhowe425)** for their contributions to: `numpy`
+- **[rngantner](https://github.com/rngantner)** for their contributions to: `scipy`
 - **[robertbrignull](https://github.com/robertbrignull)** for their contributions to: `codemirror5`
 - **[robertleeplummerjr](https://github.com/robertleeplummerjr)** for their contributions to: `codemirror5`
+- **[robfalck](https://github.com/robfalck)** for their contributions to: `scipy`
+- **[robherring](https://github.com/robherring)** for their contributions to: `jsonschema`
 - **[robinst](https://github.com/robinst)** for their contributions to: `rust-base64`
 - **[roblabla](https://github.com/roblabla)** for their contributions to: `serde`
 - **[rocallahan](https://github.com/rocallahan)** for their contributions to: `serde`
 - **[rockerBOO](https://github.com/rockerBOO)** for their contributions to: `tauri`
 - **[roderickvd](https://github.com/roderickvd)** for their contributions to: `cpal`
+- **[rolk](https://github.com/rolk)** for their contributions to: `numpy`
+- **[romi1502](https://github.com/romi1502)** for their contributions to: `librosa`
 - **[ronaldslc](https://github.com/ronaldslc)** for their contributions to: `rig`
 - **[ronami](https://github.com/ronami)** for their contributions to: `i18next`
+- **[roryyorke](https://github.com/roryyorke)** for their contributions to: `scipy`
 - **[rosmanov](https://github.com/rosmanov)** for their contributions to: `codemirror5`
 - **[rosskevin](https://github.com/rosskevin)** for their contributions to: `i18next`
 - **[rosslannen](https://github.com/rosslannen)** for their contributions to: `postcard`
+- **[rouault](https://github.com/rouault)** for their contributions to: `numpy`
+- **[roysti10](https://github.com/roysti10)** for their contributions to: `numpy`
 - **[rplanel](https://github.com/rplanel)** for their contributions to: `dagre`
+- **[rpolley](https://github.com/rpolley)** for their contributions to: `numpy`
 - **[rrandom](https://github.com/rrandom)** for their contributions to: `codemirror5`
+- **[rsokl](https://github.com/rsokl)** for their contributions to: `numpy`
 - **[rstoenescu](https://github.com/rstoenescu)** for their contributions to: `tauri`
 - **[rtaycher](https://github.com/rtaycher)** for their contributions to: `clap`
+- **[rtshort](https://github.com/rtshort)** for their contributions to: `scipy`
 - **[rubdos](https://github.com/rubdos)** for their contributions to: `futures-rs`
 - **[rumkin](https://github.com/rumkin)** for their contributions to: `marked`
+- **[ruslanye](https://github.com/ruslanye)** for their contributions to: `scipy`
 - **[rustedgrail](https://github.com/rustedgrail)** for their contributions to: `dagre`
 - **[ruuda](https://github.com/ruuda)** for their contributions to: `cpal`
 - **[rvadhavk](https://github.com/rvadhavk)** for their contributions to: `solid`
 - **[rvolgers](https://github.com/rvolgers)** for their contributions to: `rust-base64`
 - **[rvullriede](https://github.com/rvullriede)** for their contributions to: `DOMPurify`
+- **[rwolst](https://github.com/rwolst)** for their contributions to: `scipy`
 - **[ryansolid](https://github.com/ryansolid)** for their contributions to: `solid`
 - **[rych-hysh](https://github.com/rych-hysh)** for their contributions to: `tauri`
 - **[s-panferov](https://github.com/s-panferov)** for their contributions to: `json`
 - **[safarir](https://github.com/safarir)** for their contributions to: `serde`
+- **[sagi-ezri](https://github.com/sagi-ezri)** for their contributions to: `scipy`
 - **[saiarcot895](https://github.com/saiarcot895)** for their contributions to: `clap`
+- **[saimn](https://github.com/saimn)** for their contributions to: `numpy`
 - **[samarJ19](https://github.com/samarJ19)** for their contributions to: `marked`
+- **[sameshl](https://github.com/sameshl)** for their contributions to: `numpy`
 - **[samipuro](https://github.com/samipuro)** for their contributions to: `marked`
+- **[sampan501](https://github.com/sampan501)** for their contributions to: `scipy`
+- **[samtygier](https://github.com/samtygier)** for their contributions to: `scipy`
 - **[sandeepshetty](https://github.com/sandeepshetty)** for their contributions to: `codemirror5`
 - **[sanket143](https://github.com/sanket143)** for their contributions to: `tauri`
 - **[sarankumar1325](https://github.com/sarankumar1325)** for their contributions to: `solid`
 - **[sarathfrancis90](https://github.com/sarathfrancis90)** for their contributions to: `marked`
+- **[sargas](https://github.com/sargas)** for their contributions to: `scipy`
+- **[sarthakg004](https://github.com/sarthakg004)** for their contributions to: `scipy`
 - **[sashashura](https://github.com/sashashura)** for their contributions to: `clap`
 - **[satamas](https://github.com/satamas)** for their contributions to: `codemirror5`
 - **[satchmorun](https://github.com/satchmorun)** for their contributions to: `codemirror5`
 - **[sathyamoorthi](https://github.com/sathyamoorthi)** for their contributions to: `codemirror5`
 - **[saudademjj](https://github.com/saudademjj)** for their contributions to: `marked`
 - **[savish](https://github.com/savish)** for their contributions to: `clap`
+- **[sayantikabanik](https://github.com/sayantikabanik)** for their contributions to: `numpy`
+- **[sbellem](https://github.com/sbellem)** for their contributions to: `scipy`
 - **[scampi](https://github.com/scampi)** for their contributions to: `clap`
 - **[schanzer](https://github.com/schanzer)** for their contributions to: `codemirror5`
+- **[scimax](https://github.com/scimax)** for their contributions to: `numpy`
+- **[scjs](https://github.com/scjs)** for their contributions to: `librosa`
+- **[scoder](https://github.com/scoder)** for their contributions to: `numpy`
+- **[scopatz](https://github.com/scopatz)** for their contributions to: `scipy`
+- **[scottza](https://github.com/scottza)** for their contributions to: `scipy`
 - **[scrogson](https://github.com/scrogson)** for their contributions to: `rig`
 - **[sdkfjuecsec](https://github.com/sdkfjuecsec)** for their contributions to: `log`
 - **[sdoering01](https://github.com/sdoering01)** for their contributions to: `tauri`
 - **[seanmonstar](https://github.com/seanmonstar)** for their contributions to: `futures-rs`
+- **[seattletechdiary](https://github.com/seattletechdiary)** for their contributions to: `numpy`
 - **[sebastiantoh](https://github.com/sebastiantoh)** for their contributions to: `clap`
+- **[sebp](https://github.com/sebp)** for their contributions to: `scipy`
 - **[sebt3](https://github.com/sebt3)** for their contributions to: `rhai`
 - **[securitum-mb](https://github.com/securitum-mb)** for their contributions to: `DOMPurify`
 - **[segevfiner](https://github.com/segevfiner)** for their contributions to: `clap`
+- **[seiko2plus](https://github.com/seiko2plus)** for their contributions to: `numpy`
 - **[selfcontained](https://github.com/selfcontained)** for their contributions to: `marked`
 - **[semantic-release-bot](https://github.com/semantic-release-bot)** for their contributions to: `marked`
 - **[semyon2105](https://github.com/semyon2105)** for their contributions to: `futures-rs`
@@ -1479,56 +2229,86 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[sergeichestakov](https://github.com/sergeichestakov)** for their contributions to: `lang-javascript`
 - **[sergejp](https://github.com/sergejp)** for their contributions to: `clap`
 - **[sergiomeneses](https://github.com/sergiomeneses)** for their contributions to: `rig`
+- **[sevein](https://github.com/sevein)** for their contributions to: `jsonschema`
 - **[severen](https://github.com/severen)** for their contributions to: `clap`
 - **[sftse](https://github.com/sftse)** for their contributions to: `tauri`
+- **[sgubianpm](https://github.com/sgubianpm)** for their contributions to: `scipy`
+- **[shadchin](https://github.com/shadchin)** for their contributions to: `numpy`
 - **[shannmu](https://github.com/shannmu)** for their contributions to: `clap`
 - **[sharnoff](https://github.com/sharnoff)** for their contributions to: `clap`
+- **[shbhmbnsl1](https://github.com/shbhmbnsl1)** for their contributions to: `numpy`
 - **[shengxinjing](https://github.com/shengxinjing)** for their contributions to: `solid`
 - **[shhaumb](https://github.com/shhaumb)** for their contributions to: `codemirror5`
 - **[shinglyu](https://github.com/shinglyu)** for their contributions to: `serde`
+- **[shipitdev](https://github.com/shipitdev)** for their contributions to: `numpy`
 - **[shockham](https://github.com/shockham)** for their contributions to: `cpal`
+- **[shoumikchakravarty-dev](https://github.com/shoumikchakravarty-dev)** for their contributions to: `numpy`
+- **[siddhesh](https://github.com/siddhesh)** for their contributions to: `scipy`
 - **[siefkenj](https://github.com/siefkenj)** for their contributions to: `codemirror5`
 - **[siku2](https://github.com/siku2)** for their contributions to: `unic-locale`
 - **[silverlyra](https://github.com/silverlyra)** for their contributions to: `rust-base64`
 - **[simbas](https://github.com/simbas)** for their contributions to: `kobalte`
 - **[simlay](https://github.com/simlay)** for their contributions to: `cpal`
+- **[simon-graham](https://github.com/simon-graham)** for their contributions to: `numpy`
+- **[simongibbons](https://github.com/simongibbons)** for their contributions to: `numpy`
+- **[sir-sigurd](https://github.com/sir-sigurd)** for their contributions to: `jsonschema`
+- **[sirosen](https://github.com/sirosen)** for their contributions to: `jsonschema`
+- **[sistaseetaram](https://github.com/sistaseetaram)** for their contributions to: `numpy`
 - **[situ2001](https://github.com/situ2001)** for their contributions to: `tauri`
 - **[siyou](https://github.com/siyou)** for their contributions to: `tauri`
 - **[sjackson0109](https://github.com/sjackson0109)** for their contributions to: `dagre`
 - **[sjh9714](https://github.com/sjh9714)** for their contributions to: `clap`
 - **[sjml](https://github.com/sjml)** for their contributions to: `codemirror5`
+- **[sjpeterson](https://github.com/sjpeterson)** for their contributions to: `scipy`
 - **[skalinichev](https://github.com/skalinichev)** for their contributions to: `uPlot`
 - **[sklinov](https://github.com/sklinov)** for their contributions to: `dagre`
+- **[skresearcher](https://github.com/skresearcher)** for their contributions to: `scipy`
+- **[skwbc](https://github.com/skwbc)** for their contributions to: `numpy`
+- **[skyvanguard](https://github.com/skyvanguard)** for their contributions to: `numpy`
 - **[slaymed](https://github.com/slaymed)** for their contributions to: `marked`
 - **[slepowronski](https://github.com/slepowronski)** for their contributions to: `codemirror5`
 - **[smoelius](https://github.com/smoelius)** for their contributions to: `strum`
+- **[smola](https://github.com/smola)** for their contributions to: `scipy`
 - **[smoqadam](https://github.com/smoqadam)** for their contributions to: `clap`
+- **[snood1205](https://github.com/snood1205)** for their contributions to: `scipy`
 - **[sohan-bhat](https://github.com/sohan-bhat)** for their contributions to: `rhai`
 - **[solleks](https://github.com/solleks)** for their contributions to: `dagre`
 - **[sommd](https://github.com/sommd)** for their contributions to: `postcard`
 - **[sonicxml](https://github.com/sonicxml)** for their contributions to: `rig`
+- **[sontek](https://github.com/sontek)** for their contributions to: `jsonschema`
 - **[sopaco](https://github.com/sopaco)** for their contributions to: `rig`
 - **[sophiajt](https://github.com/sophiajt)** for their contributions to: `rhai`
 - **[sosweetham](https://github.com/sosweetham)** for their contributions to: `plugins-workspace`
+- **[sotte](https://github.com/sotte)** for their contributions to: `numpy`
+- **[soupault](https://github.com/soupault)** for their contributions to: `scipy`
+- **[souravsingh](https://github.com/souravsingh)** for their contributions to: `scipy`
 - **[spacekookie](https://github.com/spacekookie)** for their contributions to: `postcard`
+- **[spaceman-codes](https://github.com/spaceman-codes)** for their contributions to: `scipy`
 - **[sphinxc0re](https://github.com/sphinxc0re)** for their contributions to: `clap`
 - **[spookyvision](https://github.com/spookyvision)** for their contributions to: `cpal`
 - **[sql-migrate](https://github.com/sql-migrate)** for their contributions to: `codemirror5`
 - **[srajanpaliwal](https://github.com/srajanpaliwal)** for their contributions to: `codemirror5`
 - **[srawlins](https://github.com/srawlins)** for their contributions to: `codemirror5`
 - **[srguiwiz](https://github.com/srguiwiz)** for their contributions to: `codemirror5`
+- **[srinivasreddy](https://github.com/srinivasreddy)** for their contributions to: `numpy`
 - **[sru](https://github.com/sru)** for their contributions to: `clap`
+- **[ssam18](https://github.com/ssam18)** for their contributions to: `scipy`
+- **[ssbarnea](https://github.com/ssbarnea)** for their contributions to: `jsonschema`
 - **[sscobici](https://github.com/sscobici)** for their contributions to: `Symphonia`
 - **[ssi02014](https://github.com/ssi02014)** for their contributions to: `DOMPurify`
 - **[stargazing-dino](https://github.com/stargazing-dino)** for their contributions to: `rhai`
 - **[stasm](https://github.com/stasm)** for their contributions to: `fluent-rs`
 - **[stbuehler](https://github.com/stbuehler)** for their contributions to: `futures-rs`
+- **[stefan-balke](https://github.com/stefan-balke)** for their contributions to: `librosa`
+- **[stefan6419846](https://github.com/stefan6419846)** for their contributions to: `numpy`
 - **[steffengy](https://github.com/steffengy)** for their contributions to: `futures-rs`
 - **[stegaBOB](https://github.com/stegaBOB)** for their contributions to: `ts-rs`
 - **[steipete](https://github.com/steipete)** for their contributions to: `solid`
 - **[stepancheg](https://github.com/stepancheg)** for their contributions to: `futures-rs`
 - **[stephaneyfx](https://github.com/stephaneyfx)** for their contributions to: `futures-rs`
 - **[stephenldecker](https://github.com/stephenldecker)** for their contributions to: `i18next`
+- **[steppi](https://github.com/steppi)** for their contributions to: `scipy`
+- **[sterrettm2](https://github.com/sterrettm2)** for their contributions to: `numpy`
 - **[steve8708](https://github.com/steve8708)** for their contributions to: `solid`
 - **[stevedonovan](https://github.com/stevedonovan)** for their contributions to: `rhai`
 - **[stevehoover](https://github.com/stevehoover)** for their contributions to: `codemirror5`
@@ -1537,36 +2317,56 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[stevenengler](https://github.com/stevenengler)** for their contributions to: `clap`
 - **[steveohara](https://github.com/steveohara)** for their contributions to: `codemirror5`
 - **[stockiNail](https://github.com/stockiNail)** for their contributions to: `codemirror5`
+- **[story645](https://github.com/story645)** for their contributions to: `numpy`
 - **[strassl](https://github.com/strassl)** for their contributions to: `i18next`
 - **[strugee](https://github.com/strugee)** for their contributions to: `DOMPurify`
+- **[stuartarchibald](https://github.com/stuartarchibald)** for their contributions to: `numpy`
+- **[stuarteberg](https://github.com/stuarteberg)** for their contributions to: `jsonschema`
+- **[sturlamolden](https://github.com/sturlamolden)** for their contributions to: `scipy`
 - **[sudotac](https://github.com/sudotac)** for their contributions to: `clap`
+- **[sumitbinnani](https://github.com/sumitbinnani)** for their contributions to: `scipy`
 - **[sunfishcode](https://github.com/sunfishcode)** for their contributions to: `log`
+- **[sunqm](https://github.com/sunqm)** for their contributions to: `numpy`
 - **[sunrise987](https://github.com/sunrise987)** for their contributions to: `codemirror5`
 - **[sunshowers](https://github.com/sunshowers)** for their contributions to: `futures-rs`
+- **[suttonje](https://github.com/suttonje)** for their contributions to: `scipy`
+- **[suzuki-shm](https://github.com/suzuki-shm)** for their contributions to: `scipy`
 - **[svartalf](https://github.com/svartalf)** for their contributions to: `futures-rs`
 - **[svdb99](https://github.com/svdb99)** for their contributions to: `DOMPurify`
 - **[sverweij](https://github.com/sverweij)** for their contributions to: `codemirror5`
+- **[svmudkavi](https://github.com/svmudkavi)** for their contributions to: `numpy`
+- **[swallan](https://github.com/swallan)** for their contributions to: `scipy`
 - **[swlynch99](https://github.com/swlynch99)** for their contributions to: `json`
 - **[swsnr](https://github.com/swsnr)** for their contributions to: `log`
 - **[sylvestre](https://github.com/sylvestre)** for their contributions to: `clap`
+- **[t5](https://github.com/t5)** for their contributions to: `scipy`
+- **[tae898](https://github.com/tae898)** for their contributions to: `librosa`
 - **[tage64](https://github.com/tage64)** for their contributions to: `serde`
 - **[tailhook](https://github.com/tailhook)** for their contributions to: `futures-rs`
+- **[takanori-pskq](https://github.com/takanori-pskq)** for their contributions to: `numpy`
 - **[takeramagan](https://github.com/takeramagan)** for their contributions to: `solid`
+- **[takluyver](https://github.com/takluyver)** for their contributions to: `scipy`
 - **[taks](https://github.com/taks)** for their contributions to: `once_cell`
+- **[taliastocks](https://github.com/taliastocks)** for their contributions to: `scipy`
 - **[talklittle](https://github.com/talklittle)** for their contributions to: `clap`
 - **[tamasfe](https://github.com/tamasfe)** for their contributions to: `rhai`
 - **[tannerlinsley](https://github.com/tannerlinsley)** for their contributions to: `solid`
 - **[tdeekens](https://github.com/tdeekens)** for their contributions to: `DOMPurify`
 - **[tdyas](https://github.com/tdyas)** for their contributions to: `futures-rs`
 - **[techbech](https://github.com/techbech)** for their contributions to: `dockview`
+- **[tecki](https://github.com/tecki)** for their contributions to: `scipy`
+- **[tekinertekin](https://github.com/tekinertekin)** for their contributions to: `scipy`
+- **[tempyancey123](https://github.com/tempyancey123)** for their contributions to: `numpy`
 - **[tenderdeve](https://github.com/tenderdeve)** for their contributions to: `tauri`
 - **[tensor-programming](https://github.com/tensor-programming)** for their contributions to: `tauri`
 - **[tertsdiepraam](https://github.com/tertsdiepraam)** for their contributions to: `clap`
 - **[tesuji](https://github.com/tesuji)** for their contributions to: `clap`
+- **[tgarc](https://github.com/tgarc)** for their contributions to: `python-soundfile`
 - **[tgmaurer](https://github.com/tgmaurer)** for their contributions to: `kobalte`
 - **[tguichaoua](https://github.com/tguichaoua)** for their contributions to: `rhai`
 - **[thadguidry](https://github.com/thadguidry)** for their contributions to: `tauri`
 - **[thakkarkeyur](https://github.com/thakkarkeyur)** for their contributions to: `dockview`
+- **[thalassemia](https://github.com/thalassemia)** for their contributions to: `scipy`
 - **[tharvik](https://github.com/tharvik)** for their contributions to: `fundsp`
 - **[thealtofwar](https://github.com/thealtofwar)** for their contributions to: `postcard`
 - **[theduke](https://github.com/theduke)** for their contributions to: `ts-rs`
@@ -1576,12 +2376,17 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[thomaseizinger](https://github.com/thomaseizinger)** for their contributions to: `tauri`
 - **[thomasfermi](https://github.com/thomasfermi)** for their contributions to: `clap`
 - **[thomasjm](https://github.com/thomasjm)** for their contributions to: `codemirror5`
+- **[thomaskeck](https://github.com/thomaskeck)** for their contributions to: `scipy`
 - **[thomasmaclean](https://github.com/thomasmaclean)** for their contributions to: `codemirror5`
+- **[thrasibule](https://github.com/thrasibule)** for their contributions to: `numpy`
 - **[threewebcode](https://github.com/threewebcode)** for their contributions to: `rig`
 - **[thsmi](https://github.com/thsmi)** for their contributions to: `codemirror5`
+- **[timbalam](https://github.com/timbalam)** for their contributions to: `scipy`
+- **[timcera](https://github.com/timcera)** for their contributions to: `scipy`
 - **[timdown](https://github.com/timdown)** for their contributions to: `codemirror5`
 - **[timephy](https://github.com/timephy)** for their contributions to: `ts-rs`
 - **[timfish](https://github.com/timfish)** for their contributions to: `rhai`
+- **[timhoffm](https://github.com/timhoffm)** for their contributions to: `numpy`
 - **[timjb](https://github.com/timjb)** for their contributions to: `codemirror5`
 - **[timkpaine](https://github.com/timkpaine)** for their contributions to: `dagre`
 - **[timokoesters](https://github.com/timokoesters)** for their contributions to: `rhai`
@@ -1600,12 +2405,17 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[tomByrer](https://github.com/tomByrer)** for their contributions to: `solid`
 - **[tomara-x](https://github.com/tomara-x)** for their contributions to: `fundsp`
 - **[tomasz-feliksik](https://github.com/tomasz-feliksik)** for their contributions to: `rig`
+- **[tomflannaghan](https://github.com/tomflannaghan)** for their contributions to: `scipy`
+- **[tomgreen66](https://github.com/tomgreen66)** for their contributions to: `numpy`
 - **[tomjw64](https://github.com/tomjw64)** for their contributions to: `clap`
 - **[tones111](https://github.com/tones111)** for their contributions to: `futures-rs`
+- **[tonysyu](https://github.com/tonysyu)** for their contributions to: `scipy`
 - **[tophf](https://github.com/tophf)** for their contributions to: `codemirror5`
 - **[torkleyy](https://github.com/torkleyy)** for their contributions to: `rhai`
 - **[tormol](https://github.com/tormol)** for their contributions to: `clap`
 - **[tosmolka](https://github.com/tosmolka)** for their contributions to: `DOMPurify`
+- **[touqir14](https://github.com/touqir14)** for their contributions to: `numpy`
+- **[tpudlik](https://github.com/tpudlik)** for their contributions to: `scipy`
 - **[tr3ysmith](https://github.com/tr3ysmith)** for their contributions to: `tauri`
 - **[tranzystorekk](https://github.com/tranzystorekk)** for their contributions to: `clap`
 - **[treeform](https://github.com/treeform)** for their contributions to: `codemirror5`
@@ -1613,38 +2423,62 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[troplin](https://github.com/troplin)** for their contributions to: `futures-rs`
 - **[truffle-dev](https://github.com/truffle-dev)** for their contributions to: `clap`
 - **[trusktr](https://github.com/trusktr)** for their contributions to: `solid`
+- **[tschm](https://github.com/tschm)** for their contributions to: `scipy`
+- **[tsery-ns](https://github.com/tsery-ns)** for their contributions to: `scipy`
 - **[tsubome](https://github.com/tsubome)** for their contributions to: `flexaudio`
 - **[tsushanth](https://github.com/tsushanth)** for their contributions to: `solid`
 - **[tubome](https://github.com/tubome)** for their contributions to: `flexaudio`
 - **[tues](https://github.com/tues)** for their contributions to: `codemirror5`
+- **[tuhinsharma121](https://github.com/tuhinsharma121)** for their contributions to: `numpy`
 - **[twiss](https://github.com/twiss)** for their contributions to: `codemirror5`
 - **[twlite](https://github.com/twlite)** for their contributions to: `plugins-workspace`
+- **[twmr](https://github.com/twmr)** for their contributions to: `scipy`
 - **[tworec](https://github.com/tworec)** for their contributions to: `futures-rs`
 - **[txk2048](https://github.com/txk2048)** for their contributions to: `clap`
 - **[tylerlong](https://github.com/tylerlong)** for their contributions to: `dagre`
 - **[tymmesyde](https://github.com/tymmesyde)** for their contributions to: `ts-rs`
 - **[tytrdev](https://github.com/tytrdev)** for their contributions to: `tauri`
+- **[uds5501](https://github.com/uds5501)** for their contributions to: `numpy`
 - **[unbeauvoyage](https://github.com/unbeauvoyage)** for their contributions to: `plugins-workspace`
+- **[undermyumbrella1](https://github.com/undermyumbrella1)** for their contributions to: `numpy`
 - **[unknovvn](https://github.com/unknovvn)** for their contributions to: `tauri`
+- **[upsuper](https://github.com/upsuper)** for their contributions to: `python-soundfile`
+- **[urinieto](https://github.com/urinieto)** for their contributions to: `librosa`
 - **[v-sayapin](https://github.com/v-sayapin)** for their contributions to: `solid`
+- **[v0dro](https://github.com/v0dro)** for their contributions to: `scipy`
 - **[vaibhavsagar](https://github.com/vaibhavsagar)** for their contributions to: `codemirror5`
+- **[vanossj](https://github.com/vanossj)** for their contributions to: `numpy`
 - **[veeceey](https://github.com/veeceey)** for their contributions to: `solid`
 - **[vegai](https://github.com/vegai)** for their contributions to: `json`
+- **[venthur](https://github.com/venthur)** for their contributions to: `scipy`
 - **[verhovsky](https://github.com/verhovsky)** for their contributions to: `codemirror5`
+- **[verma16Ayush](https://github.com/verma16Ayush)** for their contributions to: `numpy`
+- **[vigna](https://github.com/vigna)** for their contributions to: `scipy`
 - **[vijairamcharan](https://github.com/vijairamcharan)** for their contributions to: `i18next`
+- **[viktorandreevichmorozov](https://github.com/viktorandreevichmorozov)** for their contributions to: `librosa`
 - **[vincascm](https://github.com/vincascm)** for their contributions to: `serde`
 - **[vincentkoc](https://github.com/vincentkoc)** for their contributions to: `plugins-workspace`
 - **[vincentwoo](https://github.com/vincentwoo)** for their contributions to: `codemirror5`
 - **[vlabo](https://github.com/vlabo)** for their contributions to: `tauri`
+- **[vladmunteanu](https://github.com/vladmunteanu)** for their contributions to: `jsonschema`
 - **[vmlaguna](https://github.com/vmlaguna)** for their contributions to: `marked`
 - **[vmx](https://github.com/vmx)** for their contributions to: `codemirror5`
+- **[vnmabus](https://github.com/vnmabus)** for their contributions to: `scipy`
 - **[vonPB](https://github.com/vonPB)** for their contributions to: `tauri`
+- **[vpecanins](https://github.com/vpecanins)** for their contributions to: `scipy`
+- **[vrakesh](https://github.com/vrakesh)** for their contributions to: `numpy`
 - **[vrana](https://github.com/vrana)** for their contributions to: `codemirror5`
+- **[vsaraikin](https://github.com/vsaraikin)** for their contributions to: `scipy`
 - **[vsemozhetbyt](https://github.com/vsemozhetbyt)** for their contributions to: `marked`
+- **[vxst](https://github.com/vxst)** for their contributions to: `numpy`
+- **[vyasr](https://github.com/vyasr)** for their contributions to: `scipy`
 - **[wackbyte](https://github.com/wackbyte)** for their contributions to: `rhai`
 - **[wahidrizka](https://github.com/wahidrizka)** for their contributions to: `marked`
 - **[wale-e](https://github.com/wale-e)** for their contributions to: `rig`
+- **[walshb](https://github.com/walshb)** for their contributions to: `numpy`
+- **[wangenau](https://github.com/wangenau)** for their contributions to: `scipy`
 - **[washanhanzi](https://github.com/washanhanzi)** for their contributions to: `tauri`
+- **[wasimat404](https://github.com/wasimat404)** for their contributions to: `scipy`
 - **[waterWang](https://github.com/waterWang)** for their contributions to: `dockview`
 - **[wdv4758h](https://github.com/wdv4758h)** for their contributions to: `clap`
 - **[webbertakken](https://github.com/webbertakken)** for their contributions to: `tauri`
@@ -1652,32 +2486,47 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[westonruter](https://github.com/westonruter)** for their contributions to: `codemirror5`
 - **[wey-gu](https://github.com/wey-gu)** for their contributions to: `rig`
 - **[wfraser](https://github.com/wfraser)** for their contributions to: `futures-rs`
+- **[wfspotz](https://github.com/wfspotz)** for their contributions to: `numpy`
 - **[wgibbs-rs](https://github.com/wgibbs-rs)** for their contributions to: `cpal`
 - **[whalefood](https://github.com/whalefood)** for their contributions to: `codemirror5`
 - **[whitelynx](https://github.com/whitelynx)** for their contributions to: `codemirror5`
 - **[whitequark](https://github.com/whitequark)** for their contributions to: `futures-rs`
 - **[whycanty](https://github.com/whycanty)** for their contributions to: `ts-rs`
+- **[will7200](https://github.com/will7200)** for their contributions to: `scipy`
 - **[williamyaoh](https://github.com/williamyaoh)** for their contributions to: `clap`
 - **[willmurphyscode](https://github.com/willmurphyscode)** for their contributions to: `clap`
+- **[willson-chen](https://github.com/willson-chen)** for their contributions to: `jsonschema`
+- **[windows-server-2003](https://github.com/windows-server-2003)** for their contributions to: `scipy`
 - **[wissaaamm](https://github.com/wissaaamm)** for their contributions to: `marked`
 - **[wjq990112](https://github.com/wjq990112)** for their contributions to: `solid`
 - **[woodruffw](https://github.com/woodruffw)** for their contributions to: `log`
+- **[woodscn](https://github.com/woodscn)** for their contributions to: `scipy`
 - **[wravery](https://github.com/wravery)** for their contributions to: `tauri`
+- **[wrwrwr](https://github.com/wrwrwr)** for their contributions to: `numpy`
 - **[wtetzner](https://github.com/wtetzner)** for their contributions to: `log`
+- **[wuhaochen](https://github.com/wuhaochen)** for their contributions to: `scipy`
 - **[wusyong](https://github.com/wusyong)** for their contributions to: `tauri`
+- **[wwendell](https://github.com/wwendell)** for their contributions to: `numpy`
 - **[wyatt-herkamp](https://github.com/wyatt-herkamp)** for their contributions to: `strum`
 - **[x00mario](https://github.com/x00mario)** for their contributions to: `DOMPurify`
 - **[x2764tech](https://github.com/x2764tech)** for their contributions to: `uPlot`
 - **[xMAC94x](https://github.com/xMAC94x)** for their contributions to: `cpal`
+- **[xamm](https://github.com/xamm)** for their contributions to: `numpy`
+- **[xavierohan](https://github.com/xavierohan)** for their contributions to: `numpy`
 - **[xbinaryx](https://github.com/xbinaryx)** for their contributions to: `kobalte`
 - **[xeenon](https://github.com/xeenon)** for their contributions to: `codemirror5`
 - **[xepozz](https://github.com/xepozz)** for their contributions to: `marked`
 - **[xia-chao](https://github.com/xia-chao)** for their contributions to: `solid`
+- **[xiegengxin](https://github.com/xiegengxin)** for their contributions to: `numpy`
 - **[xiehuanyi](https://github.com/xiehuanyi)** for their contributions to: `marked`
+- **[xor2k](https://github.com/xor2k)** for their contributions to: `numpy`
 - **[xrl](https://github.com/xrl)** for their contributions to: `futures-rs`
 - **[xuchaoqian](https://github.com/xuchaoqian)** for their contributions to: `tauri`
+- **[xuefeng-xu](https://github.com/xuefeng-xu)** for their contributions to: `scipy`
 - **[yamadapc](https://github.com/yamadapc)** for their contributions to: `cpal`
 - **[yash27-lab](https://github.com/yash27-lab)** for their contributions to: `clap`
+- **[yashasvimisra2798](https://github.com/yashasvimisra2798)** for their contributions to: `numpy`
+- **[yashmehrotra](https://github.com/yashmehrotra)** for their contributions to: `numpy`
 - **[yavens](https://github.com/yavens)** for their contributions to: `rig`
 - **[ydaniv](https://github.com/ydaniv)** for their contributions to: `DOMPurify`
 - **[yingyanzhitong](https://github.com/yingyanzhitong)** for their contributions to: `tauri`
@@ -1686,6 +2535,8 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[yjh0502](https://github.com/yjh0502)** for their contributions to: `json`
 - **[yjhmelody](https://github.com/yjhmelody)** for their contributions to: `futures-rs`
 - **[yoshuawuyts](https://github.com/yoshuawuyts)** for their contributions to: `log`
+- **[ytya](https://github.com/ytya)** for their contributions to: `python-soundfile`
+- **[yuanx749](https://github.com/yuanx749)** for their contributions to: `scipy`
 - **[yumemi-thomas](https://github.com/yumemi-thomas)** for their contributions to: `solid`
 - **[yungkneez](https://github.com/yungkneez)** for their contributions to: `postcard`
 - **[yutotnh](https://github.com/yutotnh)** for their contributions to: `tauri`
@@ -1698,14 +2549,22 @@ I hereby express my sincere gratitude and appreciation for the code contribution
 - **[zancas](https://github.com/zancas)** for their contributions to: `clap`
 - **[zanieb](https://github.com/zanieb)** for their contributions to: `clap`
 - **[zaxer2](https://github.com/zaxer2)** for their contributions to: `dockview`
+- **[zchelseal](https://github.com/zchelseal)** for their contributions to: `scipy`
 - **[zenkyomu](https://github.com/zenkyomu)** for their contributions to: `dagre`
+- **[zephyr111](https://github.com/zephyr111)** for their contributions to: `numpy`
+- **[zewt](https://github.com/zewt)** for their contributions to: `jsonschema`
+- **[zhaog6](https://github.com/zhaog6)** for their contributions to: `scipy`
 - **[ziadkh0](https://github.com/ziadkh0)** for their contributions to: `marked`
+- **[zindy](https://github.com/zindy)** for their contributions to: `numpy`
 - **[zippy](https://github.com/zippy)** for their contributions to: `flexaudio`
 - **[zippy-dice](https://github.com/zippy-dice)** for their contributions to: `clap`
+- **[zitongzhoueric](https://github.com/zitongzhoueric)** for their contributions to: `scipy`
 - **[zitsen](https://github.com/zitsen)** for their contributions to: `rhai`
+- **[zjpoh](https://github.com/zjpoh)** for their contributions to: `numpy`
+- **[zoj613](https://github.com/zoj613)** for their contributions to: `numpy`
 - **[zsparal](https://github.com/zsparal)** for their contributions to: `solid`
 
-And 2401 other cool humans for their contributions, who haven't made it to this list yet.
+And 2537 other cool humans for their contributions, who haven't made it to this list yet.
 
 ---
 

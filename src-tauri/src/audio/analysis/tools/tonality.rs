@@ -11,14 +11,9 @@
 //! fixed MPEG-style rule is one defensible choice rather than a conformance claim.
 
 use super::super::psychoacoustics::masking::tonality_profile;
-use super::super::support::{
-    db_or_floor, effective_hop, effective_params, frame_times, stft_magnitudes,
-};
-use super::super::{
-    AnalysisError, CalibratedSeriesResult, Contribution, SharedParams, ToolOptions, DB_FLOOR,
-};
-use super::gate::gate_values;
-use super::shared::series_extents;
+use super::super::support::{db_or_floor, effective_hop, effective_params, stft_magnitudes};
+use super::super::{AnalysisError, CalibratedSeriesResult, SharedParams, ToolOptions, DB_FLOOR};
+use super::gate::{calibrated_series_with_contribution, ContributionAxis};
 
 /// Cap on the frames the per-frame detection runs over, so a long window stays
 /// interactive (the hop widens to keep the frame count bounded).
@@ -26,7 +21,7 @@ const MAX_TONALITY_FRAMES: usize = 1_024;
 
 /// Tonal-energy ratio per STFT frame (0…1).
 ///
-/// The attached [`Contribution`] grid decomposes where the frame's tonal energy sits
+/// The attached contribution grid decomposes where the frame's tonal energy sits
 /// (M36): a cell is that line's **tonal prominence** — `level − max(level in the 1-Bark
 /// neighbourhood outside the main lobe)` in dB — for a retained peak, and `0` for any
 /// other line. The prominence rule is the one the masker detection applies, so a
@@ -81,32 +76,21 @@ pub(super) fn tonality(
     }
 
     // Gate on the same STFT grid the per-frame detection uses.
-    let gate = gate_values(&mut values, mono, fft, hop, options);
-    let (min_value, max_value) = series_extents(&values);
-    let times = frame_times(values.len(), hop, sample_rate);
-    Ok(CalibratedSeriesResult {
+    Ok(calibrated_series_with_contribution(
+        mono,
         sample_rate,
-        hop_size: hop,
-        // Filled in by `run_window` — the tool only sees the sliced region.
-        window_start: 0.0,
-        times: times.clone(),
+        fft,
+        hop,
+        options,
         values,
-        min_value,
-        max_value,
-        calibrated: calibration > 0.0,
-        calibration_db_spl: calibration,
-        gate,
-        contribution: Some(Contribution {
-            frames: times.len(),
+        ContributionAxis {
             bins: freqs.len(),
-            times,
             bands: freqs,
             values: contributions,
-            label: "tonal prominence".to_string(),
-            unit: Some("dB".to_string()),
-        }),
-        rate_contribution: None,
-    })
+            label: "tonal prominence",
+            unit: Some("dB"),
+        },
+    ))
 }
 
 #[cfg(test)]

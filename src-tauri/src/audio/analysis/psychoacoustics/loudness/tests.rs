@@ -72,7 +72,10 @@ fn a_partial_cell_integrates_the_linear_ramp() {
 }
 
 #[test]
-fn the_total_is_the_trapezoid_integral_of_the_specific_loudness() {
+fn the_per_ear_specific_integral_scales_to_the_total_by_the_binaural_gain() {
+    // The reported pattern is one ear before binaural inhibition: its trapezoidal
+    // integral is `N / binaural_gain()`, and multiplying it by the gain reproduces the
+    // two-ear total `N`.
     let frame = tone(1_000.0, 60.0);
     let values: Vec<f64> = frame
         .specific
@@ -81,26 +84,30 @@ fn the_total_is_the_trapezoid_integral_of_the_specific_loudness() {
         .collect();
     let trapezoid = grid_integral(&values, I_STEP);
     let expected = f64::from(frame.sone);
+    let scaled = trapezoid * binaural_gain();
     assert!(
-        (trapezoid - expected).abs() <= expected.max(0.1) * 1e-4,
-        "trapezoid {trapezoid} does not reproduce N = {expected}"
+        (scaled - expected).abs() <= expected.max(0.1) * 1e-4,
+        "per-ear trapezoid {trapezoid} × gain {} = {scaled} does not reproduce N = {expected}",
+        binaural_gain()
     );
+    assert!(binaural_gain() > 1.0, "the two-ear gain must exceed one");
 }
 
 #[test]
-fn integrating_the_specific_loudness_reproduces_the_total() {
+fn integrating_the_per_ear_specific_loudness_and_applying_the_gain_reproduces_the_total() {
     let frame = tone(1_000.0, 40.0);
     let edges = critical_band_edges(Scale::Erb, 0.0, 24_000.0);
-    let mut total = 0.0f64;
+    let mut per_ear = 0.0f64;
     for pair in edges.windows(2) {
         // The density is sone per **Cam**, so the span is measured on the ERB axis.
         let (lo, hi) = (cam(pair[0]), cam(pair[1]));
-        total += f64::from(band_mean(&frame.specific, lo, hi)) * f64::from(hi - lo);
+        per_ear += f64::from(band_mean(&frame.specific, lo, hi)) * f64::from(hi - lo);
     }
+    let total = per_ear * binaural_gain();
     let tolerance = f64::from(frame.sone.max(0.1)) * 0.05;
     assert!(
         (total - f64::from(frame.sone)).abs() <= tolerance,
-        "Cam band sum {total} does not reproduce N = {} sone",
+        "per-ear Cam band sum {per_ear} × gain = {total} does not reproduce N = {} sone",
         frame.sone
     );
 }

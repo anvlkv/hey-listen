@@ -27,7 +27,8 @@ pub struct CalibratedSeriesResult {
     pub max_value: f32,
     /// Whether a positive calibration was supplied, so the values are absolute.
     pub calibrated: bool,
-    /// The dB SPL of a full-scale sine the run assumed (`0` = uncalibrated).
+    /// The RMS dB SPL of digital full scale the run assumed (a full-scale sine reads
+    /// 3.01 dB below it; `0` = uncalibrated).
     pub calibration_db_spl: f32,
     /// The window gate this track ran with (M21.B); absent when gating is off.
     #[serde(default, skip_serializing_if = "Option::is_none")]

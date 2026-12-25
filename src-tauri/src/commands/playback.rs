@@ -113,7 +113,7 @@ pub async fn preview_region(
             },
             None => pcm::mixdown(&region, channels, channel),
         };
-        pcm::resample_linear(&mono, rate, logical_rate)
+        pcm::resample_poly(&mono, rate, logical_rate)
     })
     .await
     .map_err(|err| PlaybackError::Control(err.to_string()))?;

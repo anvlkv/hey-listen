@@ -86,6 +86,19 @@ def _kv_value(value) -> str:
     return str(value)
 
 
+def _filter_arg(filter: str) -> str:
+    """Pass a DOT string through; resolve a committed graph path from the suite root."""
+    if "digraph" in filter or "{" in filter:
+        return filter
+    path = Path(filter)
+    if not path.is_file():
+        candidate = REFERENCE_ROOT / filter
+        if not candidate.is_file():
+            raise FileNotFoundError(f"filter graph not found: {filter}")
+        path = candidate
+    return str(path)
+
+
 def analyze_args(
     wav: Path,
     tools: list[str],
@@ -93,6 +106,7 @@ def analyze_args(
     options: dict | None = None,
     *,
     window: dict | None = None,
+    filter: str | None = None,
 ) -> list[str]:
     args = ["analyze", str(wav)]
     for tool in tools:
@@ -103,6 +117,8 @@ def analyze_args(
             args += ["--start", str(window["start"])]
         if window.get("end") is not None:
             args += ["--end", str(window["end"])]
+    if filter:
+        args += ["--filter", _filter_arg(filter)]
     for key, value in params.items():
         args += ["-p", f"{key}={_kv_value(value)}"]
     for key, value in (options or {}).items():
@@ -118,9 +134,12 @@ def run_analyses(
     options: dict | None = None,
     *,
     window: dict | None = None,
+    filter: str | None = None,
 ) -> dict[str, dict]:
     """Run analyzers over one fixture (one decode) and return envelopes by tool."""
-    result = _run(cli, analyze_args(wav, tools, params, options, window=window))
+    result = _run(
+        cli, analyze_args(wav, tools, params, options, window=window, filter=filter)
+    )
     if result.returncode != 0:
         raise AssertionError(
             f"hey-listen-cli analyze failed for {wav.name}/{tools} "
@@ -152,9 +171,12 @@ def run_analysis(
     options: dict | None = None,
     *,
     window: dict | None = None,
+    filter: str | None = None,
 ) -> dict:
     """Run one analyzer over one fixture and return its parsed JSONL envelope."""
-    return run_analyses(cli, wav, [tool], params, options, window=window)[tool]
+    return run_analyses(
+        cli, wav, [tool], params, options, window=window, filter=filter
+    )[tool]
 
 
 def run_all_windows(

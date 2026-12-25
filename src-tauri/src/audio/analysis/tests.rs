@@ -31,6 +31,7 @@ pub(crate) fn params(fft_size: usize) -> SharedParams {
 }
 
 mod cancel;
+mod convention;
 mod frame_rms;
 mod gating;
 mod loudness;
@@ -38,7 +39,9 @@ mod modulation;
 mod modulation_notes;
 mod note_metrics;
 mod pitch;
+mod spectral_contrast;
 mod spectral_power;
+mod window;
 
 /// The loudness-model tools' options with the given dB SPL calibration.
 pub(crate) fn calibration(db_spl: f32) -> ToolOptions {
@@ -47,6 +50,8 @@ pub(crate) fn calibration(db_spl: f32) -> ToolOptions {
         ..ToolOptions::default()
     }
 }
+
+pub(crate) use convention::peak_amplitude_for_spl;
 
 /// The median of the present values in a gapped series.
 pub(crate) fn median(values: &[Option<f32>]) -> f32 {
@@ -146,12 +151,14 @@ fn condition_mixdowns_then_filters() {
 
 #[test]
 fn condition_selects_a_channel_and_resamples() {
-    // Right channel carries DC 0.9; downsampling keeps the value.
+    // Right channel carries DC 0.9; downsampling with zero padding keeps one output
+    // sample and reads the filtered value (scipy.resample_poly: 0.735263 for a 4-sample
+    // 48 kHz 0.9 input decimated to 24 kHz) rather than the edge-replicated DC.
     let region = vec![0.0, 0.9, 0.0, 0.9];
     let (mono, rate) = condition(&region, 2, RATE, None, Some(1), Some(24_000)).expect("condition");
     assert_eq!(rate, 24_000);
     assert_eq!(mono.len(), 1);
-    assert!((mono[0] - 0.9).abs() < 1e-5, "mono[0] = {}", mono[0]);
+    assert!((mono[0] - 0.735263).abs() < 1e-5, "mono[0] = {}", mono[0]);
 }
 
 #[test]

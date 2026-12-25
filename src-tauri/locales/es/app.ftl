@@ -105,11 +105,11 @@ analyzer-loudnessRange-description = LRA — dispersión de volumen en LU
 analyzer-criticalBands-title = Critical bands
 analyzer-criticalBands-description = Energía de banda crítica de Bark o ERB a lo largo del tiempo (integración en intervalos rectangulares, no un banco de filtros auditivos)
 analyzer-loudness-title = Loudness (sone/phon)
-analyzer-loudness-description = Intensidad sonora percibida: aproximación estacionaria de sone/phon de Moore–Glasberg (no validada según la norma ISO 532-2)
+analyzer-loudness-description = Intensidad sonora percibida: sones/fones estacionarios de Moore–Glasberg (ISO 532-2) o Zwicker (ISO 532-1)
 analyzer-specificLoudness-title = Specific loudness
-analyzer-specificLoudness-description = Mapa de sonoridad específica N'(z) sobre bandas ERB — densidad en sone/Cam (aproximación personalizada)
+analyzer-specificLoudness-description = Mapa de sonoridad específica N'(z) sobre bandas ERB o Bark — sone/Cam (Moore–Glasberg) o sone/Bark (Zwicker)
 analyzer-sharpness-title = Sharpness
-analyzer-sharpness-description = Nitidez percibida: modelo de sonoridad ponderado según Bark personalizado en acum (no validado según la norma DIN 45692)
+analyzer-sharpness-description = Nitidez percibida: DIN 45692 sobre el patrón de sonoridad específica de Zwicker (ISO 532-1) en acum
 analyzer-roughness-title = Roughness
 analyzer-roughness-description = Rugosidad percibida: modelo de envolvente de banda personalizado cerca de los 70 Hz en asper (no validado según ECMA-418-2)
 analyzer-fluctuationStrength-title = Fluctuation strength
@@ -238,21 +238,25 @@ option-harmonicRatio-gateDb-help = El valor 0 desactiva el filtrado. Por encima 
 option-harmonicRatio-gateFloorDb-label = Piso de la puerta
 option-harmonicRatio-gateFloorDb-help = Umbral absoluto en dBFS para esa puerta.
 option-loudness-calibrationDbSpl-label = Calibración
-option-loudness-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar (sones relativos).
+option-loudness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (sones relativos).
+option-loudness-loudnessModel-label = Modelo
+option-loudness-loudnessModel-help = Modelo de sonoridad: 0 = Moore–Glasberg (familia ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = Calibración
-option-specificLoudness-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar (sone relativo/Cam en el eje ERB).
+option-specificLoudness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (sone relativo/Cam en el eje ERB).
+option-specificLoudness-loudnessModel-label = Modelo
+option-specificLoudness-loudnessModel-help = Modelo de sonoridad: 0 = Moore–Glasberg (familia ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-sharpness-calibrationDbSpl-label = Calibración
-option-sharpness-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar (acumulación relativa).
+option-sharpness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (acumulación relativa).
 option-roughness-calibrationDbSpl-label = Calibración
-option-roughness-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar (relativo asper).
+option-roughness-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (relativo asper).
 option-fluctuationStrength-calibrationDbSpl-label = Calibración
-option-fluctuationStrength-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar (vacil relativo).
+option-fluctuationStrength-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar (vacil relativo).
 option-masking-calibrationDbSpl-label = Calibración
-option-masking-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; 0 = sin calibrar, por lo que el espectro en dBFS se compara con un umbral en dB SPL.
+option-masking-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); 0 = sin calibrar, por lo que el espectro en dBFS se compara con un umbral en dB SPL.
 option-tonality-calibrationDbSpl-label = Calibración
-option-tonality-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; este cociente adimensional se ve compensado por un desplazamiento común, por lo que «0 = sin calibrar» solo sirve para identificar la ejecución.
+option-tonality-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); este cociente adimensional se ve compensado por un desplazamiento común, por lo que «0 = sin calibrar» solo sirve para identificar la ejecución.
 option-spatial-calibrationDbSpl-label = Calibración
-option-spatial-calibrationDbSpl-help = dB SPL de una onda sinusoidal a escala completa; la correlación es adimensional y «mid/side» se mantiene en dBFS, por lo que la calibración no los convierte en SPL.
+option-spatial-calibrationDbSpl-help = dB SPL a escala digital completa (RMS; una onda sinusoidal a escala completa lee 3,01 dB por debajo); la correlación es adimensional y «mid/side» se mantiene en dBFS, por lo que la calibración no los convierte en SPL.
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = El valor 0 desactiva el filtrado. Por encima de 0, los fotogramas más silenciosos que este valor, muy por debajo del pico de la ventana, se convierten en huecos.
 option-sharpness-gateFloorDb-label = Piso de la puerta

@@ -1,30 +1,109 @@
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { manifestFixture } from "./golden.ts";
+import {
+  compareManifestFixture,
+  generateManifestChannels,
+  type PcmParityReport,
+} from "./manifestSignals.ts";
+import { encodePcm16Wav } from "./wav.ts";
 
 /**
- * Deterministic E2E fixtures (M8).
+ * Deterministic E2E fixtures (M8) and manifest-driven reference fixtures (M50.E).
  *
- * Generated on the fly (never committed) so every run is reproducible: a known
- * 440 Hz tone for the correctness spot-checks, a chirp + noise burst that gives
- * every spectral/rhythm tool a real, non-flat signal, a stereo tone for the
- * channel-select scenario, a corrupt file for the error path, and a known synth
- * graph for the synth source.
+ * Legacy fixtures are generated on the fly so every run is reproducible: a known
+ * 440 Hz tone for the correctness spot-checks, a chirp + noise burst, a stereo tone, a
+ * corrupt file, and a known synth graph. M50.E adds the fixture WAVs the reference suite
+ * defines in `tests/reference/manifest.json`: their parameters come from that committed
+ * table, and the generators mirror `tests/reference/generators/signals.py`.
  */
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, "..", "..", "..");
 
 /** Where the generated fixtures are written (gitignored). */
 export const FIXTURE_DIR = path.resolve(HERE, "..", ".fixtures");
 
-export const FIXTURES = {
-  sine440: path.join(FIXTURE_DIR, "sine440.wav"),
-  chirpNoise: path.join(FIXTURE_DIR, "chirp_noise.wav"),
-  stereo: path.join(FIXTURE_DIR, "stereo.wav"),
-  corrupt: path.join(FIXTURE_DIR, "corrupt.wav"),
-  synthGraph: path.join(FIXTURE_DIR, "synth-graph.json"),
+/** The manifest fixture names (keys in `tests/reference/manifest.json`). */
+export const MANIFEST_FIXTURE_NAMES = {
+  pulseAtZero: "pulse_at_zero",
+  pulseInterior: "pulse_interior",
+  pulseOffgrid: "pulse_offgrid",
+  pulsePreWindow: "pulse_pre_window",
+  pulsePair: "pulse_pair_48000",
+  pulseStereo: "pulse_stereo",
+  pulseStereoLeft: "pulse_stereo_left",
+  pulseStereoShifted: "pulse_stereo_shifted",
+  pulseAm70: "pulse_am_70hz",
+  pulseAm4: "pulse_am_4hz",
+  referenceSine440: "sine_440",
+  stereoInPhase: "stereo_in_phase",
+  stereoOutOfPhase: "stereo_out_of_phase",
+  stereoUnequal: "stereo_unequal",
+  stereoAntiphase: "stereo_antiphase",
+  stereoTones: "stereo_tones",
+  perceptionCalRms: "perception_cal_rms",
+  perceptionCalDocumented: "perception_cal_documented",
+  perceptionBurst: "perception_burst",
+  perceptionAm70: "perception_am_70hz",
+  perceptionAm4: "perception_am_4hz",
+  perceptionTwoTone: "perception_two_tone",
+  perceptionHarmonic: "perception_harmonic",
 } as const;
+
+export type ManifestFixtureKey = keyof typeof MANIFEST_FIXTURE_NAMES;
+
+function fixturePath(name: string): string {
+  return path.join(FIXTURE_DIR, `${name}.wav`);
+}
+
+export const FIXTURES = {
+  sine440: fixturePath("sine440"),
+  chirpNoise: fixturePath("chirp_noise"),
+  stereo: fixturePath("stereo"),
+  corrupt: fixturePath("corrupt"),
+  synthGraph: path.join(FIXTURE_DIR, "synth-graph.json"),
+  pulseAtZero: fixturePath("pulse_at_zero"),
+  pulseInterior: fixturePath("pulse_interior"),
+  pulseOffgrid: fixturePath("pulse_offgrid"),
+  pulsePreWindow: fixturePath("pulse_pre_window"),
+  pulsePair: fixturePath("pulse_pair_48000"),
+  pulseStereo: fixturePath("pulse_stereo"),
+  pulseStereoLeft: fixturePath("pulse_stereo_left"),
+  pulseStereoShifted: fixturePath("pulse_stereo_shifted"),
+  pulseAm70: fixturePath("pulse_am_70hz"),
+  pulseAm4: fixturePath("pulse_am_4hz"),
+  referenceSine440: fixturePath("sine_440"),
+  stereoInPhase: fixturePath("stereo_in_phase"),
+  stereoOutOfPhase: fixturePath("stereo_out_of_phase"),
+  stereoUnequal: fixturePath("stereo_unequal"),
+  stereoAntiphase: fixturePath("stereo_antiphase"),
+  stereoTones: fixturePath("stereo_tones"),
+  perceptionCalRms: fixturePath("perception_cal_rms"),
+  perceptionCalDocumented: fixturePath("perception_cal_documented"),
+  perceptionBurst: fixturePath("perception_burst"),
+  perceptionAm70: fixturePath("perception_am_70hz"),
+  perceptionAm4: fixturePath("perception_am_4hz"),
+  perceptionTwoTone: fixturePath("perception_two_tone"),
+  perceptionHarmonic: fixturePath("perception_harmonic"),
+} as const;
+
+/** The known duration (seconds) of each fixture — used to confirm a source swapped. */
+export const FIXTURE_SECONDS: Record<keyof typeof FIXTURES, number> = {
+  sine440: 2,
+  chirpNoise: 3,
+  stereo: 2.5,
+  corrupt: 0,
+  synthGraph: 0,
+  ...Object.fromEntries(
+    (Object.entries(MANIFEST_FIXTURE_NAMES) as [ManifestFixtureKey, string][]).map(
+      ([key, name]) => [key, manifestFixture(name).duration],
+    ),
+  ),
+} as Record<keyof typeof FIXTURES, number>;
 
 /**
  * A **committed** project file (`e2e/fixtures/v1.heyl`), unlike the generated fixtures
@@ -42,6 +121,13 @@ export const LEGACY_PROJECT = path.resolve(HERE, "..", "fixtures", "v1.heyl");
 export const GRAPH_FIXTURES = {
   filter: path.resolve(HERE, "..", "fixtures", "tone-stack.dot"),
   synth: path.resolve(HERE, "..", "fixtures", "glass-pad.dot"),
+} as const;
+
+/** The committed reference filter graphs (M50.E), relative to `tests/reference/`. */
+export const REFERENCE_FILTERS = {
+  gainHalf: path.resolve(ROOT, "tests", "reference", "filters", "gain_half.dot"),
+  lowpole1k: path.resolve(ROOT, "tests", "reference", "filters", "lowpole_1k.dot"),
+  stereoSplit: path.resolve(ROOT, "tests", "reference", "filters", "stereo_split.dot"),
 } as const;
 
 /**
@@ -151,14 +237,12 @@ function chirpNoise(): Float32Array {
   const f0 = 20;
   const f1 = 8000;
   const duration = frames / SAMPLE_RATE;
-  // Logarithmic sweep (matches the "chirp" in ).
   const k = Math.log(f1 / f0);
   for (let i = 0; i < frames; i++) {
     const t = i / SAMPLE_RATE;
     const phase = ((2 * Math.PI * f0 * duration) / k) * (Math.exp((k * t) / duration) - 1);
     out[i] = AMPLITUDE * Math.sin(phase);
   }
-  // Deterministic noise burst over ~1.4–1.6 s (a broadband transient for onsets).
   const random = prng(0x5eed);
   const burstStart = Math.floor(1.4 * SAMPLE_RATE);
   const burstEnd = Math.floor(1.6 * SAMPLE_RATE);
@@ -183,38 +267,6 @@ function stereoTone(): [Float32Array, Float32Array] {
   return [withFades(left, 2.5), withFades(right, 2.5)];
 }
 
-/** A minimal RIFF/WAVE container holding interleaved 16-bit PCM. */
-function toWav(channels: Float32Array[], sampleRate: number): Buffer {
-  const numChannels = channels.length;
-  const frames = channels[0].length;
-  const blockAlign = numChannels * 2;
-  const dataBytes = frames * blockAlign;
-
-  const header = Buffer.alloc(44);
-  header.write("RIFF", 0, "ascii");
-  header.writeUInt32LE(36 + dataBytes, 4);
-  header.write("WAVE", 8, "ascii");
-  header.write("fmt ", 12, "ascii");
-  header.writeUInt32LE(16, 16); // PCM chunk size
-  header.writeUInt16LE(1, 20); // PCM
-  header.writeUInt16LE(numChannels, 22);
-  header.writeUInt32LE(sampleRate, 24);
-  header.writeUInt32LE(sampleRate * blockAlign, 28);
-  header.writeUInt16LE(blockAlign, 32);
-  header.writeUInt16LE(16, 34); // bits per sample
-  header.write("data", 36, "ascii");
-  header.writeUInt32LE(dataBytes, 40);
-
-  const pcm = Buffer.alloc(dataBytes);
-  for (let i = 0; i < frames; i++) {
-    for (let c = 0; c < numChannels; c++) {
-      const clamped = Math.max(-1, Math.min(1, channels[c][i]));
-      pcm.writeInt16LE(Math.round(clamped * 32767), (i * numChannels + c) * 2);
-    }
-  }
-  return Buffer.concat([header, pcm]);
-}
-
 /** The synth graph fixture: `sine(440) → output` (matches `src/lib/graph/`). */
 export const SYNTH_GRAPH_SPEC = {
   nodes: [
@@ -229,10 +281,19 @@ export async function writeFixtures(): Promise<void> {
   await mkdir(FIXTURE_DIR, { recursive: true });
 
   const [left, right] = stereoTone();
+  const manifestWrites = (
+    Object.entries(MANIFEST_FIXTURE_NAMES) as [ManifestFixtureKey, string][]
+  ).map(async ([key, name]) => {
+    const fixture = manifestFixture(name);
+    const channels = generateManifestChannels(fixture);
+    const bytes = encodePcm16Wav(channels, fixture.sampleRate, "soundfile");
+    await writeFile(FIXTURES[key], bytes);
+  });
+
   await Promise.all([
-    writeFile(FIXTURES.sine440, toWav([sine440()], SAMPLE_RATE)),
-    writeFile(FIXTURES.chirpNoise, toWav([chirpNoise()], SAMPLE_RATE)),
-    writeFile(FIXTURES.stereo, toWav([left, right], SAMPLE_RATE)),
+    writeFile(FIXTURES.sine440, encodePcm16Wav([sine440()], SAMPLE_RATE, "round")),
+    writeFile(FIXTURES.chirpNoise, encodePcm16Wav([chirpNoise()], SAMPLE_RATE, "round")),
+    writeFile(FIXTURES.stereo, encodePcm16Wav([left, right], SAMPLE_RATE, "round")),
     // A RIFF header followed by garbage — `probe_file` must fail on it (I1).
     writeFile(
       FIXTURES.corrupt,
@@ -244,5 +305,36 @@ export async function writeFixtures(): Promise<void> {
       ]),
     ),
     writeFile(FIXTURES.synthGraph, Buffer.from(JSON.stringify(SYNTH_GRAPH_SPEC, null, 2), "utf8")),
+    ...manifestWrites,
   ]);
+}
+
+/**
+ * Check every manifest-driven E2E fixture against the manifest and its committed
+ * reference WAV: header fields, impulse sample indices, and PCM sample parity.
+ *
+ * Impulse fixtures must be byte-identical; tone generators are allowed at most 1 LSB
+ * difference because `soundfile` rounds exact half-LSB boundaries slightly differently
+ * from the mirrored JS formula (the comparison is on PCM sample values, not bytes).
+ */
+export function verifyManifestFixtureParity(): PcmParityReport[] {
+  const reports: PcmParityReport[] = [];
+  for (const [key, name] of Object.entries(MANIFEST_FIXTURE_NAMES) as [
+    ManifestFixtureKey,
+    string,
+  ][]) {
+    const fixture = manifestFixture(name);
+    const generated = readFileSync(FIXTURES[key]);
+    const referencePath = path.resolve(ROOT, "tests", "reference", fixture.file);
+    const reference = existsSync(referencePath) ? readFileSync(referencePath) : null;
+    const report = compareManifestFixture(fixture, generated, reference);
+    if (fixture.generator === "impulse" && reference && !report.exactBytes) {
+      report.problems.push("impulse fixture bytes differ from the committed reference WAV");
+    }
+    if (reference && report.maxPcmDiff > 1) {
+      report.problems.push(`PCM sample diff ${report.maxPcmDiff} > 1 LSB`);
+    }
+    reports.push(report);
+  }
+  return reports;
 }

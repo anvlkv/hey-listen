@@ -126,6 +126,7 @@
   "roadmap.report": "Relatar um problema",
   "roadmap.filter": "Filtrar marcos",
   "roadmap.showing": "Exibindo {shown} de {total}",
+  "roadmap.details": "Detalhes",
   "status.all": "Tudo",
   "status.done": "Concluído",
   "status.drafted": "Rascunho",
@@ -256,7 +257,7 @@
   "accuracy.metaDescription": "Com base em quais parâmetros os números de cada analisador Hey Listen são comparados e como a versão atual é verificada.",
   "accuracy.eyebrow": "Precisão",
   "accuracy.title": "Critérios de verificação dos números.",
-  "accuracy.introBefore": "Cada analisador é testado por um conjunto de testes de referência independente no repositório. Sinais determinísticos são gerados, os valores esperados são calculados com NumPy, SciPy, librosa e pyloudnorm, e o mecanismo real é executado por meio da CLI e comparado dentro de uma tolerância armazenada. Esta tabela é gerada a partir desse conjunto de testes para a versão ",
+  "accuracy.introBefore": "Cada analisador é testado por um conjunto de testes de referência independente no repositório. Sinais determinísticos são gerados, os valores esperados são calculados com NumPy, SciPy, librosa e pyloudnorm, phonometry e MoSQITo, e o mecanismo real é executado por meio da CLI e comparado dentro de uma tolerância armazenada. Esta tabela é gerada a partir desse conjunto de testes para a versão ",
   "accuracy.introAfter": ".",
   "accuracy.coverageAria": "Cobertura de referência",
   "accuracy.summaryAnalyzers": "Analisadores",
@@ -302,5 +303,9 @@
   "accuracy.recordingsNoteBefore": "As gravações fornecidas manualmente {count} também são capturadas como fixtures de regressão em intervalos de 2 segundos; elas fixam o desvio em vez de compararem com uma referência. Os dados de origem estão armazenados em ",
   "accuracy.recordingsNoteAfter": ".",
   "features.agents.imgAlt": "A barra de bate-papo integrada do agente: uma solicitação do usuário, uma linha compacta de ferramentas e a resposta do agente, com o contexto e os controles do modelo abaixo.",
-  "features.agents.caption": "Modo de agente: converse dentro da janela, utilizando as mesmas ferramentas que o servidor MCP disponibiliza."
+  "features.agents.caption": "Modo de agente: converse dentro da janela, utilizando as mesmas ferramentas que o servidor MCP disponibiliza.",
+  "accuracy.tierBenchmark": "Referência de modelo",
+  "accuracy.legendBenchmark": "Comparado com um modelo perceptivo de terceiros (phonometry/MoSQITo); loudness informa o modelo selecionado e sharpness afirma conformidade com a DIN 45692, enquanto os demais modelos personalizados não afirmam conformidade, então qualquer divergência é registrada como achado de modelo.",
+  "accuracy.summaryBenchmarked": "Referências de modelo",
+  "accuracy.statusBenchmark": "Referência de modelo"
 }

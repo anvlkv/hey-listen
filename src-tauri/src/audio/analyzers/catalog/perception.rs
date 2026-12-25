@@ -25,7 +25,7 @@ pub(super) const PERCEPTION: &[AnalyzerInfo] = &[
         id: AnalyzerId::Loudness,
         title: "Loudness (sone/phon)",
         description:
-            "Perceived loudness — Moore–Glasberg stationary sone/phon approximation (not validated ISO 532-2)",
+            "Perceived loudness — Moore–Glasberg (ISO 532-2 family) or Zwicker (ISO 532-1) stationary sones over time",
         section: Section::Perception,
         keywords: &[
             "loudness",
@@ -41,7 +41,7 @@ pub(super) const PERCEPTION: &[AnalyzerInfo] = &[
         id: AnalyzerId::SpecificLoudness,
         title: "Specific loudness",
         description:
-            "N'(z) specific-loudness map over ERB bands — sone/Cam density (custom approximation)",
+            "N'(z) specific-loudness map over ERB or Bark bands — sone/Cam (Moore–Glasberg) or sone/Bark (Zwicker)",
         section: Section::Perception,
         keywords: &[
             "specific",
@@ -57,7 +57,7 @@ pub(super) const PERCEPTION: &[AnalyzerInfo] = &[
         id: AnalyzerId::Sharpness,
         title: "Sharpness",
         description:
-            "Perceived sharpness — custom Bark-weighted loudness model in acum (not DIN 45692 validated)",
+            "Perceived sharpness — DIN 45692 on the ISO 532-1 Zwicker specific-loudness pattern (acum)",
         section: Section::Perception,
         keywords: &["sharpness", "brightness", "acum", "perception"],
     },

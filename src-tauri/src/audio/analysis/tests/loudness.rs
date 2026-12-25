@@ -1,8 +1,11 @@
 //! The `loudness` / `specificLoudness` tools through the shared dispatcher (M27).
 
-use super::{calibration, median, params, tone, RATE};
+use super::{calibration, median, params, peak_amplitude_for_spl, tone, RATE};
 use crate::audio::analysis::psychoacoustics::bands::critical_band_edges;
+use crate::audio::analysis::psychoacoustics::loudness::binaural_gain;
 use crate::audio::analysis::psychoacoustics::scales::{bark, cam, Scale};
+use crate::audio::analysis::psychoacoustics::zwicker::loudness_from_signal;
+use crate::audio::analysis::psychoacoustics::LoudnessModel;
 use crate::audio::analysis::{run, AnalysisResult, LoudnessResult, MatrixResult, ToolOptions};
 use crate::audio::analyzers::AnalyzerId;
 
@@ -44,9 +47,10 @@ fn uncalibrated_loudness_is_labelled_and_relative() {
 
 #[test]
 fn a_calibrated_40_db_spl_tone_reads_about_one_sone() {
-    // A full-scale sine is 94 dB SPL, so −54 dBFS is 40 dB SPL.
-    let db_fs = -54.0;
-    let mono = tone(10f32.powf(db_fs / 20.0), 1_000.0, 0.5);
+    // Standard RMS convention: `calibrationDbSpl` is the RMS dB SPL of digital full
+    // scale, so 40 dB SPL at calibration 94 is a digital RMS of 10^(-(94-40)/20) and a
+    // peak amplitude of √2 times that.
+    let mono = tone(peak_amplitude_for_spl(40.0, 94.0), 1_000.0, 0.5);
     let result = loudness_result(&mono, &calibration(94.0));
     assert!(result.calibrated);
     assert_eq!(result.calibration_db_spl, 94.0);
@@ -160,7 +164,7 @@ fn an_input_component_outside_the_band_does_not_excite_retained_bands() {
 
 #[test]
 fn the_specific_loudness_bands_integrate_to_the_total() {
-    let mono = tone(10f32.powf(-54.0 / 20.0), 1_000.0, 0.5);
+    let mono = tone(peak_amplitude_for_spl(40.0, 94.0), 1_000.0, 0.5);
     let options = calibration(94.0);
     let total = loudness_result(&mono, &options);
     let matrix = specific_result(&mono, &options);
@@ -182,18 +186,113 @@ fn the_specific_loudness_bands_integrate_to_the_total() {
     let mut bark_sum = 0.0f64;
     for band in 0..matrix.bins {
         let value = f64::from(matrix.values[frame * matrix.bins + band]);
-        // The values are sone per **Cam**: only a Cam-width integration reproduces N.
+        // The values are sone per **Cam**: only a Cam-width integration reproduces the
+        // per-ear specific-loudness integral.
         sum += value * f64::from(cam(edges[band + 1]) - cam(edges[band]));
         bark_sum += value * f64::from(bark(edges[band + 1]) - bark(edges[band]));
     }
+    // `specificLoudness` reports ONE ear before binaural inhibition (ISO 532-2), so its
+    // integral is `N / binaural_gain()`; the two-ear total is the gain applied on top.
+    let gain = binaural_gain();
     let expected = f64::from(total.loudness_sone[frame].unwrap_or(0.0));
+    let scaled = sum * gain;
     assert!(
-        (sum - expected).abs() <= expected.max(0.1) * 0.05,
-        "Cam band sum {sum} does not approximate N = {expected}"
+        (scaled - expected).abs() <= expected.max(0.1) * 0.05,
+        "per-ear Cam band sum {sum} × gain {gain} = {scaled} does not approximate N = {expected}"
     );
     // The same values over Bark widths do not: the unit is sone/Cam, not sone/Bark.
     assert!(
-        (bark_sum - expected).abs() > expected.max(0.1) * 0.05,
-        "Bark band sum {bark_sum} also reproduces N = {expected}, so the Cam widths are not discriminated"
+        (bark_sum * gain - expected).abs() > expected.max(0.1) * 0.05,
+        "Bark band sum {bark_sum} × gain {gain} also reproduces N = {expected}, so the Cam widths are not discriminated"
     );
+}
+
+/// The Zwicker options at `db_spl` calibration.
+fn zwicker(db_spl: f32) -> ToolOptions {
+    ToolOptions {
+        calibration_db_spl: Some(db_spl),
+        loudness_model: Some(1),
+        ..ToolOptions::default()
+    }
+}
+
+#[test]
+fn loudness_model_option_parses_zero_one_and_absent() {
+    let absent: ToolOptions = serde_json::from_str("{}").expect("absent options");
+    assert_eq!(absent.loudness_model(), LoudnessModel::MooreGlasberg);
+    let zero: ToolOptions = serde_json::from_str(r#"{"loudnessModel":0}"#).expect("zero option");
+    assert_eq!(zero.loudness_model(), LoudnessModel::MooreGlasberg);
+    let one: ToolOptions = serde_json::from_str(r#"{"loudnessModel":1}"#).expect("one option");
+    assert_eq!(one.loudness_model(), LoudnessModel::Zwicker);
+    let alias: ToolOptions =
+        serde_json::from_str(r#"{"loudness_model":1}"#).expect("snake_case alias");
+    assert_eq!(alias.loudness_model(), LoudnessModel::Zwicker);
+}
+
+#[test]
+fn moore_glasberg_is_the_default_and_byte_identical() {
+    let mono = tone(peak_amplitude_for_spl(40.0, 94.0), 1_000.0, 0.5);
+    let implicit = loudness_result(&mono, &calibration(94.0));
+    let explicit = loudness_result(
+        &mono,
+        &ToolOptions {
+            loudness_model: Some(0),
+            ..calibration(94.0)
+        },
+    );
+    assert_eq!(implicit.loudness_sone, explicit.loudness_sone);
+    assert_eq!(implicit.loudness_phon, explicit.loudness_phon);
+    assert_eq!(
+        implicit.model.as_deref(),
+        Some("Moore–Glasberg / ISO 532-2 family approximation")
+    );
+    assert_eq!(implicit.standard.as_deref(), Some("ISO 532-2"));
+}
+
+#[test]
+fn zwicker_mode_matches_the_stationary_model_and_names_its_standard() {
+    let mono = tone(peak_amplitude_for_spl(40.0, 94.0), 1_000.0, 0.5);
+    let result = loudness_result(&mono, &zwicker(94.0));
+    assert_eq!(
+        result.model.as_deref(),
+        Some("Zwicker / ISO 532-1 stationary")
+    );
+    assert_eq!(result.standard.as_deref(), Some("ISO 532-1"));
+    assert!(result.calibrated);
+    assert_eq!(result.calibration_db_spl, 94.0);
+
+    let sone = median(&result.loudness_sone);
+    assert!(
+        (sone - 1.0).abs() <= 0.25,
+        "calibrated 1 kHz / 40 dB SPL reads {sone} Zwicker sone, expected 1 ± 25%"
+    );
+    // A steady tone's median frame tracks the whole-window stationary Zwicker loudness.
+    let stationary = loudness_from_signal(&mono, RATE, 94.0);
+    let relative = (f64::from(sone) - stationary.sone).abs() / stationary.sone;
+    assert!(
+        relative < 0.05,
+        "frame {sone} sone vs stationary {} sone (rel {relative})",
+        stationary.sone
+    );
+    let phon = median(&result.loudness_phon);
+    assert!(
+        (phon - stationary.phon as f32).abs() <= 1.0,
+        "frame {phon} phon vs stationary {} phon",
+        stationary.phon
+    );
+}
+
+#[test]
+fn zwicker_specific_loudness_has_240_bark_bins() {
+    let mono = tone(peak_amplitude_for_spl(40.0, 94.0), 1_000.0, 0.5);
+    let matrix = specific_result(&mono, &zwicker(94.0));
+    assert_eq!(matrix.bins, 240);
+    assert_eq!(matrix.unit.as_deref(), Some("sone/Bark"));
+    assert_eq!(matrix.model.as_deref(), Some("specificLoudness"));
+    assert_eq!(matrix.normalized, Some(false));
+    assert_eq!(matrix.values.len(), matrix.frames * 240);
+    assert_eq!(matrix.bands.len(), 240);
+    let edges = matrix.band_edges.as_ref().expect("band edges");
+    assert_eq!(edges.len(), 241);
+    assert!(matrix.calibrated);
 }

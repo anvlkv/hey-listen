@@ -2,7 +2,7 @@
 
 use super::super::*;
 use super::modulated;
-use crate::audio::analysis::tests::{calibration, params, tone, RATE};
+use crate::audio::analysis::tests::{calibration, params, peak_amplitude_for_spl, tone, RATE};
 
 /// The loudest band's rate spectrum, summed over the frames: the rate (Hz) of its peak
 /// and that peak's total depth.
@@ -109,7 +109,7 @@ fn a_steady_carrier_has_no_modulation_at_the_measured_rate() {
     // rates (the single-bin estimate is approximate off its exact bin); what it must not
     // do is modulate at the rate the tool measures (roughness: 70 Hz). The first frames
     // are skipped while the filters settle.
-    let steady = tone(10f32.powf(-34.0 / 20.0), 1_000.0, 0.5);
+    let steady = tone(peak_amplitude_for_spl(60.0, 94.0), 1_000.0, 0.5);
     let modulation = modulate(&steady, RATE, &params(2_048), &roughness_weighting(), 0.0);
     let bands = modulation.bands.len();
     let rates = modulation.rates.len();

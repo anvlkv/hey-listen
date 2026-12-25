@@ -1,4 +1,4 @@
-//! Library matrix features: mel spectrogram, MFCC, chromagram, spectral contrast.
+//! Library matrix features: mel spectrogram, MFCC, chromagram.
 
 use super::super::support::{build_matrix, frame_grid, mono_buffer, oxi_err};
 use super::super::{AnalysisError, MatrixResult, SharedParams, ToolOptions};
@@ -13,7 +13,11 @@ const PITCH_CLASSES: [&str; 12] = [
 ///
 /// `normalized` is `Some(false)` for a level/energy matrix, `Some(true)` for a
 /// normalized one, and `None` where neither label fits (MFCC: signed coefficients).
-fn modelled(result: MatrixResult, model: &str, normalized: Option<bool>) -> MatrixResult {
+pub(super) fn modelled(
+    result: MatrixResult,
+    model: &str,
+    normalized: Option<bool>,
+) -> MatrixResult {
     MatrixResult {
         model: Some(model.to_string()),
         normalized,
@@ -88,22 +92,4 @@ pub fn chromagram(
             .collect(),
     );
     Ok(result)
-}
-
-/// Spectral contrast (frame × octave band, in dB).
-pub fn spectral_contrast(
-    mono: &[f32],
-    sample_rate: u32,
-    params: &SharedParams,
-    options: &ToolOptions,
-) -> Result<MatrixResult, AnalysisError> {
-    let (fft, hop) = frame_grid(mono.len(), params);
-    let buf = mono_buffer(mono, sample_rate);
-    let frames = oxiaudio::dsp::spectral::spectral_contrast(&buf, fft, hop, options.n_bands())
-        .map_err(oxi_err)?;
-    Ok(modelled(
-        build_matrix(frames, hop, sample_rate),
-        "spectralContrast",
-        Some(false),
-    ))
 }

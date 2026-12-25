@@ -2,12 +2,18 @@
 name = "hey-listen-reference"
 version = "0.1.0"
 description = "Independent Python reference suite for the Hey Listen analysis engine"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
-  "numpy>=1.26,<3",
-  "scipy>=1.11,<2",
+  "numpy>=2,<3",
+  "scipy>=1.14,<2",
   "librosa>=0.10,<0.12",
-  "numba>=0.60,<0.69",
+  # numba 0.62+ needs llvmlite 0.45+, which has no macOS x86_64 wheel on the
+  # Intel reference machine; capping numba keeps llvmlite on 0.44 and the
+  # reference environment installable there. Python 3.14 is out of that path
+  # (phonometry 4.1 already requires numpy>=2.3.2 there, which numba 0.61
+  # cannot accept), so the cap applies below 3.14 only.
+  "numba>=0.60,<0.62; python_version < '3.14'",
+  "numba>=0.60,<0.69; python_version >= '3.14'",
   "pyloudnorm>=0.1.1,<0.3",
   "soundfile>=0.12,<0.15",
   "jsonschema>=4.20,<5",
@@ -16,6 +22,16 @@ dependencies = [
 [dependency-groups]
 dev = [
   "pytest>=8,<10",
+]
+# Heavy independent perception references used only to regenerate golden data
+# (M50.D); the normal pytest run compares against the committed golden JSON.
+# Versions are pinned exactly so a golden regeneration is reproducible. MoSQITo
+# imports matplotlib in its roughness_ecma module at import time, so matplotlib is
+# required alongside it (mosqito 1.2.1 does not list it in its own metadata).
+golden = [
+  "phonometry==4.1.0",
+  "mosqito==1.2.1",
+  "matplotlib==3.10.7",
 ]
 
 [tool.pytest.ini_options]

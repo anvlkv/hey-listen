@@ -126,6 +126,7 @@
   "roadmap.report": "Signaler un problème",
   "roadmap.filter": "Filtrer les étapes clés",
   "roadmap.showing": "Affichage de {shown} sur {total}",
+  "roadmap.details": "Détails",
   "status.all": "Tout",
   "status.done": "Terminé",
   "status.drafted": "Rédigé",
@@ -256,7 +257,7 @@
   "accuracy.metaDescription": "À quoi sont comparés les chiffres de chaque analyseur Hey Listen, et comment la version actuelle est-elle vérifiée ?",
   "accuracy.eyebrow": "Précision",
   "accuracy.title": "Éléments par rapport auxquels les chiffres sont vérifiés.",
-  "accuracy.introBefore": "Chaque analyseur est testé par une suite de tests de référence indépendante dans le référentiel. Des signaux déterministes sont générés, les valeurs attendues sont calculées à l’aide de NumPy, SciPy, librosa et pyloudnorm, puis le moteur réel est exécuté via la CLI et comparé à une tolérance prédéfinie. Ce tableau est généré à partir de cette suite de tests pour la version ",
+  "accuracy.introBefore": "Chaque analyseur est testé par une suite de tests de référence indépendante dans le référentiel. Des signaux déterministes sont générés, les valeurs attendues sont calculées à l’aide de NumPy, SciPy, librosa et pyloudnorm, phonometry et MoSQITo, puis le moteur réel est exécuté via la CLI et comparé à une tolérance prédéfinie. Ce tableau est généré à partir de cette suite de tests pour la version ",
   "accuracy.introAfter": ".",
   "accuracy.coverageAria": "Couverture médiatique",
   "accuracy.summaryAnalyzers": "Analyseurs",
@@ -302,5 +303,9 @@
   "accuracy.recordingsNoteBefore": "Les enregistrements fournis manuellement {count} sont également capturés sous forme de tests de régression sur des fenêtres de 2 secondes ; ils permettent de repérer les dérives plutôt que de comparer par rapport à une référence. Les données sources se trouvent dans ",
   "accuracy.recordingsNoteAfter": ".",
   "features.agents.imgAlt": "La barre de discussion intégrée de l’agent : une demande de l’utilisateur, une barre d’outils compacte et la réponse de l’agent, avec le contexte et les commandes du modèle en dessous.",
-  "features.agents.caption": "Mode agent : discutez dans la fenêtre, à l’aide des mêmes outils que ceux mis à disposition par le serveur MCP."
+  "features.agents.caption": "Mode agent : discutez dans la fenêtre, à l’aide des mêmes outils que ceux mis à disposition par le serveur MCP.",
+  "accuracy.tierBenchmark": "Référence de modèle",
+  "accuracy.legendBenchmark": "Comparé à un modèle perceptif tiers (phonometry/MoSQITo) ; loudness nomme le modèle sélectionné et sharpness revendique la conformité DIN 45692, tandis que les autres modèles personnalisés ne revendiquent pas de conformité ; tout écart est donc consigné comme constat de modèle.",
+  "accuracy.summaryBenchmarked": "Références de modèle",
+  "accuracy.statusBenchmark": "Référence de modèle"
 }

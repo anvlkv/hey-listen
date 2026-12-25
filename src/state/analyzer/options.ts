@@ -40,6 +40,7 @@ const ENGINE_KEYS = [
   "minVoicedSecs",
   "topPeaks",
   "scale",
+  "loudnessModel",
   "calibrationDbSpl",
   "perNote",
 ] as const;
@@ -72,6 +73,7 @@ const OPTION_ALIASES: Record<string, string> = {
   mod_max_hz: "modMaxHz",
   min_voiced_secs: "minVoicedSecs",
   top_peaks: "topPeaks",
+  loudness_model: "loudnessModel",
   calibration_db_spl: "calibrationDbSpl",
   per_note: "perNote",
 };

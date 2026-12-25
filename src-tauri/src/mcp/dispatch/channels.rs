@@ -38,7 +38,7 @@ impl HeadlessSession {
         let ((start, end), _) = args::effective_window(self.window, args, self.duration());
         let output = args::output_mode(args)?;
 
-        let (region, source_channels, sample_rate, filter) =
+        let window =
             analysis::slice_window(&self.state, start, end).map_err(|err| err.to_string())?;
 
         // One worker per channel, bounded by the cores. `region` and `filter` are shared
@@ -64,14 +64,14 @@ impl HeadlessSession {
                     let mut channel_params = params.clone();
                     channel_params.channel = Some(channel);
                     let outcome = analysis::run_region_with(
-                        &region,
-                        source_channels,
-                        sample_rate,
-                        filter.as_ref(),
+                        &window.region,
+                        window.channels,
+                        window.sample_rate,
+                        window.filter.as_ref(),
                         tool,
                         &channel_params,
                         &options,
-                        start,
+                        window.origin,
                         &Cancel::never(),
                         &|_, _| {},
                     )

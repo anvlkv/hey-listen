@@ -20,6 +20,7 @@ from .common import (
     ck,
     lk,
     sk,
+    window_start_check,
 )
 
 
@@ -77,7 +78,7 @@ def ref_spectrogram(ctx: Context, entry: dict) -> list[dict]:
         peak_frame = peak_index // len(freqs)
         peak_bin = peak_index % len(freqs)
         peak_level = mag_db[peak_index]
-        peak_time = peak_frame * pooled_hop / ctx.sr
+        peak_time = ctx.start_time + peak_frame * pooled_hop / ctx.sr
         peak_hz = freqs[peak_bin]
         checks += [
             sk("peakTime", peak_time, atol=1e-6),
@@ -85,6 +86,7 @@ def ref_spectrogram(ctx: Context, entry: dict) -> list[dict]:
             sk("peakDb", peak_level, atol=0.05),
             ck(f"result.magDb[{peak_index}]", peak_level, atol=0.05),
         ]
+    checks += window_start_check(ctx)
     return checks
 
 
@@ -154,6 +156,7 @@ def _matrix_summary_checks(
     ]
     if extra:
         checks += extra
+    checks += window_start_check(ctx)
     return checks
 
 

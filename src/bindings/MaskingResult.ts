@@ -40,7 +40,8 @@ smrDb: Array<number>,
  */
 calibrated: boolean, 
 /**
- * The dB SPL of a full-scale sine the run assumed (`0` = uncalibrated).
+ * The RMS dB SPL of digital full scale the run assumed (a full-scale sine reads
+ * 3.01 dB below it; `0` = uncalibrated).
  */
 calibrationDbSpl: number, 
 /**

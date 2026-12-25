@@ -38,9 +38,11 @@ const TONAL_NEIGHBOURHOOD_BARK: f32 = 1.0;
 /// Maskers closer than this on the Bark axis merge (the stronger one is kept).
 const MASKER_MERGE_BARK: f32 = 0.5;
 /// A window's main lobe spans this many bins either side of its peak. Those bins are
-/// the peak's own leakage, not a separate partial, so the prominence test starts two
-/// bins away — otherwise a plainly tonal sinusoid would never qualify. They are also
-/// the bins summed into a tonal masker's level and into the tonality numerator.
+/// the peak's own leakage, not a separate partial, so the prominence test excludes the
+/// whole main lobe (`abs_diff <= MAIN_LOBE_BINS`) — otherwise a plainly tonal sinusoid
+/// would never qualify and a partial-burst/noise frame's own ±2-bin leakage would block
+/// its peak. They are also the bins summed into a tonal masker's level and into the
+/// tonality numerator.
 const MAIN_LOBE_BINS: usize = 2;
 /// The width of one residual (non-tonal) masker band on the Bark axis. Aggregating a
 /// band's non-tonal energy, rather than picking its local maxima, is what lets
@@ -188,11 +190,12 @@ fn is_local_max(levels: &[f32], index: usize) -> bool {
 
 /// How far `index` stands [`TONAL_PROMINENCE_DB`] above every line in its Bark
 /// neighbourhood — i.e. the level minus the loudest line outside the window's own main
-/// lobe (`+∞` when the neighbourhood holds no other line).
+/// lobe (the lobes' `±MAIN_LOBE_BINS` bins are excluded, `+∞` when the neighbourhood
+/// holds no other line).
 fn prominence(positions: &[f32], levels: &[f32], index: usize) -> f32 {
     let mut highest = f32::NEG_INFINITY;
     for (other, &other_z) in positions.iter().enumerate() {
-        if other == index || other.abs_diff(index) < MAIN_LOBE_BINS {
+        if other == index || other.abs_diff(index) <= MAIN_LOBE_BINS {
             continue;
         }
         if (other_z - positions[index]).abs() > TONAL_NEIGHBOURHOOD_BARK {

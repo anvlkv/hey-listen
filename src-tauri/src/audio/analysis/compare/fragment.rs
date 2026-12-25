@@ -42,13 +42,10 @@ impl SavedFragment {
         let channels = pcm.channels.max(1) as usize;
         let sample_rate = pcm.sample_rate.max(1);
         let frames = pcm.samples.len() / channels;
-        let first = ((span.start.max(0.0) * f64::from(sample_rate)).floor() as usize).min(frames);
-        let last = ((span.end.max(0.0) * f64::from(sample_rate)).ceil() as usize)
-            .min(frames)
-            .max(first);
-        if last <= first {
-            return None;
-        }
+        // The same half-open window rule the analysis slice uses, so a re-gridded
+        // reference covers exactly the samples the window's analysis ran on.
+        let (first, last) =
+            crate::audio::analysis::window_bounds(frames, sample_rate, span.start, span.end)?;
         let samples = pcm.samples[first * channels..last * channels]
             .iter()
             .map(|&sample| pcm::quantize_i16(sample))

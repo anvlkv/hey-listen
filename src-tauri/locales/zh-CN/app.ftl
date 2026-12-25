@@ -105,11 +105,11 @@ analyzer-loudnessRange-description = LRA — 以 LU 为单位的响度范围
 analyzer-criticalBands-title = Critical bands
 analyzer-criticalBands-description = Bark 或 ERB 随时间变化的临界带能量（矩形频段积分，而非听觉滤波器组）
 analyzer-loudness-title = Loudness (sone/phon)
-analyzer-loudness-description = 感知响度 — 摩尔-格拉斯伯格（Moore–Glasberg）稳态sone/phon近似值（未通过 ISO 532-2 验证）
+analyzer-loudness-description = 感知响度 — 摩尔-格拉斯伯格（Moore–Glasberg，ISO 532-2）或茨威克（Zwicker，ISO 532-1）稳态 sone/phon
 analyzer-specificLoudness-title = Specific loudness
-analyzer-specificLoudness-description = N'(z) 针对 ERB 频带的特定响度映射 — sone/卡姆密度（自定义近似值）
+analyzer-specificLoudness-description = N'(z) 特定响度映射（ERB 或 Bark 频带）— sone/卡姆（Moore–Glasberg）或 sone/巴克（Zwicker）
 analyzer-sharpness-title = Sharpness
-analyzer-sharpness-description = 感知锐度——acum 中自定义的 Bark 加权响度模型（未通过 DIN 45692 验证）
+analyzer-sharpness-description = 感知锐度——基于 ISO 532-1 Zwicker 特定响度模式的 DIN 45692（acum）
 analyzer-roughness-title = Roughness
 analyzer-roughness-description = 感知粗糙度——asper 标准中 70 Hz 附近的自定义带状包络模型（未通过 ECMA-418-2 验证）
 analyzer-fluctuationStrength-title = Fluctuation strength
@@ -238,21 +238,25 @@ option-harmonicRatio-gateDb-help = 0 表示禁用门控。当数值大于 0 时�
 option-harmonicRatio-gateFloorDb-label = Gate 层
 option-harmonicRatio-gateFloorDb-help = 该门限的绝对 dBFS 下限。
 option-loudness-calibrationDbSpl-label = 校准
-option-loudness-calibrationDbSpl-help = 满量程正弦波的 dB SPL 值；0 表示未校准（相对sone值）。
+option-loudness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 表示未校准（相对sone值）。
+option-loudness-loudnessModel-label = 模型
+option-loudness-loudnessModel-help = 响度模型：0 = Moore–Glasberg（ISO 532-2 系列），1 = Zwicker（ISO 532-1）。
 option-specificLoudness-calibrationDbSpl-label = 校准
-option-specificLoudness-calibrationDbSpl-help = 满量程正弦波的 dB SPL；0 = 未校准（ERB 轴上的相对 sone/Cam 值）。
+option-specificLoudness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 = 未校准（ERB 轴上的相对 sone/Cam 值）。
+option-specificLoudness-loudnessModel-label = 模型
+option-specificLoudness-loudnessModel-help = 响度模型：0 = Moore–Glasberg（ISO 532-2 系列），1 = Zwicker（ISO 532-1）。
 option-sharpness-calibrationDbSpl-label = 校准
-option-sharpness-calibrationDbSpl-help = 满量程正弦波的 dB SPL 值；0 表示未校准（相对绝对值）。
+option-sharpness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 表示未校准（相对绝对值）。
 option-roughness-calibrationDbSpl-label = 校准
-option-roughness-calibrationDbSpl-help = 满量程正弦波的 dB SPL 值；0 = 未校准（相对声压级）。
+option-roughness-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 = 未校准（相对声压级）。
 option-fluctuationStrength-calibrationDbSpl-label = 校准
-option-fluctuationStrength-calibrationDbSpl-help = 满量程正弦波的声压级（dB SPL）；0 = 未校准（相对真空）。
+option-fluctuationStrength-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 = 未校准（相对真空）。
 option-masking-calibrationDbSpl-label = 校准
-option-masking-calibrationDbSpl-help = 满量程正弦波的 dB SPL；0 表示未校准，因此会将 dBFS 频谱与 dB SPL 阈值进行比较。
+option-masking-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；0 表示未校准，因此会将 dBFS 频谱与 dB SPL 阈值进行比较。
 option-tonality-calibrationDbSpl-label = 校准
-option-tonality-calibrationDbSpl-help = 满量程正弦波的 dB SPL；由于该无量纲比值中存在常见的偏移量抵消，因此 0 = 未校准仅用于标记该运行。
+option-tonality-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；由于该无量纲比值中存在常见的偏移量抵消，因此 0 = 未校准仅用于标记该运行。
 option-spatial-calibrationDbSpl-label = 校准
-option-spatial-calibrationDbSpl-help = 满量程正弦波的 dB SPL；相关系数为无量纲值，而中/侧通道保持 dBFS 单位，因此校准后这些值不会转换为 SPL。
+option-spatial-calibrationDbSpl-help = 数字满量程的 dB SPL（RMS；满量程正弦波读数低 3.01 dB）；相关系数为无量纲值，而中/侧通道保持 dBFS 单位，因此校准后这些值不会转换为 SPL。
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = 0 表示禁用门控。当数值大于 0 时，帧值远低于窗口峰值且低于该阈值的帧将被视为间隙。
 option-sharpness-gateFloorDb-label = Gate 层

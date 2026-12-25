@@ -6,7 +6,10 @@ appends the recording fixtures) so each module stays under the source-size ceili
 
 from __future__ import annotations
 
-from .spec import HARMONIC_PARTIALS, QUIET_AMPLITUDE, analysis
+from .conditioning_fixtures import CONDITIONING_FIXTURES, SINE_440_FILTER_ANALYSES
+from .perception_fixtures import PERCEPTION_FIXTURES
+from .pulse_fixtures import PULSE_FIXTURES
+from .spec import FILTER_GAIN_HALF, HARMONIC_PARTIALS, QUIET_AMPLITUDE, analysis
 
 FIXTURES = [
     {
@@ -33,6 +36,31 @@ FIXTURES = [
             analysis("pitchAutocorr", "cross-check"),
             analysis("loudnessIntegrated", "cross-check"),
             analysis("loudnessMomentary", "cross-check"),
+            analysis(
+                "levels",
+                "exact",
+                id="levels_window",
+                window={"start": 0.25, "end": 0.75},
+            ),
+            analysis(
+                "waveform",
+                "exact",
+                id="waveform_window",
+                window={"start": 0.25, "end": 0.75},
+            ),
+            analysis(
+                "frameRms",
+                "cross-check",
+                id="frameRms_window",
+                window={"start": 0.25, "end": 0.75},
+            ),
+            analysis(
+                "levels",
+                "exact",
+                id="levels_gain_half",
+                filter=FILTER_GAIN_HALF,
+            ),
+            *SINE_440_FILTER_ANALYSES,
         ],
     },
     {
@@ -267,6 +295,8 @@ FIXTURES = [
             analysis("tempo", "cross-check"),
             analysis("onsets", "cross-check"),
             analysis("loudnessRange", "cross-check"),
+            analysis("onsets", "cross-check", id="onsets_window", window={"start": 0.5, "end": 3.5}),
+            analysis("tempo", "cross-check", id="tempo_window", window={"start": 0.5, "end": 3.5}),
         ],
     },
     {
@@ -290,6 +320,7 @@ FIXTURES = [
         },
         "analyses": [
             analysis("downbeats", "cross-check"),
+            analysis("downbeats", "cross-check", id="downbeats_window", window={"start": 0.5, "end": 3.5}),
         ],
     },
     {
@@ -322,4 +353,7 @@ FIXTURES = [
             analysis("spatial", "exact"),
         ],
     },
+    *PULSE_FIXTURES,
+    *CONDITIONING_FIXTURES,
+    *PERCEPTION_FIXTURES,
 ]

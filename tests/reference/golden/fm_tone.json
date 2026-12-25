@@ -4,6 +4,13 @@
     "pitchYin": {
       "tool": "pitchYin",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "librosa.yin",
+      "referenceSource": {
+        "library": "librosa",
+        "version": "librosa 0.11.0",
+        "function": "librosa.yin"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -174,6 +181,13 @@
     "pitchPyin": {
       "tool": "pitchPyin",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "librosa.pyin",
+      "referenceSource": {
+        "library": "librosa",
+        "version": "librosa 0.11.0",
+        "function": "librosa.pyin"
+      },
       "checks": [
         {
           "path": "result.frames",

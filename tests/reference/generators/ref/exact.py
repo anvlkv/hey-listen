@@ -18,8 +18,10 @@ from .common import (
     _round_half_away,
     ak,
     ck,
+    exact_times,
     lk,
     sk,
+    window_start_check,
 )
 
 
@@ -68,6 +70,7 @@ def ref_waveform(ctx: Context, entry: dict) -> list[dict]:
         lk("result.max", count),
         lk("result.bucketRms", count),
     ]
+    checks += window_start_check(ctx)
     return checks
 
 
@@ -91,7 +94,7 @@ def ref_zero_crossing_rate(ctx: Context, entry: dict) -> list[dict]:
         ck("result.hopSize", hop, atol=0),
         ak("result.values", values, atol=1e-6),
         sk("frames", frames, atol=0),
-    ]
+    ] + window_start_check(ctx)
 
 
 def ref_spectrum(ctx: Context, entry: dict) -> list[dict]:
@@ -149,8 +152,9 @@ def _correlation(left: np.ndarray, right: np.ndarray) -> float | None:
 def ref_spatial(ctx: Context, entry: dict) -> list[dict]:
     if ctx.channels < 2:
         raise ValueError(f"{ctx.fixture['name']}: spatial requires stereo")
-    left = ctx.raw[:, 0]
-    right = ctx.raw[:, 1]
+    # Spatial is the documented channel exception: read L/R before channel selection,
+    # filter each side independently, resample each side, and ignore the `channel` param.
+    left, right = ctx.spatial_pair()
     frame = max(2, _round_half_away(0.020 * ctx.sr))
     requested_hop = max(1, _round_half_away(0.010 * ctx.sr))
     hop = max(requested_hop, max(1, math.ceil(len(left) / MAX_SPATIAL_FRAMES)))
@@ -183,4 +187,9 @@ def ref_spatial(ctx: Context, entry: dict) -> list[dict]:
         sk("sideDb", side_db, atol=0.02),
         sk("min", minimum, atol=1e-4),
         sk("max", maximum, atol=1e-4),
-    ]
+        exact_times(
+            "result.times",
+            [ctx.start_time + index * hop / ctx.sr for index in range(len(values))],
+            atol_seconds=1e-4,
+        ),
+    ] + window_start_check(ctx)

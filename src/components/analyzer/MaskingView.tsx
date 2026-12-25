@@ -223,7 +223,7 @@ export default function MaskingView(props: {
         label: t("readout.calibration"),
         value: r.calibrated ? `${r.calibrationDbSpl.toFixed(1)} dB SPL` : t("heatmap.uncalibrated"),
         title: r.calibrated
-          ? "dB SPL of a full-scale sine"
+          ? "RMS dB SPL at digital full scale (a full-scale sine reads 3.01 dB below)"
           : "No calibration — the spectrum is relative (dBFS) while Tq is dB SPL",
       },
       { label: t("readout.fft"), value: `${r.fftSize}` },

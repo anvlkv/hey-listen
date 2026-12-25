@@ -20,6 +20,8 @@ def test_cross_check_tier(analyze, fixture_map, case):
         entry["tool"],
         params=entry["params"],
         options=entry["options"],
+        window=entry.get("window"),
+        filter=entry.get("filter"),
     )
     failures = evaluate_checks(
         checks,

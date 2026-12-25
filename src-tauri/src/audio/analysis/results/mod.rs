@@ -218,7 +218,8 @@ pub struct MatrixResult {
     /// Whether a `calibrationDbSpl` offset was applied to the values.
     #[serde(default)]
     pub calibrated: bool,
-    /// The dB SPL offset of a full-scale sine (`0` = uncalibrated).
+    /// The RMS dB SPL of digital full scale (a full-scale sine reads 3.01 dB below it;
+    /// `0` = uncalibrated).
     #[serde(default)]
     pub calibration_db_spl: f32,
     /// Axis-model identifier (e.g. "mel", "mfcc", "chroma", "criticalBands",

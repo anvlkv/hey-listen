@@ -136,11 +136,15 @@ pub(super) struct Channel {
     smooth_a: OnePole,
     smooth_b: OnePole,
     anti_alias: Biquad,
-    modulation_a: Biquad,
-    modulation_b: Biquad,
+    /// The single modulation band-pass at the tool's target rate (see the module
+    /// note: a broad, single-stage filter keeps the rate response close to the
+    /// reference models' modulation-rate weightings).
+    modulation: Biquad,
     envelope: VecDeque<f32>,
     modulated: VecDeque<f32>,
-    /// The envelope's first [`Config::settle`] samples, kept for the warm-up.
+    /// The envelope's first [`Config::settle`] samples, kept for the warm-up. They are
+    /// the pre-roll's zeros (see `stream::Pass`), so the modulation filter is warmed on
+    /// silence, never on the selection's own first samples.
     warmup: Vec<f32>,
     capacity: usize,
     settle: usize,
@@ -161,8 +165,7 @@ impl Channel {
             smooth_a: OnePole::low_pass(cutoff, config.rate),
             smooth_b: OnePole::low_pass(cutoff, config.rate),
             anti_alias: Biquad::low_pass(ANTI_ALIAS_FRACTION * config.envelope_rate, config.rate),
-            modulation_a: Biquad::band_pass(target_hz, modulation_q, config.envelope_rate),
-            modulation_b: Biquad::band_pass(target_hz, modulation_q, config.envelope_rate),
+            modulation: Biquad::band_pass(target_hz, modulation_q, config.envelope_rate),
             envelope: VecDeque::with_capacity(config.capacity),
             modulated: VecDeque::with_capacity(config.capacity),
             warmup: Vec::with_capacity(config.settle),
@@ -207,7 +210,9 @@ impl Channel {
 
     /// Warm the modulation filter on the envelope's first `settle` samples (cycled
     /// when the selection is shorter) and replay them for the measured outputs — the
-    /// same warm-up the whole-window pipeline applied before filtering.
+    /// same warm-up the whole-window pipeline applied before filtering. The pass feeds
+    /// a pre-roll of silence before the selection starts, so these samples are zeros
+    /// and the filter starts settled at zero whatever the window's position.
     pub(super) fn prime(&mut self) {
         if self.primed {
             return;
@@ -238,7 +243,7 @@ impl Channel {
     }
 
     fn moderate(&mut self, value: f64) -> f64 {
-        self.modulation_b.process(self.modulation_a.process(value))
+        self.modulation.process(value)
     }
 }
 
@@ -295,5 +300,12 @@ impl Level {
             .map(|&value| f64::from(value))
             .sum();
         (sum / count as f64).sqrt()
+    }
+
+    /// The block's RMS level `age` envelope samples back from the newest (`0` is the
+    /// newest), or `0` once that sample is no longer buffered.
+    pub(super) fn at(&self, age: usize) -> f64 {
+        let index = self.squares.len().checked_sub(age + 1);
+        index.map_or(0.0, |index| f64::from(self.squares[index]).sqrt())
     }
 }

@@ -3,6 +3,8 @@
 
 use super::*;
 
+mod model;
+
 fn pitch_options(min_f0_hz: f32, max_f0_hz: f32) -> ToolOptions {
     ToolOptions {
         min_f0_hz: Some(min_f0_hz),

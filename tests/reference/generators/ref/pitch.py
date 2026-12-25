@@ -14,6 +14,7 @@ from .common import (
     ak,
     ck,
     sk,
+    window_start_check,
 )
 
 
@@ -41,7 +42,7 @@ def _voiced_summary_checks(
         sk("f0Reliable", 1.0 if reliable else 0.0, atol=0),
         sk("effectiveMinF0Hz", f_range[0], atol=1e-3),
         sk("effectiveMaxF0Hz", f_range[1], atol=1e-3),
-    ]
+    ] + window_start_check(ctx)
     if reliable and median is not None:
         checks += [
             sk("medianF0Hz", median, rtol=0.03, atol=2.0),
@@ -102,8 +103,12 @@ def _pitch_yin_reference(
     frames = (len(x) - fft) // hop + 1 if len(x) >= fft else 0
     values: list[float | None] = []
     for index in range(min(frames, len(f0))):
+        start = index * hop
+        frame = x[start : start + fft]
+        energy = float(np.mean(frame * frame)) if len(frame) else 0.0
         value = float(f0[index])
-        values.append(value if math.isfinite(value) and value > 0.0 else None)
+        voiced = energy > 1e-12 and math.isfinite(value) and value > 0.0
+        values.append(value if voiced else None)
     while len(values) < frames:
         values.append(None)
     return values

@@ -20,6 +20,7 @@ const invariantRows = analyzers.filter((row) => row.tier === "sanity");
 const TIER_KEY: Record<Tier, Parameters<typeof tl>[1]> = {
   exact: "accuracy.tierExact",
   "cross-check": "accuracy.tierCrossCheck",
+  benchmark: "accuracy.tierBenchmark",
   sanity: "accuracy.tierSanity",
 };
 
@@ -28,6 +29,7 @@ function statusOf(row: (typeof analyzers)[number]): string {
     return t("accuracy.statusKnown", { findings: row.findings.join(", ") });
   }
   if (row.tier === "sanity") return t("accuracy.statusInvariants");
+  if (row.tier === "benchmark") return t("accuracy.statusBenchmark");
   return t("accuracy.statusMatches");
 }
 ---
@@ -54,6 +56,7 @@ function statusOf(row: (typeof analyzers)[number]): string {
       </div>
       <div><dt>{t("accuracy.summaryAnalytic")}</dt><dd>{counts.exact}</dd></div>
       <div><dt>{t("accuracy.summaryCrossChecked")}</dt><dd>{counts.crossCheck}</dd></div>
+      <div><dt>{t("accuracy.summaryBenchmarked")}</dt><dd>{counts.benchmark}</dd></div>
       <div><dt>{t("accuracy.summaryInvariantOnly")}</dt><dd>{counts.sanity}</dd></div>
       <div><dt>{t("accuracy.summaryGolden")}</dt><dd>{counts.referenceChecks}</dd></div>
       <div><dt>{t("accuracy.summaryFixtures")}</dt><dd>{counts.generatedFixtures}</dd></div>
@@ -109,6 +112,10 @@ function statusOf(row: (typeof analyzers)[number]): string {
         <div>
           <dt><span class="accuracy-tier is-cross-check">{t("accuracy.tierCrossCheck")}</span></dt>
           <dd>{t("accuracy.legendCrossCheck")}</dd>
+        </div>
+        <div>
+          <dt><span class="accuracy-tier is-benchmark">{t("accuracy.tierBenchmark")}</span></dt>
+          <dd>{t("accuracy.legendBenchmark")}</dd>
         </div>
         <div>
           <dt><span class="accuracy-tier is-sanity">{t("accuracy.tierSanity")}</span></dt>

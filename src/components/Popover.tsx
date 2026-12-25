@@ -73,7 +73,18 @@ export default function Popover(props: {
         </KPopover.Trigger>
       </Tooltip>
       <KPopover.Portal mount={portal.mount()}>
-        <KPopover.Content class={`pop-panel ${props.panelClass ?? ""}`}>
+        <KPopover.Content
+          class={`pop-panel ${props.panelClass ?? ""}`}
+          // A nested select/listbox portals to the body, so focusing or clicking its
+          // items is seen as "outside" this popover and would close it. Keep the
+          // popover open for anything inside a nested popup (the tool-params subtree is
+          // hoisted out of the DismissableLayer context, so it cannot register as a
+          // nested layer the way the shared-params selects do).
+          onInteractOutside={(event) => {
+            const target = event.target as Element | null;
+            if (target?.closest?.(".pop-content")) event.preventDefault();
+          }}
+        >
           <KPopover.Arrow class="pop-arrow" />
           {props.children}
         </KPopover.Content>

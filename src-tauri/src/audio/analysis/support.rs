@@ -13,7 +13,7 @@ mod series;
 mod stft;
 
 pub(super) use series::{build_matrix, build_series, pitch_series, series_from_vec};
-pub(super) use stft::{stft_magnitudes, stft_power_magnitudes};
+pub(super) use stft::{stft_magnitudes, stft_power_magnitudes, window_coefficients};
 
 /// Build a mono `oxiaudio` buffer view over `samples`.
 pub(super) fn mono_buffer(samples: &[f32], sample_rate: u32) -> AudioBuffer<f32> {

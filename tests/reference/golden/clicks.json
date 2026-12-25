@@ -4,6 +4,13 @@
     "onsets": {
       "tool": "onsets",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy onset strength + peak picking",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy onset strength + peak picking"
+      },
       "checks": [
         {
           "path": "result.onsetTimes",
@@ -49,6 +56,13 @@
     "spectralFlux": {
       "tool": "spectralFlux",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (half-wave spectral flux)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (half-wave spectral flux)"
+      },
       "checks": [
         {
           "path": "result.values",

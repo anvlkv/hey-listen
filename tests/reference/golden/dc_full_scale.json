@@ -4,6 +4,13 @@
     "spectrum": {
       "tool": "spectrum",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (FFT bins)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (FFT bins)"
+      },
       "checks": [
         {
           "path": "result.fftSize",
@@ -78,6 +85,13 @@
     "levels": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",

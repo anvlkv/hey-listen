@@ -46,7 +46,8 @@ unit?: string | null,
  */
 calibrated: boolean, 
 /**
- * The dB SPL offset of a full-scale sine (`0` = uncalibrated).
+ * The RMS dB SPL of digital full scale (a full-scale sine reads 3.01 dB below it;
+ * `0` = uncalibrated).
  */
 calibrationDbSpl: number, 
 /**

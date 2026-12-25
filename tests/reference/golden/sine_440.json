@@ -4,6 +4,13 @@
     "waveform": {
       "tool": "waveform",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -97,6 +104,13 @@
     "levels": {
       "tool": "levels",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -153,6 +167,13 @@
     "zeroCrossingRate": {
       "tool": "zeroCrossingRate",
       "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (sign changes)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (sign changes)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -270,6 +291,13 @@
     "frameRms": {
       "tool": "frameRms",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -277,13 +305,18 @@
           "atol": 0.0
         },
         {
-          "path": "result.frameSize",
-          "value": 480,
+          "path": "result.sampleRate",
+          "value": 48000,
           "atol": 0.0
         },
         {
           "path": "result.hopSize",
           "value": 240,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frameSize",
+          "value": 480,
           "atol": 0.0
         },
         {
@@ -520,12 +553,224 @@
           "summaryKey": "meanDb",
           "value": -9.030932,
           "atol": 0.02
+        },
+        {
+          "path": "result.times",
+          "exactTimes": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.03,
+            0.035,
+            0.04,
+            0.045,
+            0.05,
+            0.055,
+            0.06,
+            0.065,
+            0.07,
+            0.075,
+            0.08,
+            0.085,
+            0.09,
+            0.095,
+            0.1,
+            0.105,
+            0.11,
+            0.115,
+            0.12,
+            0.125,
+            0.13,
+            0.135,
+            0.14,
+            0.145,
+            0.15,
+            0.155,
+            0.16,
+            0.165,
+            0.17,
+            0.175,
+            0.18,
+            0.185,
+            0.19,
+            0.195,
+            0.2,
+            0.205,
+            0.21,
+            0.215,
+            0.22,
+            0.225,
+            0.23,
+            0.235,
+            0.24,
+            0.245,
+            0.25,
+            0.255,
+            0.26,
+            0.265,
+            0.27,
+            0.275,
+            0.28,
+            0.285,
+            0.29,
+            0.295,
+            0.3,
+            0.305,
+            0.31,
+            0.315,
+            0.32,
+            0.325,
+            0.33,
+            0.335,
+            0.34,
+            0.345,
+            0.35,
+            0.355,
+            0.36,
+            0.365,
+            0.37,
+            0.375,
+            0.38,
+            0.385,
+            0.39,
+            0.395,
+            0.4,
+            0.405,
+            0.41,
+            0.415,
+            0.42,
+            0.425,
+            0.43,
+            0.435,
+            0.44,
+            0.445,
+            0.45,
+            0.455,
+            0.46,
+            0.465,
+            0.47,
+            0.475,
+            0.48,
+            0.485,
+            0.49,
+            0.495,
+            0.5,
+            0.505,
+            0.51,
+            0.515,
+            0.52,
+            0.525,
+            0.53,
+            0.535,
+            0.54,
+            0.545,
+            0.55,
+            0.555,
+            0.56,
+            0.565,
+            0.57,
+            0.575,
+            0.58,
+            0.585,
+            0.59,
+            0.595,
+            0.6,
+            0.605,
+            0.61,
+            0.615,
+            0.62,
+            0.625,
+            0.63,
+            0.635,
+            0.64,
+            0.645,
+            0.65,
+            0.655,
+            0.66,
+            0.665,
+            0.67,
+            0.675,
+            0.68,
+            0.685,
+            0.69,
+            0.695,
+            0.7,
+            0.705,
+            0.71,
+            0.715,
+            0.72,
+            0.725,
+            0.73,
+            0.735,
+            0.74,
+            0.745,
+            0.75,
+            0.755,
+            0.76,
+            0.765,
+            0.77,
+            0.775,
+            0.78,
+            0.785,
+            0.79,
+            0.795,
+            0.8,
+            0.805,
+            0.81,
+            0.815,
+            0.82,
+            0.825,
+            0.83,
+            0.835,
+            0.84,
+            0.845,
+            0.85,
+            0.855,
+            0.86,
+            0.865,
+            0.87,
+            0.875,
+            0.88,
+            0.885,
+            0.89,
+            0.895,
+            0.9,
+            0.905,
+            0.91,
+            0.915,
+            0.92,
+            0.925,
+            0.93,
+            0.935,
+            0.94,
+            0.945,
+            0.95,
+            0.955,
+            0.96,
+            0.965,
+            0.97,
+            0.975,
+            0.98,
+            0.985,
+            0.99,
+            0.995
+          ],
+          "atolSeconds": 0.0001
         }
       ]
     },
     "spectralCentroid": {
       "tool": "spectralCentroid",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (magnitude-weighted centroid)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (magnitude-weighted centroid)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -633,6 +878,13 @@
     "spectralFlux": {
       "tool": "spectralFlux",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (half-wave spectral flux)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (half-wave spectral flux)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -741,6 +993,13 @@
     "spectralRolloff": {
       "tool": "spectralRolloff",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (cumulative-energy rolloff)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (cumulative-energy rolloff)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -848,6 +1107,13 @@
     "spectralFlatness": {
       "tool": "spectralFlatness",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (geometric/arithmetic mean)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (geometric/arithmetic mean)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -955,6 +1221,13 @@
     "spectralBandwidth": {
       "tool": "spectralBandwidth",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (power-weighted std dev)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (power-weighted std dev)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -1062,6 +1335,13 @@
     "spectralEntropy": {
       "tool": "spectralEntropy",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (Shannon entropy)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (Shannon entropy)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -1169,6 +1449,13 @@
     "spectralCrest": {
       "tool": "spectralCrest",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (peak-to-mean power)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (peak-to-mean power)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -1277,6 +1564,13 @@
     "pitchYin": {
       "tool": "pitchYin",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "librosa.yin",
+      "referenceSource": {
+        "library": "librosa",
+        "version": "librosa 0.11.0",
+        "function": "librosa.yin"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1447,6 +1741,13 @@
     "pitchPyin": {
       "tool": "pitchPyin",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "librosa.pyin",
+      "referenceSource": {
+        "library": "librosa",
+        "version": "librosa 0.11.0",
+        "function": "librosa.pyin"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1520,6 +1821,13 @@
     "pitchAutocorr": {
       "tool": "pitchAutocorr",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy autocorrelation tracker",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy autocorrelation tracker"
+      },
       "checks": [
         {
           "path": "result.frames",
@@ -1689,6 +1997,13 @@
     "loudnessIntegrated": {
       "tool": "loudnessIntegrated",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "pyloudnorm DeMan (ITU-R BS.1770-4)",
+      "referenceSource": {
+        "library": "pyloudnorm",
+        "version": "pyloudnorm 0.2.0",
+        "function": "pyloudnorm DeMan (ITU-R BS.1770-4)"
+      },
       "checks": [
         {
           "summaryKey": "lufs",
@@ -1705,6 +2020,13 @@
     "loudnessMomentary": {
       "tool": "loudnessMomentary",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "SciPy K-weighted 400 ms blocks",
+      "referenceSource": {
+        "library": "SciPy",
+        "version": "scipy 1.18.1",
+        "function": "SciPy K-weighted 400 ms blocks"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -1728,6 +2050,1687 @@
           "summaryKey": "frames",
           "value": 7,
           "atol": 0.0
+        }
+      ]
+    },
+    "levels_window": {
+      "tool": "levels",
+      "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 24000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.duration",
+          "value": 0.5,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.peak",
+          "value": 0.5,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.rms",
+          "value": 0.353553,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.peakDb",
+          "value": -6.0206,
+          "atol": 0.02
+        },
+        {
+          "path": "result.rmsDb",
+          "value": -9.030907,
+          "atol": 0.02
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "peakDb",
+          "value": -6.0206,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "rmsDb",
+          "value": -9.030907,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "duration",
+          "value": 0.5,
+          "atol": 1e-06
+        }
+      ]
+    },
+    "waveform_window": {
+      "tool": "waveform",
+      "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 24000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.duration",
+          "value": 0.5,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.peak",
+          "value": 0.5,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.rms",
+          "value": 0.353553,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.peakDb",
+          "value": -6.0206,
+          "atol": 0.02
+        },
+        {
+          "path": "result.rmsDb",
+          "value": -9.030907,
+          "atol": 0.02
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "peakDb",
+          "value": -6.0206,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "rmsDb",
+          "value": -9.030907,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "duration",
+          "value": 0.5,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.peak",
+          "value": 0.5,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.rms",
+          "value": 0.353553,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.peakDb",
+          "value": -6.0206,
+          "atol": 0.02
+        },
+        {
+          "path": "result.rmsDb",
+          "value": -9.030907,
+          "atol": 0.02
+        },
+        {
+          "path": "result.clippedBuckets",
+          "value": 0,
+          "atol": 0.0
+        },
+        {
+          "path": "result.min",
+          "length": 2000
+        },
+        {
+          "path": "result.max",
+          "length": 2000
+        },
+        {
+          "path": "result.bucketRms",
+          "length": 2000
+        },
+        {
+          "path": "result.windowStart",
+          "value": 0.25,
+          "atol": 1e-06
+        }
+      ]
+    },
+    "frameRms_window": {
+      "tool": "frameRms",
+      "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 99,
+          "atol": 0.0
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 240,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frameSize",
+          "value": 480,
+          "atol": 0.0
+        },
+        {
+          "path": "result.windowStart",
+          "value": 0.25,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.values",
+          "values": [
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813,
+            -9.124141,
+            -8.960031,
+            -9.054433,
+            -9.064571,
+            -8.953813
+          ],
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "frames",
+          "value": 99,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "frameSize",
+          "value": 480,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "hopSize",
+          "value": 240,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "minDb",
+          "value": -9.124141,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "maxDb",
+          "value": -8.953813,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "meanDb",
+          "value": -9.030461,
+          "atol": 0.02
+        },
+        {
+          "path": "result.times",
+          "exactTimes": [
+            0.255,
+            0.26,
+            0.265,
+            0.27,
+            0.275,
+            0.28,
+            0.285,
+            0.29,
+            0.295,
+            0.3,
+            0.305,
+            0.31,
+            0.315,
+            0.32,
+            0.325,
+            0.33,
+            0.335,
+            0.34,
+            0.345,
+            0.35,
+            0.355,
+            0.36,
+            0.365,
+            0.37,
+            0.375,
+            0.38,
+            0.385,
+            0.39,
+            0.395,
+            0.4,
+            0.405,
+            0.41,
+            0.415,
+            0.42,
+            0.425,
+            0.43,
+            0.435,
+            0.44,
+            0.445,
+            0.45,
+            0.455,
+            0.46,
+            0.465,
+            0.47,
+            0.475,
+            0.48,
+            0.485,
+            0.49,
+            0.495,
+            0.5,
+            0.505,
+            0.51,
+            0.515,
+            0.52,
+            0.525,
+            0.53,
+            0.535,
+            0.54,
+            0.545,
+            0.55,
+            0.555,
+            0.56,
+            0.565,
+            0.57,
+            0.575,
+            0.58,
+            0.585,
+            0.59,
+            0.595,
+            0.6,
+            0.605,
+            0.61,
+            0.615,
+            0.62,
+            0.625,
+            0.63,
+            0.635,
+            0.64,
+            0.645,
+            0.65,
+            0.655,
+            0.66,
+            0.665,
+            0.67,
+            0.675,
+            0.68,
+            0.685,
+            0.69,
+            0.695,
+            0.7,
+            0.705,
+            0.71,
+            0.715,
+            0.72,
+            0.725,
+            0.73,
+            0.735,
+            0.74,
+            0.745
+          ],
+          "atolSeconds": 0.0001
+        }
+      ]
+    },
+    "levels_gain_half": {
+      "tool": "levels",
+      "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.duration",
+          "value": 1.0,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.peak",
+          "value": 0.25,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.rms",
+          "value": 0.176777,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.peakDb",
+          "value": -12.0412,
+          "atol": 0.02
+        },
+        {
+          "path": "result.rmsDb",
+          "value": -15.051507,
+          "atol": 0.02
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "peakDb",
+          "value": -12.0412,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "rmsDb",
+          "value": -15.051507,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "duration",
+          "value": 1.0,
+          "atol": 1e-06
+        }
+      ]
+    },
+    "levels_lowpole": {
+      "tool": "levels",
+      "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.duration",
+          "value": 1.0,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.peak",
+          "value": 0.459716,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.rms",
+          "value": 0.323661,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.peakDb",
+          "value": -6.750206,
+          "atol": 0.02
+        },
+        {
+          "path": "result.rmsDb",
+          "value": -9.798184,
+          "atol": 0.02
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "peakDb",
+          "value": -6.750206,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "rmsDb",
+          "value": -9.798184,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "duration",
+          "value": 1.0,
+          "atol": 1e-06
+        }
+      ]
+    },
+    "waveform_lowpole": {
+      "tool": "waveform",
+      "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.duration",
+          "value": 1.0,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.peak",
+          "value": 0.459716,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.rms",
+          "value": 0.323661,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.peakDb",
+          "value": -6.750206,
+          "atol": 0.02
+        },
+        {
+          "path": "result.rmsDb",
+          "value": -9.798184,
+          "atol": 0.02
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "peakDb",
+          "value": -6.750206,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "rmsDb",
+          "value": -9.798184,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "duration",
+          "value": 1.0,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.peak",
+          "value": 0.459716,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.rms",
+          "value": 0.323661,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.peakDb",
+          "value": -6.750206,
+          "atol": 0.02
+        },
+        {
+          "path": "result.rmsDb",
+          "value": -9.798184,
+          "atol": 0.02
+        },
+        {
+          "path": "result.clippedBuckets",
+          "value": 0,
+          "atol": 0.0
+        },
+        {
+          "path": "result.min",
+          "length": 2000
+        },
+        {
+          "path": "result.max",
+          "length": 2000
+        },
+        {
+          "path": "result.bucketRms",
+          "length": 2000
+        }
+      ]
+    },
+    "frameRms_lowpole": {
+      "tool": "frameRms",
+      "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 199,
+          "atol": 0.0
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 240,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frameSize",
+          "value": 480,
+          "atol": 0.0
+        },
+        {
+          "path": "result.values",
+          "values": [
+            -9.776881,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676
+          ],
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "frames",
+          "value": 199,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "frameSize",
+          "value": 480,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "hopSize",
+          "value": 240,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "minDb",
+          "value": -9.883223,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "maxDb",
+          "value": -9.708676,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "meanDb",
+          "value": -9.798418,
+          "atol": 0.02
+        },
+        {
+          "path": "result.times",
+          "exactTimes": [
+            0.005,
+            0.01,
+            0.015,
+            0.02,
+            0.025,
+            0.03,
+            0.035,
+            0.04,
+            0.045,
+            0.05,
+            0.055,
+            0.06,
+            0.065,
+            0.07,
+            0.075,
+            0.08,
+            0.085,
+            0.09,
+            0.095,
+            0.1,
+            0.105,
+            0.11,
+            0.115,
+            0.12,
+            0.125,
+            0.13,
+            0.135,
+            0.14,
+            0.145,
+            0.15,
+            0.155,
+            0.16,
+            0.165,
+            0.17,
+            0.175,
+            0.18,
+            0.185,
+            0.19,
+            0.195,
+            0.2,
+            0.205,
+            0.21,
+            0.215,
+            0.22,
+            0.225,
+            0.23,
+            0.235,
+            0.24,
+            0.245,
+            0.25,
+            0.255,
+            0.26,
+            0.265,
+            0.27,
+            0.275,
+            0.28,
+            0.285,
+            0.29,
+            0.295,
+            0.3,
+            0.305,
+            0.31,
+            0.315,
+            0.32,
+            0.325,
+            0.33,
+            0.335,
+            0.34,
+            0.345,
+            0.35,
+            0.355,
+            0.36,
+            0.365,
+            0.37,
+            0.375,
+            0.38,
+            0.385,
+            0.39,
+            0.395,
+            0.4,
+            0.405,
+            0.41,
+            0.415,
+            0.42,
+            0.425,
+            0.43,
+            0.435,
+            0.44,
+            0.445,
+            0.45,
+            0.455,
+            0.46,
+            0.465,
+            0.47,
+            0.475,
+            0.48,
+            0.485,
+            0.49,
+            0.495,
+            0.5,
+            0.505,
+            0.51,
+            0.515,
+            0.52,
+            0.525,
+            0.53,
+            0.535,
+            0.54,
+            0.545,
+            0.55,
+            0.555,
+            0.56,
+            0.565,
+            0.57,
+            0.575,
+            0.58,
+            0.585,
+            0.59,
+            0.595,
+            0.6,
+            0.605,
+            0.61,
+            0.615,
+            0.62,
+            0.625,
+            0.63,
+            0.635,
+            0.64,
+            0.645,
+            0.65,
+            0.655,
+            0.66,
+            0.665,
+            0.67,
+            0.675,
+            0.68,
+            0.685,
+            0.69,
+            0.695,
+            0.7,
+            0.705,
+            0.71,
+            0.715,
+            0.72,
+            0.725,
+            0.73,
+            0.735,
+            0.74,
+            0.745,
+            0.75,
+            0.755,
+            0.76,
+            0.765,
+            0.77,
+            0.775,
+            0.78,
+            0.785,
+            0.79,
+            0.795,
+            0.8,
+            0.805,
+            0.81,
+            0.815,
+            0.82,
+            0.825,
+            0.83,
+            0.835,
+            0.84,
+            0.845,
+            0.85,
+            0.855,
+            0.86,
+            0.865,
+            0.87,
+            0.875,
+            0.88,
+            0.885,
+            0.89,
+            0.895,
+            0.9,
+            0.905,
+            0.91,
+            0.915,
+            0.92,
+            0.925,
+            0.93,
+            0.935,
+            0.94,
+            0.945,
+            0.95,
+            0.955,
+            0.96,
+            0.965,
+            0.97,
+            0.975,
+            0.98,
+            0.985,
+            0.99,
+            0.995
+          ],
+          "atolSeconds": 0.0001
+        }
+      ]
+    },
+    "spectrum_lowpole": {
+      "tool": "spectrum",
+      "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (FFT bins)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (FFT bins)"
+      },
+      "checks": [
+        {
+          "path": "result.fftSize",
+          "value": 2048,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "fftSize",
+          "value": 2048,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "hopSize",
+          "value": 512,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "frames",
+          "value": 90,
+          "atol": 0.0
+        },
+        {
+          "path": "result.freqs",
+          "length": 1025
+        },
+        {
+          "path": "result.magDb",
+          "length": 1025
+        },
+        {
+          "path": "result.peakHz",
+          "value": 445.3125,
+          "atol": 0.1
+        },
+        {
+          "path": "result.peakDb",
+          "value": -7.076472,
+          "atol": 0.05
+        },
+        {
+          "path": "result.magDb[19]",
+          "value": -7.076472,
+          "atol": 0.05
+        },
+        {
+          "path": "result.magDb[0]",
+          "value": -96.293197,
+          "atol": 0.05
+        },
+        {
+          "summaryKey": "peakHz",
+          "value": 445.3125,
+          "atol": 0.1
+        },
+        {
+          "summaryKey": "peakDb",
+          "value": -7.076472,
+          "atol": 0.05
+        }
+      ]
+    },
+    "spectralCentroid_lowpole": {
+      "tool": "spectralCentroid",
+      "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (magnitude-weighted centroid)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (magnitude-weighted centroid)"
+      },
+      "checks": [
+        {
+          "path": "result.values",
+          "values": [
+            440.000004,
+            439.999988,
+            440.000008,
+            439.999992,
+            439.999999,
+            440.000006,
+            439.999992,
+            440.000005,
+            439.999993,
+            440.000001,
+            439.999998,
+            439.999998,
+            440.000003,
+            439.999997,
+            439.999999,
+            439.999997,
+            440.000001,
+            439.999994,
+            440.000006,
+            439.999997,
+            439.999997,
+            440.000004,
+            439.99999,
+            440.000006,
+            439.999993,
+            440.000003,
+            440.000002,
+            439.99999,
+            440.000009,
+            439.999989,
+            440.000002,
+            440.000001,
+            439.999996,
+            440.000004,
+            439.999994,
+            440.000002,
+            439.999995,
+            439.999999,
+            440.000001,
+            439.999999,
+            439.999998,
+            439.999999,
+            440.0,
+            439.999992,
+            440.000007,
+            439.999994,
+            440.000002,
+            440.000001,
+            439.999992,
+            440.000006,
+            439.999989,
+            440.000007,
+            439.999998,
+            439.999995,
+            440.000008,
+            439.999989,
+            440.000004,
+            439.999996,
+            439.999999,
+            440.000002,
+            439.999996,
+            440.000003,
+            439.999994,
+            439.999999,
+            439.999998,
+            440.000001,
+            439.999997,
+            440.000003,
+            439.999999,
+            439.999993,
+            440.000006,
+            439.999991,
+            440.000005,
+            439.999998,
+            439.999998,
+            440.000005,
+            439.999988,
+            440.000008,
+            439.999992,
+            439.999999,
+            440.000006,
+            439.999992,
+            440.000005,
+            439.999993,
+            440.000001,
+            439.999998,
+            439.999998,
+            440.000003,
+            439.999997,
+            439.999999
+          ],
+          "atol": 0.5
+        },
+        {
+          "summaryKey": "frames",
+          "value": 90,
+          "atol": 0.0
+        }
+      ]
+    },
+    "levels_lowpole_window": {
+      "tool": "levels",
+      "tier": "exact",
+      "referenceKind": "standard-cross-check",
+      "reference": "Analytic definition (samples)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "Analytic definition (samples)"
+      },
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 24000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.duration",
+          "value": 0.5,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.peak",
+          "value": 0.459716,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.rms",
+          "value": 0.323665,
+          "atol": 0.0001
+        },
+        {
+          "path": "result.peakDb",
+          "value": -6.750206,
+          "atol": 0.02
+        },
+        {
+          "path": "result.rmsDb",
+          "value": -9.798072,
+          "atol": 0.02
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "peakDb",
+          "value": -6.750206,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "rmsDb",
+          "value": -9.798072,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "duration",
+          "value": 0.5,
+          "atol": 1e-06
+        }
+      ]
+    },
+    "frameRms_lowpole_window": {
+      "tool": "frameRms",
+      "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (RMS per 10 ms frame)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (RMS per 10 ms frame)"
+      },
+      "checks": [
+        {
+          "path": "result.frames",
+          "value": 99,
+          "atol": 0.0
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        },
+        {
+          "path": "result.hopSize",
+          "value": 240,
+          "atol": 0.0
+        },
+        {
+          "path": "result.frameSize",
+          "value": 480,
+          "atol": 0.0
+        },
+        {
+          "path": "result.windowStart",
+          "value": 0.25,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.values",
+          "values": [
+            -9.776881,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676,
+            -9.861069,
+            -9.787993,
+            -9.752973,
+            -9.883223,
+            -9.708676
+          ],
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "frames",
+          "value": 99,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "frameSize",
+          "value": 480,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "hopSize",
+          "value": 240,
+          "atol": 0.0
+        },
+        {
+          "summaryKey": "minDb",
+          "value": -9.883223,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "maxDb",
+          "value": -9.708676,
+          "atol": 0.02
+        },
+        {
+          "summaryKey": "meanDb",
+          "value": -9.798045,
+          "atol": 0.02
+        },
+        {
+          "path": "result.times",
+          "exactTimes": [
+            0.255,
+            0.26,
+            0.265,
+            0.27,
+            0.275,
+            0.28,
+            0.285,
+            0.29,
+            0.295,
+            0.3,
+            0.305,
+            0.31,
+            0.315,
+            0.32,
+            0.325,
+            0.33,
+            0.335,
+            0.34,
+            0.345,
+            0.35,
+            0.355,
+            0.36,
+            0.365,
+            0.37,
+            0.375,
+            0.38,
+            0.385,
+            0.39,
+            0.395,
+            0.4,
+            0.405,
+            0.41,
+            0.415,
+            0.42,
+            0.425,
+            0.43,
+            0.435,
+            0.44,
+            0.445,
+            0.45,
+            0.455,
+            0.46,
+            0.465,
+            0.47,
+            0.475,
+            0.48,
+            0.485,
+            0.49,
+            0.495,
+            0.5,
+            0.505,
+            0.51,
+            0.515,
+            0.52,
+            0.525,
+            0.53,
+            0.535,
+            0.54,
+            0.545,
+            0.55,
+            0.555,
+            0.56,
+            0.565,
+            0.57,
+            0.575,
+            0.58,
+            0.585,
+            0.59,
+            0.595,
+            0.6,
+            0.605,
+            0.61,
+            0.615,
+            0.62,
+            0.625,
+            0.63,
+            0.635,
+            0.64,
+            0.645,
+            0.65,
+            0.655,
+            0.66,
+            0.665,
+            0.67,
+            0.675,
+            0.68,
+            0.685,
+            0.69,
+            0.695,
+            0.7,
+            0.705,
+            0.71,
+            0.715,
+            0.72,
+            0.725,
+            0.73,
+            0.735,
+            0.74,
+            0.745
+          ],
+          "atolSeconds": 0.0001
         }
       ]
     }

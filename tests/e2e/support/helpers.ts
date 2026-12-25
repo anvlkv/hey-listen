@@ -67,7 +67,13 @@ export {
 } from "./source.ts";
 
 // --- Kobalte popups (Select / Combobox / Popover) --------------------------
-export { openSelect, pickOption, openThenClosePopover, dismissPopovers } from "./popups.ts";
+export {
+  openSelect,
+  pickOption,
+  openThenClosePopover,
+  dismissPopovers,
+  closeSelectPopup,
+} from "./popups.ts";
 
 // --- IPC: mock, invoke, emit ----------------------------------------------
 export {

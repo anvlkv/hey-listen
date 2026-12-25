@@ -244,7 +244,9 @@ jobs:
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.11"
+          # Matches `requires-python = ">=3.12"` in tests/reference/pyproject.toml
+          # (the floor of phonometry in the golden group).
+          python-version: "3.12"
 
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -270,12 +272,12 @@ jobs:
             cargo build --release -p hey-listen-cli --manifest-path src-tauri/Cargo.toml
 
       - name: Sync the reference environment
-        run: uv sync --frozen --directory tests/reference
+        run: uv sync --frozen --directory tests/reference --group golden
 
       - name: Golden data is in sync
         run: |
-          uv run --directory tests/reference --frozen python -m generators.build
-          uv run --directory tests/reference --frozen python -m generators.golden
+          uv run --directory tests/reference --frozen --group golden python -m generators.build
+          uv run --directory tests/reference --frozen --group golden python -m generators.golden
           git --no-pager diff --exit-code -- tests/reference/golden tests/reference/manifest.json
 
       - name: Run the reference suite

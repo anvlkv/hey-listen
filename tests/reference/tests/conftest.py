@@ -103,18 +103,26 @@ def analyze(
         params: dict | None = None,
         options: dict | None = None,
         window: dict | None = None,
+        filter: str | None = None,
     ) -> dict:
         fixture = fixture_map[fixture_name]
         effective_params = deepcopy(params) if params is not None else _default_params()
         effective_options = options or {}
         key = json.dumps(
-            [fixture_name, tool, effective_params, effective_options, window], sort_keys=True
+            [fixture_name, tool, effective_params, effective_options, window, filter],
+            sort_keys=True,
         )
         if key in cache:
             return cache[key]
         wav = reference_root / fixture["file"]
         envelope = cli_driver.run_analysis(
-            cli_path, wav, tool, effective_params, effective_options, window=window
+            cli_path,
+            wav,
+            tool,
+            effective_params,
+            effective_options,
+            window=window,
+            filter=filter,
         )
         _validate(
             envelope,
@@ -142,6 +150,7 @@ def analyze_recording(reference_root: Path, fixture_map: dict, cli_path: Path, e
             params = entries[0]["params"]
             options = entries[0]["options"]
             window = entries[0].get("window")
+            filter = entries[0].get("filter")
             tools = [entry["tool"] for entry in entries]
             envelopes = cli_driver.run_analyses(
                 cli_path,
@@ -150,6 +159,7 @@ def analyze_recording(reference_root: Path, fixture_map: dict, cli_path: Path, e
                 params,
                 options,
                 window=window,
+                filter=filter,
             )
             for entry in entries:
                 _validate(

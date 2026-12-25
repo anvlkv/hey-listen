@@ -1,8 +1,10 @@
 //! The window gate for scalar series (M21.B), split out of [`super::super::support`]
 //! so each file stays inside the source-size budget.
 
-use super::super::support::db_or_floor;
-use super::super::{CalibratedSeriesResult, SeriesGate, SeriesResult, ToolOptions, DB_FLOOR};
+use super::super::support::{db_or_floor, frame_times};
+use super::super::{
+    CalibratedSeriesResult, Contribution, SeriesGate, SeriesResult, ToolOptions, DB_FLOOR,
+};
 use super::shared::series_extents;
 
 /// Per-frame RMS level in dBFS on an analysis grid: frame `i` covers
@@ -92,6 +94,57 @@ impl GatedSeries for CalibratedSeriesResult {
 
     fn refresh_extents(&mut self) {
         (self.min_value, self.max_value) = series_extents(&self.values);
+    }
+}
+
+/// The column axis and payload of a tool's contribution grid, for
+/// [`calibrated_series_with_contribution`].
+pub(super) struct ContributionAxis {
+    pub bins: usize,
+    pub bands: Vec<f32>,
+    pub values: Vec<f32>,
+    pub label: &'static str,
+    pub unit: Option<&'static str>,
+}
+
+/// Finish a calibrated per-frame series that carries a contribution grid: apply the window
+/// gate on the `(fft, hop)` STFT grid, measure the extents, build the frame times and
+/// assemble the result envelope.
+pub(super) fn calibrated_series_with_contribution(
+    mono: &[f32],
+    sample_rate: u32,
+    fft: usize,
+    hop: usize,
+    options: &ToolOptions,
+    mut values: Vec<Option<f32>>,
+    axis: ContributionAxis,
+) -> CalibratedSeriesResult {
+    let calibration_db_spl = options.calibration_db_spl();
+    let gate = gate_values(&mut values, mono, fft, hop, options);
+    let (min_value, max_value) = series_extents(&values);
+    let times = frame_times(values.len(), hop, sample_rate);
+    CalibratedSeriesResult {
+        sample_rate,
+        hop_size: hop,
+        // Filled in by `run_window` — the tool only sees the sliced region.
+        window_start: 0.0,
+        times: times.clone(),
+        values,
+        min_value,
+        max_value,
+        calibrated: calibration_db_spl > 0.0,
+        calibration_db_spl,
+        gate,
+        contribution: Some(Contribution {
+            frames: times.len(),
+            bins: axis.bins,
+            times,
+            bands: axis.bands,
+            values: axis.values,
+            label: axis.label.to_string(),
+            unit: axis.unit.map(str::to_string),
+        }),
+        rate_contribution: None,
     }
 }
 

@@ -208,7 +208,7 @@ pub(super) fn notes_delta(
     let only_a_starts: Vec<f32> = pairing.1.iter().map(|index| starts_a[*index]).collect();
     let only_b_starts: Vec<f32> = pairing.2.iter().map(|index| starts_b[*index]).collect();
     let matched = pairs.len();
-    let mean_abs_dt = (matched > 0).then(|| dt_total / matched as f32);
+    let mean_abs_dt = (matched > 0).then_some(dt_total / matched as f32);
     let summary = format!(
         "{matched} matched · {} only A · {} only B",
         only_a_starts.len(),

@@ -105,11 +105,11 @@ analyzer-loudnessRange-description = LRA — разброс громкости �
 analyzer-criticalBands-title = Critical bands
 analyzer-criticalBands-description = Энергия критической полосы Bark или ERB во времени (интегрирование по прямоугольным интервалам, а не с помощью аудиофильтра)
 analyzer-loudness-title = Loudness (sone/phon)
-analyzer-loudness-description = Воспринимаемая громкость — стационарная аппроксимация сонов/фонов по Муру–Гласбергу (не подтверждена стандартом ISO 532-2)
+analyzer-loudness-description = Воспринимаемая громкость — стационарные соны/фоны по Муру–Гласбергу (ISO 532-2) или Цвиккеру (ISO 532-1)
 analyzer-specificLoudness-title = Specific loudness
-analyzer-specificLoudness-description = Карта N'(z) с фиксированной громкостью для полос ERB — плотность в sones/Cam (пользовательская аппроксимация)
+analyzer-specificLoudness-description = Карта N'(z) удельной громкости для полос ERB или Bark — плотность в sones/Cam (Мур–Гласберг) или sones/Bark (Цвиккер)
 analyzer-sharpness-title = Sharpness
-analyzer-sharpness-description = Воспринимаемая резкость — пользовательская модель громкости с взвешиванием по шкале Bark в acum (не подтверждена по стандарту DIN 45692)
+analyzer-sharpness-description = Воспринимаемая резкость — DIN 45692 по шаблону удельной громкости Цвиккера (ISO 532-1) в acum
 analyzer-roughness-title = Roughness
 analyzer-roughness-description = Воспринимаемая шероховатость — пользовательская модель полосовой огибающей вблизи 70 Hz в формате asper (не прошла валидацию по стандарту ECMA-418-2)
 analyzer-fluctuationStrength-title = Fluctuation strength
@@ -238,21 +238,25 @@ option-harmonicRatio-gateDb-help = Значение 0 отключает гей�
 option-harmonicRatio-gateFloorDb-label = Уровень Gate
 option-harmonicRatio-gateFloorDb-help = Абсолютный нижний порог в dBFS для данного гейта.
 option-loudness-calibrationDbSpl-label = Калибровка
-option-loudness-calibrationDbSpl-help = Уровень звукового давления (dB SPL) синусоидального сигнала полной амплитуды; 0 = некалиброванный (относительные соны).
+option-loudness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительные соны).
+option-loudness-loudnessModel-label = Модель
+option-loudness-loudnessModel-help = Модель громкости: 0 = Moore–Glasberg (семейство ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = Калибровка
-option-specificLoudness-calibrationDbSpl-help = Уровень звукового давления (dB SPL) полномасштабной синусоиды; 0 = некалиброванный (относительные значения в sone/Cam по оси ERB).
+option-specificLoudness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительные значения в sone/Cam по оси ERB).
+option-specificLoudness-loudnessModel-label = Модель
+option-specificLoudness-loudnessModel-help = Модель громкости: 0 = Moore–Glasberg (семейство ISO 532-2), 1 = Zwicker (ISO 532-1).
 option-sharpness-calibrationDbSpl-label = Калибровка
-option-sharpness-calibrationDbSpl-help = Уровень звукового давления (dB SPL) полномасштабной синусоиды; 0 = некалиброванный (относительно акум).
+option-sharpness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительно акум).
 option-roughness-calibrationDbSpl-label = Калибровка
-option-roughness-calibrationDbSpl-help = dB SPL полномасштабной синусоиды; 0 = некалиброванное значение (относительная шкала Asperger).
+option-roughness-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванное значение (относительная шкала Asperger).
 option-fluctuationStrength-calibrationDbSpl-label = Калибровка
-option-fluctuationStrength-calibrationDbSpl-help = Уровень звукового давления (dB SPL) полномасштабной синусоиды; 0 = некалиброванный (относительное вакуумное давление).
+option-fluctuationStrength-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванный (относительное вакуумное давление).
 option-masking-calibrationDbSpl-label = Калибровка
-option-masking-calibrationDbSpl-help = dB SPL полномасштабной синусоиды; 0 = некалиброванное значение, поэтому спектр в dBFS сравнивается с пороговым значением в dB SPL.
+option-masking-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); 0 = некалиброванное значение, поэтому спектр в dBFS сравнивается с пороговым значением в dB SPL.
 option-tonality-calibrationDbSpl-label = Калибровка
-option-tonality-calibrationDbSpl-help = dB SPL полномасштабной синусоиды; из-за общего сдвига это безразмерное соотношение аннулируется, поэтому значение 0 = «не откалибровано» служит лишь для обозначения серии измерений.
+option-tonality-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); из-за общего сдвига это безразмерное соотношение аннулируется, поэтому значение 0 = «не откалибровано» служит лишь для обозначения серии измерений.
 option-spatial-calibrationDbSpl-label = Калибровка
-option-spatial-calibrationDbSpl-help = Уровень звукового давления (dB SPL) полномасштабной синусоиды; корреляция является безразмерной, а показатели mid/side остаются в единицах dBFS, поэтому при калибровке они не преобразуются в SPL.
+option-spatial-calibrationDbSpl-help = dB SPL полной цифровой шкалы (RMS; полномасштабная синусоида показывает на 3,01 dB ниже); корреляция является безразмерной, а показатели mid/side остаются в единицах dBFS, поэтому при калибровке они не преобразуются в SPL.
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = Значение 0 отключает гейтинг. При значении выше 0 кадры, уровень громкости которых значительно ниже пикового значения окна, преобразуются в промежутки.
 option-sharpness-gateFloorDb-label = Уровень Gate

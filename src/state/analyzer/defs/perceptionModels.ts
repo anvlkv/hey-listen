@@ -11,8 +11,9 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
       "Perceived sharpness — high-frequency emphasis of the specific-loudness distribution",
     about:
       "**What it shows.** Perceived sharpness per analysis frame, in acum, computed " +
-      "from the specific-loudness distribution: the distribution is weighted toward " +
-      "its high-frequency part, so a brighter sound scores higher than a dull, " +
+      "per **DIN 45692** from the ISO 532-1 Zwicker specific-loudness pattern " +
+      "`N'(z)` (sampled every 0.1 Bark): the distribution is weighted toward its " +
+      "high-frequency part, so a brighter sound scores higher than a dull, " +
       "low-frequency one at the same loudness. A 1 kHz reference tone reads about " +
       "1 acum. The panel under the chart decomposes each frame into per-band " +
       "contributions.\n\n" +
@@ -20,10 +21,10 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
       "hissy sound, which a physical brightness measure such as the spectral centroid " +
       "only approximates.\n\n" +
       "**Calibration matters.** With *Calibration* at 0 the input is **uncalibrated** " +
-      "and the values are relative. Set it to the dB SPL of a full-scale sine to read " +
-      "absolute acum, sharing the loudness model's calibration. This is a documented " +
-      "approximation of the perceived quantity, not a conformance claim for any " +
-      "standard.",
+      "and the values are relative. Set it to the RMS dB SPL of digital full scale " +
+      "(a full-scale sine reads 3.01 dB below it) to read absolute acum. Sharpness " +
+      "always uses the Zwicker model, independent of the *Loudness* tool's model " +
+      "option.",
     keywords: ["sharpness", "brightness", "acum", "perception", "high frequency"],
     section: "perception",
     view: series("sharpness (acum)", (value) => value.toFixed(2) + " acum", {
@@ -45,7 +46,8 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
         max: 140,
         step: 1,
         suffix: "dB SPL",
-        title: "dB SPL of a full-scale sine; 0 = uncalibrated.",
+        title:
+          "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
       },
       ...GATE_PARAMS,
     ],
@@ -90,7 +92,8 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
         max: 140,
         step: 1,
         suffix: "dB SPL",
-        title: "dB SPL of a full-scale sine; 0 = uncalibrated.",
+        title:
+          "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
       },
       ...GATE_PARAMS,
     ],
@@ -134,7 +137,8 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
         max: 140,
         step: 1,
         suffix: "dB SPL",
-        title: "dB SPL of a full-scale sine; 0 = uncalibrated.",
+        title:
+          "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
       },
     ],
   },
@@ -156,7 +160,8 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
       "**Model and calibration.** This is the MPEG-style codec masking model, not a " +
       "universal predictor of human detection. `Tq` is always dB SPL: with " +
       "*Calibration* at 0 the spectrum is **uncalibrated** (dBFS) and the two scales " +
-      "are mixed by construction, so set it to the dB SPL of a full-scale sine for an " +
+      "are mixed by construction, so set it to the RMS dB SPL of digital full scale " +
+      "(a full-scale sine reads 3.01 dB below it) for an " +
       "absolute reading.",
     keywords: ["masking", "audibility", "smr", "threshold", "perception", "quiet"],
     section: "perception",
@@ -171,7 +176,8 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
         max: 140,
         step: 1,
         suffix: "dB SPL",
-        title: "dB SPL of a full-scale sine; 0 = uncalibrated.",
+        title:
+          "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
       },
     ],
   },
@@ -212,7 +218,8 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
         max: 140,
         step: 1,
         suffix: "dB SPL",
-        title: "dB SPL of a full-scale sine; 0 = uncalibrated.",
+        title:
+          "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
       },
       ...GATE_PARAMS,
     ],
@@ -253,7 +260,8 @@ export const PERCEPTION_MODEL_ANALYZERS: AnalyzerDef[] = [
         max: 140,
         step: 1,
         suffix: "dB SPL",
-        title: "dB SPL of a full-scale sine; 0 = uncalibrated.",
+        title:
+          "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated.",
       },
     ],
   },

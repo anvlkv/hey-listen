@@ -1,3 +1,5 @@
+import { marked } from "marked";
+
 import { readRepoFile } from "./repo";
 
 export type RoadmapStatus = "done" | "drafted" | "planned";
@@ -6,6 +8,8 @@ export interface Milestone {
   id: string;
   title: string;
   description: string;
+  descriptionHtml: string;
+  detailsHtml: string;
   status: RoadmapStatus;
 }
 
@@ -34,9 +38,23 @@ function compact(text: string): string {
   return text.replace(/\s+/g, " ").trim();
 }
 
+function renderMarkdown(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed) return "";
+  return marked.parse(trimmed, { gfm: true, async: false });
+}
+
+function renderInline(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed) return "";
+  return marked.parseInline(trimmed, { gfm: true, async: false });
+}
+
 /**
  * Parse `docs/development/000_roadmap.md`. The file is the index of every
- * milestone; its `##` headings carry the id, title and status marker.
+ * milestone; its `##` headings carry the id, title and status marker, the next
+ * non-empty line is the one-line description, and any remaining markdown
+ * (`###` sub-milestones and links) is rendered as detail.
  */
 export function readRoadmap(): Roadmap {
   const source = readRepoFile("docs/development/000_roadmap.md");
@@ -52,7 +70,7 @@ export function readRoadmap(): Roadmap {
       continue;
     }
     if (current) current.body.push(line);
-    else intro.push(line);
+    else if (!/^#\s+/.test(line)) intro.push(line);
   }
   if (current) blocks.push(current);
 
@@ -62,10 +80,19 @@ export function readRoadmap(): Roadmap {
     const match = MILESTONE.exec(raw);
     if (!match) continue;
     const title = match[2]?.trim() ?? "";
+
+    const descriptionIndex = block.body.findIndex((line) => line.trim() !== "");
+    const description =
+      descriptionIndex >= 0 ? block.body[descriptionIndex].trim() : "";
+    const details =
+      descriptionIndex >= 0 ? block.body.slice(descriptionIndex + 1).join("\n") : "";
+
     milestones.push({
       id: match[1],
       title: title || match[1],
-      description: compact(block.body.join("\n")),
+      description,
+      descriptionHtml: renderInline(description),
+      detailsHtml: renderMarkdown(details),
       status: statusOf(block.heading),
     });
   }

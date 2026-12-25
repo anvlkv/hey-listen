@@ -5,8 +5,24 @@
  */
 import { click, count, waitForSelector } from "./dom.ts";
 
+/** Close a select listbox left open by an earlier step (a stale `.pop-item` would make
+ * `openSelect` believe the next select already opened). */
+export async function closeSelectPopup(): Promise<void> {
+  if ((await count(".pop-item")) === 0) return;
+  await browser.execute(() => {
+    document.body.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }),
+    );
+  });
+  await browser.waitUntil(async () => (await count(".pop-item")) === 0, {
+    timeout: 3_000,
+    timeoutMsg: "a stale select popup did not close on Escape",
+  });
+}
+
 /** Open a Kobalte Select/Combobox trigger, tolerating WebView click quirks. */
 export async function openSelect(trigger: string): Promise<void> {
+  await closeSelectPopup();
   await waitForSelector(trigger, `the control "${trigger}" is missing`);
   await click(trigger);
   if (await popupOpened(2_000)) return;

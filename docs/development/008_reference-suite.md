@@ -37,11 +37,12 @@ a per-analyzer tree.
 ```text
  tests/reference/
    generators/        deterministic signal writers (NumPy, seeded)
+   filters/           committed filter-graph DOT fixtures
    golden/            committed reference values + tolerances (JSON)
    harness/           run the CLI, parse the envelope, compare
    tests/             pytest: one module per tier
    schemas/           envelope.schema.json (the stable contract)
-   pyproject.toml     uv-pinned Python 3.11+, BSD/MIT/ISC deps only
+   pyproject.toml     uv-pinned Python 3.12+, reference deps + golden group
    uv.lock
 ```
 
@@ -69,36 +70,59 @@ kept where they are and referenced by path.
 | M47.C | The comparison harness (CLI driver, envelope parse, tolerance check) |
 | M47.D | CI wiring: a `pytest` gate, a `maid` alias, golden regeneration + diff |
 
-The reference libraries are `numpy`/`scipy` (BSD), `librosa` (ISC), `pyloudnorm` (MIT),
-`soundfile` (BSD) and `jsonschema` (MIT). No GPL/LGPL dependency (Essentia, aubio) is
-needed: the tier-3 perceptual models have no validated reference anywhere, so there is
-nothing for those to license.
+The reference suite requires **Python >=3.12** (the floor of `phonometry`) and
+NumPy 2 / SciPy 1.14 — the versions the libraries below build against.
+`numba` is capped below 0.62 so `uv` resolves llvmlite 0.44, the last release with a
+macOS x86_64 wheel for the Intel reference machine.
+
+Licences, recorded per library rather than restated as a policy: `numpy`/`scipy` (BSD),
+`librosa` (ISC), `pyloudnorm` (MIT), `soundfile` (BSD), `jsonschema` (MIT), and for the
+**golden-generation dependency group** (M50.D) `phonometry` (MIT **AND**
+LicenseRef-EASA-ANP — phonometry 4.1.0 declares `MIT AND LicenseRef-EASA-ANP` and ships
+the EASA notice beside LICENSE), `MoSQITo` (Apache-2.0), and `matplotlib` (Matplotlib
+licence; pinned because MoSQITo 1.2.1 imports matplotlib unconditionally in its
+`roughness_ecma` module although it does not declare it as a dependency). The design
+note therefore no longer claims a BSD/MIT/ISC-only dependency set. No GPL/LGPL dependency
+(Essentia, aubio) is needed. The golden group pins `phonometry==4.1.0`,
+`mosqito==1.2.1`, and `matplotlib==3.10.7`; the normal pytest run still compares against
+the committed golden JSON.
 
 ## Analyzer tiers
 
 Every analyzer in `AnalyzerId` is assigned exactly one tier. The assignment lives in a
-single Python module (`tests/reference/harness/tiers.py`) as two explicit sets — **exact** and
-**cross-check** — with everything else defaulting to **sanity**; a test reads the live
-inventory (`hey-listen-cli analyzers`) and fails unless every id is covered by exactly one
-tier, so a new tool that no one tiered is caught rather than silently left untested.
+single Python module (`tests/reference/harness/tiers.py`) as three disjoint explicit sets
+— **exact**, **cross-check** and **benchmark** — with everything else defaulting to
+**sanity**; a test reads the live inventory (`hey-listen-cli analyzers`) and fails unless
+every id is covered by exactly one tier, so a new tool that no one tiered is caught
+rather than silently left untested.
 
 - **Exact** (analytic; assert equality within a small numeric epsilon):
   `waveform`, `levels` (peak/rms from the samples), `spectrum` (peak bin, the DC bin's
   0 dBFS), `zeroCrossingRate` (an exact count), `spatial` (mid/side/correlation are
   computable from `(L,R)` directly).
-- **Cross-check** (same params into `librosa`/`pyloudnorm`; tolerant comparison):
+- **Cross-check** (same params into `librosa`/`pyloudnorm`/NumPy; tolerant comparison):
   the spectral series (`frameRms`, `spectralCentroid`/`flux`/`rolloff`/`flatness`/
   `bandwidth`/`entropy`/`crest`), the matrices (`melSpectrogram`, `mfcc`, `chromagram`,
   `spectralContrast`), the pitch detectors (`pitchPyin`/`pitchYin`/`pitchAutocorr`), the
-  rhythm tools (`tempo`, `onsets`, `downbeats`), and the loudness tools
-  (`loudnessIntegrated`/`momentary`/`range`).
+  rhythm tools (`tempo`, `onsets`, `downbeats`), the loudness tools
+  (`loudnessIntegrated`/`momentary`/`range`), and (M50.D) `criticalBands` (independent
+  NumPy Parseval STFT band-power integration on standard Bark/ERB scales).
+- **Benchmark** (third-party perceptual models; `referenceKind` =
+  `"model-benchmark"` in the golden entry): `loudness`, `specificLoudness`, `sharpness`,
+  `roughness`, `fluctuationStrength`, `tonality`, `masking`. `loudness` names its selected
+  model (Moore–Glasberg / ISO 532-2 family approximation, or the stationary Zwicker /
+  ISO 532-1 model via the `loudnessModel` option) and `sharpness` claims DIN 45692
+  conformance on the Zwicker pattern (M50.H); the remaining custom models'
+  `about()` texts still disclaim conformance (ECMA-418-2/Osses/MPEG-style), so the golden
+  compares their numbers against phonometry/MoSQITo/independent models with a predeclared
+  tolerance and records divergence as a structured finding — never relabels a custom model
+  as conformant because a library exists. `tests/test_benchmark.py` mirrors
+  `test_cross_check.py` and xfails `KNOWN_FINDINGS` keys; `tests/test_perception.py`
+  carries the pure-tone/band-sum/calibration/ordering invariants.
 - **Sanity** (custom models; assert invariants, never a number): `harmonicRatio`,
-  `modulation`, `noteMetrics`, `criticalBands`, `loudness`, `specificLoudness`,
-  `sharpness`, `roughness`, `fluctuationStrength`, `masking`, `tonality`. These are the
-  tools whose `about()` text explicitly labels them "not validated" — inventing a
-  reference for them would contradict the product's own honesty. Their tests assert
-  finiteness, ordering (e.g. a high-frequency tone scores sharper than a low one), and
-  that a pure tone vs. noise moves the value in the documented direction.
+  `modulation`, `noteMetrics`, `rawSamples`. These are the tools whose `about()` text
+  explicitly labels them "not validated"; their tests assert finiteness, ordering, and
+  direction in the documented sense.
 
 ## M47.A — Fixture generation
 
@@ -106,11 +130,12 @@ tier, so a new tool that no one tiered is caught rather than silently left untes
 file's exact creation parameters (sample rate, duration, channels, frequencies, amplitudes,
 seed). Signals, one generator each: pure sine, linear/log chirp, seeded white and
 band-limited noise, AM and FM tones (known modulation rate/depth), a harmonic mixture (known
-partial amplitudes), a click/impulse train, a 4/4 click track (known BPM), and in-phase /
-out-of-phase stereo pairs. Every noise generator takes an explicit seed; nothing is
-hand-made.
+partial amplitudes), a click/impulse train, a 4/4 click track (known BPM), in-phase /
+out-of-phase stereo pairs, and (M50.B) single-sample impulses and hard-gated AM bursts.
+Every noise generator takes an explicit seed; nothing is hand-made or randomised.
 
-The manifest is the **one place** that ties `(fixture, analyzer, params)` to its expectation,
+The manifest is the **one place** that ties `(fixture, analyzer, params, options, window,
+filter)` to its expectation,
 so a reviewer can see what each number is supposed to be and why. It also records the shared
 params the CLI must be told to use (`fftSize`, `hop`, `windowFn`, `channel`), because
 matching Hey Listen's defaults is part of correctness — the harness never assumes a window
@@ -126,7 +151,8 @@ plus tolerance where a full matrix is too large); event results store the expect
 a hop-length jitter allowance. The alignment metadata the comparison needs — sample rate,
 hop, frame time origin — is already carried by the `AnalysisResult` shapes themselves
 (`sampleRate`, `hopSize`, `times`, `windowStart`), so the harness aligns by reading the
-result, not by re-deriving a frame grid.
+result, not by re-deriving a frame grid. Since M50.A the golden checks also assert
+`windowStart`, `sampleRate`, `hopSize`/`frameSize` and exact time arrays directly by path.
 
 ## M47.C — Comparison harness
 
@@ -139,15 +165,243 @@ the expected vs. actual value, and the tolerance, and the milestone's rule is th
 disagreement is first checked for a *parameter* mismatch (window/hop/normalisation) before it
 is ever called a bug — we do not change engine numerics to make a test green.
 
+## Windowed analyses, conditioning and extended checks (M50.A)
+
+A manifest analysis may carry an optional source-seconds `window` (`{start, end}`) and an
+optional `filter` (a committed DOT graph path under `tests/reference/`, or an inline DOT
+string), and an explicit `id`. `id` defaults to the tool so existing golden keys do not
+move; an explicit id lets one fixture carry several window/resample/filter variants of
+one tool (`levels_window`, `frameRms_window`, `levels_gain_half`). `manifest.py` and
+`test_manifest.py` require unique ids per fixture, validate the window shape, and check
+that a non-DOT filter points at a committed file.
+
+**Independent window slice.** `generators/ref/common.py::Context` slices the fixture with
+the half-open source interval rule: include samples whose timestamps satisfy
+`start <= n / sr < end`, i.e. `first = ceil(start * sr)`, `last = ceil(end * sr)`, then
+`raw = raw[first:last]`. That is deliberately *not* the engine's
+`floor(start * sr)..ceil(end * sr)` rule: an unaligned window with a pulse at the
+boundary exposes a wrong inclusion rule as a finding. The context exposes the sliced
+`raw`, `mono`, `selected_mono()`, `start_sample`, `start_time = first / sr` and
+`full_frames`. Reference results keep **absolute source seconds**: a reference that
+computes frame/event times relative to the slice origin adds `ctx.start_time` (for
+example `frameRms`, `spectrogram` `peakTime`, and the rhythm event times).
+`windowStart` must equal the first-sample source time, `ceil(start * sr) / sr`, and is
+asserted wherever the result type carries it.
+
+**Conditioning.** The declared product order is **slice → channel selection/filter →
+resample**: the window is sliced first, then the filter graph reads the source channels
+its `input` nodes name (their `Ch` param, `-1` downmixes), and finally the result is
+resampled. With no filter, the analysis `channel` param selects a source channel (out of
+range falls back to the downmix). A filter graph is modelled independently in NumPy/SciPy
+by `generators/ref/conditioning.py` — `gain` scales, `lowpole` is the standard one-pole
+low-pass `y[n] = (1-a)x[n] + a y[n-1]`, `a = exp(-2π f/sr)` from zero state, `output`
+nodes map channels and an analysis `channel` picks an output (or averages every output
+for `None` / an out-of-range pick) — never by calling the Rust engine. An unknown graph
+node fails loudly rather than being guessed. The harness passes `--filter
+<path-or-string>` to the CLI; the CLI echoes the window and shared params but not the
+filter, so envelope validation stays on the echoed params/options/window.
+
+**Comparison check kinds** (`harness/compare.py`):
+
+- `exactTimes`: a time array with zero tolerance by default (optional `atolSeconds`),
+  distinct from `times` + `jitterHops`; a mismatch reports expected, actual and tolerance.
+- `matchesPath`: asserts one result array equals another path in the same envelope after
+  a known `rebase` offset; `assert_cross_match` / `cross_match_failures` do the same
+  across two envelopes for M50.B shift-invariance tests.
+- `windowStart`, `sampleRate`, `hopSize` and `frameSize` are ordinary path/value checks
+  (`ck`); `window_start_check`, `grid_checks` and `exact_times` in `ref/common.py` are the
+  convenience constructors, and the new windowed/filtered goldens carry them.
+
+The deterministic-generator test sweeps every generated fixture (seeded and
+formulaic), not only `noise_white`.
+
+## Known-pulse and time-grid suite (M50.B)
+
+Deterministic single-sample impulse fixtures make the source event time unambiguous:
+`pulse_at_zero` (sample 0), `pulse_interior` (sample 24000), `pulse_offgrid` (sample
+24037), `pulse_pre_window` (sample 5925, one sample before the independent
+`ceil(0.12345 * 48000) = 5926` window start), `pulse_pair_48000` (two impulses for shift
+invariance), and stereo impulse variants (`pulse_stereo`, `pulse_stereo_shifted`,
+`pulse_stereo_left`). `pulse_am_70hz` and `pulse_am_4hz` are 1 kHz carriers amplitude-
+modulated at 70 Hz / 4 Hz inside a `0.5–1.5 s` burst of a 2 s fixture, for perception
+time alignment and warm-up. Every fixture records its impulse sample indices, amplitude,
+burst start/end, carrier/modulation rate and depth in `manifest.json`, so independent
+expectations derive from `parameters` alone. Pure impulses are deliberately not given
+`spectrum`/`spectrogram` golden analyses (a single-sample impulse has a flat, tied
+deque of bins); the burst fixtures carry those analyses and the time-grid tests inspect
+impulse peak frames directly.
+
+Manifest analyses now cover aligned `[0.125, 0.875]`, unaligned `[0.12345, 0.87345]`,
+near-start/near-end and middle windows, hop/FFT variants, and `resampleTo` variants at
+24000/44100/22050 Hz. `generators/ref/timegrid.py` is the shared independent helper:
+the half-open `ceil(start * sr)` slice rule, `windowStart`, and
+`scipy.signal.resample_poly` as the declared reference resampler. `Context` applies that
+reference resampler after window slicing when an analysis requests `resampleTo`; the
+engine's `resample_poly` matches it, and any disagreement is a finding, never a tolerance change.
+
+`tests/test_time_grid*.py` implements the checks from the fixture parameters and the
+documented conventions (times in source seconds, start-based frame starts, frame-centre
+`frameRms`, Hann peak frame for STFT tools):
+
+- **Timestamp localisation and support semantics** (`test_time_grid.py`): peak frame /
+  support contains the impulse; `frameRms` centres, STFT frame counts and `windowStart`.
+- **Shift, hop/FFT invariance and cross-tool consistency** (`test_time_grid_shift.py`):
+  the two impulse copies in `pulse_pair_48000` agree after rebasing by `0.5 s`; edge
+  pulses stay localised; hop/FFT changes keep the Hann peak frame and support centre
+  stable; physical tools, rhythm events and the three pitch trackers agree with the
+  pulse within their declared frame/hop resolution.
+- **Perception time alignment and warm-up** (`test_time_grid_perception.py`): roughness/
+  fluctuation values must concentrate inside the burst support and not change settling
+  at a non-zero window start; loudness/sharpness/tonality raise values in frames whose
+  support overlaps the burst; masking and modulation see the burst at the right support.
+- **Resampling** (`test_time_grid_resample.py`): `rawSamples` on pulse/burst fixtures at
+  the target rates; pulse time preservation within one source sample independent of
+  window start; length/passband amplitude/out-of-band rejection against
+  `scipy.signal.resample_poly`.
+- **Coverage** (`test_time_grid_coverage.py`): a handler for every id in the live
+  `AnalyzerId` inventory, failing if a new analyzer has no known-pulse/burst case.
+
+Discrepancies found by these checks are recorded in `FINDINGS.md` (F-2 unaligned window
+slice/`windowStart` — resolved in M50.G.B, F-3 resampler vs `resample_poly` — resolved in
+M50.G.C, F-4 pitch voicing/timestamp convention — resolved in M50.G.D, F-6 modulation
+values outside the AM burst and F-7 modulation warm-up at a non-zero window start —
+resolved in M50.G.E, F-5 spectral contrast on the AM burst — resolved in M50.G.F)
+and the remaining ones kept as `xfail` in both the golden and time-grid tests. The
+sharpness (`F-10`) and steady loudness (`F-9`) findings were retired in M50.H by the
+stationary ISO 532-1 Zwicker model and the model-aware reference selection: see the
+Perception benchmark suite below. The Zwicker filterbank edge-frame residual (`F-15`)
+raised while retiring `F-10` was fixed in M50.H.B3 (silent-frame gate and settled-frame
+sharpness reference).
+
+## Conditioning, channel selection and spatial exception (M50.C)
+
+Committed filter-graph fixtures cover the documented node models: `filters/gain_half.dot`
+(gain 0.5, −6.0206 dB), `filters/lowpole_1k.dot` (one-pole low-pass at 1 kHz),
+`filters/stereo_split.dot` (inputs selecting L, R and the downmix into three output
+channels), and `filters/lowpole_left.dot` (channel 0 through the one-pole filter).
+Deterministic stereo fixtures add per-channel content (`stereo_tones`: L 440 Hz / R
+660 Hz), unequal gain (`stereo_unequal`, `pulse_stereo_unequal`), anti-phase
+(`stereo_antiphase`, `pulse_stereo_antiphase`) and one-sided/shifted impulse pairs.
+Manifest analyses exercise filtered `levels`, `waveform`, `frameRms`, `spectrum` and
+`spectralCentroid`, windowed filtered runs, `channel=0/1` and out-of-range/downmix
+fallbacks, multi-output output selection/averaging, and filtered/windowed `spatial`.
+
+`tests/test_conditioning.py` asserts the analytic gain change, the one-pole impulse and
+magnitude responses, slice-then-filter order, filter-then-resample order (against the
+declared SciPy resampler; the engine shares the same `pcm::resample_poly`), and
+unchanged time grids. `tests/test_channel_selection.py` compares `channel=0`, `channel=1`,
+`channel=None` and out-of-range picks against independent NumPy references and verifies
+the documented fallback: the default channel is the downmix, not channel 0, and an
+out-of-range channel behaves like the downmix. `tests/test_spatial_exception.py` verifies
+that `spatial` reads L/R before channel selection (changing `channel` does not change the
+result), checks mid/side/correlation against exact NumPy references on every stereo
+fixture, compares its duplicated per-channel filter/resample path with the normal
+conditioning path on dual-mono signals, checks frame times and the known L/R delay at
+zero/non-zero windows and target rates, and asserts mono rejection in the CLI path. No
+new engine discrepancies were found (F-2 was resolved in M50.G.B, F-3 in M50.G.C, F-4 in
+M50.G.D, F-6 and F-7 in M50.G.E, F-5 in M50.G.F).
+
+## Perception benchmark suite (M50.D)
+
+Dependencies and provenance. `phonometry==4.1.0`, `mosqito==1.2.1` and
+`matplotlib==3.10.7` live in the `golden` dependency group (normal `pytest` never
+imports them; the CI golden-regeneration job syncs `--group golden`). Every golden
+entry carries `referenceKind` (`standard-cross-check`, `model-benchmark` or
+`regression-snapshot`), `reference` (the manifest's `REFERENCE_SOURCE` string) and
+`referenceSource` (`library`, `version`, `function`), emitted from
+`generators/provenance.py`; no third-party WAVs are vendored — the libraries run on our
+own deterministic fixtures. `phonometry` declares `MIT AND LicenseRef-EASA-ANP`,
+MoSQITo Apache-2.0, matplotlib its own licence, and `tests/reference/README.md` records
+the same set.
+
+Reference mapping. `criticalBands` uses independent NumPy Parseval power integrated over
+Zwicker Bark / Moore-Glasberg ERB edges (the documented partition with the 24/40 cap)
+plus containing-band and band-sum invariants. `loudness` is model-aware (M50.H): the
+analysis's `loudnessModel` option selects the expectation — MG mode (0, default)
+compares every summary against phonometry Moore–Glasberg (`loudness_moore_glasberg`, ISO
+532-2), Zwicker mode (1) compares `meanSone`/`maxSone`/`n5Phon` against phonometry
+`loudness_zwicker` (ISO 532-1) and steady `n5Sone` against MoSQITo `loudness_zwst` — and
+`result.standard` checks the declared standard (`ISO 532-2` / `ISO 532-1`).
+`specificLoudness` integrates phonometry MG `specific` (sone/Cam) over the ERB bands;
+`sharpness` compares phonometry `sharpness_din` (DIN 45692 on the ISO 532-1 Zwicker
+pattern) and MoSQITo `sharpness_din_st`; `roughness` compares phonometry
+`roughness_ecma` (ECMA-418-2) and MoSQITo `roughness_dw` (Daniel–Weber);
+`fluctuationStrength` compares phonometry `fluctuation_strength_ecma` and its Osses
+`fluctuation_strength` (MoSQITo 1.2.1 ships no fluctuation-strength model); `tonality`
+uses an independent MPEG-style tonal-power share plus phonometry tone
+prominence/`tonality_ecma` and MoSQITo `tnr_ecma_st`/`pr_ecma_st` for the tonal-vs-noise
+classification; `masking` compares the phonometry ISO 226 threshold-in-quiet contour and
+an independent NumPy ISO/IEC 11172-3-style tonal/residual masking model.
+
+Calibration and fixtures. `generators/perception_fixtures.py` starts with the deliberate
+calibration pair `perception_cal_documented` (calibration set as the documented "dB SPL
+of a full-scale sine") and `perception_cal_rms` (calibration set under the standard RMS
+reading, digital RMS 1.0 = calibration), both 1 kHz amp 0.5 at nominal 60 dB SPL. The
+physical reference uses standard RMS dB SPL (`standard_pa` multiplies by
+`20e-6 * 10^(cal/20)`), never the engine's `20 log10(amplitude) + calibration`. Fixtures
+add 250/500/4/8 kHz tones at equal level, AM tones at 70 Hz (depth 1.0/0.5), 30 Hz, 4 Hz
+and 8 Hz, a 1 kHz+1.2 kHz two-tone masking pair, white and band-limited noise, a harmonic
+mixture, and a tone burst with silence before/after; zero and non-zero windows
+(`0.25–0.75`, `0.5–1.5`, `0.25–1.75`) exercise rebasing. Zwicker-mode analyses
+(`loudness_zwicker`, `options: { loudnessModel: 1.0 }`) are added to `perception_cal_rms`,
+the four `perception_tone_*` fixtures and `perception_harmonic` so the option is
+exercised in the benchmark suite. Every fixture records its `calibrationDbSpl`, target
+RMS level and signal parameters in `manifest.json`.
+
+Findings. `FINDINGS.md` resolves the perception calibration convention (F-8). The
+engine's calibrated perception paths use the standard RMS convention (digital RMS 1.0 =
+`calibrationDbSpl`, a full-scale sine reads 3.01 dB below it): `loudness`/`specificLoudness`
+read the Parseval-normalized power STFT, `masking` averages its Parseval power spectrum and
+keeps sub-floor leakage, so the 3.01 dB calibration and 1.76 dB Hann amplitude-vs-power
+offsets are gone. Masking's spectrum normalization and masker model (F-13) resolved with
+that fix and the ±2-bin main-lobe prominence (F-14, M50.G.B). `specificLoudness`
+reports the per-ear specific-loudness pattern before binaural inhibition (M50.G.G,
+matching phonometry MG), so the two calibration fixtures now match. M50.H resolved F-9
+and F-10: the stationary ISO 532-1 Zwicker model (Annex A filterbank) and the
+`loudnessModel` option let each declared model be compared against its own reference,
+and `sharpness` now computes DIN 45692 on the Zwicker `N'(z)` pattern with the derived
+`k = 0.10793808092894165` (the old MG-pattern values 0.2961/0.5590/2.4783/5.8893 gave
+way to 0.3696/0.6314/2.820/6.477 acum; no golden expected value or tolerance was
+changed). M50.G.H resolved F-11 and F-12: the modulation filter in
+`psychoacoustics/modulation` is a single broad band-pass (`Q = 1.25` for roughness,
+`Q = 0.6` for fluctuation strength; `ROUGHNESS_SCALE = 2.382`,
+`FLUCTUATION_SCALE = 0.83`) instead of two cascaded `Q = 2.0`/`Q = 1.0` biquads, which
+brings the 30/70 Hz depth ratio to ≈ 0.47 (ECMA-418-2 `G(f)`: ≈ 0.45), keeps 8 Hz at
+≈ 0.66 of 4 Hz (ECMA/Osses: ≈ 0.80) and the 1 kHz / 60 dB SPL / 100 % AM references at
+≈ 1 asper / ≈ 0.7–1 vacil. Every remaining mismatch stays xfailed with the independent
+expected value; no tolerance was tuned from engine output. No finding is open after
+M50.H: `F-15` (the Zwicker filterbank's causal onset/ringing on two sharpness edge
+frames) was fixed in M50.H.B3 by gating digitally silent frames to zero loudness and
+comparing the stationary sharpness references against the settled (`max`) frame.
+
+## E2E correctness mirror (M50.E)
+
+`tests/e2e/specs/e-correctness.spec.ts` applies the same committed golden expectations and
+manifest fixtures to the desktop UI, so frontend corruption of a request, readout or time
+axis fails loudly. `tests/e2e/support/correctness.ts` and `tests/e2e/support/goldenChecks.ts` evaluate
+golden checks against UI-visible values; `tests/e2e/support/golden.ts` and
+`tests/e2e/support/fixtures.ts` read `tests/reference/manifest.json` and the committed golden
+JSON rather than restating parameters or constants. The spec asserts the captured
+`run_analysis` request (window, shared params, options, filter revision), compares readout
+cards and series-chart positions against golden, checks timeline consistency (displayed
+window and known-pulse absolute time agree with the request and result), covers
+conditioning, resampling, the spatial channel exemption and perception calibration, and
+includes negative controls proving a broken golden or shifted request fails. The suite is
+run by the CI E2E job; the milestone's local validation covered its typecheck and static
+gates only.
+
 ## M47.D — CI wiring
 
 - A `tests/reference/` Python environment pinned with `uv` (`pyproject.toml` + `uv.lock`); CI
-  installs it with `uv` under `actions/setup-python`.
+  installs it with `uv` under `actions/setup-python` on Python 3.12 (the `requires-python`
+  floor of `pyproject.toml`).
 - A new `pytest` job in `ci.yml`, gated on `code` like the `rust` job, running the
   harness against a release-built `hey-listen-cli`.
 - A `maid:reference` alias (and a `reference` script) so the suite runs locally with the
   same command; regeneration (`tests/reference/generators` + golden) is checked in CI with
-  `git diff --exit-code` on `tests/reference/golden/`, exactly like `src/bindings/`.
+  `git diff --exit-code` on `tests/reference/golden/`, exactly like `src/bindings/`. The
+  golden-regeneration steps sync and run with `--group golden`; the normal `pytest` step
+  uses only the base/dev dependencies and never imports phonometry or MoSQITo.
 
 ## User-supplied recordings
 
@@ -164,8 +418,10 @@ The published landing exposes this suite as an **Accuracy** page: a table built 
 `npm run build:landing` from `src-tauri/src/audio/analyzers/id.rs` (the live analyzer ids),
 `harness/tiers.py` (the tier sets), `manifest.json` (the fixtures and the `references`
 labels `generators/spec.py` emits, naming what each tiered analyzer is checked against)
-and `golden/*.json` (check counts), with `FINDINGS.md` for known discrepancies. Nothing is
-restated by hand, so the page tracks the committed suite and the release version.
+and `golden/*.json` (check counts), with the open findings parsed from `FINDINGS.md`
+(`## Resolved` is excluded) and attached to each named analyzer. Nothing is restated by
+hand, so the page tracks the committed suite and the release version; the `benchmark` tier
+is shown as a model benchmark, never as conformance.
 
 ## Validation
 

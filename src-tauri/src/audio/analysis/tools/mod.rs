@@ -15,18 +15,21 @@ mod modulation_notes;
 mod note_quality;
 mod notes;
 mod pitch_track;
+mod pitch_tracks;
 mod roughness;
 mod shared;
 mod sharpness;
 pub(crate) mod spatial;
+mod spectral_contrast;
 mod spectrum;
 mod time;
 mod tonality;
 
 pub use dispatch::run_with;
-pub use features::{chromagram, mel_spectrogram, mfcc, spectral_contrast};
+pub use features::{chromagram, mel_spectrogram, mfcc};
 pub use modulation::modulation;
 pub use notes::note_metrics;
+pub use spectral_contrast::spectral_contrast;
 pub use spectrum::{spectrogram, spectrum};
 pub use time::{frame_rms_envelope, levels, waveform};
 

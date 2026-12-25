@@ -4,6 +4,13 @@
     "spectralCentroid": {
       "tool": "spectralCentroid",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (magnitude-weighted centroid)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (magnitude-weighted centroid)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -111,6 +118,13 @@
     "spectralRolloff": {
       "tool": "spectralRolloff",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (cumulative-energy rolloff)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (cumulative-energy rolloff)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -218,6 +232,13 @@
     "spectralFlatness": {
       "tool": "spectralFlatness",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (geometric/arithmetic mean)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (geometric/arithmetic mean)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -325,6 +346,13 @@
     "spectralBandwidth": {
       "tool": "spectralBandwidth",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (power-weighted std dev)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (power-weighted std dev)"
+      },
       "checks": [
         {
           "path": "result.values",
@@ -432,6 +460,13 @@
     "spectralContrast": {
       "tool": "spectralContrast",
       "tier": "cross-check",
+      "referenceKind": "standard-cross-check",
+      "reference": "NumPy (band peak/valley contrast)",
+      "referenceSource": {
+        "library": "NumPy/SciPy",
+        "version": "numpy 2.2.6; scipy 1.18.1",
+        "function": "NumPy (band peak/valley contrast)"
+      },
       "checks": [
         {
           "path": "result.frames",

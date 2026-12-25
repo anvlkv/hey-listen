@@ -105,11 +105,11 @@ analyzer-loudnessRange-description = LRA — loudness spread in LU
 analyzer-criticalBands-title = Critical bands
 analyzer-criticalBands-description = Bark or ERB critical-band energy over time (rectangular bin integration, not an auditory filterbank)
 analyzer-loudness-title = Loudness (sone/phon)
-analyzer-loudness-description = Perceived loudness — Moore–Glasberg stationary sone/phon approximation (not validated ISO 532-2)
+analyzer-loudness-description = Perceived loudness — Moore–Glasberg (ISO 532-2 family) or Zwicker (ISO 532-1) stationary sones over time
 analyzer-specificLoudness-title = Specific loudness
-analyzer-specificLoudness-description = N'(z) specific-loudness map over ERB bands — sone/Cam density (custom approximation)
+analyzer-specificLoudness-description = N'(z) specific-loudness map over ERB or Bark bands — sone/Cam (Moore–Glasberg) or sone/Bark (Zwicker)
 analyzer-sharpness-title = Sharpness
-analyzer-sharpness-description = Perceived sharpness — custom Bark-weighted loudness model in acum (not DIN 45692 validated)
+analyzer-sharpness-description = Perceived sharpness — DIN 45692 on the ISO 532-1 Zwicker specific-loudness pattern (acum)
 analyzer-roughness-title = Roughness
 analyzer-roughness-description = Perceived roughness — custom band-envelope model near 70 Hz in asper (not ECMA-418-2 validated)
 analyzer-fluctuationStrength-title = Fluctuation strength
@@ -238,21 +238,25 @@ option-harmonicRatio-gateDb-help = 0 disables gating. Above 0, frames quieter th
 option-harmonicRatio-gateFloorDb-label = Gate floor
 option-harmonicRatio-gateFloorDb-help = Absolute dBFS floor for that gate.
 option-loudness-calibrationDbSpl-label = Calibration
-option-loudness-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated (relative sones).
+option-loudness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative sones).
+option-loudness-loudnessModel-label = Model
+option-loudness-loudnessModel-help = Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = Calibration
-option-specificLoudness-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated (relative sone/Cam on the ERB axis).
+option-specificLoudness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative sone/Cam on the ERB axis).
+option-specificLoudness-loudnessModel-label = Model
+option-specificLoudness-loudnessModel-help = Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).
 option-sharpness-calibrationDbSpl-label = Calibration
-option-sharpness-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated (relative acum).
+option-sharpness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative acum).
 option-roughness-calibrationDbSpl-label = Calibration
-option-roughness-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated (relative asper).
+option-roughness-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative asper).
 option-fluctuationStrength-calibrationDbSpl-label = Calibration
-option-fluctuationStrength-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated (relative vacil).
+option-fluctuationStrength-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated (relative vacil).
 option-masking-calibrationDbSpl-label = Calibration
-option-masking-calibrationDbSpl-help = dB SPL of a full-scale sine; 0 = uncalibrated, so the dBFS spectrum is compared with a dB SPL threshold.
+option-masking-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); 0 = uncalibrated, so the dBFS spectrum is compared with a dB SPL threshold.
 option-tonality-calibrationDbSpl-label = Calibration
-option-tonality-calibrationDbSpl-help = dB SPL of a full-scale sine; a common shift cancels from this dimensionless ratio, so 0 = uncalibrated only labels the run.
+option-tonality-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); a common shift cancels from this dimensionless ratio, so 0 = uncalibrated only labels the run.
 option-spatial-calibrationDbSpl-label = Calibration
-option-spatial-calibrationDbSpl-help = dB SPL of a full-scale sine; correlation is dimensionless and mid/side stay dBFS, so calibration does not make them SPL.
+option-spatial-calibrationDbSpl-help = dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); correlation is dimensionless and mid/side stay dBFS, so calibration does not make them SPL.
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = 0 disables gating. Above 0, frames quieter than this far below the window peak become gaps.
 option-sharpness-gateFloorDb-label = Gate floor

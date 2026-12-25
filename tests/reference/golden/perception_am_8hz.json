@@ -1,0 +1,39 @@
+{
+  "fixture": "perception_am_8hz",
+  "analyses": {
+    "fluctuationStrength": {
+      "tool": "fluctuationStrength",
+      "tier": "benchmark",
+      "referenceKind": "model-benchmark",
+      "reference": "phonometry 4.1.0 fluctuation_strength_ecma / Osses fluctuation_strength",
+      "referenceSource": {
+        "library": "phonometry",
+        "version": "phonometry 4.1.0",
+        "function": "phonometry.psychoacoustics.quality.fluctuation_strength_ecma; phonometry.psychoacoustics.quality.fluctuation_strength (Osses)"
+      },
+      "checks": [
+        {
+          "summaryKey": "max",
+          "value": 0.787753,
+          "atol": 0.15,
+          "rtol": 0.4
+        },
+        {
+          "path": "result.calibrated",
+          "value": 1,
+          "atol": 0.0
+        },
+        {
+          "path": "result.calibrationDbSpl",
+          "value": 67.269989,
+          "atol": 1e-06
+        },
+        {
+          "path": "result.sampleRate",
+          "value": 48000,
+          "atol": 0.0
+        }
+      ]
+    }
+  }
+}

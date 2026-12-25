@@ -64,8 +64,10 @@ export default function ToolParamsForm(props: { id: AnalyzerId }) {
               }
             >
               <Match when={field.kind === "select"}>
+                {/* A `div`, not a `label`: a `<label>` wrapping the Kobalte trigger re-activates
+                    it on every click, opening then immediately closing the listbox. */}
                 <Tooltip label={helpOf(field)}>
-                  <label class="params-field" data-testid={`toolparam.${props.id}.${field.key}`}>
+                  <div class="params-field" data-testid={`toolparam.${props.id}.${field.key}`}>
                     <span class="params-label">{labelOf(field)}</span>
                     <SelectField
                       options={optionsOf(field)}
@@ -73,7 +75,7 @@ export default function ToolParamsForm(props: { id: AnalyzerId }) {
                       onChange={(value) => setToolOption(props.id, field.key, value)}
                       label={labelOf(field)}
                     />
-                  </label>
+                  </div>
                 </Tooltip>
               </Match>
               <Match when={field.kind === "toggle"}>

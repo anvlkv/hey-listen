@@ -13,16 +13,31 @@ import argparse
 import json
 from pathlib import Path
 
+from .provenance import provenance_for
 from .ref import build_checks
+from .spec import REFERENCE_SOURCE
 
 ROOT = Path(__file__).resolve().parents[1]
-TIERED = {"exact", "cross-check"}
+TIERED = {"exact", "cross-check", "benchmark"}
+
+
+def _entry(fixture_name: str, entry: dict, checks: list[dict]) -> dict:
+    provenance = provenance_for(
+        entry["tool"], entry["tier"], REFERENCE_SOURCE.get(entry["tool"])
+    )
+    return {"tool": entry["tool"], "tier": entry["tier"], **provenance, "checks": checks}
 
 
 def _rounded(value):
-    """Keep committed golden values stable across platforms (6 decimal places)."""
+    """Keep committed golden values stable across platforms (6 decimal places).
+
+    Signed zero is canonicalised to `0.0`: a reference computation can legitimately
+    return `-0.0` on one platform's floating-point library and `0.0` on another, and
+    the two are numerically equal but serialize differently in the JSON golden.
+    """
     if isinstance(value, float):
-        return round(value, 6)
+        rounded = round(value, 6)
+        return 0.0 if rounded == 0.0 else rounded
     if isinstance(value, list):
         return [_rounded(item) for item in value]
     if isinstance(value, dict):
@@ -71,23 +86,17 @@ def golden_for(fixture: dict, root: Path, cli=None) -> dict | None:
             analyses[0]["params"],
             analyses[0]["options"],
             window=analyses[0].get("window"),
+            filter=analyses[0].get("filter"),
         )
         for entry in analyses:
-            entries[entry["id"]] = {
-                "tool": entry["tool"],
-                "tier": entry["tier"],
-                "checks": _snapshot_checks(fixture["name"], entry, envelopes[entry["tool"]]),
-            }
+            checks = _snapshot_checks(fixture["name"], entry, envelopes[entry["tool"]])
+            entries[entry["id"]] = _entry(fixture["name"], entry, checks)
     else:
         for entry in fixture["analyses"]:
             if entry["tier"] not in TIERED:
                 continue
             checks = _rounded(build_checks(fixture, entry, root))
-            entries[entry["id"]] = {
-                "tool": entry["tool"],
-                "tier": entry["tier"],
-                "checks": checks,
-            }
+            entries[entry["id"]] = _entry(fixture["name"], entry, checks)
     if not entries:
         return None
     return {"fixture": fixture["name"], "analyses": entries}

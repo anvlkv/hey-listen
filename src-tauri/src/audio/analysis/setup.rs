@@ -178,6 +178,7 @@ fn apply_options(
             "minVoicedSecs" => entry.min_voiced_secs = Some(number as f32),
             "topPeaks" => entry.top_peaks = Some(number.max(0.0) as usize),
             "scale" => entry.scale = Some(number.max(0.0) as usize),
+            "loudnessModel" => entry.loudness_model = Some(number.max(0.0) as usize),
             "calibrationDbSpl" => entry.calibration_db_spl = Some(number as f32),
             "perNote" => entry.per_note = Some(number as f32),
             other => return Err(unknown_option(tool, other)),

@@ -105,11 +105,11 @@ analyzer-loudnessRange-description = LRA — LU 단위의 음량 분포
 analyzer-criticalBands-title = Critical bands
 analyzer-criticalBands-description = 시간에 따른 Bark 또는 ERB 크리티컬 밴드 에너지(청각 필터뱅크가 아닌 직사각형 빈 적분)
 analyzer-loudness-title = Loudness (sone/phon)
-analyzer-loudness-description = 지각 음량 — Moore–Glasberg 정적 sone/phon 근사치 (ISO 532-2 검증 미완료)
+analyzer-loudness-description = 지각 음량 — Moore–Glasberg(ISO 532-2) 또는 Zwicker(ISO 532-1) 정적 sone/phon
 analyzer-specificLoudness-title = Specific loudness
-analyzer-specificLoudness-description = ERB 대역에 대한 N'(z) 특정 음량 매핑 — sone/Cam 밀도(사용자 정의 근사치)
+analyzer-specificLoudness-description = ERB 또는 Bark 대역에 대한 N'(z) 특정 음량 매핑 — sone/Cam(Moore–Glasberg) 또는 sone/Bark(Zwicker)
 analyzer-sharpness-title = Sharpness
-analyzer-sharpness-description = 지각된 선명도 — acum의 사용자 정의 Bark 가중 음량 모델(DIN 45692 검증 미적용)
+analyzer-sharpness-description = 지각된 선명도 — ISO 532-1 Zwicker 특정 음량 패턴에 따른 DIN 45692(acum)
 analyzer-roughness-title = Roughness
 analyzer-roughness-description = 지각 거칠기 — asper에서 70 Hz 부근의 사용자 정의 대역 엔벨로프 모델(ECMA-418-2 검증 미적용)
 analyzer-fluctuationStrength-title = Fluctuation strength
@@ -238,21 +238,25 @@ option-harmonicRatio-gateDb-help = 0은 게이팅을 비활성화합니다. 0보
 option-harmonicRatio-gateFloorDb-label = 게이트 플로어
 option-harmonicRatio-gateFloorDb-help = 해당 게이트에 대한 절대 dBFS 하한값.
 option-loudness-calibrationDbSpl-label = 보정
-option-loudness-calibrationDbSpl-help = 풀 스케일 사인파의 dB SPL; 0 = 보정되지 않음(상대 소네).
+option-loudness-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 0 = 보정되지 않음(상대 소네).
+option-loudness-loudnessModel-label = 모델
+option-loudness-loudnessModel-help = 라우드니스 모델: 0 = Moore–Glasberg(ISO 532-2 계열), 1 = Zwicker(ISO 532-1).
 option-specificLoudness-calibrationDbSpl-label = 보정
-option-specificLoudness-calibrationDbSpl-help = 풀 스케일 사인파의 dB SPL; 0 = 보정되지 않음(ERB 축상의 상대적 sone/Cam).
+option-specificLoudness-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 0 = 보정되지 않음(ERB 축상의 상대적 sone/Cam).
+option-specificLoudness-loudnessModel-label = 모델
+option-specificLoudness-loudnessModel-help = 라우드니스 모델: 0 = Moore–Glasberg(ISO 532-2 계열), 1 = Zwicker(ISO 532-1).
 option-sharpness-calibrationDbSpl-label = 보정
-option-sharpness-calibrationDbSpl-help = 풀 스케일 사인파의 dB SPL; 0 = 보정되지 않음(상대적 축음).
+option-sharpness-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 0 = 보정되지 않음(상대적 축음).
 option-roughness-calibrationDbSpl-label = 보정
-option-roughness-calibrationDbSpl-help = 풀 스케일 사인파의 dB SPL; 0 = 보정되지 않음(상대적 asper).
+option-roughness-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 0 = 보정되지 않음(상대적 asper).
 option-fluctuationStrength-calibrationDbSpl-label = 보정
-option-fluctuationStrength-calibrationDbSpl-help = 풀 스케일 사인파의 dB SPL; 0 = 보정되지 않음(상대적 진동).
+option-fluctuationStrength-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 0 = 보정되지 않음(상대적 진동).
 option-masking-calibrationDbSpl-label = 보정
-option-masking-calibrationDbSpl-help = 풀 스케일 사인파의 dB SPL; 0 = 보정되지 않은 상태이므로, dBFS 스펙트럼이 dB SPL 임계값과 비교됩니다.
+option-masking-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 0 = 보정되지 않은 상태이므로, dBFS 스펙트럼이 dB SPL 임계값과 비교됩니다.
 option-tonality-calibrationDbSpl-label = 보정
-option-tonality-calibrationDbSpl-help = 풀 스케일 사인파의 dB SPL; 이 무차원 비율에서는 일반적인 편차가 상쇄되므로, 0 = 미보정(uncalibrated)은 해당 실행을 식별하는 용도로만 사용됩니다.
+option-tonality-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 이 무차원 비율에서는 일반적인 편차가 상쇄되므로, 0 = 미보정(uncalibrated)은 해당 실행을 식별하는 용도로만 사용됩니다.
 option-spatial-calibrationDbSpl-label = 보정
-option-spatial-calibrationDbSpl-help = 풀 스케일 사인파의 dB SPL; 상관 계수는 무차원이며, 미드/사이드 값은 dBFS로 유지되므로, 보정 후에도 SPL로 변환되지 않습니다.
+option-spatial-calibrationDbSpl-help = 디지털 풀 스케일의 dB SPL(RMS; 풀 스케일 사인파는 3.01 dB 낮게 읽힘); 상관 계수는 무차원이며, 미드/사이드 값은 dBFS로 유지되므로, 보정 후에도 SPL로 변환되지 않습니다.
 option-sharpness-gateDb-label = Gate
 option-sharpness-gateDb-help = 0은 게이팅을 비활성화합니다. 0보다 큰 값일 경우, 창 피크보다 훨씬 낮은 이 값보다 조용한 프레임은 갭으로 처리됩니다.
 option-sharpness-gateFloorDb-label = 게이트 플로어

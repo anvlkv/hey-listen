@@ -43,6 +43,11 @@ pub(super) fn options_for(id: AnalyzerId) -> &'static [OptionInfo] {
 /// means **uncalibrated**, so the values are relative to that tool's own unit; naming
 /// the unit here stops an asper, vacil, masking level or dimensionless cue from being
 /// described as "relative sones". The model caveats live in the per-tool `about` copy.
+///
+/// The convention is standard **RMS** dB SPL: `calibrationDbSpl` is the RMS level of
+/// digital full scale (digital RMS 1.0), so a full-scale sine (RMS 1/√2) reads
+/// `calibrationDbSpl − 3.01` dB SPL. Every calibration help string in this file is
+/// built by `calibration!`, so the convention is written once.
 const fn calibration(help: &'static str) -> OptionInfo {
     OptionInfo {
         key: "calibrationDbSpl",
@@ -54,33 +59,48 @@ const fn calibration(help: &'static str) -> OptionInfo {
     }
 }
 
+/// Build the one calibration option with its tool-specific suffix after the shared
+/// standard-RMS convention (the only place that convention is written for users).
+macro_rules! calibration_option {
+    ($suffix:literal) => {
+        calibration(concat!(
+            "dB SPL at digital full scale (RMS; a full-scale sine reads 3.01 dB below); ",
+            $suffix
+        ))
+    };
+}
+
 /// `loudness`: sones, relative when uncalibrated.
-const CALIBRATION_SONE: OptionInfo =
-    calibration("dB SPL of a full-scale sine; 0 = uncalibrated (relative sones).");
+const CALIBRATION_SONE: OptionInfo = calibration_option!("0 = uncalibrated (relative sones).");
 /// `specificLoudness`: a sone/Cam density on the ERB-rate axis.
-const CALIBRATION_SONE_CAM: OptionInfo = calibration(
-    "dB SPL of a full-scale sine; 0 = uncalibrated (relative sone/Cam on the ERB axis).",
-);
+const CALIBRATION_SONE_CAM: OptionInfo =
+    calibration_option!("0 = uncalibrated (relative sone/Cam on the ERB axis).");
+/// `loudness` / `specificLoudness`: the stationary loudness model (M50.H).
+const LOUDNESS_MODEL: OptionInfo = OptionInfo {
+    key: "loudnessModel",
+    label: "Model",
+    default: 0.0,
+    min: 0.0,
+    max: 1.0,
+    help: "Loudness model: 0 = Moore–Glasberg (ISO 532-2 family), 1 = Zwicker (ISO 532-1).",
+};
 /// `sharpness`: acum.
-const CALIBRATION_ACUM: OptionInfo =
-    calibration("dB SPL of a full-scale sine; 0 = uncalibrated (relative acum).");
+const CALIBRATION_ACUM: OptionInfo = calibration_option!("0 = uncalibrated (relative acum).");
 /// `roughness`: asper.
-const CALIBRATION_ASPER: OptionInfo =
-    calibration("dB SPL of a full-scale sine; 0 = uncalibrated (relative asper).");
+const CALIBRATION_ASPER: OptionInfo = calibration_option!("0 = uncalibrated (relative asper).");
 /// `fluctuationStrength`: vacil.
-const CALIBRATION_VACIL: OptionInfo =
-    calibration("dB SPL of a full-scale sine; 0 = uncalibrated (relative vacil).");
+const CALIBRATION_VACIL: OptionInfo = calibration_option!("0 = uncalibrated (relative vacil).");
 /// `masking`: the threshold is dB SPL while an uncalibrated spectrum is dBFS.
-const CALIBRATION_MASKING: OptionInfo = calibration(
-    "dB SPL of a full-scale sine; 0 = uncalibrated, so the dBFS spectrum is compared with a dB SPL threshold.",
+const CALIBRATION_MASKING: OptionInfo = calibration_option!(
+    "0 = uncalibrated, so the dBFS spectrum is compared with a dB SPL threshold."
 );
 /// `tonality`: a common level shift cancels from the dimensionless ratio.
-const CALIBRATION_RATIO: OptionInfo = calibration(
-    "dB SPL of a full-scale sine; a common shift cancels from this dimensionless ratio, so 0 = uncalibrated only labels the run.",
+const CALIBRATION_RATIO: OptionInfo = calibration_option!(
+    "a common shift cancels from this dimensionless ratio, so 0 = uncalibrated only labels the run."
 );
 /// `spatial`: correlation is dimensionless and mid/side stay dBFS.
-const CALIBRATION_CUE: OptionInfo = calibration(
-    "dB SPL of a full-scale sine; correlation is dimensionless and mid/side stay dBFS, so calibration does not make them SPL.",
+const CALIBRATION_CUE: OptionInfo = calibration_option!(
+    "correlation is dimensionless and mid/side stay dBFS, so calibration does not make them SPL."
 );
 
 /// The window gate every gated scalar series exposes (M21.B): `0` disables it, and a
@@ -104,8 +124,9 @@ const GATE_FLOOR_DB: OptionInfo = OptionInfo {
     help: "Absolute dBFS floor for that gate.",
 };
 
-pub(super) const CALIBRATION_SONE_OPTIONS: &[OptionInfo] = &[CALIBRATION_SONE];
-pub(super) const CALIBRATION_SONE_CAM_OPTIONS: &[OptionInfo] = &[CALIBRATION_SONE_CAM];
+pub(super) const CALIBRATION_SONE_OPTIONS: &[OptionInfo] = &[CALIBRATION_SONE, LOUDNESS_MODEL];
+pub(super) const CALIBRATION_SONE_CAM_OPTIONS: &[OptionInfo] =
+    &[CALIBRATION_SONE_CAM, LOUDNESS_MODEL];
 pub(super) const CALIBRATION_ACUM_OPTIONS: &[OptionInfo] =
     &[CALIBRATION_ACUM, GATE_DB, GATE_FLOOR_DB];
 pub(super) const CALIBRATION_ASPER_OPTIONS: &[OptionInfo] =

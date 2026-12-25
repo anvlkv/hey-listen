@@ -227,6 +227,79 @@ def bass_click_track(spec: dict) -> np.ndarray:
     return out
 
 
+def impulse(spec: dict) -> np.ndarray:
+    sr = int(spec["sampleRate"])
+    duration = float(spec["duration"])
+    frames = int(round(sr * duration))
+    amplitude = float(spec.get("amplitude", 1.0))
+    channels = int(spec.get("channels", 1))
+    if channels == 1:
+        out = np.zeros(frames, dtype=np.float64)
+        for sample in spec.get("samples", []):
+            index = int(sample)
+            if 0 <= index < frames:
+                out[index] += amplitude
+        return out
+    if channels == 2:
+        left = np.zeros(frames, dtype=np.float64)
+        right = np.zeros(frames, dtype=np.float64)
+        left_amplitude = float(spec.get("leftAmplitude", amplitude))
+        right_amplitude = float(spec.get("rightAmplitude", amplitude))
+        for sample in spec.get("leftSamples", []):
+            index = int(sample)
+            if 0 <= index < frames:
+                left[index] += left_amplitude
+        for sample in spec.get("rightSamples", []):
+            index = int(sample)
+            if 0 <= index < frames:
+                right[index] += right_amplitude
+        return np.stack([left, right], axis=1)
+    raise ValueError(f"impulse supports 1 or 2 channels, got {channels}")
+
+
+def am_burst(spec: dict) -> np.ndarray:
+    sr = int(spec["sampleRate"])
+    duration = float(spec["duration"])
+    frames = int(round(sr * duration))
+    t = np.arange(frames, dtype=np.float64) / sr
+    start = float(spec["startSecs"])
+    end = float(spec["endSecs"])
+    carrier = float(spec["carrierHz"])
+    rate = float(spec["modRateHz"])
+    depth = float(spec["depth"])
+    amplitude = float(spec["amplitude"])
+    envelope = 1.0 + depth * np.sin(2.0 * np.pi * rate * t)
+    tone = amplitude * envelope * np.sin(2.0 * np.pi * carrier * t)
+    return np.where((t >= start) & (t < end), tone, 0.0)
+
+
+def tone_burst(spec: dict) -> np.ndarray:
+    """A steady tone inside a source-seconds interval, silence outside."""
+    sr = int(spec["sampleRate"])
+    duration = float(spec["duration"])
+    frames = int(round(sr * duration))
+    t = np.arange(frames, dtype=np.float64) / sr
+    carrier = float(spec["carrierHz"])
+    amplitude = float(spec["amplitude"])
+    start = float(spec["startSecs"])
+    end = float(spec["endSecs"])
+    tone = amplitude * np.sin(2.0 * np.pi * carrier * t)
+    return np.where((t >= start) & (t < end), tone, 0.0)
+
+
+def two_tone(spec: dict) -> np.ndarray:
+    """Sum of explicit sinusoidal components (frequency/amplitude/phase)."""
+    sr = int(spec["sampleRate"])
+    t = _time(sr, float(spec["duration"]))
+    out = np.zeros_like(t)
+    for tone in spec["tones"]:
+        frequency = float(tone["frequencyHz"])
+        amplitude = float(tone["amplitude"])
+        phase = float(tone.get("phaseRad", 0.0))
+        out += amplitude * np.sin(2.0 * np.pi * frequency * t + phase)
+    return out
+
+
 def stereo_pair(spec: dict) -> np.ndarray:
     sr = int(spec["sampleRate"])
     t = _time(sr, float(spec["duration"]))
@@ -243,6 +316,21 @@ def stereo_pair(spec: dict) -> np.ndarray:
     return np.stack([left, right], axis=1)
 
 
+def stereo_channels(spec: dict) -> np.ndarray:
+    """Independent per-channel tones (different frequency / amplitude / phase)."""
+    sr = int(spec["sampleRate"])
+    t = _time(sr, float(spec["duration"]))
+    sides = []
+    for side in ("left", "right"):
+        frequency = float(spec[f"{side}FrequencyHz"])
+        amplitude = float(spec[f"{side}Amplitude"])
+        phase = float(spec.get(f"{side}PhaseRad", 0.0))
+        sides.append(amplitude * np.sin(2.0 * np.pi * frequency * t + phase))
+    if spec.get("rightInvert"):
+        sides[1] = -sides[0]
+    return np.stack(sides, axis=1)
+
+
 GENERATORS = {
     "pure_sine": pure_sine,
     "constant": constant,
@@ -257,6 +345,11 @@ GENERATORS = {
     "click_track": click_track,
     "bass_click_track": bass_click_track,
     "stereo_pair": stereo_pair,
+    "stereo_channels": stereo_channels,
+    "impulse": impulse,
+    "am_burst": am_burst,
+    "tone_burst": tone_burst,
+    "two_tone": two_tone,
 }
 
 
