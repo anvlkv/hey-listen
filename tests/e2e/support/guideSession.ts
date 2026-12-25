@@ -11,7 +11,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { waitForApp, waitForShell } from "./app.ts";
+import { newEmptyProject, waitForApp, waitForShell } from "./app.ts";
 import { closeAllTabs } from "./tabs.ts";
 import { dismissPopovers } from "./popups.ts";
 import { mockReturn, menuAction } from "./ipc.ts";
@@ -42,7 +42,14 @@ const GUIDE_WINDOW = { width: 1440, height: 940 };
 const TRANSIENT_WINDOWS = /^(popout|compare|project|shortcuts|log)-\d+$/;
 
 /**
- * Bring the shell to the state every chapter assumes.
+ * Bring the shell to the state every chapter assumes: 100 % UI scale, the dark look,
+ * `main`, no open tabs, no stray windows, and an **empty project**.
+ *
+ * The empty project matters beyond cleanliness: every chapter's setup opens the example
+ * project with `openProject`, which waits for the Timeline to show a source. If a source
+ * from the previous chapter were still loaded, that wait would pass immediately and the
+ * chapter's first `openTool` could race the incoming project's saved-layout restore (the
+ * restore then replaces the tool tab it just opened). Clearing first makes the wait real.
  *
  * `setThemeMode("Dark")` is the only appearance choice the guide makes: the theme's own
  * palette is what the user sees, and a fixed mode keeps every chapter's frames alike.
@@ -60,6 +67,7 @@ export async function prepareGuide(): Promise<void> {
   await setThemeMode("Dark");
   await dismissPopovers();
   await closeAllTabs();
+  await newEmptyProject();
 }
 
 /** Open a saved project through File → Open and wait for its source to settle. */
