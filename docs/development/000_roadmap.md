@@ -30,7 +30,7 @@ Project windows, popouts, signed release builds.
 ## M8 — E2E test suite ✅
 A WebdriverIO suite over deterministic fixtures.
 
-## M8.A — Improvements iteration ✅
+### M8.A — Improvements iteration ✅
 First round of suite and UX fixes.
 
 ## M9 — MCP server (agent access + UI following) ✅
@@ -42,7 +42,7 @@ Bulk, headless analysis from a shell.
 ## M11 — Exchangeable themes ✅
 Theme files with independent light and dark slots.
 
-## M11.A — Chart polish ✅
+### M11.A — Chart polish ✅
 Charts follow the active theme.
 
 ## M12 — Analysis exports: chart image + data ✅
@@ -57,7 +57,7 @@ Markdown notes frozen to a time and a chart's values.
 ## M15 — Code hygiene ✅
 The maid: format, lint, size, duplication, dead code.
 
-## M15.B — String identifiers become strum enums ✅
+### M15.B — String identifiers become strum enums ✅
 Typed ids at every boundary.
 
 ## M16 — Pitch range + analyzer option integrity ✅
@@ -78,10 +78,10 @@ Modulation rate and depth, for the window or per note.
 ## M21 — MCP + CLI analysis ergonomics (cross-cutting) ✅
 Summaries, compact previews, analyzer discovery.
 
-## M21.A — MCP/CLI agent hardening (cross-cutting) ✅
+### M21.A — MCP/CLI agent hardening (cross-cutting) ✅
 Stricter inputs and clearer failures for agents.
 
-## M21.B — Measurement reliability + scale ergonomics ✅
+### M21.B — Measurement reliability + scale ergonomics ✅
 Honest scales and steadier results.
 
 ## M22 — Synth workflow: in-place Live source ✅
@@ -90,25 +90,25 @@ Edits update the source without losing your place.
 ## M23 — Timeline ergonomics + comparison rework ✅
 Channel lanes, numeric window, context menu, snap.
 
-## M24.A — Undo/redo as a core project operation ✅
+### M24.A — Undo/redo as a core project operation ✅
 One edit, one step.
 
-## M24.B — Keyboard control ✅
+### M24.B — Keyboard control ✅
 Command registry, palette, rebindable shortcuts.
 
 ## M25 — Cross-project comparison ✅
 The same analyzer on two projects, overlaid with a delta.
 
-## M25.A — Comparison views: heatmaps, events, modulation ✅
+### M25.A — Comparison views: heatmaps, events, modulation ✅
 A / B / Δ for every result family.
 
-## M25.B — Relative-time compare alignment ✅
+### M25.B — Relative-time compare alignment ✅
 Compare windows of different lengths fairly.
 
-## M25.C — Saved comparisons ✅
+### M25.C — Saved comparisons ✅
 Reopen a comparison without the reference project.
 
-## M25.D — Project navigation + headless comparisons ✅
+### M25.D — Project navigation + headless comparisons ✅
 Move between projects; compare from a script.
 
 ## M26 — Auditory scales + critical-band energy ✅
@@ -132,7 +132,7 @@ Contours on a spectrum; left/right cues.
 ## M32 — Automated Lighthouse audit ✅
 A scripted quality baseline across the UI.
 
-## M32.A — Consequent improvement pass ✅
+### M32.A — Consequent improvement pass ✅
 Acting on the audit's findings.
 
 ## M33 — Reliability, a console CLI, and self-update ✅
@@ -144,13 +144,13 @@ Manual split and a user-facing manual rebuilt with shots and the agent reference
 ## M35 — Landing page rework ✅
 Astro landing with Solid islands, published manual, roadmap and acknowledgements, plus offline help (`F1`).
 
-## M35.A — Remotion workflow film ✅
+### M35.A — Remotion workflow film ✅
 The 31.2 s landing hero: a captured session cut to the Grieg loop, with beat captions and a spotlight.
 
-## M35.B — Video how-to guide ✅
+### M35.B — Video how-to guide ✅
 Every manual chapter replayed as its own narrated interaction film, embedded above the chapter text.
 
-## M35.C — The end-to-end analysis tutorials ✅
+### M35.C — The end-to-end analysis tutorials ✅
 A four-minute capstone film and an advanced bird-recording tutorial; see `015_advanced_analysis.md`.
 
 ## M36 — Informative, telling charts ✅
@@ -306,7 +306,7 @@ Golden-loaded UI checks, request assertions, timeline consistency and negative c
 ### M50.F — Docs, findings, landing, CI ✅
 Structured findings F-2…F-14, reference docs, landing accuracy page and CI golden gates.
 
-## M50.G — Resolving F-2 … F-14: fixing the implementation ✅
+### M50.G — Resolving F-2 … F-14: fixing the implementation ✅
 Fixed the deterministic engine bugs (F-8, F-2, F-14, F-3, F-4, F-6, F-7, F-5, F-11, F-12); F-9/F-10 narrowed.
 
 ### M50.G.A — F-8 perception calibration ✅
@@ -336,7 +336,7 @@ Single broad modulation band-pass per rate aligns roughness and fluctuation stre
 ### M50.G.I — F-10 disposition + docs and landing ✅
 F-10 narrowed to the MG-vs-ISO-532-1 model basis; findings, design notes and docs updated.
 
-## M50.H — ISO 532-1 Zwicker loudness + DIN 45692 sharpness ✅
+### M50.H — ISO 532-1 Zwicker loudness + DIN 45692 sharpness ✅
 Add Zwicker as a `LoudnessModel` option and retire F-9/F-10 ([design note](014_zwicker-loudness-sharpness.md)).
 
 ### M50.H.A — Stationary Zwicker model ✅
