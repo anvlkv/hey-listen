@@ -1,20 +1,37 @@
 //! Unit tests for the ISO 532-1 stationary Zwicker loudness model (M50.H.A).
 //!
-//! The fixture expectations were produced with phonometry 4.1.0 from the reference
-//! venv: int16 PCM decoded as `np.frombuffer(..., '<i2') / 32768.0`, scaled by
-//! `20e-6 * 10^(calibrationDbSpl/20)` (standard-RMS calibration), and passed to
+//! The expected values were produced with phonometry 4.1.0 from the reference
+//! fixtures: each fixture is a deterministic formula (a pure sine or a harmonic mixture)
+//! written as PCM16, scaled by `20e-6 * 10^(calibrationDbSpl/20)` (standard-RMS
+//! calibration), and passed to
 //! `phonometry.psychoacoustics.loudness.loudness_zwicker(pa, 48000, stationary=True)`.
-//! Every perception fixture below shares `calibrationDbSpl = 69.03089904785156`.
+//! The test synthesises the same formula at 48 kHz instead of reading the generated WAV
+//! (which is gitignored), so `REL = 1e-4` covers the ±1 LSB PCM16 rounding difference
+//! while still catching any model divergence (percent-level).
 
 use super::*;
-use std::path::Path;
 
 const FIXTURE_CALIBRATION_DB_SPL: f32 = 69.0309;
 const SPEC_INDICES: [usize; 6] = [0, 50, 100, 150, 200, 239];
-const REL: f64 = 1e-5;
+const REL: f64 = 1e-4;
+
+/// The waveform formula of one perception fixture.
+enum Content {
+    Sine {
+        hz: f64,
+        amplitude: f64,
+        seconds: f64,
+    },
+    Harmonic {
+        fundamental: f64,
+        amplitude: f64,
+        seconds: f64,
+    },
+}
 
 struct Expected {
     name: &'static str,
+    content: Content,
     sone: f64,
     phon: f64,
     spec: [f64; 6],
@@ -23,18 +40,33 @@ struct Expected {
 const FIXTURES: [Expected; 6] = [
     Expected {
         name: "perception_tone_250",
+        content: Content::Sine {
+            hz: 250.0,
+            amplitude: 0.5,
+            seconds: 2.0,
+        },
         sone: 3.4294255146560304,
         phon: 57.77966921420721,
         spec: [0.0, 0.283133675457253, 0.0, 0.0, 0.0, 0.0],
     },
     Expected {
         name: "perception_tone_500",
+        content: Content::Sine {
+            hz: 500.0,
+            amplitude: 0.5,
+            seconds: 2.0,
+        },
         sone: 3.839752663582361,
         phon: 59.41013383208023,
         spec: [0.0, 1.3290282860786062, 0.0675450367068093, 0.0, 0.0, 0.0],
     },
     Expected {
         name: "perception_tone_4k",
+        content: Content::Sine {
+            hz: 4_000.0,
+            amplitude: 0.5,
+            seconds: 2.0,
+        },
         sone: 6.112901602534473,
         phon: 66.11857344678734,
         spec: [
@@ -48,12 +80,22 @@ const FIXTURES: [Expected; 6] = [
     },
     Expected {
         name: "perception_tone_8k",
+        content: Content::Sine {
+            hz: 8_000.0,
+            amplitude: 0.5,
+            seconds: 2.0,
+        },
         sone: 3.3712442005556373,
         phon: 57.532811346405396,
         spec: [0.0, 0.0, 0.0, 0.0, 0.369095294980764, 0.27223900634867243],
     },
     Expected {
         name: "perception_cal_rms",
+        content: Content::Sine {
+            hz: 1_000.0,
+            amplitude: 0.5,
+            seconds: 2.0,
+        },
         sone: 4.038698710545063,
         phon: 60.13890524101066,
         spec: [
@@ -67,47 +109,52 @@ const FIXTURES: [Expected; 6] = [
     },
     Expected {
         name: "perception_harmonic",
+        content: Content::Harmonic {
+            fundamental: 220.0,
+            amplitude: 0.4,
+            seconds: 1.0,
+        },
         sone: 4.951461995208049,
         phon: 63.07854565963359,
         spec: [0.0, 0.5609625538723759, 0.15319564148910328, 0.0, 0.0, 0.0],
     },
 ];
 
-/// Read a mono 16-bit 48 kHz PCM fixture as digital samples in [-1, 1).
-fn read_fixture(name: &str) -> Vec<f32> {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../tests/reference/fixtures")
-        .join(format!("{name}.wav"));
-    let data = std::fs::read(&path).unwrap_or_else(|e| panic!("read {}: {e}", path.display()));
-    assert_eq!(&data[0..4], b"RIFF");
-    assert_eq!(&data[8..12], b"WAVE");
-    let mut pos = 12usize;
-    let mut samples = Vec::new();
-    let mut saw_fmt = false;
-    while pos + 8 <= data.len() {
-        let id = &data[pos..pos + 4];
-        let size = u32::from_le_bytes(data[pos + 4..pos + 8].try_into().unwrap()) as usize;
-        let body = &data[pos + 8..pos + 8 + size];
-        if id == b"fmt " {
-            let format = u16::from_le_bytes([body[0], body[1]]);
-            let channels = u16::from_le_bytes([body[2], body[3]]);
-            let rate = u32::from_le_bytes(body[4..8].try_into().unwrap());
-            let bits = u16::from_le_bytes([body[14], body[15]]);
-            assert_eq!((format, channels, rate, bits), (1, 1, 48_000, 16));
-            saw_fmt = true;
-        } else if id == b"data" {
-            samples = body
-                .as_chunks::<2>()
-                .0
-                .iter()
-                .map(|c| f32::from(i16::from_le_bytes(*c)) / 32768.0)
-                .collect();
-        }
-        pos += 8 + size + (size & 1);
+/// The harmonic partial amplitudes of the reference `harmonic_mixture` generator.
+const HARMONIC_RATIOS: [f64; 5] = [1.0, 0.5, 0.25, 0.125, 0.0625];
+
+/// Synthesise the fixture formula as 48 kHz digital samples.
+fn fixture_samples(expected: &Expected) -> Vec<f32> {
+    let sr = 48_000.0;
+    let n = |seconds: f64| (sr * seconds).round() as usize;
+    match expected.content {
+        Content::Sine {
+            hz,
+            amplitude,
+            seconds,
+        } => (0..n(seconds))
+            .map(|i| (amplitude * (2.0 * std::f64::consts::PI * hz * i as f64 / sr).sin()) as f32)
+            .collect(),
+        Content::Harmonic {
+            fundamental,
+            amplitude,
+            seconds,
+        } => (0..n(seconds))
+            .map(|i| {
+                let t = i as f64 / sr;
+                let sum: f64 = HARMONIC_RATIOS
+                    .iter()
+                    .enumerate()
+                    .map(|(index, ratio)| {
+                        ratio
+                            * (2.0 * std::f64::consts::PI * fundamental * (index + 1) as f64 * t)
+                                .sin()
+                    })
+                    .sum();
+                (amplitude * sum) as f32
+            })
+            .collect(),
     }
-    assert!(saw_fmt, "{name}: missing fmt chunk");
-    assert!(!samples.is_empty(), "{name}: empty data");
-    samples
 }
 
 fn assert_close(actual: f64, expected: f64, context: &str) {
@@ -125,7 +172,7 @@ fn assert_close(actual: f64, expected: f64, context: &str) {
 #[test]
 fn matches_phonometry_digit_for_digit_on_perception_fixtures() {
     for expected in &FIXTURES {
-        let samples = read_fixture(expected.name);
+        let samples = fixture_samples(expected);
         let result = loudness_from_signal(&samples, 48_000, FIXTURE_CALIBRATION_DB_SPL);
         assert_close(
             result.sone,
