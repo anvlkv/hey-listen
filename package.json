@@ -33,6 +33,7 @@
     "capture:manual-video": "wdio run tests/e2e/configs/manual-video.wdio.conf.ts && npm run merge:manual -w video",
     "capture:tutorial": "wdio run tests/e2e/configs/manual-tutorial.wdio.conf.ts && npm run merge:manual -w video",
     "capture:manual-audio": "wdio run tests/e2e/configs/manual-audio.wdio.conf.ts",
+    "capture:all": "npm run capture:manual && npm run capture:landing && npm run capture:hero && npm run capture:manual-video && npm run capture:tutorial && npm run capture:manual-audio",
     "lighthouse": "tsx scripts/lighthouse/run.ts",
     "lighthouse:fixtures": "tsx scripts/lighthouse/generate-fixtures.ts",
     "lighthouse:serve": "tsx scripts/lighthouse/serve.ts",

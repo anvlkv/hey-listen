@@ -267,8 +267,8 @@ export default function ModulationView(props: {
                   axes={
                     props.thumbnail
                       ? [
-                          { ...thumbnailAxisStyle(), values: rateAxisValues },
-                          { ...thumbnailAxisStyle() },
+                          { ...thumbnailAxisStyle("x"), values: rateAxisValues },
+                          { ...thumbnailAxisStyle("y") },
                         ]
                       : [
                           {

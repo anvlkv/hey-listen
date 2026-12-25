@@ -331,13 +331,20 @@ export default function TimeSeriesChart(props: TimeSeriesChartProps) {
           axes={
             props.thumbnail
               ? [
-                  { ...thumbnailAxisStyle(), values: timeAxisValues },
+                  { ...thumbnailAxisStyle("x"), values: timeAxisValues },
                   {
-                    ...thumbnailAxisStyle(),
+                    ...thumbnailAxisStyle("y"),
                     values: props.frequencyY ? frequencyAxisValues : undefined,
                   },
                   ...(props.secondary
-                    ? [{ ...thumbnailAxisStyle(), scale: "y2", side: 1 as const, show: false }]
+                    ? [
+                        {
+                          ...thumbnailAxisStyle("y"),
+                          scale: "y2",
+                          side: 1 as const,
+                          show: false,
+                        },
+                      ]
                     : []),
                 ]
               : [

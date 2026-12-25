@@ -275,7 +275,7 @@ export default function RhythmView(props: {
                 scales={{ x: { time: false }, y: { range: paddedYRange } }}
                 axes={
                   props.thumbnail
-                    ? [{ ...thumbnailAxisStyle() }, { ...thumbnailAxisStyle() }]
+                    ? [{ ...thumbnailAxisStyle("x") }, { ...thumbnailAxisStyle("y") }]
                     : [
                         { ...chartAxisStyle(), label: t("axis.time") },
                         { ...chartAxisStyle(), label: t("rhythm.onsetStrengthAxis") },

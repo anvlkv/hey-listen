@@ -155,8 +155,16 @@ async function captureLocale(locale: AppLocale): Promise<void> {
     await captureAnalyzer(analyzer.id, analyzer.name, analyzerDir);
   }
 
-  // The whole workbench, for the analysis section's main screenshot.
+  // The whole workbench, for the analysis section's main screenshot: with the
+  // Annotations rail open and one annotation selected, as the manual's 006 shot shows it.
   await closeAllTabs();
+  if ((await count(SEL.annotationsRegion)) === 0) {
+    await click(SEL.toolbarAnnotations);
+    await waitFor(
+      async () => (await count(SEL.annotationsRegion)) > 0,
+      "the annotations rail did not open",
+    );
+  }
   await openTool("spectrogram");
   await waitForAnalyzer("spectrogram");
   const spectrogramCanvas = `${analyzerPanel("spectrogram")} canvas`;
@@ -164,9 +172,17 @@ async function captureLocale(locale: AppLocale): Promise<void> {
     timeout: 30_000,
     timeoutMsg: "the spectrogram never drew anything",
   });
+  await click('[data-testid^="annotation.heading."]');
   await hoverAt(spectrogramCanvas);
+  await browser.pause(400);
   await blurActive();
   await captureElement(SEL.app, image(imagesDir, "analysis-workbench"), SHOT_WIDTH);
+  // Leave the rail closed again for the remaining element crops.
+  await click(SEL.toolbarAnnotations);
+  await waitFor(
+    async () => (await count(SEL.annotationsRegion)) === 0,
+    "the annotations rail did not close",
+  );
 
   // The analysis-result Export popover, on a live analysis.
   await closeAllTabs();
