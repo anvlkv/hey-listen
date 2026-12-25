@@ -6,7 +6,7 @@
  */
 import { SEL } from "../../support/selectors.ts";
 import { FIXTURES } from "../../support/fixtures.ts";
-import { openFileFixture } from "../../support/helpers.ts";
+import { count, openFileFixture, waitFor } from "../../support/helpers.ts";
 import { expectLogErrors } from "../../support/logs.ts";
 import { guideRects, hoverTour, markGuide } from "../../support/guideCapture.ts";
 import { openExampleProject, runChapter } from "../../support/guideSession.ts";
@@ -43,6 +43,11 @@ const CHAPTER: GuideChapter = {
       frames: 8,
       before: async () => {
         await openFileFixture(FIXTURES.corrupt);
+        // The decode failure is reported asynchronously, after the picker closes.
+        await waitFor(
+          async () => (await count(SEL.toolbarError)) > 0,
+          "the toolbar never reported the corrupt file",
+        );
       },
       act: async (index) => {
         await hoverTour([SEL.toolbarError, SEL.timelineEmpty])(index);
