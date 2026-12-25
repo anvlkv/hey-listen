@@ -288,8 +288,8 @@ export default function NoteSegmentChart(props: {
               axes={
                 props.thumbnail
                   ? [
-                      { ...thumbnailAxisStyle(), values: timeAxisValues },
-                      { ...thumbnailAxisStyle() },
+                      { ...thumbnailAxisStyle("x"), values: timeAxisValues },
+                      { ...thumbnailAxisStyle("y") },
                     ]
                   : [
                       {

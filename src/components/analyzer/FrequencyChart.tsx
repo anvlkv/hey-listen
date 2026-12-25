@@ -176,11 +176,11 @@ export default function FrequencyChart(props: FrequencyChartProps) {
   const axes = (): uPlot.Axis[] => {
     if (props.thumbnail) {
       const list: uPlot.Axis[] = [
-        { ...thumbnailAxisStyle(), values: frequencyScaleAxisValues(scale()) },
-        { ...thumbnailAxisStyle() },
+        { ...thumbnailAxisStyle("x"), values: frequencyScaleAxisValues(scale()) },
+        { ...thumbnailAxisStyle("y") },
       ];
       if (props.reference)
-        list.push({ ...thumbnailAxisStyle(), scale: "y2", side: 1, show: false });
+        list.push({ ...thumbnailAxisStyle("y"), scale: "y2", side: 1, show: false });
       return list;
     }
     const list: uPlot.Axis[] = [

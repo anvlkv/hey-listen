@@ -68,9 +68,29 @@ async function confirmDiscard(): Promise<boolean> {
   });
 }
 
+/**
+ * Serialize project-replacing actions.
+ *
+ * Menu actions are fire-and-forget events, so a second action can arrive while the
+ * first is still awaiting the core — e.g. File → New followed immediately by File → Open
+ * (the capture and tests do exactly that). Interleaving their async resets lets the
+ * older action clear the project the newer one just loaded, so queue behind the previous
+ * one instead.
+ */
+let projectAction: Promise<void> = Promise.resolve();
+
+function serializeProjectAction(run: () => Promise<void>): Promise<void> {
+  const next = projectAction.then(run);
+  // A failed action must not poison the queue for the next one.
+  projectAction = next.catch(() => {});
+  return next;
+}
+
 /** Run a project-replacing action, first confirming any unsaved work. */
-async function guarded(action: () => Promise<void>): Promise<void> {
-  if (await confirmDiscard()) await action();
+function guarded(action: () => Promise<void>): Promise<void> {
+  return serializeProjectAction(async () => {
+    if (await confirmDiscard()) await action();
+  });
 }
 
 /**

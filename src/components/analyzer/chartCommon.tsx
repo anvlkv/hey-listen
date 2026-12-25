@@ -36,15 +36,19 @@ export function chartAxisStyle() {
  * Axis style for a compact chart thumbnail: theme-coloured tick labels, no grid and no
  * axis titles. uPlot expands an empty `axes: []` into its default black x/y axes, so a
  * thumbnail must name its axes with this style instead of passing none.
+ *
+ * `axis` selects the reserved size: uPlot offsets a tick label by the tick length plus
+ * the axis gap and then draws the font, so a horizontal axis needs that stacked height
+ * and a vertical axis needs that plus the label width — 18 px fits neither and clips.
  */
-export function thumbnailAxisStyle(): Partial<uPlot.Axis> {
+export function thumbnailAxisStyle(axis: "x" | "y"): Partial<uPlot.Axis> {
   const t = chartTheme();
   return {
     stroke: t.axis,
-    ticks: { stroke: t.ticks },
+    ticks: { stroke: t.ticks, size: 3 },
     grid: { show: false },
     font: t.font,
-    size: 18,
+    size: axis === "x" ? 24 : 42,
     space: 32,
   };
 }
