@@ -6,7 +6,7 @@
 
 Open a recording, capture live audio, or create a sound with a synthesizer. Explore it by hand, or ask an agent to surface moments worth a closer listen. Then inspect the measurements and decide what they mean.
 
-<p align="center">   <img src="landing/public/images/analysis-workbench.png" alt="Hey Listen audio analysis workbench" width="100%"> </p>
+<p align="center">   <img src="https://anvlkv.github.io/hey-listen/images/analysis-workbench.png" alt="Hey Listen audio analysis workbench" width="100%"> </p>
 
 <p align="center">   <a href="https://github.com/anvlkv/hey-listen/releases/latest">Download Hey Listen</a> ·   <a href="https://anvlkv.github.io/hey-listen/docs/">User manual</a> ·   <a href="https://anvlkv.github.io/hey-listen/roadmap/">Roadmap</a> </p>
 
