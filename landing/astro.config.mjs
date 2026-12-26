@@ -8,6 +8,8 @@ import solid from "@astrojs/solid-js";
 import { locales } from "./src/i18n/locales.ts";
 import { rehypeDocs } from "./src/lib/rehype-docs.mjs";
 
+import sitemap from "@astrojs/sitemap";
+
 const REPO = "https://github.com/anvlkv/hey-listen";
 
 // The repo root `src/lib/images.ts` resolves the localized captures from. It is a build
@@ -55,7 +57,15 @@ export default defineConfig({
     locales: [...locales],
     routing: { prefixDefaultLocale: true },
   },
-  integrations: [solid()],
+  integrations: [solid(), sitemap({
+    i18n: {
+      defaultLocale: "en",
+      locales: locales.reduce((obj, lc) => ({
+        ...obj,
+        [lc]: lc
+      }), {}),
+    }
+  })],
   vite: {
     define: { __HEY_LISTEN_REPO_ROOT__: JSON.stringify(repoRootDir) },
   },
