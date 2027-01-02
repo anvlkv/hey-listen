@@ -6,7 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
   "numpy>=2,<3",
   "scipy>=1.14,<2",
-  "librosa>=0.10,<0.12",
+  "librosa>=0.10,<1.1",
   # numba 0.62+ needs llvmlite 0.45+, which has no macOS x86_64 wheel on the
   # Intel reference machine; capping numba keeps llvmlite on 0.44 and the
   # reference environment installable there. Python 3.14 is out of that path
